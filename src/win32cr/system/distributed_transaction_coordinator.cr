@@ -363,19 +363,23 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionVtable,
-    query_interface : Proc(ITransaction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransaction*, UInt32),
-    release : Proc(ITransaction*, UInt32),
-    commit : Proc(ITransaction*, Win32cr::Foundation::BOOL, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    abort : Proc(ITransaction*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_transaction_info : Proc(ITransaction*, Win32cr::System::DistributedTransactionCoordinator::XACTTRANSINFO*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionVtable
+    getter query_interface : Proc(ITransaction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransaction*, UInt32)
+    getter release : Proc(ITransaction*, UInt32)
+    getter commit : Proc(ITransaction*, Win32cr::Foundation::BOOL, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(ITransaction*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_transaction_info : Proc(ITransaction*, Win32cr::System::DistributedTransactionCoordinator::XACTTRANSINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @abort, @get_transaction_info)
+    end
+  end
 
   @[Extern]
-  record ITransaction, lpVtbl : ITransactionVtable* do
+  struct ITransaction
     GUID = LibC::GUID.new(0xfb15084_u32, 0xaf41_u16, 0x11ce_u16, StaticArray[0xbd_u8, 0x2b_u8, 0x20_u8, 0x4c_u8, 0x4f_u8, 0x4f_u8, 0x50_u8, 0x20_u8])
+    getter lpVtbl : ITransactionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransaction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -398,20 +402,24 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionClonerVtable,
-    query_interface : Proc(ITransactionCloner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionCloner*, UInt32),
-    release : Proc(ITransactionCloner*, UInt32),
-    commit : Proc(ITransactionCloner*, Win32cr::Foundation::BOOL, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    abort : Proc(ITransactionCloner*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_transaction_info : Proc(ITransactionCloner*, Win32cr::System::DistributedTransactionCoordinator::XACTTRANSINFO*, Win32cr::Foundation::HRESULT),
-    clone_with_commit_disabled : Proc(ITransactionCloner*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionClonerVtable
+    getter query_interface : Proc(ITransactionCloner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionCloner*, UInt32)
+    getter release : Proc(ITransactionCloner*, UInt32)
+    getter commit : Proc(ITransactionCloner*, Win32cr::Foundation::BOOL, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(ITransactionCloner*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_transaction_info : Proc(ITransactionCloner*, Win32cr::System::DistributedTransactionCoordinator::XACTTRANSINFO*, Win32cr::Foundation::HRESULT)
+    getter clone_with_commit_disabled : Proc(ITransactionCloner*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @abort, @get_transaction_info, @clone_with_commit_disabled)
+    end
+  end
 
   @[Extern]
-  record ITransactionCloner, lpVtbl : ITransactionClonerVtable* do
+  struct ITransactionCloner
     GUID = LibC::GUID.new(0x2656950_u32, 0x2152_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : ITransactionClonerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionCloner*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -437,21 +445,25 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransaction2Vtable,
-    query_interface : Proc(ITransaction2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransaction2*, UInt32),
-    release : Proc(ITransaction2*, UInt32),
-    commit : Proc(ITransaction2*, Win32cr::Foundation::BOOL, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    abort : Proc(ITransaction2*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_transaction_info : Proc(ITransaction2*, Win32cr::System::DistributedTransactionCoordinator::XACTTRANSINFO*, Win32cr::Foundation::HRESULT),
-    clone_with_commit_disabled : Proc(ITransaction2*, Void**, Win32cr::Foundation::HRESULT),
-    get_transaction_info2 : Proc(ITransaction2*, Win32cr::System::DistributedTransactionCoordinator::XACTTRANSINFO*, Win32cr::Foundation::HRESULT)
-
+  struct ITransaction2Vtable
+    getter query_interface : Proc(ITransaction2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransaction2*, UInt32)
+    getter release : Proc(ITransaction2*, UInt32)
+    getter commit : Proc(ITransaction2*, Win32cr::Foundation::BOOL, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(ITransaction2*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_transaction_info : Proc(ITransaction2*, Win32cr::System::DistributedTransactionCoordinator::XACTTRANSINFO*, Win32cr::Foundation::HRESULT)
+    getter clone_with_commit_disabled : Proc(ITransaction2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transaction_info2 : Proc(ITransaction2*, Win32cr::System::DistributedTransactionCoordinator::XACTTRANSINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @abort, @get_transaction_info, @clone_with_commit_disabled, @get_transaction_info2)
+    end
+  end
 
   @[Extern]
-  record ITransaction2, lpVtbl : ITransaction2Vtable* do
+  struct ITransaction2
     GUID = LibC::GUID.new(0x34021548_u32, 0x65_u16, 0x11d3_u16, StaticArray[0xba_u8, 0xc1_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x7b_u8, 0xe2_u8])
+    getter lpVtbl : ITransaction2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransaction2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -480,18 +492,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionDispenserVtable,
-    query_interface : Proc(ITransactionDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionDispenser*, UInt32),
-    release : Proc(ITransactionDispenser*, UInt32),
-    get_options_object : Proc(ITransactionDispenser*, Void**, Win32cr::Foundation::HRESULT),
-    begin_transaction : Proc(ITransactionDispenser*, Void*, Int32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionDispenserVtable
+    getter query_interface : Proc(ITransactionDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionDispenser*, UInt32)
+    getter release : Proc(ITransactionDispenser*, UInt32)
+    getter get_options_object : Proc(ITransactionDispenser*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_transaction : Proc(ITransactionDispenser*, Void*, Int32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_options_object, @begin_transaction)
+    end
+  end
 
   @[Extern]
-  record ITransactionDispenser, lpVtbl : ITransactionDispenserVtable* do
+  struct ITransactionDispenser
     GUID = LibC::GUID.new(0x3a6ad9e1_u32, 0x23b9_u16, 0x11cf_u16, StaticArray[0xad_u8, 0x60_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa7_u8, 0x4c_u8, 0xcd_u8])
+    getter lpVtbl : ITransactionDispenserVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionDispenser*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -511,18 +527,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionOptionsVtable,
-    query_interface : Proc(ITransactionOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionOptions*, UInt32),
-    release : Proc(ITransactionOptions*, UInt32),
-    set_options : Proc(ITransactionOptions*, Win32cr::System::DistributedTransactionCoordinator::XACTOPT*, Win32cr::Foundation::HRESULT),
-    get_options : Proc(ITransactionOptions*, Win32cr::System::DistributedTransactionCoordinator::XACTOPT*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionOptionsVtable
+    getter query_interface : Proc(ITransactionOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionOptions*, UInt32)
+    getter release : Proc(ITransactionOptions*, UInt32)
+    getter set_options : Proc(ITransactionOptions*, Win32cr::System::DistributedTransactionCoordinator::XACTOPT*, Win32cr::Foundation::HRESULT)
+    getter get_options : Proc(ITransactionOptions*, Win32cr::System::DistributedTransactionCoordinator::XACTOPT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_options, @get_options)
+    end
+  end
 
   @[Extern]
-  record ITransactionOptions, lpVtbl : ITransactionOptionsVtable* do
+  struct ITransactionOptions
     GUID = LibC::GUID.new(0x3a6ad9e0_u32, 0x23b9_u16, 0x11cf_u16, StaticArray[0xad_u8, 0x60_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa7_u8, 0x4c_u8, 0xcd_u8])
+    getter lpVtbl : ITransactionOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -542,20 +562,24 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionOutcomeEventsVtable,
-    query_interface : Proc(ITransactionOutcomeEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionOutcomeEvents*, UInt32),
-    release : Proc(ITransactionOutcomeEvents*, UInt32),
-    committed : Proc(ITransactionOutcomeEvents*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    aborted : Proc(ITransactionOutcomeEvents*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    heuristic_decision : Proc(ITransactionOutcomeEvents*, UInt32, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    indoubt : Proc(ITransactionOutcomeEvents*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionOutcomeEventsVtable
+    getter query_interface : Proc(ITransactionOutcomeEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionOutcomeEvents*, UInt32)
+    getter release : Proc(ITransactionOutcomeEvents*, UInt32)
+    getter committed : Proc(ITransactionOutcomeEvents*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter aborted : Proc(ITransactionOutcomeEvents*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter heuristic_decision : Proc(ITransactionOutcomeEvents*, UInt32, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter indoubt : Proc(ITransactionOutcomeEvents*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @committed, @aborted, @heuristic_decision, @indoubt)
+    end
+  end
 
   @[Extern]
-  record ITransactionOutcomeEvents, lpVtbl : ITransactionOutcomeEventsVtable* do
+  struct ITransactionOutcomeEvents
     GUID = LibC::GUID.new(0x3a6ad9e2_u32, 0x23b9_u16, 0x11cf_u16, StaticArray[0xad_u8, 0x60_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa7_u8, 0x4c_u8, 0xcd_u8])
+    getter lpVtbl : ITransactionOutcomeEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionOutcomeEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -581,18 +605,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITmNodeNameVtable,
-    query_interface : Proc(ITmNodeName*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITmNodeName*, UInt32),
-    release : Proc(ITmNodeName*, UInt32),
-    get_node_name_size : Proc(ITmNodeName*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_node_name : Proc(ITmNodeName*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITmNodeNameVtable
+    getter query_interface : Proc(ITmNodeName*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITmNodeName*, UInt32)
+    getter release : Proc(ITmNodeName*, UInt32)
+    getter get_node_name_size : Proc(ITmNodeName*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_node_name : Proc(ITmNodeName*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_node_name_size, @get_node_name)
+    end
+  end
 
   @[Extern]
-  record ITmNodeName, lpVtbl : ITmNodeNameVtable* do
+  struct ITmNodeName
     GUID = LibC::GUID.new(0x30274f88_u32, 0x6ee4_u16, 0x474e_u16, StaticArray[0x9b_u8, 0x95_u8, 0x78_u8, 0x7_u8, 0xbc_u8, 0x9e_u8, 0xf8_u8, 0xcf_u8])
+    getter lpVtbl : ITmNodeNameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITmNodeName*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -612,17 +640,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IKernelTransactionVtable,
-    query_interface : Proc(IKernelTransaction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKernelTransaction*, UInt32),
-    release : Proc(IKernelTransaction*, UInt32),
-    get_handle : Proc(IKernelTransaction*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
-
+  struct IKernelTransactionVtable
+    getter query_interface : Proc(IKernelTransaction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKernelTransaction*, UInt32)
+    getter release : Proc(IKernelTransaction*, UInt32)
+    getter get_handle : Proc(IKernelTransaction*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_handle)
+    end
+  end
 
   @[Extern]
-  record IKernelTransaction, lpVtbl : IKernelTransactionVtable* do
+  struct IKernelTransaction
     GUID = LibC::GUID.new(0x79427a2b_u32, 0xf895_u16, 0x40e0_u16, StaticArray[0xbe_u8, 0x79_u8, 0xb5_u8, 0x7d_u8, 0xc8_u8, 0x2e_u8, 0xd2_u8, 0x31_u8])
+    getter lpVtbl : IKernelTransactionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKernelTransaction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -639,20 +671,24 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionResourceAsyncVtable,
-    query_interface : Proc(ITransactionResourceAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionResourceAsync*, UInt32),
-    release : Proc(ITransactionResourceAsync*, UInt32),
-    prepare_request : Proc(ITransactionResourceAsync*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    commit_request : Proc(ITransactionResourceAsync*, UInt32, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT),
-    abort_request : Proc(ITransactionResourceAsync*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT),
-    tm_down : Proc(ITransactionResourceAsync*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionResourceAsyncVtable
+    getter query_interface : Proc(ITransactionResourceAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionResourceAsync*, UInt32)
+    getter release : Proc(ITransactionResourceAsync*, UInt32)
+    getter prepare_request : Proc(ITransactionResourceAsync*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter commit_request : Proc(ITransactionResourceAsync*, UInt32, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
+    getter abort_request : Proc(ITransactionResourceAsync*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
+    getter tm_down : Proc(ITransactionResourceAsync*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @prepare_request, @commit_request, @abort_request, @tm_down)
+    end
+  end
 
   @[Extern]
-  record ITransactionResourceAsync, lpVtbl : ITransactionResourceAsyncVtable* do
+  struct ITransactionResourceAsync
     GUID = LibC::GUID.new(0x69e971f0_u32, 0x23ce_u16, 0x11cf_u16, StaticArray[0xad_u8, 0x60_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa7_u8, 0x4c_u8, 0xcd_u8])
+    getter lpVtbl : ITransactionResourceAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionResourceAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -678,18 +714,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionLastResourceAsyncVtable,
-    query_interface : Proc(ITransactionLastResourceAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionLastResourceAsync*, UInt32),
-    release : Proc(ITransactionLastResourceAsync*, UInt32),
-    delegate_commit : Proc(ITransactionLastResourceAsync*, UInt32, Win32cr::Foundation::HRESULT),
-    forget_request : Proc(ITransactionLastResourceAsync*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionLastResourceAsyncVtable
+    getter query_interface : Proc(ITransactionLastResourceAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionLastResourceAsync*, UInt32)
+    getter release : Proc(ITransactionLastResourceAsync*, UInt32)
+    getter delegate_commit : Proc(ITransactionLastResourceAsync*, UInt32, Win32cr::Foundation::HRESULT)
+    getter forget_request : Proc(ITransactionLastResourceAsync*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @delegate_commit, @forget_request)
+    end
+  end
 
   @[Extern]
-  record ITransactionLastResourceAsync, lpVtbl : ITransactionLastResourceAsyncVtable* do
+  struct ITransactionLastResourceAsync
     GUID = LibC::GUID.new(0xc82bd532_u32, 0x5b30_u16, 0x11d3_u16, StaticArray[0x8a_u8, 0x91_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xeb_u8, 0x6d_u8])
+    getter lpVtbl : ITransactionLastResourceAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionLastResourceAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -709,20 +749,24 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionResourceVtable,
-    query_interface : Proc(ITransactionResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionResource*, UInt32),
-    release : Proc(ITransactionResource*, UInt32),
-    prepare_request : Proc(ITransactionResource*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    commit_request : Proc(ITransactionResource*, UInt32, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT),
-    abort_request : Proc(ITransactionResource*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT),
-    tm_down : Proc(ITransactionResource*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionResourceVtable
+    getter query_interface : Proc(ITransactionResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionResource*, UInt32)
+    getter release : Proc(ITransactionResource*, UInt32)
+    getter prepare_request : Proc(ITransactionResource*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter commit_request : Proc(ITransactionResource*, UInt32, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
+    getter abort_request : Proc(ITransactionResource*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
+    getter tm_down : Proc(ITransactionResource*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @prepare_request, @commit_request, @abort_request, @tm_down)
+    end
+  end
 
   @[Extern]
-  record ITransactionResource, lpVtbl : ITransactionResourceVtable* do
+  struct ITransactionResource
     GUID = LibC::GUID.new(0xee5ff7b3_u32, 0x4572_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x52_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : ITransactionResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -748,19 +792,23 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionEnlistmentAsyncVtable,
-    query_interface : Proc(ITransactionEnlistmentAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionEnlistmentAsync*, UInt32),
-    release : Proc(ITransactionEnlistmentAsync*, UInt32),
-    prepare_request_done : Proc(ITransactionEnlistmentAsync*, Win32cr::Foundation::HRESULT, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT),
-    commit_request_done : Proc(ITransactionEnlistmentAsync*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    abort_request_done : Proc(ITransactionEnlistmentAsync*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionEnlistmentAsyncVtable
+    getter query_interface : Proc(ITransactionEnlistmentAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionEnlistmentAsync*, UInt32)
+    getter release : Proc(ITransactionEnlistmentAsync*, UInt32)
+    getter prepare_request_done : Proc(ITransactionEnlistmentAsync*, Win32cr::Foundation::HRESULT, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
+    getter commit_request_done : Proc(ITransactionEnlistmentAsync*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter abort_request_done : Proc(ITransactionEnlistmentAsync*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @prepare_request_done, @commit_request_done, @abort_request_done)
+    end
+  end
 
   @[Extern]
-  record ITransactionEnlistmentAsync, lpVtbl : ITransactionEnlistmentAsyncVtable* do
+  struct ITransactionEnlistmentAsync
     GUID = LibC::GUID.new(0xfb15081_u32, 0xaf41_u16, 0x11ce_u16, StaticArray[0xbd_u8, 0x2b_u8, 0x20_u8, 0x4c_u8, 0x4f_u8, 0x4f_u8, 0x50_u8, 0x20_u8])
+    getter lpVtbl : ITransactionEnlistmentAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionEnlistmentAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -783,17 +831,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionLastEnlistmentAsyncVtable,
-    query_interface : Proc(ITransactionLastEnlistmentAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionLastEnlistmentAsync*, UInt32),
-    release : Proc(ITransactionLastEnlistmentAsync*, UInt32),
-    transaction_outcome : Proc(ITransactionLastEnlistmentAsync*, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionLastEnlistmentAsyncVtable
+    getter query_interface : Proc(ITransactionLastEnlistmentAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionLastEnlistmentAsync*, UInt32)
+    getter release : Proc(ITransactionLastEnlistmentAsync*, UInt32)
+    getter transaction_outcome : Proc(ITransactionLastEnlistmentAsync*, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @transaction_outcome)
+    end
+  end
 
   @[Extern]
-  record ITransactionLastEnlistmentAsync, lpVtbl : ITransactionLastEnlistmentAsyncVtable* do
+  struct ITransactionLastEnlistmentAsync
     GUID = LibC::GUID.new(0xc82bd533_u32, 0x5b30_u16, 0x11d3_u16, StaticArray[0x8a_u8, 0x91_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xeb_u8, 0x6d_u8])
+    getter lpVtbl : ITransactionLastEnlistmentAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionLastEnlistmentAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -810,18 +862,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionExportFactoryVtable,
-    query_interface : Proc(ITransactionExportFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionExportFactory*, UInt32),
-    release : Proc(ITransactionExportFactory*, UInt32),
-    get_remote_class_id : Proc(ITransactionExportFactory*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    create : Proc(ITransactionExportFactory*, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionExportFactoryVtable
+    getter query_interface : Proc(ITransactionExportFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionExportFactory*, UInt32)
+    getter release : Proc(ITransactionExportFactory*, UInt32)
+    getter get_remote_class_id : Proc(ITransactionExportFactory*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter create : Proc(ITransactionExportFactory*, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_remote_class_id, @create)
+    end
+  end
 
   @[Extern]
-  record ITransactionExportFactory, lpVtbl : ITransactionExportFactoryVtable* do
+  struct ITransactionExportFactory
     GUID = LibC::GUID.new(0xe1cf9b53_u32, 0x8745_u16, 0x11ce_u16, StaticArray[0xa9_u8, 0xba_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6c_u8, 0x37_u8, 0x6_u8])
+    getter lpVtbl : ITransactionExportFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionExportFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -841,18 +897,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionImportWhereaboutsVtable,
-    query_interface : Proc(ITransactionImportWhereabouts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionImportWhereabouts*, UInt32),
-    release : Proc(ITransactionImportWhereabouts*, UInt32),
-    get_whereabouts_size : Proc(ITransactionImportWhereabouts*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_whereabouts : Proc(ITransactionImportWhereabouts*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionImportWhereaboutsVtable
+    getter query_interface : Proc(ITransactionImportWhereabouts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionImportWhereabouts*, UInt32)
+    getter release : Proc(ITransactionImportWhereabouts*, UInt32)
+    getter get_whereabouts_size : Proc(ITransactionImportWhereabouts*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_whereabouts : Proc(ITransactionImportWhereabouts*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_whereabouts_size, @get_whereabouts)
+    end
+  end
 
   @[Extern]
-  record ITransactionImportWhereabouts, lpVtbl : ITransactionImportWhereaboutsVtable* do
+  struct ITransactionImportWhereabouts
     GUID = LibC::GUID.new(0x141fda4_u32, 0x8fc0_u16, 0x11ce_u16, StaticArray[0xbd_u8, 0x18_u8, 0x20_u8, 0x4c_u8, 0x4f_u8, 0x4f_u8, 0x50_u8, 0x20_u8])
+    getter lpVtbl : ITransactionImportWhereaboutsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionImportWhereabouts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -872,18 +932,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionExportVtable,
-    query_interface : Proc(ITransactionExport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionExport*, UInt32),
-    release : Proc(ITransactionExport*, UInt32),
-    export : Proc(ITransactionExport*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_transaction_cookie : Proc(ITransactionExport*, Void*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionExportVtable
+    getter query_interface : Proc(ITransactionExport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionExport*, UInt32)
+    getter release : Proc(ITransactionExport*, UInt32)
+    getter export : Proc(ITransactionExport*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_transaction_cookie : Proc(ITransactionExport*, Void*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @export, @get_transaction_cookie)
+    end
+  end
 
   @[Extern]
-  record ITransactionExport, lpVtbl : ITransactionExportVtable* do
+  struct ITransactionExport
     GUID = LibC::GUID.new(0x141fda5_u32, 0x8fc0_u16, 0x11ce_u16, StaticArray[0xbd_u8, 0x18_u8, 0x20_u8, 0x4c_u8, 0x4f_u8, 0x4f_u8, 0x50_u8, 0x20_u8])
+    getter lpVtbl : ITransactionExportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionExport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -903,17 +967,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionImportVtable,
-    query_interface : Proc(ITransactionImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionImport*, UInt32),
-    release : Proc(ITransactionImport*, UInt32),
-    import : Proc(ITransactionImport*, UInt32, UInt8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionImportVtable
+    getter query_interface : Proc(ITransactionImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionImport*, UInt32)
+    getter release : Proc(ITransactionImport*, UInt32)
+    getter import : Proc(ITransactionImport*, UInt32, UInt8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @import)
+    end
+  end
 
   @[Extern]
-  record ITransactionImport, lpVtbl : ITransactionImportVtable* do
+  struct ITransactionImport
     GUID = LibC::GUID.new(0xe1cf9b5a_u32, 0x8745_u16, 0x11ce_u16, StaticArray[0xa9_u8, 0xba_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6c_u8, 0x37_u8, 0x6_u8])
+    getter lpVtbl : ITransactionImportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionImport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -930,18 +998,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITipTransactionVtable,
-    query_interface : Proc(ITipTransaction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITipTransaction*, UInt32),
-    release : Proc(ITipTransaction*, UInt32),
-    push : Proc(ITipTransaction*, UInt8*, Win32cr::Foundation::PSTR*, Win32cr::Foundation::HRESULT),
-    get_transaction_url : Proc(ITipTransaction*, Win32cr::Foundation::PSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITipTransactionVtable
+    getter query_interface : Proc(ITipTransaction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITipTransaction*, UInt32)
+    getter release : Proc(ITipTransaction*, UInt32)
+    getter push : Proc(ITipTransaction*, UInt8*, Win32cr::Foundation::PSTR*, Win32cr::Foundation::HRESULT)
+    getter get_transaction_url : Proc(ITipTransaction*, Win32cr::Foundation::PSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @push, @get_transaction_url)
+    end
+  end
 
   @[Extern]
-  record ITipTransaction, lpVtbl : ITipTransactionVtable* do
+  struct ITipTransaction
     GUID = LibC::GUID.new(0x17cf72d0_u32, 0xbac5_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xbf_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xf3_u8, 0xef_u8])
+    getter lpVtbl : ITipTransactionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITipTransaction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -961,19 +1033,23 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITipHelperVtable,
-    query_interface : Proc(ITipHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITipHelper*, UInt32),
-    release : Proc(ITipHelper*, UInt32),
-    pull : Proc(ITipHelper*, UInt8*, Void**, Win32cr::Foundation::HRESULT),
-    pull_async : Proc(ITipHelper*, UInt8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_local_tm_url : Proc(ITipHelper*, UInt8**, Win32cr::Foundation::HRESULT)
-
+  struct ITipHelperVtable
+    getter query_interface : Proc(ITipHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITipHelper*, UInt32)
+    getter release : Proc(ITipHelper*, UInt32)
+    getter pull : Proc(ITipHelper*, UInt8*, Void**, Win32cr::Foundation::HRESULT)
+    getter pull_async : Proc(ITipHelper*, UInt8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_local_tm_url : Proc(ITipHelper*, UInt8**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @pull, @pull_async, @get_local_tm_url)
+    end
+  end
 
   @[Extern]
-  record ITipHelper, lpVtbl : ITipHelperVtable* do
+  struct ITipHelper
     GUID = LibC::GUID.new(0x17cf72d1_u32, 0xbac5_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xbf_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xf3_u8, 0xef_u8])
+    getter lpVtbl : ITipHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITipHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -996,17 +1072,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITipPullSinkVtable,
-    query_interface : Proc(ITipPullSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITipPullSink*, UInt32),
-    release : Proc(ITipPullSink*, UInt32),
-    pull_complete : Proc(ITipPullSink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct ITipPullSinkVtable
+    getter query_interface : Proc(ITipPullSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITipPullSink*, UInt32)
+    getter release : Proc(ITipPullSink*, UInt32)
+    getter pull_complete : Proc(ITipPullSink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @pull_complete)
+    end
+  end
 
   @[Extern]
-  record ITipPullSink, lpVtbl : ITipPullSinkVtable* do
+  struct ITipPullSink
     GUID = LibC::GUID.new(0x17cf72d2_u32, 0xbac5_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xbf_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xf3_u8, 0xef_u8])
+    getter lpVtbl : ITipPullSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITipPullSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1023,29 +1103,33 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcNetworkAccessConfigVtable,
-    query_interface : Proc(IDtcNetworkAccessConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcNetworkAccessConfig*, UInt32),
-    release : Proc(IDtcNetworkAccessConfig*, UInt32),
-    get_any_network_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_any_network_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_administration_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_administration_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_transaction_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_transaction_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_client_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_client_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_tip_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_tip_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_xa_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_xa_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    restart_dtc_service : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::HRESULT)
-
+  struct IDtcNetworkAccessConfigVtable
+    getter query_interface : Proc(IDtcNetworkAccessConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcNetworkAccessConfig*, UInt32)
+    getter release : Proc(IDtcNetworkAccessConfig*, UInt32)
+    getter get_any_network_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_any_network_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_administration_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_administration_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_transaction_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_transaction_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_client_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_client_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_tip_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_tip_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_xa_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_xa_access : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter restart_dtc_service : Proc(IDtcNetworkAccessConfig*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_any_network_access, @set_any_network_access, @get_network_administration_access, @set_network_administration_access, @get_network_transaction_access, @set_network_transaction_access, @get_network_client_access, @set_network_client_access, @get_network_tip_access, @set_network_tip_access, @get_xa_access, @set_xa_access, @restart_dtc_service)
+    end
+  end
 
   @[Extern]
-  record IDtcNetworkAccessConfig, lpVtbl : IDtcNetworkAccessConfigVtable* do
+  struct IDtcNetworkAccessConfig
     GUID = LibC::GUID.new(0x9797c15d_u32, 0xa428_u16, 0x4291_u16, StaticArray[0x87_u8, 0xb6_u8, 0x9_u8, 0x95_u8, 0x3_u8, 0x1a_u8, 0x67_u8, 0x8d_u8])
+    getter lpVtbl : IDtcNetworkAccessConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcNetworkAccessConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1098,35 +1182,39 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcNetworkAccessConfig2Vtable,
-    query_interface : Proc(IDtcNetworkAccessConfig2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcNetworkAccessConfig2*, UInt32),
-    release : Proc(IDtcNetworkAccessConfig2*, UInt32),
-    get_any_network_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_any_network_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_administration_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_administration_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_transaction_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_transaction_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_client_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_client_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_tip_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_tip_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_xa_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_xa_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    restart_dtc_service : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::HRESULT),
-    get_network_inbound_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_network_outbound_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_inbound_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_network_outbound_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_authentication_level : Proc(IDtcNetworkAccessConfig2*, Win32cr::System::DistributedTransactionCoordinator::AUTHENTICATION_LEVEL*, Win32cr::Foundation::HRESULT),
-    set_authentication_level : Proc(IDtcNetworkAccessConfig2*, Win32cr::System::DistributedTransactionCoordinator::AUTHENTICATION_LEVEL, Win32cr::Foundation::HRESULT)
-
+  struct IDtcNetworkAccessConfig2Vtable
+    getter query_interface : Proc(IDtcNetworkAccessConfig2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcNetworkAccessConfig2*, UInt32)
+    getter release : Proc(IDtcNetworkAccessConfig2*, UInt32)
+    getter get_any_network_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_any_network_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_administration_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_administration_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_transaction_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_transaction_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_client_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_client_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_tip_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_tip_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_xa_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_xa_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter restart_dtc_service : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::HRESULT)
+    getter get_network_inbound_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_network_outbound_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_inbound_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_network_outbound_access : Proc(IDtcNetworkAccessConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_authentication_level : Proc(IDtcNetworkAccessConfig2*, Win32cr::System::DistributedTransactionCoordinator::AUTHENTICATION_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter set_authentication_level : Proc(IDtcNetworkAccessConfig2*, Win32cr::System::DistributedTransactionCoordinator::AUTHENTICATION_LEVEL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_any_network_access, @set_any_network_access, @get_network_administration_access, @set_network_administration_access, @get_network_transaction_access, @set_network_transaction_access, @get_network_client_access, @set_network_client_access, @get_network_tip_access, @set_network_tip_access, @get_xa_access, @set_xa_access, @restart_dtc_service, @get_network_inbound_access, @get_network_outbound_access, @set_network_inbound_access, @set_network_outbound_access, @get_authentication_level, @set_authentication_level)
+    end
+  end
 
   @[Extern]
-  record IDtcNetworkAccessConfig2, lpVtbl : IDtcNetworkAccessConfig2Vtable* do
+  struct IDtcNetworkAccessConfig2
     GUID = LibC::GUID.new(0xa7aa013b_u32, 0xeb7d_u16, 0x4f42_u16, StaticArray[0xb4_u8, 0x1c_u8, 0xb2_u8, 0xde_u8, 0xc0_u8, 0x9a_u8, 0xe0_u8, 0x34_u8])
+    getter lpVtbl : IDtcNetworkAccessConfig2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcNetworkAccessConfig2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1197,37 +1285,41 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcNetworkAccessConfig3Vtable,
-    query_interface : Proc(IDtcNetworkAccessConfig3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcNetworkAccessConfig3*, UInt32),
-    release : Proc(IDtcNetworkAccessConfig3*, UInt32),
-    get_any_network_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_any_network_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_administration_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_administration_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_transaction_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_transaction_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_client_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_client_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_network_tip_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_tip_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_xa_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_xa_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    restart_dtc_service : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::HRESULT),
-    get_network_inbound_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_network_outbound_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_network_inbound_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_network_outbound_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_authentication_level : Proc(IDtcNetworkAccessConfig3*, Win32cr::System::DistributedTransactionCoordinator::AUTHENTICATION_LEVEL*, Win32cr::Foundation::HRESULT),
-    set_authentication_level : Proc(IDtcNetworkAccessConfig3*, Win32cr::System::DistributedTransactionCoordinator::AUTHENTICATION_LEVEL, Win32cr::Foundation::HRESULT),
-    get_lu_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_lu_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IDtcNetworkAccessConfig3Vtable
+    getter query_interface : Proc(IDtcNetworkAccessConfig3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcNetworkAccessConfig3*, UInt32)
+    getter release : Proc(IDtcNetworkAccessConfig3*, UInt32)
+    getter get_any_network_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_any_network_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_administration_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_administration_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_transaction_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_transaction_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_client_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_client_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_network_tip_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_tip_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_xa_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_xa_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter restart_dtc_service : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::HRESULT)
+    getter get_network_inbound_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_network_outbound_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_network_inbound_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_network_outbound_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_authentication_level : Proc(IDtcNetworkAccessConfig3*, Win32cr::System::DistributedTransactionCoordinator::AUTHENTICATION_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter set_authentication_level : Proc(IDtcNetworkAccessConfig3*, Win32cr::System::DistributedTransactionCoordinator::AUTHENTICATION_LEVEL, Win32cr::Foundation::HRESULT)
+    getter get_lu_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_lu_access : Proc(IDtcNetworkAccessConfig3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_any_network_access, @set_any_network_access, @get_network_administration_access, @set_network_administration_access, @get_network_transaction_access, @set_network_transaction_access, @get_network_client_access, @set_network_client_access, @get_network_tip_access, @set_network_tip_access, @get_xa_access, @set_xa_access, @restart_dtc_service, @get_network_inbound_access, @get_network_outbound_access, @set_network_inbound_access, @set_network_outbound_access, @get_authentication_level, @set_authentication_level, @get_lu_access, @set_lu_access)
+    end
+  end
 
   @[Extern]
-  record IDtcNetworkAccessConfig3, lpVtbl : IDtcNetworkAccessConfig3Vtable* do
+  struct IDtcNetworkAccessConfig3
     GUID = LibC::GUID.new(0x76e4b4f3_u32, 0x2ca5_u16, 0x466b_u16, StaticArray[0x89_u8, 0xd5_u8, 0xfd_u8, 0x21_u8, 0x8e_u8, 0xe7_u8, 0x5b_u8, 0x49_u8])
+    getter lpVtbl : IDtcNetworkAccessConfig3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcNetworkAccessConfig3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1304,20 +1396,24 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcToXaMapperVtable,
-    query_interface : Proc(IDtcToXaMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcToXaMapper*, UInt32),
-    release : Proc(IDtcToXaMapper*, UInt32),
-    request_new_resource_manager : Proc(IDtcToXaMapper*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    translate_trid_to_xid : Proc(IDtcToXaMapper*, UInt32*, UInt32, Win32cr::System::DistributedTransactionCoordinator::XID*, Win32cr::Foundation::HRESULT),
-    enlist_resource_manager : Proc(IDtcToXaMapper*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    release_resource_manager : Proc(IDtcToXaMapper*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDtcToXaMapperVtable
+    getter query_interface : Proc(IDtcToXaMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcToXaMapper*, UInt32)
+    getter release : Proc(IDtcToXaMapper*, UInt32)
+    getter request_new_resource_manager : Proc(IDtcToXaMapper*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter translate_trid_to_xid : Proc(IDtcToXaMapper*, UInt32*, UInt32, Win32cr::System::DistributedTransactionCoordinator::XID*, Win32cr::Foundation::HRESULT)
+    getter enlist_resource_manager : Proc(IDtcToXaMapper*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter release_resource_manager : Proc(IDtcToXaMapper*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @request_new_resource_manager, @translate_trid_to_xid, @enlist_resource_manager, @release_resource_manager)
+    end
+  end
 
   @[Extern]
-  record IDtcToXaMapper, lpVtbl : IDtcToXaMapperVtable* do
+  struct IDtcToXaMapper
     GUID = LibC::GUID.new(0x64ffabe0_u32, 0x7ce9_u16, 0x11d0_u16, StaticArray[0x8c_u8, 0xe6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xdc_u8, 0x87_u8, 0x7e_u8])
+    getter lpVtbl : IDtcToXaMapperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcToXaMapper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1343,17 +1439,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcToXaHelperFactoryVtable,
-    query_interface : Proc(IDtcToXaHelperFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcToXaHelperFactory*, UInt32),
-    release : Proc(IDtcToXaHelperFactory*, UInt32),
-    create : Proc(IDtcToXaHelperFactory*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDtcToXaHelperFactoryVtable
+    getter query_interface : Proc(IDtcToXaHelperFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcToXaHelperFactory*, UInt32)
+    getter release : Proc(IDtcToXaHelperFactory*, UInt32)
+    getter create : Proc(IDtcToXaHelperFactory*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create)
+    end
+  end
 
   @[Extern]
-  record IDtcToXaHelperFactory, lpVtbl : IDtcToXaHelperFactoryVtable* do
+  struct IDtcToXaHelperFactory
     GUID = LibC::GUID.new(0xa9861610_u32, 0x304a_u16, 0x11d1_u16, StaticArray[0x98_u8, 0x13_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcToXaHelperFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcToXaHelperFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1370,18 +1470,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcToXaHelperVtable,
-    query_interface : Proc(IDtcToXaHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcToXaHelper*, UInt32),
-    release : Proc(IDtcToXaHelper*, UInt32),
-    close : Proc(IDtcToXaHelper*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    translate_trid_to_xid : Proc(IDtcToXaHelper*, Void*, LibC::GUID*, Win32cr::System::DistributedTransactionCoordinator::XID*, Win32cr::Foundation::HRESULT)
-
+  struct IDtcToXaHelperVtable
+    getter query_interface : Proc(IDtcToXaHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcToXaHelper*, UInt32)
+    getter release : Proc(IDtcToXaHelper*, UInt32)
+    getter close : Proc(IDtcToXaHelper*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter translate_trid_to_xid : Proc(IDtcToXaHelper*, Void*, LibC::GUID*, Win32cr::System::DistributedTransactionCoordinator::XID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @close, @translate_trid_to_xid)
+    end
+  end
 
   @[Extern]
-  record IDtcToXaHelper, lpVtbl : IDtcToXaHelperVtable* do
+  struct IDtcToXaHelper
     GUID = LibC::GUID.new(0xa9861611_u32, 0x304a_u16, 0x11d1_u16, StaticArray[0x98_u8, 0x13_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcToXaHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcToXaHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1401,20 +1505,24 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcToXaHelperSinglePipeVtable,
-    query_interface : Proc(IDtcToXaHelperSinglePipe*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcToXaHelperSinglePipe*, UInt32),
-    release : Proc(IDtcToXaHelperSinglePipe*, UInt32),
-    xarm_create : Proc(IDtcToXaHelperSinglePipe*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_trid_to_xid : Proc(IDtcToXaHelperSinglePipe*, UInt32*, UInt32, Win32cr::System::DistributedTransactionCoordinator::XID*, Win32cr::Foundation::HRESULT),
-    enlist_with_rm : Proc(IDtcToXaHelperSinglePipe*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    release_rm_cookie : Proc(IDtcToXaHelperSinglePipe*, UInt32, Win32cr::Foundation::BOOL, Void)
-
+  struct IDtcToXaHelperSinglePipeVtable
+    getter query_interface : Proc(IDtcToXaHelperSinglePipe*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcToXaHelperSinglePipe*, UInt32)
+    getter release : Proc(IDtcToXaHelperSinglePipe*, UInt32)
+    getter xarm_create : Proc(IDtcToXaHelperSinglePipe*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_trid_to_xid : Proc(IDtcToXaHelperSinglePipe*, UInt32*, UInt32, Win32cr::System::DistributedTransactionCoordinator::XID*, Win32cr::Foundation::HRESULT)
+    getter enlist_with_rm : Proc(IDtcToXaHelperSinglePipe*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_rm_cookie : Proc(IDtcToXaHelperSinglePipe*, UInt32, Win32cr::Foundation::BOOL, Void)
+    def initialize(@query_interface, @add_ref, @release, @xarm_create, @convert_trid_to_xid, @enlist_with_rm, @release_rm_cookie)
+    end
+  end
 
   @[Extern]
-  record IDtcToXaHelperSinglePipe, lpVtbl : IDtcToXaHelperSinglePipeVtable* do
+  struct IDtcToXaHelperSinglePipe
     GUID = LibC::GUID.new(0x47ed4971_u32, 0x53b3_u16, 0x11d1_u16, StaticArray[0xbb_u8, 0xb9_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd6_u8, 0x58_u8, 0xf6_u8])
+    getter lpVtbl : IDtcToXaHelperSinglePipeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcToXaHelperSinglePipe*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1440,17 +1548,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IXATransLookupVtable,
-    query_interface : Proc(IXATransLookup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXATransLookup*, UInt32),
-    release : Proc(IXATransLookup*, UInt32),
-    lookup : Proc(IXATransLookup*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXATransLookupVtable
+    getter query_interface : Proc(IXATransLookup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXATransLookup*, UInt32)
+    getter release : Proc(IXATransLookup*, UInt32)
+    getter lookup : Proc(IXATransLookup*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @lookup)
+    end
+  end
 
   @[Extern]
-  record IXATransLookup, lpVtbl : IXATransLookupVtable* do
+  struct IXATransLookup
     GUID = LibC::GUID.new(0xf3b1f131_u32, 0xeeda_u16, 0x11ce_u16, StaticArray[0xae_u8, 0xd4_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x51_u8, 0xe2_u8, 0xc4_u8])
+    getter lpVtbl : IXATransLookupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXATransLookup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1467,17 +1579,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IXATransLookup2Vtable,
-    query_interface : Proc(IXATransLookup2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXATransLookup2*, UInt32),
-    release : Proc(IXATransLookup2*, UInt32),
-    lookup : Proc(IXATransLookup2*, Win32cr::System::DistributedTransactionCoordinator::XID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXATransLookup2Vtable
+    getter query_interface : Proc(IXATransLookup2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXATransLookup2*, UInt32)
+    getter release : Proc(IXATransLookup2*, UInt32)
+    getter lookup : Proc(IXATransLookup2*, Win32cr::System::DistributedTransactionCoordinator::XID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @lookup)
+    end
+  end
 
   @[Extern]
-  record IXATransLookup2, lpVtbl : IXATransLookup2Vtable* do
+  struct IXATransLookup2
     GUID = LibC::GUID.new(0xbf193c85_u32, 0xd1a_u16, 0x4290_u16, StaticArray[0xb8_u8, 0x8f_u8, 0xd2_u8, 0xcb_u8, 0x88_u8, 0x73_u8, 0xd1_u8, 0xe7_u8])
+    getter lpVtbl : IXATransLookup2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXATransLookup2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1494,17 +1610,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IResourceManagerSinkVtable,
-    query_interface : Proc(IResourceManagerSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResourceManagerSink*, UInt32),
-    release : Proc(IResourceManagerSink*, UInt32),
-    tm_down : Proc(IResourceManagerSink*, Win32cr::Foundation::HRESULT)
-
+  struct IResourceManagerSinkVtable
+    getter query_interface : Proc(IResourceManagerSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResourceManagerSink*, UInt32)
+    getter release : Proc(IResourceManagerSink*, UInt32)
+    getter tm_down : Proc(IResourceManagerSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @tm_down)
+    end
+  end
 
   @[Extern]
-  record IResourceManagerSink, lpVtbl : IResourceManagerSinkVtable* do
+  struct IResourceManagerSink
     GUID = LibC::GUID.new(0xd563181_u32, 0xdefb_u16, 0x11ce_u16, StaticArray[0xae_u8, 0xd1_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x51_u8, 0xe2_u8, 0xc4_u8])
+    getter lpVtbl : IResourceManagerSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResourceManagerSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1521,20 +1641,24 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IResourceManagerVtable,
-    query_interface : Proc(IResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResourceManager*, UInt32),
-    release : Proc(IResourceManager*, UInt32),
-    enlist : Proc(IResourceManager*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    reenlist : Proc(IResourceManager*, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT),
-    reenlistment_complete : Proc(IResourceManager*, Win32cr::Foundation::HRESULT),
-    get_distributed_transaction_manager : Proc(IResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IResourceManagerVtable
+    getter query_interface : Proc(IResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResourceManager*, UInt32)
+    getter release : Proc(IResourceManager*, UInt32)
+    getter enlist : Proc(IResourceManager*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter reenlist : Proc(IResourceManager*, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT)
+    getter reenlistment_complete : Proc(IResourceManager*, Win32cr::Foundation::HRESULT)
+    getter get_distributed_transaction_manager : Proc(IResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enlist, @reenlist, @reenlistment_complete, @get_distributed_transaction_manager)
+    end
+  end
 
   @[Extern]
-  record IResourceManager, lpVtbl : IResourceManagerVtable* do
+  struct IResourceManager
     GUID = LibC::GUID.new(0x13741d21_u32, 0x87eb_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x81_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0x58_u8, 0x52_u8, 0x7e_u8])
+    getter lpVtbl : IResourceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResourceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1560,18 +1684,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ILastResourceManagerVtable,
-    query_interface : Proc(ILastResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILastResourceManager*, UInt32),
-    release : Proc(ILastResourceManager*, UInt32),
-    transaction_committed : Proc(ILastResourceManager*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    recovery_done : Proc(ILastResourceManager*, Win32cr::Foundation::HRESULT)
-
+  struct ILastResourceManagerVtable
+    getter query_interface : Proc(ILastResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILastResourceManager*, UInt32)
+    getter release : Proc(ILastResourceManager*, UInt32)
+    getter transaction_committed : Proc(ILastResourceManager*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter recovery_done : Proc(ILastResourceManager*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @transaction_committed, @recovery_done)
+    end
+  end
 
   @[Extern]
-  record ILastResourceManager, lpVtbl : ILastResourceManagerVtable* do
+  struct ILastResourceManager
     GUID = LibC::GUID.new(0x4d964ad4_u32, 0x5b33_u16, 0x11d3_u16, StaticArray[0x8a_u8, 0x91_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xeb_u8, 0x6d_u8])
+    getter lpVtbl : ILastResourceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILastResourceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1591,22 +1719,26 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IResourceManager2Vtable,
-    query_interface : Proc(IResourceManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResourceManager2*, UInt32),
-    release : Proc(IResourceManager2*, UInt32),
-    enlist : Proc(IResourceManager2*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    reenlist : Proc(IResourceManager2*, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT),
-    reenlistment_complete : Proc(IResourceManager2*, Win32cr::Foundation::HRESULT),
-    get_distributed_transaction_manager : Proc(IResourceManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enlist2 : Proc(IResourceManager2*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Win32cr::System::DistributedTransactionCoordinator::XID*, Void**, Win32cr::Foundation::HRESULT),
-    reenlist2 : Proc(IResourceManager2*, Win32cr::System::DistributedTransactionCoordinator::XID*, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT)
-
+  struct IResourceManager2Vtable
+    getter query_interface : Proc(IResourceManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResourceManager2*, UInt32)
+    getter release : Proc(IResourceManager2*, UInt32)
+    getter enlist : Proc(IResourceManager2*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter reenlist : Proc(IResourceManager2*, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT)
+    getter reenlistment_complete : Proc(IResourceManager2*, Win32cr::Foundation::HRESULT)
+    getter get_distributed_transaction_manager : Proc(IResourceManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enlist2 : Proc(IResourceManager2*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Win32cr::System::DistributedTransactionCoordinator::XID*, Void**, Win32cr::Foundation::HRESULT)
+    getter reenlist2 : Proc(IResourceManager2*, Win32cr::System::DistributedTransactionCoordinator::XID*, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enlist, @reenlist, @reenlistment_complete, @get_distributed_transaction_manager, @enlist2, @reenlist2)
+    end
+  end
 
   @[Extern]
-  record IResourceManager2, lpVtbl : IResourceManager2Vtable* do
+  struct IResourceManager2
     GUID = LibC::GUID.new(0xd136c69a_u32, 0xf749_u16, 0x11d1_u16, StaticArray[0x8f_u8, 0x47_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe5_u8, 0x7d_u8])
+    getter lpVtbl : IResourceManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResourceManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1638,23 +1770,27 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IResourceManagerRejoinableVtable,
-    query_interface : Proc(IResourceManagerRejoinable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResourceManagerRejoinable*, UInt32),
-    release : Proc(IResourceManagerRejoinable*, UInt32),
-    enlist : Proc(IResourceManagerRejoinable*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    reenlist : Proc(IResourceManagerRejoinable*, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT),
-    reenlistment_complete : Proc(IResourceManagerRejoinable*, Win32cr::Foundation::HRESULT),
-    get_distributed_transaction_manager : Proc(IResourceManagerRejoinable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enlist2 : Proc(IResourceManagerRejoinable*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Win32cr::System::DistributedTransactionCoordinator::XID*, Void**, Win32cr::Foundation::HRESULT),
-    reenlist2 : Proc(IResourceManagerRejoinable*, Win32cr::System::DistributedTransactionCoordinator::XID*, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT),
-    rejoin : Proc(IResourceManagerRejoinable*, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT)
-
+  struct IResourceManagerRejoinableVtable
+    getter query_interface : Proc(IResourceManagerRejoinable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResourceManagerRejoinable*, UInt32)
+    getter release : Proc(IResourceManagerRejoinable*, UInt32)
+    getter enlist : Proc(IResourceManagerRejoinable*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter reenlist : Proc(IResourceManagerRejoinable*, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT)
+    getter reenlistment_complete : Proc(IResourceManagerRejoinable*, Win32cr::Foundation::HRESULT)
+    getter get_distributed_transaction_manager : Proc(IResourceManagerRejoinable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enlist2 : Proc(IResourceManagerRejoinable*, Void*, Void*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Int32*, Win32cr::System::DistributedTransactionCoordinator::XID*, Void**, Win32cr::Foundation::HRESULT)
+    getter reenlist2 : Proc(IResourceManagerRejoinable*, Win32cr::System::DistributedTransactionCoordinator::XID*, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT)
+    getter rejoin : Proc(IResourceManagerRejoinable*, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::XACTSTAT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enlist, @reenlist, @reenlistment_complete, @get_distributed_transaction_manager, @enlist2, @reenlist2, @rejoin)
+    end
+  end
 
   @[Extern]
-  record IResourceManagerRejoinable, lpVtbl : IResourceManagerRejoinableVtable* do
+  struct IResourceManagerRejoinable
     GUID = LibC::GUID.new(0x6f6de620_u32, 0xb5df_u16, 0x4f3e_u16, StaticArray[0x9c_u8, 0xfa_u8, 0xc8_u8, 0xae_u8, 0xbd_u8, 0x5_u8, 0x17_u8, 0x2b_u8])
+    getter lpVtbl : IResourceManagerRejoinableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResourceManagerRejoinable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1689,18 +1825,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IXAConfigVtable,
-    query_interface : Proc(IXAConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXAConfig*, UInt32),
-    release : Proc(IXAConfig*, UInt32),
-    initialize__ : Proc(IXAConfig*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IXAConfig*, Win32cr::Foundation::HRESULT)
-
+  struct IXAConfigVtable
+    getter query_interface : Proc(IXAConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXAConfig*, UInt32)
+    getter release : Proc(IXAConfig*, UInt32)
+    getter initialize__ : Proc(IXAConfig*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IXAConfig*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @terminate)
+    end
+  end
 
   @[Extern]
-  record IXAConfig, lpVtbl : IXAConfigVtable* do
+  struct IXAConfig
     GUID = LibC::GUID.new(0xc8a6e3a1_u32, 0x9a8c_u16, 0x11cf_u16, StaticArray[0xa3_u8, 0x8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IXAConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXAConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1720,18 +1860,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IRMHelperVtable,
-    query_interface : Proc(IRMHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRMHelper*, UInt32),
-    release : Proc(IRMHelper*, UInt32),
-    rm_count : Proc(IRMHelper*, UInt32, Win32cr::Foundation::HRESULT),
-    rm_info : Proc(IRMHelper*, Win32cr::System::DistributedTransactionCoordinator::Xa_switch_t*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IRMHelperVtable
+    getter query_interface : Proc(IRMHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRMHelper*, UInt32)
+    getter release : Proc(IRMHelper*, UInt32)
+    getter rm_count : Proc(IRMHelper*, UInt32, Win32cr::Foundation::HRESULT)
+    getter rm_info : Proc(IRMHelper*, Win32cr::System::DistributedTransactionCoordinator::Xa_switch_t*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @rm_count, @rm_info)
+    end
+  end
 
   @[Extern]
-  record IRMHelper, lpVtbl : IRMHelperVtable* do
+  struct IRMHelper
     GUID = LibC::GUID.new(0xe793f6d1_u32, 0xf53d_u16, 0x11cf_u16, StaticArray[0xa6_u8, 0xd_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IRMHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRMHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1751,17 +1895,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IXAObtainRMInfoVtable,
-    query_interface : Proc(IXAObtainRMInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXAObtainRMInfo*, UInt32),
-    release : Proc(IXAObtainRMInfo*, UInt32),
-    obtain_rm_info : Proc(IXAObtainRMInfo*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXAObtainRMInfoVtable
+    getter query_interface : Proc(IXAObtainRMInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXAObtainRMInfo*, UInt32)
+    getter release : Proc(IXAObtainRMInfo*, UInt32)
+    getter obtain_rm_info : Proc(IXAObtainRMInfo*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @obtain_rm_info)
+    end
+  end
 
   @[Extern]
-  record IXAObtainRMInfo, lpVtbl : IXAObtainRMInfoVtable* do
+  struct IXAObtainRMInfo
     GUID = LibC::GUID.new(0xe793f6d2_u32, 0xf53d_u16, 0x11cf_u16, StaticArray[0xa6_u8, 0xd_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IXAObtainRMInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXAObtainRMInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1778,17 +1926,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IResourceManagerFactoryVtable,
-    query_interface : Proc(IResourceManagerFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResourceManagerFactory*, UInt32),
-    release : Proc(IResourceManagerFactory*, UInt32),
-    create : Proc(IResourceManagerFactory*, LibC::GUID*, Win32cr::Foundation::PSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IResourceManagerFactoryVtable
+    getter query_interface : Proc(IResourceManagerFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResourceManagerFactory*, UInt32)
+    getter release : Proc(IResourceManagerFactory*, UInt32)
+    getter create : Proc(IResourceManagerFactory*, LibC::GUID*, Win32cr::Foundation::PSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create)
+    end
+  end
 
   @[Extern]
-  record IResourceManagerFactory, lpVtbl : IResourceManagerFactoryVtable* do
+  struct IResourceManagerFactory
     GUID = LibC::GUID.new(0x13741d20_u32, 0x87eb_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x81_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0x58_u8, 0x52_u8, 0x7e_u8])
+    getter lpVtbl : IResourceManagerFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResourceManagerFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1805,18 +1957,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IResourceManagerFactory2Vtable,
-    query_interface : Proc(IResourceManagerFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResourceManagerFactory2*, UInt32),
-    release : Proc(IResourceManagerFactory2*, UInt32),
-    create : Proc(IResourceManagerFactory2*, LibC::GUID*, Win32cr::Foundation::PSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_ex : Proc(IResourceManagerFactory2*, LibC::GUID*, Win32cr::Foundation::PSTR, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IResourceManagerFactory2Vtable
+    getter query_interface : Proc(IResourceManagerFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResourceManagerFactory2*, UInt32)
+    getter release : Proc(IResourceManagerFactory2*, UInt32)
+    getter create : Proc(IResourceManagerFactory2*, LibC::GUID*, Win32cr::Foundation::PSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ex : Proc(IResourceManagerFactory2*, LibC::GUID*, Win32cr::Foundation::PSTR, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @create_ex)
+    end
+  end
 
   @[Extern]
-  record IResourceManagerFactory2, lpVtbl : IResourceManagerFactory2Vtable* do
+  struct IResourceManagerFactory2
     GUID = LibC::GUID.new(0x6b369c21_u32, 0xfbd2_u16, 0x11d1_u16, StaticArray[0x8f_u8, 0x47_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe5_u8, 0x7d_u8])
+    getter lpVtbl : IResourceManagerFactory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResourceManagerFactory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1836,18 +1992,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IPrepareInfoVtable,
-    query_interface : Proc(IPrepareInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrepareInfo*, UInt32),
-    release : Proc(IPrepareInfo*, UInt32),
-    get_prepare_info_size : Proc(IPrepareInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_prepare_info : Proc(IPrepareInfo*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IPrepareInfoVtable
+    getter query_interface : Proc(IPrepareInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrepareInfo*, UInt32)
+    getter release : Proc(IPrepareInfo*, UInt32)
+    getter get_prepare_info_size : Proc(IPrepareInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_prepare_info : Proc(IPrepareInfo*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_prepare_info_size, @get_prepare_info)
+    end
+  end
 
   @[Extern]
-  record IPrepareInfo, lpVtbl : IPrepareInfoVtable* do
+  struct IPrepareInfo
     GUID = LibC::GUID.new(0x80c7bfd0_u32, 0x87ee_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x81_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0x58_u8, 0x52_u8, 0x7e_u8])
+    getter lpVtbl : IPrepareInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrepareInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1867,18 +2027,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IPrepareInfo2Vtable,
-    query_interface : Proc(IPrepareInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrepareInfo2*, UInt32),
-    release : Proc(IPrepareInfo2*, UInt32),
-    get_prepare_info_size : Proc(IPrepareInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_prepare_info : Proc(IPrepareInfo2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IPrepareInfo2Vtable
+    getter query_interface : Proc(IPrepareInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrepareInfo2*, UInt32)
+    getter release : Proc(IPrepareInfo2*, UInt32)
+    getter get_prepare_info_size : Proc(IPrepareInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_prepare_info : Proc(IPrepareInfo2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_prepare_info_size, @get_prepare_info)
+    end
+  end
 
   @[Extern]
-  record IPrepareInfo2, lpVtbl : IPrepareInfo2Vtable* do
+  struct IPrepareInfo2
     GUID = LibC::GUID.new(0x5fab2547_u32, 0x9779_u16, 0x11d1_u16, StaticArray[0xb8_u8, 0x86_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x61_u8, 0x8a_u8])
+    getter lpVtbl : IPrepareInfo2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrepareInfo2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1898,17 +2062,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IGetDispenserVtable,
-    query_interface : Proc(IGetDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetDispenser*, UInt32),
-    release : Proc(IGetDispenser*, UInt32),
-    get_dispenser : Proc(IGetDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGetDispenserVtable
+    getter query_interface : Proc(IGetDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetDispenser*, UInt32)
+    getter release : Proc(IGetDispenser*, UInt32)
+    getter get_dispenser : Proc(IGetDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dispenser)
+    end
+  end
 
   @[Extern]
-  record IGetDispenser, lpVtbl : IGetDispenserVtable* do
+  struct IGetDispenser
     GUID = LibC::GUID.new(0xc23cc370_u32, 0x87ef_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x81_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0x58_u8, 0x52_u8, 0x7e_u8])
+    getter lpVtbl : IGetDispenserVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetDispenser*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1925,17 +2093,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionVoterBallotAsync2Vtable,
-    query_interface : Proc(ITransactionVoterBallotAsync2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionVoterBallotAsync2*, UInt32),
-    release : Proc(ITransactionVoterBallotAsync2*, UInt32),
-    vote_request_done : Proc(ITransactionVoterBallotAsync2*, Win32cr::Foundation::HRESULT, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionVoterBallotAsync2Vtable
+    getter query_interface : Proc(ITransactionVoterBallotAsync2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionVoterBallotAsync2*, UInt32)
+    getter release : Proc(ITransactionVoterBallotAsync2*, UInt32)
+    getter vote_request_done : Proc(ITransactionVoterBallotAsync2*, Win32cr::Foundation::HRESULT, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @vote_request_done)
+    end
+  end
 
   @[Extern]
-  record ITransactionVoterBallotAsync2, lpVtbl : ITransactionVoterBallotAsync2Vtable* do
+  struct ITransactionVoterBallotAsync2
     GUID = LibC::GUID.new(0x5433376c_u32, 0x414d_u16, 0x11d3_u16, StaticArray[0xb2_u8, 0x6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xf3_u8, 0xef_u8])
+    getter lpVtbl : ITransactionVoterBallotAsync2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionVoterBallotAsync2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1952,21 +2124,25 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionVoterNotifyAsync2Vtable,
-    query_interface : Proc(ITransactionVoterNotifyAsync2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionVoterNotifyAsync2*, UInt32),
-    release : Proc(ITransactionVoterNotifyAsync2*, UInt32),
-    committed : Proc(ITransactionVoterNotifyAsync2*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    aborted : Proc(ITransactionVoterNotifyAsync2*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    heuristic_decision : Proc(ITransactionVoterNotifyAsync2*, UInt32, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    indoubt : Proc(ITransactionVoterNotifyAsync2*, Win32cr::Foundation::HRESULT),
-    vote_request : Proc(ITransactionVoterNotifyAsync2*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionVoterNotifyAsync2Vtable
+    getter query_interface : Proc(ITransactionVoterNotifyAsync2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionVoterNotifyAsync2*, UInt32)
+    getter release : Proc(ITransactionVoterNotifyAsync2*, UInt32)
+    getter committed : Proc(ITransactionVoterNotifyAsync2*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter aborted : Proc(ITransactionVoterNotifyAsync2*, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::BOOL, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter heuristic_decision : Proc(ITransactionVoterNotifyAsync2*, UInt32, Win32cr::System::DistributedTransactionCoordinator::BOID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter indoubt : Proc(ITransactionVoterNotifyAsync2*, Win32cr::Foundation::HRESULT)
+    getter vote_request : Proc(ITransactionVoterNotifyAsync2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @committed, @aborted, @heuristic_decision, @indoubt, @vote_request)
+    end
+  end
 
   @[Extern]
-  record ITransactionVoterNotifyAsync2, lpVtbl : ITransactionVoterNotifyAsync2Vtable* do
+  struct ITransactionVoterNotifyAsync2
     GUID = LibC::GUID.new(0x5433376b_u32, 0x414d_u16, 0x11d3_u16, StaticArray[0xb2_u8, 0x6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xf3_u8, 0xef_u8])
+    getter lpVtbl : ITransactionVoterNotifyAsync2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionVoterNotifyAsync2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1995,17 +2171,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionVoterFactory2Vtable,
-    query_interface : Proc(ITransactionVoterFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionVoterFactory2*, UInt32),
-    release : Proc(ITransactionVoterFactory2*, UInt32),
-    create : Proc(ITransactionVoterFactory2*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionVoterFactory2Vtable
+    getter query_interface : Proc(ITransactionVoterFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionVoterFactory2*, UInt32)
+    getter release : Proc(ITransactionVoterFactory2*, UInt32)
+    getter create : Proc(ITransactionVoterFactory2*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create)
+    end
+  end
 
   @[Extern]
-  record ITransactionVoterFactory2, lpVtbl : ITransactionVoterFactory2Vtable* do
+  struct ITransactionVoterFactory2
     GUID = LibC::GUID.new(0x5433376a_u32, 0x414d_u16, 0x11d3_u16, StaticArray[0xb2_u8, 0x6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xf3_u8, 0xef_u8])
+    getter lpVtbl : ITransactionVoterFactory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionVoterFactory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2022,21 +2202,25 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionPhase0EnlistmentAsyncVtable,
-    query_interface : Proc(ITransactionPhase0EnlistmentAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionPhase0EnlistmentAsync*, UInt32),
-    release : Proc(ITransactionPhase0EnlistmentAsync*, UInt32),
-    enable : Proc(ITransactionPhase0EnlistmentAsync*, Win32cr::Foundation::HRESULT),
-    wait_for_enlistment : Proc(ITransactionPhase0EnlistmentAsync*, Win32cr::Foundation::HRESULT),
-    phase0_done : Proc(ITransactionPhase0EnlistmentAsync*, Win32cr::Foundation::HRESULT),
-    unenlist : Proc(ITransactionPhase0EnlistmentAsync*, Win32cr::Foundation::HRESULT),
-    get_transaction : Proc(ITransactionPhase0EnlistmentAsync*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionPhase0EnlistmentAsyncVtable
+    getter query_interface : Proc(ITransactionPhase0EnlistmentAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionPhase0EnlistmentAsync*, UInt32)
+    getter release : Proc(ITransactionPhase0EnlistmentAsync*, UInt32)
+    getter enable : Proc(ITransactionPhase0EnlistmentAsync*, Win32cr::Foundation::HRESULT)
+    getter wait_for_enlistment : Proc(ITransactionPhase0EnlistmentAsync*, Win32cr::Foundation::HRESULT)
+    getter phase0_done : Proc(ITransactionPhase0EnlistmentAsync*, Win32cr::Foundation::HRESULT)
+    getter unenlist : Proc(ITransactionPhase0EnlistmentAsync*, Win32cr::Foundation::HRESULT)
+    getter get_transaction : Proc(ITransactionPhase0EnlistmentAsync*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable, @wait_for_enlistment, @phase0_done, @unenlist, @get_transaction)
+    end
+  end
 
   @[Extern]
-  record ITransactionPhase0EnlistmentAsync, lpVtbl : ITransactionPhase0EnlistmentAsyncVtable* do
+  struct ITransactionPhase0EnlistmentAsync
     GUID = LibC::GUID.new(0x82dc88e1_u32, 0xa954_u16, 0x11d1_u16, StaticArray[0x8f_u8, 0x88_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x95_u8, 0xe7_u8, 0xd5_u8])
+    getter lpVtbl : ITransactionPhase0EnlistmentAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionPhase0EnlistmentAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2065,18 +2249,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionPhase0NotifyAsyncVtable,
-    query_interface : Proc(ITransactionPhase0NotifyAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionPhase0NotifyAsync*, UInt32),
-    release : Proc(ITransactionPhase0NotifyAsync*, UInt32),
-    phase0_request : Proc(ITransactionPhase0NotifyAsync*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    enlist_completed : Proc(ITransactionPhase0NotifyAsync*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionPhase0NotifyAsyncVtable
+    getter query_interface : Proc(ITransactionPhase0NotifyAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionPhase0NotifyAsync*, UInt32)
+    getter release : Proc(ITransactionPhase0NotifyAsync*, UInt32)
+    getter phase0_request : Proc(ITransactionPhase0NotifyAsync*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter enlist_completed : Proc(ITransactionPhase0NotifyAsync*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @phase0_request, @enlist_completed)
+    end
+  end
 
   @[Extern]
-  record ITransactionPhase0NotifyAsync, lpVtbl : ITransactionPhase0NotifyAsyncVtable* do
+  struct ITransactionPhase0NotifyAsync
     GUID = LibC::GUID.new(0xef081809_u32, 0xc76_u16, 0x11d2_u16, StaticArray[0x87_u8, 0xa6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x99_u8, 0xf_u8, 0x34_u8])
+    getter lpVtbl : ITransactionPhase0NotifyAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionPhase0NotifyAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2096,17 +2284,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionPhase0FactoryVtable,
-    query_interface : Proc(ITransactionPhase0Factory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionPhase0Factory*, UInt32),
-    release : Proc(ITransactionPhase0Factory*, UInt32),
-    create : Proc(ITransactionPhase0Factory*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionPhase0FactoryVtable
+    getter query_interface : Proc(ITransactionPhase0Factory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionPhase0Factory*, UInt32)
+    getter release : Proc(ITransactionPhase0Factory*, UInt32)
+    getter create : Proc(ITransactionPhase0Factory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create)
+    end
+  end
 
   @[Extern]
-  record ITransactionPhase0Factory, lpVtbl : ITransactionPhase0FactoryVtable* do
+  struct ITransactionPhase0Factory
     GUID = LibC::GUID.new(0x82dc88e0_u32, 0xa954_u16, 0x11d1_u16, StaticArray[0x8f_u8, 0x88_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x95_u8, 0xe7_u8, 0xd5_u8])
+    getter lpVtbl : ITransactionPhase0FactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionPhase0Factory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2123,21 +2315,25 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionTransmitterVtable,
-    query_interface : Proc(ITransactionTransmitter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionTransmitter*, UInt32),
-    release : Proc(ITransactionTransmitter*, UInt32),
-    set : Proc(ITransactionTransmitter*, Void*, Win32cr::Foundation::HRESULT),
-    get_propagation_token_size : Proc(ITransactionTransmitter*, UInt32*, Win32cr::Foundation::HRESULT),
-    marshal_propagation_token : Proc(ITransactionTransmitter*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    unmarshal_return_token : Proc(ITransactionTransmitter*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ITransactionTransmitter*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionTransmitterVtable
+    getter query_interface : Proc(ITransactionTransmitter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionTransmitter*, UInt32)
+    getter release : Proc(ITransactionTransmitter*, UInt32)
+    getter set : Proc(ITransactionTransmitter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_propagation_token_size : Proc(ITransactionTransmitter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter marshal_propagation_token : Proc(ITransactionTransmitter*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unmarshal_return_token : Proc(ITransactionTransmitter*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ITransactionTransmitter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set, @get_propagation_token_size, @marshal_propagation_token, @unmarshal_return_token, @reset)
+    end
+  end
 
   @[Extern]
-  record ITransactionTransmitter, lpVtbl : ITransactionTransmitterVtable* do
+  struct ITransactionTransmitter
     GUID = LibC::GUID.new(0x59313e01_u32, 0xb36c_u16, 0x11cf_u16, StaticArray[0xa5_u8, 0x39_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x68_u8, 0x87_u8, 0xc3_u8])
+    getter lpVtbl : ITransactionTransmitterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionTransmitter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2166,17 +2362,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionTransmitterFactoryVtable,
-    query_interface : Proc(ITransactionTransmitterFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionTransmitterFactory*, UInt32),
-    release : Proc(ITransactionTransmitterFactory*, UInt32),
-    create : Proc(ITransactionTransmitterFactory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionTransmitterFactoryVtable
+    getter query_interface : Proc(ITransactionTransmitterFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionTransmitterFactory*, UInt32)
+    getter release : Proc(ITransactionTransmitterFactory*, UInt32)
+    getter create : Proc(ITransactionTransmitterFactory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create)
+    end
+  end
 
   @[Extern]
-  record ITransactionTransmitterFactory, lpVtbl : ITransactionTransmitterFactoryVtable* do
+  struct ITransactionTransmitterFactory
     GUID = LibC::GUID.new(0x59313e00_u32, 0xb36c_u16, 0x11cf_u16, StaticArray[0xa5_u8, 0x39_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x68_u8, 0x87_u8, 0xc3_u8])
+    getter lpVtbl : ITransactionTransmitterFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionTransmitterFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2193,20 +2393,24 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionReceiverVtable,
-    query_interface : Proc(ITransactionReceiver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionReceiver*, UInt32),
-    release : Proc(ITransactionReceiver*, UInt32),
-    unmarshal_propagation_token : Proc(ITransactionReceiver*, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT),
-    get_return_token_size : Proc(ITransactionReceiver*, UInt32*, Win32cr::Foundation::HRESULT),
-    marshal_return_token : Proc(ITransactionReceiver*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ITransactionReceiver*, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionReceiverVtable
+    getter query_interface : Proc(ITransactionReceiver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionReceiver*, UInt32)
+    getter release : Proc(ITransactionReceiver*, UInt32)
+    getter unmarshal_propagation_token : Proc(ITransactionReceiver*, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_return_token_size : Proc(ITransactionReceiver*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter marshal_return_token : Proc(ITransactionReceiver*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ITransactionReceiver*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @unmarshal_propagation_token, @get_return_token_size, @marshal_return_token, @reset)
+    end
+  end
 
   @[Extern]
-  record ITransactionReceiver, lpVtbl : ITransactionReceiverVtable* do
+  struct ITransactionReceiver
     GUID = LibC::GUID.new(0x59313e03_u32, 0xb36c_u16, 0x11cf_u16, StaticArray[0xa5_u8, 0x39_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x68_u8, 0x87_u8, 0xc3_u8])
+    getter lpVtbl : ITransactionReceiverVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionReceiver*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2232,17 +2436,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record ITransactionReceiverFactoryVtable,
-    query_interface : Proc(ITransactionReceiverFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransactionReceiverFactory*, UInt32),
-    release : Proc(ITransactionReceiverFactory*, UInt32),
-    create : Proc(ITransactionReceiverFactory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITransactionReceiverFactoryVtable
+    getter query_interface : Proc(ITransactionReceiverFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransactionReceiverFactory*, UInt32)
+    getter release : Proc(ITransactionReceiverFactory*, UInt32)
+    getter create : Proc(ITransactionReceiverFactory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create)
+    end
+  end
 
   @[Extern]
-  record ITransactionReceiverFactory, lpVtbl : ITransactionReceiverFactoryVtable* do
+  struct ITransactionReceiverFactory
     GUID = LibC::GUID.new(0x59313e02_u32, 0xb36c_u16, 0x11cf_u16, StaticArray[0xa5_u8, 0x39_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x68_u8, 0x87_u8, 0xc3_u8])
+    getter lpVtbl : ITransactionReceiverFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransactionReceiverFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2259,18 +2467,22 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuConfigureVtable,
-    query_interface : Proc(IDtcLuConfigure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuConfigure*, UInt32),
-    release : Proc(IDtcLuConfigure*, UInt32),
-    add : Proc(IDtcLuConfigure*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IDtcLuConfigure*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuConfigureVtable
+    getter query_interface : Proc(IDtcLuConfigure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuConfigure*, UInt32)
+    getter release : Proc(IDtcLuConfigure*, UInt32)
+    getter add : Proc(IDtcLuConfigure*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IDtcLuConfigure*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @delete)
+    end
+  end
 
   @[Extern]
-  record IDtcLuConfigure, lpVtbl : IDtcLuConfigureVtable* do
+  struct IDtcLuConfigure
     GUID = LibC::GUID.new(0x4131e760_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuConfigureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuConfigure*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2290,16 +2502,20 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRecoveryVtable,
-    query_interface : Proc(IDtcLuRecovery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRecovery*, UInt32),
-    release : Proc(IDtcLuRecovery*, UInt32)
-
+  struct IDtcLuRecoveryVtable
+    getter query_interface : Proc(IDtcLuRecovery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRecovery*, UInt32)
+    getter release : Proc(IDtcLuRecovery*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRecovery, lpVtbl : IDtcLuRecoveryVtable* do
+  struct IDtcLuRecovery
     GUID = LibC::GUID.new(0xac2b8ad2_u32, 0xd6f0_u16, 0x11d0_u16, StaticArray[0xb3_u8, 0x86_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x8_u8, 0x33_u8, 0x65_u8])
+    getter lpVtbl : IDtcLuRecoveryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRecovery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2313,17 +2529,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRecoveryFactoryVtable,
-    query_interface : Proc(IDtcLuRecoveryFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRecoveryFactory*, UInt32),
-    release : Proc(IDtcLuRecoveryFactory*, UInt32),
-    create : Proc(IDtcLuRecoveryFactory*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuRecoveryFactoryVtable
+    getter query_interface : Proc(IDtcLuRecoveryFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRecoveryFactory*, UInt32)
+    getter release : Proc(IDtcLuRecoveryFactory*, UInt32)
+    getter create : Proc(IDtcLuRecoveryFactory*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRecoveryFactory, lpVtbl : IDtcLuRecoveryFactoryVtable* do
+  struct IDtcLuRecoveryFactory
     GUID = LibC::GUID.new(0x4131e762_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuRecoveryFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRecoveryFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2340,29 +2560,33 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRecoveryInitiatedByDtcTransWorkVtable,
-    query_interface : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt32),
-    release : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt32),
-    get_log_name_sizes : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_our_xln : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLN*, UInt8*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    handle_confirmation_from_our_xln : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNCONFIRMATION, Win32cr::Foundation::HRESULT),
-    handle_their_xln_response : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLN, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNCONFIRMATION*, Win32cr::Foundation::HRESULT),
-    handle_error_from_our_xln : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNERROR, Win32cr::Foundation::HRESULT),
-    check_for_compare_states : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_our_trans_id_size : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_our_compare_states : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt8*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATE*, Win32cr::Foundation::HRESULT),
-    handle_their_compare_states_response : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATE, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESCONFIRMATION*, Win32cr::Foundation::HRESULT),
-    handle_error_from_our_compare_states : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESERROR, Win32cr::Foundation::HRESULT),
-    conversation_lost : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::Foundation::HRESULT),
-    get_recovery_seq_num : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Int32*, Win32cr::Foundation::HRESULT),
-    obsolete_recovery_seq_num : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuRecoveryInitiatedByDtcTransWorkVtable
+    getter query_interface : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt32)
+    getter release : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt32)
+    getter get_log_name_sizes : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_our_xln : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLN*, UInt8*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter handle_confirmation_from_our_xln : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNCONFIRMATION, Win32cr::Foundation::HRESULT)
+    getter handle_their_xln_response : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLN, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNCONFIRMATION*, Win32cr::Foundation::HRESULT)
+    getter handle_error_from_our_xln : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNERROR, Win32cr::Foundation::HRESULT)
+    getter check_for_compare_states : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_our_trans_id_size : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_our_compare_states : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, UInt8*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATE*, Win32cr::Foundation::HRESULT)
+    getter handle_their_compare_states_response : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATE, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESCONFIRMATION*, Win32cr::Foundation::HRESULT)
+    getter handle_error_from_our_compare_states : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESERROR, Win32cr::Foundation::HRESULT)
+    getter conversation_lost : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Win32cr::Foundation::HRESULT)
+    getter get_recovery_seq_num : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter obsolete_recovery_seq_num : Proc(IDtcLuRecoveryInitiatedByDtcTransWork*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_log_name_sizes, @get_our_xln, @handle_confirmation_from_our_xln, @handle_their_xln_response, @handle_error_from_our_xln, @check_for_compare_states, @get_our_trans_id_size, @get_our_compare_states, @handle_their_compare_states_response, @handle_error_from_our_compare_states, @conversation_lost, @get_recovery_seq_num, @obsolete_recovery_seq_num)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRecoveryInitiatedByDtcTransWork, lpVtbl : IDtcLuRecoveryInitiatedByDtcTransWorkVtable* do
+  struct IDtcLuRecoveryInitiatedByDtcTransWork
     GUID = LibC::GUID.new(0x4131e765_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuRecoveryInitiatedByDtcTransWorkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRecoveryInitiatedByDtcTransWork*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2415,17 +2639,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRecoveryInitiatedByDtcStatusWorkVtable,
-    query_interface : Proc(IDtcLuRecoveryInitiatedByDtcStatusWork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRecoveryInitiatedByDtcStatusWork*, UInt32),
-    release : Proc(IDtcLuRecoveryInitiatedByDtcStatusWork*, UInt32),
-    handle_check_lu_status : Proc(IDtcLuRecoveryInitiatedByDtcStatusWork*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuRecoveryInitiatedByDtcStatusWorkVtable
+    getter query_interface : Proc(IDtcLuRecoveryInitiatedByDtcStatusWork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRecoveryInitiatedByDtcStatusWork*, UInt32)
+    getter release : Proc(IDtcLuRecoveryInitiatedByDtcStatusWork*, UInt32)
+    getter handle_check_lu_status : Proc(IDtcLuRecoveryInitiatedByDtcStatusWork*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_check_lu_status)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRecoveryInitiatedByDtcStatusWork, lpVtbl : IDtcLuRecoveryInitiatedByDtcStatusWorkVtable* do
+  struct IDtcLuRecoveryInitiatedByDtcStatusWork
     GUID = LibC::GUID.new(0x4131e766_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuRecoveryInitiatedByDtcStatusWorkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRecoveryInitiatedByDtcStatusWork*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2442,17 +2670,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRecoveryInitiatedByDtcVtable,
-    query_interface : Proc(IDtcLuRecoveryInitiatedByDtc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRecoveryInitiatedByDtc*, UInt32),
-    release : Proc(IDtcLuRecoveryInitiatedByDtc*, UInt32),
-    get_work : Proc(IDtcLuRecoveryInitiatedByDtc*, Win32cr::System::DistributedTransactionCoordinator::DTCINITIATEDRECOVERYWORK*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuRecoveryInitiatedByDtcVtable
+    getter query_interface : Proc(IDtcLuRecoveryInitiatedByDtc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRecoveryInitiatedByDtc*, UInt32)
+    getter release : Proc(IDtcLuRecoveryInitiatedByDtc*, UInt32)
+    getter get_work : Proc(IDtcLuRecoveryInitiatedByDtc*, Win32cr::System::DistributedTransactionCoordinator::DTCINITIATEDRECOVERYWORK*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_work)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRecoveryInitiatedByDtc, lpVtbl : IDtcLuRecoveryInitiatedByDtcVtable* do
+  struct IDtcLuRecoveryInitiatedByDtc
     GUID = LibC::GUID.new(0x4131e764_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuRecoveryInitiatedByDtcVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRecoveryInitiatedByDtc*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2469,24 +2701,28 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRecoveryInitiatedByLuWorkVtable,
-    query_interface : Proc(IDtcLuRecoveryInitiatedByLuWork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRecoveryInitiatedByLuWork*, UInt32),
-    release : Proc(IDtcLuRecoveryInitiatedByLuWork*, UInt32),
-    handle_their_xln : Proc(IDtcLuRecoveryInitiatedByLuWork*, Int32, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLN, UInt8*, UInt32, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNRESPONSE*, Win32cr::Foundation::HRESULT),
-    get_our_log_name_size : Proc(IDtcLuRecoveryInitiatedByLuWork*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_our_xln : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLN*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    handle_confirmation_of_our_xln : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNCONFIRMATION, Win32cr::Foundation::HRESULT),
-    handle_their_compare_states : Proc(IDtcLuRecoveryInitiatedByLuWork*, UInt8*, UInt32, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATE, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESRESPONSE*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATE*, Win32cr::Foundation::HRESULT),
-    handle_confirmation_of_our_compare_states : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESCONFIRMATION, Win32cr::Foundation::HRESULT),
-    handle_error_from_our_compare_states : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESERROR, Win32cr::Foundation::HRESULT),
-    conversation_lost : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuRecoveryInitiatedByLuWorkVtable
+    getter query_interface : Proc(IDtcLuRecoveryInitiatedByLuWork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRecoveryInitiatedByLuWork*, UInt32)
+    getter release : Proc(IDtcLuRecoveryInitiatedByLuWork*, UInt32)
+    getter handle_their_xln : Proc(IDtcLuRecoveryInitiatedByLuWork*, Int32, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLN, UInt8*, UInt32, UInt8*, UInt32, UInt32, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNRESPONSE*, Win32cr::Foundation::HRESULT)
+    getter get_our_log_name_size : Proc(IDtcLuRecoveryInitiatedByLuWork*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_our_xln : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLN*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter handle_confirmation_of_our_xln : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUXLNCONFIRMATION, Win32cr::Foundation::HRESULT)
+    getter handle_their_compare_states : Proc(IDtcLuRecoveryInitiatedByLuWork*, UInt8*, UInt32, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATE, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESRESPONSE*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATE*, Win32cr::Foundation::HRESULT)
+    getter handle_confirmation_of_our_compare_states : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESCONFIRMATION, Win32cr::Foundation::HRESULT)
+    getter handle_error_from_our_compare_states : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::System::DistributedTransactionCoordinator::DTCLUCOMPARESTATESERROR, Win32cr::Foundation::HRESULT)
+    getter conversation_lost : Proc(IDtcLuRecoveryInitiatedByLuWork*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_their_xln, @get_our_log_name_size, @get_our_xln, @handle_confirmation_of_our_xln, @handle_their_compare_states, @handle_confirmation_of_our_compare_states, @handle_error_from_our_compare_states, @conversation_lost)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRecoveryInitiatedByLuWork, lpVtbl : IDtcLuRecoveryInitiatedByLuWorkVtable* do
+  struct IDtcLuRecoveryInitiatedByLuWork
     GUID = LibC::GUID.new(0xac2b8ad1_u32, 0xd6f0_u16, 0x11d0_u16, StaticArray[0xb3_u8, 0x86_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x8_u8, 0x33_u8, 0x65_u8])
+    getter lpVtbl : IDtcLuRecoveryInitiatedByLuWorkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRecoveryInitiatedByLuWork*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2524,17 +2760,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRecoveryInitiatedByLuVtable,
-    query_interface : Proc(IDtcLuRecoveryInitiatedByLu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRecoveryInitiatedByLu*, UInt32),
-    release : Proc(IDtcLuRecoveryInitiatedByLu*, UInt32),
-    get_object_to_handle_work_from_lu : Proc(IDtcLuRecoveryInitiatedByLu*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuRecoveryInitiatedByLuVtable
+    getter query_interface : Proc(IDtcLuRecoveryInitiatedByLu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRecoveryInitiatedByLu*, UInt32)
+    getter release : Proc(IDtcLuRecoveryInitiatedByLu*, UInt32)
+    getter get_object_to_handle_work_from_lu : Proc(IDtcLuRecoveryInitiatedByLu*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_object_to_handle_work_from_lu)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRecoveryInitiatedByLu, lpVtbl : IDtcLuRecoveryInitiatedByLuVtable* do
+  struct IDtcLuRecoveryInitiatedByLu
     GUID = LibC::GUID.new(0x4131e768_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuRecoveryInitiatedByLuVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRecoveryInitiatedByLu*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2551,22 +2791,26 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRmEnlistmentVtable,
-    query_interface : Proc(IDtcLuRmEnlistment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRmEnlistment*, UInt32),
-    release : Proc(IDtcLuRmEnlistment*, UInt32),
-    unplug : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    backed_out : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT),
-    back_out : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT),
-    committed : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT),
-    forget : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT),
-    request_commit : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuRmEnlistmentVtable
+    getter query_interface : Proc(IDtcLuRmEnlistment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRmEnlistment*, UInt32)
+    getter release : Proc(IDtcLuRmEnlistment*, UInt32)
+    getter unplug : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter backed_out : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT)
+    getter back_out : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT)
+    getter committed : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT)
+    getter forget : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT)
+    getter request_commit : Proc(IDtcLuRmEnlistment*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @unplug, @backed_out, @back_out, @committed, @forget, @request_commit)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRmEnlistment, lpVtbl : IDtcLuRmEnlistmentVtable* do
+  struct IDtcLuRmEnlistment
     GUID = LibC::GUID.new(0x4131e769_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuRmEnlistmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRmEnlistment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2598,25 +2842,29 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRmEnlistmentSinkVtable,
-    query_interface : Proc(IDtcLuRmEnlistmentSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRmEnlistmentSink*, UInt32),
-    release : Proc(IDtcLuRmEnlistmentSink*, UInt32),
-    ack_unplug : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT),
-    tm_down : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT),
-    session_lost : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT),
-    backed_out : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT),
-    back_out : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT),
-    committed : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT),
-    forget : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT),
-    prepare : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT),
-    request_commit : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuRmEnlistmentSinkVtable
+    getter query_interface : Proc(IDtcLuRmEnlistmentSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRmEnlistmentSink*, UInt32)
+    getter release : Proc(IDtcLuRmEnlistmentSink*, UInt32)
+    getter ack_unplug : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
+    getter tm_down : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
+    getter session_lost : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
+    getter backed_out : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
+    getter back_out : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
+    getter committed : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
+    getter forget : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
+    getter prepare : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
+    getter request_commit : Proc(IDtcLuRmEnlistmentSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ack_unplug, @tm_down, @session_lost, @backed_out, @back_out, @committed, @forget, @prepare, @request_commit)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRmEnlistmentSink, lpVtbl : IDtcLuRmEnlistmentSinkVtable* do
+  struct IDtcLuRmEnlistmentSink
     GUID = LibC::GUID.new(0x4131e770_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuRmEnlistmentSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRmEnlistmentSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2657,17 +2905,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuRmEnlistmentFactoryVtable,
-    query_interface : Proc(IDtcLuRmEnlistmentFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuRmEnlistmentFactory*, UInt32),
-    release : Proc(IDtcLuRmEnlistmentFactory*, UInt32),
-    create : Proc(IDtcLuRmEnlistmentFactory*, UInt8*, UInt32, Void*, UInt8*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuRmEnlistmentFactoryVtable
+    getter query_interface : Proc(IDtcLuRmEnlistmentFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuRmEnlistmentFactory*, UInt32)
+    getter release : Proc(IDtcLuRmEnlistmentFactory*, UInt32)
+    getter create : Proc(IDtcLuRmEnlistmentFactory*, UInt8*, UInt32, Void*, UInt8*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create)
+    end
+  end
 
   @[Extern]
-  record IDtcLuRmEnlistmentFactory, lpVtbl : IDtcLuRmEnlistmentFactoryVtable* do
+  struct IDtcLuRmEnlistmentFactory
     GUID = LibC::GUID.new(0x4131e771_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuRmEnlistmentFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuRmEnlistmentFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2684,23 +2936,27 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuSubordinateDtcVtable,
-    query_interface : Proc(IDtcLuSubordinateDtc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuSubordinateDtc*, UInt32),
-    release : Proc(IDtcLuSubordinateDtc*, UInt32),
-    unplug : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    backed_out : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT),
-    back_out : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT),
-    committed : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT),
-    forget : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT),
-    prepare : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT),
-    request_commit : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuSubordinateDtcVtable
+    getter query_interface : Proc(IDtcLuSubordinateDtc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuSubordinateDtc*, UInt32)
+    getter release : Proc(IDtcLuSubordinateDtc*, UInt32)
+    getter unplug : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter backed_out : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT)
+    getter back_out : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT)
+    getter committed : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT)
+    getter forget : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT)
+    getter prepare : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT)
+    getter request_commit : Proc(IDtcLuSubordinateDtc*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @unplug, @backed_out, @back_out, @committed, @forget, @prepare, @request_commit)
+    end
+  end
 
   @[Extern]
-  record IDtcLuSubordinateDtc, lpVtbl : IDtcLuSubordinateDtcVtable* do
+  struct IDtcLuSubordinateDtc
     GUID = LibC::GUID.new(0x4131e773_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuSubordinateDtcVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuSubordinateDtc*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2735,24 +2991,28 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuSubordinateDtcSinkVtable,
-    query_interface : Proc(IDtcLuSubordinateDtcSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuSubordinateDtcSink*, UInt32),
-    release : Proc(IDtcLuSubordinateDtcSink*, UInt32),
-    ack_unplug : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT),
-    tm_down : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT),
-    session_lost : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT),
-    backed_out : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT),
-    back_out : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT),
-    committed : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT),
-    forget : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT),
-    request_commit : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuSubordinateDtcSinkVtable
+    getter query_interface : Proc(IDtcLuSubordinateDtcSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuSubordinateDtcSink*, UInt32)
+    getter release : Proc(IDtcLuSubordinateDtcSink*, UInt32)
+    getter ack_unplug : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT)
+    getter tm_down : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT)
+    getter session_lost : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT)
+    getter backed_out : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT)
+    getter back_out : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT)
+    getter committed : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT)
+    getter forget : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT)
+    getter request_commit : Proc(IDtcLuSubordinateDtcSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ack_unplug, @tm_down, @session_lost, @backed_out, @back_out, @committed, @forget, @request_commit)
+    end
+  end
 
   @[Extern]
-  record IDtcLuSubordinateDtcSink, lpVtbl : IDtcLuSubordinateDtcSinkVtable* do
+  struct IDtcLuSubordinateDtcSink
     GUID = LibC::GUID.new(0x4131e774_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuSubordinateDtcSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuSubordinateDtcSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2790,17 +3050,21 @@ module Win32cr::System::DistributedTransactionCoordinator
   end
 
   @[Extern]
-
-  record IDtcLuSubordinateDtcFactoryVtable,
-    query_interface : Proc(IDtcLuSubordinateDtcFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDtcLuSubordinateDtcFactory*, UInt32),
-    release : Proc(IDtcLuSubordinateDtcFactory*, UInt32),
-    create : Proc(IDtcLuSubordinateDtcFactory*, UInt8*, UInt32, Void*, Int32, UInt32, Void*, Void**, UInt8*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDtcLuSubordinateDtcFactoryVtable
+    getter query_interface : Proc(IDtcLuSubordinateDtcFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDtcLuSubordinateDtcFactory*, UInt32)
+    getter release : Proc(IDtcLuSubordinateDtcFactory*, UInt32)
+    getter create : Proc(IDtcLuSubordinateDtcFactory*, UInt8*, UInt32, Void*, Int32, UInt32, Void*, Void**, UInt8*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create)
+    end
+  end
 
   @[Extern]
-  record IDtcLuSubordinateDtcFactory, lpVtbl : IDtcLuSubordinateDtcFactoryVtable* do
+  struct IDtcLuSubordinateDtcFactory
     GUID = LibC::GUID.new(0x4131e775_u32, 0x1aea_u16, 0x11d0_u16, StaticArray[0x94_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x41_u8, 0x6e_u8])
+    getter lpVtbl : IDtcLuSubordinateDtcFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDtcLuSubordinateDtcFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -1477,20 +1477,24 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IWpdSerializerVtable,
-    query_interface : Proc(IWpdSerializer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWpdSerializer*, UInt32),
-    release : Proc(IWpdSerializer*, UInt32),
-    get_i_portable_device_values_from_buffer : Proc(IWpdSerializer*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    write_i_portable_device_values_to_buffer : Proc(IWpdSerializer*, UInt32, Void*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_buffer_from_i_portable_device_values : Proc(IWpdSerializer*, Void*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serialized_size : Proc(IWpdSerializer*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWpdSerializerVtable
+    getter query_interface : Proc(IWpdSerializer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWpdSerializer*, UInt32)
+    getter release : Proc(IWpdSerializer*, UInt32)
+    getter get_i_portable_device_values_from_buffer : Proc(IWpdSerializer*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter write_i_portable_device_values_to_buffer : Proc(IWpdSerializer*, UInt32, Void*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_buffer_from_i_portable_device_values : Proc(IWpdSerializer*, Void*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serialized_size : Proc(IWpdSerializer*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_i_portable_device_values_from_buffer, @write_i_portable_device_values_to_buffer, @get_buffer_from_i_portable_device_values, @get_serialized_size)
+    end
+  end
 
   @[Extern]
-  record IWpdSerializer, lpVtbl : IWpdSerializerVtable* do
+  struct IWpdSerializer
     GUID = LibC::GUID.new(0xb32f4002_u32, 0xbb27_u16, 0x45ff_u16, StaticArray[0xaf_u8, 0x4f_u8, 0x6_u8, 0x63_u8, 0x1c_u8, 0x1e_u8, 0x8d_u8, 0xad_u8])
+    getter lpVtbl : IWpdSerializerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWpdSerializer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1516,56 +1520,60 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceValuesVtable,
-    query_interface : Proc(IPortableDeviceValues*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceValues*, UInt32),
-    release : Proc(IPortableDeviceValues*, UInt32),
-    get_count : Proc(IPortableDeviceValues*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IPortableDeviceValues*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_string_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_string_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_unsigned_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt32, Win32cr::Foundation::HRESULT),
-    get_unsigned_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_signed_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Int32, Win32cr::Foundation::HRESULT),
-    get_signed_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Int32*, Win32cr::Foundation::HRESULT),
-    set_unsigned_large_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt64, Win32cr::Foundation::HRESULT),
-    get_unsigned_large_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_signed_large_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Int64, Win32cr::Foundation::HRESULT),
-    get_signed_large_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Int64*, Win32cr::Foundation::HRESULT),
-    set_float_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Float32, Win32cr::Foundation::HRESULT),
-    get_float_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Float32*, Win32cr::Foundation::HRESULT),
-    set_error_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    get_error_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    set_key_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_key_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    set_bool_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_bool_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_i_unknown_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT),
-    get_i_unknown_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    set_guid_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_guid_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_buffer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_buffer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_i_portable_device_values_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT),
-    get_i_portable_device_values_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    set_i_portable_device_prop_variant_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT),
-    get_i_portable_device_prop_variant_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    set_i_portable_device_key_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT),
-    get_i_portable_device_key_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    set_i_portable_device_values_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT),
-    get_i_portable_device_values_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    remove_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    copy_values_from_property_store : Proc(IPortableDeviceValues*, Void*, Win32cr::Foundation::HRESULT),
-    copy_values_to_property_store : Proc(IPortableDeviceValues*, Void*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IPortableDeviceValues*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceValuesVtable
+    getter query_interface : Proc(IPortableDeviceValues*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceValues*, UInt32)
+    getter release : Proc(IPortableDeviceValues*, UInt32)
+    getter get_count : Proc(IPortableDeviceValues*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IPortableDeviceValues*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_string_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_string_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_unsigned_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_unsigned_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_signed_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_signed_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_unsigned_large_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_unsigned_large_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_signed_large_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_signed_large_integer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_float_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_float_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_error_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter get_error_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter set_key_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_key_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter set_bool_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_bool_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_i_unknown_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_i_unknown_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_guid_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_guid_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_buffer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_buffer_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_i_portable_device_values_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_i_portable_device_values_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_i_portable_device_prop_variant_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_i_portable_device_prop_variant_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_i_portable_device_key_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_i_portable_device_key_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_i_portable_device_values_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_i_portable_device_values_collection_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_value : Proc(IPortableDeviceValues*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter copy_values_from_property_store : Proc(IPortableDeviceValues*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_values_to_property_store : Proc(IPortableDeviceValues*, Void*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IPortableDeviceValues*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @set_value, @get_value, @set_string_value, @get_string_value, @set_unsigned_integer_value, @get_unsigned_integer_value, @set_signed_integer_value, @get_signed_integer_value, @set_unsigned_large_integer_value, @get_unsigned_large_integer_value, @set_signed_large_integer_value, @get_signed_large_integer_value, @set_float_value, @get_float_value, @set_error_value, @get_error_value, @set_key_value, @get_key_value, @set_bool_value, @get_bool_value, @set_i_unknown_value, @get_i_unknown_value, @set_guid_value, @get_guid_value, @set_buffer_value, @get_buffer_value, @set_i_portable_device_values_value, @get_i_portable_device_values_value, @set_i_portable_device_prop_variant_collection_value, @get_i_portable_device_prop_variant_collection_value, @set_i_portable_device_key_collection_value, @get_i_portable_device_key_collection_value, @set_i_portable_device_values_collection_value, @get_i_portable_device_values_collection_value, @remove_value, @copy_values_from_property_store, @copy_values_to_property_store, @clear)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceValues, lpVtbl : IPortableDeviceValuesVtable* do
+  struct IPortableDeviceValues
     GUID = LibC::GUID.new(0x6848f6f2_u32, 0x3155_u16, 0x4f86_u16, StaticArray[0xb6_u8, 0xf5_u8, 0x26_u8, 0x3e_u8, 0xee_u8, 0xab_u8, 0x31_u8, 0x43_u8])
+    getter lpVtbl : IPortableDeviceValuesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceValues*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1699,21 +1707,25 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceKeyCollectionVtable,
-    query_interface : Proc(IPortableDeviceKeyCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceKeyCollection*, UInt32),
-    release : Proc(IPortableDeviceKeyCollection*, UInt32),
-    get_count : Proc(IPortableDeviceKeyCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IPortableDeviceKeyCollection*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    add : Proc(IPortableDeviceKeyCollection*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IPortableDeviceKeyCollection*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IPortableDeviceKeyCollection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceKeyCollectionVtable
+    getter query_interface : Proc(IPortableDeviceKeyCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceKeyCollection*, UInt32)
+    getter release : Proc(IPortableDeviceKeyCollection*, UInt32)
+    getter get_count : Proc(IPortableDeviceKeyCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IPortableDeviceKeyCollection*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IPortableDeviceKeyCollection*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IPortableDeviceKeyCollection*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IPortableDeviceKeyCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @add, @clear, @remove_at)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceKeyCollection, lpVtbl : IPortableDeviceKeyCollectionVtable* do
+  struct IPortableDeviceKeyCollection
     GUID = LibC::GUID.new(0xdada2357_u32, 0xe0ad_u16, 0x492e_u16, StaticArray[0x98_u8, 0xdb_u8, 0xdd_u8, 0x61_u8, 0xc5_u8, 0x3b_u8, 0xa3_u8, 0x53_u8])
+    getter lpVtbl : IPortableDeviceKeyCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceKeyCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1742,23 +1754,27 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDevicePropVariantCollectionVtable,
-    query_interface : Proc(IPortableDevicePropVariantCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDevicePropVariantCollection*, UInt32),
-    release : Proc(IPortableDevicePropVariantCollection*, UInt32),
-    get_count : Proc(IPortableDevicePropVariantCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IPortableDevicePropVariantCollection*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    add : Proc(IPortableDevicePropVariantCollection*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IPortableDevicePropVariantCollection*, UInt16*, Win32cr::Foundation::HRESULT),
-    change_type : Proc(IPortableDevicePropVariantCollection*, UInt16, Win32cr::Foundation::HRESULT),
-    clear : Proc(IPortableDevicePropVariantCollection*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IPortableDevicePropVariantCollection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDevicePropVariantCollectionVtable
+    getter query_interface : Proc(IPortableDevicePropVariantCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDevicePropVariantCollection*, UInt32)
+    getter release : Proc(IPortableDevicePropVariantCollection*, UInt32)
+    getter get_count : Proc(IPortableDevicePropVariantCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IPortableDevicePropVariantCollection*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IPortableDevicePropVariantCollection*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IPortableDevicePropVariantCollection*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter change_type : Proc(IPortableDevicePropVariantCollection*, UInt16, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IPortableDevicePropVariantCollection*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IPortableDevicePropVariantCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @add, @get_type, @change_type, @clear, @remove_at)
+    end
+  end
 
   @[Extern]
-  record IPortableDevicePropVariantCollection, lpVtbl : IPortableDevicePropVariantCollectionVtable* do
+  struct IPortableDevicePropVariantCollection
     GUID = LibC::GUID.new(0x89b2e422_u32, 0x4f1b_u16, 0x4316_u16, StaticArray[0xbc_u8, 0xef_u8, 0xa4_u8, 0x4a_u8, 0xfe_u8, 0xa8_u8, 0x3e_u8, 0xb3_u8])
+    getter lpVtbl : IPortableDevicePropVariantCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDevicePropVariantCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1793,21 +1809,25 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceValuesCollectionVtable,
-    query_interface : Proc(IPortableDeviceValuesCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceValuesCollection*, UInt32),
-    release : Proc(IPortableDeviceValuesCollection*, UInt32),
-    get_count : Proc(IPortableDeviceValuesCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IPortableDeviceValuesCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IPortableDeviceValuesCollection*, Void*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IPortableDeviceValuesCollection*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IPortableDeviceValuesCollection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceValuesCollectionVtable
+    getter query_interface : Proc(IPortableDeviceValuesCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceValuesCollection*, UInt32)
+    getter release : Proc(IPortableDeviceValuesCollection*, UInt32)
+    getter get_count : Proc(IPortableDeviceValuesCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IPortableDeviceValuesCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IPortableDeviceValuesCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IPortableDeviceValuesCollection*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IPortableDeviceValuesCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @add, @clear, @remove_at)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceValuesCollection, lpVtbl : IPortableDeviceValuesCollectionVtable* do
+  struct IPortableDeviceValuesCollection
     GUID = LibC::GUID.new(0x6e3f2d79_u32, 0x4e07_u16, 0x48c4_u16, StaticArray[0x82_u8, 0x8_u8, 0xd8_u8, 0xc2_u8, 0xe5_u8, 0xaf_u8, 0x4a_u8, 0x99_u8])
+    getter lpVtbl : IPortableDeviceValuesCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceValuesCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1836,23 +1856,27 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceManagerVtable,
-    query_interface : Proc(IPortableDeviceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceManager*, UInt32),
-    release : Proc(IPortableDeviceManager*, UInt32),
-    get_devices : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    refresh_device_list : Proc(IPortableDeviceManager*, Win32cr::Foundation::HRESULT),
-    get_device_friendly_name : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_description : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_manufacturer : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_property : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_private_devices : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceManagerVtable
+    getter query_interface : Proc(IPortableDeviceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceManager*, UInt32)
+    getter release : Proc(IPortableDeviceManager*, UInt32)
+    getter get_devices : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter refresh_device_list : Proc(IPortableDeviceManager*, Win32cr::Foundation::HRESULT)
+    getter get_device_friendly_name : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_description : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_manufacturer : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_property : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_private_devices : Proc(IPortableDeviceManager*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_devices, @refresh_device_list, @get_device_friendly_name, @get_device_description, @get_device_manufacturer, @get_device_property, @get_private_devices)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceManager, lpVtbl : IPortableDeviceManagerVtable* do
+  struct IPortableDeviceManager
     GUID = LibC::GUID.new(0xa1567595_u32, 0x4c2f_u16, 0x4574_u16, StaticArray[0xa6_u8, 0xfa_u8, 0xec_u8, 0xef_u8, 0x91_u8, 0x7b_u8, 0x9a_u8, 0x40_u8])
+    getter lpVtbl : IPortableDeviceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1887,25 +1911,29 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceVtable,
-    query_interface : Proc(IPortableDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDevice*, UInt32),
-    release : Proc(IPortableDevice*, UInt32),
-    open : Proc(IPortableDevice*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    send_command : Proc(IPortableDevice*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    content : Proc(IPortableDevice*, Void**, Win32cr::Foundation::HRESULT),
-    capabilities : Proc(IPortableDevice*, Void**, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDevice*, Win32cr::Foundation::HRESULT),
-    close : Proc(IPortableDevice*, Win32cr::Foundation::HRESULT),
-    advise : Proc(IPortableDevice*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IPortableDevice*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_pn_p_device_id : Proc(IPortableDevice*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceVtable
+    getter query_interface : Proc(IPortableDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDevice*, UInt32)
+    getter release : Proc(IPortableDevice*, UInt32)
+    getter open : Proc(IPortableDevice*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter send_command : Proc(IPortableDevice*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter content : Proc(IPortableDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter capabilities : Proc(IPortableDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDevice*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IPortableDevice*, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(IPortableDevice*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IPortableDevice*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_pn_p_device_id : Proc(IPortableDevice*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @send_command, @content, @capabilities, @cancel, @close, @advise, @unadvise, @get_pn_p_device_id)
+    end
+  end
 
   @[Extern]
-  record IPortableDevice, lpVtbl : IPortableDeviceVtable* do
+  struct IPortableDevice
     GUID = LibC::GUID.new(0x625e2df8_u32, 0x6392_u16, 0x4cf0_u16, StaticArray[0x9a_u8, 0xd1_u8, 0x3c_u8, 0xfa_u8, 0x5f_u8, 0x17_u8, 0x77_u8, 0x5c_u8])
+    getter lpVtbl : IPortableDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1946,26 +1974,30 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceContentVtable,
-    query_interface : Proc(IPortableDeviceContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceContent*, UInt32),
-    release : Proc(IPortableDeviceContent*, UInt32),
-    enum_objects : Proc(IPortableDeviceContent*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    properties : Proc(IPortableDeviceContent*, Void**, Win32cr::Foundation::HRESULT),
-    transfer : Proc(IPortableDeviceContent*, Void**, Win32cr::Foundation::HRESULT),
-    create_object_with_properties_only : Proc(IPortableDeviceContent*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    create_object_with_properties_and_data : Proc(IPortableDeviceContent*, Void*, Void**, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IPortableDeviceContent*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_i_ds_from_persistent_unique_i_ds : Proc(IPortableDeviceContent*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceContent*, Win32cr::Foundation::HRESULT),
-    move : Proc(IPortableDeviceContent*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    copy : Proc(IPortableDeviceContent*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceContentVtable
+    getter query_interface : Proc(IPortableDeviceContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceContent*, UInt32)
+    getter release : Proc(IPortableDeviceContent*, UInt32)
+    getter enum_objects : Proc(IPortableDeviceContent*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter properties : Proc(IPortableDeviceContent*, Void**, Win32cr::Foundation::HRESULT)
+    getter transfer : Proc(IPortableDeviceContent*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_object_with_properties_only : Proc(IPortableDeviceContent*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter create_object_with_properties_and_data : Proc(IPortableDeviceContent*, Void*, Void**, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IPortableDeviceContent*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_i_ds_from_persistent_unique_i_ds : Proc(IPortableDeviceContent*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceContent*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IPortableDeviceContent*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(IPortableDeviceContent*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_objects, @properties, @transfer, @create_object_with_properties_only, @create_object_with_properties_and_data, @delete, @get_object_i_ds_from_persistent_unique_i_ds, @cancel, @move, @copy)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceContent, lpVtbl : IPortableDeviceContentVtable* do
+  struct IPortableDeviceContent
     GUID = LibC::GUID.new(0x6a96ed84_u32, 0x7c73_u16, 0x4480_u16, StaticArray[0x99_u8, 0x38_u8, 0xbf_u8, 0x5a_u8, 0xf4_u8, 0x77_u8, 0xd4_u8, 0x26_u8])
+    getter lpVtbl : IPortableDeviceContentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceContent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2009,27 +2041,31 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceContent2Vtable,
-    query_interface : Proc(IPortableDeviceContent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceContent2*, UInt32),
-    release : Proc(IPortableDeviceContent2*, UInt32),
-    enum_objects : Proc(IPortableDeviceContent2*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    properties : Proc(IPortableDeviceContent2*, Void**, Win32cr::Foundation::HRESULT),
-    transfer : Proc(IPortableDeviceContent2*, Void**, Win32cr::Foundation::HRESULT),
-    create_object_with_properties_only : Proc(IPortableDeviceContent2*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    create_object_with_properties_and_data : Proc(IPortableDeviceContent2*, Void*, Void**, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IPortableDeviceContent2*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_i_ds_from_persistent_unique_i_ds : Proc(IPortableDeviceContent2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceContent2*, Win32cr::Foundation::HRESULT),
-    move : Proc(IPortableDeviceContent2*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    copy : Proc(IPortableDeviceContent2*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    update_object_with_properties_and_data : Proc(IPortableDeviceContent2*, Win32cr::Foundation::PWSTR, Void*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceContent2Vtable
+    getter query_interface : Proc(IPortableDeviceContent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceContent2*, UInt32)
+    getter release : Proc(IPortableDeviceContent2*, UInt32)
+    getter enum_objects : Proc(IPortableDeviceContent2*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter properties : Proc(IPortableDeviceContent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter transfer : Proc(IPortableDeviceContent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_object_with_properties_only : Proc(IPortableDeviceContent2*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter create_object_with_properties_and_data : Proc(IPortableDeviceContent2*, Void*, Void**, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IPortableDeviceContent2*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_i_ds_from_persistent_unique_i_ds : Proc(IPortableDeviceContent2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceContent2*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IPortableDeviceContent2*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(IPortableDeviceContent2*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter update_object_with_properties_and_data : Proc(IPortableDeviceContent2*, Win32cr::Foundation::PWSTR, Void*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_objects, @properties, @transfer, @create_object_with_properties_only, @create_object_with_properties_and_data, @delete, @get_object_i_ds_from_persistent_unique_i_ds, @cancel, @move, @copy, @update_object_with_properties_and_data)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceContent2, lpVtbl : IPortableDeviceContent2Vtable* do
+  struct IPortableDeviceContent2
     GUID = LibC::GUID.new(0x9b4add96_u32, 0xf6bf_u16, 0x4034_u16, StaticArray[0x87_u8, 0x8_u8, 0xec_u8, 0xa7_u8, 0x2b_u8, 0xf1_u8, 0x5_u8, 0x54_u8])
+    getter lpVtbl : IPortableDeviceContent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceContent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2076,21 +2112,25 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IEnumPortableDeviceObjectIDsVtable,
-    query_interface : Proc(IEnumPortableDeviceObjectIDs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumPortableDeviceObjectIDs*, UInt32),
-    release : Proc(IEnumPortableDeviceObjectIDs*, UInt32),
-    next__ : Proc(IEnumPortableDeviceObjectIDs*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumPortableDeviceObjectIDs*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumPortableDeviceObjectIDs*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumPortableDeviceObjectIDs*, Void**, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IEnumPortableDeviceObjectIDs*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumPortableDeviceObjectIDsVtable
+    getter query_interface : Proc(IEnumPortableDeviceObjectIDs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumPortableDeviceObjectIDs*, UInt32)
+    getter release : Proc(IEnumPortableDeviceObjectIDs*, UInt32)
+    getter next__ : Proc(IEnumPortableDeviceObjectIDs*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumPortableDeviceObjectIDs*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumPortableDeviceObjectIDs*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumPortableDeviceObjectIDs*, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IEnumPortableDeviceObjectIDs*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @cancel)
+    end
+  end
 
   @[Extern]
-  record IEnumPortableDeviceObjectIDs, lpVtbl : IEnumPortableDeviceObjectIDsVtable* do
+  struct IEnumPortableDeviceObjectIDs
     GUID = LibC::GUID.new(0x10ece955_u32, 0xcf41_u16, 0x4728_u16, StaticArray[0xbf_u8, 0xa0_u8, 0x41_u8, 0xee_u8, 0xdf_u8, 0x1b_u8, 0xbf_u8, 0x19_u8])
+    getter lpVtbl : IEnumPortableDeviceObjectIDsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumPortableDeviceObjectIDs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2119,22 +2159,26 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDevicePropertiesVtable,
-    query_interface : Proc(IPortableDeviceProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceProperties*, UInt32),
-    release : Proc(IPortableDeviceProperties*, UInt32),
-    get_supported_properties : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_property_attributes : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    get_values : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    set_values : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceProperties*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDevicePropertiesVtable
+    getter query_interface : Proc(IPortableDeviceProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceProperties*, UInt32)
+    getter release : Proc(IPortableDeviceProperties*, UInt32)
+    getter get_supported_properties : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_attributes : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_values : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_values : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IPortableDeviceProperties*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceProperties*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_supported_properties, @get_property_attributes, @get_values, @set_values, @delete, @cancel)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceProperties, lpVtbl : IPortableDevicePropertiesVtable* do
+  struct IPortableDeviceProperties
     GUID = LibC::GUID.new(0x7f6d695c_u32, 0x3df_u16, 0x4439_u16, StaticArray[0xa8_u8, 0x9_u8, 0x59_u8, 0x26_u8, 0x6b_u8, 0xee_u8, 0xe3_u8, 0xa6_u8])
+    getter lpVtbl : IPortableDevicePropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2166,22 +2210,26 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceResourcesVtable,
-    query_interface : Proc(IPortableDeviceResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceResources*, UInt32),
-    release : Proc(IPortableDeviceResources*, UInt32),
-    get_supported_resources : Proc(IPortableDeviceResources*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_resource_attributes : Proc(IPortableDeviceResources*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IPortableDeviceResources*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PROPERTYKEY*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IPortableDeviceResources*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceResources*, Win32cr::Foundation::HRESULT),
-    create_resource : Proc(IPortableDeviceResources*, Void*, Void**, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceResourcesVtable
+    getter query_interface : Proc(IPortableDeviceResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceResources*, UInt32)
+    getter release : Proc(IPortableDeviceResources*, UInt32)
+    getter get_supported_resources : Proc(IPortableDeviceResources*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_resource_attributes : Proc(IPortableDeviceResources*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IPortableDeviceResources*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PROPERTYKEY*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IPortableDeviceResources*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceResources*, Win32cr::Foundation::HRESULT)
+    getter create_resource : Proc(IPortableDeviceResources*, Void*, Void**, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_supported_resources, @get_resource_attributes, @get_stream, @delete, @cancel, @create_resource)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceResources, lpVtbl : IPortableDeviceResourcesVtable* do
+  struct IPortableDeviceResources
     GUID = LibC::GUID.new(0xfd8878ac_u32, 0xd841_u16, 0x4d17_u16, StaticArray[0x89_u8, 0x1c_u8, 0xe6_u8, 0x82_u8, 0x9c_u8, 0xdb_u8, 0x69_u8, 0x34_u8])
+    getter lpVtbl : IPortableDeviceResourcesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceResources*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2213,27 +2261,31 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceCapabilitiesVtable,
-    query_interface : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceCapabilities*, UInt32),
-    release : Proc(IPortableDeviceCapabilities*, UInt32),
-    get_supported_commands : Proc(IPortableDeviceCapabilities*, Void**, Win32cr::Foundation::HRESULT),
-    get_command_options : Proc(IPortableDeviceCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    get_functional_categories : Proc(IPortableDeviceCapabilities*, Void**, Win32cr::Foundation::HRESULT),
-    get_functional_objects : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_supported_content_types : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_supported_formats : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_supported_format_properties : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_fixed_property_attributes : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceCapabilities*, Win32cr::Foundation::HRESULT),
-    get_supported_events : Proc(IPortableDeviceCapabilities*, Void**, Win32cr::Foundation::HRESULT),
-    get_event_options : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceCapabilitiesVtable
+    getter query_interface : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceCapabilities*, UInt32)
+    getter release : Proc(IPortableDeviceCapabilities*, UInt32)
+    getter get_supported_commands : Proc(IPortableDeviceCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_command_options : Proc(IPortableDeviceCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_functional_categories : Proc(IPortableDeviceCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_functional_objects : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_supported_content_types : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_supported_formats : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_supported_format_properties : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_fixed_property_attributes : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceCapabilities*, Win32cr::Foundation::HRESULT)
+    getter get_supported_events : Proc(IPortableDeviceCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_event_options : Proc(IPortableDeviceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_supported_commands, @get_command_options, @get_functional_categories, @get_functional_objects, @get_supported_content_types, @get_supported_formats, @get_supported_format_properties, @get_fixed_property_attributes, @cancel, @get_supported_events, @get_event_options)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceCapabilities, lpVtbl : IPortableDeviceCapabilitiesVtable* do
+  struct IPortableDeviceCapabilities
     GUID = LibC::GUID.new(0x2c8c6dbf_u32, 0xe3dc_u16, 0x4061_u16, StaticArray[0xbe_u8, 0xcc_u8, 0x85_u8, 0x42_u8, 0xe8_u8, 0x10_u8, 0xd1_u8, 0x26_u8])
+    getter lpVtbl : IPortableDeviceCapabilitiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceCapabilities*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2280,17 +2332,21 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceEventCallbackVtable,
-    query_interface : Proc(IPortableDeviceEventCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceEventCallback*, UInt32),
-    release : Proc(IPortableDeviceEventCallback*, UInt32),
-    on_event : Proc(IPortableDeviceEventCallback*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceEventCallbackVtable
+    getter query_interface : Proc(IPortableDeviceEventCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceEventCallback*, UInt32)
+    getter release : Proc(IPortableDeviceEventCallback*, UInt32)
+    getter on_event : Proc(IPortableDeviceEventCallback*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_event)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceEventCallback, lpVtbl : IPortableDeviceEventCallbackVtable* do
+  struct IPortableDeviceEventCallback
     GUID = LibC::GUID.new(0xa8792a31_u32, 0xf385_u16, 0x493c_u16, StaticArray[0xa8_u8, 0x93_u8, 0x40_u8, 0xf6_u8, 0x4e_u8, 0xb4_u8, 0x5f_u8, 0x6e_u8])
+    getter lpVtbl : IPortableDeviceEventCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceEventCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2307,29 +2363,33 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceDataStreamVtable,
-    query_interface : Proc(IPortableDeviceDataStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceDataStream*, UInt32),
-    release : Proc(IPortableDeviceDataStream*, UInt32),
-    read : Proc(IPortableDeviceDataStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(IPortableDeviceDataStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IPortableDeviceDataStream*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(IPortableDeviceDataStream*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IPortableDeviceDataStream*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IPortableDeviceDataStream*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(IPortableDeviceDataStream*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(IPortableDeviceDataStream*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(IPortableDeviceDataStream*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(IPortableDeviceDataStream*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(IPortableDeviceDataStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_id : Proc(IPortableDeviceDataStream*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceDataStream*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceDataStreamVtable
+    getter query_interface : Proc(IPortableDeviceDataStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceDataStream*, UInt32)
+    getter release : Proc(IPortableDeviceDataStream*, UInt32)
+    getter read : Proc(IPortableDeviceDataStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IPortableDeviceDataStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IPortableDeviceDataStream*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(IPortableDeviceDataStream*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IPortableDeviceDataStream*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IPortableDeviceDataStream*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(IPortableDeviceDataStream*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(IPortableDeviceDataStream*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(IPortableDeviceDataStream*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(IPortableDeviceDataStream*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IPortableDeviceDataStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_id : Proc(IPortableDeviceDataStream*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceDataStream*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @get_object_id, @cancel)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceDataStream, lpVtbl : IPortableDeviceDataStreamVtable* do
+  struct IPortableDeviceDataStream
     GUID = LibC::GUID.new(0x88e04db3_u32, 0x1012_u16, 0x4d64_u16, StaticArray[0x99_u8, 0x96_u8, 0xf7_u8, 0x3_u8, 0xa9_u8, 0x50_u8, 0xd3_u8, 0xf4_u8])
+    getter lpVtbl : IPortableDeviceDataStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceDataStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2382,18 +2442,22 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceUnitsStreamVtable,
-    query_interface : Proc(IPortableDeviceUnitsStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceUnitsStream*, UInt32),
-    release : Proc(IPortableDeviceUnitsStream*, UInt32),
-    seek_in_units : Proc(IPortableDeviceUnitsStream*, Int64, Win32cr::Devices::PortableDevices::WPD_STREAM_UNITS, UInt32, UInt64*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceUnitsStream*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceUnitsStreamVtable
+    getter query_interface : Proc(IPortableDeviceUnitsStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceUnitsStream*, UInt32)
+    getter release : Proc(IPortableDeviceUnitsStream*, UInt32)
+    getter seek_in_units : Proc(IPortableDeviceUnitsStream*, Int64, Win32cr::Devices::PortableDevices::WPD_STREAM_UNITS, UInt32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceUnitsStream*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @seek_in_units, @cancel)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceUnitsStream, lpVtbl : IPortableDeviceUnitsStreamVtable* do
+  struct IPortableDeviceUnitsStream
     GUID = LibC::GUID.new(0x5e98025f_u32, 0xbfc4_u16, 0x47a2_u16, StaticArray[0x9a_u8, 0x5f_u8, 0xbc_u8, 0x90_u8, 0xa_u8, 0x50_u8, 0x7c_u8, 0x67_u8])
+    getter lpVtbl : IPortableDeviceUnitsStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceUnitsStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2413,21 +2477,25 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDevicePropertiesBulkVtable,
-    query_interface : Proc(IPortableDevicePropertiesBulk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDevicePropertiesBulk*, UInt32),
-    release : Proc(IPortableDevicePropertiesBulk*, UInt32),
-    queue_get_values_by_object_list : Proc(IPortableDevicePropertiesBulk*, Void*, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    queue_get_values_by_object_format : Proc(IPortableDevicePropertiesBulk*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    queue_set_values_by_object_list : Proc(IPortableDevicePropertiesBulk*, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    start : Proc(IPortableDevicePropertiesBulk*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDevicePropertiesBulk*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDevicePropertiesBulkVtable
+    getter query_interface : Proc(IPortableDevicePropertiesBulk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDevicePropertiesBulk*, UInt32)
+    getter release : Proc(IPortableDevicePropertiesBulk*, UInt32)
+    getter queue_get_values_by_object_list : Proc(IPortableDevicePropertiesBulk*, Void*, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter queue_get_values_by_object_format : Proc(IPortableDevicePropertiesBulk*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter queue_set_values_by_object_list : Proc(IPortableDevicePropertiesBulk*, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IPortableDevicePropertiesBulk*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDevicePropertiesBulk*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @queue_get_values_by_object_list, @queue_get_values_by_object_format, @queue_set_values_by_object_list, @start, @cancel)
+    end
+  end
 
   @[Extern]
-  record IPortableDevicePropertiesBulk, lpVtbl : IPortableDevicePropertiesBulkVtable* do
+  struct IPortableDevicePropertiesBulk
     GUID = LibC::GUID.new(0x482b05c0_u32, 0x4056_u16, 0x44ed_u16, StaticArray[0x9e_u8, 0xf_u8, 0x5e_u8, 0x23_u8, 0xb0_u8, 0x9_u8, 0xda_u8, 0x93_u8])
+    getter lpVtbl : IPortableDevicePropertiesBulkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDevicePropertiesBulk*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2456,19 +2524,23 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDevicePropertiesBulkCallbackVtable,
-    query_interface : Proc(IPortableDevicePropertiesBulkCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDevicePropertiesBulkCallback*, UInt32),
-    release : Proc(IPortableDevicePropertiesBulkCallback*, UInt32),
-    on_start : Proc(IPortableDevicePropertiesBulkCallback*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_progress : Proc(IPortableDevicePropertiesBulkCallback*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    on_end : Proc(IPortableDevicePropertiesBulkCallback*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDevicePropertiesBulkCallbackVtable
+    getter query_interface : Proc(IPortableDevicePropertiesBulkCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDevicePropertiesBulkCallback*, UInt32)
+    getter release : Proc(IPortableDevicePropertiesBulkCallback*, UInt32)
+    getter on_start : Proc(IPortableDevicePropertiesBulkCallback*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_progress : Proc(IPortableDevicePropertiesBulkCallback*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_end : Proc(IPortableDevicePropertiesBulkCallback*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_start, @on_progress, @on_end)
+    end
+  end
 
   @[Extern]
-  record IPortableDevicePropertiesBulkCallback, lpVtbl : IPortableDevicePropertiesBulkCallbackVtable* do
+  struct IPortableDevicePropertiesBulkCallback
     GUID = LibC::GUID.new(0x9deacb80_u32, 0x11e8_u16, 0x40e3_u16, StaticArray[0xa9_u8, 0xf3_u8, 0xf5_u8, 0x57_u8, 0x98_u8, 0x6a_u8, 0x78_u8, 0x45_u8])
+    getter lpVtbl : IPortableDevicePropertiesBulkCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDevicePropertiesBulkCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2491,18 +2563,22 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceServiceManagerVtable,
-    query_interface : Proc(IPortableDeviceServiceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceServiceManager*, UInt32),
-    release : Proc(IPortableDeviceServiceManager*, UInt32),
-    get_device_services : Proc(IPortableDeviceServiceManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_for_service : Proc(IPortableDeviceServiceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceServiceManagerVtable
+    getter query_interface : Proc(IPortableDeviceServiceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceServiceManager*, UInt32)
+    getter release : Proc(IPortableDeviceServiceManager*, UInt32)
+    getter get_device_services : Proc(IPortableDeviceServiceManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_for_service : Proc(IPortableDeviceServiceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device_services, @get_device_for_service)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceServiceManager, lpVtbl : IPortableDeviceServiceManagerVtable* do
+  struct IPortableDeviceServiceManager
     GUID = LibC::GUID.new(0xa8abc4e9_u32, 0xa84a_u16, 0x47a9_u16, StaticArray[0x80_u8, 0xb3_u8, 0xc5_u8, 0xd9_u8, 0xb1_u8, 0x72_u8, 0xa9_u8, 0x61_u8])
+    getter lpVtbl : IPortableDeviceServiceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceServiceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2522,27 +2598,31 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceServiceVtable,
-    query_interface : Proc(IPortableDeviceService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceService*, UInt32),
-    release : Proc(IPortableDeviceService*, UInt32),
-    open : Proc(IPortableDeviceService*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    capabilities : Proc(IPortableDeviceService*, Void**, Win32cr::Foundation::HRESULT),
-    content : Proc(IPortableDeviceService*, Void**, Win32cr::Foundation::HRESULT),
-    methods : Proc(IPortableDeviceService*, Void**, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceService*, Win32cr::Foundation::HRESULT),
-    close : Proc(IPortableDeviceService*, Win32cr::Foundation::HRESULT),
-    get_service_object_id : Proc(IPortableDeviceService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_pn_p_service_id : Proc(IPortableDeviceService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    advise : Proc(IPortableDeviceService*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IPortableDeviceService*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    send_command : Proc(IPortableDeviceService*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceServiceVtable
+    getter query_interface : Proc(IPortableDeviceService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceService*, UInt32)
+    getter release : Proc(IPortableDeviceService*, UInt32)
+    getter open : Proc(IPortableDeviceService*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter capabilities : Proc(IPortableDeviceService*, Void**, Win32cr::Foundation::HRESULT)
+    getter content : Proc(IPortableDeviceService*, Void**, Win32cr::Foundation::HRESULT)
+    getter methods : Proc(IPortableDeviceService*, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceService*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IPortableDeviceService*, Win32cr::Foundation::HRESULT)
+    getter get_service_object_id : Proc(IPortableDeviceService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pn_p_service_id : Proc(IPortableDeviceService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(IPortableDeviceService*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IPortableDeviceService*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter send_command : Proc(IPortableDeviceService*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @capabilities, @content, @methods, @cancel, @close, @get_service_object_id, @get_pn_p_service_id, @advise, @unadvise, @send_command)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceService, lpVtbl : IPortableDeviceServiceVtable* do
+  struct IPortableDeviceService
     GUID = LibC::GUID.new(0xd3bd3a44_u32, 0xd7b5_u16, 0x40a9_u16, StaticArray[0x98_u8, 0xb7_u8, 0x2f_u8, 0xa4_u8, 0xd0_u8, 0x1d_u8, 0xec_u8, 0x8_u8])
+    getter lpVtbl : IPortableDeviceServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2589,32 +2669,36 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceServiceCapabilitiesVtable,
-    query_interface : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceServiceCapabilities*, UInt32),
-    release : Proc(IPortableDeviceServiceCapabilities*, UInt32),
-    get_supported_methods : Proc(IPortableDeviceServiceCapabilities*, Void**, Win32cr::Foundation::HRESULT),
-    get_supported_methods_by_format : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_method_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_method_parameter_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    get_supported_formats : Proc(IPortableDeviceServiceCapabilities*, Void**, Win32cr::Foundation::HRESULT),
-    get_format_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_supported_format_properties : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_format_property_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    get_supported_events : Proc(IPortableDeviceServiceCapabilities*, Void**, Win32cr::Foundation::HRESULT),
-    get_event_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_event_parameter_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    get_inherited_services : Proc(IPortableDeviceServiceCapabilities*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_format_rendering_profiles : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_supported_commands : Proc(IPortableDeviceServiceCapabilities*, Void**, Win32cr::Foundation::HRESULT),
-    get_command_options : Proc(IPortableDeviceServiceCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceServiceCapabilities*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceServiceCapabilitiesVtable
+    getter query_interface : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceServiceCapabilities*, UInt32)
+    getter release : Proc(IPortableDeviceServiceCapabilities*, UInt32)
+    getter get_supported_methods : Proc(IPortableDeviceServiceCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_supported_methods_by_format : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_method_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_method_parameter_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_supported_formats : Proc(IPortableDeviceServiceCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_supported_format_properties : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_property_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_supported_events : Proc(IPortableDeviceServiceCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_event_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_event_parameter_attributes : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inherited_services : Proc(IPortableDeviceServiceCapabilities*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_rendering_profiles : Proc(IPortableDeviceServiceCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_supported_commands : Proc(IPortableDeviceServiceCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_command_options : Proc(IPortableDeviceServiceCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceServiceCapabilities*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_supported_methods, @get_supported_methods_by_format, @get_method_attributes, @get_method_parameter_attributes, @get_supported_formats, @get_format_attributes, @get_supported_format_properties, @get_format_property_attributes, @get_supported_events, @get_event_attributes, @get_event_parameter_attributes, @get_inherited_services, @get_format_rendering_profiles, @get_supported_commands, @get_command_options, @cancel)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceServiceCapabilities, lpVtbl : IPortableDeviceServiceCapabilitiesVtable* do
+  struct IPortableDeviceServiceCapabilities
     GUID = LibC::GUID.new(0x24dbd89d_u32, 0x413e_u16, 0x43e0_u16, StaticArray[0xbd_u8, 0x5b_u8, 0x19_u8, 0x7f_u8, 0x3c_u8, 0x56_u8, 0xc8_u8, 0x86_u8])
+    getter lpVtbl : IPortableDeviceServiceCapabilitiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceServiceCapabilities*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2676,19 +2760,23 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceServiceMethodsVtable,
-    query_interface : Proc(IPortableDeviceServiceMethods*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceServiceMethods*, UInt32),
-    release : Proc(IPortableDeviceServiceMethods*, UInt32),
-    invoke : Proc(IPortableDeviceServiceMethods*, LibC::GUID*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    invoke_async : Proc(IPortableDeviceServiceMethods*, LibC::GUID*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceServiceMethods*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceServiceMethodsVtable
+    getter query_interface : Proc(IPortableDeviceServiceMethods*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceServiceMethods*, UInt32)
+    getter release : Proc(IPortableDeviceServiceMethods*, UInt32)
+    getter invoke : Proc(IPortableDeviceServiceMethods*, LibC::GUID*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter invoke_async : Proc(IPortableDeviceServiceMethods*, LibC::GUID*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceServiceMethods*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke, @invoke_async, @cancel)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceServiceMethods, lpVtbl : IPortableDeviceServiceMethodsVtable* do
+  struct IPortableDeviceServiceMethods
     GUID = LibC::GUID.new(0xe20333c9_u32, 0xfd34_u16, 0x412d_u16, StaticArray[0xa3_u8, 0x81_u8, 0xcc_u8, 0x6f_u8, 0x2d_u8, 0x82_u8, 0xd_u8, 0xf7_u8])
+    getter lpVtbl : IPortableDeviceServiceMethodsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceServiceMethods*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2711,17 +2799,21 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceServiceMethodCallbackVtable,
-    query_interface : Proc(IPortableDeviceServiceMethodCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceServiceMethodCallback*, UInt32),
-    release : Proc(IPortableDeviceServiceMethodCallback*, UInt32),
-    on_complete : Proc(IPortableDeviceServiceMethodCallback*, Win32cr::Foundation::HRESULT, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceServiceMethodCallbackVtable
+    getter query_interface : Proc(IPortableDeviceServiceMethodCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceServiceMethodCallback*, UInt32)
+    getter release : Proc(IPortableDeviceServiceMethodCallback*, UInt32)
+    getter on_complete : Proc(IPortableDeviceServiceMethodCallback*, Win32cr::Foundation::HRESULT, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_complete)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceServiceMethodCallback, lpVtbl : IPortableDeviceServiceMethodCallbackVtable* do
+  struct IPortableDeviceServiceMethodCallback
     GUID = LibC::GUID.new(0xc424233c_u32, 0xafce_u16, 0x4828_u16, StaticArray[0xa7_u8, 0x56_u8, 0x7e_u8, 0xd7_u8, 0xa2_u8, 0x35_u8, 0x0_u8, 0x83_u8])
+    getter lpVtbl : IPortableDeviceServiceMethodCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceServiceMethodCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2738,18 +2830,22 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceServiceActivationVtable,
-    query_interface : Proc(IPortableDeviceServiceActivation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceServiceActivation*, UInt32),
-    release : Proc(IPortableDeviceServiceActivation*, UInt32),
-    open_async : Proc(IPortableDeviceServiceActivation*, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT),
-    cancel_open_async : Proc(IPortableDeviceServiceActivation*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceServiceActivationVtable
+    getter query_interface : Proc(IPortableDeviceServiceActivation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceServiceActivation*, UInt32)
+    getter release : Proc(IPortableDeviceServiceActivation*, UInt32)
+    getter open_async : Proc(IPortableDeviceServiceActivation*, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel_open_async : Proc(IPortableDeviceServiceActivation*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open_async, @cancel_open_async)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceServiceActivation, lpVtbl : IPortableDeviceServiceActivationVtable* do
+  struct IPortableDeviceServiceActivation
     GUID = LibC::GUID.new(0xe56b0534_u32, 0xd9b9_u16, 0x425c_u16, StaticArray[0x9b_u8, 0x99_u8, 0x75_u8, 0xf9_u8, 0x7c_u8, 0xb3_u8, 0xd7_u8, 0xc8_u8])
+    getter lpVtbl : IPortableDeviceServiceActivationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceServiceActivation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2769,17 +2865,21 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceServiceOpenCallbackVtable,
-    query_interface : Proc(IPortableDeviceServiceOpenCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceServiceOpenCallback*, UInt32),
-    release : Proc(IPortableDeviceServiceOpenCallback*, UInt32),
-    on_complete : Proc(IPortableDeviceServiceOpenCallback*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceServiceOpenCallbackVtable
+    getter query_interface : Proc(IPortableDeviceServiceOpenCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceServiceOpenCallback*, UInt32)
+    getter release : Proc(IPortableDeviceServiceOpenCallback*, UInt32)
+    getter on_complete : Proc(IPortableDeviceServiceOpenCallback*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_complete)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceServiceOpenCallback, lpVtbl : IPortableDeviceServiceOpenCallbackVtable* do
+  struct IPortableDeviceServiceOpenCallback
     GUID = LibC::GUID.new(0xbced49c8_u32, 0x8efe_u16, 0x41ed_u16, StaticArray[0x96_u8, 0xb_u8, 0x61_u8, 0x31_u8, 0x3a_u8, 0xbd_u8, 0x47_u8, 0xa9_u8])
+    getter lpVtbl : IPortableDeviceServiceOpenCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceServiceOpenCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2796,17 +2896,21 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceDispatchFactoryVtable,
-    query_interface : Proc(IPortableDeviceDispatchFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceDispatchFactory*, UInt32),
-    release : Proc(IPortableDeviceDispatchFactory*, UInt32),
-    get_device_dispatch : Proc(IPortableDeviceDispatchFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceDispatchFactoryVtable
+    getter query_interface : Proc(IPortableDeviceDispatchFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceDispatchFactory*, UInt32)
+    getter release : Proc(IPortableDeviceDispatchFactory*, UInt32)
+    getter get_device_dispatch : Proc(IPortableDeviceDispatchFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device_dispatch)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceDispatchFactory, lpVtbl : IPortableDeviceDispatchFactoryVtable* do
+  struct IPortableDeviceDispatchFactory
     GUID = LibC::GUID.new(0x5e1eafc3_u32, 0xe3d7_u16, 0x4132_u16, StaticArray[0x96_u8, 0xfa_u8, 0x75_u8, 0x9c_u8, 0xf_u8, 0x9d_u8, 0x1e_u8, 0xf_u8])
+    getter lpVtbl : IPortableDeviceDispatchFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceDispatchFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2823,22 +2927,26 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceWebControlVtable,
-    query_interface : Proc(IPortableDeviceWebControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceWebControl*, UInt32),
-    release : Proc(IPortableDeviceWebControl*, UInt32),
-    get_type_info_count : Proc(IPortableDeviceWebControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IPortableDeviceWebControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IPortableDeviceWebControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IPortableDeviceWebControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_from_id : Proc(IPortableDeviceWebControl*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_device_from_id_async : Proc(IPortableDeviceWebControl*, Win32cr::Foundation::BSTR, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceWebControlVtable
+    getter query_interface : Proc(IPortableDeviceWebControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceWebControl*, UInt32)
+    getter release : Proc(IPortableDeviceWebControl*, UInt32)
+    getter get_type_info_count : Proc(IPortableDeviceWebControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IPortableDeviceWebControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IPortableDeviceWebControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IPortableDeviceWebControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_from_id : Proc(IPortableDeviceWebControl*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_from_id_async : Proc(IPortableDeviceWebControl*, Win32cr::Foundation::BSTR, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_device_from_id, @get_device_from_id_async)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceWebControl, lpVtbl : IPortableDeviceWebControlVtable* do
+  struct IPortableDeviceWebControl
     GUID = LibC::GUID.new(0x94fc7953_u32, 0x5ca1_u16, 0x483a_u16, StaticArray[0x8a_u8, 0xee_u8, 0xdf_u8, 0x52_u8, 0xe7_u8, 0x74_u8, 0x7d_u8, 0x0_u8])
+    getter lpVtbl : IPortableDeviceWebControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceWebControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2870,20 +2978,24 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IEnumPortableDeviceConnectorsVtable,
-    query_interface : Proc(IEnumPortableDeviceConnectors*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumPortableDeviceConnectors*, UInt32),
-    release : Proc(IEnumPortableDeviceConnectors*, UInt32),
-    next__ : Proc(IEnumPortableDeviceConnectors*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumPortableDeviceConnectors*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumPortableDeviceConnectors*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumPortableDeviceConnectors*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumPortableDeviceConnectorsVtable
+    getter query_interface : Proc(IEnumPortableDeviceConnectors*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumPortableDeviceConnectors*, UInt32)
+    getter release : Proc(IEnumPortableDeviceConnectors*, UInt32)
+    getter next__ : Proc(IEnumPortableDeviceConnectors*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumPortableDeviceConnectors*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumPortableDeviceConnectors*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumPortableDeviceConnectors*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumPortableDeviceConnectors, lpVtbl : IEnumPortableDeviceConnectorsVtable* do
+  struct IEnumPortableDeviceConnectors
     GUID = LibC::GUID.new(0xbfdef549_u32, 0x9247_u16, 0x454f_u16, StaticArray[0xbd_u8, 0x82_u8, 0x6_u8, 0xfe_u8, 0x80_u8, 0x85_u8, 0x3f_u8, 0xaa_u8])
+    getter lpVtbl : IEnumPortableDeviceConnectorsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumPortableDeviceConnectors*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2909,22 +3021,26 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IPortableDeviceConnectorVtable,
-    query_interface : Proc(IPortableDeviceConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPortableDeviceConnector*, UInt32),
-    release : Proc(IPortableDeviceConnector*, UInt32),
-    connect : Proc(IPortableDeviceConnector*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IPortableDeviceConnector*, Void*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPortableDeviceConnector*, Void*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IPortableDeviceConnector*, Win32cr::Foundation::DEVPROPKEY*, Win32cr::Devices::Properties::DEVPROPTYPE*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IPortableDeviceConnector*, Win32cr::Foundation::DEVPROPKEY*, Win32cr::Devices::Properties::DEVPROPTYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_pn_pid : Proc(IPortableDeviceConnector*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPortableDeviceConnectorVtable
+    getter query_interface : Proc(IPortableDeviceConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPortableDeviceConnector*, UInt32)
+    getter release : Proc(IPortableDeviceConnector*, UInt32)
+    getter connect : Proc(IPortableDeviceConnector*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IPortableDeviceConnector*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPortableDeviceConnector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IPortableDeviceConnector*, Win32cr::Foundation::DEVPROPKEY*, Win32cr::Devices::Properties::DEVPROPTYPE*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IPortableDeviceConnector*, Win32cr::Foundation::DEVPROPKEY*, Win32cr::Devices::Properties::DEVPROPTYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_pn_pid : Proc(IPortableDeviceConnector*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect, @disconnect, @cancel, @get_property, @set_property, @get_pn_pid)
+    end
+  end
 
   @[Extern]
-  record IPortableDeviceConnector, lpVtbl : IPortableDeviceConnectorVtable* do
+  struct IPortableDeviceConnector
     GUID = LibC::GUID.new(0x625e2df8_u32, 0x6392_u16, 0x4cf0_u16, StaticArray[0x9a_u8, 0xd1_u8, 0x3c_u8, 0xfa_u8, 0x5f_u8, 0x17_u8, 0x77_u8, 0x5c_u8])
+    getter lpVtbl : IPortableDeviceConnectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPortableDeviceConnector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2956,17 +3072,21 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IConnectionRequestCallbackVtable,
-    query_interface : Proc(IConnectionRequestCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConnectionRequestCallback*, UInt32),
-    release : Proc(IConnectionRequestCallback*, UInt32),
-    on_complete : Proc(IConnectionRequestCallback*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IConnectionRequestCallbackVtable
+    getter query_interface : Proc(IConnectionRequestCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConnectionRequestCallback*, UInt32)
+    getter release : Proc(IConnectionRequestCallback*, UInt32)
+    getter on_complete : Proc(IConnectionRequestCallback*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_complete)
+    end
+  end
 
   @[Extern]
-  record IConnectionRequestCallback, lpVtbl : IConnectionRequestCallbackVtable* do
+  struct IConnectionRequestCallback
     GUID = LibC::GUID.new(0x272c9ae0_u32, 0x7161_u16, 0x4ae0_u16, StaticArray[0x91_u8, 0xbd_u8, 0x9f_u8, 0x44_u8, 0x8e_u8, 0xe9_u8, 0xc4_u8, 0x27_u8])
+    getter lpVtbl : IConnectionRequestCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConnectionRequestCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2983,18 +3103,22 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IMediaRadioManagerVtable,
-    query_interface : Proc(IMediaRadioManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaRadioManager*, UInt32),
-    release : Proc(IMediaRadioManager*, UInt32),
-    get_radio_instances : Proc(IMediaRadioManager*, Void**, Win32cr::Foundation::HRESULT),
-    on_system_radio_state_change : Proc(IMediaRadioManager*, Win32cr::Devices::PortableDevices::SYSTEM_RADIO_STATE, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMediaRadioManagerVtable
+    getter query_interface : Proc(IMediaRadioManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaRadioManager*, UInt32)
+    getter release : Proc(IMediaRadioManager*, UInt32)
+    getter get_radio_instances : Proc(IMediaRadioManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter on_system_radio_state_change : Proc(IMediaRadioManager*, Win32cr::Devices::PortableDevices::SYSTEM_RADIO_STATE, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_radio_instances, @on_system_radio_state_change)
+    end
+  end
 
   @[Extern]
-  record IMediaRadioManager, lpVtbl : IMediaRadioManagerVtable* do
+  struct IMediaRadioManager
     GUID = LibC::GUID.new(0x6cfdcab5_u32, 0xfc47_u16, 0x42a5_u16, StaticArray[0x92_u8, 0x41_u8, 0x7_u8, 0x4b_u8, 0x58_u8, 0x83_u8, 0xe_u8, 0x73_u8])
+    getter lpVtbl : IMediaRadioManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaRadioManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3014,18 +3138,22 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IRadioInstanceCollectionVtable,
-    query_interface : Proc(IRadioInstanceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRadioInstanceCollection*, UInt32),
-    release : Proc(IRadioInstanceCollection*, UInt32),
-    get_count : Proc(IRadioInstanceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IRadioInstanceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRadioInstanceCollectionVtable
+    getter query_interface : Proc(IRadioInstanceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRadioInstanceCollection*, UInt32)
+    getter release : Proc(IRadioInstanceCollection*, UInt32)
+    getter get_count : Proc(IRadioInstanceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IRadioInstanceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at)
+    end
+  end
 
   @[Extern]
-  record IRadioInstanceCollection, lpVtbl : IRadioInstanceCollectionVtable* do
+  struct IRadioInstanceCollection
     GUID = LibC::GUID.new(0xe5791fae_u32, 0x5665_u16, 0x4e0c_u16, StaticArray[0x95_u8, 0xbe_u8, 0x5f_u8, 0xde_u8, 0x31_u8, 0x64_u8, 0x41_u8, 0x85_u8])
+    getter lpVtbl : IRadioInstanceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRadioInstanceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3045,23 +3173,27 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IRadioInstanceVtable,
-    query_interface : Proc(IRadioInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRadioInstance*, UInt32),
-    release : Proc(IRadioInstance*, UInt32),
-    get_radio_manager_signature : Proc(IRadioInstance*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_instance_signature : Proc(IRadioInstance*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IRadioInstance*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_radio_state : Proc(IRadioInstance*, Win32cr::Devices::PortableDevices::DEVICE_RADIO_STATE*, Win32cr::Foundation::HRESULT),
-    set_radio_state : Proc(IRadioInstance*, Win32cr::Devices::PortableDevices::DEVICE_RADIO_STATE, UInt32, Win32cr::Foundation::HRESULT),
-    is_multi_comm : Proc(IRadioInstance*, Win32cr::Foundation::BOOL),
-    is_associating_device : Proc(IRadioInstance*, Win32cr::Foundation::BOOL)
-
+  struct IRadioInstanceVtable
+    getter query_interface : Proc(IRadioInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRadioInstance*, UInt32)
+    getter release : Proc(IRadioInstance*, UInt32)
+    getter get_radio_manager_signature : Proc(IRadioInstance*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_instance_signature : Proc(IRadioInstance*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IRadioInstance*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_radio_state : Proc(IRadioInstance*, Win32cr::Devices::PortableDevices::DEVICE_RADIO_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_radio_state : Proc(IRadioInstance*, Win32cr::Devices::PortableDevices::DEVICE_RADIO_STATE, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_multi_comm : Proc(IRadioInstance*, Win32cr::Foundation::BOOL)
+    getter is_associating_device : Proc(IRadioInstance*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @get_radio_manager_signature, @get_instance_signature, @get_friendly_name, @get_radio_state, @set_radio_state, @is_multi_comm, @is_associating_device)
+    end
+  end
 
   @[Extern]
-  record IRadioInstance, lpVtbl : IRadioInstanceVtable* do
+  struct IRadioInstance
     GUID = LibC::GUID.new(0x70aa1c9e_u32, 0xf2b4_u16, 0x4c61_u16, StaticArray[0x86_u8, 0xd3_u8, 0x6b_u8, 0x9f_u8, 0xb7_u8, 0x5f_u8, 0xd1_u8, 0xa2_u8])
+    getter lpVtbl : IRadioInstanceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRadioInstance*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3096,19 +3228,23 @@ module Win32cr::Devices::PortableDevices
   end
 
   @[Extern]
-
-  record IMediaRadioManagerNotifySinkVtable,
-    query_interface : Proc(IMediaRadioManagerNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaRadioManagerNotifySink*, UInt32),
-    release : Proc(IMediaRadioManagerNotifySink*, UInt32),
-    on_instance_add : Proc(IMediaRadioManagerNotifySink*, Void*, Win32cr::Foundation::HRESULT),
-    on_instance_remove : Proc(IMediaRadioManagerNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_instance_radio_change : Proc(IMediaRadioManagerNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Devices::PortableDevices::DEVICE_RADIO_STATE, Win32cr::Foundation::HRESULT)
-
+  struct IMediaRadioManagerNotifySinkVtable
+    getter query_interface : Proc(IMediaRadioManagerNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaRadioManagerNotifySink*, UInt32)
+    getter release : Proc(IMediaRadioManagerNotifySink*, UInt32)
+    getter on_instance_add : Proc(IMediaRadioManagerNotifySink*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_instance_remove : Proc(IMediaRadioManagerNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_instance_radio_change : Proc(IMediaRadioManagerNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Devices::PortableDevices::DEVICE_RADIO_STATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_instance_add, @on_instance_remove, @on_instance_radio_change)
+    end
+  end
 
   @[Extern]
-  record IMediaRadioManagerNotifySink, lpVtbl : IMediaRadioManagerNotifySinkVtable* do
+  struct IMediaRadioManagerNotifySink
     GUID = LibC::GUID.new(0x89d81f5f_u32, 0xc147_u16, 0x49ed_u16, StaticArray[0xa1_u8, 0x1c_u8, 0x77_u8, 0xb2_u8, 0xc_u8, 0x31_u8, 0xe7_u8, 0xc9_u8])
+    getter lpVtbl : IMediaRadioManagerNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaRadioManagerNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

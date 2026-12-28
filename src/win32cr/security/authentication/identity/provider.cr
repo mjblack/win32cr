@@ -54,17 +54,21 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record IIdentityAdviseVtable,
-    query_interface : Proc(IIdentityAdvise*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIdentityAdvise*, UInt32),
-    release : Proc(IIdentityAdvise*, UInt32),
-    identity_updated : Proc(IIdentityAdvise*, Win32cr::Security::Authentication::Identity::Provider::IdentityUpdateEvent, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IIdentityAdviseVtable
+    getter query_interface : Proc(IIdentityAdvise*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIdentityAdvise*, UInt32)
+    getter release : Proc(IIdentityAdvise*, UInt32)
+    getter identity_updated : Proc(IIdentityAdvise*, Win32cr::Security::Authentication::Identity::Provider::IdentityUpdateEvent, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @identity_updated)
+    end
+  end
 
   @[Extern]
-  record IIdentityAdvise, lpVtbl : IIdentityAdviseVtable* do
+  struct IIdentityAdvise
     GUID = LibC::GUID.new(0x4e982fed_u32, 0xd14b_u16, 0x440c_u16, StaticArray[0xb8_u8, 0xd6_u8, 0xbb_u8, 0x38_u8, 0x64_u8, 0x53_u8, 0xd3_u8, 0x86_u8])
+    getter lpVtbl : IIdentityAdviseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIdentityAdvise*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -81,18 +85,22 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record AsyncIIdentityAdviseVtable,
-    query_interface : Proc(AsyncIIdentityAdvise*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIIdentityAdvise*, UInt32),
-    release : Proc(AsyncIIdentityAdvise*, UInt32),
-    begin_identity_updated : Proc(AsyncIIdentityAdvise*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    finish_identity_updated : Proc(AsyncIIdentityAdvise*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIIdentityAdviseVtable
+    getter query_interface : Proc(AsyncIIdentityAdvise*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIIdentityAdvise*, UInt32)
+    getter release : Proc(AsyncIIdentityAdvise*, UInt32)
+    getter begin_identity_updated : Proc(AsyncIIdentityAdvise*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter finish_identity_updated : Proc(AsyncIIdentityAdvise*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_identity_updated, @finish_identity_updated)
+    end
+  end
 
   @[Extern]
-  record AsyncIIdentityAdvise, lpVtbl : AsyncIIdentityAdviseVtable* do
+  struct AsyncIIdentityAdvise
     GUID = LibC::GUID.new(0x3ab4c8da_u32, 0xd038_u16, 0x4830_u16, StaticArray[0x8d_u8, 0xd9_u8, 0x32_u8, 0x53_u8, 0xc5_u8, 0x5a_u8, 0x12_u8, 0x7f_u8])
+    getter lpVtbl : AsyncIIdentityAdviseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIIdentityAdvise*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -112,24 +120,28 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record IIdentityProviderVtable,
-    query_interface : Proc(IIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIdentityProvider*, UInt32),
-    release : Proc(IIdentityProvider*, UInt32),
-    get_identity_enum : Proc(IIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_TYPE, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    create : Proc(IIdentityProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    import : Proc(IIdentityProvider*, Void*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IIdentityProvider*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    find_by_unique_id : Proc(IIdentityProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_provider_property_store : Proc(IIdentityProvider*, Void**, Win32cr::Foundation::HRESULT),
-    advise : Proc(IIdentityProvider*, Void*, Win32cr::Security::Authentication::Identity::Provider::IdentityUpdateEvent, UInt32*, Win32cr::Foundation::HRESULT),
-    un_advise : Proc(IIdentityProvider*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IIdentityProviderVtable
+    getter query_interface : Proc(IIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIdentityProvider*, UInt32)
+    getter release : Proc(IIdentityProvider*, UInt32)
+    getter get_identity_enum : Proc(IIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_TYPE, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IIdentityProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter import : Proc(IIdentityProvider*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IIdentityProvider*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter find_by_unique_id : Proc(IIdentityProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_provider_property_store : Proc(IIdentityProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(IIdentityProvider*, Void*, Win32cr::Security::Authentication::Identity::Provider::IdentityUpdateEvent, UInt32*, Win32cr::Foundation::HRESULT)
+    getter un_advise : Proc(IIdentityProvider*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_identity_enum, @create, @import, @delete, @find_by_unique_id, @get_provider_property_store, @advise, @un_advise)
+    end
+  end
 
   @[Extern]
-  record IIdentityProvider, lpVtbl : IIdentityProviderVtable* do
+  struct IIdentityProvider
     GUID = LibC::GUID.new(0xd1b9e0c_u32, 0xe8ba_u16, 0x4f55_u16, StaticArray[0xa8_u8, 0x1b_u8, 0xbc_u8, 0xe9_u8, 0x34_u8, 0xb9_u8, 0x48_u8, 0xf5_u8])
+    getter lpVtbl : IIdentityProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIdentityProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -167,32 +179,36 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record AsyncIIdentityProviderVtable,
-    query_interface : Proc(AsyncIIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIIdentityProvider*, UInt32),
-    release : Proc(AsyncIIdentityProvider*, UInt32),
-    begin_get_identity_enum : Proc(AsyncIIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_TYPE, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    finish_get_identity_enum : Proc(AsyncIIdentityProvider*, Void**, Win32cr::Foundation::HRESULT),
-    begin_create : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    finish_create : Proc(AsyncIIdentityProvider*, Void**, Win32cr::Foundation::HRESULT),
-    begin_import : Proc(AsyncIIdentityProvider*, Void*, Win32cr::Foundation::HRESULT),
-    finish_import : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::HRESULT),
-    begin_delete : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    finish_delete : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::HRESULT),
-    begin_find_by_unique_id : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    finish_find_by_unique_id : Proc(AsyncIIdentityProvider*, Void**, Win32cr::Foundation::HRESULT),
-    begin_get_provider_property_store : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::HRESULT),
-    finish_get_provider_property_store : Proc(AsyncIIdentityProvider*, Void**, Win32cr::Foundation::HRESULT),
-    begin_advise : Proc(AsyncIIdentityProvider*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    finish_advise : Proc(AsyncIIdentityProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    begin_un_advise : Proc(AsyncIIdentityProvider*, UInt32, Win32cr::Foundation::HRESULT),
-    finish_un_advise : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIIdentityProviderVtable
+    getter query_interface : Proc(AsyncIIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIIdentityProvider*, UInt32)
+    getter release : Proc(AsyncIIdentityProvider*, UInt32)
+    getter begin_get_identity_enum : Proc(AsyncIIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_TYPE, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter finish_get_identity_enum : Proc(AsyncIIdentityProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_create : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter finish_create : Proc(AsyncIIdentityProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_import : Proc(AsyncIIdentityProvider*, Void*, Win32cr::Foundation::HRESULT)
+    getter finish_import : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter begin_delete : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter finish_delete : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter begin_find_by_unique_id : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter finish_find_by_unique_id : Proc(AsyncIIdentityProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_get_provider_property_store : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter finish_get_provider_property_store : Proc(AsyncIIdentityProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_advise : Proc(AsyncIIdentityProvider*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter finish_advise : Proc(AsyncIIdentityProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin_un_advise : Proc(AsyncIIdentityProvider*, UInt32, Win32cr::Foundation::HRESULT)
+    getter finish_un_advise : Proc(AsyncIIdentityProvider*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_get_identity_enum, @finish_get_identity_enum, @begin_create, @finish_create, @begin_import, @finish_import, @begin_delete, @finish_delete, @begin_find_by_unique_id, @finish_find_by_unique_id, @begin_get_provider_property_store, @finish_get_provider_property_store, @begin_advise, @finish_advise, @begin_un_advise, @finish_un_advise)
+    end
+  end
 
   @[Extern]
-  record AsyncIIdentityProvider, lpVtbl : AsyncIIdentityProviderVtable* do
+  struct AsyncIIdentityProvider
     GUID = LibC::GUID.new(0xc6fc9901_u32, 0xc433_u16, 0x4646_u16, StaticArray[0x8f_u8, 0x48_u8, 0x4e_u8, 0x46_u8, 0x87_u8, 0xaa_u8, 0xe2_u8, 0xa0_u8])
+    getter lpVtbl : AsyncIIdentityProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIIdentityProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -254,19 +270,23 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record IAssociatedIdentityProviderVtable,
-    query_interface : Proc(IAssociatedIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAssociatedIdentityProvider*, UInt32),
-    release : Proc(IAssociatedIdentityProvider*, UInt32),
-    associate_identity : Proc(IAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT),
-    disassociate_identity : Proc(IAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    change_credential : Proc(IAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAssociatedIdentityProviderVtable
+    getter query_interface : Proc(IAssociatedIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAssociatedIdentityProvider*, UInt32)
+    getter release : Proc(IAssociatedIdentityProvider*, UInt32)
+    getter associate_identity : Proc(IAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    getter disassociate_identity : Proc(IAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter change_credential : Proc(IAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @associate_identity, @disassociate_identity, @change_credential)
+    end
+  end
 
   @[Extern]
-  record IAssociatedIdentityProvider, lpVtbl : IAssociatedIdentityProviderVtable* do
+  struct IAssociatedIdentityProvider
     GUID = LibC::GUID.new(0x2af066b3_u32, 0x4cbb_u16, 0x4cba_u16, StaticArray[0xa7_u8, 0x98_u8, 0x20_u8, 0x4b_u8, 0x6a_u8, 0xf6_u8, 0x8c_u8, 0xc0_u8])
+    getter lpVtbl : IAssociatedIdentityProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAssociatedIdentityProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -289,22 +309,26 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record AsyncIAssociatedIdentityProviderVtable,
-    query_interface : Proc(AsyncIAssociatedIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIAssociatedIdentityProvider*, UInt32),
-    release : Proc(AsyncIAssociatedIdentityProvider*, UInt32),
-    begin_associate_identity : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    finish_associate_identity : Proc(AsyncIAssociatedIdentityProvider*, Void**, Win32cr::Foundation::HRESULT),
-    begin_disassociate_identity : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    finish_disassociate_identity : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HRESULT),
-    begin_change_credential : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    finish_change_credential : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIAssociatedIdentityProviderVtable
+    getter query_interface : Proc(AsyncIAssociatedIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIAssociatedIdentityProvider*, UInt32)
+    getter release : Proc(AsyncIAssociatedIdentityProvider*, UInt32)
+    getter begin_associate_identity : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter finish_associate_identity : Proc(AsyncIAssociatedIdentityProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_disassociate_identity : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter finish_disassociate_identity : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter begin_change_credential : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter finish_change_credential : Proc(AsyncIAssociatedIdentityProvider*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_associate_identity, @finish_associate_identity, @begin_disassociate_identity, @finish_disassociate_identity, @begin_change_credential, @finish_change_credential)
+    end
+  end
 
   @[Extern]
-  record AsyncIAssociatedIdentityProvider, lpVtbl : AsyncIAssociatedIdentityProviderVtable* do
+  struct AsyncIAssociatedIdentityProvider
     GUID = LibC::GUID.new(0x2834d6ed_u32, 0x297e_u16, 0x4e72_u16, StaticArray[0x8a_u8, 0x51_u8, 0x96_u8, 0x1e_u8, 0x86_u8, 0xf0_u8, 0x51_u8, 0x52_u8])
+    getter lpVtbl : AsyncIAssociatedIdentityProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIAssociatedIdentityProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -336,21 +360,25 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record IConnectedIdentityProviderVtable,
-    query_interface : Proc(IConnectedIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConnectedIdentityProvider*, UInt32),
-    release : Proc(IConnectedIdentityProvider*, UInt32),
-    connect_identity : Proc(IConnectedIdentityProvider*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    disconnect_identity : Proc(IConnectedIdentityProvider*, Win32cr::Foundation::HRESULT),
-    is_connected : Proc(IConnectedIdentityProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_url : Proc(IConnectedIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_URL, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_account_state : Proc(IConnectedIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::ACCOUNT_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct IConnectedIdentityProviderVtable
+    getter query_interface : Proc(IConnectedIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConnectedIdentityProvider*, UInt32)
+    getter release : Proc(IConnectedIdentityProvider*, UInt32)
+    getter connect_identity : Proc(IConnectedIdentityProvider*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter disconnect_identity : Proc(IConnectedIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter is_connected : Proc(IConnectedIdentityProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_url : Proc(IConnectedIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_URL, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_account_state : Proc(IConnectedIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::ACCOUNT_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect_identity, @disconnect_identity, @is_connected, @get_url, @get_account_state)
+    end
+  end
 
   @[Extern]
-  record IConnectedIdentityProvider, lpVtbl : IConnectedIdentityProviderVtable* do
+  struct IConnectedIdentityProvider
     GUID = LibC::GUID.new(0xb7417b54_u32, 0xe08c_u16, 0x429b_u16, StaticArray[0x96_u8, 0xc8_u8, 0x67_u8, 0x8d_u8, 0x13_u8, 0x69_u8, 0xec_u8, 0xb1_u8])
+    getter lpVtbl : IConnectedIdentityProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConnectedIdentityProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -379,26 +407,30 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record AsyncIConnectedIdentityProviderVtable,
-    query_interface : Proc(AsyncIConnectedIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIConnectedIdentityProvider*, UInt32),
-    release : Proc(AsyncIConnectedIdentityProvider*, UInt32),
-    begin_connect_identity : Proc(AsyncIConnectedIdentityProvider*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    finish_connect_identity : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT),
-    begin_disconnect_identity : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT),
-    finish_disconnect_identity : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT),
-    begin_is_connected : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT),
-    finish_is_connected : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    begin_get_url : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_URL, Void*, Win32cr::Foundation::HRESULT),
-    finish_get_url : Proc(AsyncIConnectedIdentityProvider*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    begin_get_account_state : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT),
-    finish_get_account_state : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::ACCOUNT_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIConnectedIdentityProviderVtable
+    getter query_interface : Proc(AsyncIConnectedIdentityProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIConnectedIdentityProvider*, UInt32)
+    getter release : Proc(AsyncIConnectedIdentityProvider*, UInt32)
+    getter begin_connect_identity : Proc(AsyncIConnectedIdentityProvider*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter finish_connect_identity : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter begin_disconnect_identity : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter finish_disconnect_identity : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter begin_is_connected : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter finish_is_connected : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter begin_get_url : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_URL, Void*, Win32cr::Foundation::HRESULT)
+    getter finish_get_url : Proc(AsyncIConnectedIdentityProvider*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter begin_get_account_state : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Foundation::HRESULT)
+    getter finish_get_account_state : Proc(AsyncIConnectedIdentityProvider*, Win32cr::Security::Authentication::Identity::Provider::ACCOUNT_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_connect_identity, @finish_connect_identity, @begin_disconnect_identity, @finish_disconnect_identity, @begin_is_connected, @finish_is_connected, @begin_get_url, @finish_get_url, @begin_get_account_state, @finish_get_account_state)
+    end
+  end
 
   @[Extern]
-  record AsyncIConnectedIdentityProvider, lpVtbl : AsyncIConnectedIdentityProviderVtable* do
+  struct AsyncIConnectedIdentityProvider
     GUID = LibC::GUID.new(0x9ce55141_u32, 0xbce9_u16, 0x4e15_u16, StaticArray[0x82_u8, 0x4d_u8, 0x43_u8, 0xd7_u8, 0x9f_u8, 0x51_u8, 0x2f_u8, 0x93_u8])
+    getter lpVtbl : AsyncIConnectedIdentityProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIConnectedIdentityProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -442,18 +474,22 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record IIdentityAuthenticationVtable,
-    query_interface : Proc(IIdentityAuthentication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIdentityAuthentication*, UInt32),
-    release : Proc(IIdentityAuthentication*, UInt32),
-    set_identity_credential : Proc(IIdentityAuthentication*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    validate_identity_credential : Proc(IIdentityAuthentication*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IIdentityAuthenticationVtable
+    getter query_interface : Proc(IIdentityAuthentication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIdentityAuthentication*, UInt32)
+    getter release : Proc(IIdentityAuthentication*, UInt32)
+    getter set_identity_credential : Proc(IIdentityAuthentication*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter validate_identity_credential : Proc(IIdentityAuthentication*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_identity_credential, @validate_identity_credential)
+    end
+  end
 
   @[Extern]
-  record IIdentityAuthentication, lpVtbl : IIdentityAuthenticationVtable* do
+  struct IIdentityAuthentication
     GUID = LibC::GUID.new(0x5e7ef254_u32, 0x979f_u16, 0x43b5_u16, StaticArray[0xb7_u8, 0x4e_u8, 0x6_u8, 0xe4_u8, 0xeb_u8, 0x7d_u8, 0xf0_u8, 0xf9_u8])
+    getter lpVtbl : IIdentityAuthenticationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIdentityAuthentication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -473,20 +509,24 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record AsyncIIdentityAuthenticationVtable,
-    query_interface : Proc(AsyncIIdentityAuthentication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIIdentityAuthentication*, UInt32),
-    release : Proc(AsyncIIdentityAuthentication*, UInt32),
-    begin_set_identity_credential : Proc(AsyncIIdentityAuthentication*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    finish_set_identity_credential : Proc(AsyncIIdentityAuthentication*, Win32cr::Foundation::HRESULT),
-    begin_validate_identity_credential : Proc(AsyncIIdentityAuthentication*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    finish_validate_identity_credential : Proc(AsyncIIdentityAuthentication*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIIdentityAuthenticationVtable
+    getter query_interface : Proc(AsyncIIdentityAuthentication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIIdentityAuthentication*, UInt32)
+    getter release : Proc(AsyncIIdentityAuthentication*, UInt32)
+    getter begin_set_identity_credential : Proc(AsyncIIdentityAuthentication*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter finish_set_identity_credential : Proc(AsyncIIdentityAuthentication*, Win32cr::Foundation::HRESULT)
+    getter begin_validate_identity_credential : Proc(AsyncIIdentityAuthentication*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter finish_validate_identity_credential : Proc(AsyncIIdentityAuthentication*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_set_identity_credential, @finish_set_identity_credential, @begin_validate_identity_credential, @finish_validate_identity_credential)
+    end
+  end
 
   @[Extern]
-  record AsyncIIdentityAuthentication, lpVtbl : AsyncIIdentityAuthenticationVtable* do
+  struct AsyncIIdentityAuthentication
     GUID = LibC::GUID.new(0xf9a2f918_u32, 0xfeca_u16, 0x4e9c_u16, StaticArray[0x96_u8, 0x33_u8, 0x61_u8, 0xcb_u8, 0xf1_u8, 0x3e_u8, 0xd3_u8, 0x4d_u8])
+    getter lpVtbl : AsyncIIdentityAuthenticationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIIdentityAuthentication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -512,22 +552,26 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record IIdentityStoreVtable,
-    query_interface : Proc(IIdentityStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIdentityStore*, UInt32),
-    release : Proc(IIdentityStore*, UInt32),
-    get_count : Proc(IIdentityStore*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IIdentityStore*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_to_cache : Proc(IIdentityStore*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    convert_to_sid : Proc(IIdentityStore*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt16, UInt8*, UInt16*, Win32cr::Foundation::HRESULT),
-    enumerate_identities : Proc(IIdentityStore*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_TYPE, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    reset : Proc(IIdentityStore*, Win32cr::Foundation::HRESULT)
-
+  struct IIdentityStoreVtable
+    getter query_interface : Proc(IIdentityStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIdentityStore*, UInt32)
+    getter release : Proc(IIdentityStore*, UInt32)
+    getter get_count : Proc(IIdentityStore*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IIdentityStore*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_to_cache : Proc(IIdentityStore*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter convert_to_sid : Proc(IIdentityStore*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt16, UInt8*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter enumerate_identities : Proc(IIdentityStore*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_TYPE, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IIdentityStore*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @add_to_cache, @convert_to_sid, @enumerate_identities, @reset)
+    end
+  end
 
   @[Extern]
-  record IIdentityStore, lpVtbl : IIdentityStoreVtable* do
+  struct IIdentityStore
     GUID = LibC::GUID.new(0xdf586fa5_u32, 0x6f35_u16, 0x44f1_u16, StaticArray[0xb2_u8, 0x9_u8, 0xb3_u8, 0x8e_u8, 0x16_u8, 0x97_u8, 0x72_u8, 0xeb_u8])
+    getter lpVtbl : IIdentityStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIdentityStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -559,28 +603,32 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record AsyncIIdentityStoreVtable,
-    query_interface : Proc(AsyncIIdentityStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIIdentityStore*, UInt32),
-    release : Proc(AsyncIIdentityStore*, UInt32),
-    begin_get_count : Proc(AsyncIIdentityStore*, Win32cr::Foundation::HRESULT),
-    finish_get_count : Proc(AsyncIIdentityStore*, UInt32*, Win32cr::Foundation::HRESULT),
-    begin_get_at : Proc(AsyncIIdentityStore*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    finish_get_at : Proc(AsyncIIdentityStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    begin_add_to_cache : Proc(AsyncIIdentityStore*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    finish_add_to_cache : Proc(AsyncIIdentityStore*, Win32cr::Foundation::HRESULT),
-    begin_convert_to_sid : Proc(AsyncIIdentityStore*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt16, UInt8*, Win32cr::Foundation::HRESULT),
-    finish_convert_to_sid : Proc(AsyncIIdentityStore*, UInt8*, UInt16*, Win32cr::Foundation::HRESULT),
-    begin_enumerate_identities : Proc(AsyncIIdentityStore*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_TYPE, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    finish_enumerate_identities : Proc(AsyncIIdentityStore*, Void**, Win32cr::Foundation::HRESULT),
-    begin_reset : Proc(AsyncIIdentityStore*, Win32cr::Foundation::HRESULT),
-    finish_reset : Proc(AsyncIIdentityStore*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIIdentityStoreVtable
+    getter query_interface : Proc(AsyncIIdentityStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIIdentityStore*, UInt32)
+    getter release : Proc(AsyncIIdentityStore*, UInt32)
+    getter begin_get_count : Proc(AsyncIIdentityStore*, Win32cr::Foundation::HRESULT)
+    getter finish_get_count : Proc(AsyncIIdentityStore*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin_get_at : Proc(AsyncIIdentityStore*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter finish_get_at : Proc(AsyncIIdentityStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_add_to_cache : Proc(AsyncIIdentityStore*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter finish_add_to_cache : Proc(AsyncIIdentityStore*, Win32cr::Foundation::HRESULT)
+    getter begin_convert_to_sid : Proc(AsyncIIdentityStore*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt16, UInt8*, Win32cr::Foundation::HRESULT)
+    getter finish_convert_to_sid : Proc(AsyncIIdentityStore*, UInt8*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter begin_enumerate_identities : Proc(AsyncIIdentityStore*, Win32cr::Security::Authentication::Identity::Provider::IDENTITY_TYPE, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter finish_enumerate_identities : Proc(AsyncIIdentityStore*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_reset : Proc(AsyncIIdentityStore*, Win32cr::Foundation::HRESULT)
+    getter finish_reset : Proc(AsyncIIdentityStore*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_get_count, @finish_get_count, @begin_get_at, @finish_get_at, @begin_add_to_cache, @finish_add_to_cache, @begin_convert_to_sid, @finish_convert_to_sid, @begin_enumerate_identities, @finish_enumerate_identities, @begin_reset, @finish_reset)
+    end
+  end
 
   @[Extern]
-  record AsyncIIdentityStore, lpVtbl : AsyncIIdentityStoreVtable* do
+  struct AsyncIIdentityStore
     GUID = LibC::GUID.new(0xeefa1616_u32, 0x48de_u16, 0x4872_u16, StaticArray[0xaa_u8, 0x64_u8, 0x6e_u8, 0x62_u8, 0x6_u8, 0x53_u8, 0x5a_u8, 0x51_u8])
+    getter lpVtbl : AsyncIIdentityStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIIdentityStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -630,18 +678,22 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record IIdentityStoreExVtable,
-    query_interface : Proc(IIdentityStoreEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIdentityStoreEx*, UInt32),
-    release : Proc(IIdentityStoreEx*, UInt32),
-    create_connected_identity : Proc(IIdentityStoreEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    delete_connected_identity : Proc(IIdentityStoreEx*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IIdentityStoreExVtable
+    getter query_interface : Proc(IIdentityStoreEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIdentityStoreEx*, UInt32)
+    getter release : Proc(IIdentityStoreEx*, UInt32)
+    getter create_connected_identity : Proc(IIdentityStoreEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter delete_connected_identity : Proc(IIdentityStoreEx*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_connected_identity, @delete_connected_identity)
+    end
+  end
 
   @[Extern]
-  record IIdentityStoreEx, lpVtbl : IIdentityStoreExVtable* do
+  struct IIdentityStoreEx
     GUID = LibC::GUID.new(0xf9f9eb98_u32, 0x8f7f_u16, 0x4e38_u16, StaticArray[0x95_u8, 0x77_u8, 0x69_u8, 0x80_u8, 0x11_u8, 0x4c_u8, 0xe3_u8, 0x2b_u8])
+    getter lpVtbl : IIdentityStoreExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIdentityStoreEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -661,20 +713,24 @@ module Win32cr::Security::Authentication::Identity::Provider
   end
 
   @[Extern]
-
-  record AsyncIIdentityStoreExVtable,
-    query_interface : Proc(AsyncIIdentityStoreEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIIdentityStoreEx*, UInt32),
-    release : Proc(AsyncIIdentityStoreEx*, UInt32),
-    begin_create_connected_identity : Proc(AsyncIIdentityStoreEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    finish_create_connected_identity : Proc(AsyncIIdentityStoreEx*, Win32cr::Foundation::HRESULT),
-    begin_delete_connected_identity : Proc(AsyncIIdentityStoreEx*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    finish_delete_connected_identity : Proc(AsyncIIdentityStoreEx*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIIdentityStoreExVtable
+    getter query_interface : Proc(AsyncIIdentityStoreEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIIdentityStoreEx*, UInt32)
+    getter release : Proc(AsyncIIdentityStoreEx*, UInt32)
+    getter begin_create_connected_identity : Proc(AsyncIIdentityStoreEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter finish_create_connected_identity : Proc(AsyncIIdentityStoreEx*, Win32cr::Foundation::HRESULT)
+    getter begin_delete_connected_identity : Proc(AsyncIIdentityStoreEx*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter finish_delete_connected_identity : Proc(AsyncIIdentityStoreEx*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_create_connected_identity, @finish_create_connected_identity, @begin_delete_connected_identity, @finish_delete_connected_identity)
+    end
+  end
 
   @[Extern]
-  record AsyncIIdentityStoreEx, lpVtbl : AsyncIIdentityStoreExVtable* do
+  struct AsyncIIdentityStoreEx
     GUID = LibC::GUID.new(0xfca3af9a_u32, 0x8a07_u16, 0x4eae_u16, StaticArray[0x86_u8, 0x32_u8, 0xec_u8, 0x3d_u8, 0xe6_u8, 0x58_u8, 0xa3_u8, 0x6a_u8])
+    getter lpVtbl : AsyncIIdentityStoreExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIIdentityStoreEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

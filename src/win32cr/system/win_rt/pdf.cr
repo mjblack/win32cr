@@ -22,18 +22,22 @@ module Win32cr::System::WinRT::Pdf
   end
 
   @[Extern]
-
-  record IPdfRendererNativeVtable,
-    query_interface : Proc(IPdfRendererNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPdfRendererNative*, UInt32),
-    release : Proc(IPdfRendererNative*, UInt32),
-    render_page_to_surface : Proc(IPdfRendererNative*, Void*, Void*, Win32cr::Foundation::POINT, Win32cr::System::WinRT::Pdf::PDF_RENDER_PARAMS*, Win32cr::Foundation::HRESULT),
-    render_page_to_device_context : Proc(IPdfRendererNative*, Void*, Void*, Win32cr::System::WinRT::Pdf::PDF_RENDER_PARAMS*, Win32cr::Foundation::HRESULT)
-
+  struct IPdfRendererNativeVtable
+    getter query_interface : Proc(IPdfRendererNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPdfRendererNative*, UInt32)
+    getter release : Proc(IPdfRendererNative*, UInt32)
+    getter render_page_to_surface : Proc(IPdfRendererNative*, Void*, Void*, Win32cr::Foundation::POINT, Win32cr::System::WinRT::Pdf::PDF_RENDER_PARAMS*, Win32cr::Foundation::HRESULT)
+    getter render_page_to_device_context : Proc(IPdfRendererNative*, Void*, Void*, Win32cr::System::WinRT::Pdf::PDF_RENDER_PARAMS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @render_page_to_surface, @render_page_to_device_context)
+    end
+  end
 
   @[Extern]
-  record IPdfRendererNative, lpVtbl : IPdfRendererNativeVtable* do
+  struct IPdfRendererNative
     GUID = LibC::GUID.new(0x7d9dcd91_u32, 0xd277_u16, 0x4947_u16, StaticArray[0x85_u8, 0x27_u8, 0x7_u8, 0xa0_u8, 0xda_u8, 0xed_u8, 0xa9_u8, 0x4a_u8])
+    getter lpVtbl : IPdfRendererNativeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPdfRendererNative*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

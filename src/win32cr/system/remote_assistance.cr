@@ -30,21 +30,25 @@ module Win32cr::System::RemoteAssistance
   end
 
   @[Extern]
-
-  record IRendezvousSessionVtable,
-    query_interface : Proc(IRendezvousSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRendezvousSession*, UInt32),
-    release : Proc(IRendezvousSession*, UInt32),
-    get_State : Proc(IRendezvousSession*, Win32cr::System::RemoteAssistance::RENDEZVOUS_SESSION_STATE*, Win32cr::Foundation::HRESULT),
-    get_RemoteUser : Proc(IRendezvousSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(IRendezvousSession*, Int32*, Win32cr::Foundation::HRESULT),
-    send_context_data : Proc(IRendezvousSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IRendezvousSession*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IRendezvousSessionVtable
+    getter query_interface : Proc(IRendezvousSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRendezvousSession*, UInt32)
+    getter release : Proc(IRendezvousSession*, UInt32)
+    getter get_State : Proc(IRendezvousSession*, Win32cr::System::RemoteAssistance::RENDEZVOUS_SESSION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_RemoteUser : Proc(IRendezvousSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(IRendezvousSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter send_context_data : Proc(IRendezvousSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IRendezvousSession*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_State, @get_RemoteUser, @get_Flags, @send_context_data, @terminate)
+    end
+  end
 
   @[Extern]
-  record IRendezvousSession, lpVtbl : IRendezvousSessionVtable* do
+  struct IRendezvousSession
     GUID = LibC::GUID.new(0x9ba4b1dd_u32, 0x8b0c_u16, 0x48b7_u16, StaticArray[0x9e_u8, 0x7c_u8, 0x2f_u8, 0x25_u8, 0x85_u8, 0x7c_u8, 0x8d_u8, 0xf5_u8])
+    getter lpVtbl : IRendezvousSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRendezvousSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -73,20 +77,24 @@ module Win32cr::System::RemoteAssistance
   end
 
   @[Extern]
-
-  record DRendezvousSessionEventsVtable,
-    query_interface : Proc(DRendezvousSessionEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DRendezvousSessionEvents*, UInt32),
-    release : Proc(DRendezvousSessionEvents*, UInt32),
-    get_type_info_count : Proc(DRendezvousSessionEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DRendezvousSessionEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DRendezvousSessionEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DRendezvousSessionEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct DRendezvousSessionEventsVtable
+    getter query_interface : Proc(DRendezvousSessionEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DRendezvousSessionEvents*, UInt32)
+    getter release : Proc(DRendezvousSessionEvents*, UInt32)
+    getter get_type_info_count : Proc(DRendezvousSessionEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DRendezvousSessionEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DRendezvousSessionEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DRendezvousSessionEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record DRendezvousSessionEvents, lpVtbl : DRendezvousSessionEventsVtable* do
+  struct DRendezvousSessionEvents
     GUID = LibC::GUID.new(0x3fa19cf8_u32, 0x64c4_u16, 0x4f53_u16, StaticArray[0xae_u8, 0x60_u8, 0x63_u8, 0x5b_u8, 0x38_u8, 0x6_u8, 0xec_u8, 0xa6_u8])
+    getter lpVtbl : DRendezvousSessionEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DRendezvousSessionEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -112,17 +120,21 @@ module Win32cr::System::RemoteAssistance
   end
 
   @[Extern]
-
-  record IRendezvousApplicationVtable,
-    query_interface : Proc(IRendezvousApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRendezvousApplication*, UInt32),
-    release : Proc(IRendezvousApplication*, UInt32),
-    set_rendezvous_session : Proc(IRendezvousApplication*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IRendezvousApplicationVtable
+    getter query_interface : Proc(IRendezvousApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRendezvousApplication*, UInt32)
+    getter release : Proc(IRendezvousApplication*, UInt32)
+    getter set_rendezvous_session : Proc(IRendezvousApplication*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_rendezvous_session)
+    end
+  end
 
   @[Extern]
-  record IRendezvousApplication, lpVtbl : IRendezvousApplicationVtable* do
+  struct IRendezvousApplication
     GUID = LibC::GUID.new(0x4f4d070b_u32, 0xa275_u16, 0x49fb_u16, StaticArray[0xb1_u8, 0xd_u8, 0x8e_u8, 0xc2_u8, 0x63_u8, 0x87_u8, 0xb5_u8, 0xd_u8])
+    getter lpVtbl : IRendezvousApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRendezvousApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

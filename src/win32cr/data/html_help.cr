@@ -485,40 +485,44 @@ module Win32cr::Data::HtmlHelp
   end
 
   @[Extern]
-
-  record IITPropListVtable,
-    query_interface : Proc(IITPropList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IITPropList*, UInt32),
-    release : Proc(IITPropList*, UInt32),
-    get_class_id : Proc(IITPropList*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_dirty : Proc(IITPropList*, Win32cr::Foundation::HRESULT),
-    load : Proc(IITPropList*, Void*, Win32cr::Foundation::HRESULT),
-    save : Proc(IITPropList*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_size_max : Proc(IITPropList*, UInt64*, Win32cr::Foundation::HRESULT),
-    init_new : Proc(IITPropList*, Win32cr::Foundation::HRESULT),
-    set_1 : Proc(IITPropList*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_2 : Proc(IITPropList*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_3 : Proc(IITPropList*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    add : Proc(IITPropList*, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT),
-    get : Proc(IITPropList*, UInt32, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IITPropList*, Win32cr::Foundation::HRESULT),
-    set_persist_1 : Proc(IITPropList*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_persist_2 : Proc(IITPropList*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_first : Proc(IITPropList*, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT),
-    get_next : Proc(IITPropList*, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT),
-    get_prop_count : Proc(IITPropList*, Int32*, Win32cr::Foundation::HRESULT),
-    save_header : Proc(IITPropList*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    save_data : Proc(IITPropList*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_header_size : Proc(IITPropList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(IITPropList*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    save_data_to_stream : Proc(IITPropList*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    load_from_mem : Proc(IITPropList*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    save_to_mem : Proc(IITPropList*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IITPropListVtable
+    getter query_interface : Proc(IITPropList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IITPropList*, UInt32)
+    getter release : Proc(IITPropList*, UInt32)
+    getter get_class_id : Proc(IITPropList*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_dirty : Proc(IITPropList*, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IITPropList*, Void*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IITPropList*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_size_max : Proc(IITPropList*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter init_new : Proc(IITPropList*, Win32cr::Foundation::HRESULT)
+    getter set_1 : Proc(IITPropList*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_2 : Proc(IITPropList*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_3 : Proc(IITPropList*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IITPropList*, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IITPropList*, UInt32, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IITPropList*, Win32cr::Foundation::HRESULT)
+    getter set_persist_1 : Proc(IITPropList*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_persist_2 : Proc(IITPropList*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_first : Proc(IITPropList*, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT)
+    getter get_next : Proc(IITPropList*, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT)
+    getter get_prop_count : Proc(IITPropList*, Int32*, Win32cr::Foundation::HRESULT)
+    getter save_header : Proc(IITPropList*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_data : Proc(IITPropList*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_header_size : Proc(IITPropList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(IITPropList*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter save_data_to_stream : Proc(IITPropList*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter load_from_mem : Proc(IITPropList*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_to_mem : Proc(IITPropList*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @is_dirty, @load, @save, @get_size_max, @init_new, @set_1, @set_2, @set_3, @add, @get, @clear, @set_persist_1, @set_persist_2, @get_first, @get_next, @get_prop_count, @save_header, @save_data, @get_header_size, @get_data_size, @save_data_to_stream, @load_from_mem, @save_to_mem)
+    end
+  end
 
   @[Extern]
-  record IITPropList, lpVtbl : IITPropListVtable* do
+  struct IITPropList
     GUID = LibC::GUID.new(0x1f403bb1_u32, 0x9997_u16, 0x11d0_u16, StaticArray[0xa8_u8, 0x50_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6c_u8, 0x7d_u8, 0x1_u8])
+    getter lpVtbl : IITPropListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IITPropList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -604,21 +608,25 @@ module Win32cr::Data::HtmlHelp
   end
 
   @[Extern]
-
-  record IITDatabaseVtable,
-    query_interface : Proc(IITDatabase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IITDatabase*, UInt32),
-    release : Proc(IITDatabase*, UInt32),
-    open : Proc(IITDatabase*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    close : Proc(IITDatabase*, Win32cr::Foundation::HRESULT),
-    create_object : Proc(IITDatabase*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_object : Proc(IITDatabase*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_persistence : Proc(IITDatabase*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IITDatabaseVtable
+    getter query_interface : Proc(IITDatabase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IITDatabase*, UInt32)
+    getter release : Proc(IITDatabase*, UInt32)
+    getter open : Proc(IITDatabase*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IITDatabase*, Win32cr::Foundation::HRESULT)
+    getter create_object : Proc(IITDatabase*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_object : Proc(IITDatabase*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_persistence : Proc(IITDatabase*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @close, @create_object, @get_object, @get_object_persistence)
+    end
+  end
 
   @[Extern]
-  record IITDatabase, lpVtbl : IITDatabaseVtable* do
+  struct IITDatabase
     GUID = LibC::GUID.new(0x8fa0d5a2_u32, 0xdedf_u16, 0x11d0_u16, StaticArray[0x9a_u8, 0x61_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x8b_u8, 0xf7_u8])
+    getter lpVtbl : IITDatabaseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IITDatabase*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -647,18 +655,22 @@ module Win32cr::Data::HtmlHelp
   end
 
   @[Extern]
-
-  record IStemSinkVtable,
-    query_interface : Proc(IStemSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStemSink*, UInt32),
-    release : Proc(IStemSink*, UInt32),
-    put_alt_word : Proc(IStemSink*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    put_word : Proc(IStemSink*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IStemSinkVtable
+    getter query_interface : Proc(IStemSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStemSink*, UInt32)
+    getter release : Proc(IStemSink*, UInt32)
+    getter put_alt_word : Proc(IStemSink*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter put_word : Proc(IStemSink*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_alt_word, @put_word)
+    end
+  end
 
   @[Extern]
-  record IStemSink, lpVtbl : IStemSinkVtable* do
+  struct IStemSink
     GUID = LibC::GUID.new(0xfe77c330_u32, 0x7f42_u16, 0x11ce_u16, StaticArray[0xbe_u8, 0x57_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x51_u8, 0xfe_u8, 0x20_u8])
+    getter lpVtbl : IStemSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStemSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -678,21 +690,25 @@ module Win32cr::Data::HtmlHelp
   end
 
   @[Extern]
-
-  record IStemmerConfigVtable,
-    query_interface : Proc(IStemmerConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStemmerConfig*, UInt32),
-    release : Proc(IStemmerConfig*, UInt32),
-    set_locale_info : Proc(IStemmerConfig*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_locale_info : Proc(IStemmerConfig*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_control_info : Proc(IStemmerConfig*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_control_info : Proc(IStemmerConfig*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    load_external_stemmer_data : Proc(IStemmerConfig*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IStemmerConfigVtable
+    getter query_interface : Proc(IStemmerConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStemmerConfig*, UInt32)
+    getter release : Proc(IStemmerConfig*, UInt32)
+    getter set_locale_info : Proc(IStemmerConfig*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_locale_info : Proc(IStemmerConfig*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_control_info : Proc(IStemmerConfig*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_control_info : Proc(IStemmerConfig*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter load_external_stemmer_data : Proc(IStemmerConfig*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_locale_info, @get_locale_info, @set_control_info, @get_control_info, @load_external_stemmer_data)
+    end
+  end
 
   @[Extern]
-  record IStemmerConfig, lpVtbl : IStemmerConfigVtable* do
+  struct IStemmerConfig
     GUID = LibC::GUID.new(0x8fa0d5a7_u32, 0xdedf_u16, 0x11d0_u16, StaticArray[0x9a_u8, 0x61_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x8b_u8, 0xf7_u8])
+    getter lpVtbl : IStemmerConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStemmerConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -721,25 +737,29 @@ module Win32cr::Data::HtmlHelp
   end
 
   @[Extern]
-
-  record IWordBreakerConfigVtable,
-    query_interface : Proc(IWordBreakerConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWordBreakerConfig*, UInt32),
-    release : Proc(IWordBreakerConfig*, UInt32),
-    set_locale_info : Proc(IWordBreakerConfig*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_locale_info : Proc(IWordBreakerConfig*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_break_word_type : Proc(IWordBreakerConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_break_word_type : Proc(IWordBreakerConfig*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_control_info : Proc(IWordBreakerConfig*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_control_info : Proc(IWordBreakerConfig*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    load_external_breaker_data : Proc(IWordBreakerConfig*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_word_stemmer : Proc(IWordBreakerConfig*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_word_stemmer : Proc(IWordBreakerConfig*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWordBreakerConfigVtable
+    getter query_interface : Proc(IWordBreakerConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWordBreakerConfig*, UInt32)
+    getter release : Proc(IWordBreakerConfig*, UInt32)
+    getter set_locale_info : Proc(IWordBreakerConfig*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_locale_info : Proc(IWordBreakerConfig*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_break_word_type : Proc(IWordBreakerConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_break_word_type : Proc(IWordBreakerConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_control_info : Proc(IWordBreakerConfig*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_control_info : Proc(IWordBreakerConfig*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter load_external_breaker_data : Proc(IWordBreakerConfig*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_word_stemmer : Proc(IWordBreakerConfig*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_word_stemmer : Proc(IWordBreakerConfig*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_locale_info, @get_locale_info, @set_break_word_type, @get_break_word_type, @set_control_info, @get_control_info, @load_external_breaker_data, @set_word_stemmer, @get_word_stemmer)
+    end
+  end
 
   @[Extern]
-  record IWordBreakerConfig, lpVtbl : IWordBreakerConfigVtable* do
+  struct IWordBreakerConfig
     GUID = LibC::GUID.new(0x8fa0d5a6_u32, 0xdedf_u16, 0x11d0_u16, StaticArray[0x9a_u8, 0x61_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x8b_u8, 0xf7_u8])
+    getter lpVtbl : IWordBreakerConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWordBreakerConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -780,46 +800,50 @@ module Win32cr::Data::HtmlHelp
   end
 
   @[Extern]
-
-  record IITResultSetVtable,
-    query_interface : Proc(IITResultSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IITResultSet*, UInt32),
-    release : Proc(IITResultSet*, UInt32),
-    set_column_priority : Proc(IITResultSet*, Int32, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT),
-    set_column_heap : Proc(IITResultSet*, Int32, Void*, Win32cr::Data::HtmlHelp::PFNCOLHEAPFREE, Win32cr::Foundation::HRESULT),
-    set_key_prop : Proc(IITResultSet*, UInt32, Win32cr::Foundation::HRESULT),
-    add_1 : Proc(IITResultSet*, UInt32, UInt32, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT),
-    add_2 : Proc(IITResultSet*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT),
-    add_3 : Proc(IITResultSet*, UInt32, Void*, UInt32, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT),
-    add_4 : Proc(IITResultSet*, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IITResultSet*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    set_1 : Proc(IITResultSet*, Int32, Int32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_2 : Proc(IITResultSet*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_3 : Proc(IITResultSet*, Int32, Int32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    set_4 : Proc(IITResultSet*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    copy : Proc(IITResultSet*, Void*, Win32cr::Foundation::HRESULT),
-    append_rows : Proc(IITResultSet*, Void*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get : Proc(IITResultSet*, Int32, Int32, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT),
-    get_key_prop : Proc(IITResultSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_column_priority : Proc(IITResultSet*, Int32, Win32cr::Data::HtmlHelp::PRIORITY*, Win32cr::Foundation::HRESULT),
-    get_row_count : Proc(IITResultSet*, Int32*, Win32cr::Foundation::HRESULT),
-    get_column_count : Proc(IITResultSet*, Int32*, Win32cr::Foundation::HRESULT),
-    get_column_1 : Proc(IITResultSet*, Int32, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Data::HtmlHelp::PRIORITY*, Win32cr::Foundation::HRESULT),
-    get_column_2 : Proc(IITResultSet*, Int32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_column_from_prop_id : Proc(IITResultSet*, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IITResultSet*, Win32cr::Foundation::HRESULT),
-    clear_rows : Proc(IITResultSet*, Win32cr::Foundation::HRESULT),
-    free : Proc(IITResultSet*, Win32cr::Foundation::HRESULT),
-    is_completed : Proc(IITResultSet*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IITResultSet*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IITResultSet*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_row_status : Proc(IITResultSet*, Int32, Int32, Win32cr::Data::HtmlHelp::ROWSTATUS*, Win32cr::Foundation::HRESULT),
-    get_column_status : Proc(IITResultSet*, Win32cr::Data::HtmlHelp::COLUMNSTATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IITResultSetVtable
+    getter query_interface : Proc(IITResultSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IITResultSet*, UInt32)
+    getter release : Proc(IITResultSet*, UInt32)
+    getter set_column_priority : Proc(IITResultSet*, Int32, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT)
+    getter set_column_heap : Proc(IITResultSet*, Int32, Void*, Win32cr::Data::HtmlHelp::PFNCOLHEAPFREE, Win32cr::Foundation::HRESULT)
+    getter set_key_prop : Proc(IITResultSet*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_1 : Proc(IITResultSet*, UInt32, UInt32, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT)
+    getter add_2 : Proc(IITResultSet*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT)
+    getter add_3 : Proc(IITResultSet*, UInt32, Void*, UInt32, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT)
+    getter add_4 : Proc(IITResultSet*, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IITResultSet*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_1 : Proc(IITResultSet*, Int32, Int32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_2 : Proc(IITResultSet*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_3 : Proc(IITResultSet*, Int32, Int32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_4 : Proc(IITResultSet*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(IITResultSet*, Void*, Win32cr::Foundation::HRESULT)
+    getter append_rows : Proc(IITResultSet*, Void*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IITResultSet*, Int32, Int32, Win32cr::Data::HtmlHelp::CProperty*, Win32cr::Foundation::HRESULT)
+    getter get_key_prop : Proc(IITResultSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_column_priority : Proc(IITResultSet*, Int32, Win32cr::Data::HtmlHelp::PRIORITY*, Win32cr::Foundation::HRESULT)
+    getter get_row_count : Proc(IITResultSet*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_column_count : Proc(IITResultSet*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_column_1 : Proc(IITResultSet*, Int32, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Data::HtmlHelp::PRIORITY*, Win32cr::Foundation::HRESULT)
+    getter get_column_2 : Proc(IITResultSet*, Int32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_column_from_prop_id : Proc(IITResultSet*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IITResultSet*, Win32cr::Foundation::HRESULT)
+    getter clear_rows : Proc(IITResultSet*, Win32cr::Foundation::HRESULT)
+    getter free : Proc(IITResultSet*, Win32cr::Foundation::HRESULT)
+    getter is_completed : Proc(IITResultSet*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IITResultSet*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IITResultSet*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_row_status : Proc(IITResultSet*, Int32, Int32, Win32cr::Data::HtmlHelp::ROWSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_column_status : Proc(IITResultSet*, Win32cr::Data::HtmlHelp::COLUMNSTATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_column_priority, @set_column_heap, @set_key_prop, @add_1, @add_2, @add_3, @add_4, @append, @set_1, @set_2, @set_3, @set_4, @copy, @append_rows, @get, @get_key_prop, @get_column_priority, @get_row_count, @get_column_count, @get_column_1, @get_column_2, @get_column_from_prop_id, @clear, @clear_rows, @free, @is_completed, @cancel, @pause, @get_row_status, @get_column_status)
+    end
+  end
 
   @[Extern]
-  record IITResultSet, lpVtbl : IITResultSetVtable* do
+  struct IITResultSet
     GUID = LibC::GUID.new(0x3bb91d41_u32, 0x998b_u16, 0x11d0_u16, StaticArray[0xa8_u8, 0x50_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6c_u8, 0x7d_u8, 0x1_u8])
+    getter lpVtbl : IITResultSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IITResultSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

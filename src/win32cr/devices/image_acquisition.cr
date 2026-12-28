@@ -1799,25 +1799,29 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaDevMgrVtable,
-    query_interface : Proc(IWiaDevMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaDevMgr*, UInt32),
-    release : Proc(IWiaDevMgr*, UInt32),
-    enum_device_info : Proc(IWiaDevMgr*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_device : Proc(IWiaDevMgr*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    select_device_dlg : Proc(IWiaDevMgr*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT),
-    select_device_dlg_id : Proc(IWiaDevMgr*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_image_dlg : Proc(IWiaDevMgr*, Win32cr::Foundation::HWND, Int32, Int32, Int32, Void*, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    register_event_callback_program : Proc(IWiaDevMgr*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    register_event_callback_interface : Proc(IWiaDevMgr*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_event_callback_clsid : Proc(IWiaDevMgr*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_device_dlg : Proc(IWiaDevMgr*, Win32cr::Foundation::HWND, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWiaDevMgrVtable
+    getter query_interface : Proc(IWiaDevMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaDevMgr*, UInt32)
+    getter release : Proc(IWiaDevMgr*, UInt32)
+    getter enum_device_info : Proc(IWiaDevMgr*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device : Proc(IWiaDevMgr*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter select_device_dlg : Proc(IWiaDevMgr*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT)
+    getter select_device_dlg_id : Proc(IWiaDevMgr*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_image_dlg : Proc(IWiaDevMgr*, Win32cr::Foundation::HWND, Int32, Int32, Int32, Void*, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter register_event_callback_program : Proc(IWiaDevMgr*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter register_event_callback_interface : Proc(IWiaDevMgr*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_event_callback_clsid : Proc(IWiaDevMgr*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_device_dlg : Proc(IWiaDevMgr*, Win32cr::Foundation::HWND, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_device_info, @create_device, @select_device_dlg, @select_device_dlg_id, @get_image_dlg, @register_event_callback_program, @register_event_callback_interface, @register_event_callback_clsid, @add_device_dlg)
+    end
+  end
 
   @[Extern]
-  record IWiaDevMgr, lpVtbl : IWiaDevMgrVtable* do
+  struct IWiaDevMgr
     GUID = LibC::GUID.new(0x5eb2502a_u32, 0x8cf1_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x92_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x1e_u8, 0xd8_u8, 0x11_u8])
+    getter lpVtbl : IWiaDevMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaDevMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1858,21 +1862,25 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IEnumWIA_DEV_INFOVtable,
-    query_interface : Proc(IEnumWIA_DEV_INFO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumWIA_DEV_INFO*, UInt32),
-    release : Proc(IEnumWIA_DEV_INFO*, UInt32),
-    next__ : Proc(IEnumWIA_DEV_INFO*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumWIA_DEV_INFO*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumWIA_DEV_INFO*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumWIA_DEV_INFO*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumWIA_DEV_INFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumWIA_DEV_INFOVtable
+    getter query_interface : Proc(IEnumWIA_DEV_INFO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumWIA_DEV_INFO*, UInt32)
+    getter release : Proc(IEnumWIA_DEV_INFO*, UInt32)
+    getter next__ : Proc(IEnumWIA_DEV_INFO*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumWIA_DEV_INFO*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumWIA_DEV_INFO*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumWIA_DEV_INFO*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumWIA_DEV_INFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumWIA_DEV_INFO, lpVtbl : IEnumWIA_DEV_INFOVtable* do
+  struct IEnumWIA_DEV_INFO
     GUID = LibC::GUID.new(0x5e38b83c_u32, 0x8cf1_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x92_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x1e_u8, 0xd8_u8, 0x11_u8])
+    getter lpVtbl : IEnumWIA_DEV_INFOVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumWIA_DEV_INFO*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1901,17 +1909,21 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaEventCallbackVtable,
-    query_interface : Proc(IWiaEventCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaEventCallback*, UInt32),
-    release : Proc(IWiaEventCallback*, UInt32),
-    image_event_callback : Proc(IWiaEventCallback*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWiaEventCallbackVtable
+    getter query_interface : Proc(IWiaEventCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaEventCallback*, UInt32)
+    getter release : Proc(IWiaEventCallback*, UInt32)
+    getter image_event_callback : Proc(IWiaEventCallback*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @image_event_callback)
+    end
+  end
 
   @[Extern]
-  record IWiaEventCallback, lpVtbl : IWiaEventCallbackVtable* do
+  struct IWiaEventCallback
     GUID = LibC::GUID.new(0xae6287b0_u32, 0x84_u16, 0x11d2_u16, StaticArray[0x97_u8, 0x3b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x6_u8, 0x8f_u8, 0x2e_u8])
+    getter lpVtbl : IWiaEventCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaEventCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1928,17 +1940,21 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaDataCallbackVtable,
-    query_interface : Proc(IWiaDataCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaDataCallback*, UInt32),
-    release : Proc(IWiaDataCallback*, UInt32),
-    banded_data_callback : Proc(IWiaDataCallback*, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaDataCallbackVtable
+    getter query_interface : Proc(IWiaDataCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaDataCallback*, UInt32)
+    getter release : Proc(IWiaDataCallback*, UInt32)
+    getter banded_data_callback : Proc(IWiaDataCallback*, Int32, Int32, Int32, Int32, Int32, Int32, Int32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @banded_data_callback)
+    end
+  end
 
   @[Extern]
-  record IWiaDataCallback, lpVtbl : IWiaDataCallbackVtable* do
+  struct IWiaDataCallback
     GUID = LibC::GUID.new(0xa558a866_u32, 0xa5b0_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x8f_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x72_u8, 0xdc_u8, 0x3c_u8])
+    getter lpVtbl : IWiaDataCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaDataCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1955,21 +1971,25 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaDataTransferVtable,
-    query_interface : Proc(IWiaDataTransfer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaDataTransfer*, UInt32),
-    release : Proc(IWiaDataTransfer*, UInt32),
-    idtGetData : Proc(IWiaDataTransfer*, Win32cr::System::Com::STGMEDIUM*, Void*, Win32cr::Foundation::HRESULT),
-    idtGetBandedData : Proc(IWiaDataTransfer*, Win32cr::Devices::ImageAcquisition::WIA_DATA_TRANSFER_INFO*, Void*, Win32cr::Foundation::HRESULT),
-    idtQueryGetData : Proc(IWiaDataTransfer*, Win32cr::Devices::ImageAcquisition::WIA_FORMAT_INFO*, Win32cr::Foundation::HRESULT),
-    idtEnumWIA_FORMAT_INFO : Proc(IWiaDataTransfer*, Void**, Win32cr::Foundation::HRESULT),
-    idtGetExtendedTransferInfo : Proc(IWiaDataTransfer*, Win32cr::Devices::ImageAcquisition::WIA_EXTENDED_TRANSFER_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaDataTransferVtable
+    getter query_interface : Proc(IWiaDataTransfer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaDataTransfer*, UInt32)
+    getter release : Proc(IWiaDataTransfer*, UInt32)
+    getter idtGetData : Proc(IWiaDataTransfer*, Win32cr::System::Com::STGMEDIUM*, Void*, Win32cr::Foundation::HRESULT)
+    getter idtGetBandedData : Proc(IWiaDataTransfer*, Win32cr::Devices::ImageAcquisition::WIA_DATA_TRANSFER_INFO*, Void*, Win32cr::Foundation::HRESULT)
+    getter idtQueryGetData : Proc(IWiaDataTransfer*, Win32cr::Devices::ImageAcquisition::WIA_FORMAT_INFO*, Win32cr::Foundation::HRESULT)
+    getter idtEnumWIA_FORMAT_INFO : Proc(IWiaDataTransfer*, Void**, Win32cr::Foundation::HRESULT)
+    getter idtGetExtendedTransferInfo : Proc(IWiaDataTransfer*, Win32cr::Devices::ImageAcquisition::WIA_EXTENDED_TRANSFER_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @idtGetData, @idtGetBandedData, @idtQueryGetData, @idtEnumWIA_FORMAT_INFO, @idtGetExtendedTransferInfo)
+    end
+  end
 
   @[Extern]
-  record IWiaDataTransfer, lpVtbl : IWiaDataTransferVtable* do
+  struct IWiaDataTransfer
     GUID = LibC::GUID.new(0xa6cef998_u32, 0xa5b0_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x8f_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x72_u8, 0xdc_u8, 0x3c_u8])
+    getter lpVtbl : IWiaDataTransferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaDataTransfer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1998,31 +2018,35 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaItemVtable,
-    query_interface : Proc(IWiaItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaItem*, UInt32),
-    release : Proc(IWiaItem*, UInt32),
-    get_item_type : Proc(IWiaItem*, Int32*, Win32cr::Foundation::HRESULT),
-    analyze_item : Proc(IWiaItem*, Int32, Win32cr::Foundation::HRESULT),
-    enum_child_items : Proc(IWiaItem*, Void**, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(IWiaItem*, Int32, Win32cr::Foundation::HRESULT),
-    create_child_item : Proc(IWiaItem*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_register_event_info : Proc(IWiaItem*, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    find_item_by_name : Proc(IWiaItem*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    device_dlg : Proc(IWiaItem*, Win32cr::Foundation::HWND, Int32, Int32, Int32*, Void***, Win32cr::Foundation::HRESULT),
-    device_command : Proc(IWiaItem*, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_item : Proc(IWiaItem*, Void**, Win32cr::Foundation::HRESULT),
-    enum_device_capabilities : Proc(IWiaItem*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    dump_item_data : Proc(IWiaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    dump_drv_item_data : Proc(IWiaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    dump_tree_item_data : Proc(IWiaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    diagnostic : Proc(IWiaItem*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaItemVtable
+    getter query_interface : Proc(IWiaItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaItem*, UInt32)
+    getter release : Proc(IWiaItem*, UInt32)
+    getter get_item_type : Proc(IWiaItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter analyze_item : Proc(IWiaItem*, Int32, Win32cr::Foundation::HRESULT)
+    getter enum_child_items : Proc(IWiaItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(IWiaItem*, Int32, Win32cr::Foundation::HRESULT)
+    getter create_child_item : Proc(IWiaItem*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_register_event_info : Proc(IWiaItem*, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_item_by_name : Proc(IWiaItem*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter device_dlg : Proc(IWiaItem*, Win32cr::Foundation::HWND, Int32, Int32, Int32*, Void***, Win32cr::Foundation::HRESULT)
+    getter device_command : Proc(IWiaItem*, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_item : Proc(IWiaItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_device_capabilities : Proc(IWiaItem*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter dump_item_data : Proc(IWiaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter dump_drv_item_data : Proc(IWiaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter dump_tree_item_data : Proc(IWiaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter diagnostic : Proc(IWiaItem*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_type, @analyze_item, @enum_child_items, @delete_item, @create_child_item, @enum_register_event_info, @find_item_by_name, @device_dlg, @device_command, @get_root_item, @enum_device_capabilities, @dump_item_data, @dump_drv_item_data, @dump_tree_item_data, @diagnostic)
+    end
+  end
 
   @[Extern]
-  record IWiaItem, lpVtbl : IWiaItemVtable* do
+  struct IWiaItem
     GUID = LibC::GUID.new(0x4db1ad10_u32, 0x3391_u16, 0x11d2_u16, StaticArray[0x9a_u8, 0x33_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xa3_u8, 0x61_u8, 0x45_u8])
+    getter lpVtbl : IWiaItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2081,32 +2105,36 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaPropertyStorageVtable,
-    query_interface : Proc(IWiaPropertyStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaPropertyStorage*, UInt32),
-    release : Proc(IWiaPropertyStorage*, UInt32),
-    read_multiple : Proc(IWiaPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    write_multiple : Proc(IWiaPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_multiple : Proc(IWiaPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::Foundation::HRESULT),
-    read_property_names : Proc(IWiaPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    write_property_names : Proc(IWiaPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    delete_property_names : Proc(IWiaPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IWiaPropertyStorage*, UInt32, Win32cr::Foundation::HRESULT),
-    revert : Proc(IWiaPropertyStorage*, Win32cr::Foundation::HRESULT),
-    enum__ : Proc(IWiaPropertyStorage*, Void**, Win32cr::Foundation::HRESULT),
-    set_times : Proc(IWiaPropertyStorage*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    set_class : Proc(IWiaPropertyStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    stat : Proc(IWiaPropertyStorage*, Win32cr::System::Com::StructuredStorage::STATPROPSETSTG*, Win32cr::Foundation::HRESULT),
-    get_property_attributes : Proc(IWiaPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, UInt32*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWiaPropertyStorage*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_stream : Proc(IWiaPropertyStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_property_stream : Proc(IWiaPropertyStorage*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaPropertyStorageVtable
+    getter query_interface : Proc(IWiaPropertyStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaPropertyStorage*, UInt32)
+    getter release : Proc(IWiaPropertyStorage*, UInt32)
+    getter read_multiple : Proc(IWiaPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter write_multiple : Proc(IWiaPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_multiple : Proc(IWiaPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::Foundation::HRESULT)
+    getter read_property_names : Proc(IWiaPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter write_property_names : Proc(IWiaPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter delete_property_names : Proc(IWiaPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IWiaPropertyStorage*, UInt32, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(IWiaPropertyStorage*, Win32cr::Foundation::HRESULT)
+    getter enum__ : Proc(IWiaPropertyStorage*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_times : Proc(IWiaPropertyStorage*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter set_class : Proc(IWiaPropertyStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(IWiaPropertyStorage*, Win32cr::System::Com::StructuredStorage::STATPROPSETSTG*, Win32cr::Foundation::HRESULT)
+    getter get_property_attributes : Proc(IWiaPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, UInt32*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWiaPropertyStorage*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_stream : Proc(IWiaPropertyStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_property_stream : Proc(IWiaPropertyStorage*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read_multiple, @write_multiple, @delete_multiple, @read_property_names, @write_property_names, @delete_property_names, @commit, @revert, @enum__, @set_times, @set_class, @stat, @get_property_attributes, @get_count, @get_property_stream, @set_property_stream)
+    end
+  end
 
   @[Extern]
-  record IWiaPropertyStorage, lpVtbl : IWiaPropertyStorageVtable* do
+  struct IWiaPropertyStorage
     GUID = LibC::GUID.new(0x98b5e8a0_u32, 0x29cc_u16, 0x491a_u16, StaticArray[0xaa_u8, 0xc0_u8, 0xe6_u8, 0xdb_u8, 0x4f_u8, 0xdc_u8, 0xce_u8, 0xb6_u8])
+    getter lpVtbl : IWiaPropertyStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaPropertyStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2168,21 +2196,25 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IEnumWiaItemVtable,
-    query_interface : Proc(IEnumWiaItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumWiaItem*, UInt32),
-    release : Proc(IEnumWiaItem*, UInt32),
-    next__ : Proc(IEnumWiaItem*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumWiaItem*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumWiaItem*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumWiaItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumWiaItem*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumWiaItemVtable
+    getter query_interface : Proc(IEnumWiaItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumWiaItem*, UInt32)
+    getter release : Proc(IEnumWiaItem*, UInt32)
+    getter next__ : Proc(IEnumWiaItem*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumWiaItem*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumWiaItem*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumWiaItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumWiaItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumWiaItem, lpVtbl : IEnumWiaItemVtable* do
+  struct IEnumWiaItem
     GUID = LibC::GUID.new(0x5e8383fc_u32, 0x3391_u16, 0x11d2_u16, StaticArray[0x9a_u8, 0x33_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xa3_u8, 0x61_u8, 0x45_u8])
+    getter lpVtbl : IEnumWiaItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumWiaItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2211,21 +2243,25 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IEnumWIA_DEV_CAPSVtable,
-    query_interface : Proc(IEnumWIA_DEV_CAPS*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumWIA_DEV_CAPS*, UInt32),
-    release : Proc(IEnumWIA_DEV_CAPS*, UInt32),
-    next__ : Proc(IEnumWIA_DEV_CAPS*, UInt32, Win32cr::Devices::ImageAcquisition::WIA_DEV_CAP*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumWIA_DEV_CAPS*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumWIA_DEV_CAPS*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumWIA_DEV_CAPS*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumWIA_DEV_CAPS*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumWIA_DEV_CAPSVtable
+    getter query_interface : Proc(IEnumWIA_DEV_CAPS*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumWIA_DEV_CAPS*, UInt32)
+    getter release : Proc(IEnumWIA_DEV_CAPS*, UInt32)
+    getter next__ : Proc(IEnumWIA_DEV_CAPS*, UInt32, Win32cr::Devices::ImageAcquisition::WIA_DEV_CAP*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumWIA_DEV_CAPS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumWIA_DEV_CAPS*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumWIA_DEV_CAPS*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumWIA_DEV_CAPS*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumWIA_DEV_CAPS, lpVtbl : IEnumWIA_DEV_CAPSVtable* do
+  struct IEnumWIA_DEV_CAPS
     GUID = LibC::GUID.new(0x1fcc4287_u32, 0xaca6_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x93_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x72_u8, 0xdc_u8, 0x3c_u8])
+    getter lpVtbl : IEnumWIA_DEV_CAPSVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumWIA_DEV_CAPS*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2254,21 +2290,25 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IEnumWIA_FORMAT_INFOVtable,
-    query_interface : Proc(IEnumWIA_FORMAT_INFO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumWIA_FORMAT_INFO*, UInt32),
-    release : Proc(IEnumWIA_FORMAT_INFO*, UInt32),
-    next__ : Proc(IEnumWIA_FORMAT_INFO*, UInt32, Win32cr::Devices::ImageAcquisition::WIA_FORMAT_INFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumWIA_FORMAT_INFO*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumWIA_FORMAT_INFO*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumWIA_FORMAT_INFO*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumWIA_FORMAT_INFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumWIA_FORMAT_INFOVtable
+    getter query_interface : Proc(IEnumWIA_FORMAT_INFO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumWIA_FORMAT_INFO*, UInt32)
+    getter release : Proc(IEnumWIA_FORMAT_INFO*, UInt32)
+    getter next__ : Proc(IEnumWIA_FORMAT_INFO*, UInt32, Win32cr::Devices::ImageAcquisition::WIA_FORMAT_INFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumWIA_FORMAT_INFO*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumWIA_FORMAT_INFO*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumWIA_FORMAT_INFO*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumWIA_FORMAT_INFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumWIA_FORMAT_INFO, lpVtbl : IEnumWIA_FORMAT_INFOVtable* do
+  struct IEnumWIA_FORMAT_INFO
     GUID = LibC::GUID.new(0x81befc5b_u32, 0x656d_u16, 0x44f1_u16, StaticArray[0xb2_u8, 0x4c_u8, 0xd4_u8, 0x1d_u8, 0x51_u8, 0xb4_u8, 0xdc_u8, 0x81_u8])
+    getter lpVtbl : IEnumWIA_FORMAT_INFOVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumWIA_FORMAT_INFO*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2297,19 +2337,23 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaLogVtable,
-    query_interface : Proc(IWiaLog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaLog*, UInt32),
-    release : Proc(IWiaLog*, UInt32),
-    initialize_log : Proc(IWiaLog*, Int32, Win32cr::Foundation::HRESULT),
-    hResult : Proc(IWiaLog*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    log : Proc(IWiaLog*, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWiaLogVtable
+    getter query_interface : Proc(IWiaLog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaLog*, UInt32)
+    getter release : Proc(IWiaLog*, UInt32)
+    getter initialize_log : Proc(IWiaLog*, Int32, Win32cr::Foundation::HRESULT)
+    getter hResult : Proc(IWiaLog*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter log : Proc(IWiaLog*, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_log, @hResult, @log)
+    end
+  end
 
   @[Extern]
-  record IWiaLog, lpVtbl : IWiaLogVtable* do
+  struct IWiaLog
     GUID = LibC::GUID.new(0xa00c10b6_u32, 0x82a1_u16, 0x452f_u16, StaticArray[0x8b_u8, 0x6c_u8, 0x86_u8, 0x6_u8, 0x2a_u8, 0xad_u8, 0x68_u8, 0x90_u8])
+    getter lpVtbl : IWiaLogVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaLog*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2332,21 +2376,25 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaLogExVtable,
-    query_interface : Proc(IWiaLogEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaLogEx*, UInt32),
-    release : Proc(IWiaLogEx*, UInt32),
-    initialize_log_ex : Proc(IWiaLogEx*, UInt8*, Win32cr::Foundation::HRESULT),
-    hResult : Proc(IWiaLogEx*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    log : Proc(IWiaLogEx*, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    hResultEx : Proc(IWiaLogEx*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    log_ex : Proc(IWiaLogEx*, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWiaLogExVtable
+    getter query_interface : Proc(IWiaLogEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaLogEx*, UInt32)
+    getter release : Proc(IWiaLogEx*, UInt32)
+    getter initialize_log_ex : Proc(IWiaLogEx*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter hResult : Proc(IWiaLogEx*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter log : Proc(IWiaLogEx*, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter hResultEx : Proc(IWiaLogEx*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter log_ex : Proc(IWiaLogEx*, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_log_ex, @hResult, @log, @hResultEx, @log_ex)
+    end
+  end
 
   @[Extern]
-  record IWiaLogEx, lpVtbl : IWiaLogExVtable* do
+  struct IWiaLogEx
     GUID = LibC::GUID.new(0xaf1f22ac_u32, 0x7a40_u16, 0x4787_u16, StaticArray[0xb4_u8, 0x21_u8, 0xae_u8, 0xb4_u8, 0x7a_u8, 0x1f_u8, 0xbd_u8, 0xb_u8])
+    getter lpVtbl : IWiaLogExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaLogEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2375,17 +2423,21 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaNotifyDevMgrVtable,
-    query_interface : Proc(IWiaNotifyDevMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaNotifyDevMgr*, UInt32),
-    release : Proc(IWiaNotifyDevMgr*, UInt32),
-    new_device_arrival : Proc(IWiaNotifyDevMgr*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaNotifyDevMgrVtable
+    getter query_interface : Proc(IWiaNotifyDevMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaNotifyDevMgr*, UInt32)
+    getter release : Proc(IWiaNotifyDevMgr*, UInt32)
+    getter new_device_arrival : Proc(IWiaNotifyDevMgr*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @new_device_arrival)
+    end
+  end
 
   @[Extern]
-  record IWiaNotifyDevMgr, lpVtbl : IWiaNotifyDevMgrVtable* do
+  struct IWiaNotifyDevMgr
     GUID = LibC::GUID.new(0x70681ea0_u32, 0xe7bf_u16, 0x4291_u16, StaticArray[0x9f_u8, 0xb1_u8, 0x4e_u8, 0x88_u8, 0x13_u8, 0xa3_u8, 0xf7_u8, 0x8e_u8])
+    getter lpVtbl : IWiaNotifyDevMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaNotifyDevMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2402,19 +2454,23 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaItemExtrasVtable,
-    query_interface : Proc(IWiaItemExtras*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaItemExtras*, UInt32),
-    release : Proc(IWiaItemExtras*, UInt32),
-    get_extended_error_info : Proc(IWiaItemExtras*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    escape : Proc(IWiaItemExtras*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    cancel_pending_io : Proc(IWiaItemExtras*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaItemExtrasVtable
+    getter query_interface : Proc(IWiaItemExtras*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaItemExtras*, UInt32)
+    getter release : Proc(IWiaItemExtras*, UInt32)
+    getter get_extended_error_info : Proc(IWiaItemExtras*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter escape : Proc(IWiaItemExtras*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter cancel_pending_io : Proc(IWiaItemExtras*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_extended_error_info, @escape, @cancel_pending_io)
+    end
+  end
 
   @[Extern]
-  record IWiaItemExtras, lpVtbl : IWiaItemExtrasVtable* do
+  struct IWiaItemExtras
     GUID = LibC::GUID.new(0x6291ef2c_u32, 0x36ef_u16, 0x4532_u16, StaticArray[0x87_u8, 0x6a_u8, 0x8e_u8, 0x13_u8, 0x25_u8, 0x93_u8, 0x77_u8, 0x8d_u8])
+    getter lpVtbl : IWiaItemExtrasVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaItemExtras*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2437,18 +2493,22 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaAppErrorHandlerVtable,
-    query_interface : Proc(IWiaAppErrorHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaAppErrorHandler*, UInt32),
-    release : Proc(IWiaAppErrorHandler*, UInt32),
-    get_window : Proc(IWiaAppErrorHandler*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    report_status : Proc(IWiaAppErrorHandler*, Int32, Void*, Win32cr::Foundation::HRESULT, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWiaAppErrorHandlerVtable
+    getter query_interface : Proc(IWiaAppErrorHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaAppErrorHandler*, UInt32)
+    getter release : Proc(IWiaAppErrorHandler*, UInt32)
+    getter get_window : Proc(IWiaAppErrorHandler*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter report_status : Proc(IWiaAppErrorHandler*, Int32, Void*, Win32cr::Foundation::HRESULT, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_window, @report_status)
+    end
+  end
 
   @[Extern]
-  record IWiaAppErrorHandler, lpVtbl : IWiaAppErrorHandlerVtable* do
+  struct IWiaAppErrorHandler
     GUID = LibC::GUID.new(0x6c16186c_u32, 0xd0a6_u16, 0x400c_u16, StaticArray[0x80_u8, 0xf4_u8, 0xd2_u8, 0x69_u8, 0x86_u8, 0xa0_u8, 0xe7_u8, 0x34_u8])
+    getter lpVtbl : IWiaAppErrorHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaAppErrorHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2468,18 +2528,22 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaErrorHandlerVtable,
-    query_interface : Proc(IWiaErrorHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaErrorHandler*, UInt32),
-    release : Proc(IWiaErrorHandler*, UInt32),
-    report_status : Proc(IWiaErrorHandler*, Int32, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT, Int32, Win32cr::Foundation::HRESULT),
-    get_status_description : Proc(IWiaErrorHandler*, Int32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaErrorHandlerVtable
+    getter query_interface : Proc(IWiaErrorHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaErrorHandler*, UInt32)
+    getter release : Proc(IWiaErrorHandler*, UInt32)
+    getter report_status : Proc(IWiaErrorHandler*, Int32, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_status_description : Proc(IWiaErrorHandler*, Int32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @report_status, @get_status_description)
+    end
+  end
 
   @[Extern]
-  record IWiaErrorHandler, lpVtbl : IWiaErrorHandlerVtable* do
+  struct IWiaErrorHandler
     GUID = LibC::GUID.new(0xe4a51b1_u32, 0xbc1f_u16, 0x443d_u16, StaticArray[0xa8_u8, 0x35_u8, 0x72_u8, 0xe8_u8, 0x90_u8, 0x75_u8, 0x9e_u8, 0xf3_u8])
+    getter lpVtbl : IWiaErrorHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaErrorHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2499,20 +2563,24 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaTransferVtable,
-    query_interface : Proc(IWiaTransfer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaTransfer*, UInt32),
-    release : Proc(IWiaTransfer*, UInt32),
-    download : Proc(IWiaTransfer*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    upload : Proc(IWiaTransfer*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IWiaTransfer*, Win32cr::Foundation::HRESULT),
-    enum_wia_format_info : Proc(IWiaTransfer*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWiaTransferVtable
+    getter query_interface : Proc(IWiaTransfer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaTransfer*, UInt32)
+    getter release : Proc(IWiaTransfer*, UInt32)
+    getter download : Proc(IWiaTransfer*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter upload : Proc(IWiaTransfer*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IWiaTransfer*, Win32cr::Foundation::HRESULT)
+    getter enum_wia_format_info : Proc(IWiaTransfer*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @download, @upload, @cancel, @enum_wia_format_info)
+    end
+  end
 
   @[Extern]
-  record IWiaTransfer, lpVtbl : IWiaTransferVtable* do
+  struct IWiaTransfer
     GUID = LibC::GUID.new(0xc39d6942_u32, 0x2f4e_u16, 0x4d04_u16, StaticArray[0x92_u8, 0xfe_u8, 0x4e_u8, 0xf4_u8, 0xd3_u8, 0xa1_u8, 0xde_u8, 0x5a_u8])
+    getter lpVtbl : IWiaTransferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaTransfer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2538,18 +2606,22 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaTransferCallbackVtable,
-    query_interface : Proc(IWiaTransferCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaTransferCallback*, UInt32),
-    release : Proc(IWiaTransferCallback*, UInt32),
-    transfer_callback : Proc(IWiaTransferCallback*, Int32, Win32cr::Devices::ImageAcquisition::WiaTransferParams*, Win32cr::Foundation::HRESULT),
-    get_next_stream : Proc(IWiaTransferCallback*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWiaTransferCallbackVtable
+    getter query_interface : Proc(IWiaTransferCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaTransferCallback*, UInt32)
+    getter release : Proc(IWiaTransferCallback*, UInt32)
+    getter transfer_callback : Proc(IWiaTransferCallback*, Int32, Win32cr::Devices::ImageAcquisition::WiaTransferParams*, Win32cr::Foundation::HRESULT)
+    getter get_next_stream : Proc(IWiaTransferCallback*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @transfer_callback, @get_next_stream)
+    end
+  end
 
   @[Extern]
-  record IWiaTransferCallback, lpVtbl : IWiaTransferCallbackVtable* do
+  struct IWiaTransferCallback
     GUID = LibC::GUID.new(0x27d4eaaf_u32, 0x28a6_u16, 0x4ca5_u16, StaticArray[0x9a_u8, 0xab_u8, 0xe6_u8, 0x78_u8, 0x16_u8, 0x8b_u8, 0x95_u8, 0x27_u8])
+    getter lpVtbl : IWiaTransferCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaTransferCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2569,17 +2641,21 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaSegmentationFilterVtable,
-    query_interface : Proc(IWiaSegmentationFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaSegmentationFilter*, UInt32),
-    release : Proc(IWiaSegmentationFilter*, UInt32),
-    detect_regions : Proc(IWiaSegmentationFilter*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaSegmentationFilterVtable
+    getter query_interface : Proc(IWiaSegmentationFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaSegmentationFilter*, UInt32)
+    getter release : Proc(IWiaSegmentationFilter*, UInt32)
+    getter detect_regions : Proc(IWiaSegmentationFilter*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @detect_regions)
+    end
+  end
 
   @[Extern]
-  record IWiaSegmentationFilter, lpVtbl : IWiaSegmentationFilterVtable* do
+  struct IWiaSegmentationFilter
     GUID = LibC::GUID.new(0xec46a697_u32, 0xac04_u16, 0x4447_u16, StaticArray[0x8f_u8, 0x65_u8, 0xff_u8, 0x63_u8, 0xd5_u8, 0x15_u8, 0x4b_u8, 0x21_u8])
+    getter lpVtbl : IWiaSegmentationFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaSegmentationFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2596,20 +2672,24 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaImageFilterVtable,
-    query_interface : Proc(IWiaImageFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaImageFilter*, UInt32),
-    release : Proc(IWiaImageFilter*, UInt32),
-    initialize_filter : Proc(IWiaImageFilter*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    set_new_callback : Proc(IWiaImageFilter*, Void*, Win32cr::Foundation::HRESULT),
-    filter_preview_image : Proc(IWiaImageFilter*, Int32, Void*, Win32cr::Foundation::RECT, Void*, Win32cr::Foundation::HRESULT),
-    apply_properties : Proc(IWiaImageFilter*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaImageFilterVtable
+    getter query_interface : Proc(IWiaImageFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaImageFilter*, UInt32)
+    getter release : Proc(IWiaImageFilter*, UInt32)
+    getter initialize_filter : Proc(IWiaImageFilter*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_new_callback : Proc(IWiaImageFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter filter_preview_image : Proc(IWiaImageFilter*, Int32, Void*, Win32cr::Foundation::RECT, Void*, Win32cr::Foundation::HRESULT)
+    getter apply_properties : Proc(IWiaImageFilter*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_filter, @set_new_callback, @filter_preview_image, @apply_properties)
+    end
+  end
 
   @[Extern]
-  record IWiaImageFilter, lpVtbl : IWiaImageFilterVtable* do
+  struct IWiaImageFilter
     GUID = LibC::GUID.new(0xa8a79ffa_u32, 0x450b_u16, 0x41f1_u16, StaticArray[0x8f_u8, 0x87_u8, 0x84_u8, 0x9c_u8, 0xcd_u8, 0x94_u8, 0xeb_u8, 0xf6_u8])
+    getter lpVtbl : IWiaImageFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaImageFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2635,20 +2715,24 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaPreviewVtable,
-    query_interface : Proc(IWiaPreview*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaPreview*, UInt32),
-    release : Proc(IWiaPreview*, UInt32),
-    get_new_preview : Proc(IWiaPreview*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    update_preview : Proc(IWiaPreview*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    detect_regions : Proc(IWiaPreview*, Int32, Win32cr::Foundation::HRESULT),
-    clear : Proc(IWiaPreview*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaPreviewVtable
+    getter query_interface : Proc(IWiaPreview*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaPreview*, UInt32)
+    getter release : Proc(IWiaPreview*, UInt32)
+    getter get_new_preview : Proc(IWiaPreview*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter update_preview : Proc(IWiaPreview*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter detect_regions : Proc(IWiaPreview*, Int32, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IWiaPreview*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_new_preview, @update_preview, @detect_regions, @clear)
+    end
+  end
 
   @[Extern]
-  record IWiaPreview, lpVtbl : IWiaPreviewVtable* do
+  struct IWiaPreview
     GUID = LibC::GUID.new(0x95c2b4fd_u32, 0x33f2_u16, 0x4d86_u16, StaticArray[0xad_u8, 0x40_u8, 0x94_u8, 0x31_u8, 0xf0_u8, 0xdf_u8, 0x8_u8, 0xf7_u8])
+    getter lpVtbl : IWiaPreviewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaPreview*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2674,21 +2758,25 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IEnumWiaItem2Vtable,
-    query_interface : Proc(IEnumWiaItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumWiaItem2*, UInt32),
-    release : Proc(IEnumWiaItem2*, UInt32),
-    next__ : Proc(IEnumWiaItem2*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumWiaItem2*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumWiaItem2*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumWiaItem2*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumWiaItem2*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumWiaItem2Vtable
+    getter query_interface : Proc(IEnumWiaItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumWiaItem2*, UInt32)
+    getter release : Proc(IEnumWiaItem2*, UInt32)
+    getter next__ : Proc(IEnumWiaItem2*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumWiaItem2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumWiaItem2*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumWiaItem2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumWiaItem2*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumWiaItem2, lpVtbl : IEnumWiaItem2Vtable* do
+  struct IEnumWiaItem2
     GUID = LibC::GUID.new(0x59970af4_u32, 0xcd0d_u16, 0x44d9_u16, StaticArray[0xab_u8, 0x24_u8, 0x52_u8, 0x29_u8, 0x56_u8, 0x30_u8, 0xe5_u8, 0x82_u8])
+    getter lpVtbl : IEnumWiaItem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumWiaItem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2717,32 +2805,36 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaItem2Vtable,
-    query_interface : Proc(IWiaItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaItem2*, UInt32),
-    release : Proc(IWiaItem2*, UInt32),
-    create_child_item : Proc(IWiaItem2*, Int32, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(IWiaItem2*, Int32, Win32cr::Foundation::HRESULT),
-    enum_child_items : Proc(IWiaItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    find_item_by_name : Proc(IWiaItem2*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_item_category : Proc(IWiaItem2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_item_type : Proc(IWiaItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    device_dlg : Proc(IWiaItem2*, Int32, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::BSTR**, Void**, Win32cr::Foundation::HRESULT),
-    device_command : Proc(IWiaItem2*, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_device_capabilities : Proc(IWiaItem2*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    check_extension : Proc(IWiaItem2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_extension : Proc(IWiaItem2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_parent_item : Proc(IWiaItem2*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_item : Proc(IWiaItem2*, Void**, Win32cr::Foundation::HRESULT),
-    get_preview_component : Proc(IWiaItem2*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    enum_register_event_info : Proc(IWiaItem2*, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    diagnostic : Proc(IWiaItem2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaItem2Vtable
+    getter query_interface : Proc(IWiaItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaItem2*, UInt32)
+    getter release : Proc(IWiaItem2*, UInt32)
+    getter create_child_item : Proc(IWiaItem2*, Int32, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(IWiaItem2*, Int32, Win32cr::Foundation::HRESULT)
+    getter enum_child_items : Proc(IWiaItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_item_by_name : Proc(IWiaItem2*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_item_category : Proc(IWiaItem2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_item_type : Proc(IWiaItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter device_dlg : Proc(IWiaItem2*, Int32, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::BSTR**, Void**, Win32cr::Foundation::HRESULT)
+    getter device_command : Proc(IWiaItem2*, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_device_capabilities : Proc(IWiaItem2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter check_extension : Proc(IWiaItem2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_extension : Proc(IWiaItem2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parent_item : Proc(IWiaItem2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_item : Proc(IWiaItem2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_preview_component : Proc(IWiaItem2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_register_event_info : Proc(IWiaItem2*, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter diagnostic : Proc(IWiaItem2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_child_item, @delete_item, @enum_child_items, @find_item_by_name, @get_item_category, @get_item_type, @device_dlg, @device_command, @enum_device_capabilities, @check_extension, @get_extension, @get_parent_item, @get_root_item, @get_preview_component, @enum_register_event_info, @diagnostic)
+    end
+  end
 
   @[Extern]
-  record IWiaItem2, lpVtbl : IWiaItem2Vtable* do
+  struct IWiaItem2
     GUID = LibC::GUID.new(0x6cba0075_u32, 0x1287_u16, 0x407d_u16, StaticArray[0x9b_u8, 0x77_u8, 0xcf_u8, 0xe_u8, 0x3_u8, 0x4_u8, 0x35_u8, 0xcc_u8])
+    getter lpVtbl : IWiaItem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaItem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2804,24 +2896,28 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaDevMgr2Vtable,
-    query_interface : Proc(IWiaDevMgr2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaDevMgr2*, UInt32),
-    release : Proc(IWiaDevMgr2*, UInt32),
-    enum_device_info : Proc(IWiaDevMgr2*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_device : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    select_device_dlg : Proc(IWiaDevMgr2*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT),
-    select_device_dlg_id : Proc(IWiaDevMgr2*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    register_event_callback_interface : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_event_callback_program : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    register_event_callback_clsid : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_image_dlg : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::BSTR**, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWiaDevMgr2Vtable
+    getter query_interface : Proc(IWiaDevMgr2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaDevMgr2*, UInt32)
+    getter release : Proc(IWiaDevMgr2*, UInt32)
+    getter enum_device_info : Proc(IWiaDevMgr2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter select_device_dlg : Proc(IWiaDevMgr2*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT)
+    getter select_device_dlg_id : Proc(IWiaDevMgr2*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter register_event_callback_interface : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_event_callback_program : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter register_event_callback_clsid : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_image_dlg : Proc(IWiaDevMgr2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::BSTR**, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_device_info, @create_device, @select_device_dlg, @select_device_dlg_id, @register_event_callback_interface, @register_event_callback_program, @register_event_callback_clsid, @get_image_dlg)
+    end
+  end
 
   @[Extern]
-  record IWiaDevMgr2, lpVtbl : IWiaDevMgr2Vtable* do
+  struct IWiaDevMgr2
     GUID = LibC::GUID.new(0x79c07cf1_u32, 0xcbdd_u16, 0x41ee_u16, StaticArray[0x8e_u8, 0xc3_u8, 0xf0_u8, 0x0_u8, 0x80_u8, 0xca_u8, 0xda_u8, 0x7a_u8])
+    getter lpVtbl : IWiaDevMgr2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaDevMgr2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2859,33 +2955,37 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaMiniDrvVtable,
-    query_interface : Proc(IWiaMiniDrv*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaMiniDrv*, UInt32),
-    release : Proc(IWiaMiniDrv*, UInt32),
-    drvInitializeWia : Proc(IWiaMiniDrv*, UInt8*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Void*, Void**, Void**, Int32*, Win32cr::Foundation::HRESULT),
-    drvAcquireItemData : Proc(IWiaMiniDrv*, UInt8*, Int32, Win32cr::Devices::ImageAcquisition::MINIDRV_TRANSFER_CONTEXT*, Int32*, Win32cr::Foundation::HRESULT),
-    drvInitItemProperties : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    drvValidateItemProperties : Proc(IWiaMiniDrv*, UInt8*, Int32, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Int32*, Win32cr::Foundation::HRESULT),
-    drvWriteItemProperties : Proc(IWiaMiniDrv*, UInt8*, Int32, Win32cr::Devices::ImageAcquisition::MINIDRV_TRANSFER_CONTEXT*, Int32*, Win32cr::Foundation::HRESULT),
-    drvReadItemProperties : Proc(IWiaMiniDrv*, UInt8*, Int32, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Int32*, Win32cr::Foundation::HRESULT),
-    drvLockWiaDevice : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    drvUnLockWiaDevice : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    drvAnalyzeItem : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    drvGetDeviceErrorStr : Proc(IWiaMiniDrv*, Int32, Int32, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::Foundation::HRESULT),
-    drvDeviceCommand : Proc(IWiaMiniDrv*, UInt8*, Int32, LibC::GUID*, Void**, Int32*, Win32cr::Foundation::HRESULT),
-    drvGetCapabilities : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Devices::ImageAcquisition::WIA_DEV_CAP_DRV**, Int32*, Win32cr::Foundation::HRESULT),
-    drvDeleteItem : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    drvFreeDrvItemContext : Proc(IWiaMiniDrv*, Int32, UInt8*, Int32*, Win32cr::Foundation::HRESULT),
-    drvGetWiaFormatInfo : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Devices::ImageAcquisition::WIA_FORMAT_INFO**, Int32*, Win32cr::Foundation::HRESULT),
-    drvNotifyPnpEvent : Proc(IWiaMiniDrv*, LibC::GUID*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    drvUnInitializeWia : Proc(IWiaMiniDrv*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaMiniDrvVtable
+    getter query_interface : Proc(IWiaMiniDrv*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaMiniDrv*, UInt32)
+    getter release : Proc(IWiaMiniDrv*, UInt32)
+    getter drvInitializeWia : Proc(IWiaMiniDrv*, UInt8*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Void*, Void**, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvAcquireItemData : Proc(IWiaMiniDrv*, UInt8*, Int32, Win32cr::Devices::ImageAcquisition::MINIDRV_TRANSFER_CONTEXT*, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvInitItemProperties : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvValidateItemProperties : Proc(IWiaMiniDrv*, UInt8*, Int32, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvWriteItemProperties : Proc(IWiaMiniDrv*, UInt8*, Int32, Win32cr::Devices::ImageAcquisition::MINIDRV_TRANSFER_CONTEXT*, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvReadItemProperties : Proc(IWiaMiniDrv*, UInt8*, Int32, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvLockWiaDevice : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvUnLockWiaDevice : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvAnalyzeItem : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvGetDeviceErrorStr : Proc(IWiaMiniDrv*, Int32, Int32, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvDeviceCommand : Proc(IWiaMiniDrv*, UInt8*, Int32, LibC::GUID*, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvGetCapabilities : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Devices::ImageAcquisition::WIA_DEV_CAP_DRV**, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvDeleteItem : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvFreeDrvItemContext : Proc(IWiaMiniDrv*, Int32, UInt8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvGetWiaFormatInfo : Proc(IWiaMiniDrv*, UInt8*, Int32, Int32*, Win32cr::Devices::ImageAcquisition::WIA_FORMAT_INFO**, Int32*, Win32cr::Foundation::HRESULT)
+    getter drvNotifyPnpEvent : Proc(IWiaMiniDrv*, LibC::GUID*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter drvUnInitializeWia : Proc(IWiaMiniDrv*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @drvInitializeWia, @drvAcquireItemData, @drvInitItemProperties, @drvValidateItemProperties, @drvWriteItemProperties, @drvReadItemProperties, @drvLockWiaDevice, @drvUnLockWiaDevice, @drvAnalyzeItem, @drvGetDeviceErrorStr, @drvDeviceCommand, @drvGetCapabilities, @drvDeleteItem, @drvFreeDrvItemContext, @drvGetWiaFormatInfo, @drvNotifyPnpEvent, @drvUnInitializeWia)
+    end
+  end
 
   @[Extern]
-  record IWiaMiniDrv, lpVtbl : IWiaMiniDrvVtable* do
+  struct IWiaMiniDrv
     GUID = LibC::GUID.new(0xd8cdee14_u32, 0x3c6c_u16, 0x11d2_u16, StaticArray[0x9a_u8, 0x35_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xa3_u8, 0x61_u8, 0x45_u8])
+    getter lpVtbl : IWiaMiniDrvVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaMiniDrv*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2950,17 +3050,21 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaMiniDrvCallBackVtable,
-    query_interface : Proc(IWiaMiniDrvCallBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaMiniDrvCallBack*, UInt32),
-    release : Proc(IWiaMiniDrvCallBack*, UInt32),
-    mini_drv_callback : Proc(IWiaMiniDrvCallBack*, Int32, Int32, Int32, Int32, Int32, Win32cr::Devices::ImageAcquisition::MINIDRV_TRANSFER_CONTEXT*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWiaMiniDrvCallBackVtable
+    getter query_interface : Proc(IWiaMiniDrvCallBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaMiniDrvCallBack*, UInt32)
+    getter release : Proc(IWiaMiniDrvCallBack*, UInt32)
+    getter mini_drv_callback : Proc(IWiaMiniDrvCallBack*, Int32, Int32, Int32, Int32, Int32, Win32cr::Devices::ImageAcquisition::MINIDRV_TRANSFER_CONTEXT*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @mini_drv_callback)
+    end
+  end
 
   @[Extern]
-  record IWiaMiniDrvCallBack, lpVtbl : IWiaMiniDrvCallBackVtable* do
+  struct IWiaMiniDrvCallBack
     GUID = LibC::GUID.new(0x33a57d5a_u32, 0x3de8_u16, 0x11d2_u16, StaticArray[0x9a_u8, 0x36_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xa3_u8, 0x61_u8, 0x45_u8])
+    getter lpVtbl : IWiaMiniDrvCallBackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaMiniDrvCallBack*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2977,18 +3081,22 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaMiniDrvTransferCallbackVtable,
-    query_interface : Proc(IWiaMiniDrvTransferCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaMiniDrvTransferCallback*, UInt32),
-    release : Proc(IWiaMiniDrvTransferCallback*, UInt32),
-    get_next_stream : Proc(IWiaMiniDrvTransferCallback*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    send_message : Proc(IWiaMiniDrvTransferCallback*, Int32, Win32cr::Devices::ImageAcquisition::WiaTransferParams*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaMiniDrvTransferCallbackVtable
+    getter query_interface : Proc(IWiaMiniDrvTransferCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaMiniDrvTransferCallback*, UInt32)
+    getter release : Proc(IWiaMiniDrvTransferCallback*, UInt32)
+    getter get_next_stream : Proc(IWiaMiniDrvTransferCallback*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter send_message : Proc(IWiaMiniDrvTransferCallback*, Int32, Win32cr::Devices::ImageAcquisition::WiaTransferParams*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_next_stream, @send_message)
+    end
+  end
 
   @[Extern]
-  record IWiaMiniDrvTransferCallback, lpVtbl : IWiaMiniDrvTransferCallbackVtable* do
+  struct IWiaMiniDrvTransferCallback
     GUID = LibC::GUID.new(0xa9d2ee89_u32, 0x2ce5_u16, 0x4ff0_u16, StaticArray[0x8a_u8, 0xdb_u8, 0xc9_u8, 0x61_u8, 0xd1_u8, 0xd7_u8, 0x74_u8, 0xca_u8])
+    getter lpVtbl : IWiaMiniDrvTransferCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaMiniDrvTransferCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3008,29 +3116,33 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaDrvItemVtable,
-    query_interface : Proc(IWiaDrvItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaDrvItem*, UInt32),
-    release : Proc(IWiaDrvItem*, UInt32),
-    get_item_flags : Proc(IWiaDrvItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_device_spec_context : Proc(IWiaDrvItem*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_full_item_name : Proc(IWiaDrvItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_item_name : Proc(IWiaDrvItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_item_to_folder : Proc(IWiaDrvItem*, Void*, Win32cr::Foundation::HRESULT),
-    unlink_item_tree : Proc(IWiaDrvItem*, Int32, Win32cr::Foundation::HRESULT),
-    remove_item_from_folder : Proc(IWiaDrvItem*, Int32, Win32cr::Foundation::HRESULT),
-    find_item_by_name : Proc(IWiaDrvItem*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    find_child_item_by_name : Proc(IWiaDrvItem*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parent_item : Proc(IWiaDrvItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_first_child_item : Proc(IWiaDrvItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_next_sibling_item : Proc(IWiaDrvItem*, Void**, Win32cr::Foundation::HRESULT),
-    dump_item_data : Proc(IWiaDrvItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaDrvItemVtable
+    getter query_interface : Proc(IWiaDrvItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaDrvItem*, UInt32)
+    getter release : Proc(IWiaDrvItem*, UInt32)
+    getter get_item_flags : Proc(IWiaDrvItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_device_spec_context : Proc(IWiaDrvItem*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_full_item_name : Proc(IWiaDrvItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_item_name : Proc(IWiaDrvItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_item_to_folder : Proc(IWiaDrvItem*, Void*, Win32cr::Foundation::HRESULT)
+    getter unlink_item_tree : Proc(IWiaDrvItem*, Int32, Win32cr::Foundation::HRESULT)
+    getter remove_item_from_folder : Proc(IWiaDrvItem*, Int32, Win32cr::Foundation::HRESULT)
+    getter find_item_by_name : Proc(IWiaDrvItem*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter find_child_item_by_name : Proc(IWiaDrvItem*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parent_item : Proc(IWiaDrvItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_child_item : Proc(IWiaDrvItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_next_sibling_item : Proc(IWiaDrvItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter dump_item_data : Proc(IWiaDrvItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_flags, @get_device_spec_context, @get_full_item_name, @get_item_name, @add_item_to_folder, @unlink_item_tree, @remove_item_from_folder, @find_item_by_name, @find_child_item_by_name, @get_parent_item, @get_first_child_item, @get_next_sibling_item, @dump_item_data)
+    end
+  end
 
   @[Extern]
-  record IWiaDrvItem, lpVtbl : IWiaDrvItemVtable* do
+  struct IWiaDrvItem
     GUID = LibC::GUID.new(0x1f02b5c5_u32, 0xb00c_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x94_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x72_u8, 0xdc_u8, 0x3c_u8])
+    getter lpVtbl : IWiaDrvItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaDrvItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3083,29 +3195,33 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaVideoVtable,
-    query_interface : Proc(IWiaVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaVideo*, UInt32),
-    release : Proc(IWiaVideo*, UInt32),
-    get_PreviewVisible : Proc(IWiaVideo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_PreviewVisible : Proc(IWiaVideo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_ImagesDirectory : Proc(IWiaVideo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ImagesDirectory : Proc(IWiaVideo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    create_video_by_wia_dev_id : Proc(IWiaVideo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_video_by_dev_num : Proc(IWiaVideo*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_video_by_name : Proc(IWiaVideo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    destroy_video : Proc(IWiaVideo*, Win32cr::Foundation::HRESULT),
-    play : Proc(IWiaVideo*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IWiaVideo*, Win32cr::Foundation::HRESULT),
-    take_picture : Proc(IWiaVideo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    resize_video : Proc(IWiaVideo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_current_state : Proc(IWiaVideo*, Win32cr::Devices::ImageAcquisition::WIAVIDEO_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct IWiaVideoVtable
+    getter query_interface : Proc(IWiaVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaVideo*, UInt32)
+    getter release : Proc(IWiaVideo*, UInt32)
+    getter get_PreviewVisible : Proc(IWiaVideo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PreviewVisible : Proc(IWiaVideo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ImagesDirectory : Proc(IWiaVideo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ImagesDirectory : Proc(IWiaVideo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter create_video_by_wia_dev_id : Proc(IWiaVideo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_video_by_dev_num : Proc(IWiaVideo*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_video_by_name : Proc(IWiaVideo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter destroy_video : Proc(IWiaVideo*, Win32cr::Foundation::HRESULT)
+    getter play : Proc(IWiaVideo*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IWiaVideo*, Win32cr::Foundation::HRESULT)
+    getter take_picture : Proc(IWiaVideo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter resize_video : Proc(IWiaVideo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_current_state : Proc(IWiaVideo*, Win32cr::Devices::ImageAcquisition::WIAVIDEO_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PreviewVisible, @put_PreviewVisible, @get_ImagesDirectory, @put_ImagesDirectory, @create_video_by_wia_dev_id, @create_video_by_dev_num, @create_video_by_name, @destroy_video, @play, @pause, @take_picture, @resize_video, @get_current_state)
+    end
+  end
 
   @[Extern]
-  record IWiaVideo, lpVtbl : IWiaVideoVtable* do
+  struct IWiaVideo
     GUID = LibC::GUID.new(0xd52920aa_u32, 0xdb88_u16, 0x41f0_u16, StaticArray[0x94_u8, 0x6c_u8, 0xe0_u8, 0xd_u8, 0xc0_u8, 0xa1_u8, 0x9c_u8, 0xfa_u8])
+    getter lpVtbl : IWiaVideoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaVideo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3158,18 +3274,22 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaUIExtension2Vtable,
-    query_interface : Proc(IWiaUIExtension2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaUIExtension2*, UInt32),
-    release : Proc(IWiaUIExtension2*, UInt32),
-    device_dialog : Proc(IWiaUIExtension2*, Win32cr::Devices::ImageAcquisition::DEVICEDIALOGDATA2*, Win32cr::Foundation::HRESULT),
-    get_device_icon : Proc(IWiaUIExtension2*, Win32cr::Foundation::BSTR, Win32cr::UI::WindowsAndMessaging::HICON*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWiaUIExtension2Vtable
+    getter query_interface : Proc(IWiaUIExtension2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaUIExtension2*, UInt32)
+    getter release : Proc(IWiaUIExtension2*, UInt32)
+    getter device_dialog : Proc(IWiaUIExtension2*, Win32cr::Devices::ImageAcquisition::DEVICEDIALOGDATA2*, Win32cr::Foundation::HRESULT)
+    getter get_device_icon : Proc(IWiaUIExtension2*, Win32cr::Foundation::BSTR, Win32cr::UI::WindowsAndMessaging::HICON*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @device_dialog, @get_device_icon)
+    end
+  end
 
   @[Extern]
-  record IWiaUIExtension2, lpVtbl : IWiaUIExtension2Vtable* do
+  struct IWiaUIExtension2
     GUID = LibC::GUID.new(0x305600d7_u32, 0x5088_u16, 0x46d7_u16, StaticArray[0x9a_u8, 0x15_u8, 0xb7_u8, 0x7b_u8, 0x9_u8, 0xcd_u8, 0xba_u8, 0x7a_u8])
+    getter lpVtbl : IWiaUIExtension2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaUIExtension2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3189,19 +3309,23 @@ module Win32cr::Devices::ImageAcquisition
   end
 
   @[Extern]
-
-  record IWiaUIExtensionVtable,
-    query_interface : Proc(IWiaUIExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWiaUIExtension*, UInt32),
-    release : Proc(IWiaUIExtension*, UInt32),
-    device_dialog : Proc(IWiaUIExtension*, Win32cr::Devices::ImageAcquisition::DEVICEDIALOGDATA*, Win32cr::Foundation::HRESULT),
-    get_device_icon : Proc(IWiaUIExtension*, Win32cr::Foundation::BSTR, Win32cr::UI::WindowsAndMessaging::HICON*, UInt32, Win32cr::Foundation::HRESULT),
-    get_device_bitmap_logo : Proc(IWiaUIExtension*, Win32cr::Foundation::BSTR, Win32cr::Graphics::Gdi::HBITMAP*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWiaUIExtensionVtable
+    getter query_interface : Proc(IWiaUIExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWiaUIExtension*, UInt32)
+    getter release : Proc(IWiaUIExtension*, UInt32)
+    getter device_dialog : Proc(IWiaUIExtension*, Win32cr::Devices::ImageAcquisition::DEVICEDIALOGDATA*, Win32cr::Foundation::HRESULT)
+    getter get_device_icon : Proc(IWiaUIExtension*, Win32cr::Foundation::BSTR, Win32cr::UI::WindowsAndMessaging::HICON*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_device_bitmap_logo : Proc(IWiaUIExtension*, Win32cr::Foundation::BSTR, Win32cr::Graphics::Gdi::HBITMAP*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @device_dialog, @get_device_icon, @get_device_bitmap_logo)
+    end
+  end
 
   @[Extern]
-  record IWiaUIExtension, lpVtbl : IWiaUIExtensionVtable* do
+  struct IWiaUIExtension
     GUID = LibC::GUID.new(0xda319113_u32, 0x50ee_u16, 0x4c80_u16, StaticArray[0xb4_u8, 0x60_u8, 0x57_u8, 0xd0_u8, 0x5_u8, 0xd4_u8, 0x4a_u8, 0x2c_u8])
+    getter lpVtbl : IWiaUIExtensionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWiaUIExtension*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

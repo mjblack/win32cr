@@ -25,35 +25,35 @@ module Win32cr::System::Threading
 
   alias PINIT_ONCE_FN = Proc(Win32cr::System::Threading::INIT_ONCE*, Void*, Void**, Win32cr::Foundation::BOOL)
 
-  alias PTIMERAPCROUTINE = Proc(Void*, UInt32, UInt32, Void)
+  alias PTIMERAPCROUTINE = Proc(Void*, UInt32, UInt32, Nil)
 
-  alias PTP_WIN32_IO_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Void*, UInt32, LibC::UIntPtrT, Win32cr::System::Threading::PTP_IO, Void)
+  alias PTP_WIN32_IO_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Void*, UInt32, LibC::UIntPtrT, Win32cr::System::Threading::PTP_IO, Nil)
 
-  alias RTWQPERIODICCALLBACK = Proc(Void*, Void)
+  alias RTWQPERIODICCALLBACK = Proc(Void*, Nil)
 
-  alias PRTL_UMS_SCHEDULER_ENTRY_POINT = Proc(Win32cr::System::SystemServices::RTL_UMS_SCHEDULER_REASON, LibC::UIntPtrT, Void*, Void)
+  alias PRTL_UMS_SCHEDULER_ENTRY_POINT = Proc(Win32cr::System::SystemServices::RTL_UMS_SCHEDULER_REASON, LibC::UIntPtrT, Void*, Nil)
 
-  alias WAITORTIMERCALLBACK = Proc(Void*, Win32cr::Foundation::BOOLEAN, Void)
+  alias WAITORTIMERCALLBACK = Proc(Void*, Win32cr::Foundation::BOOLEAN, Nil)
 
-  alias WORKERCALLBACKFUNC = Proc(Void*, Void)
+  alias WORKERCALLBACKFUNC = Proc(Void*, Nil)
 
-  alias APC_CALLBACK_FUNCTION = Proc(UInt32, Void*, Void*, Void)
+  alias APC_CALLBACK_FUNCTION = Proc(UInt32, Void*, Void*, Nil)
 
-  alias PFLS_CALLBACK_FUNCTION = Proc(Void*, Void)
+  alias PFLS_CALLBACK_FUNCTION = Proc(Void*, Nil)
 
-  alias PTP_SIMPLE_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Void)
+  alias PTP_SIMPLE_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Nil)
 
-  alias PTP_CLEANUP_GROUP_CANCEL_CALLBACK = Proc(Void*, Void*, Void)
+  alias PTP_CLEANUP_GROUP_CANCEL_CALLBACK = Proc(Void*, Void*, Nil)
 
-  alias PTP_WORK_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Win32cr::System::Threading::PTP_WORK, Void)
+  alias PTP_WORK_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Win32cr::System::Threading::PTP_WORK, Nil)
 
-  alias PTP_TIMER_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Win32cr::System::Threading::PTP_TIMER, Void)
+  alias PTP_TIMER_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Win32cr::System::Threading::PTP_TIMER, Nil)
 
-  alias PTP_WAIT_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Win32cr::System::Threading::PTP_WAIT, UInt32, Void)
+  alias PTP_WAIT_CALLBACK = Proc(Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, Void*, Win32cr::System::Threading::PTP_WAIT, UInt32, Nil)
 
-  alias LPFIBER_START_ROUTINE = Proc(Void*, Void)
+  alias LPFIBER_START_ROUTINE = Proc(Void*, Nil)
 
-  alias PPS_POST_PROCESS_INIT_ROUTINE = Proc(Void)
+  alias PPS_POST_PROCESS_INIT_ROUTINE = Proc(Nil)
 
   CONDITION_VARIABLE_LOCKMODE_SHARED = 1_u32
   INIT_ONCE_CHECK_ONLY = 1_u32
@@ -1131,21 +1131,25 @@ module Win32cr::System::Threading
   end
 
   @[Extern]
-
-  record IRtwqAsyncResultVtable,
-    query_interface : Proc(IRtwqAsyncResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRtwqAsyncResult*, UInt32),
-    release : Proc(IRtwqAsyncResult*, UInt32),
-    get_state : Proc(IRtwqAsyncResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IRtwqAsyncResult*, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IRtwqAsyncResult*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    get_object : Proc(IRtwqAsyncResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_state_no_add_ref : Proc(IRtwqAsyncResult*, Void*)
-
+  struct IRtwqAsyncResultVtable
+    getter query_interface : Proc(IRtwqAsyncResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRtwqAsyncResult*, UInt32)
+    getter release : Proc(IRtwqAsyncResult*, UInt32)
+    getter get_state : Proc(IRtwqAsyncResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IRtwqAsyncResult*, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IRtwqAsyncResult*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter get_object : Proc(IRtwqAsyncResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_state_no_add_ref : Proc(IRtwqAsyncResult*, Void*)
+    def initialize(@query_interface, @add_ref, @release, @get_state, @get_status, @set_status, @get_object, @get_state_no_add_ref)
+    end
+  end
 
   @[Extern]
-  record IRtwqAsyncResult, lpVtbl : IRtwqAsyncResultVtable* do
+  struct IRtwqAsyncResult
     GUID = LibC::GUID.new(0xac6b7889_u32, 0x740_u16, 0x4d51_u16, StaticArray[0x86_u8, 0x19_u8, 0x90_u8, 0x59_u8, 0x94_u8, 0xa5_u8, 0x5c_u8, 0xc6_u8])
+    getter lpVtbl : IRtwqAsyncResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRtwqAsyncResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1174,18 +1178,22 @@ module Win32cr::System::Threading
   end
 
   @[Extern]
-
-  record IRtwqAsyncCallbackVtable,
-    query_interface : Proc(IRtwqAsyncCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRtwqAsyncCallback*, UInt32),
-    release : Proc(IRtwqAsyncCallback*, UInt32),
-    get_parameters : Proc(IRtwqAsyncCallback*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRtwqAsyncCallback*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IRtwqAsyncCallbackVtable
+    getter query_interface : Proc(IRtwqAsyncCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRtwqAsyncCallback*, UInt32)
+    getter release : Proc(IRtwqAsyncCallback*, UInt32)
+    getter get_parameters : Proc(IRtwqAsyncCallback*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRtwqAsyncCallback*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_parameters, @invoke)
+    end
+  end
 
   @[Extern]
-  record IRtwqAsyncCallback, lpVtbl : IRtwqAsyncCallbackVtable* do
+  struct IRtwqAsyncCallback
     GUID = LibC::GUID.new(0xa27003cf_u32, 0x2354_u16, 0x4f2a_u16, StaticArray[0x8d_u8, 0x6a_u8, 0xab_u8, 0x7c_u8, 0xff_u8, 0x15_u8, 0x43_u8, 0x7e_u8])
+    getter lpVtbl : IRtwqAsyncCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRtwqAsyncCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1205,21 +1213,25 @@ module Win32cr::System::Threading
   end
 
   @[Extern]
-
-  record RTWQASYNCRESULTVtable,
-    query_interface : Proc(RTWQASYNCRESULT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(RTWQASYNCRESULT*, UInt32),
-    release : Proc(RTWQASYNCRESULT*, UInt32),
-    get_state : Proc(RTWQASYNCRESULT*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(RTWQASYNCRESULT*, Win32cr::Foundation::HRESULT),
-    set_status : Proc(RTWQASYNCRESULT*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    get_object : Proc(RTWQASYNCRESULT*, Void**, Win32cr::Foundation::HRESULT),
-    get_state_no_add_ref : Proc(RTWQASYNCRESULT*, Void*)
-
+  struct RTWQASYNCRESULTVtable
+    getter query_interface : Proc(RTWQASYNCRESULT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(RTWQASYNCRESULT*, UInt32)
+    getter release : Proc(RTWQASYNCRESULT*, UInt32)
+    getter get_state : Proc(RTWQASYNCRESULT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(RTWQASYNCRESULT*, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(RTWQASYNCRESULT*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter get_object : Proc(RTWQASYNCRESULT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_state_no_add_ref : Proc(RTWQASYNCRESULT*, Void*)
+    def initialize(@query_interface, @add_ref, @release, @get_state, @get_status, @set_status, @get_object, @get_state_no_add_ref)
+    end
+  end
 
   @[Extern]
-  record RTWQASYNCRESULT, lpVtbl : RTWQASYNCRESULTVtable* do
+  struct RTWQASYNCRESULT
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : RTWQASYNCRESULTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : RTWQASYNCRESULT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1248,19 +1260,23 @@ module Win32cr::System::Threading
   end
 
   @[Extern]
-
-  record IRtwqPlatformEventsVtable,
-    query_interface : Proc(IRtwqPlatformEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRtwqPlatformEvents*, UInt32),
-    release : Proc(IRtwqPlatformEvents*, UInt32),
-    initialization_complete : Proc(IRtwqPlatformEvents*, Win32cr::Foundation::HRESULT),
-    shutdown_start : Proc(IRtwqPlatformEvents*, Win32cr::Foundation::HRESULT),
-    shutdown_complete : Proc(IRtwqPlatformEvents*, Win32cr::Foundation::HRESULT)
-
+  struct IRtwqPlatformEventsVtable
+    getter query_interface : Proc(IRtwqPlatformEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRtwqPlatformEvents*, UInt32)
+    getter release : Proc(IRtwqPlatformEvents*, UInt32)
+    getter initialization_complete : Proc(IRtwqPlatformEvents*, Win32cr::Foundation::HRESULT)
+    getter shutdown_start : Proc(IRtwqPlatformEvents*, Win32cr::Foundation::HRESULT)
+    getter shutdown_complete : Proc(IRtwqPlatformEvents*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialization_complete, @shutdown_start, @shutdown_complete)
+    end
+  end
 
   @[Extern]
-  record IRtwqPlatformEvents, lpVtbl : IRtwqPlatformEventsVtable* do
+  struct IRtwqPlatformEvents
     GUID = LibC::GUID.new(0x63d9255a_u32, 0x7ff1_u16, 0x4b61_u16, StaticArray[0x8f_u8, 0xaf_u8, 0xed_u8, 0x64_u8, 0x60_u8, 0xda_u8, 0xcf_u8, 0x2b_u8])
+    getter lpVtbl : IRtwqPlatformEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRtwqPlatformEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -23,19 +23,23 @@ module Win32cr::Graphics::Direct3D9on12
   end
 
   @[Extern]
-
-  record IDirect3DDevice9On12Vtable,
-    query_interface : Proc(IDirect3DDevice9On12*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DDevice9On12*, UInt32),
-    release : Proc(IDirect3DDevice9On12*, UInt32),
-    get_d3_d12_device : Proc(IDirect3DDevice9On12*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    unwrap_underlying_resource : Proc(IDirect3DDevice9On12*, Void*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    return_underlying_resource : Proc(IDirect3DDevice9On12*, Void*, UInt32, UInt64*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DDevice9On12Vtable
+    getter query_interface : Proc(IDirect3DDevice9On12*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DDevice9On12*, UInt32)
+    getter release : Proc(IDirect3DDevice9On12*, UInt32)
+    getter get_d3_d12_device : Proc(IDirect3DDevice9On12*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter unwrap_underlying_resource : Proc(IDirect3DDevice9On12*, Void*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter return_underlying_resource : Proc(IDirect3DDevice9On12*, Void*, UInt32, UInt64*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_d3_d12_device, @unwrap_underlying_resource, @return_underlying_resource)
+    end
+  end
 
   @[Extern]
-  record IDirect3DDevice9On12, lpVtbl : IDirect3DDevice9On12Vtable* do
+  struct IDirect3DDevice9On12
     GUID = LibC::GUID.new(0xe7fda234_u32, 0xb589_u16, 0x4049_u16, StaticArray[0x94_u8, 0xd_u8, 0x88_u8, 0x78_u8, 0x97_u8, 0x75_u8, 0x31_u8, 0xc8_u8])
+    getter lpVtbl : IDirect3DDevice9On12Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DDevice9On12*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -90,35 +90,39 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationManagerVtable,
-    query_interface : Proc(IUIAnimationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationManager*, UInt32),
-    release : Proc(IUIAnimationManager*, UInt32),
-    create_animation_variable : Proc(IUIAnimationManager*, Float64, Void**, Win32cr::Foundation::HRESULT),
-    schedule_transition : Proc(IUIAnimationManager*, Void*, Void*, Float64, Win32cr::Foundation::HRESULT),
-    create_storyboard : Proc(IUIAnimationManager*, Void**, Win32cr::Foundation::HRESULT),
-    finish_all_storyboards : Proc(IUIAnimationManager*, Float64, Win32cr::Foundation::HRESULT),
-    abandon_all_storyboards : Proc(IUIAnimationManager*, Win32cr::Foundation::HRESULT),
-    update : Proc(IUIAnimationManager*, Float64, Win32cr::UI::Animation::UI_ANIMATION_UPDATE_RESULT*, Win32cr::Foundation::HRESULT),
-    get_variable_from_tag : Proc(IUIAnimationManager*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_storyboard_from_tag : Proc(IUIAnimationManager*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IUIAnimationManager*, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS*, Win32cr::Foundation::HRESULT),
-    set_animation_mode : Proc(IUIAnimationManager*, Win32cr::UI::Animation::UI_ANIMATION_MODE, Win32cr::Foundation::HRESULT),
-    pause : Proc(IUIAnimationManager*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IUIAnimationManager*, Win32cr::Foundation::HRESULT),
-    set_manager_event_handler : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT),
-    set_cancel_priority_comparison : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT),
-    set_trim_priority_comparison : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT),
-    set_compress_priority_comparison : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT),
-    set_conclude_priority_comparison : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT),
-    set_default_longest_acceptable_delay : Proc(IUIAnimationManager*, Float64, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(IUIAnimationManager*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationManagerVtable
+    getter query_interface : Proc(IUIAnimationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationManager*, UInt32)
+    getter release : Proc(IUIAnimationManager*, UInt32)
+    getter create_animation_variable : Proc(IUIAnimationManager*, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter schedule_transition : Proc(IUIAnimationManager*, Void*, Void*, Float64, Win32cr::Foundation::HRESULT)
+    getter create_storyboard : Proc(IUIAnimationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter finish_all_storyboards : Proc(IUIAnimationManager*, Float64, Win32cr::Foundation::HRESULT)
+    getter abandon_all_storyboards : Proc(IUIAnimationManager*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IUIAnimationManager*, Float64, Win32cr::UI::Animation::UI_ANIMATION_UPDATE_RESULT*, Win32cr::Foundation::HRESULT)
+    getter get_variable_from_tag : Proc(IUIAnimationManager*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_storyboard_from_tag : Proc(IUIAnimationManager*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IUIAnimationManager*, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS*, Win32cr::Foundation::HRESULT)
+    getter set_animation_mode : Proc(IUIAnimationManager*, Win32cr::UI::Animation::UI_ANIMATION_MODE, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IUIAnimationManager*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IUIAnimationManager*, Win32cr::Foundation::HRESULT)
+    getter set_manager_event_handler : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_cancel_priority_comparison : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_trim_priority_comparison : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_compress_priority_comparison : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_conclude_priority_comparison : Proc(IUIAnimationManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_default_longest_acceptable_delay : Proc(IUIAnimationManager*, Float64, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(IUIAnimationManager*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_animation_variable, @schedule_transition, @create_storyboard, @finish_all_storyboards, @abandon_all_storyboards, @update, @get_variable_from_tag, @get_storyboard_from_tag, @get_status, @set_animation_mode, @pause, @resume, @set_manager_event_handler, @set_cancel_priority_comparison, @set_trim_priority_comparison, @set_compress_priority_comparison, @set_conclude_priority_comparison, @set_default_longest_acceptable_delay, @shutdown)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationManager, lpVtbl : IUIAnimationManagerVtable* do
+  struct IUIAnimationManager
     GUID = LibC::GUID.new(0x9169896c_u32, 0xac8d_u16, 0x4e7d_u16, StaticArray[0x94_u8, 0xe5_u8, 0x67_u8, 0xfa_u8, 0x4d_u8, 0xc2_u8, 0xf2_u8, 0xe8_u8])
+    getter lpVtbl : IUIAnimationManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -189,30 +193,34 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationVariableVtable,
-    query_interface : Proc(IUIAnimationVariable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationVariable*, UInt32),
-    release : Proc(IUIAnimationVariable*, UInt32),
-    get_value : Proc(IUIAnimationVariable*, Float64*, Win32cr::Foundation::HRESULT),
-    get_final_value : Proc(IUIAnimationVariable*, Float64*, Win32cr::Foundation::HRESULT),
-    get_previous_value : Proc(IUIAnimationVariable*, Float64*, Win32cr::Foundation::HRESULT),
-    get_integer_value : Proc(IUIAnimationVariable*, Int32*, Win32cr::Foundation::HRESULT),
-    get_final_integer_value : Proc(IUIAnimationVariable*, Int32*, Win32cr::Foundation::HRESULT),
-    get_previous_integer_value : Proc(IUIAnimationVariable*, Int32*, Win32cr::Foundation::HRESULT),
-    get_current_storyboard : Proc(IUIAnimationVariable*, Void**, Win32cr::Foundation::HRESULT),
-    set_lower_bound : Proc(IUIAnimationVariable*, Float64, Win32cr::Foundation::HRESULT),
-    set_upper_bound : Proc(IUIAnimationVariable*, Float64, Win32cr::Foundation::HRESULT),
-    set_rounding_mode : Proc(IUIAnimationVariable*, Win32cr::UI::Animation::UI_ANIMATION_ROUNDING_MODE, Win32cr::Foundation::HRESULT),
-    set_tag : Proc(IUIAnimationVariable*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_tag : Proc(IUIAnimationVariable*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_variable_change_handler : Proc(IUIAnimationVariable*, Void*, Win32cr::Foundation::HRESULT),
-    set_variable_integer_change_handler : Proc(IUIAnimationVariable*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationVariableVtable
+    getter query_interface : Proc(IUIAnimationVariable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationVariable*, UInt32)
+    getter release : Proc(IUIAnimationVariable*, UInt32)
+    getter get_value : Proc(IUIAnimationVariable*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_final_value : Proc(IUIAnimationVariable*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_previous_value : Proc(IUIAnimationVariable*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_integer_value : Proc(IUIAnimationVariable*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_final_integer_value : Proc(IUIAnimationVariable*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_previous_integer_value : Proc(IUIAnimationVariable*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_current_storyboard : Proc(IUIAnimationVariable*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_lower_bound : Proc(IUIAnimationVariable*, Float64, Win32cr::Foundation::HRESULT)
+    getter set_upper_bound : Proc(IUIAnimationVariable*, Float64, Win32cr::Foundation::HRESULT)
+    getter set_rounding_mode : Proc(IUIAnimationVariable*, Win32cr::UI::Animation::UI_ANIMATION_ROUNDING_MODE, Win32cr::Foundation::HRESULT)
+    getter set_tag : Proc(IUIAnimationVariable*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_tag : Proc(IUIAnimationVariable*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_variable_change_handler : Proc(IUIAnimationVariable*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_variable_integer_change_handler : Proc(IUIAnimationVariable*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_value, @get_final_value, @get_previous_value, @get_integer_value, @get_final_integer_value, @get_previous_integer_value, @get_current_storyboard, @set_lower_bound, @set_upper_bound, @set_rounding_mode, @set_tag, @get_tag, @set_variable_change_handler, @set_variable_integer_change_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationVariable, lpVtbl : IUIAnimationVariableVtable* do
+  struct IUIAnimationVariable
     GUID = LibC::GUID.new(0x8ceeb155_u32, 0x2849_u16, 0x4ce5_u16, StaticArray[0x94_u8, 0x48_u8, 0x91_u8, 0xff_u8, 0x70_u8, 0xe1_u8, 0xe4_u8, 0xd9_u8])
+    getter lpVtbl : IUIAnimationVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationVariable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -268,33 +276,37 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationStoryboardVtable,
-    query_interface : Proc(IUIAnimationStoryboard*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationStoryboard*, UInt32),
-    release : Proc(IUIAnimationStoryboard*, UInt32),
-    add_transition : Proc(IUIAnimationStoryboard*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_keyframe_at_offset : Proc(IUIAnimationStoryboard*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Float64, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME*, Win32cr::Foundation::HRESULT),
-    add_keyframe_after_transition : Proc(IUIAnimationStoryboard*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME*, Win32cr::Foundation::HRESULT),
-    add_transition_at_keyframe : Proc(IUIAnimationStoryboard*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::Foundation::HRESULT),
-    add_transition_between_keyframes : Proc(IUIAnimationStoryboard*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::Foundation::HRESULT),
-    repeat_between_keyframes : Proc(IUIAnimationStoryboard*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Int32, Win32cr::Foundation::HRESULT),
-    hold_variable : Proc(IUIAnimationStoryboard*, Void*, Win32cr::Foundation::HRESULT),
-    set_longest_acceptable_delay : Proc(IUIAnimationStoryboard*, Float64, Win32cr::Foundation::HRESULT),
-    schedule : Proc(IUIAnimationStoryboard*, Float64, Win32cr::UI::Animation::UI_ANIMATION_SCHEDULING_RESULT*, Win32cr::Foundation::HRESULT),
-    conclude : Proc(IUIAnimationStoryboard*, Win32cr::Foundation::HRESULT),
-    finish : Proc(IUIAnimationStoryboard*, Float64, Win32cr::Foundation::HRESULT),
-    abandon : Proc(IUIAnimationStoryboard*, Win32cr::Foundation::HRESULT),
-    set_tag : Proc(IUIAnimationStoryboard*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_tag : Proc(IUIAnimationStoryboard*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IUIAnimationStoryboard*, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS*, Win32cr::Foundation::HRESULT),
-    get_elapsed_time : Proc(IUIAnimationStoryboard*, Float64*, Win32cr::Foundation::HRESULT),
-    set_storyboard_event_handler : Proc(IUIAnimationStoryboard*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationStoryboardVtable
+    getter query_interface : Proc(IUIAnimationStoryboard*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationStoryboard*, UInt32)
+    getter release : Proc(IUIAnimationStoryboard*, UInt32)
+    getter add_transition : Proc(IUIAnimationStoryboard*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_keyframe_at_offset : Proc(IUIAnimationStoryboard*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Float64, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME*, Win32cr::Foundation::HRESULT)
+    getter add_keyframe_after_transition : Proc(IUIAnimationStoryboard*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME*, Win32cr::Foundation::HRESULT)
+    getter add_transition_at_keyframe : Proc(IUIAnimationStoryboard*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::Foundation::HRESULT)
+    getter add_transition_between_keyframes : Proc(IUIAnimationStoryboard*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::Foundation::HRESULT)
+    getter repeat_between_keyframes : Proc(IUIAnimationStoryboard*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Int32, Win32cr::Foundation::HRESULT)
+    getter hold_variable : Proc(IUIAnimationStoryboard*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_longest_acceptable_delay : Proc(IUIAnimationStoryboard*, Float64, Win32cr::Foundation::HRESULT)
+    getter schedule : Proc(IUIAnimationStoryboard*, Float64, Win32cr::UI::Animation::UI_ANIMATION_SCHEDULING_RESULT*, Win32cr::Foundation::HRESULT)
+    getter conclude : Proc(IUIAnimationStoryboard*, Win32cr::Foundation::HRESULT)
+    getter finish : Proc(IUIAnimationStoryboard*, Float64, Win32cr::Foundation::HRESULT)
+    getter abandon : Proc(IUIAnimationStoryboard*, Win32cr::Foundation::HRESULT)
+    getter set_tag : Proc(IUIAnimationStoryboard*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_tag : Proc(IUIAnimationStoryboard*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IUIAnimationStoryboard*, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_elapsed_time : Proc(IUIAnimationStoryboard*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_storyboard_event_handler : Proc(IUIAnimationStoryboard*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_transition, @add_keyframe_at_offset, @add_keyframe_after_transition, @add_transition_at_keyframe, @add_transition_between_keyframes, @repeat_between_keyframes, @hold_variable, @set_longest_acceptable_delay, @schedule, @conclude, @finish, @abandon, @set_tag, @get_tag, @get_status, @get_elapsed_time, @set_storyboard_event_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationStoryboard, lpVtbl : IUIAnimationStoryboardVtable* do
+  struct IUIAnimationStoryboard
     GUID = LibC::GUID.new(0xa8ff128f_u32, 0x9bf9_u16, 0x4af1_u16, StaticArray[0x9e_u8, 0x67_u8, 0xe5_u8, 0xe4_u8, 0x10_u8, 0xde_u8, 0xfb_u8, 0x84_u8])
+    getter lpVtbl : IUIAnimationStoryboardVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationStoryboard*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -359,20 +371,24 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTransitionVtable,
-    query_interface : Proc(IUIAnimationTransition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTransition*, UInt32),
-    release : Proc(IUIAnimationTransition*, UInt32),
-    set_initial_value : Proc(IUIAnimationTransition*, Float64, Win32cr::Foundation::HRESULT),
-    set_initial_velocity : Proc(IUIAnimationTransition*, Float64, Win32cr::Foundation::HRESULT),
-    is_duration_known : Proc(IUIAnimationTransition*, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IUIAnimationTransition*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTransitionVtable
+    getter query_interface : Proc(IUIAnimationTransition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTransition*, UInt32)
+    getter release : Proc(IUIAnimationTransition*, UInt32)
+    getter set_initial_value : Proc(IUIAnimationTransition*, Float64, Win32cr::Foundation::HRESULT)
+    getter set_initial_velocity : Proc(IUIAnimationTransition*, Float64, Win32cr::Foundation::HRESULT)
+    getter is_duration_known : Proc(IUIAnimationTransition*, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IUIAnimationTransition*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_initial_value, @set_initial_velocity, @is_duration_known, @get_duration)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTransition, lpVtbl : IUIAnimationTransitionVtable* do
+  struct IUIAnimationTransition
     GUID = LibC::GUID.new(0xdc6ce252_u32, 0xf731_u16, 0x41cf_u16, StaticArray[0xb6_u8, 0x10_u8, 0x61_u8, 0x4b_u8, 0x6c_u8, 0xa0_u8, 0x49_u8, 0xad_u8])
+    getter lpVtbl : IUIAnimationTransitionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTransition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -398,17 +414,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationManagerEventHandlerVtable,
-    query_interface : Proc(IUIAnimationManagerEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationManagerEventHandler*, UInt32),
-    release : Proc(IUIAnimationManagerEventHandler*, UInt32),
-    on_manager_status_changed : Proc(IUIAnimationManagerEventHandler*, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationManagerEventHandlerVtable
+    getter query_interface : Proc(IUIAnimationManagerEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationManagerEventHandler*, UInt32)
+    getter release : Proc(IUIAnimationManagerEventHandler*, UInt32)
+    getter on_manager_status_changed : Proc(IUIAnimationManagerEventHandler*, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_manager_status_changed)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationManagerEventHandler, lpVtbl : IUIAnimationManagerEventHandlerVtable* do
+  struct IUIAnimationManagerEventHandler
     GUID = LibC::GUID.new(0x783321ed_u32, 0x78a3_u16, 0x4366_u16, StaticArray[0xb5_u8, 0x74_u8, 0x6a_u8, 0xf6_u8, 0x7_u8, 0xa6_u8, 0x47_u8, 0x88_u8])
+    getter lpVtbl : IUIAnimationManagerEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationManagerEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -425,17 +445,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationVariableChangeHandlerVtable,
-    query_interface : Proc(IUIAnimationVariableChangeHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationVariableChangeHandler*, UInt32),
-    release : Proc(IUIAnimationVariableChangeHandler*, UInt32),
-    on_value_changed : Proc(IUIAnimationVariableChangeHandler*, Void*, Void*, Float64, Float64, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationVariableChangeHandlerVtable
+    getter query_interface : Proc(IUIAnimationVariableChangeHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationVariableChangeHandler*, UInt32)
+    getter release : Proc(IUIAnimationVariableChangeHandler*, UInt32)
+    getter on_value_changed : Proc(IUIAnimationVariableChangeHandler*, Void*, Void*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_value_changed)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationVariableChangeHandler, lpVtbl : IUIAnimationVariableChangeHandlerVtable* do
+  struct IUIAnimationVariableChangeHandler
     GUID = LibC::GUID.new(0x6358b7ba_u32, 0x87d2_u16, 0x42d5_u16, StaticArray[0xbf_u8, 0x71_u8, 0x82_u8, 0xe9_u8, 0x19_u8, 0xdd_u8, 0x58_u8, 0x62_u8])
+    getter lpVtbl : IUIAnimationVariableChangeHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationVariableChangeHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -452,17 +476,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationVariableIntegerChangeHandlerVtable,
-    query_interface : Proc(IUIAnimationVariableIntegerChangeHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationVariableIntegerChangeHandler*, UInt32),
-    release : Proc(IUIAnimationVariableIntegerChangeHandler*, UInt32),
-    on_integer_value_changed : Proc(IUIAnimationVariableIntegerChangeHandler*, Void*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationVariableIntegerChangeHandlerVtable
+    getter query_interface : Proc(IUIAnimationVariableIntegerChangeHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationVariableIntegerChangeHandler*, UInt32)
+    getter release : Proc(IUIAnimationVariableIntegerChangeHandler*, UInt32)
+    getter on_integer_value_changed : Proc(IUIAnimationVariableIntegerChangeHandler*, Void*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_integer_value_changed)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationVariableIntegerChangeHandler, lpVtbl : IUIAnimationVariableIntegerChangeHandlerVtable* do
+  struct IUIAnimationVariableIntegerChangeHandler
     GUID = LibC::GUID.new(0xbb3e1550_u32, 0x356e_u16, 0x44b0_u16, StaticArray[0x99_u8, 0xda_u8, 0x85_u8, 0xac_u8, 0x60_u8, 0x17_u8, 0x86_u8, 0x5e_u8])
+    getter lpVtbl : IUIAnimationVariableIntegerChangeHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationVariableIntegerChangeHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -479,18 +507,22 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationStoryboardEventHandlerVtable,
-    query_interface : Proc(IUIAnimationStoryboardEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationStoryboardEventHandler*, UInt32),
-    release : Proc(IUIAnimationStoryboardEventHandler*, UInt32),
-    on_storyboard_status_changed : Proc(IUIAnimationStoryboardEventHandler*, Void*, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS, Win32cr::Foundation::HRESULT),
-    on_storyboard_updated : Proc(IUIAnimationStoryboardEventHandler*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationStoryboardEventHandlerVtable
+    getter query_interface : Proc(IUIAnimationStoryboardEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationStoryboardEventHandler*, UInt32)
+    getter release : Proc(IUIAnimationStoryboardEventHandler*, UInt32)
+    getter on_storyboard_status_changed : Proc(IUIAnimationStoryboardEventHandler*, Void*, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS, Win32cr::Foundation::HRESULT)
+    getter on_storyboard_updated : Proc(IUIAnimationStoryboardEventHandler*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_storyboard_status_changed, @on_storyboard_updated)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationStoryboardEventHandler, lpVtbl : IUIAnimationStoryboardEventHandlerVtable* do
+  struct IUIAnimationStoryboardEventHandler
     GUID = LibC::GUID.new(0x3d5c9008_u32, 0xec7c_u16, 0x4364_u16, StaticArray[0x9f_u8, 0x8a_u8, 0x9a_u8, 0xf3_u8, 0xc5_u8, 0x8c_u8, 0xba_u8, 0xe6_u8])
+    getter lpVtbl : IUIAnimationStoryboardEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationStoryboardEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -510,17 +542,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationPriorityComparisonVtable,
-    query_interface : Proc(IUIAnimationPriorityComparison*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationPriorityComparison*, UInt32),
-    release : Proc(IUIAnimationPriorityComparison*, UInt32),
-    has_priority : Proc(IUIAnimationPriorityComparison*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_PRIORITY_EFFECT, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationPriorityComparisonVtable
+    getter query_interface : Proc(IUIAnimationPriorityComparison*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationPriorityComparison*, UInt32)
+    getter release : Proc(IUIAnimationPriorityComparison*, UInt32)
+    getter has_priority : Proc(IUIAnimationPriorityComparison*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_PRIORITY_EFFECT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @has_priority)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationPriorityComparison, lpVtbl : IUIAnimationPriorityComparisonVtable* do
+  struct IUIAnimationPriorityComparison
     GUID = LibC::GUID.new(0x83fa9b74_u32, 0x5f86_u16, 0x4618_u16, StaticArray[0xbc_u8, 0x6a_u8, 0xa2_u8, 0xfa_u8, 0xc1_u8, 0x9b_u8, 0x3f_u8, 0x44_u8])
+    getter lpVtbl : IUIAnimationPriorityComparisonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationPriorityComparison*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -537,28 +573,32 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTransitionLibraryVtable,
-    query_interface : Proc(IUIAnimationTransitionLibrary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTransitionLibrary*, UInt32),
-    release : Proc(IUIAnimationTransitionLibrary*, UInt32),
-    create_instantaneous_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_constant_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_discrete_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_transition_from_speed : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_sinusoidal_transition_from_velocity : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_sinusoidal_transition_from_range : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Float64, Win32cr::UI::Animation::UI_ANIMATION_SLOPE, Void**, Win32cr::Foundation::HRESULT),
-    create_accelerate_decelerate_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_reversal_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_cubic_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_smooth_stop_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_parabolic_transition_from_acceleration : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTransitionLibraryVtable
+    getter query_interface : Proc(IUIAnimationTransitionLibrary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTransitionLibrary*, UInt32)
+    getter release : Proc(IUIAnimationTransitionLibrary*, UInt32)
+    getter create_instantaneous_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_constant_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_discrete_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_transition_from_speed : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sinusoidal_transition_from_velocity : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sinusoidal_transition_from_range : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Float64, Win32cr::UI::Animation::UI_ANIMATION_SLOPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_accelerate_decelerate_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_reversal_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cubic_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_smooth_stop_transition : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_parabolic_transition_from_acceleration : Proc(IUIAnimationTransitionLibrary*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_instantaneous_transition, @create_constant_transition, @create_discrete_transition, @create_linear_transition, @create_linear_transition_from_speed, @create_sinusoidal_transition_from_velocity, @create_sinusoidal_transition_from_range, @create_accelerate_decelerate_transition, @create_reversal_transition, @create_cubic_transition, @create_smooth_stop_transition, @create_parabolic_transition_from_acceleration)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTransitionLibrary, lpVtbl : IUIAnimationTransitionLibraryVtable* do
+  struct IUIAnimationTransitionLibrary
     GUID = LibC::GUID.new(0xca5a14b1_u32, 0xd24f_u16, 0x48b8_u16, StaticArray[0x8f_u8, 0xe4_u8, 0xc7_u8, 0x81_u8, 0x69_u8, 0xba_u8, 0x95_u8, 0x4e_u8])
+    getter lpVtbl : IUIAnimationTransitionLibraryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTransitionLibrary*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -608,23 +648,27 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationInterpolatorVtable,
-    query_interface : Proc(IUIAnimationInterpolator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationInterpolator*, UInt32),
-    release : Proc(IUIAnimationInterpolator*, UInt32),
-    set_initial_value_and_velocity : Proc(IUIAnimationInterpolator*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    set_duration : Proc(IUIAnimationInterpolator*, Float64, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IUIAnimationInterpolator*, Float64*, Win32cr::Foundation::HRESULT),
-    get_final_value : Proc(IUIAnimationInterpolator*, Float64*, Win32cr::Foundation::HRESULT),
-    interpolate_value : Proc(IUIAnimationInterpolator*, Float64, Float64*, Win32cr::Foundation::HRESULT),
-    interpolate_velocity : Proc(IUIAnimationInterpolator*, Float64, Float64*, Win32cr::Foundation::HRESULT),
-    get_dependencies : Proc(IUIAnimationInterpolator*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationInterpolatorVtable
+    getter query_interface : Proc(IUIAnimationInterpolator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationInterpolator*, UInt32)
+    getter release : Proc(IUIAnimationInterpolator*, UInt32)
+    getter set_initial_value_and_velocity : Proc(IUIAnimationInterpolator*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter set_duration : Proc(IUIAnimationInterpolator*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IUIAnimationInterpolator*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_final_value : Proc(IUIAnimationInterpolator*, Float64*, Win32cr::Foundation::HRESULT)
+    getter interpolate_value : Proc(IUIAnimationInterpolator*, Float64, Float64*, Win32cr::Foundation::HRESULT)
+    getter interpolate_velocity : Proc(IUIAnimationInterpolator*, Float64, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_dependencies : Proc(IUIAnimationInterpolator*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_initial_value_and_velocity, @set_duration, @get_duration, @get_final_value, @interpolate_value, @interpolate_velocity, @get_dependencies)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationInterpolator, lpVtbl : IUIAnimationInterpolatorVtable* do
+  struct IUIAnimationInterpolator
     GUID = LibC::GUID.new(0x7815cbba_u32, 0xddf7_u16, 0x478c_u16, StaticArray[0xa4_u8, 0x6c_u8, 0x7b_u8, 0x6c_u8, 0x73_u8, 0x8b_u8, 0x79_u8, 0x78_u8])
+    getter lpVtbl : IUIAnimationInterpolatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationInterpolator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -659,17 +703,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTransitionFactoryVtable,
-    query_interface : Proc(IUIAnimationTransitionFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTransitionFactory*, UInt32),
-    release : Proc(IUIAnimationTransitionFactory*, UInt32),
-    create_transition : Proc(IUIAnimationTransitionFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTransitionFactoryVtable
+    getter query_interface : Proc(IUIAnimationTransitionFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTransitionFactory*, UInt32)
+    getter release : Proc(IUIAnimationTransitionFactory*, UInt32)
+    getter create_transition : Proc(IUIAnimationTransitionFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_transition)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTransitionFactory, lpVtbl : IUIAnimationTransitionFactoryVtable* do
+  struct IUIAnimationTransitionFactory
     GUID = LibC::GUID.new(0xfcd91e03_u32, 0x3e3b_u16, 0x45ad_u16, StaticArray[0xbb_u8, 0xb1_u8, 0x6d_u8, 0xfc_u8, 0x81_u8, 0x53_u8, 0x74_u8, 0x3d_u8])
+    getter lpVtbl : IUIAnimationTransitionFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTransitionFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -686,23 +734,27 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTimerVtable,
-    query_interface : Proc(IUIAnimationTimer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTimer*, UInt32),
-    release : Proc(IUIAnimationTimer*, UInt32),
-    set_timer_update_handler : Proc(IUIAnimationTimer*, Void*, Win32cr::UI::Animation::UI_ANIMATION_IDLE_BEHAVIOR, Win32cr::Foundation::HRESULT),
-    set_timer_event_handler : Proc(IUIAnimationTimer*, Void*, Win32cr::Foundation::HRESULT),
-    enable : Proc(IUIAnimationTimer*, Win32cr::Foundation::HRESULT),
-    disable : Proc(IUIAnimationTimer*, Win32cr::Foundation::HRESULT),
-    is_enabled : Proc(IUIAnimationTimer*, Win32cr::Foundation::HRESULT),
-    get_time : Proc(IUIAnimationTimer*, Float64*, Win32cr::Foundation::HRESULT),
-    set_frame_rate_threshold : Proc(IUIAnimationTimer*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTimerVtable
+    getter query_interface : Proc(IUIAnimationTimer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTimer*, UInt32)
+    getter release : Proc(IUIAnimationTimer*, UInt32)
+    getter set_timer_update_handler : Proc(IUIAnimationTimer*, Void*, Win32cr::UI::Animation::UI_ANIMATION_IDLE_BEHAVIOR, Win32cr::Foundation::HRESULT)
+    getter set_timer_event_handler : Proc(IUIAnimationTimer*, Void*, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(IUIAnimationTimer*, Win32cr::Foundation::HRESULT)
+    getter disable : Proc(IUIAnimationTimer*, Win32cr::Foundation::HRESULT)
+    getter is_enabled : Proc(IUIAnimationTimer*, Win32cr::Foundation::HRESULT)
+    getter get_time : Proc(IUIAnimationTimer*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_frame_rate_threshold : Proc(IUIAnimationTimer*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_timer_update_handler, @set_timer_event_handler, @enable, @disable, @is_enabled, @get_time, @set_frame_rate_threshold)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTimer, lpVtbl : IUIAnimationTimerVtable* do
+  struct IUIAnimationTimer
     GUID = LibC::GUID.new(0x6b0efad1_u32, 0xa053_u16, 0x41d6_u16, StaticArray[0x90_u8, 0x85_u8, 0x33_u8, 0xa6_u8, 0x89_u8, 0x14_u8, 0x46_u8, 0x65_u8])
+    getter lpVtbl : IUIAnimationTimerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTimer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -737,19 +789,23 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTimerUpdateHandlerVtable,
-    query_interface : Proc(IUIAnimationTimerUpdateHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTimerUpdateHandler*, UInt32),
-    release : Proc(IUIAnimationTimerUpdateHandler*, UInt32),
-    on_update : Proc(IUIAnimationTimerUpdateHandler*, Float64, Win32cr::UI::Animation::UI_ANIMATION_UPDATE_RESULT*, Win32cr::Foundation::HRESULT),
-    set_timer_client_event_handler : Proc(IUIAnimationTimerUpdateHandler*, Void*, Win32cr::Foundation::HRESULT),
-    clear_timer_client_event_handler : Proc(IUIAnimationTimerUpdateHandler*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTimerUpdateHandlerVtable
+    getter query_interface : Proc(IUIAnimationTimerUpdateHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTimerUpdateHandler*, UInt32)
+    getter release : Proc(IUIAnimationTimerUpdateHandler*, UInt32)
+    getter on_update : Proc(IUIAnimationTimerUpdateHandler*, Float64, Win32cr::UI::Animation::UI_ANIMATION_UPDATE_RESULT*, Win32cr::Foundation::HRESULT)
+    getter set_timer_client_event_handler : Proc(IUIAnimationTimerUpdateHandler*, Void*, Win32cr::Foundation::HRESULT)
+    getter clear_timer_client_event_handler : Proc(IUIAnimationTimerUpdateHandler*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_update, @set_timer_client_event_handler, @clear_timer_client_event_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTimerUpdateHandler, lpVtbl : IUIAnimationTimerUpdateHandlerVtable* do
+  struct IUIAnimationTimerUpdateHandler
     GUID = LibC::GUID.new(0x195509b7_u32, 0x5d5e_u16, 0x4e3e_u16, StaticArray[0xb2_u8, 0x78_u8, 0xee_u8, 0x37_u8, 0x59_u8, 0xb3_u8, 0x67_u8, 0xad_u8])
+    getter lpVtbl : IUIAnimationTimerUpdateHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTimerUpdateHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -772,17 +828,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTimerClientEventHandlerVtable,
-    query_interface : Proc(IUIAnimationTimerClientEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTimerClientEventHandler*, UInt32),
-    release : Proc(IUIAnimationTimerClientEventHandler*, UInt32),
-    on_timer_client_status_changed : Proc(IUIAnimationTimerClientEventHandler*, Win32cr::UI::Animation::UI_ANIMATION_TIMER_CLIENT_STATUS, Win32cr::UI::Animation::UI_ANIMATION_TIMER_CLIENT_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTimerClientEventHandlerVtable
+    getter query_interface : Proc(IUIAnimationTimerClientEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTimerClientEventHandler*, UInt32)
+    getter release : Proc(IUIAnimationTimerClientEventHandler*, UInt32)
+    getter on_timer_client_status_changed : Proc(IUIAnimationTimerClientEventHandler*, Win32cr::UI::Animation::UI_ANIMATION_TIMER_CLIENT_STATUS, Win32cr::UI::Animation::UI_ANIMATION_TIMER_CLIENT_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_timer_client_status_changed)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTimerClientEventHandler, lpVtbl : IUIAnimationTimerClientEventHandlerVtable* do
+  struct IUIAnimationTimerClientEventHandler
     GUID = LibC::GUID.new(0xbedb4db6_u32, 0x94fa_u16, 0x4bfb_u16, StaticArray[0xa4_u8, 0x7f_u8, 0xef_u8, 0x2d_u8, 0x9e_u8, 0x40_u8, 0x8c_u8, 0x25_u8])
+    getter lpVtbl : IUIAnimationTimerClientEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTimerClientEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -799,19 +859,23 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTimerEventHandlerVtable,
-    query_interface : Proc(IUIAnimationTimerEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTimerEventHandler*, UInt32),
-    release : Proc(IUIAnimationTimerEventHandler*, UInt32),
-    on_pre_update : Proc(IUIAnimationTimerEventHandler*, Win32cr::Foundation::HRESULT),
-    on_post_update : Proc(IUIAnimationTimerEventHandler*, Win32cr::Foundation::HRESULT),
-    on_rendering_too_slow : Proc(IUIAnimationTimerEventHandler*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTimerEventHandlerVtable
+    getter query_interface : Proc(IUIAnimationTimerEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTimerEventHandler*, UInt32)
+    getter release : Proc(IUIAnimationTimerEventHandler*, UInt32)
+    getter on_pre_update : Proc(IUIAnimationTimerEventHandler*, Win32cr::Foundation::HRESULT)
+    getter on_post_update : Proc(IUIAnimationTimerEventHandler*, Win32cr::Foundation::HRESULT)
+    getter on_rendering_too_slow : Proc(IUIAnimationTimerEventHandler*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_pre_update, @on_post_update, @on_rendering_too_slow)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTimerEventHandler, lpVtbl : IUIAnimationTimerEventHandlerVtable* do
+  struct IUIAnimationTimerEventHandler
     GUID = LibC::GUID.new(0x274a7dea_u32, 0xd771_u16, 0x4095_u16, StaticArray[0xab_u8, 0xbd_u8, 0x8d_u8, 0xf7_u8, 0xab_u8, 0xd2_u8, 0x3c_u8, 0xe3_u8])
+    getter lpVtbl : IUIAnimationTimerEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTimerEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -834,37 +898,41 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationManager2Vtable,
-    query_interface : Proc(IUIAnimationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationManager2*, UInt32),
-    release : Proc(IUIAnimationManager2*, UInt32),
-    create_animation_vector_variable : Proc(IUIAnimationManager2*, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_animation_variable : Proc(IUIAnimationManager2*, Float64, Void**, Win32cr::Foundation::HRESULT),
-    schedule_transition : Proc(IUIAnimationManager2*, Void*, Void*, Float64, Win32cr::Foundation::HRESULT),
-    create_storyboard : Proc(IUIAnimationManager2*, Void**, Win32cr::Foundation::HRESULT),
-    finish_all_storyboards : Proc(IUIAnimationManager2*, Float64, Win32cr::Foundation::HRESULT),
-    abandon_all_storyboards : Proc(IUIAnimationManager2*, Win32cr::Foundation::HRESULT),
-    update : Proc(IUIAnimationManager2*, Float64, Win32cr::UI::Animation::UI_ANIMATION_UPDATE_RESULT*, Win32cr::Foundation::HRESULT),
-    get_variable_from_tag : Proc(IUIAnimationManager2*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_storyboard_from_tag : Proc(IUIAnimationManager2*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    estimate_next_event_time : Proc(IUIAnimationManager2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IUIAnimationManager2*, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS*, Win32cr::Foundation::HRESULT),
-    set_animation_mode : Proc(IUIAnimationManager2*, Win32cr::UI::Animation::UI_ANIMATION_MODE, Win32cr::Foundation::HRESULT),
-    pause : Proc(IUIAnimationManager2*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IUIAnimationManager2*, Win32cr::Foundation::HRESULT),
-    set_manager_event_handler : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_cancel_priority_comparison : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::HRESULT),
-    set_trim_priority_comparison : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::HRESULT),
-    set_compress_priority_comparison : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::HRESULT),
-    set_conclude_priority_comparison : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::HRESULT),
-    set_default_longest_acceptable_delay : Proc(IUIAnimationManager2*, Float64, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(IUIAnimationManager2*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationManager2Vtable
+    getter query_interface : Proc(IUIAnimationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationManager2*, UInt32)
+    getter release : Proc(IUIAnimationManager2*, UInt32)
+    getter create_animation_vector_variable : Proc(IUIAnimationManager2*, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_animation_variable : Proc(IUIAnimationManager2*, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter schedule_transition : Proc(IUIAnimationManager2*, Void*, Void*, Float64, Win32cr::Foundation::HRESULT)
+    getter create_storyboard : Proc(IUIAnimationManager2*, Void**, Win32cr::Foundation::HRESULT)
+    getter finish_all_storyboards : Proc(IUIAnimationManager2*, Float64, Win32cr::Foundation::HRESULT)
+    getter abandon_all_storyboards : Proc(IUIAnimationManager2*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IUIAnimationManager2*, Float64, Win32cr::UI::Animation::UI_ANIMATION_UPDATE_RESULT*, Win32cr::Foundation::HRESULT)
+    getter get_variable_from_tag : Proc(IUIAnimationManager2*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_storyboard_from_tag : Proc(IUIAnimationManager2*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter estimate_next_event_time : Proc(IUIAnimationManager2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IUIAnimationManager2*, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS*, Win32cr::Foundation::HRESULT)
+    getter set_animation_mode : Proc(IUIAnimationManager2*, Win32cr::UI::Animation::UI_ANIMATION_MODE, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IUIAnimationManager2*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IUIAnimationManager2*, Win32cr::Foundation::HRESULT)
+    getter set_manager_event_handler : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_cancel_priority_comparison : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_trim_priority_comparison : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_compress_priority_comparison : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_conclude_priority_comparison : Proc(IUIAnimationManager2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_default_longest_acceptable_delay : Proc(IUIAnimationManager2*, Float64, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(IUIAnimationManager2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_animation_vector_variable, @create_animation_variable, @schedule_transition, @create_storyboard, @finish_all_storyboards, @abandon_all_storyboards, @update, @get_variable_from_tag, @get_storyboard_from_tag, @estimate_next_event_time, @get_status, @set_animation_mode, @pause, @resume, @set_manager_event_handler, @set_cancel_priority_comparison, @set_trim_priority_comparison, @set_compress_priority_comparison, @set_conclude_priority_comparison, @set_default_longest_acceptable_delay, @shutdown)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationManager2, lpVtbl : IUIAnimationManager2Vtable* do
+  struct IUIAnimationManager2
     GUID = LibC::GUID.new(0xd8b6f7d4_u32, 0x4109_u16, 0x4d3f_u16, StaticArray[0xac_u8, 0xee_u8, 0x87_u8, 0x99_u8, 0x26_u8, 0x96_u8, 0x8c_u8, 0xb1_u8])
+    getter lpVtbl : IUIAnimationManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -941,42 +1009,46 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationVariable2Vtable,
-    query_interface : Proc(IUIAnimationVariable2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationVariable2*, UInt32),
-    release : Proc(IUIAnimationVariable2*, UInt32),
-    get_dimension : Proc(IUIAnimationVariable2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IUIAnimationVariable2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_vector_value : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    get_curve : Proc(IUIAnimationVariable2*, Void*, Win32cr::Foundation::HRESULT),
-    get_vector_curve : Proc(IUIAnimationVariable2*, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    get_final_value : Proc(IUIAnimationVariable2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_final_vector_value : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    get_previous_value : Proc(IUIAnimationVariable2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_previous_vector_value : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    get_integer_value : Proc(IUIAnimationVariable2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_integer_vector_value : Proc(IUIAnimationVariable2*, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_final_integer_value : Proc(IUIAnimationVariable2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_final_integer_vector_value : Proc(IUIAnimationVariable2*, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_previous_integer_value : Proc(IUIAnimationVariable2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_previous_integer_vector_value : Proc(IUIAnimationVariable2*, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_current_storyboard : Proc(IUIAnimationVariable2*, Void**, Win32cr::Foundation::HRESULT),
-    set_lower_bound : Proc(IUIAnimationVariable2*, Float64, Win32cr::Foundation::HRESULT),
-    set_lower_bound_vector : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    set_upper_bound : Proc(IUIAnimationVariable2*, Float64, Win32cr::Foundation::HRESULT),
-    set_upper_bound_vector : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    set_rounding_mode : Proc(IUIAnimationVariable2*, Win32cr::UI::Animation::UI_ANIMATION_ROUNDING_MODE, Win32cr::Foundation::HRESULT),
-    set_tag : Proc(IUIAnimationVariable2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_tag : Proc(IUIAnimationVariable2*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_variable_change_handler : Proc(IUIAnimationVariable2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_variable_integer_change_handler : Proc(IUIAnimationVariable2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_variable_curve_change_handler : Proc(IUIAnimationVariable2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationVariable2Vtable
+    getter query_interface : Proc(IUIAnimationVariable2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationVariable2*, UInt32)
+    getter release : Proc(IUIAnimationVariable2*, UInt32)
+    getter get_dimension : Proc(IUIAnimationVariable2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IUIAnimationVariable2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_vector_value : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_curve : Proc(IUIAnimationVariable2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_vector_curve : Proc(IUIAnimationVariable2*, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_final_value : Proc(IUIAnimationVariable2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_final_vector_value : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_previous_value : Proc(IUIAnimationVariable2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_previous_vector_value : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_integer_value : Proc(IUIAnimationVariable2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_integer_vector_value : Proc(IUIAnimationVariable2*, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_final_integer_value : Proc(IUIAnimationVariable2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_final_integer_vector_value : Proc(IUIAnimationVariable2*, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_previous_integer_value : Proc(IUIAnimationVariable2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_previous_integer_vector_value : Proc(IUIAnimationVariable2*, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_current_storyboard : Proc(IUIAnimationVariable2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_lower_bound : Proc(IUIAnimationVariable2*, Float64, Win32cr::Foundation::HRESULT)
+    getter set_lower_bound_vector : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_upper_bound : Proc(IUIAnimationVariable2*, Float64, Win32cr::Foundation::HRESULT)
+    getter set_upper_bound_vector : Proc(IUIAnimationVariable2*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_rounding_mode : Proc(IUIAnimationVariable2*, Win32cr::UI::Animation::UI_ANIMATION_ROUNDING_MODE, Win32cr::Foundation::HRESULT)
+    getter set_tag : Proc(IUIAnimationVariable2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_tag : Proc(IUIAnimationVariable2*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_variable_change_handler : Proc(IUIAnimationVariable2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_variable_integer_change_handler : Proc(IUIAnimationVariable2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_variable_curve_change_handler : Proc(IUIAnimationVariable2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dimension, @get_value, @get_vector_value, @get_curve, @get_vector_curve, @get_final_value, @get_final_vector_value, @get_previous_value, @get_previous_vector_value, @get_integer_value, @get_integer_vector_value, @get_final_integer_value, @get_final_integer_vector_value, @get_previous_integer_value, @get_previous_integer_vector_value, @get_current_storyboard, @set_lower_bound, @set_lower_bound_vector, @set_upper_bound, @set_upper_bound_vector, @set_rounding_mode, @set_tag, @get_tag, @set_variable_change_handler, @set_variable_integer_change_handler, @set_variable_curve_change_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationVariable2, lpVtbl : IUIAnimationVariable2Vtable* do
+  struct IUIAnimationVariable2
     GUID = LibC::GUID.new(0x4914b304_u32, 0x96ab_u16, 0x44d9_u16, StaticArray[0x9e_u8, 0x77_u8, 0xd5_u8, 0x10_u8, 0x9b_u8, 0x7e_u8, 0x74_u8, 0x66_u8])
+    getter lpVtbl : IUIAnimationVariable2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationVariable2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1068,23 +1140,27 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTransition2Vtable,
-    query_interface : Proc(IUIAnimationTransition2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTransition2*, UInt32),
-    release : Proc(IUIAnimationTransition2*, UInt32),
-    get_dimension : Proc(IUIAnimationTransition2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_initial_value : Proc(IUIAnimationTransition2*, Float64, Win32cr::Foundation::HRESULT),
-    set_initial_vector_value : Proc(IUIAnimationTransition2*, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    set_initial_velocity : Proc(IUIAnimationTransition2*, Float64, Win32cr::Foundation::HRESULT),
-    set_initial_vector_velocity : Proc(IUIAnimationTransition2*, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    is_duration_known : Proc(IUIAnimationTransition2*, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IUIAnimationTransition2*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTransition2Vtable
+    getter query_interface : Proc(IUIAnimationTransition2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTransition2*, UInt32)
+    getter release : Proc(IUIAnimationTransition2*, UInt32)
+    getter get_dimension : Proc(IUIAnimationTransition2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_initial_value : Proc(IUIAnimationTransition2*, Float64, Win32cr::Foundation::HRESULT)
+    getter set_initial_vector_value : Proc(IUIAnimationTransition2*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_initial_velocity : Proc(IUIAnimationTransition2*, Float64, Win32cr::Foundation::HRESULT)
+    getter set_initial_vector_velocity : Proc(IUIAnimationTransition2*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_duration_known : Proc(IUIAnimationTransition2*, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IUIAnimationTransition2*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dimension, @set_initial_value, @set_initial_vector_value, @set_initial_velocity, @set_initial_vector_velocity, @is_duration_known, @get_duration)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTransition2, lpVtbl : IUIAnimationTransition2Vtable* do
+  struct IUIAnimationTransition2
     GUID = LibC::GUID.new(0x62ff9123_u32, 0xa85a_u16, 0x4e9b_u16, StaticArray[0xa2_u8, 0x18_u8, 0x43_u8, 0x5a_u8, 0x93_u8, 0xe2_u8, 0x68_u8, 0xfd_u8])
+    getter lpVtbl : IUIAnimationTransition2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTransition2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1119,17 +1195,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationManagerEventHandler2Vtable,
-    query_interface : Proc(IUIAnimationManagerEventHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationManagerEventHandler2*, UInt32),
-    release : Proc(IUIAnimationManagerEventHandler2*, UInt32),
-    on_manager_status_changed : Proc(IUIAnimationManagerEventHandler2*, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationManagerEventHandler2Vtable
+    getter query_interface : Proc(IUIAnimationManagerEventHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationManagerEventHandler2*, UInt32)
+    getter release : Proc(IUIAnimationManagerEventHandler2*, UInt32)
+    getter on_manager_status_changed : Proc(IUIAnimationManagerEventHandler2*, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS, Win32cr::UI::Animation::UI_ANIMATION_MANAGER_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_manager_status_changed)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationManagerEventHandler2, lpVtbl : IUIAnimationManagerEventHandler2Vtable* do
+  struct IUIAnimationManagerEventHandler2
     GUID = LibC::GUID.new(0xf6e022ba_u32, 0xbff3_u16, 0x42ec_u16, StaticArray[0x90_u8, 0x33_u8, 0xe0_u8, 0x73_u8, 0xf3_u8, 0x3e_u8, 0x83_u8, 0xc3_u8])
+    getter lpVtbl : IUIAnimationManagerEventHandler2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationManagerEventHandler2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1146,17 +1226,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationVariableChangeHandler2Vtable,
-    query_interface : Proc(IUIAnimationVariableChangeHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationVariableChangeHandler2*, UInt32),
-    release : Proc(IUIAnimationVariableChangeHandler2*, UInt32),
-    on_value_changed : Proc(IUIAnimationVariableChangeHandler2*, Void*, Void*, Float64*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationVariableChangeHandler2Vtable
+    getter query_interface : Proc(IUIAnimationVariableChangeHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationVariableChangeHandler2*, UInt32)
+    getter release : Proc(IUIAnimationVariableChangeHandler2*, UInt32)
+    getter on_value_changed : Proc(IUIAnimationVariableChangeHandler2*, Void*, Void*, Float64*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_value_changed)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationVariableChangeHandler2, lpVtbl : IUIAnimationVariableChangeHandler2Vtable* do
+  struct IUIAnimationVariableChangeHandler2
     GUID = LibC::GUID.new(0x63acc8d2_u32, 0x6eae_u16, 0x4bb0_u16, StaticArray[0xb8_u8, 0x79_u8, 0x58_u8, 0x6d_u8, 0xd8_u8, 0xcf_u8, 0xbe_u8, 0x42_u8])
+    getter lpVtbl : IUIAnimationVariableChangeHandler2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationVariableChangeHandler2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1173,17 +1257,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationVariableIntegerChangeHandler2Vtable,
-    query_interface : Proc(IUIAnimationVariableIntegerChangeHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationVariableIntegerChangeHandler2*, UInt32),
-    release : Proc(IUIAnimationVariableIntegerChangeHandler2*, UInt32),
-    on_integer_value_changed : Proc(IUIAnimationVariableIntegerChangeHandler2*, Void*, Void*, Int32*, Int32*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationVariableIntegerChangeHandler2Vtable
+    getter query_interface : Proc(IUIAnimationVariableIntegerChangeHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationVariableIntegerChangeHandler2*, UInt32)
+    getter release : Proc(IUIAnimationVariableIntegerChangeHandler2*, UInt32)
+    getter on_integer_value_changed : Proc(IUIAnimationVariableIntegerChangeHandler2*, Void*, Void*, Int32*, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_integer_value_changed)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationVariableIntegerChangeHandler2, lpVtbl : IUIAnimationVariableIntegerChangeHandler2Vtable* do
+  struct IUIAnimationVariableIntegerChangeHandler2
     GUID = LibC::GUID.new(0x829b6cf1_u32, 0x4f3a_u16, 0x4412_u16, StaticArray[0xae_u8, 0x9_u8, 0xb2_u8, 0x43_u8, 0xeb_u8, 0x4c_u8, 0x6b_u8, 0x58_u8])
+    getter lpVtbl : IUIAnimationVariableIntegerChangeHandler2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationVariableIntegerChangeHandler2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1200,17 +1288,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationVariableCurveChangeHandler2Vtable,
-    query_interface : Proc(IUIAnimationVariableCurveChangeHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationVariableCurveChangeHandler2*, UInt32),
-    release : Proc(IUIAnimationVariableCurveChangeHandler2*, UInt32),
-    on_curve_changed : Proc(IUIAnimationVariableCurveChangeHandler2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationVariableCurveChangeHandler2Vtable
+    getter query_interface : Proc(IUIAnimationVariableCurveChangeHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationVariableCurveChangeHandler2*, UInt32)
+    getter release : Proc(IUIAnimationVariableCurveChangeHandler2*, UInt32)
+    getter on_curve_changed : Proc(IUIAnimationVariableCurveChangeHandler2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_curve_changed)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationVariableCurveChangeHandler2, lpVtbl : IUIAnimationVariableCurveChangeHandler2Vtable* do
+  struct IUIAnimationVariableCurveChangeHandler2
     GUID = LibC::GUID.new(0x72895e91_u32, 0x145_u16, 0x4c21_u16, StaticArray[0x91_u8, 0x92_u8, 0x5a_u8, 0xab_u8, 0x40_u8, 0xed_u8, 0xdf_u8, 0x80_u8])
+    getter lpVtbl : IUIAnimationVariableCurveChangeHandler2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationVariableCurveChangeHandler2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1227,18 +1319,22 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationStoryboardEventHandler2Vtable,
-    query_interface : Proc(IUIAnimationStoryboardEventHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationStoryboardEventHandler2*, UInt32),
-    release : Proc(IUIAnimationStoryboardEventHandler2*, UInt32),
-    on_storyboard_status_changed : Proc(IUIAnimationStoryboardEventHandler2*, Void*, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS, Win32cr::Foundation::HRESULT),
-    on_storyboard_updated : Proc(IUIAnimationStoryboardEventHandler2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationStoryboardEventHandler2Vtable
+    getter query_interface : Proc(IUIAnimationStoryboardEventHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationStoryboardEventHandler2*, UInt32)
+    getter release : Proc(IUIAnimationStoryboardEventHandler2*, UInt32)
+    getter on_storyboard_status_changed : Proc(IUIAnimationStoryboardEventHandler2*, Void*, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS, Win32cr::Foundation::HRESULT)
+    getter on_storyboard_updated : Proc(IUIAnimationStoryboardEventHandler2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_storyboard_status_changed, @on_storyboard_updated)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationStoryboardEventHandler2, lpVtbl : IUIAnimationStoryboardEventHandler2Vtable* do
+  struct IUIAnimationStoryboardEventHandler2
     GUID = LibC::GUID.new(0xbac5f55a_u32, 0xba7c_u16, 0x414c_u16, StaticArray[0xb5_u8, 0x99_u8, 0xfb_u8, 0xf8_u8, 0x50_u8, 0xf5_u8, 0x53_u8, 0xc6_u8])
+    getter lpVtbl : IUIAnimationStoryboardEventHandler2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationStoryboardEventHandler2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1258,17 +1354,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationLoopIterationChangeHandler2Vtable,
-    query_interface : Proc(IUIAnimationLoopIterationChangeHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationLoopIterationChangeHandler2*, UInt32),
-    release : Proc(IUIAnimationLoopIterationChangeHandler2*, UInt32),
-    on_loop_iteration_changed : Proc(IUIAnimationLoopIterationChangeHandler2*, Void*, LibC::UIntPtrT, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationLoopIterationChangeHandler2Vtable
+    getter query_interface : Proc(IUIAnimationLoopIterationChangeHandler2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationLoopIterationChangeHandler2*, UInt32)
+    getter release : Proc(IUIAnimationLoopIterationChangeHandler2*, UInt32)
+    getter on_loop_iteration_changed : Proc(IUIAnimationLoopIterationChangeHandler2*, Void*, LibC::UIntPtrT, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_loop_iteration_changed)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationLoopIterationChangeHandler2, lpVtbl : IUIAnimationLoopIterationChangeHandler2Vtable* do
+  struct IUIAnimationLoopIterationChangeHandler2
     GUID = LibC::GUID.new(0x2d3b15a4_u32, 0x4762_u16, 0x47ab_u16, StaticArray[0xa0_u8, 0x30_u8, 0xb2_u8, 0x32_u8, 0x21_u8, 0xdf_u8, 0x3a_u8, 0xe0_u8])
+    getter lpVtbl : IUIAnimationLoopIterationChangeHandler2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationLoopIterationChangeHandler2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1285,17 +1385,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationPriorityComparison2Vtable,
-    query_interface : Proc(IUIAnimationPriorityComparison2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationPriorityComparison2*, UInt32),
-    release : Proc(IUIAnimationPriorityComparison2*, UInt32),
-    has_priority : Proc(IUIAnimationPriorityComparison2*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_PRIORITY_EFFECT, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationPriorityComparison2Vtable
+    getter query_interface : Proc(IUIAnimationPriorityComparison2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationPriorityComparison2*, UInt32)
+    getter release : Proc(IUIAnimationPriorityComparison2*, UInt32)
+    getter has_priority : Proc(IUIAnimationPriorityComparison2*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_PRIORITY_EFFECT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @has_priority)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationPriorityComparison2, lpVtbl : IUIAnimationPriorityComparison2Vtable* do
+  struct IUIAnimationPriorityComparison2
     GUID = LibC::GUID.new(0x5b6d7a37_u32, 0x4621_u16, 0x467c_u16, StaticArray[0x8b_u8, 0x5_u8, 0x70_u8, 0x13_u8, 0x1d_u8, 0xe6_u8, 0x2d_u8, 0xdb_u8])
+    getter lpVtbl : IUIAnimationPriorityComparison2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationPriorityComparison2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1312,35 +1416,39 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTransitionLibrary2Vtable,
-    query_interface : Proc(IUIAnimationTransitionLibrary2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTransitionLibrary2*, UInt32),
-    release : Proc(IUIAnimationTransitionLibrary2*, UInt32),
-    create_instantaneous_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_instantaneous_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_constant_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_discrete_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_discrete_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, UInt32, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_transition_from_speed : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_vector_transition_from_speed : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_sinusoidal_transition_from_velocity : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_sinusoidal_transition_from_range : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Float64, Win32cr::UI::Animation::UI_ANIMATION_SLOPE, Void**, Win32cr::Foundation::HRESULT),
-    create_accelerate_decelerate_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_reversal_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_cubic_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_cubic_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_smooth_stop_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_parabolic_transition_from_acceleration : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_cubic_bezier_linear_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    create_cubic_bezier_linear_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, UInt32, Float64, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTransitionLibrary2Vtable
+    getter query_interface : Proc(IUIAnimationTransitionLibrary2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTransitionLibrary2*, UInt32)
+    getter release : Proc(IUIAnimationTransitionLibrary2*, UInt32)
+    getter create_instantaneous_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instantaneous_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_constant_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_discrete_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_discrete_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, UInt32, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_transition_from_speed : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_vector_transition_from_speed : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sinusoidal_transition_from_velocity : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sinusoidal_transition_from_range : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Float64, Win32cr::UI::Animation::UI_ANIMATION_SLOPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_accelerate_decelerate_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_reversal_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cubic_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cubic_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, Float64*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_smooth_stop_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_parabolic_transition_from_acceleration : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cubic_bezier_linear_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64, Float64, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cubic_bezier_linear_vector_transition : Proc(IUIAnimationTransitionLibrary2*, Float64, Float64*, UInt32, Float64, Float64, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_instantaneous_transition, @create_instantaneous_vector_transition, @create_constant_transition, @create_discrete_transition, @create_discrete_vector_transition, @create_linear_transition, @create_linear_vector_transition, @create_linear_transition_from_speed, @create_linear_vector_transition_from_speed, @create_sinusoidal_transition_from_velocity, @create_sinusoidal_transition_from_range, @create_accelerate_decelerate_transition, @create_reversal_transition, @create_cubic_transition, @create_cubic_vector_transition, @create_smooth_stop_transition, @create_parabolic_transition_from_acceleration, @create_cubic_bezier_linear_transition, @create_cubic_bezier_linear_vector_transition)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTransitionLibrary2, lpVtbl : IUIAnimationTransitionLibrary2Vtable* do
+  struct IUIAnimationTransitionLibrary2
     GUID = LibC::GUID.new(0x3cfae53_u32, 0x9580_u16, 0x4ee3_u16, StaticArray[0xb3_u8, 0x63_u8, 0x2e_u8, 0xce_u8, 0x51_u8, 0xb4_u8, 0xaf_u8, 0x6a_u8])
+    getter lpVtbl : IUIAnimationTransitionLibrary2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTransitionLibrary2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1411,18 +1519,22 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationPrimitiveInterpolationVtable,
-    query_interface : Proc(IUIAnimationPrimitiveInterpolation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationPrimitiveInterpolation*, UInt32),
-    release : Proc(IUIAnimationPrimitiveInterpolation*, UInt32),
-    add_cubic : Proc(IUIAnimationPrimitiveInterpolation*, UInt32, Float64, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    add_sinusoidal : Proc(IUIAnimationPrimitiveInterpolation*, UInt32, Float64, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationPrimitiveInterpolationVtable
+    getter query_interface : Proc(IUIAnimationPrimitiveInterpolation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationPrimitiveInterpolation*, UInt32)
+    getter release : Proc(IUIAnimationPrimitiveInterpolation*, UInt32)
+    getter add_cubic : Proc(IUIAnimationPrimitiveInterpolation*, UInt32, Float64, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter add_sinusoidal : Proc(IUIAnimationPrimitiveInterpolation*, UInt32, Float64, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_cubic, @add_sinusoidal)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationPrimitiveInterpolation, lpVtbl : IUIAnimationPrimitiveInterpolationVtable* do
+  struct IUIAnimationPrimitiveInterpolation
     GUID = LibC::GUID.new(0xbab20d63_u32, 0x4361_u16, 0x45da_u16, StaticArray[0xa2_u8, 0x4f_u8, 0xab_u8, 0x85_u8, 0x8_u8, 0x84_u8, 0x6b_u8, 0x5b_u8])
+    getter lpVtbl : IUIAnimationPrimitiveInterpolationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationPrimitiveInterpolation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1442,25 +1554,29 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationInterpolator2Vtable,
-    query_interface : Proc(IUIAnimationInterpolator2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationInterpolator2*, UInt32),
-    release : Proc(IUIAnimationInterpolator2*, UInt32),
-    get_dimension : Proc(IUIAnimationInterpolator2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_initial_value_and_velocity : Proc(IUIAnimationInterpolator2*, Float64*, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    set_duration : Proc(IUIAnimationInterpolator2*, Float64, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IUIAnimationInterpolator2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_final_value : Proc(IUIAnimationInterpolator2*, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    interpolate_value : Proc(IUIAnimationInterpolator2*, Float64, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    interpolate_velocity : Proc(IUIAnimationInterpolator2*, Float64, Float64*, UInt32, Win32cr::Foundation::HRESULT),
-    get_primitive_interpolation : Proc(IUIAnimationInterpolator2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_dependencies : Proc(IUIAnimationInterpolator2*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationInterpolator2Vtable
+    getter query_interface : Proc(IUIAnimationInterpolator2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationInterpolator2*, UInt32)
+    getter release : Proc(IUIAnimationInterpolator2*, UInt32)
+    getter get_dimension : Proc(IUIAnimationInterpolator2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_initial_value_and_velocity : Proc(IUIAnimationInterpolator2*, Float64*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_duration : Proc(IUIAnimationInterpolator2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IUIAnimationInterpolator2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_final_value : Proc(IUIAnimationInterpolator2*, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter interpolate_value : Proc(IUIAnimationInterpolator2*, Float64, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter interpolate_velocity : Proc(IUIAnimationInterpolator2*, Float64, Float64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_primitive_interpolation : Proc(IUIAnimationInterpolator2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dependencies : Proc(IUIAnimationInterpolator2*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::UI::Animation::UI_ANIMATION_DEPENDENCIES*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dimension, @set_initial_value_and_velocity, @set_duration, @get_duration, @get_final_value, @interpolate_value, @interpolate_velocity, @get_primitive_interpolation, @get_dependencies)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationInterpolator2, lpVtbl : IUIAnimationInterpolator2Vtable* do
+  struct IUIAnimationInterpolator2
     GUID = LibC::GUID.new(0xea76aff8_u32, 0xea22_u16, 0x4a23_u16, StaticArray[0xa0_u8, 0xef_u8, 0xa6_u8, 0xa9_u8, 0x66_u8, 0x70_u8, 0x35_u8, 0x18_u8])
+    getter lpVtbl : IUIAnimationInterpolator2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationInterpolator2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1501,17 +1617,21 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationTransitionFactory2Vtable,
-    query_interface : Proc(IUIAnimationTransitionFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationTransitionFactory2*, UInt32),
-    release : Proc(IUIAnimationTransitionFactory2*, UInt32),
-    create_transition : Proc(IUIAnimationTransitionFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationTransitionFactory2Vtable
+    getter query_interface : Proc(IUIAnimationTransitionFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationTransitionFactory2*, UInt32)
+    getter release : Proc(IUIAnimationTransitionFactory2*, UInt32)
+    getter create_transition : Proc(IUIAnimationTransitionFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_transition)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationTransitionFactory2, lpVtbl : IUIAnimationTransitionFactory2Vtable* do
+  struct IUIAnimationTransitionFactory2
     GUID = LibC::GUID.new(0x937d4916_u32, 0xc1a6_u16, 0x42d5_u16, StaticArray[0x88_u8, 0xd8_u8, 0x30_u8, 0x34_u8, 0x4d_u8, 0x6e_u8, 0xfe_u8, 0x31_u8])
+    getter lpVtbl : IUIAnimationTransitionFactory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationTransitionFactory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1528,34 +1648,38 @@ module Win32cr::UI::Animation
   end
 
   @[Extern]
-
-  record IUIAnimationStoryboard2Vtable,
-    query_interface : Proc(IUIAnimationStoryboard2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAnimationStoryboard2*, UInt32),
-    release : Proc(IUIAnimationStoryboard2*, UInt32),
-    add_transition : Proc(IUIAnimationStoryboard2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_keyframe_at_offset : Proc(IUIAnimationStoryboard2*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Float64, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME*, Win32cr::Foundation::HRESULT),
-    add_keyframe_after_transition : Proc(IUIAnimationStoryboard2*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME*, Win32cr::Foundation::HRESULT),
-    add_transition_at_keyframe : Proc(IUIAnimationStoryboard2*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::Foundation::HRESULT),
-    add_transition_between_keyframes : Proc(IUIAnimationStoryboard2*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::Foundation::HRESULT),
-    repeat_between_keyframes : Proc(IUIAnimationStoryboard2*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Float64, Win32cr::UI::Animation::UI_ANIMATION_REPEAT_MODE, Void*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    hold_variable : Proc(IUIAnimationStoryboard2*, Void*, Win32cr::Foundation::HRESULT),
-    set_longest_acceptable_delay : Proc(IUIAnimationStoryboard2*, Float64, Win32cr::Foundation::HRESULT),
-    set_skip_duration : Proc(IUIAnimationStoryboard2*, Float64, Win32cr::Foundation::HRESULT),
-    schedule : Proc(IUIAnimationStoryboard2*, Float64, Win32cr::UI::Animation::UI_ANIMATION_SCHEDULING_RESULT*, Win32cr::Foundation::HRESULT),
-    conclude : Proc(IUIAnimationStoryboard2*, Win32cr::Foundation::HRESULT),
-    finish : Proc(IUIAnimationStoryboard2*, Float64, Win32cr::Foundation::HRESULT),
-    abandon : Proc(IUIAnimationStoryboard2*, Win32cr::Foundation::HRESULT),
-    set_tag : Proc(IUIAnimationStoryboard2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_tag : Proc(IUIAnimationStoryboard2*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IUIAnimationStoryboard2*, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS*, Win32cr::Foundation::HRESULT),
-    get_elapsed_time : Proc(IUIAnimationStoryboard2*, Float64*, Win32cr::Foundation::HRESULT),
-    set_storyboard_event_handler : Proc(IUIAnimationStoryboard2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IUIAnimationStoryboard2Vtable
+    getter query_interface : Proc(IUIAnimationStoryboard2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAnimationStoryboard2*, UInt32)
+    getter release : Proc(IUIAnimationStoryboard2*, UInt32)
+    getter add_transition : Proc(IUIAnimationStoryboard2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_keyframe_at_offset : Proc(IUIAnimationStoryboard2*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Float64, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME*, Win32cr::Foundation::HRESULT)
+    getter add_keyframe_after_transition : Proc(IUIAnimationStoryboard2*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME*, Win32cr::Foundation::HRESULT)
+    getter add_transition_at_keyframe : Proc(IUIAnimationStoryboard2*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::Foundation::HRESULT)
+    getter add_transition_between_keyframes : Proc(IUIAnimationStoryboard2*, Void*, Void*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::Foundation::HRESULT)
+    getter repeat_between_keyframes : Proc(IUIAnimationStoryboard2*, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Win32cr::UI::Animation::UI_ANIMATION_KEYFRAME, Float64, Win32cr::UI::Animation::UI_ANIMATION_REPEAT_MODE, Void*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter hold_variable : Proc(IUIAnimationStoryboard2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_longest_acceptable_delay : Proc(IUIAnimationStoryboard2*, Float64, Win32cr::Foundation::HRESULT)
+    getter set_skip_duration : Proc(IUIAnimationStoryboard2*, Float64, Win32cr::Foundation::HRESULT)
+    getter schedule : Proc(IUIAnimationStoryboard2*, Float64, Win32cr::UI::Animation::UI_ANIMATION_SCHEDULING_RESULT*, Win32cr::Foundation::HRESULT)
+    getter conclude : Proc(IUIAnimationStoryboard2*, Win32cr::Foundation::HRESULT)
+    getter finish : Proc(IUIAnimationStoryboard2*, Float64, Win32cr::Foundation::HRESULT)
+    getter abandon : Proc(IUIAnimationStoryboard2*, Win32cr::Foundation::HRESULT)
+    getter set_tag : Proc(IUIAnimationStoryboard2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_tag : Proc(IUIAnimationStoryboard2*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IUIAnimationStoryboard2*, Win32cr::UI::Animation::UI_ANIMATION_STORYBOARD_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_elapsed_time : Proc(IUIAnimationStoryboard2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_storyboard_event_handler : Proc(IUIAnimationStoryboard2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_transition, @add_keyframe_at_offset, @add_keyframe_after_transition, @add_transition_at_keyframe, @add_transition_between_keyframes, @repeat_between_keyframes, @hold_variable, @set_longest_acceptable_delay, @set_skip_duration, @schedule, @conclude, @finish, @abandon, @set_tag, @get_tag, @get_status, @get_elapsed_time, @set_storyboard_event_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAnimationStoryboard2, lpVtbl : IUIAnimationStoryboard2Vtable* do
+  struct IUIAnimationStoryboard2
     GUID = LibC::GUID.new(0xae289cd2_u32, 0x12d4_u16, 0x4945_u16, StaticArray[0x94_u8, 0x19_u8, 0x9e_u8, 0x41_u8, 0xbe_u8, 0x3_u8, 0x4d_u8, 0xf2_u8])
+    getter lpVtbl : IUIAnimationStoryboard2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAnimationStoryboard2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

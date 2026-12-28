@@ -143,23 +143,27 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationManagerVtable,
-    query_interface : Proc(IDirectManipulationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationManager*, UInt32),
-    release : Proc(IDirectManipulationManager*, UInt32),
-    activate : Proc(IDirectManipulationManager*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(IDirectManipulationManager*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    register_hit_test_target : Proc(IDirectManipulationManager*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_HITTEST_TYPE, Win32cr::Foundation::HRESULT),
-    process_input : Proc(IDirectManipulationManager*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_update_manager : Proc(IDirectManipulationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_viewport : Proc(IDirectManipulationManager*, Void*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_content : Proc(IDirectManipulationManager*, Void*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationManagerVtable
+    getter query_interface : Proc(IDirectManipulationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationManager*, UInt32)
+    getter release : Proc(IDirectManipulationManager*, UInt32)
+    getter activate : Proc(IDirectManipulationManager*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(IDirectManipulationManager*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter register_hit_test_target : Proc(IDirectManipulationManager*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_HITTEST_TYPE, Win32cr::Foundation::HRESULT)
+    getter process_input : Proc(IDirectManipulationManager*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_update_manager : Proc(IDirectManipulationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_viewport : Proc(IDirectManipulationManager*, Void*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_content : Proc(IDirectManipulationManager*, Void*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate, @deactivate, @register_hit_test_target, @process_input, @get_update_manager, @create_viewport, @create_content)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationManager, lpVtbl : IDirectManipulationManagerVtable* do
+  struct IDirectManipulationManager
     GUID = LibC::GUID.new(0xfbf5d3b4_u32, 0x70c7_u16, 0x4163_u16, StaticArray[0x93_u8, 0x22_u8, 0x5a_u8, 0x6f_u8, 0x66_u8, 0xd_u8, 0x6f_u8, 0xbc_u8])
+    getter lpVtbl : IDirectManipulationManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -194,24 +198,28 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationManager2Vtable,
-    query_interface : Proc(IDirectManipulationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationManager2*, UInt32),
-    release : Proc(IDirectManipulationManager2*, UInt32),
-    activate : Proc(IDirectManipulationManager2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(IDirectManipulationManager2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    register_hit_test_target : Proc(IDirectManipulationManager2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_HITTEST_TYPE, Win32cr::Foundation::HRESULT),
-    process_input : Proc(IDirectManipulationManager2*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_update_manager : Proc(IDirectManipulationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_viewport : Proc(IDirectManipulationManager2*, Void*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_content : Proc(IDirectManipulationManager2*, Void*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_behavior : Proc(IDirectManipulationManager2*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationManager2Vtable
+    getter query_interface : Proc(IDirectManipulationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationManager2*, UInt32)
+    getter release : Proc(IDirectManipulationManager2*, UInt32)
+    getter activate : Proc(IDirectManipulationManager2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(IDirectManipulationManager2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter register_hit_test_target : Proc(IDirectManipulationManager2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_HITTEST_TYPE, Win32cr::Foundation::HRESULT)
+    getter process_input : Proc(IDirectManipulationManager2*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_update_manager : Proc(IDirectManipulationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_viewport : Proc(IDirectManipulationManager2*, Void*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_content : Proc(IDirectManipulationManager2*, Void*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_behavior : Proc(IDirectManipulationManager2*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate, @deactivate, @register_hit_test_target, @process_input, @get_update_manager, @create_viewport, @create_content, @create_behavior)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationManager2, lpVtbl : IDirectManipulationManager2Vtable* do
+  struct IDirectManipulationManager2
     GUID = LibC::GUID.new(0xfa1005e9_u32, 0x3d16_u16, 0x484c_u16, StaticArray[0xbf_u8, 0xc9_u8, 0x62_u8, 0xb6_u8, 0x1e_u8, 0x56_u8, 0xec_u8, 0x4e_u8])
+    getter lpVtbl : IDirectManipulationManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -249,25 +257,29 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationManager3Vtable,
-    query_interface : Proc(IDirectManipulationManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationManager3*, UInt32),
-    release : Proc(IDirectManipulationManager3*, UInt32),
-    activate : Proc(IDirectManipulationManager3*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(IDirectManipulationManager3*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    register_hit_test_target : Proc(IDirectManipulationManager3*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_HITTEST_TYPE, Win32cr::Foundation::HRESULT),
-    process_input : Proc(IDirectManipulationManager3*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_update_manager : Proc(IDirectManipulationManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_viewport : Proc(IDirectManipulationManager3*, Void*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_content : Proc(IDirectManipulationManager3*, Void*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_behavior : Proc(IDirectManipulationManager3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_service : Proc(IDirectManipulationManager3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationManager3Vtable
+    getter query_interface : Proc(IDirectManipulationManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationManager3*, UInt32)
+    getter release : Proc(IDirectManipulationManager3*, UInt32)
+    getter activate : Proc(IDirectManipulationManager3*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(IDirectManipulationManager3*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter register_hit_test_target : Proc(IDirectManipulationManager3*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_HITTEST_TYPE, Win32cr::Foundation::HRESULT)
+    getter process_input : Proc(IDirectManipulationManager3*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_update_manager : Proc(IDirectManipulationManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_viewport : Proc(IDirectManipulationManager3*, Void*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_content : Proc(IDirectManipulationManager3*, Void*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_behavior : Proc(IDirectManipulationManager3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_service : Proc(IDirectManipulationManager3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate, @deactivate, @register_hit_test_target, @process_input, @get_update_manager, @create_viewport, @create_content, @create_behavior, @get_service)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationManager3, lpVtbl : IDirectManipulationManager3Vtable* do
+  struct IDirectManipulationManager3
     GUID = LibC::GUID.new(0x2cb6b33d_u32, 0xffe8_u16, 0x488c_u16, StaticArray[0xb7_u8, 0x50_u8, 0xfb_u8, 0xdf_u8, 0xe8_u8, 0x8d_u8, 0xca_u8, 0x8c_u8])
+    getter lpVtbl : IDirectManipulationManager3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationManager3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -308,44 +320,48 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationViewportVtable,
-    query_interface : Proc(IDirectManipulationViewport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationViewport*, UInt32),
-    release : Proc(IDirectManipulationViewport*, UInt32),
-    enable : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT),
-    disable : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT),
-    set_contact : Proc(IDirectManipulationViewport*, UInt32, Win32cr::Foundation::HRESULT),
-    release_contact : Proc(IDirectManipulationViewport*, UInt32, Win32cr::Foundation::HRESULT),
-    release_all_contacts : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_STATUS*, Win32cr::Foundation::HRESULT),
-    get_tag : Proc(IDirectManipulationViewport*, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_tag : Proc(IDirectManipulationViewport*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_viewport_rect : Proc(IDirectManipulationViewport*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_viewport_rect : Proc(IDirectManipulationViewport*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    zoom_to_rect : Proc(IDirectManipulationViewport*, Float32, Float32, Float32, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_viewport_transform : Proc(IDirectManipulationViewport*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    sync_display_transform : Proc(IDirectManipulationViewport*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_primary_content : Proc(IDirectManipulationViewport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_content : Proc(IDirectManipulationViewport*, Void*, Win32cr::Foundation::HRESULT),
-    remove_content : Proc(IDirectManipulationViewport*, Void*, Win32cr::Foundation::HRESULT),
-    set_viewport_options : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_VIEWPORT_OPTIONS, Win32cr::Foundation::HRESULT),
-    add_configuration : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT),
-    remove_configuration : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT),
-    activate_configuration : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT),
-    set_manual_gesture : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_GESTURE_CONFIGURATION, Win32cr::Foundation::HRESULT),
-    set_chaining : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Foundation::HRESULT),
-    add_event_handler : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HWND, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_event_handler : Proc(IDirectManipulationViewport*, UInt32, Win32cr::Foundation::HRESULT),
-    set_input_mode : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INPUT_MODE, Win32cr::Foundation::HRESULT),
-    set_update_mode : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INPUT_MODE, Win32cr::Foundation::HRESULT),
-    stop : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT),
-    abandon : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationViewportVtable
+    getter query_interface : Proc(IDirectManipulationViewport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationViewport*, UInt32)
+    getter release : Proc(IDirectManipulationViewport*, UInt32)
+    getter enable : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT)
+    getter disable : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT)
+    getter set_contact : Proc(IDirectManipulationViewport*, UInt32, Win32cr::Foundation::HRESULT)
+    getter release_contact : Proc(IDirectManipulationViewport*, UInt32, Win32cr::Foundation::HRESULT)
+    getter release_all_contacts : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_tag : Proc(IDirectManipulationViewport*, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_tag : Proc(IDirectManipulationViewport*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_viewport_rect : Proc(IDirectManipulationViewport*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_viewport_rect : Proc(IDirectManipulationViewport*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter zoom_to_rect : Proc(IDirectManipulationViewport*, Float32, Float32, Float32, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_viewport_transform : Proc(IDirectManipulationViewport*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter sync_display_transform : Proc(IDirectManipulationViewport*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_primary_content : Proc(IDirectManipulationViewport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_content : Proc(IDirectManipulationViewport*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_content : Proc(IDirectManipulationViewport*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_viewport_options : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_VIEWPORT_OPTIONS, Win32cr::Foundation::HRESULT)
+    getter add_configuration : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    getter remove_configuration : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    getter activate_configuration : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    getter set_manual_gesture : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_GESTURE_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    getter set_chaining : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Foundation::HRESULT)
+    getter add_event_handler : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HWND, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_event_handler : Proc(IDirectManipulationViewport*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_input_mode : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INPUT_MODE, Win32cr::Foundation::HRESULT)
+    getter set_update_mode : Proc(IDirectManipulationViewport*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INPUT_MODE, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT)
+    getter abandon : Proc(IDirectManipulationViewport*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable, @disable, @set_contact, @release_contact, @release_all_contacts, @get_status, @get_tag, @set_tag, @get_viewport_rect, @set_viewport_rect, @zoom_to_rect, @set_viewport_transform, @sync_display_transform, @get_primary_content, @add_content, @remove_content, @set_viewport_options, @add_configuration, @remove_configuration, @activate_configuration, @set_manual_gesture, @set_chaining, @add_event_handler, @remove_event_handler, @set_input_mode, @set_update_mode, @stop, @abandon)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationViewport, lpVtbl : IDirectManipulationViewportVtable* do
+  struct IDirectManipulationViewport
     GUID = LibC::GUID.new(0x28b85a3d_u32, 0x60a0_u16, 0x48bd_u16, StaticArray[0x9b_u8, 0xa1_u8, 0x5c_u8, 0xe8_u8, 0xd9_u8, 0xea_u8, 0x3a_u8, 0x6d_u8])
+    getter lpVtbl : IDirectManipulationViewportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationViewport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -443,47 +459,51 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationViewport2Vtable,
-    query_interface : Proc(IDirectManipulationViewport2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationViewport2*, UInt32),
-    release : Proc(IDirectManipulationViewport2*, UInt32),
-    enable : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT),
-    disable : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT),
-    set_contact : Proc(IDirectManipulationViewport2*, UInt32, Win32cr::Foundation::HRESULT),
-    release_contact : Proc(IDirectManipulationViewport2*, UInt32, Win32cr::Foundation::HRESULT),
-    release_all_contacts : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_STATUS*, Win32cr::Foundation::HRESULT),
-    get_tag : Proc(IDirectManipulationViewport2*, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_tag : Proc(IDirectManipulationViewport2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_viewport_rect : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_viewport_rect : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    zoom_to_rect : Proc(IDirectManipulationViewport2*, Float32, Float32, Float32, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_viewport_transform : Proc(IDirectManipulationViewport2*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    sync_display_transform : Proc(IDirectManipulationViewport2*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_primary_content : Proc(IDirectManipulationViewport2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_content : Proc(IDirectManipulationViewport2*, Void*, Win32cr::Foundation::HRESULT),
-    remove_content : Proc(IDirectManipulationViewport2*, Void*, Win32cr::Foundation::HRESULT),
-    set_viewport_options : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_VIEWPORT_OPTIONS, Win32cr::Foundation::HRESULT),
-    add_configuration : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT),
-    remove_configuration : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT),
-    activate_configuration : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT),
-    set_manual_gesture : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_GESTURE_CONFIGURATION, Win32cr::Foundation::HRESULT),
-    set_chaining : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Foundation::HRESULT),
-    add_event_handler : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HWND, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_event_handler : Proc(IDirectManipulationViewport2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_input_mode : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INPUT_MODE, Win32cr::Foundation::HRESULT),
-    set_update_mode : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INPUT_MODE, Win32cr::Foundation::HRESULT),
-    stop : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT),
-    abandon : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT),
-    add_behavior : Proc(IDirectManipulationViewport2*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_behavior : Proc(IDirectManipulationViewport2*, UInt32, Win32cr::Foundation::HRESULT),
-    remove_all_behaviors : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationViewport2Vtable
+    getter query_interface : Proc(IDirectManipulationViewport2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationViewport2*, UInt32)
+    getter release : Proc(IDirectManipulationViewport2*, UInt32)
+    getter enable : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT)
+    getter disable : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT)
+    getter set_contact : Proc(IDirectManipulationViewport2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter release_contact : Proc(IDirectManipulationViewport2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter release_all_contacts : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_tag : Proc(IDirectManipulationViewport2*, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_tag : Proc(IDirectManipulationViewport2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_viewport_rect : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_viewport_rect : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter zoom_to_rect : Proc(IDirectManipulationViewport2*, Float32, Float32, Float32, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_viewport_transform : Proc(IDirectManipulationViewport2*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter sync_display_transform : Proc(IDirectManipulationViewport2*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_primary_content : Proc(IDirectManipulationViewport2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_content : Proc(IDirectManipulationViewport2*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_content : Proc(IDirectManipulationViewport2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_viewport_options : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_VIEWPORT_OPTIONS, Win32cr::Foundation::HRESULT)
+    getter add_configuration : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    getter remove_configuration : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    getter activate_configuration : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    getter set_manual_gesture : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_GESTURE_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    getter set_chaining : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Foundation::HRESULT)
+    getter add_event_handler : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HWND, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_event_handler : Proc(IDirectManipulationViewport2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_input_mode : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INPUT_MODE, Win32cr::Foundation::HRESULT)
+    getter set_update_mode : Proc(IDirectManipulationViewport2*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INPUT_MODE, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT)
+    getter abandon : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT)
+    getter add_behavior : Proc(IDirectManipulationViewport2*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_behavior : Proc(IDirectManipulationViewport2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_all_behaviors : Proc(IDirectManipulationViewport2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable, @disable, @set_contact, @release_contact, @release_all_contacts, @get_status, @get_tag, @set_tag, @get_viewport_rect, @set_viewport_rect, @zoom_to_rect, @set_viewport_transform, @sync_display_transform, @get_primary_content, @add_content, @remove_content, @set_viewport_options, @add_configuration, @remove_configuration, @activate_configuration, @set_manual_gesture, @set_chaining, @add_event_handler, @remove_event_handler, @set_input_mode, @set_update_mode, @stop, @abandon, @add_behavior, @remove_behavior, @remove_all_behaviors)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationViewport2, lpVtbl : IDirectManipulationViewport2Vtable* do
+  struct IDirectManipulationViewport2
     GUID = LibC::GUID.new(0x923ccaac_u32, 0x61e1_u16, 0x4385_u16, StaticArray[0xb7_u8, 0x26_u8, 0x1_u8, 0x7a_u8, 0xf1_u8, 0x89_u8, 0x88_u8, 0x2a_u8])
+    getter lpVtbl : IDirectManipulationViewport2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationViewport2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -590,19 +610,23 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationViewportEventHandlerVtable,
-    query_interface : Proc(IDirectManipulationViewportEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationViewportEventHandler*, UInt32),
-    release : Proc(IDirectManipulationViewportEventHandler*, UInt32),
-    on_viewport_status_changed : Proc(IDirectManipulationViewportEventHandler*, Void*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_STATUS, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_STATUS, Win32cr::Foundation::HRESULT),
-    on_viewport_updated : Proc(IDirectManipulationViewportEventHandler*, Void*, Win32cr::Foundation::HRESULT),
-    on_content_updated : Proc(IDirectManipulationViewportEventHandler*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationViewportEventHandlerVtable
+    getter query_interface : Proc(IDirectManipulationViewportEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationViewportEventHandler*, UInt32)
+    getter release : Proc(IDirectManipulationViewportEventHandler*, UInt32)
+    getter on_viewport_status_changed : Proc(IDirectManipulationViewportEventHandler*, Void*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_STATUS, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_STATUS, Win32cr::Foundation::HRESULT)
+    getter on_viewport_updated : Proc(IDirectManipulationViewportEventHandler*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_content_updated : Proc(IDirectManipulationViewportEventHandler*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_viewport_status_changed, @on_viewport_updated, @on_content_updated)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationViewportEventHandler, lpVtbl : IDirectManipulationViewportEventHandlerVtable* do
+  struct IDirectManipulationViewportEventHandler
     GUID = LibC::GUID.new(0x952121da_u32, 0xd69f_u16, 0x45f9_u16, StaticArray[0xb0_u8, 0xf9_u8, 0xf2_u8, 0x39_u8, 0x44_u8, 0x32_u8, 0x1a_u8, 0x6d_u8])
+    getter lpVtbl : IDirectManipulationViewportEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationViewportEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -625,24 +649,28 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationContentVtable,
-    query_interface : Proc(IDirectManipulationContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationContent*, UInt32),
-    release : Proc(IDirectManipulationContent*, UInt32),
-    get_content_rect : Proc(IDirectManipulationContent*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_content_rect : Proc(IDirectManipulationContent*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_viewport : Proc(IDirectManipulationContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_tag : Proc(IDirectManipulationContent*, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_tag : Proc(IDirectManipulationContent*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_transform : Proc(IDirectManipulationContent*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_content_transform : Proc(IDirectManipulationContent*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    sync_content_transform : Proc(IDirectManipulationContent*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationContentVtable
+    getter query_interface : Proc(IDirectManipulationContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationContent*, UInt32)
+    getter release : Proc(IDirectManipulationContent*, UInt32)
+    getter get_content_rect : Proc(IDirectManipulationContent*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_content_rect : Proc(IDirectManipulationContent*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_viewport : Proc(IDirectManipulationContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_tag : Proc(IDirectManipulationContent*, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_tag : Proc(IDirectManipulationContent*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_transform : Proc(IDirectManipulationContent*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_content_transform : Proc(IDirectManipulationContent*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter sync_content_transform : Proc(IDirectManipulationContent*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_content_rect, @set_content_rect, @get_viewport, @get_tag, @set_tag, @get_output_transform, @get_content_transform, @sync_content_transform)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationContent, lpVtbl : IDirectManipulationContentVtable* do
+  struct IDirectManipulationContent
     GUID = LibC::GUID.new(0xb89962cb_u32, 0x3d89_u16, 0x442b_u16, StaticArray[0xbb_u8, 0x58_u8, 0x50_u8, 0x98_u8, 0xfa_u8, 0xf_u8, 0x9f_u8, 0x16_u8])
+    getter lpVtbl : IDirectManipulationContentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationContent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -680,25 +708,29 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationPrimaryContentVtable,
-    query_interface : Proc(IDirectManipulationPrimaryContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationPrimaryContent*, UInt32),
-    release : Proc(IDirectManipulationPrimaryContent*, UInt32),
-    set_snap_interval : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Float32, Float32, Win32cr::Foundation::HRESULT),
-    set_snap_points : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_snap_type : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_SNAPPOINT_TYPE, Win32cr::Foundation::HRESULT),
-    set_snap_coordinate : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_SNAPPOINT_COORDINATE, Float32, Win32cr::Foundation::HRESULT),
-    set_zoom_boundaries : Proc(IDirectManipulationPrimaryContent*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    set_horizontal_alignment : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_HORIZONTALALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_vertical_alignment : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_VERTICALALIGNMENT, Win32cr::Foundation::HRESULT),
-    get_inertia_end_transform : Proc(IDirectManipulationPrimaryContent*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_center_point : Proc(IDirectManipulationPrimaryContent*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationPrimaryContentVtable
+    getter query_interface : Proc(IDirectManipulationPrimaryContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationPrimaryContent*, UInt32)
+    getter release : Proc(IDirectManipulationPrimaryContent*, UInt32)
+    getter set_snap_interval : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_snap_points : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_snap_type : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_SNAPPOINT_TYPE, Win32cr::Foundation::HRESULT)
+    getter set_snap_coordinate : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_SNAPPOINT_COORDINATE, Float32, Win32cr::Foundation::HRESULT)
+    getter set_zoom_boundaries : Proc(IDirectManipulationPrimaryContent*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_horizontal_alignment : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_HORIZONTALALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_vertical_alignment : Proc(IDirectManipulationPrimaryContent*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_VERTICALALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter get_inertia_end_transform : Proc(IDirectManipulationPrimaryContent*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_center_point : Proc(IDirectManipulationPrimaryContent*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_snap_interval, @set_snap_points, @set_snap_type, @set_snap_coordinate, @set_zoom_boundaries, @set_horizontal_alignment, @set_vertical_alignment, @get_inertia_end_transform, @get_center_point)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationPrimaryContent, lpVtbl : IDirectManipulationPrimaryContentVtable* do
+  struct IDirectManipulationPrimaryContent
     GUID = LibC::GUID.new(0xc12851e4_u32, 0x1698_u16, 0x4625_u16, StaticArray[0xb9_u8, 0xb1_u8, 0x7c_u8, 0xa3_u8, 0xec_u8, 0x18_u8, 0x63_u8, 0xb_u8])
+    getter lpVtbl : IDirectManipulationPrimaryContentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationPrimaryContent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -739,17 +771,21 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationDragDropEventHandlerVtable,
-    query_interface : Proc(IDirectManipulationDragDropEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationDragDropEventHandler*, UInt32),
-    release : Proc(IDirectManipulationDragDropEventHandler*, UInt32),
-    on_drag_drop_status_change : Proc(IDirectManipulationDragDropEventHandler*, Void*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_DRAG_DROP_STATUS, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_DRAG_DROP_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationDragDropEventHandlerVtable
+    getter query_interface : Proc(IDirectManipulationDragDropEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationDragDropEventHandler*, UInt32)
+    getter release : Proc(IDirectManipulationDragDropEventHandler*, UInt32)
+    getter on_drag_drop_status_change : Proc(IDirectManipulationDragDropEventHandler*, Void*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_DRAG_DROP_STATUS, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_DRAG_DROP_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_drag_drop_status_change)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationDragDropEventHandler, lpVtbl : IDirectManipulationDragDropEventHandlerVtable* do
+  struct IDirectManipulationDragDropEventHandler
     GUID = LibC::GUID.new(0x1fa11b10_u32, 0x701b_u16, 0x41ae_u16, StaticArray[0xb5_u8, 0xf2_u8, 0x49_u8, 0xe3_u8, 0x6b_u8, 0xd5_u8, 0x95_u8, 0xaa_u8])
+    getter lpVtbl : IDirectManipulationDragDropEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationDragDropEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -766,18 +802,22 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationDragDropBehaviorVtable,
-    query_interface : Proc(IDirectManipulationDragDropBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationDragDropBehavior*, UInt32),
-    release : Proc(IDirectManipulationDragDropBehavior*, UInt32),
-    set_configuration : Proc(IDirectManipulationDragDropBehavior*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_DRAG_DROP_CONFIGURATION, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDirectManipulationDragDropBehavior*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_DRAG_DROP_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationDragDropBehaviorVtable
+    getter query_interface : Proc(IDirectManipulationDragDropBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationDragDropBehavior*, UInt32)
+    getter release : Proc(IDirectManipulationDragDropBehavior*, UInt32)
+    getter set_configuration : Proc(IDirectManipulationDragDropBehavior*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_DRAG_DROP_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDirectManipulationDragDropBehavior*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_DRAG_DROP_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_configuration, @get_status)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationDragDropBehavior, lpVtbl : IDirectManipulationDragDropBehaviorVtable* do
+  struct IDirectManipulationDragDropBehavior
     GUID = LibC::GUID.new(0x814b5af5_u32, 0xc2c8_u16, 0x4270_u16, StaticArray[0xa9_u8, 0xb7_u8, 0xa1_u8, 0x98_u8, 0xce_u8, 0x8d_u8, 0x2_u8, 0xfa_u8])
+    getter lpVtbl : IDirectManipulationDragDropBehaviorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationDragDropBehavior*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -797,17 +837,21 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationInteractionEventHandlerVtable,
-    query_interface : Proc(IDirectManipulationInteractionEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationInteractionEventHandler*, UInt32),
-    release : Proc(IDirectManipulationInteractionEventHandler*, UInt32),
-    on_interaction : Proc(IDirectManipulationInteractionEventHandler*, Void*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INTERACTION_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationInteractionEventHandlerVtable
+    getter query_interface : Proc(IDirectManipulationInteractionEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationInteractionEventHandler*, UInt32)
+    getter release : Proc(IDirectManipulationInteractionEventHandler*, UInt32)
+    getter on_interaction : Proc(IDirectManipulationInteractionEventHandler*, Void*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_INTERACTION_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_interaction)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationInteractionEventHandler, lpVtbl : IDirectManipulationInteractionEventHandlerVtable* do
+  struct IDirectManipulationInteractionEventHandler
     GUID = LibC::GUID.new(0xe43f45b8_u32, 0x42b4_u16, 0x403e_u16, StaticArray[0xb1_u8, 0xf2_u8, 0x27_u8, 0x3b_u8, 0x8f_u8, 0x51_u8, 0x8_u8, 0x30_u8])
+    getter lpVtbl : IDirectManipulationInteractionEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationInteractionEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -824,17 +868,21 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationFrameInfoProviderVtable,
-    query_interface : Proc(IDirectManipulationFrameInfoProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationFrameInfoProvider*, UInt32),
-    release : Proc(IDirectManipulationFrameInfoProvider*, UInt32),
-    get_next_frame_info : Proc(IDirectManipulationFrameInfoProvider*, UInt64*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationFrameInfoProviderVtable
+    getter query_interface : Proc(IDirectManipulationFrameInfoProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationFrameInfoProvider*, UInt32)
+    getter release : Proc(IDirectManipulationFrameInfoProvider*, UInt32)
+    getter get_next_frame_info : Proc(IDirectManipulationFrameInfoProvider*, UInt64*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_next_frame_info)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationFrameInfoProvider, lpVtbl : IDirectManipulationFrameInfoProviderVtable* do
+  struct IDirectManipulationFrameInfoProvider
     GUID = LibC::GUID.new(0xfb759dba_u32, 0x6f4c_u16, 0x4c01_u16, StaticArray[0x87_u8, 0x4e_u8, 0x19_u8, 0xc8_u8, 0xa0_u8, 0x59_u8, 0x7_u8, 0xf9_u8])
+    getter lpVtbl : IDirectManipulationFrameInfoProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationFrameInfoProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -851,20 +899,24 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationCompositorVtable,
-    query_interface : Proc(IDirectManipulationCompositor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationCompositor*, UInt32),
-    release : Proc(IDirectManipulationCompositor*, UInt32),
-    add_content : Proc(IDirectManipulationCompositor*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_content : Proc(IDirectManipulationCompositor*, Void*, Win32cr::Foundation::HRESULT),
-    set_update_manager : Proc(IDirectManipulationCompositor*, Void*, Win32cr::Foundation::HRESULT),
-    flush : Proc(IDirectManipulationCompositor*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationCompositorVtable
+    getter query_interface : Proc(IDirectManipulationCompositor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationCompositor*, UInt32)
+    getter release : Proc(IDirectManipulationCompositor*, UInt32)
+    getter add_content : Proc(IDirectManipulationCompositor*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_content : Proc(IDirectManipulationCompositor*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_update_manager : Proc(IDirectManipulationCompositor*, Void*, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(IDirectManipulationCompositor*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_content, @remove_content, @set_update_manager, @flush)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationCompositor, lpVtbl : IDirectManipulationCompositorVtable* do
+  struct IDirectManipulationCompositor
     GUID = LibC::GUID.new(0x537a0825_u32, 0x387_u16, 0x4efa_u16, StaticArray[0xb6_u8, 0x2f_u8, 0x71_u8, 0xeb_u8, 0x1f_u8, 0x8_u8, 0x5a_u8, 0x7e_u8])
+    getter lpVtbl : IDirectManipulationCompositorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationCompositor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -890,21 +942,25 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationCompositor2Vtable,
-    query_interface : Proc(IDirectManipulationCompositor2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationCompositor2*, UInt32),
-    release : Proc(IDirectManipulationCompositor2*, UInt32),
-    add_content : Proc(IDirectManipulationCompositor2*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_content : Proc(IDirectManipulationCompositor2*, Void*, Win32cr::Foundation::HRESULT),
-    set_update_manager : Proc(IDirectManipulationCompositor2*, Void*, Win32cr::Foundation::HRESULT),
-    flush : Proc(IDirectManipulationCompositor2*, Win32cr::Foundation::HRESULT),
-    add_content_with_cross_process_chaining : Proc(IDirectManipulationCompositor2*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationCompositor2Vtable
+    getter query_interface : Proc(IDirectManipulationCompositor2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationCompositor2*, UInt32)
+    getter release : Proc(IDirectManipulationCompositor2*, UInt32)
+    getter add_content : Proc(IDirectManipulationCompositor2*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_content : Proc(IDirectManipulationCompositor2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_update_manager : Proc(IDirectManipulationCompositor2*, Void*, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(IDirectManipulationCompositor2*, Win32cr::Foundation::HRESULT)
+    getter add_content_with_cross_process_chaining : Proc(IDirectManipulationCompositor2*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_content, @remove_content, @set_update_manager, @flush, @add_content_with_cross_process_chaining)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationCompositor2, lpVtbl : IDirectManipulationCompositor2Vtable* do
+  struct IDirectManipulationCompositor2
     GUID = LibC::GUID.new(0xd38c7822_u32, 0xf1cb_u16, 0x43cb_u16, StaticArray[0xb4_u8, 0xb9_u8, 0xac_u8, 0xc_u8, 0x76_u8, 0x7a_u8, 0x41_u8, 0x2e_u8])
+    getter lpVtbl : IDirectManipulationCompositor2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationCompositor2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -933,17 +989,21 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationUpdateHandlerVtable,
-    query_interface : Proc(IDirectManipulationUpdateHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationUpdateHandler*, UInt32),
-    release : Proc(IDirectManipulationUpdateHandler*, UInt32),
-    update : Proc(IDirectManipulationUpdateHandler*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationUpdateHandlerVtable
+    getter query_interface : Proc(IDirectManipulationUpdateHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationUpdateHandler*, UInt32)
+    getter release : Proc(IDirectManipulationUpdateHandler*, UInt32)
+    getter update : Proc(IDirectManipulationUpdateHandler*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @update)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationUpdateHandler, lpVtbl : IDirectManipulationUpdateHandlerVtable* do
+  struct IDirectManipulationUpdateHandler
     GUID = LibC::GUID.new(0x790b6337_u32, 0x64f8_u16, 0x4ff5_u16, StaticArray[0xa2_u8, 0x69_u8, 0xb3_u8, 0x2b_u8, 0xc2_u8, 0xaf_u8, 0x27_u8, 0xa7_u8])
+    getter lpVtbl : IDirectManipulationUpdateHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationUpdateHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -960,19 +1020,23 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationUpdateManagerVtable,
-    query_interface : Proc(IDirectManipulationUpdateManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationUpdateManager*, UInt32),
-    release : Proc(IDirectManipulationUpdateManager*, UInt32),
-    register_wait_handle_callback : Proc(IDirectManipulationUpdateManager*, Win32cr::Foundation::HANDLE, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_wait_handle_callback : Proc(IDirectManipulationUpdateManager*, UInt32, Win32cr::Foundation::HRESULT),
-    update : Proc(IDirectManipulationUpdateManager*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationUpdateManagerVtable
+    getter query_interface : Proc(IDirectManipulationUpdateManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationUpdateManager*, UInt32)
+    getter release : Proc(IDirectManipulationUpdateManager*, UInt32)
+    getter register_wait_handle_callback : Proc(IDirectManipulationUpdateManager*, Win32cr::Foundation::HANDLE, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_wait_handle_callback : Proc(IDirectManipulationUpdateManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IDirectManipulationUpdateManager*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_wait_handle_callback, @unregister_wait_handle_callback, @update)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationUpdateManager, lpVtbl : IDirectManipulationUpdateManagerVtable* do
+  struct IDirectManipulationUpdateManager
     GUID = LibC::GUID.new(0xb0ae62fd_u32, 0xbe34_u16, 0x46e7_u16, StaticArray[0x9c_u8, 0xaa_u8, 0xd3_u8, 0x61_u8, 0xfa_u8, 0xcb_u8, 0xb9_u8, 0xcc_u8])
+    getter lpVtbl : IDirectManipulationUpdateManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationUpdateManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -995,17 +1059,21 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationAutoScrollBehaviorVtable,
-    query_interface : Proc(IDirectManipulationAutoScrollBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationAutoScrollBehavior*, UInt32),
-    release : Proc(IDirectManipulationAutoScrollBehavior*, UInt32),
-    set_configuration : Proc(IDirectManipulationAutoScrollBehavior*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_AUTOSCROLL_CONFIGURATION, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationAutoScrollBehaviorVtable
+    getter query_interface : Proc(IDirectManipulationAutoScrollBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationAutoScrollBehavior*, UInt32)
+    getter release : Proc(IDirectManipulationAutoScrollBehavior*, UInt32)
+    getter set_configuration : Proc(IDirectManipulationAutoScrollBehavior*, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_MOTION_TYPES, Win32cr::Graphics::DirectManipulation::DIRECTMANIPULATION_AUTOSCROLL_CONFIGURATION, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_configuration)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationAutoScrollBehavior, lpVtbl : IDirectManipulationAutoScrollBehaviorVtable* do
+  struct IDirectManipulationAutoScrollBehavior
     GUID = LibC::GUID.new(0x6d5954d4_u32, 0x2003_u16, 0x4356_u16, StaticArray[0x9b_u8, 0x31_u8, 0xd0_u8, 0x51_u8, 0xc9_u8, 0xff_u8, 0xa_u8, 0xf7_u8])
+    getter lpVtbl : IDirectManipulationAutoScrollBehaviorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationAutoScrollBehavior*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1022,19 +1090,23 @@ module Win32cr::Graphics::DirectManipulation
   end
 
   @[Extern]
-
-  record IDirectManipulationDeferContactServiceVtable,
-    query_interface : Proc(IDirectManipulationDeferContactService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectManipulationDeferContactService*, UInt32),
-    release : Proc(IDirectManipulationDeferContactService*, UInt32),
-    defer_contact : Proc(IDirectManipulationDeferContactService*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    cancel_contact : Proc(IDirectManipulationDeferContactService*, UInt32, Win32cr::Foundation::HRESULT),
-    cancel_deferral : Proc(IDirectManipulationDeferContactService*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectManipulationDeferContactServiceVtable
+    getter query_interface : Proc(IDirectManipulationDeferContactService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectManipulationDeferContactService*, UInt32)
+    getter release : Proc(IDirectManipulationDeferContactService*, UInt32)
+    getter defer_contact : Proc(IDirectManipulationDeferContactService*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter cancel_contact : Proc(IDirectManipulationDeferContactService*, UInt32, Win32cr::Foundation::HRESULT)
+    getter cancel_deferral : Proc(IDirectManipulationDeferContactService*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @defer_contact, @cancel_contact, @cancel_deferral)
+    end
+  end
 
   @[Extern]
-  record IDirectManipulationDeferContactService, lpVtbl : IDirectManipulationDeferContactServiceVtable* do
+  struct IDirectManipulationDeferContactService
     GUID = LibC::GUID.new(0x652d5c71_u32, 0xfe60_u16, 0x4a98_u16, StaticArray[0xbe_u8, 0x70_u8, 0xe5_u8, 0xf2_u8, 0x12_u8, 0x91_u8, 0xe7_u8, 0xf1_u8])
+    getter lpVtbl : IDirectManipulationDeferContactServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectManipulationDeferContactService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

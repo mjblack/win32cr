@@ -151,39 +151,43 @@ module Win32cr::Data::Xml::XmlLite
   end
 
   @[Extern]
-
-  record IXmlReaderVtable,
-    query_interface : Proc(IXmlReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXmlReader*, UInt32),
-    release : Proc(IXmlReader*, UInt32),
-    set_input : Proc(IXmlReader*, Void*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IXmlReader*, UInt32, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IXmlReader*, UInt32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    read : Proc(IXmlReader*, Win32cr::Data::Xml::XmlLite::XmlNodeType*, Win32cr::Foundation::HRESULT),
-    get_node_type : Proc(IXmlReader*, Win32cr::Data::Xml::XmlLite::XmlNodeType*, Win32cr::Foundation::HRESULT),
-    move_to_first_attribute : Proc(IXmlReader*, Win32cr::Foundation::HRESULT),
-    move_to_next_attribute : Proc(IXmlReader*, Win32cr::Foundation::HRESULT),
-    move_to_attribute_by_name : Proc(IXmlReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    move_to_element : Proc(IXmlReader*, Win32cr::Foundation::HRESULT),
-    get_qualified_name : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_namespace_uri : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_local_name : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    read_value_chunk : Proc(IXmlReader*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_base_uri : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_default : Proc(IXmlReader*, Win32cr::Foundation::BOOL),
-    is_empty_element : Proc(IXmlReader*, Win32cr::Foundation::BOOL),
-    get_line_number : Proc(IXmlReader*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_line_position : Proc(IXmlReader*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_attribute_count : Proc(IXmlReader*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_depth : Proc(IXmlReader*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_eof : Proc(IXmlReader*, Win32cr::Foundation::BOOL)
-
+  struct IXmlReaderVtable
+    getter query_interface : Proc(IXmlReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXmlReader*, UInt32)
+    getter release : Proc(IXmlReader*, UInt32)
+    getter set_input : Proc(IXmlReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IXmlReader*, UInt32, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IXmlReader*, UInt32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IXmlReader*, Win32cr::Data::Xml::XmlLite::XmlNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_node_type : Proc(IXmlReader*, Win32cr::Data::Xml::XmlLite::XmlNodeType*, Win32cr::Foundation::HRESULT)
+    getter move_to_first_attribute : Proc(IXmlReader*, Win32cr::Foundation::HRESULT)
+    getter move_to_next_attribute : Proc(IXmlReader*, Win32cr::Foundation::HRESULT)
+    getter move_to_attribute_by_name : Proc(IXmlReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter move_to_element : Proc(IXmlReader*, Win32cr::Foundation::HRESULT)
+    getter get_qualified_name : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_namespace_uri : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_local_name : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_value_chunk : Proc(IXmlReader*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_base_uri : Proc(IXmlReader*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_default : Proc(IXmlReader*, Win32cr::Foundation::BOOL)
+    getter is_empty_element : Proc(IXmlReader*, Win32cr::Foundation::BOOL)
+    getter get_line_number : Proc(IXmlReader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_line_position : Proc(IXmlReader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_attribute_count : Proc(IXmlReader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_depth : Proc(IXmlReader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_eof : Proc(IXmlReader*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @get_property, @set_property, @read, @get_node_type, @move_to_first_attribute, @move_to_next_attribute, @move_to_attribute_by_name, @move_to_element, @get_qualified_name, @get_namespace_uri, @get_local_name, @get_prefix, @get_value, @read_value_chunk, @get_base_uri, @is_default, @is_empty_element, @get_line_number, @get_line_position, @get_attribute_count, @get_depth, @is_eof)
+    end
+  end
 
   @[Extern]
-  record IXmlReader, lpVtbl : IXmlReaderVtable* do
+  struct IXmlReader
     GUID = LibC::GUID.new(0x7279fc81_u32, 0x709d_u16, 0x4095_u16, StaticArray[0xb6_u8, 0x3d_u8, 0x69_u8, 0xfe_u8, 0x4b_u8, 0xd_u8, 0x90_u8, 0x30_u8])
+    getter lpVtbl : IXmlReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXmlReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -266,17 +270,21 @@ module Win32cr::Data::Xml::XmlLite
   end
 
   @[Extern]
-
-  record IXmlResolverVtable,
-    query_interface : Proc(IXmlResolver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXmlResolver*, UInt32),
-    release : Proc(IXmlResolver*, UInt32),
-    resolve_uri : Proc(IXmlResolver*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXmlResolverVtable
+    getter query_interface : Proc(IXmlResolver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXmlResolver*, UInt32)
+    getter release : Proc(IXmlResolver*, UInt32)
+    getter resolve_uri : Proc(IXmlResolver*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @resolve_uri)
+    end
+  end
 
   @[Extern]
-  record IXmlResolver, lpVtbl : IXmlResolverVtable* do
+  struct IXmlResolver
     GUID = LibC::GUID.new(0x7279fc82_u32, 0x709d_u16, 0x4095_u16, StaticArray[0xb6_u8, 0x3d_u8, 0x69_u8, 0xfe_u8, 0x4b_u8, 0xd_u8, 0x90_u8, 0x30_u8])
+    getter lpVtbl : IXmlResolverVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXmlResolver*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -293,45 +301,49 @@ module Win32cr::Data::Xml::XmlLite
   end
 
   @[Extern]
-
-  record IXmlWriterVtable,
-    query_interface : Proc(IXmlWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXmlWriter*, UInt32),
-    release : Proc(IXmlWriter*, UInt32),
-    set_output : Proc(IXmlWriter*, Void*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IXmlWriter*, UInt32, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IXmlWriter*, UInt32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    write_attributes : Proc(IXmlWriter*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    write_attribute_string : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_c_data : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_char_entity : Proc(IXmlWriter*, UInt16, Win32cr::Foundation::HRESULT),
-    write_chars : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    write_comment : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_doc_type : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_element_string : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_end_document : Proc(IXmlWriter*, Win32cr::Foundation::HRESULT),
-    write_end_element : Proc(IXmlWriter*, Win32cr::Foundation::HRESULT),
-    write_entity_ref : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_full_end_element : Proc(IXmlWriter*, Win32cr::Foundation::HRESULT),
-    write_name : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_nm_token : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_node : Proc(IXmlWriter*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    write_node_shallow : Proc(IXmlWriter*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    write_processing_instruction : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_qualified_name : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_raw : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_raw_chars : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    write_start_document : Proc(IXmlWriter*, Win32cr::Data::Xml::XmlLite::XmlStandalone, Win32cr::Foundation::HRESULT),
-    write_start_element : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_string : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_surrogate_char_entity : Proc(IXmlWriter*, UInt16, UInt16, Win32cr::Foundation::HRESULT),
-    write_whitespace : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    flush : Proc(IXmlWriter*, Win32cr::Foundation::HRESULT)
-
+  struct IXmlWriterVtable
+    getter query_interface : Proc(IXmlWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXmlWriter*, UInt32)
+    getter release : Proc(IXmlWriter*, UInt32)
+    getter set_output : Proc(IXmlWriter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IXmlWriter*, UInt32, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IXmlWriter*, UInt32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter write_attributes : Proc(IXmlWriter*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter write_attribute_string : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_c_data : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_char_entity : Proc(IXmlWriter*, UInt16, Win32cr::Foundation::HRESULT)
+    getter write_chars : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_comment : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_doc_type : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_element_string : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_end_document : Proc(IXmlWriter*, Win32cr::Foundation::HRESULT)
+    getter write_end_element : Proc(IXmlWriter*, Win32cr::Foundation::HRESULT)
+    getter write_entity_ref : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_full_end_element : Proc(IXmlWriter*, Win32cr::Foundation::HRESULT)
+    getter write_name : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_nm_token : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_node : Proc(IXmlWriter*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter write_node_shallow : Proc(IXmlWriter*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter write_processing_instruction : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_qualified_name : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_raw : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_raw_chars : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_start_document : Proc(IXmlWriter*, Win32cr::Data::Xml::XmlLite::XmlStandalone, Win32cr::Foundation::HRESULT)
+    getter write_start_element : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_string : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_surrogate_char_entity : Proc(IXmlWriter*, UInt16, UInt16, Win32cr::Foundation::HRESULT)
+    getter write_whitespace : Proc(IXmlWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(IXmlWriter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_output, @get_property, @set_property, @write_attributes, @write_attribute_string, @write_c_data, @write_char_entity, @write_chars, @write_comment, @write_doc_type, @write_element_string, @write_end_document, @write_end_element, @write_entity_ref, @write_full_end_element, @write_name, @write_nm_token, @write_node, @write_node_shallow, @write_processing_instruction, @write_qualified_name, @write_raw, @write_raw_chars, @write_start_document, @write_start_element, @write_string, @write_surrogate_char_entity, @write_whitespace, @flush)
+    end
+  end
 
   @[Extern]
-  record IXmlWriter, lpVtbl : IXmlWriterVtable* do
+  struct IXmlWriter
     GUID = LibC::GUID.new(0x7279fc88_u32, 0x709d_u16, 0x4095_u16, StaticArray[0xb6_u8, 0x3d_u8, 0x69_u8, 0xfe_u8, 0x4b_u8, 0xd_u8, 0x90_u8, 0x30_u8])
+    getter lpVtbl : IXmlWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXmlWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -432,44 +444,48 @@ module Win32cr::Data::Xml::XmlLite
   end
 
   @[Extern]
-
-  record IXmlWriterLiteVtable,
-    query_interface : Proc(IXmlWriterLite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXmlWriterLite*, UInt32),
-    release : Proc(IXmlWriterLite*, UInt32),
-    set_output : Proc(IXmlWriterLite*, Void*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IXmlWriterLite*, UInt32, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IXmlWriterLite*, UInt32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    write_attributes : Proc(IXmlWriterLite*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    write_attribute_string : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    write_c_data : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_char_entity : Proc(IXmlWriterLite*, UInt16, Win32cr::Foundation::HRESULT),
-    write_chars : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    write_comment : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_doc_type : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_element_string : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_end_document : Proc(IXmlWriterLite*, Win32cr::Foundation::HRESULT),
-    write_end_element : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    write_entity_ref : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_full_end_element : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    write_name : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_nm_token : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_node : Proc(IXmlWriterLite*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    write_node_shallow : Proc(IXmlWriterLite*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    write_processing_instruction : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_raw : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_raw_chars : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    write_start_document : Proc(IXmlWriterLite*, Win32cr::Data::Xml::XmlLite::XmlStandalone, Win32cr::Foundation::HRESULT),
-    write_start_element : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    write_string : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    write_surrogate_char_entity : Proc(IXmlWriterLite*, UInt16, UInt16, Win32cr::Foundation::HRESULT),
-    write_whitespace : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    flush : Proc(IXmlWriterLite*, Win32cr::Foundation::HRESULT)
-
+  struct IXmlWriterLiteVtable
+    getter query_interface : Proc(IXmlWriterLite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXmlWriterLite*, UInt32)
+    getter release : Proc(IXmlWriterLite*, UInt32)
+    getter set_output : Proc(IXmlWriterLite*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IXmlWriterLite*, UInt32, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IXmlWriterLite*, UInt32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter write_attributes : Proc(IXmlWriterLite*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter write_attribute_string : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_c_data : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_char_entity : Proc(IXmlWriterLite*, UInt16, Win32cr::Foundation::HRESULT)
+    getter write_chars : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_comment : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_doc_type : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_element_string : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_end_document : Proc(IXmlWriterLite*, Win32cr::Foundation::HRESULT)
+    getter write_end_element : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_entity_ref : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_full_end_element : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_name : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_nm_token : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_node : Proc(IXmlWriterLite*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter write_node_shallow : Proc(IXmlWriterLite*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter write_processing_instruction : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_raw : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_raw_chars : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_start_document : Proc(IXmlWriterLite*, Win32cr::Data::Xml::XmlLite::XmlStandalone, Win32cr::Foundation::HRESULT)
+    getter write_start_element : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_string : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter write_surrogate_char_entity : Proc(IXmlWriterLite*, UInt16, UInt16, Win32cr::Foundation::HRESULT)
+    getter write_whitespace : Proc(IXmlWriterLite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(IXmlWriterLite*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_output, @get_property, @set_property, @write_attributes, @write_attribute_string, @write_c_data, @write_char_entity, @write_chars, @write_comment, @write_doc_type, @write_element_string, @write_end_document, @write_end_element, @write_entity_ref, @write_full_end_element, @write_name, @write_nm_token, @write_node, @write_node_shallow, @write_processing_instruction, @write_raw, @write_raw_chars, @write_start_document, @write_start_element, @write_string, @write_surrogate_char_entity, @write_whitespace, @flush)
+    end
+  end
 
   @[Extern]
-  record IXmlWriterLite, lpVtbl : IXmlWriterLiteVtable* do
+  struct IXmlWriterLite
     GUID = LibC::GUID.new(0x862494c6_u32, 0x1310_u16, 0x4aad_u16, StaticArray[0xb3_u8, 0xcd_u8, 0x2d_u8, 0xbe_u8, 0xeb_u8, 0xf6_u8, 0x70_u8, 0xd3_u8])
+    getter lpVtbl : IXmlWriterLiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXmlWriterLite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

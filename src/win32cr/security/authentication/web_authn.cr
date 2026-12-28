@@ -3,9 +3,9 @@ require "./../../system/com.cr"
 
 module Win32cr::Security::Authentication::WebAuthn
   extend self
-  alias EXPERIMENTAL_WEBAUTHN_PLUGIN_STATUS_CHANGE_CALLBACK = Proc(Void*, Void)
+  alias EXPERIMENTAL_WEBAUTHN_PLUGIN_STATUS_CHANGE_CALLBACK = Proc(Void*, Nil)
 
-  alias WEBAUTHN_PLUGIN_STATUS_CHANGE_CALLBACK = Proc(Void*, Void)
+  alias WEBAUTHN_PLUGIN_STATUS_CHANGE_CALLBACK = Proc(Void*, Nil)
 
   WEBAUTHN_API_VERSION_1 = 1_u32
   WEBAUTHN_API_VERSION_2 = 2_u32
@@ -1058,19 +1058,23 @@ module Win32cr::Security::Authentication::WebAuthn
   end
 
   @[Extern]
-
-  record EXPERIMENTAL_IPluginAuthenticatorVtable,
-    query_interface : Proc(EXPERIMENTAL_IPluginAuthenticator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(EXPERIMENTAL_IPluginAuthenticator*, UInt32),
-    release : Proc(EXPERIMENTAL_IPluginAuthenticator*, UInt32),
-    experimental_plugin_make_credential : Proc(EXPERIMENTAL_IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_OPERATION_REQUEST*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_OPERATION_RESPONSE**, Win32cr::Foundation::HRESULT),
-    experimental_plugin_get_assertion : Proc(EXPERIMENTAL_IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_OPERATION_REQUEST*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_OPERATION_RESPONSE**, Win32cr::Foundation::HRESULT),
-    experimental_plugin_cancel_operation : Proc(EXPERIMENTAL_IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_CANCEL_OPERATION_REQUEST*, Win32cr::Foundation::HRESULT)
-
+  struct EXPERIMENTAL_IPluginAuthenticatorVtable
+    getter query_interface : Proc(EXPERIMENTAL_IPluginAuthenticator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(EXPERIMENTAL_IPluginAuthenticator*, UInt32)
+    getter release : Proc(EXPERIMENTAL_IPluginAuthenticator*, UInt32)
+    getter experimental_plugin_make_credential : Proc(EXPERIMENTAL_IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_OPERATION_REQUEST*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_OPERATION_RESPONSE**, Win32cr::Foundation::HRESULT)
+    getter experimental_plugin_get_assertion : Proc(EXPERIMENTAL_IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_OPERATION_REQUEST*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_OPERATION_RESPONSE**, Win32cr::Foundation::HRESULT)
+    getter experimental_plugin_cancel_operation : Proc(EXPERIMENTAL_IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::EXPERIMENTAL_WEBAUTHN_PLUGIN_CANCEL_OPERATION_REQUEST*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @experimental_plugin_make_credential, @experimental_plugin_get_assertion, @experimental_plugin_cancel_operation)
+    end
+  end
 
   @[Extern]
-  record EXPERIMENTAL_IPluginAuthenticator, lpVtbl : EXPERIMENTAL_IPluginAuthenticatorVtable* do
+  struct EXPERIMENTAL_IPluginAuthenticator
     GUID = LibC::GUID.new(0xe6466e9a_u32, 0xb2f3_u16, 0x47c5_u16, StaticArray[0xb8_u8, 0x8d_u8, 0x89_u8, 0xbc_u8, 0x14_u8, 0xa8_u8, 0xd9_u8, 0x98_u8])
+    getter lpVtbl : EXPERIMENTAL_IPluginAuthenticatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : EXPERIMENTAL_IPluginAuthenticator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1093,20 +1097,24 @@ module Win32cr::Security::Authentication::WebAuthn
   end
 
   @[Extern]
-
-  record IPluginAuthenticatorVtable,
-    query_interface : Proc(IPluginAuthenticator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPluginAuthenticator*, UInt32),
-    release : Proc(IPluginAuthenticator*, UInt32),
-    make_credential : Proc(IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_OPERATION_REQUEST*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_OPERATION_RESPONSE*, Win32cr::Foundation::HRESULT),
-    get_assertion : Proc(IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_OPERATION_REQUEST*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_OPERATION_RESPONSE*, Win32cr::Foundation::HRESULT),
-    cancel_operation : Proc(IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CANCEL_OPERATION_REQUEST*, Win32cr::Foundation::HRESULT),
-    get_lock_status : Proc(IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::PLUGIN_LOCK_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IPluginAuthenticatorVtable
+    getter query_interface : Proc(IPluginAuthenticator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPluginAuthenticator*, UInt32)
+    getter release : Proc(IPluginAuthenticator*, UInt32)
+    getter make_credential : Proc(IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_OPERATION_REQUEST*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_OPERATION_RESPONSE*, Win32cr::Foundation::HRESULT)
+    getter get_assertion : Proc(IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_OPERATION_REQUEST*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_OPERATION_RESPONSE*, Win32cr::Foundation::HRESULT)
+    getter cancel_operation : Proc(IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CANCEL_OPERATION_REQUEST*, Win32cr::Foundation::HRESULT)
+    getter get_lock_status : Proc(IPluginAuthenticator*, Win32cr::Security::Authentication::WebAuthn::PLUGIN_LOCK_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @make_credential, @get_assertion, @cancel_operation, @get_lock_status)
+    end
+  end
 
   @[Extern]
-  record IPluginAuthenticator, lpVtbl : IPluginAuthenticatorVtable* do
+  struct IPluginAuthenticator
     GUID = LibC::GUID.new(0xd26bcf6f_u32, 0xb54c_u16, 0x43ff_u16, StaticArray[0x9f_u8, 0x6_u8, 0xd5_u8, 0xbf_u8, 0x14_u8, 0x86_u8, 0x25_u8, 0xf7_u8])
+    getter lpVtbl : IPluginAuthenticatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPluginAuthenticator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

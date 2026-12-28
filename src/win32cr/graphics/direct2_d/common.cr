@@ -387,23 +387,27 @@ module Win32cr::Graphics::Direct2D::Common
   end
 
   @[Extern]
-
-  record ID2D1SimplifiedGeometrySinkVtable,
-    query_interface : Proc(ID2D1SimplifiedGeometrySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SimplifiedGeometrySink*, UInt32),
-    release : Proc(ID2D1SimplifiedGeometrySink*, UInt32),
-    set_fill_mode : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void),
-    set_segment_flags : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_PATH_SEGMENT, Void),
-    begin_figure : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D1_FIGURE_BEGIN, Void),
-    add_lines : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, Void),
-    add_beziers : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_BEZIER_SEGMENT*, UInt32, Void),
-    end_figure : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_FIGURE_END, Void),
-    close : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1SimplifiedGeometrySinkVtable
+    getter query_interface : Proc(ID2D1SimplifiedGeometrySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SimplifiedGeometrySink*, UInt32)
+    getter release : Proc(ID2D1SimplifiedGeometrySink*, UInt32)
+    getter set_fill_mode : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void)
+    getter set_segment_flags : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_PATH_SEGMENT, Void)
+    getter begin_figure : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D1_FIGURE_BEGIN, Void)
+    getter add_lines : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, Void)
+    getter add_beziers : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_BEZIER_SEGMENT*, UInt32, Void)
+    getter end_figure : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_FIGURE_END, Void)
+    getter close : Proc(ID2D1SimplifiedGeometrySink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_fill_mode, @set_segment_flags, @begin_figure, @add_lines, @add_beziers, @end_figure, @close)
+    end
+  end
 
   @[Extern]
-  record ID2D1SimplifiedGeometrySink, lpVtbl : ID2D1SimplifiedGeometrySinkVtable* do
+  struct ID2D1SimplifiedGeometrySink
     GUID = LibC::GUID.new(0x2cd9069e_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1SimplifiedGeometrySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SimplifiedGeometrySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

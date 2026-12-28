@@ -19,17 +19,21 @@ module Win32cr::Security::Isolation
   end
 
   @[Extern]
-
-  record IIsolatedAppLauncherVtable,
-    query_interface : Proc(IIsolatedAppLauncher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIsolatedAppLauncher*, UInt32),
-    release : Proc(IIsolatedAppLauncher*, UInt32),
-    launch : Proc(IIsolatedAppLauncher*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Isolation::IsolatedAppLauncherTelemetryParameters*, Win32cr::Foundation::HRESULT)
-
+  struct IIsolatedAppLauncherVtable
+    getter query_interface : Proc(IIsolatedAppLauncher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIsolatedAppLauncher*, UInt32)
+    getter release : Proc(IIsolatedAppLauncher*, UInt32)
+    getter launch : Proc(IIsolatedAppLauncher*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Isolation::IsolatedAppLauncherTelemetryParameters*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @launch)
+    end
+  end
 
   @[Extern]
-  record IIsolatedAppLauncher, lpVtbl : IIsolatedAppLauncherVtable* do
+  struct IIsolatedAppLauncher
     GUID = LibC::GUID.new(0xf686878f_u32, 0x7b42_u16, 0x4cc4_u16, StaticArray[0x96_u8, 0xfb_u8, 0xf4_u8, 0xf3_u8, 0xb6_u8, 0xe3_u8, 0xd2_u8, 0x4d_u8])
+    getter lpVtbl : IIsolatedAppLauncherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIsolatedAppLauncher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -46,21 +50,25 @@ module Win32cr::Security::Isolation
   end
 
   @[Extern]
-
-  record IIsolatedProcessLauncherVtable,
-    query_interface : Proc(IIsolatedProcessLauncher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIsolatedProcessLauncher*, UInt32),
-    release : Proc(IIsolatedProcessLauncher*, UInt32),
-    launch_process : Proc(IIsolatedProcessLauncher*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    share_directory : Proc(IIsolatedProcessLauncher*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_container_guid : Proc(IIsolatedProcessLauncher*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    allow_set_foreground_access : Proc(IIsolatedProcessLauncher*, UInt32, Win32cr::Foundation::HRESULT),
-    is_container_running : Proc(IIsolatedProcessLauncher*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IIsolatedProcessLauncherVtable
+    getter query_interface : Proc(IIsolatedProcessLauncher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIsolatedProcessLauncher*, UInt32)
+    getter release : Proc(IIsolatedProcessLauncher*, UInt32)
+    getter launch_process : Proc(IIsolatedProcessLauncher*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter share_directory : Proc(IIsolatedProcessLauncher*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_container_guid : Proc(IIsolatedProcessLauncher*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter allow_set_foreground_access : Proc(IIsolatedProcessLauncher*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_container_running : Proc(IIsolatedProcessLauncher*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @launch_process, @share_directory, @get_container_guid, @allow_set_foreground_access, @is_container_running)
+    end
+  end
 
   @[Extern]
-  record IIsolatedProcessLauncher, lpVtbl : IIsolatedProcessLauncherVtable* do
+  struct IIsolatedProcessLauncher
     GUID = LibC::GUID.new(0x1aa24232_u32, 0x9a91_u16, 0x4201_u16, StaticArray[0x88_u8, 0xcb_u8, 0x12_u8, 0x2f_u8, 0x9d_u8, 0x65_u8, 0x22_u8, 0xe0_u8])
+    getter lpVtbl : IIsolatedProcessLauncherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIsolatedProcessLauncher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -89,22 +97,26 @@ module Win32cr::Security::Isolation
   end
 
   @[Extern]
-
-  record IIsolatedProcessLauncher2Vtable,
-    query_interface : Proc(IIsolatedProcessLauncher2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIsolatedProcessLauncher2*, UInt32),
-    release : Proc(IIsolatedProcessLauncher2*, UInt32),
-    launch_process : Proc(IIsolatedProcessLauncher2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    share_directory : Proc(IIsolatedProcessLauncher2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_container_guid : Proc(IIsolatedProcessLauncher2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    allow_set_foreground_access : Proc(IIsolatedProcessLauncher2*, UInt32, Win32cr::Foundation::HRESULT),
-    is_container_running : Proc(IIsolatedProcessLauncher2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    launch_process2 : Proc(IIsolatedProcessLauncher2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IIsolatedProcessLauncher2Vtable
+    getter query_interface : Proc(IIsolatedProcessLauncher2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIsolatedProcessLauncher2*, UInt32)
+    getter release : Proc(IIsolatedProcessLauncher2*, UInt32)
+    getter launch_process : Proc(IIsolatedProcessLauncher2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter share_directory : Proc(IIsolatedProcessLauncher2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_container_guid : Proc(IIsolatedProcessLauncher2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter allow_set_foreground_access : Proc(IIsolatedProcessLauncher2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_container_running : Proc(IIsolatedProcessLauncher2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter launch_process2 : Proc(IIsolatedProcessLauncher2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @launch_process, @share_directory, @get_container_guid, @allow_set_foreground_access, @is_container_running, @launch_process2)
+    end
+  end
 
   @[Extern]
-  record IIsolatedProcessLauncher2, lpVtbl : IIsolatedProcessLauncher2Vtable* do
+  struct IIsolatedProcessLauncher2
     GUID = LibC::GUID.new(0x780e4416_u32, 0x5e72_u16, 0x4123_u16, StaticArray[0x80_u8, 0x8e_u8, 0x66_u8, 0xdc_u8, 0x64_u8, 0x79_u8, 0xfe_u8, 0xef_u8])
+    getter lpVtbl : IIsolatedProcessLauncher2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIsolatedProcessLauncher2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

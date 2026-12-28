@@ -6,13 +6,13 @@ require "./../system/io.cr"
 module Win32cr::NetworkManagement::QoS
   extend self
   alias RHANDLE = Void*
-  alias TCI_NOTIFY_HANDLER = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, UInt32, Win32cr::Foundation::HANDLE, UInt32, Void*, Void)
+  alias TCI_NOTIFY_HANDLER = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, UInt32, Win32cr::Foundation::HANDLE, UInt32, Void*, Nil)
 
-  alias TCI_ADD_FLOW_COMPLETE_HANDLER = Proc(Win32cr::Foundation::HANDLE, UInt32, Void)
+  alias TCI_ADD_FLOW_COMPLETE_HANDLER = Proc(Win32cr::Foundation::HANDLE, UInt32, Nil)
 
-  alias TCI_MOD_FLOW_COMPLETE_HANDLER = Proc(Win32cr::Foundation::HANDLE, UInt32, Void)
+  alias TCI_MOD_FLOW_COMPLETE_HANDLER = Proc(Win32cr::Foundation::HANDLE, UInt32, Nil)
 
-  alias TCI_DEL_FLOW_COMPLETE_HANDLER = Proc(Win32cr::Foundation::HANDLE, UInt32, Void)
+  alias TCI_DEL_FLOW_COMPLETE_HANDLER = Proc(Win32cr::Foundation::HANDLE, UInt32, Nil)
 
   QOS_MAX_OBJECT_STRING_LENGTH = 256_u32
   QOS_TRAFFIC_GENERAL_ID_BASE = 4000_u32

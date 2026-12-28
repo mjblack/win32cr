@@ -8,22 +8,26 @@ module Win32cr::System::WinRT::Composition
 
 
   @[Extern]
-
-  record ICompositionDrawingSurfaceInteropVtable,
-    query_interface : Proc(ICompositionDrawingSurfaceInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICompositionDrawingSurfaceInterop*, UInt32),
-    release : Proc(ICompositionDrawingSurfaceInterop*, UInt32),
-    begin_draw : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::RECT*, LibC::GUID*, Void**, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::HRESULT),
-    resize : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::SIZE, Win32cr::Foundation::HRESULT),
-    scroll : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    resume_draw : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::HRESULT),
-    suspend_draw : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::HRESULT)
-
+  struct ICompositionDrawingSurfaceInteropVtable
+    getter query_interface : Proc(ICompositionDrawingSurfaceInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICompositionDrawingSurfaceInterop*, UInt32)
+    getter release : Proc(ICompositionDrawingSurfaceInterop*, UInt32)
+    getter begin_draw : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::RECT*, LibC::GUID*, Void**, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::SIZE, Win32cr::Foundation::HRESULT)
+    getter scroll : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter resume_draw : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::HRESULT)
+    getter suspend_draw : Proc(ICompositionDrawingSurfaceInterop*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @resize, @scroll, @resume_draw, @suspend_draw)
+    end
+  end
 
   @[Extern]
-  record ICompositionDrawingSurfaceInterop, lpVtbl : ICompositionDrawingSurfaceInteropVtable* do
+  struct ICompositionDrawingSurfaceInterop
     GUID = LibC::GUID.new(0xfd04e6e3_u32, 0xfe0c_u16, 0x4c3c_u16, StaticArray[0xab_u8, 0x19_u8, 0xa0_u8, 0x76_u8, 0x1_u8, 0xa5_u8, 0x76_u8, 0xee_u8])
+    getter lpVtbl : ICompositionDrawingSurfaceInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICompositionDrawingSurfaceInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -55,23 +59,27 @@ module Win32cr::System::WinRT::Composition
   end
 
   @[Extern]
-
-  record ICompositionDrawingSurfaceInterop2Vtable,
-    query_interface : Proc(ICompositionDrawingSurfaceInterop2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICompositionDrawingSurfaceInterop2*, UInt32),
-    release : Proc(ICompositionDrawingSurfaceInterop2*, UInt32),
-    begin_draw : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::RECT*, LibC::GUID*, Void**, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::HRESULT),
-    resize : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::SIZE, Win32cr::Foundation::HRESULT),
-    scroll : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    resume_draw : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::HRESULT),
-    suspend_draw : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::HRESULT),
-    copy_surface : Proc(ICompositionDrawingSurfaceInterop2*, Void*, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct ICompositionDrawingSurfaceInterop2Vtable
+    getter query_interface : Proc(ICompositionDrawingSurfaceInterop2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICompositionDrawingSurfaceInterop2*, UInt32)
+    getter release : Proc(ICompositionDrawingSurfaceInterop2*, UInt32)
+    getter begin_draw : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::RECT*, LibC::GUID*, Void**, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::SIZE, Win32cr::Foundation::HRESULT)
+    getter scroll : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter resume_draw : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::HRESULT)
+    getter suspend_draw : Proc(ICompositionDrawingSurfaceInterop2*, Win32cr::Foundation::HRESULT)
+    getter copy_surface : Proc(ICompositionDrawingSurfaceInterop2*, Void*, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @resize, @scroll, @resume_draw, @suspend_draw, @copy_surface)
+    end
+  end
 
   @[Extern]
-  record ICompositionDrawingSurfaceInterop2, lpVtbl : ICompositionDrawingSurfaceInterop2Vtable* do
+  struct ICompositionDrawingSurfaceInterop2
     GUID = LibC::GUID.new(0x41e64aae_u32, 0x98c0_u16, 0x4239_u16, StaticArray[0x8e_u8, 0x95_u8, 0xa3_u8, 0x30_u8, 0xdd_u8, 0x6a_u8, 0xa1_u8, 0x8b_u8])
+    getter lpVtbl : ICompositionDrawingSurfaceInterop2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICompositionDrawingSurfaceInterop2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -106,18 +114,22 @@ module Win32cr::System::WinRT::Composition
   end
 
   @[Extern]
-
-  record ICompositionGraphicsDeviceInteropVtable,
-    query_interface : Proc(ICompositionGraphicsDeviceInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICompositionGraphicsDeviceInterop*, UInt32),
-    release : Proc(ICompositionGraphicsDeviceInterop*, UInt32),
-    get_rendering_device : Proc(ICompositionGraphicsDeviceInterop*, Void**, Win32cr::Foundation::HRESULT),
-    set_rendering_device : Proc(ICompositionGraphicsDeviceInterop*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ICompositionGraphicsDeviceInteropVtable
+    getter query_interface : Proc(ICompositionGraphicsDeviceInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICompositionGraphicsDeviceInterop*, UInt32)
+    getter release : Proc(ICompositionGraphicsDeviceInterop*, UInt32)
+    getter get_rendering_device : Proc(ICompositionGraphicsDeviceInterop*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_rendering_device : Proc(ICompositionGraphicsDeviceInterop*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_rendering_device, @set_rendering_device)
+    end
+  end
 
   @[Extern]
-  record ICompositionGraphicsDeviceInterop, lpVtbl : ICompositionGraphicsDeviceInteropVtable* do
+  struct ICompositionGraphicsDeviceInterop
     GUID = LibC::GUID.new(0xa116ff71_u32, 0xf8bf_u16, 0x4c8a_u16, StaticArray[0x9c_u8, 0x98_u8, 0x70_u8, 0x77_u8, 0x9a_u8, 0x32_u8, 0xa9_u8, 0xc8_u8])
+    getter lpVtbl : ICompositionGraphicsDeviceInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICompositionGraphicsDeviceInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -137,19 +149,23 @@ module Win32cr::System::WinRT::Composition
   end
 
   @[Extern]
-
-  record ICompositorInteropVtable,
-    query_interface : Proc(ICompositorInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICompositorInterop*, UInt32),
-    release : Proc(ICompositorInterop*, UInt32),
-    create_composition_surface_for_handle : Proc(ICompositorInterop*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT),
-    create_composition_surface_for_swap_chain : Proc(ICompositorInterop*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_graphics_device : Proc(ICompositorInterop*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICompositorInteropVtable
+    getter query_interface : Proc(ICompositorInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICompositorInterop*, UInt32)
+    getter release : Proc(ICompositorInterop*, UInt32)
+    getter create_composition_surface_for_handle : Proc(ICompositorInterop*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_composition_surface_for_swap_chain : Proc(ICompositorInterop*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_graphics_device : Proc(ICompositorInterop*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_composition_surface_for_handle, @create_composition_surface_for_swap_chain, @create_graphics_device)
+    end
+  end
 
   @[Extern]
-  record ICompositorInterop, lpVtbl : ICompositorInteropVtable* do
+  struct ICompositorInterop
     GUID = LibC::GUID.new(0x25297d5c_u32, 0x3ad4_u16, 0x4c9c_u16, StaticArray[0xb5_u8, 0xcf_u8, 0xe3_u8, 0x6a_u8, 0x38_u8, 0x51_u8, 0x23_u8, 0x30_u8])
+    getter lpVtbl : ICompositorInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICompositorInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -172,18 +188,22 @@ module Win32cr::System::WinRT::Composition
   end
 
   @[Extern]
-
-  record ICompositorInterop2Vtable,
-    query_interface : Proc(ICompositorInterop2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICompositorInterop2*, UInt32),
-    release : Proc(ICompositorInterop2*, UInt32),
-    check_composition_texture_support : Proc(ICompositorInterop2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_composition_texture : Proc(ICompositorInterop2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICompositorInterop2Vtable
+    getter query_interface : Proc(ICompositorInterop2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICompositorInterop2*, UInt32)
+    getter release : Proc(ICompositorInterop2*, UInt32)
+    getter check_composition_texture_support : Proc(ICompositorInterop2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_composition_texture : Proc(ICompositorInterop2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @check_composition_texture_support, @create_composition_texture)
+    end
+  end
 
   @[Extern]
-  record ICompositorInterop2, lpVtbl : ICompositorInterop2Vtable* do
+  struct ICompositorInterop2
     GUID = LibC::GUID.new(0xd3eef34c_u32, 0x667_u16, 0x4afc_u16, StaticArray[0x8d_u8, 0x13_u8, 0x86_u8, 0x76_u8, 0x7_u8, 0xb0_u8, 0xfe_u8, 0x91_u8])
+    getter lpVtbl : ICompositorInterop2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICompositorInterop2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -203,17 +223,21 @@ module Win32cr::System::WinRT::Composition
   end
 
   @[Extern]
-
-  record ICompositionTextureInteropVtable,
-    query_interface : Proc(ICompositionTextureInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICompositionTextureInterop*, UInt32),
-    release : Proc(ICompositionTextureInterop*, UInt32),
-    get_available_fence : Proc(ICompositionTextureInterop*, UInt64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICompositionTextureInteropVtable
+    getter query_interface : Proc(ICompositionTextureInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICompositionTextureInterop*, UInt32)
+    getter release : Proc(ICompositionTextureInterop*, UInt32)
+    getter get_available_fence : Proc(ICompositionTextureInterop*, UInt64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_available_fence)
+    end
+  end
 
   @[Extern]
-  record ICompositionTextureInterop, lpVtbl : ICompositionTextureInteropVtable* do
+  struct ICompositionTextureInterop
     GUID = LibC::GUID.new(0xd528a265_u32, 0xf0a5_u16, 0x422f_u16, StaticArray[0xa3_u8, 0x9d_u8, 0xef_u8, 0x62_u8, 0xd7_u8, 0xcd_u8, 0x1c_u8, 0xc4_u8])
+    getter lpVtbl : ICompositionTextureInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICompositionTextureInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -230,17 +254,21 @@ module Win32cr::System::WinRT::Composition
   end
 
   @[Extern]
-
-  record IVisualInteractionSourceInteropVtable,
-    query_interface : Proc(IVisualInteractionSourceInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVisualInteractionSourceInterop*, UInt32),
-    release : Proc(IVisualInteractionSourceInterop*, UInt32),
-    try_redirect_for_manipulation : Proc(IVisualInteractionSourceInterop*, Win32cr::UI::Input::Pointer::POINTER_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct IVisualInteractionSourceInteropVtable
+    getter query_interface : Proc(IVisualInteractionSourceInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVisualInteractionSourceInterop*, UInt32)
+    getter release : Proc(IVisualInteractionSourceInterop*, UInt32)
+    getter try_redirect_for_manipulation : Proc(IVisualInteractionSourceInterop*, Win32cr::UI::Input::Pointer::POINTER_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @try_redirect_for_manipulation)
+    end
+  end
 
   @[Extern]
-  record IVisualInteractionSourceInterop, lpVtbl : IVisualInteractionSourceInteropVtable* do
+  struct IVisualInteractionSourceInterop
     GUID = LibC::GUID.new(0x11f62cd1_u32, 0x2f9d_u16, 0x42d3_u16, StaticArray[0xb0_u8, 0x5f_u8, 0xd6_u8, 0x79_u8, 0xd_u8, 0x9e_u8, 0x9f_u8, 0x8e_u8])
+    getter lpVtbl : IVisualInteractionSourceInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVisualInteractionSourceInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -257,20 +285,24 @@ module Win32cr::System::WinRT::Composition
   end
 
   @[Extern]
-
-  record ICompositionCapabilitiesInteropFactoryVtable,
-    query_interface : Proc(ICompositionCapabilitiesInteropFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICompositionCapabilitiesInteropFactory*, UInt32),
-    release : Proc(ICompositionCapabilitiesInteropFactory*, UInt32),
-    get_iids : Proc(ICompositionCapabilitiesInteropFactory*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(ICompositionCapabilitiesInteropFactory*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(ICompositionCapabilitiesInteropFactory*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    get_for_window : Proc(ICompositionCapabilitiesInteropFactory*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICompositionCapabilitiesInteropFactoryVtable
+    getter query_interface : Proc(ICompositionCapabilitiesInteropFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICompositionCapabilitiesInteropFactory*, UInt32)
+    getter release : Proc(ICompositionCapabilitiesInteropFactory*, UInt32)
+    getter get_iids : Proc(ICompositionCapabilitiesInteropFactory*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(ICompositionCapabilitiesInteropFactory*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(ICompositionCapabilitiesInteropFactory*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter get_for_window : Proc(ICompositionCapabilitiesInteropFactory*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @get_for_window)
+    end
+  end
 
   @[Extern]
-  record ICompositionCapabilitiesInteropFactory, lpVtbl : ICompositionCapabilitiesInteropFactoryVtable* do
+  struct ICompositionCapabilitiesInteropFactory
     GUID = LibC::GUID.new(0x2c9db356_u32, 0xe70d_u16, 0x4642_u16, StaticArray[0x82_u8, 0x98_u8, 0xbc_u8, 0x4a_u8, 0xa5_u8, 0xb4_u8, 0x86_u8, 0x5c_u8])
+    getter lpVtbl : ICompositionCapabilitiesInteropFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICompositionCapabilitiesInteropFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -296,18 +328,22 @@ module Win32cr::System::WinRT::Composition
   end
 
   @[Extern]
-
-  record ICompositorDesktopInteropVtable,
-    query_interface : Proc(ICompositorDesktopInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICompositorDesktopInterop*, UInt32),
-    release : Proc(ICompositorDesktopInterop*, UInt32),
-    create_desktop_window_target : Proc(ICompositorDesktopInterop*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    ensure_on_thread : Proc(ICompositorDesktopInterop*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ICompositorDesktopInteropVtable
+    getter query_interface : Proc(ICompositorDesktopInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICompositorDesktopInterop*, UInt32)
+    getter release : Proc(ICompositorDesktopInterop*, UInt32)
+    getter create_desktop_window_target : Proc(ICompositorDesktopInterop*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter ensure_on_thread : Proc(ICompositorDesktopInterop*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_desktop_window_target, @ensure_on_thread)
+    end
+  end
 
   @[Extern]
-  record ICompositorDesktopInterop, lpVtbl : ICompositorDesktopInteropVtable* do
+  struct ICompositorDesktopInterop
     GUID = LibC::GUID.new(0x29e691fa_u32, 0x4567_u16, 0x4dca_u16, StaticArray[0xb3_u8, 0x19_u8, 0xd0_u8, 0xf2_u8, 0x7_u8, 0xeb_u8, 0x68_u8, 0x7_u8])
+    getter lpVtbl : ICompositorDesktopInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICompositorDesktopInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -327,17 +363,21 @@ module Win32cr::System::WinRT::Composition
   end
 
   @[Extern]
-
-  record IDesktopWindowTargetInteropVtable,
-    query_interface : Proc(IDesktopWindowTargetInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDesktopWindowTargetInterop*, UInt32),
-    release : Proc(IDesktopWindowTargetInterop*, UInt32),
-    get_Hwnd : Proc(IDesktopWindowTargetInterop*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
-
+  struct IDesktopWindowTargetInteropVtable
+    getter query_interface : Proc(IDesktopWindowTargetInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDesktopWindowTargetInterop*, UInt32)
+    getter release : Proc(IDesktopWindowTargetInterop*, UInt32)
+    getter get_Hwnd : Proc(IDesktopWindowTargetInterop*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Hwnd)
+    end
+  end
 
   @[Extern]
-  record IDesktopWindowTargetInterop, lpVtbl : IDesktopWindowTargetInteropVtable* do
+  struct IDesktopWindowTargetInterop
     GUID = LibC::GUID.new(0x35dbf59e_u32, 0xe3f9_u16, 0x45b0_u16, StaticArray[0x81_u8, 0xe7_u8, 0xfe_u8, 0x75_u8, 0xf4_u8, 0x14_u8, 0x5d_u8, 0xc9_u8])
+    getter lpVtbl : IDesktopWindowTargetInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDesktopWindowTargetInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

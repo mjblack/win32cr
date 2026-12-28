@@ -8,7 +8,7 @@ module Win32cr::System::Memory
   extend self
   alias MEMORY_MAPPED_VIEW_ADDRESS = Void*
   alias AtlThunkData_t = LibC::IntPtrT
-  alias PBAD_MEMORY_CALLBACK_ROUTINE = Proc(Void)
+  alias PBAD_MEMORY_CALLBACK_ROUTINE = Proc(Nil)
 
   alias PSECURE_MEMORY_CACHE_CALLBACK = Proc(Void*, LibC::UIntPtrT, Win32cr::Foundation::BOOLEAN)
 
@@ -351,7 +351,7 @@ module Win32cr::System::Memory
     end
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MEMORY_BASIC_INFORMATION
     property base_address : Void*

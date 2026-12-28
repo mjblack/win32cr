@@ -97,25 +97,29 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoAcquireItemVtable,
-    query_interface : Proc(IPhotoAcquireItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoAcquireItem*, UInt32),
-    release : Proc(IPhotoAcquireItem*, UInt32),
-    get_item_name : Proc(IPhotoAcquireItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_thumbnail : Proc(IPhotoAcquireItem*, Win32cr::Foundation::SIZE, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IPhotoAcquireItem*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IPhotoAcquireItem*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IPhotoAcquireItem*, Void**, Win32cr::Foundation::HRESULT),
-    can_delete : Proc(IPhotoAcquireItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IPhotoAcquireItem*, Win32cr::Foundation::HRESULT),
-    get_sub_item_count : Proc(IPhotoAcquireItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_sub_item_at : Proc(IPhotoAcquireItem*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoAcquireItemVtable
+    getter query_interface : Proc(IPhotoAcquireItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoAcquireItem*, UInt32)
+    getter release : Proc(IPhotoAcquireItem*, UInt32)
+    getter get_item_name : Proc(IPhotoAcquireItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_thumbnail : Proc(IPhotoAcquireItem*, Win32cr::Foundation::SIZE, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IPhotoAcquireItem*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IPhotoAcquireItem*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IPhotoAcquireItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter can_delete : Proc(IPhotoAcquireItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IPhotoAcquireItem*, Win32cr::Foundation::HRESULT)
+    getter get_sub_item_count : Proc(IPhotoAcquireItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_sub_item_at : Proc(IPhotoAcquireItem*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_name, @get_thumbnail, @get_property, @set_property, @get_stream, @can_delete, @delete, @get_sub_item_count, @get_sub_item_at)
+    end
+  end
 
   @[Extern]
-  record IPhotoAcquireItem, lpVtbl : IPhotoAcquireItemVtable* do
+  struct IPhotoAcquireItem
     GUID = LibC::GUID.new(0xf21c97_u32, 0x28bf_u16, 0x4c02_u16, StaticArray[0xb8_u8, 0x42_u8, 0x5e_u8, 0x4e_u8, 0x90_u8, 0x13_u8, 0x9a_u8, 0x30_u8])
+    getter lpVtbl : IPhotoAcquireItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoAcquireItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -156,26 +160,30 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IUserInputStringVtable,
-    query_interface : Proc(IUserInputString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUserInputString*, UInt32),
-    release : Proc(IUserInputString*, UInt32),
-    get_submit_button_text : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prompt : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_string_id : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_string_type : Proc(IUserInputString*, Win32cr::Media::PictureAcquisition::USER_INPUT_STRING_TYPE*, Win32cr::Foundation::HRESULT),
-    get_tooltip_text : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_max_length : Proc(IUserInputString*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_default : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_mru_count : Proc(IUserInputString*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_mru_entry_at : Proc(IUserInputString*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_image : Proc(IUserInputString*, UInt32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT)
-
+  struct IUserInputStringVtable
+    getter query_interface : Proc(IUserInputString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUserInputString*, UInt32)
+    getter release : Proc(IUserInputString*, UInt32)
+    getter get_submit_button_text : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prompt : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_string_id : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_string_type : Proc(IUserInputString*, Win32cr::Media::PictureAcquisition::USER_INPUT_STRING_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_tooltip_text : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_max_length : Proc(IUserInputString*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_default : Proc(IUserInputString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_mru_count : Proc(IUserInputString*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_mru_entry_at : Proc(IUserInputString*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_image : Proc(IUserInputString*, UInt32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_submit_button_text, @get_prompt, @get_string_id, @get_string_type, @get_tooltip_text, @get_max_length, @get_default, @get_mru_count, @get_mru_entry_at, @get_image)
+    end
+  end
 
   @[Extern]
-  record IUserInputString, lpVtbl : IUserInputStringVtable* do
+  struct IUserInputString
     GUID = LibC::GUID.new(0xf243a1_u32, 0x205b_u16, 0x45ba_u16, StaticArray[0xae_u8, 0x26_u8, 0xab_u8, 0xbc_u8, 0x53_u8, 0xaa_u8, 0x7a_u8, 0x6f_u8])
+    getter lpVtbl : IUserInputStringVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUserInputString*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -219,35 +227,39 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoAcquireProgressCBVtable,
-    query_interface : Proc(IPhotoAcquireProgressCB*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoAcquireProgressCB*, UInt32),
-    release : Proc(IPhotoAcquireProgressCB*, UInt32),
-    cancelled : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    start_enumeration : Proc(IPhotoAcquireProgressCB*, Void*, Win32cr::Foundation::HRESULT),
-    found_item : Proc(IPhotoAcquireProgressCB*, Void*, Win32cr::Foundation::HRESULT),
-    end_enumeration : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    start_transfer : Proc(IPhotoAcquireProgressCB*, Void*, Win32cr::Foundation::HRESULT),
-    start_item_transfer : Proc(IPhotoAcquireProgressCB*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    directory_created : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    update_transfer_percent : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::HRESULT),
-    end_item_transfer : Proc(IPhotoAcquireProgressCB*, UInt32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    end_transfer : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    start_delete : Proc(IPhotoAcquireProgressCB*, Void*, Win32cr::Foundation::HRESULT),
-    start_item_delete : Proc(IPhotoAcquireProgressCB*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    update_delete_percent : Proc(IPhotoAcquireProgressCB*, UInt32, Win32cr::Foundation::HRESULT),
-    end_item_delete : Proc(IPhotoAcquireProgressCB*, UInt32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    end_delete : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    end_session : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    get_delete_after_acquire : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    error_advise : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Win32cr::Media::PictureAcquisition::ERROR_ADVISE_MESSAGE_TYPE, Win32cr::Media::PictureAcquisition::ERROR_ADVISE_RESULT*, Win32cr::Foundation::HRESULT),
-    get_user_input : Proc(IPhotoAcquireProgressCB*, LibC::GUID*, Void*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoAcquireProgressCBVtable
+    getter query_interface : Proc(IPhotoAcquireProgressCB*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoAcquireProgressCB*, UInt32)
+    getter release : Proc(IPhotoAcquireProgressCB*, UInt32)
+    getter cancelled : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter start_enumeration : Proc(IPhotoAcquireProgressCB*, Void*, Win32cr::Foundation::HRESULT)
+    getter found_item : Proc(IPhotoAcquireProgressCB*, Void*, Win32cr::Foundation::HRESULT)
+    getter end_enumeration : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter start_transfer : Proc(IPhotoAcquireProgressCB*, Void*, Win32cr::Foundation::HRESULT)
+    getter start_item_transfer : Proc(IPhotoAcquireProgressCB*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter directory_created : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter update_transfer_percent : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::HRESULT)
+    getter end_item_transfer : Proc(IPhotoAcquireProgressCB*, UInt32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter end_transfer : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter start_delete : Proc(IPhotoAcquireProgressCB*, Void*, Win32cr::Foundation::HRESULT)
+    getter start_item_delete : Proc(IPhotoAcquireProgressCB*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter update_delete_percent : Proc(IPhotoAcquireProgressCB*, UInt32, Win32cr::Foundation::HRESULT)
+    getter end_item_delete : Proc(IPhotoAcquireProgressCB*, UInt32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter end_delete : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter end_session : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter get_delete_after_acquire : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter error_advise : Proc(IPhotoAcquireProgressCB*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Win32cr::Media::PictureAcquisition::ERROR_ADVISE_MESSAGE_TYPE, Win32cr::Media::PictureAcquisition::ERROR_ADVISE_RESULT*, Win32cr::Foundation::HRESULT)
+    getter get_user_input : Proc(IPhotoAcquireProgressCB*, LibC::GUID*, Void*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cancelled, @start_enumeration, @found_item, @end_enumeration, @start_transfer, @start_item_transfer, @directory_created, @update_transfer_percent, @end_item_transfer, @end_transfer, @start_delete, @start_item_delete, @update_delete_percent, @end_item_delete, @end_delete, @end_session, @get_delete_after_acquire, @error_advise, @get_user_input)
+    end
+  end
 
   @[Extern]
-  record IPhotoAcquireProgressCB, lpVtbl : IPhotoAcquireProgressCBVtable* do
+  struct IPhotoAcquireProgressCB
     GUID = LibC::GUID.new(0xf2ce1e_u32, 0x935e_u16, 0x4248_u16, StaticArray[0x89_u8, 0x2c_u8, 0x13_u8, 0xf_u8, 0x32_u8, 0xc4_u8, 0x5c_u8, 0xb4_u8])
+    getter lpVtbl : IPhotoAcquireProgressCBVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoAcquireProgressCB*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -318,17 +330,21 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoProgressActionCBVtable,
-    query_interface : Proc(IPhotoProgressActionCB*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoProgressActionCB*, UInt32),
-    release : Proc(IPhotoProgressActionCB*, UInt32),
-    do_action : Proc(IPhotoProgressActionCB*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoProgressActionCBVtable
+    getter query_interface : Proc(IPhotoProgressActionCB*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoProgressActionCB*, UInt32)
+    getter release : Proc(IPhotoProgressActionCB*, UInt32)
+    getter do_action : Proc(IPhotoProgressActionCB*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @do_action)
+    end
+  end
 
   @[Extern]
-  record IPhotoProgressActionCB, lpVtbl : IPhotoProgressActionCBVtable* do
+  struct IPhotoProgressActionCB
     GUID = LibC::GUID.new(0xf242d0_u32, 0xb206_u16, 0x4e7d_u16, StaticArray[0xb4_u8, 0xc1_u8, 0x47_u8, 0x55_u8, 0xbc_u8, 0xbb_u8, 0x9c_u8, 0x9f_u8])
+    getter lpVtbl : IPhotoProgressActionCBVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoProgressActionCB*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -345,34 +361,38 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoProgressDialogVtable,
-    query_interface : Proc(IPhotoProgressDialog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoProgressDialog*, UInt32),
-    release : Proc(IPhotoProgressDialog*, UInt32),
-    create : Proc(IPhotoProgressDialog*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_window : Proc(IPhotoProgressDialog*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IPhotoProgressDialog*, Win32cr::Foundation::HRESULT),
-    set_title : Proc(IPhotoProgressDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    show_checkbox : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_checkbox_text : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_checkbox_check : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_checkbox_tooltip : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    is_checkbox_checked : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_caption : Proc(IPhotoProgressDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_image : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_IMAGE_TYPE, Win32cr::UI::WindowsAndMessaging::HICON, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::HRESULT),
-    set_percent_complete : Proc(IPhotoProgressDialog*, Int32, Win32cr::Foundation::HRESULT),
-    set_progress_text : Proc(IPhotoProgressDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_action_link_callback : Proc(IPhotoProgressDialog*, Void*, Win32cr::Foundation::HRESULT),
-    set_action_link_text : Proc(IPhotoProgressDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    show_action_link : Proc(IPhotoProgressDialog*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_cancelled : Proc(IPhotoProgressDialog*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_user_input : Proc(IPhotoProgressDialog*, LibC::GUID*, Void*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoProgressDialogVtable
+    getter query_interface : Proc(IPhotoProgressDialog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoProgressDialog*, UInt32)
+    getter release : Proc(IPhotoProgressDialog*, UInt32)
+    getter create : Proc(IPhotoProgressDialog*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_window : Proc(IPhotoProgressDialog*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IPhotoProgressDialog*, Win32cr::Foundation::HRESULT)
+    getter set_title : Proc(IPhotoProgressDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter show_checkbox : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_checkbox_text : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_checkbox_check : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_checkbox_tooltip : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter is_checkbox_checked : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_CHECKBOX_ID, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_caption : Proc(IPhotoProgressDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_image : Proc(IPhotoProgressDialog*, Win32cr::Media::PictureAcquisition::PROGRESS_DIALOG_IMAGE_TYPE, Win32cr::UI::WindowsAndMessaging::HICON, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::HRESULT)
+    getter set_percent_complete : Proc(IPhotoProgressDialog*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_progress_text : Proc(IPhotoProgressDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_action_link_callback : Proc(IPhotoProgressDialog*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_action_link_text : Proc(IPhotoProgressDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter show_action_link : Proc(IPhotoProgressDialog*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_cancelled : Proc(IPhotoProgressDialog*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_user_input : Proc(IPhotoProgressDialog*, LibC::GUID*, Void*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @get_window, @destroy, @set_title, @show_checkbox, @set_checkbox_text, @set_checkbox_check, @set_checkbox_tooltip, @is_checkbox_checked, @set_caption, @set_image, @set_percent_complete, @set_progress_text, @set_action_link_callback, @set_action_link_text, @show_action_link, @is_cancelled, @get_user_input)
+    end
+  end
 
   @[Extern]
-  record IPhotoProgressDialog, lpVtbl : IPhotoProgressDialogVtable* do
+  struct IPhotoProgressDialog
     GUID = LibC::GUID.new(0xf246f9_u32, 0x750_u16, 0x4f08_u16, StaticArray[0x93_u8, 0x81_u8, 0x2c_u8, 0xd8_u8, 0xe9_u8, 0x6_u8, 0xa4_u8, 0xae_u8])
+    getter lpVtbl : IPhotoProgressDialogVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoProgressDialog*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -440,24 +460,28 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoAcquireSourceVtable,
-    query_interface : Proc(IPhotoAcquireSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoAcquireSource*, UInt32),
-    release : Proc(IPhotoAcquireSource*, UInt32),
-    get_friendly_name : Proc(IPhotoAcquireSource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_device_icons : Proc(IPhotoAcquireSource*, UInt32, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT),
-    initialize_item_list : Proc(IPhotoAcquireSource*, Win32cr::Foundation::BOOL, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item_count : Proc(IPhotoAcquireSource*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item_at : Proc(IPhotoAcquireSource*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_photo_acquire_settings : Proc(IPhotoAcquireSource*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_id : Proc(IPhotoAcquireSource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    bind_to_object : Proc(IPhotoAcquireSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoAcquireSourceVtable
+    getter query_interface : Proc(IPhotoAcquireSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoAcquireSource*, UInt32)
+    getter release : Proc(IPhotoAcquireSource*, UInt32)
+    getter get_friendly_name : Proc(IPhotoAcquireSource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_device_icons : Proc(IPhotoAcquireSource*, UInt32, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT)
+    getter initialize_item_list : Proc(IPhotoAcquireSource*, Win32cr::Foundation::BOOL, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item_count : Proc(IPhotoAcquireSource*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item_at : Proc(IPhotoAcquireSource*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_photo_acquire_settings : Proc(IPhotoAcquireSource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_id : Proc(IPhotoAcquireSource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter bind_to_object : Proc(IPhotoAcquireSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_friendly_name, @get_device_icons, @initialize_item_list, @get_item_count, @get_item_at, @get_photo_acquire_settings, @get_device_id, @bind_to_object)
+    end
+  end
 
   @[Extern]
-  record IPhotoAcquireSource, lpVtbl : IPhotoAcquireSourceVtable* do
+  struct IPhotoAcquireSource
     GUID = LibC::GUID.new(0xf2c703_u32, 0x8613_u16, 0x4282_u16, StaticArray[0xa5_u8, 0x3b_u8, 0x6e_u8, 0xc5_u8, 0x9c_u8, 0x58_u8, 0x83_u8, 0xac_u8])
+    getter lpVtbl : IPhotoAcquireSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoAcquireSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -495,19 +519,23 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoAcquireVtable,
-    query_interface : Proc(IPhotoAcquire*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoAcquire*, UInt32),
-    release : Proc(IPhotoAcquire*, UInt32),
-    create_photo_source : Proc(IPhotoAcquire*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    acquire : Proc(IPhotoAcquire*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    enum_results : Proc(IPhotoAcquire*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoAcquireVtable
+    getter query_interface : Proc(IPhotoAcquire*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoAcquire*, UInt32)
+    getter release : Proc(IPhotoAcquire*, UInt32)
+    getter create_photo_source : Proc(IPhotoAcquire*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter acquire : Proc(IPhotoAcquire*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_results : Proc(IPhotoAcquire*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_photo_source, @acquire, @enum_results)
+    end
+  end
 
   @[Extern]
-  record IPhotoAcquire, lpVtbl : IPhotoAcquireVtable* do
+  struct IPhotoAcquire
     GUID = LibC::GUID.new(0xf23353_u32, 0xe31b_u16, 0x4955_u16, StaticArray[0xa8_u8, 0xad_u8, 0xca_u8, 0x5e_u8, 0xbf_u8, 0x31_u8, 0xe2_u8, 0xce_u8])
+    getter lpVtbl : IPhotoAcquireVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoAcquire*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -530,29 +558,33 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoAcquireSettingsVtable,
-    query_interface : Proc(IPhotoAcquireSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoAcquireSettings*, UInt32),
-    release : Proc(IPhotoAcquireSettings*, UInt32),
-    initialize_from_registry : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(IPhotoAcquireSettings*, UInt32, Win32cr::Foundation::HRESULT),
-    set_output_filename_template : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_sequence_padding_width : Proc(IPhotoAcquireSettings*, UInt32, Win32cr::Foundation::HRESULT),
-    set_sequence_zero_padding : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_group_tag : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_acquisition_time : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(IPhotoAcquireSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_output_filename_template : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_sequence_padding_width : Proc(IPhotoAcquireSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_sequence_zero_padding : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_group_tag : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_acquisition_time : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoAcquireSettingsVtable
+    getter query_interface : Proc(IPhotoAcquireSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoAcquireSettings*, UInt32)
+    getter release : Proc(IPhotoAcquireSettings*, UInt32)
+    getter initialize_from_registry : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(IPhotoAcquireSettings*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_output_filename_template : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_sequence_padding_width : Proc(IPhotoAcquireSettings*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_sequence_zero_padding : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_group_tag : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_acquisition_time : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(IPhotoAcquireSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_output_filename_template : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sequence_padding_width : Proc(IPhotoAcquireSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_sequence_zero_padding : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_group_tag : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_acquisition_time : Proc(IPhotoAcquireSettings*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_from_registry, @set_flags, @set_output_filename_template, @set_sequence_padding_width, @set_sequence_zero_padding, @set_group_tag, @set_acquisition_time, @get_flags, @get_output_filename_template, @get_sequence_padding_width, @get_sequence_zero_padding, @get_group_tag, @get_acquisition_time)
+    end
+  end
 
   @[Extern]
-  record IPhotoAcquireSettings, lpVtbl : IPhotoAcquireSettingsVtable* do
+  struct IPhotoAcquireSettings
     GUID = LibC::GUID.new(0xf2b868_u32, 0xdd67_u16, 0x487c_u16, StaticArray[0x95_u8, 0x53_u8, 0x4_u8, 0x92_u8, 0x40_u8, 0x76_u8, 0x7e_u8, 0x91_u8])
+    getter lpVtbl : IPhotoAcquireSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoAcquireSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -605,21 +637,25 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoAcquireOptionsDialogVtable,
-    query_interface : Proc(IPhotoAcquireOptionsDialog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoAcquireOptionsDialog*, UInt32),
-    release : Proc(IPhotoAcquireOptionsDialog*, UInt32),
-    initialize__ : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    create : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::HRESULT),
-    do_modal : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::HWND, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    save_data : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoAcquireOptionsDialogVtable
+    getter query_interface : Proc(IPhotoAcquireOptionsDialog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoAcquireOptionsDialog*, UInt32)
+    getter release : Proc(IPhotoAcquireOptionsDialog*, UInt32)
+    getter initialize__ : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::HRESULT)
+    getter do_modal : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::HWND, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter save_data : Proc(IPhotoAcquireOptionsDialog*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @create, @destroy, @do_modal, @save_data)
+    end
+  end
 
   @[Extern]
-  record IPhotoAcquireOptionsDialog, lpVtbl : IPhotoAcquireOptionsDialogVtable* do
+  struct IPhotoAcquireOptionsDialog
     GUID = LibC::GUID.new(0xf2b3ee_u32, 0xbf64_u16, 0x47ee_u16, StaticArray[0x89_u8, 0xf4_u8, 0x4d_u8, 0xed_u8, 0xd7_u8, 0x96_u8, 0x43_u8, 0xf2_u8])
+    getter lpVtbl : IPhotoAcquireOptionsDialogVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoAcquireOptionsDialog*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -648,19 +684,23 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoAcquireDeviceSelectionDialogVtable,
-    query_interface : Proc(IPhotoAcquireDeviceSelectionDialog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoAcquireDeviceSelectionDialog*, UInt32),
-    release : Proc(IPhotoAcquireDeviceSelectionDialog*, UInt32),
-    set_title : Proc(IPhotoAcquireDeviceSelectionDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_submit_button_text : Proc(IPhotoAcquireDeviceSelectionDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    do_modal : Proc(IPhotoAcquireDeviceSelectionDialog*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Media::PictureAcquisition::DEVICE_SELECTION_DEVICE_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoAcquireDeviceSelectionDialogVtable
+    getter query_interface : Proc(IPhotoAcquireDeviceSelectionDialog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoAcquireDeviceSelectionDialog*, UInt32)
+    getter release : Proc(IPhotoAcquireDeviceSelectionDialog*, UInt32)
+    getter set_title : Proc(IPhotoAcquireDeviceSelectionDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_submit_button_text : Proc(IPhotoAcquireDeviceSelectionDialog*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter do_modal : Proc(IPhotoAcquireDeviceSelectionDialog*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Media::PictureAcquisition::DEVICE_SELECTION_DEVICE_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_title, @set_submit_button_text, @do_modal)
+    end
+  end
 
   @[Extern]
-  record IPhotoAcquireDeviceSelectionDialog, lpVtbl : IPhotoAcquireDeviceSelectionDialogVtable* do
+  struct IPhotoAcquireDeviceSelectionDialog
     GUID = LibC::GUID.new(0xf28837_u32, 0x55dd_u16, 0x4f37_u16, StaticArray[0xaa_u8, 0xf5_u8, 0x68_u8, 0x55_u8, 0xa9_u8, 0x64_u8, 0x4_u8, 0x67_u8])
+    getter lpVtbl : IPhotoAcquireDeviceSelectionDialogVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoAcquireDeviceSelectionDialog*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -683,20 +723,24 @@ module Win32cr::Media::PictureAcquisition
   end
 
   @[Extern]
-
-  record IPhotoAcquirePluginVtable,
-    query_interface : Proc(IPhotoAcquirePlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhotoAcquirePlugin*, UInt32),
-    release : Proc(IPhotoAcquirePlugin*, UInt32),
-    initialize__ : Proc(IPhotoAcquirePlugin*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    process_item : Proc(IPhotoAcquirePlugin*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    transfer_complete : Proc(IPhotoAcquirePlugin*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    display_configure_dialog : Proc(IPhotoAcquirePlugin*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
-
+  struct IPhotoAcquirePluginVtable
+    getter query_interface : Proc(IPhotoAcquirePlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhotoAcquirePlugin*, UInt32)
+    getter release : Proc(IPhotoAcquirePlugin*, UInt32)
+    getter initialize__ : Proc(IPhotoAcquirePlugin*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter process_item : Proc(IPhotoAcquirePlugin*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter transfer_complete : Proc(IPhotoAcquirePlugin*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter display_configure_dialog : Proc(IPhotoAcquirePlugin*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @process_item, @transfer_complete, @display_configure_dialog)
+    end
+  end
 
   @[Extern]
-  record IPhotoAcquirePlugin, lpVtbl : IPhotoAcquirePluginVtable* do
+  struct IPhotoAcquirePlugin
     GUID = LibC::GUID.new(0xf2dceb_u32, 0xecb8_u16, 0x4f77_u16, StaticArray[0x8e_u8, 0x47_u8, 0xe7_u8, 0xa9_u8, 0x87_u8, 0xc8_u8, 0x3d_u8, 0xd0_u8])
+    getter lpVtbl : IPhotoAcquirePluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhotoAcquirePlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -3,7 +3,7 @@ require "./../system/com.cr"
 
 module Win32cr::Graphics::DXCore
   extend self
-  alias PFN_DXCORE_NOTIFICATION_CALLBACK = Proc(Win32cr::Graphics::DXCore::DXCoreNotificationType, Void*, Void*, Void)
+  alias PFN_DXCORE_NOTIFICATION_CALLBACK = Proc(Win32cr::Graphics::DXCore::DXCoreNotificationType, Void*, Void*, Nil)
 
   FACDXCORE_ = 2176_u32
   DXCORE_ADAPTER_ATTRIBUTE_D3D11_GRAPHICS = LibC::GUID.new(0x8c47866b_u32, 0x7583_u16, 0x450d_u16, StaticArray[0xf0_u8, 0xf0_u8, 0x6b_u8, 0xad_u8, 0xa8_u8, 0x95_u8, 0xaf_u8, 0x4b_u8])
@@ -78,13 +78,11 @@ module Win32cr::Graphics::DXCore
   end
   @[Flags]
   enum DXCoreRuntimeFilterFlags : UInt32
-    None = 0_u32
     D3D11 = 1_u32
     D3D12 = 2_u32
   end
   @[Flags]
   enum DXCoreHardwareTypeFilterFlags : UInt32
-    None = 0_u32
     GPU = 1_u32
     ComputeAccelerator = 2_u32
     NPU = 4_u32
@@ -233,26 +231,30 @@ module Win32cr::Graphics::DXCore
   end
 
   @[Extern]
-
-  record IDXCoreAdapterVtable,
-    query_interface : Proc(IDXCoreAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXCoreAdapter*, UInt32),
-    release : Proc(IDXCoreAdapter*, UInt32),
-    is_valid : Proc(IDXCoreAdapter*, Bool),
-    is_attribute_supported : Proc(IDXCoreAdapter*, LibC::GUID*, Bool),
-    is_property_supported : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, Bool),
-    get_property : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    get_property_size : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    is_query_state_supported : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterState, Bool),
-    query_state : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterState, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    is_set_state_supported : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterState, Bool),
-    set_state : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterState, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    get_factory : Proc(IDXCoreAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXCoreAdapterVtable
+    getter query_interface : Proc(IDXCoreAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXCoreAdapter*, UInt32)
+    getter release : Proc(IDXCoreAdapter*, UInt32)
+    getter is_valid : Proc(IDXCoreAdapter*, Bool)
+    getter is_attribute_supported : Proc(IDXCoreAdapter*, LibC::GUID*, Bool)
+    getter is_property_supported : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, Bool)
+    getter get_property : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter get_property_size : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter is_query_state_supported : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterState, Bool)
+    getter query_state : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterState, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter is_set_state_supported : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterState, Bool)
+    getter set_state : Proc(IDXCoreAdapter*, Win32cr::Graphics::DXCore::DXCoreAdapterState, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter get_factory : Proc(IDXCoreAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_valid, @is_attribute_supported, @is_property_supported, @get_property, @get_property_size, @is_query_state_supported, @query_state, @is_set_state_supported, @set_state, @get_factory)
+    end
+  end
 
   @[Extern]
-  record IDXCoreAdapter, lpVtbl : IDXCoreAdapterVtable* do
+  struct IDXCoreAdapter
     GUID = LibC::GUID.new(0xf0db4c7f_u32, 0xfe5a_u16, 0x42a2_u16, StaticArray[0xbd_u8, 0x62_u8, 0xf2_u8, 0xa6_u8, 0xcf_u8, 0x6f_u8, 0xc8_u8, 0x3e_u8])
+    getter lpVtbl : IDXCoreAdapterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXCoreAdapter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -296,27 +298,31 @@ module Win32cr::Graphics::DXCore
   end
 
   @[Extern]
-
-  record IDXCoreAdapter1Vtable,
-    query_interface : Proc(IDXCoreAdapter1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXCoreAdapter1*, UInt32),
-    release : Proc(IDXCoreAdapter1*, UInt32),
-    is_valid : Proc(IDXCoreAdapter1*, Bool),
-    is_attribute_supported : Proc(IDXCoreAdapter1*, LibC::GUID*, Bool),
-    is_property_supported : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, Bool),
-    get_property : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    get_property_size : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    is_query_state_supported : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterState, Bool),
-    query_state : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterState, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    is_set_state_supported : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterState, Bool),
-    set_state : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterState, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    get_factory : Proc(IDXCoreAdapter1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_with_input : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDXCoreAdapter1Vtable
+    getter query_interface : Proc(IDXCoreAdapter1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXCoreAdapter1*, UInt32)
+    getter release : Proc(IDXCoreAdapter1*, UInt32)
+    getter is_valid : Proc(IDXCoreAdapter1*, Bool)
+    getter is_attribute_supported : Proc(IDXCoreAdapter1*, LibC::GUID*, Bool)
+    getter is_property_supported : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, Bool)
+    getter get_property : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter get_property_size : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter is_query_state_supported : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterState, Bool)
+    getter query_state : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterState, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter is_set_state_supported : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterState, Bool)
+    getter set_state : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterState, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter get_factory : Proc(IDXCoreAdapter1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_with_input : Proc(IDXCoreAdapter1*, Win32cr::Graphics::DXCore::DXCoreAdapterProperty, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_valid, @is_attribute_supported, @is_property_supported, @get_property, @get_property_size, @is_query_state_supported, @query_state, @is_set_state_supported, @set_state, @get_factory, @get_property_with_input)
+    end
+  end
 
   @[Extern]
-  record IDXCoreAdapter1, lpVtbl : IDXCoreAdapter1Vtable* do
+  struct IDXCoreAdapter1
     GUID = LibC::GUID.new(0xa0783366_u32, 0xcfa3_u16, 0x43be_u16, StaticArray[0x9d_u8, 0x79_u8, 0x55_u8, 0xb2_u8, 0xda_u8, 0x97_u8, 0xc6_u8, 0x3c_u8])
+    getter lpVtbl : IDXCoreAdapter1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXCoreAdapter1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -363,22 +369,26 @@ module Win32cr::Graphics::DXCore
   end
 
   @[Extern]
-
-  record IDXCoreAdapterListVtable,
-    query_interface : Proc(IDXCoreAdapterList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXCoreAdapterList*, UInt32),
-    release : Proc(IDXCoreAdapterList*, UInt32),
-    get_adapter : Proc(IDXCoreAdapterList*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter_count : Proc(IDXCoreAdapterList*, UInt32),
-    is_stale : Proc(IDXCoreAdapterList*, Bool),
-    get_factory : Proc(IDXCoreAdapterList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    sort : Proc(IDXCoreAdapterList*, UInt32, Win32cr::Graphics::DXCore::DXCoreAdapterPreference*, Win32cr::Foundation::HRESULT),
-    is_adapter_preference_supported : Proc(IDXCoreAdapterList*, Win32cr::Graphics::DXCore::DXCoreAdapterPreference, Bool)
-
+  struct IDXCoreAdapterListVtable
+    getter query_interface : Proc(IDXCoreAdapterList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXCoreAdapterList*, UInt32)
+    getter release : Proc(IDXCoreAdapterList*, UInt32)
+    getter get_adapter : Proc(IDXCoreAdapterList*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter_count : Proc(IDXCoreAdapterList*, UInt32)
+    getter is_stale : Proc(IDXCoreAdapterList*, Bool)
+    getter get_factory : Proc(IDXCoreAdapterList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter sort : Proc(IDXCoreAdapterList*, UInt32, Win32cr::Graphics::DXCore::DXCoreAdapterPreference*, Win32cr::Foundation::HRESULT)
+    getter is_adapter_preference_supported : Proc(IDXCoreAdapterList*, Win32cr::Graphics::DXCore::DXCoreAdapterPreference, Bool)
+    def initialize(@query_interface, @add_ref, @release, @get_adapter, @get_adapter_count, @is_stale, @get_factory, @sort, @is_adapter_preference_supported)
+    end
+  end
 
   @[Extern]
-  record IDXCoreAdapterList, lpVtbl : IDXCoreAdapterListVtable* do
+  struct IDXCoreAdapterList
     GUID = LibC::GUID.new(0x526c7776_u32, 0x40e9_u16, 0x459b_u16, StaticArray[0xb7_u8, 0x11_u8, 0xf3_u8, 0x2a_u8, 0xd7_u8, 0x6d_u8, 0xfc_u8, 0x28_u8])
+    getter lpVtbl : IDXCoreAdapterListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXCoreAdapterList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -410,21 +420,25 @@ module Win32cr::Graphics::DXCore
   end
 
   @[Extern]
-
-  record IDXCoreAdapterFactoryVtable,
-    query_interface : Proc(IDXCoreAdapterFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXCoreAdapterFactory*, UInt32),
-    release : Proc(IDXCoreAdapterFactory*, UInt32),
-    create_adapter_list : Proc(IDXCoreAdapterFactory*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter_by_luid : Proc(IDXCoreAdapterFactory*, Win32cr::Foundation::LUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    is_notification_type_supported : Proc(IDXCoreAdapterFactory*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Bool),
-    register_event_notification : Proc(IDXCoreAdapterFactory*, Void*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Win32cr::Graphics::DXCore::PFN_DXCORE_NOTIFICATION_CALLBACK, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_event_notification : Proc(IDXCoreAdapterFactory*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDXCoreAdapterFactoryVtable
+    getter query_interface : Proc(IDXCoreAdapterFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXCoreAdapterFactory*, UInt32)
+    getter release : Proc(IDXCoreAdapterFactory*, UInt32)
+    getter create_adapter_list : Proc(IDXCoreAdapterFactory*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter_by_luid : Proc(IDXCoreAdapterFactory*, Win32cr::Foundation::LUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_notification_type_supported : Proc(IDXCoreAdapterFactory*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Bool)
+    getter register_event_notification : Proc(IDXCoreAdapterFactory*, Void*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Win32cr::Graphics::DXCore::PFN_DXCORE_NOTIFICATION_CALLBACK, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_event_notification : Proc(IDXCoreAdapterFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_adapter_list, @get_adapter_by_luid, @is_notification_type_supported, @register_event_notification, @unregister_event_notification)
+    end
+  end
 
   @[Extern]
-  record IDXCoreAdapterFactory, lpVtbl : IDXCoreAdapterFactoryVtable* do
+  struct IDXCoreAdapterFactory
     GUID = LibC::GUID.new(0x78ee5945_u32, 0xc36e_u16, 0x4b13_u16, StaticArray[0xa6_u8, 0x69_u8, 0x0_u8, 0x5d_u8, 0xd1_u8, 0x1c_u8, 0xf_u8, 0x6_u8])
+    getter lpVtbl : IDXCoreAdapterFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXCoreAdapterFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -453,22 +467,26 @@ module Win32cr::Graphics::DXCore
   end
 
   @[Extern]
-
-  record IDXCoreAdapterFactory1Vtable,
-    query_interface : Proc(IDXCoreAdapterFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXCoreAdapterFactory1*, UInt32),
-    release : Proc(IDXCoreAdapterFactory1*, UInt32),
-    create_adapter_list : Proc(IDXCoreAdapterFactory1*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter_by_luid : Proc(IDXCoreAdapterFactory1*, Win32cr::Foundation::LUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    is_notification_type_supported : Proc(IDXCoreAdapterFactory1*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Bool),
-    register_event_notification : Proc(IDXCoreAdapterFactory1*, Void*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Win32cr::Graphics::DXCore::PFN_DXCORE_NOTIFICATION_CALLBACK, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_event_notification : Proc(IDXCoreAdapterFactory1*, UInt32, Win32cr::Foundation::HRESULT),
-    create_adapter_list_by_workload : Proc(IDXCoreAdapterFactory1*, Win32cr::Graphics::DXCore::DXCoreWorkload, Win32cr::Graphics::DXCore::DXCoreRuntimeFilterFlags, Win32cr::Graphics::DXCore::DXCoreHardwareTypeFilterFlags, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXCoreAdapterFactory1Vtable
+    getter query_interface : Proc(IDXCoreAdapterFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXCoreAdapterFactory1*, UInt32)
+    getter release : Proc(IDXCoreAdapterFactory1*, UInt32)
+    getter create_adapter_list : Proc(IDXCoreAdapterFactory1*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter_by_luid : Proc(IDXCoreAdapterFactory1*, Win32cr::Foundation::LUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_notification_type_supported : Proc(IDXCoreAdapterFactory1*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Bool)
+    getter register_event_notification : Proc(IDXCoreAdapterFactory1*, Void*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Win32cr::Graphics::DXCore::PFN_DXCORE_NOTIFICATION_CALLBACK, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_event_notification : Proc(IDXCoreAdapterFactory1*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_adapter_list_by_workload : Proc(IDXCoreAdapterFactory1*, Win32cr::Graphics::DXCore::DXCoreWorkload, Win32cr::Graphics::DXCore::DXCoreRuntimeFilterFlags, Win32cr::Graphics::DXCore::DXCoreHardwareTypeFilterFlags, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_adapter_list, @get_adapter_by_luid, @is_notification_type_supported, @register_event_notification, @unregister_event_notification, @create_adapter_list_by_workload)
+    end
+  end
 
   @[Extern]
-  record IDXCoreAdapterFactory1, lpVtbl : IDXCoreAdapterFactory1Vtable* do
+  struct IDXCoreAdapterFactory1
     GUID = LibC::GUID.new(0xd5682e19_u32, 0x6d21_u16, 0x401c_u16, StaticArray[0x82_u8, 0x7a_u8, 0x9a_u8, 0x51_u8, 0xa4_u8, 0xea_u8, 0x35_u8, 0xd7_u8])
+    getter lpVtbl : IDXCoreAdapterFactory1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXCoreAdapterFactory1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

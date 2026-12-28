@@ -4,9 +4,9 @@ require "./../libc_bridge.cr"
 
 module Win32cr::System::IO
   extend self
-  alias LPOVERLAPPED_COMPLETION_ROUTINE = Proc(UInt32, UInt32, Win32cr::System::IO::OVERLAPPED*, Void)
+  alias LPOVERLAPPED_COMPLETION_ROUTINE = Proc(UInt32, UInt32, Win32cr::System::IO::OVERLAPPED*, Nil)
 
-  alias PIO_APC_ROUTINE = Proc(Void*, Win32cr::System::IO::IO_STATUS_BLOCK*, UInt32, Void)
+  alias PIO_APC_ROUTINE = Proc(Void*, Win32cr::System::IO::IO_STATUS_BLOCK*, UInt32, Nil)
 
 
 

@@ -268,7 +268,7 @@ module Win32cr::Storage::IndexServer
     end
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DBID
     property uGuid : Uguid_e__union_
@@ -331,21 +331,25 @@ module Win32cr::Storage::IndexServer
   {% end %}
 
   @[Extern]
-
-  record IFilterVtable,
-    query_interface : Proc(IFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFilter*, UInt32),
-    release : Proc(IFilter*, UInt32),
-    init : Proc(IFilter*, UInt32, UInt32, Win32cr::Storage::IndexServer::FULLPROPSPEC*, UInt32*, Int32),
-    get_chunk : Proc(IFilter*, Win32cr::Storage::IndexServer::STAT_CHUNK*, Int32),
-    get_text : Proc(IFilter*, UInt32*, Win32cr::Foundation::PWSTR, Int32),
-    get_value : Proc(IFilter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT**, Int32),
-    bind_region : Proc(IFilter*, Win32cr::Storage::IndexServer::FILTERREGION, LibC::GUID*, Void**, Int32)
-
+  struct IFilterVtable
+    getter query_interface : Proc(IFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFilter*, UInt32)
+    getter release : Proc(IFilter*, UInt32)
+    getter init : Proc(IFilter*, UInt32, UInt32, Win32cr::Storage::IndexServer::FULLPROPSPEC*, UInt32*, Int32)
+    getter get_chunk : Proc(IFilter*, Win32cr::Storage::IndexServer::STAT_CHUNK*, Int32)
+    getter get_text : Proc(IFilter*, UInt32*, Win32cr::Foundation::PWSTR, Int32)
+    getter get_value : Proc(IFilter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT**, Int32)
+    getter bind_region : Proc(IFilter*, Win32cr::Storage::IndexServer::FILTERREGION, LibC::GUID*, Void**, Int32)
+    def initialize(@query_interface, @add_ref, @release, @init, @get_chunk, @get_text, @get_value, @bind_region)
+    end
+  end
 
   @[Extern]
-  record IFilter, lpVtbl : IFilterVtable* do
+  struct IFilter
     GUID = LibC::GUID.new(0x89bcb740_u32, 0x6119_u16, 0x101a_u16, StaticArray[0xbc_u8, 0xb7_u8, 0x0_u8, 0xdd_u8, 0x1_u8, 0x6_u8, 0x55_u8, 0xaf_u8])
+    getter lpVtbl : IFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -374,23 +378,27 @@ module Win32cr::Storage::IndexServer
   end
 
   @[Extern]
-
-  record IPixelFilterVtable,
-    query_interface : Proc(IPixelFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPixelFilter*, UInt32),
-    release : Proc(IPixelFilter*, UInt32),
-    init : Proc(IPixelFilter*, UInt32, UInt32, Win32cr::Storage::IndexServer::FULLPROPSPEC*, UInt32*, Int32),
-    get_chunk : Proc(IPixelFilter*, Win32cr::Storage::IndexServer::STAT_CHUNK*, Int32),
-    get_text : Proc(IPixelFilter*, UInt32*, Win32cr::Foundation::PWSTR, Int32),
-    get_value : Proc(IPixelFilter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT**, Int32),
-    bind_region : Proc(IPixelFilter*, Win32cr::Storage::IndexServer::FILTERREGION, LibC::GUID*, Void**, Int32),
-    get_image_info : Proc(IPixelFilter*, Win32cr::Storage::IndexServer::IMAGE_INFO*, Win32cr::Foundation::HRESULT),
-    get_pixels_for_image : Proc(IPixelFilter*, Float32, Win32cr::Foundation::RECT*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IPixelFilterVtable
+    getter query_interface : Proc(IPixelFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPixelFilter*, UInt32)
+    getter release : Proc(IPixelFilter*, UInt32)
+    getter init : Proc(IPixelFilter*, UInt32, UInt32, Win32cr::Storage::IndexServer::FULLPROPSPEC*, UInt32*, Int32)
+    getter get_chunk : Proc(IPixelFilter*, Win32cr::Storage::IndexServer::STAT_CHUNK*, Int32)
+    getter get_text : Proc(IPixelFilter*, UInt32*, Win32cr::Foundation::PWSTR, Int32)
+    getter get_value : Proc(IPixelFilter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT**, Int32)
+    getter bind_region : Proc(IPixelFilter*, Win32cr::Storage::IndexServer::FILTERREGION, LibC::GUID*, Void**, Int32)
+    getter get_image_info : Proc(IPixelFilter*, Win32cr::Storage::IndexServer::IMAGE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_pixels_for_image : Proc(IPixelFilter*, Float32, Win32cr::Foundation::RECT*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init, @get_chunk, @get_text, @get_value, @bind_region, @get_image_info, @get_pixels_for_image)
+    end
+  end
 
   @[Extern]
-  record IPixelFilter, lpVtbl : IPixelFilterVtable* do
+  struct IPixelFilter
     GUID = LibC::GUID.new(0x3d7df9a7_u32, 0x8da6_u16, 0x4fbf_u16, StaticArray[0xa4_u8, 0x5b_u8, 0x75_u8, 0x92_u8, 0xf0_u8, 0x6d_u8, 0x93_u8, 0xa9_u8])
+    getter lpVtbl : IPixelFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPixelFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -425,18 +433,22 @@ module Win32cr::Storage::IndexServer
   end
 
   @[Extern]
-
-  record IPhraseSinkVtable,
-    query_interface : Proc(IPhraseSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPhraseSink*, UInt32),
-    release : Proc(IPhraseSink*, UInt32),
-    put_small_phrase : Proc(IPhraseSink*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    put_phrase : Proc(IPhraseSink*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IPhraseSinkVtable
+    getter query_interface : Proc(IPhraseSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPhraseSink*, UInt32)
+    getter release : Proc(IPhraseSink*, UInt32)
+    getter put_small_phrase : Proc(IPhraseSink*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter put_phrase : Proc(IPhraseSink*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_small_phrase, @put_phrase)
+    end
+  end
 
   @[Extern]
-  record IPhraseSink, lpVtbl : IPhraseSinkVtable* do
+  struct IPhraseSink
     GUID = LibC::GUID.new(0xcc906ff0_u32, 0xc058_u16, 0x101a_u16, StaticArray[0xb5_u8, 0x54_u8, 0x8_u8, 0x0_u8, 0x2b_u8, 0x33_u8, 0xb0_u8, 0xe6_u8])
+    getter lpVtbl : IPhraseSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPhraseSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

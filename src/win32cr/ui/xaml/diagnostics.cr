@@ -140,17 +140,21 @@ module Win32cr::UI::Xaml::Diagnostics
   end
 
   @[Extern]
-
-  record IVisualTreeServiceCallbackVtable,
-    query_interface : Proc(IVisualTreeServiceCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVisualTreeServiceCallback*, UInt32),
-    release : Proc(IVisualTreeServiceCallback*, UInt32),
-    on_visual_tree_change : Proc(IVisualTreeServiceCallback*, Win32cr::UI::Xaml::Diagnostics::ParentChildRelation, Win32cr::UI::Xaml::Diagnostics::VisualElement, Win32cr::UI::Xaml::Diagnostics::VisualMutationType, Win32cr::Foundation::HRESULT)
-
+  struct IVisualTreeServiceCallbackVtable
+    getter query_interface : Proc(IVisualTreeServiceCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVisualTreeServiceCallback*, UInt32)
+    getter release : Proc(IVisualTreeServiceCallback*, UInt32)
+    getter on_visual_tree_change : Proc(IVisualTreeServiceCallback*, Win32cr::UI::Xaml::Diagnostics::ParentChildRelation, Win32cr::UI::Xaml::Diagnostics::VisualElement, Win32cr::UI::Xaml::Diagnostics::VisualMutationType, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_visual_tree_change)
+    end
+  end
 
   @[Extern]
-  record IVisualTreeServiceCallback, lpVtbl : IVisualTreeServiceCallbackVtable* do
+  struct IVisualTreeServiceCallback
     GUID = LibC::GUID.new(0xaa7a8931_u32, 0x80e4_u16, 0x4fec_u16, StaticArray[0x8f_u8, 0x3b_u8, 0x55_u8, 0x3f_u8, 0x87_u8, 0xb4_u8, 0x96_u8, 0x6e_u8])
+    getter lpVtbl : IVisualTreeServiceCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVisualTreeServiceCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -167,18 +171,22 @@ module Win32cr::UI::Xaml::Diagnostics
   end
 
   @[Extern]
-
-  record IVisualTreeServiceCallback2Vtable,
-    query_interface : Proc(IVisualTreeServiceCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVisualTreeServiceCallback2*, UInt32),
-    release : Proc(IVisualTreeServiceCallback2*, UInt32),
-    on_visual_tree_change : Proc(IVisualTreeServiceCallback2*, Win32cr::UI::Xaml::Diagnostics::ParentChildRelation, Win32cr::UI::Xaml::Diagnostics::VisualElement, Win32cr::UI::Xaml::Diagnostics::VisualMutationType, Win32cr::Foundation::HRESULT),
-    on_element_state_changed : Proc(IVisualTreeServiceCallback2*, UInt64, Win32cr::UI::Xaml::Diagnostics::VisualElementState, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IVisualTreeServiceCallback2Vtable
+    getter query_interface : Proc(IVisualTreeServiceCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVisualTreeServiceCallback2*, UInt32)
+    getter release : Proc(IVisualTreeServiceCallback2*, UInt32)
+    getter on_visual_tree_change : Proc(IVisualTreeServiceCallback2*, Win32cr::UI::Xaml::Diagnostics::ParentChildRelation, Win32cr::UI::Xaml::Diagnostics::VisualElement, Win32cr::UI::Xaml::Diagnostics::VisualMutationType, Win32cr::Foundation::HRESULT)
+    getter on_element_state_changed : Proc(IVisualTreeServiceCallback2*, UInt64, Win32cr::UI::Xaml::Diagnostics::VisualElementState, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_visual_tree_change, @on_element_state_changed)
+    end
+  end
 
   @[Extern]
-  record IVisualTreeServiceCallback2, lpVtbl : IVisualTreeServiceCallback2Vtable* do
+  struct IVisualTreeServiceCallback2
     GUID = LibC::GUID.new(0xbad9eb88_u32, 0xae77_u16, 0x4397_u16, StaticArray[0xb9_u8, 0x48_u8, 0x5f_u8, 0xa2_u8, 0xdb_u8, 0xa_u8, 0x19_u8, 0xea_u8])
+    getter lpVtbl : IVisualTreeServiceCallback2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVisualTreeServiceCallback2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -198,28 +206,32 @@ module Win32cr::UI::Xaml::Diagnostics
   end
 
   @[Extern]
-
-  record IVisualTreeServiceVtable,
-    query_interface : Proc(IVisualTreeService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVisualTreeService*, UInt32),
-    release : Proc(IVisualTreeService*, UInt32),
-    advise_visual_tree_change : Proc(IVisualTreeService*, Void*, Win32cr::Foundation::HRESULT),
-    unadvise_visual_tree_change : Proc(IVisualTreeService*, Void*, Win32cr::Foundation::HRESULT),
-    get_enums : Proc(IVisualTreeService*, UInt32*, Win32cr::UI::Xaml::Diagnostics::EnumType**, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(IVisualTreeService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt64*, Win32cr::Foundation::HRESULT),
-    get_property_values_chain : Proc(IVisualTreeService*, UInt64, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainSource**, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainValue**, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IVisualTreeService*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    clear_property : Proc(IVisualTreeService*, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    get_collection_count : Proc(IVisualTreeService*, UInt64, UInt32*, Win32cr::Foundation::HRESULT),
-    get_collection_elements : Proc(IVisualTreeService*, UInt64, UInt32, UInt32*, Win32cr::UI::Xaml::Diagnostics::CollectionElementValue**, Win32cr::Foundation::HRESULT),
-    add_child : Proc(IVisualTreeService*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    remove_child : Proc(IVisualTreeService*, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    clear_children : Proc(IVisualTreeService*, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IVisualTreeServiceVtable
+    getter query_interface : Proc(IVisualTreeService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVisualTreeService*, UInt32)
+    getter release : Proc(IVisualTreeService*, UInt32)
+    getter advise_visual_tree_change : Proc(IVisualTreeService*, Void*, Win32cr::Foundation::HRESULT)
+    getter unadvise_visual_tree_change : Proc(IVisualTreeService*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_enums : Proc(IVisualTreeService*, UInt32*, Win32cr::UI::Xaml::Diagnostics::EnumType**, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(IVisualTreeService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_property_values_chain : Proc(IVisualTreeService*, UInt64, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainSource**, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainValue**, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IVisualTreeService*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_property : Proc(IVisualTreeService*, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_collection_count : Proc(IVisualTreeService*, UInt64, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_collection_elements : Proc(IVisualTreeService*, UInt64, UInt32, UInt32*, Win32cr::UI::Xaml::Diagnostics::CollectionElementValue**, Win32cr::Foundation::HRESULT)
+    getter add_child : Proc(IVisualTreeService*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_child : Proc(IVisualTreeService*, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_children : Proc(IVisualTreeService*, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_visual_tree_change, @unadvise_visual_tree_change, @get_enums, @create_instance, @get_property_values_chain, @set_property, @clear_property, @get_collection_count, @get_collection_elements, @add_child, @remove_child, @clear_children)
+    end
+  end
 
   @[Extern]
-  record IVisualTreeService, lpVtbl : IVisualTreeServiceVtable* do
+  struct IVisualTreeService
     GUID = LibC::GUID.new(0xa593b11a_u32, 0xd17f_u16, 0x48bb_u16, StaticArray[0x8f_u8, 0x66_u8, 0x83_u8, 0x91_u8, 0x7_u8, 0x31_u8, 0xc8_u8, 0xa5_u8])
+    getter lpVtbl : IVisualTreeServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVisualTreeService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -269,24 +281,28 @@ module Win32cr::UI::Xaml::Diagnostics
   end
 
   @[Extern]
-
-  record IXamlDiagnosticsVtable,
-    query_interface : Proc(IXamlDiagnostics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXamlDiagnostics*, UInt32),
-    release : Proc(IXamlDiagnostics*, UInt32),
-    get_dispatcher : Proc(IXamlDiagnostics*, Void**, Win32cr::Foundation::HRESULT),
-    get_ui_layer : Proc(IXamlDiagnostics*, Void**, Win32cr::Foundation::HRESULT),
-    get_application : Proc(IXamlDiagnostics*, Void**, Win32cr::Foundation::HRESULT),
-    get_i_inspectable_from_handle : Proc(IXamlDiagnostics*, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    get_handle_from_i_inspectable : Proc(IXamlDiagnostics*, Void*, UInt64*, Win32cr::Foundation::HRESULT),
-    hit_test : Proc(IXamlDiagnostics*, Win32cr::Foundation::RECT, UInt32*, UInt64**, Win32cr::Foundation::HRESULT),
-    register_instance : Proc(IXamlDiagnostics*, Void*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_initialization_data : Proc(IXamlDiagnostics*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IXamlDiagnosticsVtable
+    getter query_interface : Proc(IXamlDiagnostics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXamlDiagnostics*, UInt32)
+    getter release : Proc(IXamlDiagnostics*, UInt32)
+    getter get_dispatcher : Proc(IXamlDiagnostics*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ui_layer : Proc(IXamlDiagnostics*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_application : Proc(IXamlDiagnostics*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_inspectable_from_handle : Proc(IXamlDiagnostics*, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_i_inspectable : Proc(IXamlDiagnostics*, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter hit_test : Proc(IXamlDiagnostics*, Win32cr::Foundation::RECT, UInt32*, UInt64**, Win32cr::Foundation::HRESULT)
+    getter register_instance : Proc(IXamlDiagnostics*, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_initialization_data : Proc(IXamlDiagnostics*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dispatcher, @get_ui_layer, @get_application, @get_i_inspectable_from_handle, @get_handle_from_i_inspectable, @hit_test, @register_instance, @get_initialization_data)
+    end
+  end
 
   @[Extern]
-  record IXamlDiagnostics, lpVtbl : IXamlDiagnosticsVtable* do
+  struct IXamlDiagnostics
     GUID = LibC::GUID.new(0x18c9e2b6_u32, 0x3f43_u16, 0x4116_u16, StaticArray[0x9f_u8, 0x2b_u8, 0xff_u8, 0x93_u8, 0x5d_u8, 0x77_u8, 0x70_u8, 0xd2_u8])
+    getter lpVtbl : IXamlDiagnosticsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXamlDiagnostics*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -324,20 +340,24 @@ module Win32cr::UI::Xaml::Diagnostics
   end
 
   @[Extern]
-
-  record IBitmapDataVtable,
-    query_interface : Proc(IBitmapData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBitmapData*, UInt32),
-    release : Proc(IBitmapData*, UInt32),
-    copy_bytes_to : Proc(IBitmapData*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_stride : Proc(IBitmapData*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_bitmap_description : Proc(IBitmapData*, Win32cr::UI::Xaml::Diagnostics::BitmapDescription*, Win32cr::Foundation::HRESULT),
-    get_source_bitmap_description : Proc(IBitmapData*, Win32cr::UI::Xaml::Diagnostics::BitmapDescription*, Win32cr::Foundation::HRESULT)
-
+  struct IBitmapDataVtable
+    getter query_interface : Proc(IBitmapData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBitmapData*, UInt32)
+    getter release : Proc(IBitmapData*, UInt32)
+    getter copy_bytes_to : Proc(IBitmapData*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_stride : Proc(IBitmapData*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_bitmap_description : Proc(IBitmapData*, Win32cr::UI::Xaml::Diagnostics::BitmapDescription*, Win32cr::Foundation::HRESULT)
+    getter get_source_bitmap_description : Proc(IBitmapData*, Win32cr::UI::Xaml::Diagnostics::BitmapDescription*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @copy_bytes_to, @get_stride, @get_bitmap_description, @get_source_bitmap_description)
+    end
+  end
 
   @[Extern]
-  record IBitmapData, lpVtbl : IBitmapDataVtable* do
+  struct IBitmapData
     GUID = LibC::GUID.new(0xd1a34ef2_u32, 0xcad8_u16, 0x4635_u16, StaticArray[0xa3_u8, 0xd2_u8, 0xfc_u8, 0xda_u8, 0x8d_u8, 0x3f_u8, 0x3c_u8, 0xaf_u8])
+    getter lpVtbl : IBitmapDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBitmapData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -363,32 +383,36 @@ module Win32cr::UI::Xaml::Diagnostics
   end
 
   @[Extern]
-
-  record IVisualTreeService2Vtable,
-    query_interface : Proc(IVisualTreeService2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVisualTreeService2*, UInt32),
-    release : Proc(IVisualTreeService2*, UInt32),
-    advise_visual_tree_change : Proc(IVisualTreeService2*, Void*, Win32cr::Foundation::HRESULT),
-    unadvise_visual_tree_change : Proc(IVisualTreeService2*, Void*, Win32cr::Foundation::HRESULT),
-    get_enums : Proc(IVisualTreeService2*, UInt32*, Win32cr::UI::Xaml::Diagnostics::EnumType**, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(IVisualTreeService2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt64*, Win32cr::Foundation::HRESULT),
-    get_property_values_chain : Proc(IVisualTreeService2*, UInt64, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainSource**, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainValue**, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IVisualTreeService2*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    clear_property : Proc(IVisualTreeService2*, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    get_collection_count : Proc(IVisualTreeService2*, UInt64, UInt32*, Win32cr::Foundation::HRESULT),
-    get_collection_elements : Proc(IVisualTreeService2*, UInt64, UInt32, UInt32*, Win32cr::UI::Xaml::Diagnostics::CollectionElementValue**, Win32cr::Foundation::HRESULT),
-    add_child : Proc(IVisualTreeService2*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    remove_child : Proc(IVisualTreeService2*, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    clear_children : Proc(IVisualTreeService2*, UInt64, Win32cr::Foundation::HRESULT),
-    get_property_index : Proc(IVisualTreeService2*, UInt64, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IVisualTreeService2*, UInt64, UInt32, UInt64*, Win32cr::Foundation::HRESULT),
-    replace_resource : Proc(IVisualTreeService2*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    render_target_bitmap : Proc(IVisualTreeService2*, UInt64, Win32cr::UI::Xaml::Diagnostics::RenderTargetBitmapOptions, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVisualTreeService2Vtable
+    getter query_interface : Proc(IVisualTreeService2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVisualTreeService2*, UInt32)
+    getter release : Proc(IVisualTreeService2*, UInt32)
+    getter advise_visual_tree_change : Proc(IVisualTreeService2*, Void*, Win32cr::Foundation::HRESULT)
+    getter unadvise_visual_tree_change : Proc(IVisualTreeService2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_enums : Proc(IVisualTreeService2*, UInt32*, Win32cr::UI::Xaml::Diagnostics::EnumType**, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(IVisualTreeService2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_property_values_chain : Proc(IVisualTreeService2*, UInt64, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainSource**, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainValue**, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IVisualTreeService2*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_property : Proc(IVisualTreeService2*, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_collection_count : Proc(IVisualTreeService2*, UInt64, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_collection_elements : Proc(IVisualTreeService2*, UInt64, UInt32, UInt32*, Win32cr::UI::Xaml::Diagnostics::CollectionElementValue**, Win32cr::Foundation::HRESULT)
+    getter add_child : Proc(IVisualTreeService2*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_child : Proc(IVisualTreeService2*, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_children : Proc(IVisualTreeService2*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_property_index : Proc(IVisualTreeService2*, UInt64, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IVisualTreeService2*, UInt64, UInt32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter replace_resource : Proc(IVisualTreeService2*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter render_target_bitmap : Proc(IVisualTreeService2*, UInt64, Win32cr::UI::Xaml::Diagnostics::RenderTargetBitmapOptions, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_visual_tree_change, @unadvise_visual_tree_change, @get_enums, @create_instance, @get_property_values_chain, @set_property, @clear_property, @get_collection_count, @get_collection_elements, @add_child, @remove_child, @clear_children, @get_property_index, @get_property, @replace_resource, @render_target_bitmap)
+    end
+  end
 
   @[Extern]
-  record IVisualTreeService2, lpVtbl : IVisualTreeService2Vtable* do
+  struct IVisualTreeService2
     GUID = LibC::GUID.new(0x130f5136_u32, 0xec43_u16, 0x4f61_u16, StaticArray[0x89_u8, 0xc7_u8, 0x98_u8, 0x1_u8, 0xa3_u8, 0x6d_u8, 0x2e_u8, 0x95_u8])
+    getter lpVtbl : IVisualTreeService2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVisualTreeService2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -450,36 +474,40 @@ module Win32cr::UI::Xaml::Diagnostics
   end
 
   @[Extern]
-
-  record IVisualTreeService3Vtable,
-    query_interface : Proc(IVisualTreeService3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVisualTreeService3*, UInt32),
-    release : Proc(IVisualTreeService3*, UInt32),
-    advise_visual_tree_change : Proc(IVisualTreeService3*, Void*, Win32cr::Foundation::HRESULT),
-    unadvise_visual_tree_change : Proc(IVisualTreeService3*, Void*, Win32cr::Foundation::HRESULT),
-    get_enums : Proc(IVisualTreeService3*, UInt32*, Win32cr::UI::Xaml::Diagnostics::EnumType**, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(IVisualTreeService3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt64*, Win32cr::Foundation::HRESULT),
-    get_property_values_chain : Proc(IVisualTreeService3*, UInt64, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainSource**, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainValue**, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IVisualTreeService3*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    clear_property : Proc(IVisualTreeService3*, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    get_collection_count : Proc(IVisualTreeService3*, UInt64, UInt32*, Win32cr::Foundation::HRESULT),
-    get_collection_elements : Proc(IVisualTreeService3*, UInt64, UInt32, UInt32*, Win32cr::UI::Xaml::Diagnostics::CollectionElementValue**, Win32cr::Foundation::HRESULT),
-    add_child : Proc(IVisualTreeService3*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    remove_child : Proc(IVisualTreeService3*, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    clear_children : Proc(IVisualTreeService3*, UInt64, Win32cr::Foundation::HRESULT),
-    get_property_index : Proc(IVisualTreeService3*, UInt64, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IVisualTreeService3*, UInt64, UInt32, UInt64*, Win32cr::Foundation::HRESULT),
-    replace_resource : Proc(IVisualTreeService3*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    render_target_bitmap : Proc(IVisualTreeService3*, UInt64, Win32cr::UI::Xaml::Diagnostics::RenderTargetBitmapOptions, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    resolve_resource : Proc(IVisualTreeService3*, UInt64, Win32cr::Foundation::PWSTR, Win32cr::UI::Xaml::Diagnostics::ResourceType, UInt32, Win32cr::Foundation::HRESULT),
-    get_dictionary_item : Proc(IVisualTreeService3*, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT),
-    add_dictionary_item : Proc(IVisualTreeService3*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    remove_dictionary_item : Proc(IVisualTreeService3*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IVisualTreeService3Vtable
+    getter query_interface : Proc(IVisualTreeService3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVisualTreeService3*, UInt32)
+    getter release : Proc(IVisualTreeService3*, UInt32)
+    getter advise_visual_tree_change : Proc(IVisualTreeService3*, Void*, Win32cr::Foundation::HRESULT)
+    getter unadvise_visual_tree_change : Proc(IVisualTreeService3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_enums : Proc(IVisualTreeService3*, UInt32*, Win32cr::UI::Xaml::Diagnostics::EnumType**, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(IVisualTreeService3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_property_values_chain : Proc(IVisualTreeService3*, UInt64, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainSource**, UInt32*, Win32cr::UI::Xaml::Diagnostics::PropertyChainValue**, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IVisualTreeService3*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_property : Proc(IVisualTreeService3*, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_collection_count : Proc(IVisualTreeService3*, UInt64, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_collection_elements : Proc(IVisualTreeService3*, UInt64, UInt32, UInt32*, Win32cr::UI::Xaml::Diagnostics::CollectionElementValue**, Win32cr::Foundation::HRESULT)
+    getter add_child : Proc(IVisualTreeService3*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_child : Proc(IVisualTreeService3*, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_children : Proc(IVisualTreeService3*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_property_index : Proc(IVisualTreeService3*, UInt64, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IVisualTreeService3*, UInt64, UInt32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter replace_resource : Proc(IVisualTreeService3*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter render_target_bitmap : Proc(IVisualTreeService3*, UInt64, Win32cr::UI::Xaml::Diagnostics::RenderTargetBitmapOptions, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter resolve_resource : Proc(IVisualTreeService3*, UInt64, Win32cr::Foundation::PWSTR, Win32cr::UI::Xaml::Diagnostics::ResourceType, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dictionary_item : Proc(IVisualTreeService3*, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT)
+    getter add_dictionary_item : Proc(IVisualTreeService3*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter remove_dictionary_item : Proc(IVisualTreeService3*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_visual_tree_change, @unadvise_visual_tree_change, @get_enums, @create_instance, @get_property_values_chain, @set_property, @clear_property, @get_collection_count, @get_collection_elements, @add_child, @remove_child, @clear_children, @get_property_index, @get_property, @replace_resource, @render_target_bitmap, @resolve_resource, @get_dictionary_item, @add_dictionary_item, @remove_dictionary_item)
+    end
+  end
 
   @[Extern]
-  record IVisualTreeService3, lpVtbl : IVisualTreeService3Vtable* do
+  struct IVisualTreeService3
     GUID = LibC::GUID.new(0xe79c6e0_u32, 0x85a0_u16, 0x4be8_u16, StaticArray[0xb4_u8, 0x1a_u8, 0x65_u8, 0x5c_u8, 0xf1_u8, 0xfd_u8, 0x19_u8, 0xbd_u8])
+    getter lpVtbl : IVisualTreeService3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVisualTreeService3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

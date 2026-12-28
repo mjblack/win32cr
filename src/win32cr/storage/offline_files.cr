@@ -295,41 +295,45 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesEventsVtable,
-    query_interface : Proc(IOfflineFilesEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesEvents*, UInt32),
-    release : Proc(IOfflineFilesEvents*, UInt32),
-    cache_moved : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    cache_is_full : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT),
-    cache_is_corrupted : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT),
-    enabled : Proc(IOfflineFilesEvents*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    encryption_changed : Proc(IOfflineFilesEvents*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    sync_begin : Proc(IOfflineFilesEvents*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    sync_file_result : Proc(IOfflineFilesEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_added : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_updated : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_removed : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_end : Proc(IOfflineFilesEvents*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    net_transport_arrived : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT),
-    no_net_transports : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT),
-    item_disconnected : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_reconnected : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_available_offline : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_not_available_offline : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_pinned : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_not_pinned : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_modified : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    item_added_to_cache : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_deleted_from_cache : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_renamed : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    data_lost : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT),
-    ping : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesEventsVtable
+    getter query_interface : Proc(IOfflineFilesEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesEvents*, UInt32)
+    getter release : Proc(IOfflineFilesEvents*, UInt32)
+    getter cache_moved : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter cache_is_full : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT)
+    getter cache_is_corrupted : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT)
+    getter enabled : Proc(IOfflineFilesEvents*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter encryption_changed : Proc(IOfflineFilesEvents*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter sync_begin : Proc(IOfflineFilesEvents*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter sync_file_result : Proc(IOfflineFilesEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_added : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_updated : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_removed : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_end : Proc(IOfflineFilesEvents*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter net_transport_arrived : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT)
+    getter no_net_transports : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT)
+    getter item_disconnected : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_reconnected : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_available_offline : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_not_available_offline : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_pinned : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_not_pinned : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_modified : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter item_added_to_cache : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_deleted_from_cache : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_renamed : Proc(IOfflineFilesEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter data_lost : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT)
+    getter ping : Proc(IOfflineFilesEvents*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cache_moved, @cache_is_full, @cache_is_corrupted, @enabled, @encryption_changed, @sync_begin, @sync_file_result, @sync_conflict_rec_added, @sync_conflict_rec_updated, @sync_conflict_rec_removed, @sync_end, @net_transport_arrived, @no_net_transports, @item_disconnected, @item_reconnected, @item_available_offline, @item_not_available_offline, @item_pinned, @item_not_pinned, @item_modified, @item_added_to_cache, @item_deleted_from_cache, @item_renamed, @data_lost, @ping)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesEvents, lpVtbl : IOfflineFilesEventsVtable* do
+  struct IOfflineFilesEvents
     GUID = LibC::GUID.new(0xe25585c1_u32, 0xcaa_u16, 0x4eb1_u16, StaticArray[0x87_u8, 0x3b_u8, 0x1c_u8, 0xae_u8, 0x5b_u8, 0x77_u8, 0xc3_u8, 0x14_u8])
+    getter lpVtbl : IOfflineFilesEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -418,50 +422,54 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesEvents2Vtable,
-    query_interface : Proc(IOfflineFilesEvents2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesEvents2*, UInt32),
-    release : Proc(IOfflineFilesEvents2*, UInt32),
-    cache_moved : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    cache_is_full : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    cache_is_corrupted : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    enabled : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    encryption_changed : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    sync_begin : Proc(IOfflineFilesEvents2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    sync_file_result : Proc(IOfflineFilesEvents2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_added : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_updated : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_removed : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_end : Proc(IOfflineFilesEvents2*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    net_transport_arrived : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    no_net_transports : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    item_disconnected : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_reconnected : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_available_offline : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_not_available_offline : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_pinned : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_not_pinned : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_modified : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    item_added_to_cache : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_deleted_from_cache : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_renamed : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    data_lost : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    ping : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    item_reconnect_begin : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    item_reconnect_end : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    cache_evict_begin : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    cache_evict_end : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    background_sync_begin : Proc(IOfflineFilesEvents2*, UInt32, Win32cr::Foundation::HRESULT),
-    background_sync_end : Proc(IOfflineFilesEvents2*, UInt32, Win32cr::Foundation::HRESULT),
-    policy_change_detected : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    preference_change_detected : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT),
-    settings_changes_applied : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesEvents2Vtable
+    getter query_interface : Proc(IOfflineFilesEvents2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesEvents2*, UInt32)
+    getter release : Proc(IOfflineFilesEvents2*, UInt32)
+    getter cache_moved : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter cache_is_full : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter cache_is_corrupted : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter enabled : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter encryption_changed : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter sync_begin : Proc(IOfflineFilesEvents2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter sync_file_result : Proc(IOfflineFilesEvents2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_added : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_updated : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_removed : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_end : Proc(IOfflineFilesEvents2*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter net_transport_arrived : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter no_net_transports : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter item_disconnected : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_reconnected : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_available_offline : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_not_available_offline : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_pinned : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_not_pinned : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_modified : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter item_added_to_cache : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_deleted_from_cache : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_renamed : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter data_lost : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter ping : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter item_reconnect_begin : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter item_reconnect_end : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter cache_evict_begin : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter cache_evict_end : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter background_sync_begin : Proc(IOfflineFilesEvents2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter background_sync_end : Proc(IOfflineFilesEvents2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter policy_change_detected : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter preference_change_detected : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    getter settings_changes_applied : Proc(IOfflineFilesEvents2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cache_moved, @cache_is_full, @cache_is_corrupted, @enabled, @encryption_changed, @sync_begin, @sync_file_result, @sync_conflict_rec_added, @sync_conflict_rec_updated, @sync_conflict_rec_removed, @sync_end, @net_transport_arrived, @no_net_transports, @item_disconnected, @item_reconnected, @item_available_offline, @item_not_available_offline, @item_pinned, @item_not_pinned, @item_modified, @item_added_to_cache, @item_deleted_from_cache, @item_renamed, @data_lost, @ping, @item_reconnect_begin, @item_reconnect_end, @cache_evict_begin, @cache_evict_end, @background_sync_begin, @background_sync_end, @policy_change_detected, @preference_change_detected, @settings_changes_applied)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesEvents2, lpVtbl : IOfflineFilesEvents2Vtable* do
+  struct IOfflineFilesEvents2
     GUID = LibC::GUID.new(0x1ead8f56_u32, 0xff76_u16, 0x4faa_u16, StaticArray[0xa7_u8, 0x95_u8, 0x6f_u8, 0x6e_u8, 0xf7_u8, 0x92_u8, 0x49_u8, 0x8b_u8])
+    getter lpVtbl : IOfflineFilesEvents2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesEvents2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -577,53 +585,57 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesEvents3Vtable,
-    query_interface : Proc(IOfflineFilesEvents3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesEvents3*, UInt32),
-    release : Proc(IOfflineFilesEvents3*, UInt32),
-    cache_moved : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    cache_is_full : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    cache_is_corrupted : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    enabled : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    encryption_changed : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    sync_begin : Proc(IOfflineFilesEvents3*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    sync_file_result : Proc(IOfflineFilesEvents3*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_added : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_updated : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_removed : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_end : Proc(IOfflineFilesEvents3*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    net_transport_arrived : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    no_net_transports : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    item_disconnected : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_reconnected : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_available_offline : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_not_available_offline : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_pinned : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_not_pinned : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_modified : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    item_added_to_cache : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_deleted_from_cache : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_renamed : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    data_lost : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    ping : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    item_reconnect_begin : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    item_reconnect_end : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    cache_evict_begin : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    cache_evict_end : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    background_sync_begin : Proc(IOfflineFilesEvents3*, UInt32, Win32cr::Foundation::HRESULT),
-    background_sync_end : Proc(IOfflineFilesEvents3*, UInt32, Win32cr::Foundation::HRESULT),
-    policy_change_detected : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    preference_change_detected : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    settings_changes_applied : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT),
-    transparent_cache_item_notify : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_EVENTS, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    prefetch_file_begin : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    prefetch_file_end : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesEvents3Vtable
+    getter query_interface : Proc(IOfflineFilesEvents3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesEvents3*, UInt32)
+    getter release : Proc(IOfflineFilesEvents3*, UInt32)
+    getter cache_moved : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter cache_is_full : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter cache_is_corrupted : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter enabled : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter encryption_changed : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter sync_begin : Proc(IOfflineFilesEvents3*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter sync_file_result : Proc(IOfflineFilesEvents3*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_added : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_updated : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_removed : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_end : Proc(IOfflineFilesEvents3*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter net_transport_arrived : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter no_net_transports : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter item_disconnected : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_reconnected : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_available_offline : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_not_available_offline : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_pinned : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_not_pinned : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_modified : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter item_added_to_cache : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_deleted_from_cache : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_renamed : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter data_lost : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter ping : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter item_reconnect_begin : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter item_reconnect_end : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter cache_evict_begin : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter cache_evict_end : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter background_sync_begin : Proc(IOfflineFilesEvents3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter background_sync_end : Proc(IOfflineFilesEvents3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter policy_change_detected : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter preference_change_detected : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter settings_changes_applied : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::HRESULT)
+    getter transparent_cache_item_notify : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_EVENTS, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter prefetch_file_begin : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter prefetch_file_end : Proc(IOfflineFilesEvents3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cache_moved, @cache_is_full, @cache_is_corrupted, @enabled, @encryption_changed, @sync_begin, @sync_file_result, @sync_conflict_rec_added, @sync_conflict_rec_updated, @sync_conflict_rec_removed, @sync_end, @net_transport_arrived, @no_net_transports, @item_disconnected, @item_reconnected, @item_available_offline, @item_not_available_offline, @item_pinned, @item_not_pinned, @item_modified, @item_added_to_cache, @item_deleted_from_cache, @item_renamed, @data_lost, @ping, @item_reconnect_begin, @item_reconnect_end, @cache_evict_begin, @cache_evict_end, @background_sync_begin, @background_sync_end, @policy_change_detected, @preference_change_detected, @settings_changes_applied, @transparent_cache_item_notify, @prefetch_file_begin, @prefetch_file_end)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesEvents3, lpVtbl : IOfflineFilesEvents3Vtable* do
+  struct IOfflineFilesEvents3
     GUID = LibC::GUID.new(0x9ba04a45_u32, 0xee69_u16, 0x42f0_u16, StaticArray[0x9a_u8, 0xb1_u8, 0x7d_u8, 0xb5_u8, 0xc8_u8, 0x80_u8, 0x58_u8, 0x8_u8])
+    getter lpVtbl : IOfflineFilesEvents3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesEvents3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -748,55 +760,59 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesEvents4Vtable,
-    query_interface : Proc(IOfflineFilesEvents4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesEvents4*, UInt32),
-    release : Proc(IOfflineFilesEvents4*, UInt32),
-    cache_moved : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    cache_is_full : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    cache_is_corrupted : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    enabled : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    encryption_changed : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    sync_begin : Proc(IOfflineFilesEvents4*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    sync_file_result : Proc(IOfflineFilesEvents4*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_added : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_updated : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_conflict_rec_removed : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT),
-    sync_end : Proc(IOfflineFilesEvents4*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    net_transport_arrived : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    no_net_transports : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    item_disconnected : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_reconnected : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_available_offline : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_not_available_offline : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_pinned : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_not_pinned : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_modified : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    item_added_to_cache : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_deleted_from_cache : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    item_renamed : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT),
-    data_lost : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    ping : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    item_reconnect_begin : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    item_reconnect_end : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    cache_evict_begin : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    cache_evict_end : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    background_sync_begin : Proc(IOfflineFilesEvents4*, UInt32, Win32cr::Foundation::HRESULT),
-    background_sync_end : Proc(IOfflineFilesEvents4*, UInt32, Win32cr::Foundation::HRESULT),
-    policy_change_detected : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    preference_change_detected : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    settings_changes_applied : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    transparent_cache_item_notify : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_EVENTS, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    prefetch_file_begin : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    prefetch_file_end : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    prefetch_close_handle_begin : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT),
-    prefetch_close_handle_end : Proc(IOfflineFilesEvents4*, UInt32, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesEvents4Vtable
+    getter query_interface : Proc(IOfflineFilesEvents4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesEvents4*, UInt32)
+    getter release : Proc(IOfflineFilesEvents4*, UInt32)
+    getter cache_moved : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter cache_is_full : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter cache_is_corrupted : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter enabled : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter encryption_changed : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter sync_begin : Proc(IOfflineFilesEvents4*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter sync_file_result : Proc(IOfflineFilesEvents4*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_added : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_updated : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_conflict_rec_removed : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, Win32cr::Foundation::HRESULT)
+    getter sync_end : Proc(IOfflineFilesEvents4*, LibC::GUID*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter net_transport_arrived : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter no_net_transports : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter item_disconnected : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_reconnected : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_available_offline : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_not_available_offline : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_pinned : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_not_pinned : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_modified : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter item_added_to_cache : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_deleted_from_cache : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter item_renamed : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::HRESULT)
+    getter data_lost : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter ping : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter item_reconnect_begin : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter item_reconnect_end : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter cache_evict_begin : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter cache_evict_end : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter background_sync_begin : Proc(IOfflineFilesEvents4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter background_sync_end : Proc(IOfflineFilesEvents4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter policy_change_detected : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter preference_change_detected : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter settings_changes_applied : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter transparent_cache_item_notify : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_EVENTS, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter prefetch_file_begin : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter prefetch_file_end : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter prefetch_close_handle_begin : Proc(IOfflineFilesEvents4*, Win32cr::Foundation::HRESULT)
+    getter prefetch_close_handle_end : Proc(IOfflineFilesEvents4*, UInt32, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cache_moved, @cache_is_full, @cache_is_corrupted, @enabled, @encryption_changed, @sync_begin, @sync_file_result, @sync_conflict_rec_added, @sync_conflict_rec_updated, @sync_conflict_rec_removed, @sync_end, @net_transport_arrived, @no_net_transports, @item_disconnected, @item_reconnected, @item_available_offline, @item_not_available_offline, @item_pinned, @item_not_pinned, @item_modified, @item_added_to_cache, @item_deleted_from_cache, @item_renamed, @data_lost, @ping, @item_reconnect_begin, @item_reconnect_end, @cache_evict_begin, @cache_evict_end, @background_sync_begin, @background_sync_end, @policy_change_detected, @preference_change_detected, @settings_changes_applied, @transparent_cache_item_notify, @prefetch_file_begin, @prefetch_file_end, @prefetch_close_handle_begin, @prefetch_close_handle_end)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesEvents4, lpVtbl : IOfflineFilesEvents4Vtable* do
+  struct IOfflineFilesEvents4
     GUID = LibC::GUID.new(0xdbd69b1e_u32, 0xc7d2_u16, 0x473e_u16, StaticArray[0xb3_u8, 0x5f_u8, 0x9d_u8, 0x8c_u8, 0x24_u8, 0xc0_u8, 0xc4_u8, 0x84_u8])
+    getter lpVtbl : IOfflineFilesEvents4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesEvents4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -927,19 +943,23 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesEventsFilterVtable,
-    query_interface : Proc(IOfflineFilesEventsFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesEventsFilter*, UInt32),
-    release : Proc(IOfflineFilesEventsFilter*, UInt32),
-    get_path_filter : Proc(IOfflineFilesEventsFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_PATHFILTER_MATCH*, Win32cr::Foundation::HRESULT),
-    get_included_events : Proc(IOfflineFilesEventsFilter*, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_EVENTS*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_excluded_events : Proc(IOfflineFilesEventsFilter*, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_EVENTS*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesEventsFilterVtable
+    getter query_interface : Proc(IOfflineFilesEventsFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesEventsFilter*, UInt32)
+    getter release : Proc(IOfflineFilesEventsFilter*, UInt32)
+    getter get_path_filter : Proc(IOfflineFilesEventsFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_PATHFILTER_MATCH*, Win32cr::Foundation::HRESULT)
+    getter get_included_events : Proc(IOfflineFilesEventsFilter*, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_EVENTS*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_excluded_events : Proc(IOfflineFilesEventsFilter*, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_EVENTS*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_path_filter, @get_included_events, @get_excluded_events)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesEventsFilter, lpVtbl : IOfflineFilesEventsFilterVtable* do
+  struct IOfflineFilesEventsFilter
     GUID = LibC::GUID.new(0x33fc4e1b_u32, 0x716_u16, 0x40fa_u16, StaticArray[0xba_u8, 0x65_u8, 0x6e_u8, 0x62_u8, 0xa8_u8, 0x4a_u8, 0x84_u8, 0x6f_u8])
+    getter lpVtbl : IOfflineFilesEventsFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesEventsFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -962,18 +982,22 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesErrorInfoVtable,
-    query_interface : Proc(IOfflineFilesErrorInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesErrorInfo*, UInt32),
-    release : Proc(IOfflineFilesErrorInfo*, UInt32),
-    get_raw_data : Proc(IOfflineFilesErrorInfo*, Win32cr::System::Com::BYTE_BLOB**, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IOfflineFilesErrorInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesErrorInfoVtable
+    getter query_interface : Proc(IOfflineFilesErrorInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesErrorInfo*, UInt32)
+    getter release : Proc(IOfflineFilesErrorInfo*, UInt32)
+    getter get_raw_data : Proc(IOfflineFilesErrorInfo*, Win32cr::System::Com::BYTE_BLOB**, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IOfflineFilesErrorInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_raw_data, @get_description)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesErrorInfo, lpVtbl : IOfflineFilesErrorInfoVtable* do
+  struct IOfflineFilesErrorInfo
     GUID = LibC::GUID.new(0x7112fa5f_u32, 0x7571_u16, 0x435a_u16, StaticArray[0x8e_u8, 0xb7_u8, 0x19_u8, 0x5c_u8, 0x7c_u8, 0x14_u8, 0x29_u8, 0xbc_u8])
+    getter lpVtbl : IOfflineFilesErrorInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesErrorInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -993,19 +1017,23 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesSyncErrorItemInfoVtable,
-    query_interface : Proc(IOfflineFilesSyncErrorItemInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesSyncErrorItemInfo*, UInt32),
-    release : Proc(IOfflineFilesSyncErrorItemInfo*, UInt32),
-    get_file_attributes : Proc(IOfflineFilesSyncErrorItemInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_file_times : Proc(IOfflineFilesSyncErrorItemInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_file_size : Proc(IOfflineFilesSyncErrorItemInfo*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesSyncErrorItemInfoVtable
+    getter query_interface : Proc(IOfflineFilesSyncErrorItemInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesSyncErrorItemInfo*, UInt32)
+    getter release : Proc(IOfflineFilesSyncErrorItemInfo*, UInt32)
+    getter get_file_attributes : Proc(IOfflineFilesSyncErrorItemInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_file_times : Proc(IOfflineFilesSyncErrorItemInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_file_size : Proc(IOfflineFilesSyncErrorItemInfo*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_file_attributes, @get_file_times, @get_file_size)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesSyncErrorItemInfo, lpVtbl : IOfflineFilesSyncErrorItemInfoVtable* do
+  struct IOfflineFilesSyncErrorItemInfo
     GUID = LibC::GUID.new(0xecdbaf0d_u32, 0x6a18_u16, 0x4d55_u16, StaticArray[0x80_u8, 0x17_u8, 0x10_u8, 0x8f_u8, 0x76_u8, 0x60_u8, 0xba_u8, 0x44_u8])
+    getter lpVtbl : IOfflineFilesSyncErrorItemInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesSyncErrorItemInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1028,25 +1056,29 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesSyncErrorInfoVtable,
-    query_interface : Proc(IOfflineFilesSyncErrorInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesSyncErrorInfo*, UInt32),
-    release : Proc(IOfflineFilesSyncErrorInfo*, UInt32),
-    get_raw_data : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::System::Com::BYTE_BLOB**, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_sync_operation : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_OPERATION*, Win32cr::Foundation::HRESULT),
-    get_item_change_flags : Proc(IOfflineFilesSyncErrorInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    info_enumerated : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    info_available : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_local_info : Proc(IOfflineFilesSyncErrorInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_remote_info : Proc(IOfflineFilesSyncErrorInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_original_info : Proc(IOfflineFilesSyncErrorInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesSyncErrorInfoVtable
+    getter query_interface : Proc(IOfflineFilesSyncErrorInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesSyncErrorInfo*, UInt32)
+    getter release : Proc(IOfflineFilesSyncErrorInfo*, UInt32)
+    getter get_raw_data : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::System::Com::BYTE_BLOB**, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sync_operation : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_OPERATION*, Win32cr::Foundation::HRESULT)
+    getter get_item_change_flags : Proc(IOfflineFilesSyncErrorInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter info_enumerated : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter info_available : Proc(IOfflineFilesSyncErrorInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_local_info : Proc(IOfflineFilesSyncErrorInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_remote_info : Proc(IOfflineFilesSyncErrorInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_original_info : Proc(IOfflineFilesSyncErrorInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_raw_data, @get_description, @get_sync_operation, @get_item_change_flags, @info_enumerated, @info_available, @get_local_info, @get_remote_info, @get_original_info)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesSyncErrorInfo, lpVtbl : IOfflineFilesSyncErrorInfoVtable* do
+  struct IOfflineFilesSyncErrorInfo
     GUID = LibC::GUID.new(0x59f95e46_u32, 0xeb54_u16, 0x49d1_u16, StaticArray[0xbe_u8, 0x76_u8, 0xde_u8, 0x95_u8, 0x45_u8, 0x8d_u8, 0x1_u8, 0xb0_u8])
+    getter lpVtbl : IOfflineFilesSyncErrorInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesSyncErrorInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1087,19 +1119,23 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesProgressVtable,
-    query_interface : Proc(IOfflineFilesProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesProgress*, UInt32),
-    release : Proc(IOfflineFilesProgress*, UInt32),
-    begin__ : Proc(IOfflineFilesProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    query_abort : Proc(IOfflineFilesProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IOfflineFilesProgress*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesProgressVtable
+    getter query_interface : Proc(IOfflineFilesProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesProgress*, UInt32)
+    getter release : Proc(IOfflineFilesProgress*, UInt32)
+    getter begin__ : Proc(IOfflineFilesProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter query_abort : Proc(IOfflineFilesProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IOfflineFilesProgress*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin__, @query_abort, @end__)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesProgress, lpVtbl : IOfflineFilesProgressVtable* do
+  struct IOfflineFilesProgress
     GUID = LibC::GUID.new(0xfad63237_u32, 0xc55b_u16, 0x4911_u16, StaticArray[0x98_u8, 0x50_u8, 0xbc_u8, 0xf9_u8, 0x6d_u8, 0x4c_u8, 0x97_u8, 0x9e_u8])
+    getter lpVtbl : IOfflineFilesProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1122,21 +1158,25 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesSimpleProgressVtable,
-    query_interface : Proc(IOfflineFilesSimpleProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesSimpleProgress*, UInt32),
-    release : Proc(IOfflineFilesSimpleProgress*, UInt32),
-    begin__ : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    query_abort : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    item_begin : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OP_RESPONSE*, Win32cr::Foundation::HRESULT),
-    item_result : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OP_RESPONSE*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesSimpleProgressVtable
+    getter query_interface : Proc(IOfflineFilesSimpleProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesSimpleProgress*, UInt32)
+    getter release : Proc(IOfflineFilesSimpleProgress*, UInt32)
+    getter begin__ : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter query_abort : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter item_begin : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OP_RESPONSE*, Win32cr::Foundation::HRESULT)
+    getter item_result : Proc(IOfflineFilesSimpleProgress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OP_RESPONSE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin__, @query_abort, @end__, @item_begin, @item_result)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesSimpleProgress, lpVtbl : IOfflineFilesSimpleProgressVtable* do
+  struct IOfflineFilesSimpleProgress
     GUID = LibC::GUID.new(0xc34f7f9b_u32, 0xc43d_u16, 0x4f9d_u16, StaticArray[0xa7_u8, 0x76_u8, 0xc0_u8, 0xeb_u8, 0x6d_u8, 0xe5_u8, 0xd4_u8, 0x1_u8])
+    getter lpVtbl : IOfflineFilesSimpleProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesSimpleProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1165,21 +1205,25 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesSyncProgressVtable,
-    query_interface : Proc(IOfflineFilesSyncProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesSyncProgress*, UInt32),
-    release : Proc(IOfflineFilesSyncProgress*, UInt32),
-    begin__ : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    query_abort : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    sync_item_begin : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OP_RESPONSE*, Win32cr::Foundation::HRESULT),
-    sync_item_result : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Void*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OP_RESPONSE*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesSyncProgressVtable
+    getter query_interface : Proc(IOfflineFilesSyncProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesSyncProgress*, UInt32)
+    getter release : Proc(IOfflineFilesSyncProgress*, UInt32)
+    getter begin__ : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter query_abort : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter sync_item_begin : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::PWSTR, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OP_RESPONSE*, Win32cr::Foundation::HRESULT)
+    getter sync_item_result : Proc(IOfflineFilesSyncProgress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Void*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OP_RESPONSE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin__, @query_abort, @end__, @sync_item_begin, @sync_item_result)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesSyncProgress, lpVtbl : IOfflineFilesSyncProgressVtable* do
+  struct IOfflineFilesSyncProgress
     GUID = LibC::GUID.new(0x6931f49a_u32, 0x6fc7_u16, 0x4c1b_u16, StaticArray[0xb2_u8, 0x65_u8, 0x56_u8, 0x79_u8, 0x3f_u8, 0xc4_u8, 0x51_u8, 0xb7_u8])
+    getter lpVtbl : IOfflineFilesSyncProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesSyncProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1208,17 +1252,21 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesSyncConflictHandlerVtable,
-    query_interface : Proc(IOfflineFilesSyncConflictHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesSyncConflictHandler*, UInt32),
-    release : Proc(IOfflineFilesSyncConflictHandler*, UInt32),
-    resolve_conflict : Proc(IOfflineFilesSyncConflictHandler*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_CONFLICT_RESOLVE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesSyncConflictHandlerVtable
+    getter query_interface : Proc(IOfflineFilesSyncConflictHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesSyncConflictHandler*, UInt32)
+    getter release : Proc(IOfflineFilesSyncConflictHandler*, UInt32)
+    getter resolve_conflict : Proc(IOfflineFilesSyncConflictHandler*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_STATE, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SYNC_CONFLICT_RESOLVE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @resolve_conflict)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesSyncConflictHandler, lpVtbl : IOfflineFilesSyncConflictHandlerVtable* do
+  struct IOfflineFilesSyncConflictHandler
     GUID = LibC::GUID.new(0xb6dd5092_u32, 0xc65c_u16, 0x46b6_u16, StaticArray[0x97_u8, 0xb8_u8, 0xfa_u8, 0xdd_u8, 0x8_u8, 0xe7_u8, 0xe1_u8, 0xbe_u8])
+    getter lpVtbl : IOfflineFilesSyncConflictHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesSyncConflictHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1235,19 +1283,23 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesItemFilterVtable,
-    query_interface : Proc(IOfflineFilesItemFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesItemFilter*, UInt32),
-    release : Proc(IOfflineFilesItemFilter*, UInt32),
-    get_filter_flags : Proc(IOfflineFilesItemFilter*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_time_filter : Proc(IOfflineFilesItemFilter*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_COMPARE*, Win32cr::Foundation::HRESULT),
-    get_pattern_filter : Proc(IOfflineFilesItemFilter*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesItemFilterVtable
+    getter query_interface : Proc(IOfflineFilesItemFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesItemFilter*, UInt32)
+    getter release : Proc(IOfflineFilesItemFilter*, UInt32)
+    getter get_filter_flags : Proc(IOfflineFilesItemFilter*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_time_filter : Proc(IOfflineFilesItemFilter*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TIME*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_COMPARE*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_filter : Proc(IOfflineFilesItemFilter*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_filter_flags, @get_time_filter, @get_pattern_filter)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesItemFilter, lpVtbl : IOfflineFilesItemFilterVtable* do
+  struct IOfflineFilesItemFilter
     GUID = LibC::GUID.new(0xf4b5a26c_u32, 0xdc05_u16, 0x4f20_u16, StaticArray[0xad_u8, 0xa4_u8, 0x55_u8, 0x1f_u8, 0x10_u8, 0x77_u8, 0xbe_u8, 0x5c_u8])
+    getter lpVtbl : IOfflineFilesItemFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesItemFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1270,21 +1322,25 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesItemVtable,
-    query_interface : Proc(IOfflineFilesItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesItem*, UInt32),
-    release : Proc(IOfflineFilesItem*, UInt32),
-    get_item_type : Proc(IOfflineFilesItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IOfflineFilesItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_parent_item : Proc(IOfflineFilesItem*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IOfflineFilesItem*, UInt32, Win32cr::Foundation::HRESULT),
-    is_marked_for_deletion : Proc(IOfflineFilesItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesItemVtable
+    getter query_interface : Proc(IOfflineFilesItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesItem*, UInt32)
+    getter release : Proc(IOfflineFilesItem*, UInt32)
+    getter get_item_type : Proc(IOfflineFilesItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IOfflineFilesItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_parent_item : Proc(IOfflineFilesItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IOfflineFilesItem*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_marked_for_deletion : Proc(IOfflineFilesItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_type, @get_path, @get_parent_item, @refresh, @is_marked_for_deletion)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesItem, lpVtbl : IOfflineFilesItemVtable* do
+  struct IOfflineFilesItem
     GUID = LibC::GUID.new(0x4a753da6_u32, 0xe044_u16, 0x4f12_u16, StaticArray[0xa7_u8, 0x18_u8, 0x5d_u8, 0x14_u8, 0xd0_u8, 0x79_u8, 0xa9_u8, 0x6_u8])
+    getter lpVtbl : IOfflineFilesItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1313,21 +1369,25 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesServerItemVtable,
-    query_interface : Proc(IOfflineFilesServerItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesServerItem*, UInt32),
-    release : Proc(IOfflineFilesServerItem*, UInt32),
-    get_item_type : Proc(IOfflineFilesServerItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IOfflineFilesServerItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_parent_item : Proc(IOfflineFilesServerItem*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IOfflineFilesServerItem*, UInt32, Win32cr::Foundation::HRESULT),
-    is_marked_for_deletion : Proc(IOfflineFilesServerItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesServerItemVtable
+    getter query_interface : Proc(IOfflineFilesServerItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesServerItem*, UInt32)
+    getter release : Proc(IOfflineFilesServerItem*, UInt32)
+    getter get_item_type : Proc(IOfflineFilesServerItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IOfflineFilesServerItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_parent_item : Proc(IOfflineFilesServerItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IOfflineFilesServerItem*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_marked_for_deletion : Proc(IOfflineFilesServerItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_type, @get_path, @get_parent_item, @refresh, @is_marked_for_deletion)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesServerItem, lpVtbl : IOfflineFilesServerItemVtable* do
+  struct IOfflineFilesServerItem
     GUID = LibC::GUID.new(0x9b1c9576_u32, 0xa92b_u16, 0x4151_u16, StaticArray[0x8e_u8, 0x9e_u8, 0x7c_u8, 0x7b_u8, 0x3e_u8, 0xc2_u8, 0xe0_u8, 0x16_u8])
+    getter lpVtbl : IOfflineFilesServerItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesServerItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1356,21 +1416,25 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesShareItemVtable,
-    query_interface : Proc(IOfflineFilesShareItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesShareItem*, UInt32),
-    release : Proc(IOfflineFilesShareItem*, UInt32),
-    get_item_type : Proc(IOfflineFilesShareItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IOfflineFilesShareItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_parent_item : Proc(IOfflineFilesShareItem*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IOfflineFilesShareItem*, UInt32, Win32cr::Foundation::HRESULT),
-    is_marked_for_deletion : Proc(IOfflineFilesShareItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesShareItemVtable
+    getter query_interface : Proc(IOfflineFilesShareItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesShareItem*, UInt32)
+    getter release : Proc(IOfflineFilesShareItem*, UInt32)
+    getter get_item_type : Proc(IOfflineFilesShareItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IOfflineFilesShareItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_parent_item : Proc(IOfflineFilesShareItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IOfflineFilesShareItem*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_marked_for_deletion : Proc(IOfflineFilesShareItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_type, @get_path, @get_parent_item, @refresh, @is_marked_for_deletion)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesShareItem, lpVtbl : IOfflineFilesShareItemVtable* do
+  struct IOfflineFilesShareItem
     GUID = LibC::GUID.new(0xbab7e48d_u32, 0x4804_u16, 0x41b5_u16, StaticArray[0xa4_u8, 0x4d_u8, 0xf_u8, 0x19_u8, 0x9b_u8, 0x6_u8, 0xb1_u8, 0x45_u8])
+    getter lpVtbl : IOfflineFilesShareItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesShareItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1399,21 +1463,25 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesDirectoryItemVtable,
-    query_interface : Proc(IOfflineFilesDirectoryItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesDirectoryItem*, UInt32),
-    release : Proc(IOfflineFilesDirectoryItem*, UInt32),
-    get_item_type : Proc(IOfflineFilesDirectoryItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IOfflineFilesDirectoryItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_parent_item : Proc(IOfflineFilesDirectoryItem*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IOfflineFilesDirectoryItem*, UInt32, Win32cr::Foundation::HRESULT),
-    is_marked_for_deletion : Proc(IOfflineFilesDirectoryItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesDirectoryItemVtable
+    getter query_interface : Proc(IOfflineFilesDirectoryItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesDirectoryItem*, UInt32)
+    getter release : Proc(IOfflineFilesDirectoryItem*, UInt32)
+    getter get_item_type : Proc(IOfflineFilesDirectoryItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IOfflineFilesDirectoryItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_parent_item : Proc(IOfflineFilesDirectoryItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IOfflineFilesDirectoryItem*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_marked_for_deletion : Proc(IOfflineFilesDirectoryItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_type, @get_path, @get_parent_item, @refresh, @is_marked_for_deletion)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesDirectoryItem, lpVtbl : IOfflineFilesDirectoryItemVtable* do
+  struct IOfflineFilesDirectoryItem
     GUID = LibC::GUID.new(0x2273597a_u32, 0xa08c_u16, 0x4a00_u16, StaticArray[0xa3_u8, 0x7a_u8, 0xc1_u8, 0xae_u8, 0x4e_u8, 0x9a_u8, 0x1c_u8, 0xfd_u8])
+    getter lpVtbl : IOfflineFilesDirectoryItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesDirectoryItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1442,23 +1510,27 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesFileItemVtable,
-    query_interface : Proc(IOfflineFilesFileItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesFileItem*, UInt32),
-    release : Proc(IOfflineFilesFileItem*, UInt32),
-    get_item_type : Proc(IOfflineFilesFileItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IOfflineFilesFileItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_parent_item : Proc(IOfflineFilesFileItem*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IOfflineFilesFileItem*, UInt32, Win32cr::Foundation::HRESULT),
-    is_marked_for_deletion : Proc(IOfflineFilesFileItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_sparse : Proc(IOfflineFilesFileItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_encrypted : Proc(IOfflineFilesFileItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesFileItemVtable
+    getter query_interface : Proc(IOfflineFilesFileItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesFileItem*, UInt32)
+    getter release : Proc(IOfflineFilesFileItem*, UInt32)
+    getter get_item_type : Proc(IOfflineFilesFileItem*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IOfflineFilesFileItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_parent_item : Proc(IOfflineFilesFileItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IOfflineFilesFileItem*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_marked_for_deletion : Proc(IOfflineFilesFileItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_sparse : Proc(IOfflineFilesFileItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_encrypted : Proc(IOfflineFilesFileItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_type, @get_path, @get_parent_item, @refresh, @is_marked_for_deletion, @is_sparse, @is_encrypted)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesFileItem, lpVtbl : IOfflineFilesFileItemVtable* do
+  struct IOfflineFilesFileItem
     GUID = LibC::GUID.new(0x8dfadead_u32, 0x26c2_u16, 0x4eff_u16, StaticArray[0x8a_u8, 0x72_u8, 0x6b_u8, 0x50_u8, 0x72_u8, 0x3d_u8, 0x9a_u8, 0x0_u8])
+    getter lpVtbl : IOfflineFilesFileItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesFileItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1493,20 +1565,24 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IEnumOfflineFilesItemsVtable,
-    query_interface : Proc(IEnumOfflineFilesItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumOfflineFilesItems*, UInt32),
-    release : Proc(IEnumOfflineFilesItems*, UInt32),
-    next__ : Proc(IEnumOfflineFilesItems*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumOfflineFilesItems*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumOfflineFilesItems*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumOfflineFilesItems*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumOfflineFilesItemsVtable
+    getter query_interface : Proc(IEnumOfflineFilesItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumOfflineFilesItems*, UInt32)
+    getter release : Proc(IEnumOfflineFilesItems*, UInt32)
+    getter next__ : Proc(IEnumOfflineFilesItems*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumOfflineFilesItems*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumOfflineFilesItems*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumOfflineFilesItems*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumOfflineFilesItems, lpVtbl : IEnumOfflineFilesItemsVtable* do
+  struct IEnumOfflineFilesItems
     GUID = LibC::GUID.new(0xda70e815_u32, 0xc361_u16, 0x4407_u16, StaticArray[0xbc_u8, 0xb_u8, 0xd_u8, 0x70_u8, 0x46_u8, 0xe5_u8, 0xf2_u8, 0xcd_u8])
+    getter lpVtbl : IEnumOfflineFilesItemsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumOfflineFilesItems*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1532,18 +1608,22 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesItemContainerVtable,
-    query_interface : Proc(IOfflineFilesItemContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesItemContainer*, UInt32),
-    release : Proc(IOfflineFilesItemContainer*, UInt32),
-    enum_items : Proc(IOfflineFilesItemContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    enum_items_ex : Proc(IOfflineFilesItemContainer*, Void*, Void*, Void*, Void*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesItemContainerVtable
+    getter query_interface : Proc(IOfflineFilesItemContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesItemContainer*, UInt32)
+    getter release : Proc(IOfflineFilesItemContainer*, UInt32)
+    getter enum_items : Proc(IOfflineFilesItemContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_items_ex : Proc(IOfflineFilesItemContainer*, Void*, Void*, Void*, Void*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_items, @enum_items_ex)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesItemContainer, lpVtbl : IOfflineFilesItemContainerVtable* do
+  struct IOfflineFilesItemContainer
     GUID = LibC::GUID.new(0x3836f049_u32, 0x9413_u16, 0x45dd_u16, StaticArray[0xbf_u8, 0x46_u8, 0xb5_u8, 0xaa_u8, 0xa8_u8, 0x2d_u8, 0xc3_u8, 0x10_u8])
+    getter lpVtbl : IOfflineFilesItemContainerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesItemContainer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1563,22 +1643,26 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesChangeInfoVtable,
-    query_interface : Proc(IOfflineFilesChangeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesChangeInfo*, UInt32),
-    release : Proc(IOfflineFilesChangeInfo*, UInt32),
-    is_dirty : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_deleted_offline : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_created_offline : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_locally_modified_data : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_locally_modified_attributes : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_locally_modified_time : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesChangeInfoVtable
+    getter query_interface : Proc(IOfflineFilesChangeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesChangeInfo*, UInt32)
+    getter release : Proc(IOfflineFilesChangeInfo*, UInt32)
+    getter is_dirty : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_deleted_offline : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_created_offline : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_locally_modified_data : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_locally_modified_attributes : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_locally_modified_time : Proc(IOfflineFilesChangeInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_dirty, @is_deleted_offline, @is_created_offline, @is_locally_modified_data, @is_locally_modified_attributes, @is_locally_modified_time)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesChangeInfo, lpVtbl : IOfflineFilesChangeInfoVtable* do
+  struct IOfflineFilesChangeInfo
     GUID = LibC::GUID.new(0xa96e6fa4_u32, 0xe0d1_u16, 0x4c29_u16, StaticArray[0x96_u8, 0xb_u8, 0xee_u8, 0x50_u8, 0x8f_u8, 0xe6_u8, 0x8c_u8, 0x72_u8])
+    getter lpVtbl : IOfflineFilesChangeInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesChangeInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1610,18 +1694,22 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesDirtyInfoVtable,
-    query_interface : Proc(IOfflineFilesDirtyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesDirtyInfo*, UInt32),
-    release : Proc(IOfflineFilesDirtyInfo*, UInt32),
-    local_dirty_byte_count : Proc(IOfflineFilesDirtyInfo*, Int64*, Win32cr::Foundation::HRESULT),
-    remote_dirty_byte_count : Proc(IOfflineFilesDirtyInfo*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesDirtyInfoVtable
+    getter query_interface : Proc(IOfflineFilesDirtyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesDirtyInfo*, UInt32)
+    getter release : Proc(IOfflineFilesDirtyInfo*, UInt32)
+    getter local_dirty_byte_count : Proc(IOfflineFilesDirtyInfo*, Int64*, Win32cr::Foundation::HRESULT)
+    getter remote_dirty_byte_count : Proc(IOfflineFilesDirtyInfo*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @local_dirty_byte_count, @remote_dirty_byte_count)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesDirtyInfo, lpVtbl : IOfflineFilesDirtyInfoVtable* do
+  struct IOfflineFilesDirtyInfo
     GUID = LibC::GUID.new(0xf50ce33_u32, 0xbac9_u16, 0x4eaa_u16, StaticArray[0xa1_u8, 0x1d_u8, 0xda_u8, 0xe_u8, 0x52_u8, 0x7d_u8, 0x4_u8, 0x7d_u8])
+    getter lpVtbl : IOfflineFilesDirtyInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesDirtyInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1641,19 +1729,23 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesFileSysInfoVtable,
-    query_interface : Proc(IOfflineFilesFileSysInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesFileSysInfo*, UInt32),
-    release : Proc(IOfflineFilesFileSysInfo*, UInt32),
-    get_attributes : Proc(IOfflineFilesFileSysInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_COPY, UInt32*, Win32cr::Foundation::HRESULT),
-    get_times : Proc(IOfflineFilesFileSysInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_COPY, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_file_size : Proc(IOfflineFilesFileSysInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_COPY, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesFileSysInfoVtable
+    getter query_interface : Proc(IOfflineFilesFileSysInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesFileSysInfo*, UInt32)
+    getter release : Proc(IOfflineFilesFileSysInfo*, UInt32)
+    getter get_attributes : Proc(IOfflineFilesFileSysInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_COPY, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_times : Proc(IOfflineFilesFileSysInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_COPY, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_file_size : Proc(IOfflineFilesFileSysInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_ITEM_COPY, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_attributes, @get_times, @get_file_size)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesFileSysInfo, lpVtbl : IOfflineFilesFileSysInfoVtable* do
+  struct IOfflineFilesFileSysInfo
     GUID = LibC::GUID.new(0xbc1a163f_u32, 0x7bfd_u16, 0x4d88_u16, StaticArray[0x9c_u8, 0x66_u8, 0x96_u8, 0xea_u8, 0x9a_u8, 0x6a_u8, 0x3d_u8, 0x6b_u8])
+    getter lpVtbl : IOfflineFilesFileSysInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesFileSysInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1676,21 +1768,25 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesPinInfoVtable,
-    query_interface : Proc(IOfflineFilesPinInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesPinInfo*, UInt32),
-    release : Proc(IOfflineFilesPinInfo*, UInt32),
-    is_pinned : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_pinned_for_user : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_pinned_for_user_by_policy : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_pinned_for_computer : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_pinned_for_folder_redirection : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesPinInfoVtable
+    getter query_interface : Proc(IOfflineFilesPinInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesPinInfo*, UInt32)
+    getter release : Proc(IOfflineFilesPinInfo*, UInt32)
+    getter is_pinned : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_pinned_for_user : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_pinned_for_user_by_policy : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_pinned_for_computer : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_pinned_for_folder_redirection : Proc(IOfflineFilesPinInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_pinned, @is_pinned_for_user, @is_pinned_for_user_by_policy, @is_pinned_for_computer, @is_pinned_for_folder_redirection)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesPinInfo, lpVtbl : IOfflineFilesPinInfoVtable* do
+  struct IOfflineFilesPinInfo
     GUID = LibC::GUID.new(0x5b2b0655_u32, 0xb3fd_u16, 0x497d_u16, StaticArray[0xad_u8, 0xeb_u8, 0xbd_u8, 0x15_u8, 0x6b_u8, 0xc8_u8, 0x35_u8, 0x5b_u8])
+    getter lpVtbl : IOfflineFilesPinInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesPinInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1719,22 +1815,26 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesPinInfo2Vtable,
-    query_interface : Proc(IOfflineFilesPinInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesPinInfo2*, UInt32),
-    release : Proc(IOfflineFilesPinInfo2*, UInt32),
-    is_pinned : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_pinned_for_user : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_pinned_for_user_by_policy : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_pinned_for_computer : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_pinned_for_folder_redirection : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_partly_pinned : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesPinInfo2Vtable
+    getter query_interface : Proc(IOfflineFilesPinInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesPinInfo2*, UInt32)
+    getter release : Proc(IOfflineFilesPinInfo2*, UInt32)
+    getter is_pinned : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_pinned_for_user : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_pinned_for_user_by_policy : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_pinned_for_computer : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_pinned_for_folder_redirection : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_partly_pinned : Proc(IOfflineFilesPinInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_pinned, @is_pinned_for_user, @is_pinned_for_user_by_policy, @is_pinned_for_computer, @is_pinned_for_folder_redirection, @is_partly_pinned)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesPinInfo2, lpVtbl : IOfflineFilesPinInfo2Vtable* do
+  struct IOfflineFilesPinInfo2
     GUID = LibC::GUID.new(0x623c58a2_u32, 0x42ed_u16, 0x4ad7_u16, StaticArray[0xb6_u8, 0x9a_u8, 0xf_u8, 0x1b_u8, 0x30_u8, 0xa7_u8, 0x2d_u8, 0xd_u8])
+    getter lpVtbl : IOfflineFilesPinInfo2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesPinInfo2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1766,17 +1866,21 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesTransparentCacheInfoVtable,
-    query_interface : Proc(IOfflineFilesTransparentCacheInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesTransparentCacheInfo*, UInt32),
-    release : Proc(IOfflineFilesTransparentCacheInfo*, UInt32),
-    is_transparently_cached : Proc(IOfflineFilesTransparentCacheInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesTransparentCacheInfoVtable
+    getter query_interface : Proc(IOfflineFilesTransparentCacheInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesTransparentCacheInfo*, UInt32)
+    getter release : Proc(IOfflineFilesTransparentCacheInfo*, UInt32)
+    getter is_transparently_cached : Proc(IOfflineFilesTransparentCacheInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_transparently_cached)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesTransparentCacheInfo, lpVtbl : IOfflineFilesTransparentCacheInfoVtable* do
+  struct IOfflineFilesTransparentCacheInfo
     GUID = LibC::GUID.new(0xbcaf4a01_u32, 0x5b68_u16, 0x4b56_u16, StaticArray[0xa6_u8, 0xa1_u8, 0x8d_u8, 0x27_u8, 0x86_u8, 0xed_u8, 0xe8_u8, 0xe3_u8])
+    getter lpVtbl : IOfflineFilesTransparentCacheInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesTransparentCacheInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1793,17 +1897,21 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesGhostInfoVtable,
-    query_interface : Proc(IOfflineFilesGhostInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesGhostInfo*, UInt32),
-    release : Proc(IOfflineFilesGhostInfo*, UInt32),
-    is_ghosted : Proc(IOfflineFilesGhostInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesGhostInfoVtable
+    getter query_interface : Proc(IOfflineFilesGhostInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesGhostInfo*, UInt32)
+    getter release : Proc(IOfflineFilesGhostInfo*, UInt32)
+    getter is_ghosted : Proc(IOfflineFilesGhostInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_ghosted)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesGhostInfo, lpVtbl : IOfflineFilesGhostInfoVtable* do
+  struct IOfflineFilesGhostInfo
     GUID = LibC::GUID.new(0x2b09d48c_u32, 0x8ab5_u16, 0x464f_u16, StaticArray[0xa7_u8, 0x55_u8, 0xa5_u8, 0x9d_u8, 0x92_u8, 0xf9_u8, 0x94_u8, 0x29_u8])
+    getter lpVtbl : IOfflineFilesGhostInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesGhostInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1820,20 +1928,24 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesConnectionInfoVtable,
-    query_interface : Proc(IOfflineFilesConnectionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesConnectionInfo*, UInt32),
-    release : Proc(IOfflineFilesConnectionInfo*, UInt32),
-    get_connect_state : Proc(IOfflineFilesConnectionInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CONNECT_STATE*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OFFLINE_REASON*, Win32cr::Foundation::HRESULT),
-    set_connect_state : Proc(IOfflineFilesConnectionInfo*, Win32cr::Foundation::HWND, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CONNECT_STATE, Win32cr::Foundation::HRESULT),
-    transition_online : Proc(IOfflineFilesConnectionInfo*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    transition_offline : Proc(IOfflineFilesConnectionInfo*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesConnectionInfoVtable
+    getter query_interface : Proc(IOfflineFilesConnectionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesConnectionInfo*, UInt32)
+    getter release : Proc(IOfflineFilesConnectionInfo*, UInt32)
+    getter get_connect_state : Proc(IOfflineFilesConnectionInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CONNECT_STATE*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_OFFLINE_REASON*, Win32cr::Foundation::HRESULT)
+    getter set_connect_state : Proc(IOfflineFilesConnectionInfo*, Win32cr::Foundation::HWND, UInt32, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CONNECT_STATE, Win32cr::Foundation::HRESULT)
+    getter transition_online : Proc(IOfflineFilesConnectionInfo*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter transition_offline : Proc(IOfflineFilesConnectionInfo*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_connect_state, @set_connect_state, @transition_online, @transition_offline)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesConnectionInfo, lpVtbl : IOfflineFilesConnectionInfoVtable* do
+  struct IOfflineFilesConnectionInfo
     GUID = LibC::GUID.new(0xefb23a09_u32, 0xa867_u16, 0x4be8_u16, StaticArray[0x83_u8, 0xa6_u8, 0x86_u8, 0x96_u8, 0x9a_u8, 0x7d_u8, 0x8_u8, 0x56_u8])
+    getter lpVtbl : IOfflineFilesConnectionInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesConnectionInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1859,19 +1971,23 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesShareInfoVtable,
-    query_interface : Proc(IOfflineFilesShareInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesShareInfo*, UInt32),
-    release : Proc(IOfflineFilesShareInfo*, UInt32),
-    get_share_item : Proc(IOfflineFilesShareInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_share_caching_mode : Proc(IOfflineFilesShareInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CACHING_MODE*, Win32cr::Foundation::HRESULT),
-    is_share_dfs_junction : Proc(IOfflineFilesShareInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesShareInfoVtable
+    getter query_interface : Proc(IOfflineFilesShareInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesShareInfo*, UInt32)
+    getter release : Proc(IOfflineFilesShareInfo*, UInt32)
+    getter get_share_item : Proc(IOfflineFilesShareInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_share_caching_mode : Proc(IOfflineFilesShareInfo*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CACHING_MODE*, Win32cr::Foundation::HRESULT)
+    getter is_share_dfs_junction : Proc(IOfflineFilesShareInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_share_item, @get_share_caching_mode, @is_share_dfs_junction)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesShareInfo, lpVtbl : IOfflineFilesShareInfoVtable* do
+  struct IOfflineFilesShareInfo
     GUID = LibC::GUID.new(0x7bcc43e7_u32, 0x31ce_u16, 0x4ca4_u16, StaticArray[0x8c_u8, 0xcd_u8, 0x1c_u8, 0xff_u8, 0x2d_u8, 0xc4_u8, 0x94_u8, 0xda_u8])
+    getter lpVtbl : IOfflineFilesShareInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesShareInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1894,17 +2010,21 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesSuspendVtable,
-    query_interface : Proc(IOfflineFilesSuspend*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesSuspend*, UInt32),
-    release : Proc(IOfflineFilesSuspend*, UInt32),
-    suspend_root : Proc(IOfflineFilesSuspend*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesSuspendVtable
+    getter query_interface : Proc(IOfflineFilesSuspend*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesSuspend*, UInt32)
+    getter release : Proc(IOfflineFilesSuspend*, UInt32)
+    getter suspend_root : Proc(IOfflineFilesSuspend*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @suspend_root)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesSuspend, lpVtbl : IOfflineFilesSuspendVtable* do
+  struct IOfflineFilesSuspend
     GUID = LibC::GUID.new(0x62c4560f_u32, 0xbc0b_u16, 0x48ca_u16, StaticArray[0xad_u8, 0x9d_u8, 0x34_u8, 0xcb_u8, 0x52_u8, 0x8d_u8, 0x99_u8, 0xa9_u8])
+    getter lpVtbl : IOfflineFilesSuspendVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesSuspend*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1921,17 +2041,21 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesSuspendInfoVtable,
-    query_interface : Proc(IOfflineFilesSuspendInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesSuspendInfo*, UInt32),
-    release : Proc(IOfflineFilesSuspendInfo*, UInt32),
-    is_suspended : Proc(IOfflineFilesSuspendInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesSuspendInfoVtable
+    getter query_interface : Proc(IOfflineFilesSuspendInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesSuspendInfo*, UInt32)
+    getter release : Proc(IOfflineFilesSuspendInfo*, UInt32)
+    getter is_suspended : Proc(IOfflineFilesSuspendInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_suspended)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesSuspendInfo, lpVtbl : IOfflineFilesSuspendInfoVtable* do
+  struct IOfflineFilesSuspendInfo
     GUID = LibC::GUID.new(0xa457c25b_u32, 0x4e9c_u16, 0x4b04_u16, StaticArray[0x85_u8, 0xaf_u8, 0x89_u8, 0x32_u8, 0xcc_u8, 0xd9_u8, 0x78_u8, 0x89_u8])
+    getter lpVtbl : IOfflineFilesSuspendInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesSuspendInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1948,25 +2072,29 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesSettingVtable,
-    query_interface : Proc(IOfflineFilesSetting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesSetting*, UInt32),
-    release : Proc(IOfflineFilesSetting*, UInt32),
-    get_name : Proc(IOfflineFilesSetting*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_value_type : Proc(IOfflineFilesSetting*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SETTING_VALUE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_preference : Proc(IOfflineFilesSetting*, Win32cr::System::Variant::VARIANT*, UInt32, Win32cr::Foundation::HRESULT),
-    get_preference_scope : Proc(IOfflineFilesSetting*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_preference : Proc(IOfflineFilesSetting*, Win32cr::System::Variant::VARIANT*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_preference : Proc(IOfflineFilesSetting*, UInt32, Win32cr::Foundation::HRESULT),
-    get_policy : Proc(IOfflineFilesSetting*, Win32cr::System::Variant::VARIANT*, UInt32, Win32cr::Foundation::HRESULT),
-    get_policy_scope : Proc(IOfflineFilesSetting*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IOfflineFilesSetting*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesSettingVtable
+    getter query_interface : Proc(IOfflineFilesSetting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesSetting*, UInt32)
+    getter release : Proc(IOfflineFilesSetting*, UInt32)
+    getter get_name : Proc(IOfflineFilesSetting*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_value_type : Proc(IOfflineFilesSetting*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_SETTING_VALUE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_preference : Proc(IOfflineFilesSetting*, Win32cr::System::Variant::VARIANT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_preference_scope : Proc(IOfflineFilesSetting*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_preference : Proc(IOfflineFilesSetting*, Win32cr::System::Variant::VARIANT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_preference : Proc(IOfflineFilesSetting*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_policy : Proc(IOfflineFilesSetting*, Win32cr::System::Variant::VARIANT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_policy_scope : Proc(IOfflineFilesSetting*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IOfflineFilesSetting*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_value_type, @get_preference, @get_preference_scope, @set_preference, @delete_preference, @get_policy, @get_policy_scope, @get_value)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesSetting, lpVtbl : IOfflineFilesSettingVtable* do
+  struct IOfflineFilesSetting
     GUID = LibC::GUID.new(0xd871d3f7_u32, 0xf613_u16, 0x48a1_u16, StaticArray[0x82_u8, 0x7e_u8, 0x7a_u8, 0x34_u8, 0xe5_u8, 0x60_u8, 0xff_u8, 0xf6_u8])
+    getter lpVtbl : IOfflineFilesSettingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesSetting*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2007,20 +2135,24 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IEnumOfflineFilesSettingsVtable,
-    query_interface : Proc(IEnumOfflineFilesSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumOfflineFilesSettings*, UInt32),
-    release : Proc(IEnumOfflineFilesSettings*, UInt32),
-    next__ : Proc(IEnumOfflineFilesSettings*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumOfflineFilesSettings*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumOfflineFilesSettings*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumOfflineFilesSettings*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumOfflineFilesSettingsVtable
+    getter query_interface : Proc(IEnumOfflineFilesSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumOfflineFilesSettings*, UInt32)
+    getter release : Proc(IEnumOfflineFilesSettings*, UInt32)
+    getter next__ : Proc(IEnumOfflineFilesSettings*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumOfflineFilesSettings*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumOfflineFilesSettings*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumOfflineFilesSettings*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumOfflineFilesSettings, lpVtbl : IEnumOfflineFilesSettingsVtable* do
+  struct IEnumOfflineFilesSettings
     GUID = LibC::GUID.new(0x729680c4_u32, 0x1a38_u16, 0x47bc_u16, StaticArray[0x9e_u8, 0x5c_u8, 0x2_u8, 0xc5_u8, 0x15_u8, 0x62_u8, 0xac_u8, 0x30_u8])
+    getter lpVtbl : IEnumOfflineFilesSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumOfflineFilesSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2046,33 +2178,37 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesCacheVtable,
-    query_interface : Proc(IOfflineFilesCache*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesCache*, UInt32),
-    release : Proc(IOfflineFilesCache*, UInt32),
-    synchronize : Proc(IOfflineFilesCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, UInt32, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    delete_items : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    delete_items_for_user : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    pin : Proc(IOfflineFilesCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    unpin : Proc(IOfflineFilesCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_encryption_status : Proc(IOfflineFilesCache*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    encrypt : Proc(IOfflineFilesCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    find_item : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_item_ex : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    rename_item : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_location : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_disk_space_information : Proc(IOfflineFilesCache*, UInt64*, UInt64*, UInt64*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_disk_space_limits : Proc(IOfflineFilesCache*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    process_admin_pin_policy : Proc(IOfflineFilesCache*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_setting_object : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_setting_objects : Proc(IOfflineFilesCache*, Void**, Win32cr::Foundation::HRESULT),
-    is_path_cacheable : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CACHING_MODE*, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesCacheVtable
+    getter query_interface : Proc(IOfflineFilesCache*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesCache*, UInt32)
+    getter release : Proc(IOfflineFilesCache*, UInt32)
+    getter synchronize : Proc(IOfflineFilesCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, UInt32, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter delete_items : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_items_for_user : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter pin : Proc(IOfflineFilesCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter unpin : Proc(IOfflineFilesCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_encryption_status : Proc(IOfflineFilesCache*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter encrypt : Proc(IOfflineFilesCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter find_item : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_item_ex : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter rename_item : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_location : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_disk_space_information : Proc(IOfflineFilesCache*, UInt64*, UInt64*, UInt64*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_disk_space_limits : Proc(IOfflineFilesCache*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter process_admin_pin_policy : Proc(IOfflineFilesCache*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_setting_object : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_setting_objects : Proc(IOfflineFilesCache*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_path_cacheable : Proc(IOfflineFilesCache*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CACHING_MODE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @synchronize, @delete_items, @delete_items_for_user, @pin, @unpin, @get_encryption_status, @encrypt, @find_item, @find_item_ex, @rename_item, @get_location, @get_disk_space_information, @set_disk_space_limits, @process_admin_pin_policy, @get_setting_object, @enum_setting_objects, @is_path_cacheable)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesCache, lpVtbl : IOfflineFilesCacheVtable* do
+  struct IOfflineFilesCache
     GUID = LibC::GUID.new(0x855d6203_u32, 0x7914_u16, 0x48b9_u16, StaticArray[0x8d_u8, 0x40_u8, 0x4c_u8, 0x56_u8, 0xf5_u8, 0xac_u8, 0xff_u8, 0xc5_u8])
+    getter lpVtbl : IOfflineFilesCacheVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesCache*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2137,34 +2273,38 @@ module Win32cr::Storage::OfflineFiles
   end
 
   @[Extern]
-
-  record IOfflineFilesCache2Vtable,
-    query_interface : Proc(IOfflineFilesCache2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOfflineFilesCache2*, UInt32),
-    release : Proc(IOfflineFilesCache2*, UInt32),
-    synchronize : Proc(IOfflineFilesCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, UInt32, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    delete_items : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    delete_items_for_user : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    pin : Proc(IOfflineFilesCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    unpin : Proc(IOfflineFilesCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_encryption_status : Proc(IOfflineFilesCache2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    encrypt : Proc(IOfflineFilesCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    find_item : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_item_ex : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    rename_item : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_location : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_disk_space_information : Proc(IOfflineFilesCache2*, UInt64*, UInt64*, UInt64*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_disk_space_limits : Proc(IOfflineFilesCache2*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    process_admin_pin_policy : Proc(IOfflineFilesCache2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_setting_object : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_setting_objects : Proc(IOfflineFilesCache2*, Void**, Win32cr::Foundation::HRESULT),
-    is_path_cacheable : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CACHING_MODE*, Win32cr::Foundation::HRESULT),
-    rename_item_ex : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IOfflineFilesCache2Vtable
+    getter query_interface : Proc(IOfflineFilesCache2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOfflineFilesCache2*, UInt32)
+    getter release : Proc(IOfflineFilesCache2*, UInt32)
+    getter synchronize : Proc(IOfflineFilesCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, UInt32, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter delete_items : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_items_for_user : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter pin : Proc(IOfflineFilesCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter unpin : Proc(IOfflineFilesCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_encryption_status : Proc(IOfflineFilesCache2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter encrypt : Proc(IOfflineFilesCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter find_item : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_item_ex : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter rename_item : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_location : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_disk_space_information : Proc(IOfflineFilesCache2*, UInt64*, UInt64*, UInt64*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_disk_space_limits : Proc(IOfflineFilesCache2*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter process_admin_pin_policy : Proc(IOfflineFilesCache2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_setting_object : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_setting_objects : Proc(IOfflineFilesCache2*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_path_cacheable : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Storage::OfflineFiles::OFFLINEFILES_CACHING_MODE*, Win32cr::Foundation::HRESULT)
+    getter rename_item_ex : Proc(IOfflineFilesCache2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @synchronize, @delete_items, @delete_items_for_user, @pin, @unpin, @get_encryption_status, @encrypt, @find_item, @find_item_ex, @rename_item, @get_location, @get_disk_space_information, @set_disk_space_limits, @process_admin_pin_policy, @get_setting_object, @enum_setting_objects, @is_path_cacheable, @rename_item_ex)
+    end
+  end
 
   @[Extern]
-  record IOfflineFilesCache2, lpVtbl : IOfflineFilesCache2Vtable* do
+  struct IOfflineFilesCache2
     GUID = LibC::GUID.new(0x8c075039_u32, 0x1551_u16, 0x4ed9_u16, StaticArray[0x87_u8, 0x81_u8, 0x56_u8, 0x70_u8, 0x5c_u8, 0x4_u8, 0xd3_u8, 0xc0_u8])
+    getter lpVtbl : IOfflineFilesCache2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOfflineFilesCache2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

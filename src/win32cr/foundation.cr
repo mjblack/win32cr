@@ -40,7 +40,7 @@ module Win32cr::Foundation
 
   alias PROC = Proc(LibC::IntPtrT)
 
-  alias PAPCFUNC = Proc(LibC::UIntPtrT, Void)
+  alias PAPCFUNC = Proc(LibC::UIntPtrT, Nil)
 
   TRUE = 1_i32
   FALSE = 0_i32

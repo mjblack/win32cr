@@ -881,26 +881,30 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICPaletteVtable,
-    query_interface : Proc(IWICPalette*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICPalette*, UInt32),
-    release : Proc(IWICPalette*, UInt32),
-    initialize_predefined : Proc(IWICPalette*, Win32cr::Graphics::Imaging::WICBitmapPaletteType, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    initialize_custom : Proc(IWICPalette*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    initialize_from_bitmap : Proc(IWICPalette*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    initialize_from_palette : Proc(IWICPalette*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWICPalette*, Win32cr::Graphics::Imaging::WICBitmapPaletteType*, Win32cr::Foundation::HRESULT),
-    get_color_count : Proc(IWICPalette*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_colors : Proc(IWICPalette*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_black_white : Proc(IWICPalette*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_grayscale : Proc(IWICPalette*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    has_alpha : Proc(IWICPalette*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWICPaletteVtable
+    getter query_interface : Proc(IWICPalette*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICPalette*, UInt32)
+    getter release : Proc(IWICPalette*, UInt32)
+    getter initialize_predefined : Proc(IWICPalette*, Win32cr::Graphics::Imaging::WICBitmapPaletteType, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter initialize_custom : Proc(IWICPalette*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter initialize_from_bitmap : Proc(IWICPalette*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter initialize_from_palette : Proc(IWICPalette*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWICPalette*, Win32cr::Graphics::Imaging::WICBitmapPaletteType*, Win32cr::Foundation::HRESULT)
+    getter get_color_count : Proc(IWICPalette*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_colors : Proc(IWICPalette*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_black_white : Proc(IWICPalette*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_grayscale : Proc(IWICPalette*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter has_alpha : Proc(IWICPalette*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_predefined, @initialize_custom, @initialize_from_bitmap, @initialize_from_palette, @get_type, @get_color_count, @get_colors, @is_black_white, @is_grayscale, @has_alpha)
+    end
+  end
 
   @[Extern]
-  record IWICPalette, lpVtbl : IWICPaletteVtable* do
+  struct IWICPalette
     GUID = LibC::GUID.new(0x40_u32, 0xa8f2_u16, 0x4877_u16, StaticArray[0xba_u8, 0xa_u8, 0xfd_u8, 0x2b_u8, 0x66_u8, 0x45_u8, 0xfb_u8, 0x94_u8])
+    getter lpVtbl : IWICPaletteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICPalette*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -944,21 +948,25 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapSourceVtable,
-    query_interface : Proc(IWICBitmapSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapSource*, UInt32),
-    release : Proc(IWICBitmapSource*, UInt32),
-    get_size : Proc(IWICBitmapSource*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICBitmapSource*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICBitmapSource*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICBitmapSource*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICBitmapSource*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapSourceVtable
+    getter query_interface : Proc(IWICBitmapSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapSource*, UInt32)
+    getter release : Proc(IWICBitmapSource*, UInt32)
+    getter get_size : Proc(IWICBitmapSource*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICBitmapSource*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICBitmapSource*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICBitmapSource*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICBitmapSource*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapSource, lpVtbl : IWICBitmapSourceVtable* do
+  struct IWICBitmapSource
     GUID = LibC::GUID.new(0x120_u32, 0xa8f2_u16, 0x4877_u16, StaticArray[0xba_u8, 0xa_u8, 0xfd_u8, 0x2b_u8, 0x66_u8, 0x45_u8, 0xfb_u8, 0x94_u8])
+    getter lpVtbl : IWICBitmapSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -987,23 +995,27 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICFormatConverterVtable,
-    query_interface : Proc(IWICFormatConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICFormatConverter*, UInt32),
-    release : Proc(IWICFormatConverter*, UInt32),
-    get_size : Proc(IWICFormatConverter*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICFormatConverter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICFormatConverter*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICFormatConverter*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICFormatConverter*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IWICFormatConverter*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapDitherType, Void*, Float64, Win32cr::Graphics::Imaging::WICBitmapPaletteType, Win32cr::Foundation::HRESULT),
-    can_convert : Proc(IWICFormatConverter*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWICFormatConverterVtable
+    getter query_interface : Proc(IWICFormatConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICFormatConverter*, UInt32)
+    getter release : Proc(IWICFormatConverter*, UInt32)
+    getter get_size : Proc(IWICFormatConverter*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICFormatConverter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICFormatConverter*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICFormatConverter*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICFormatConverter*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IWICFormatConverter*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapDitherType, Void*, Float64, Win32cr::Graphics::Imaging::WICBitmapPaletteType, Win32cr::Foundation::HRESULT)
+    getter can_convert : Proc(IWICFormatConverter*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @initialize__, @can_convert)
+    end
+  end
 
   @[Extern]
-  record IWICFormatConverter, lpVtbl : IWICFormatConverterVtable* do
+  struct IWICFormatConverter
     GUID = LibC::GUID.new(0x301_u32, 0xa8f2_u16, 0x4877_u16, StaticArray[0xba_u8, 0xa_u8, 0xfd_u8, 0x2b_u8, 0x66_u8, 0x45_u8, 0xfb_u8, 0x94_u8])
+    getter lpVtbl : IWICFormatConverterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICFormatConverter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1038,23 +1050,27 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICPlanarFormatConverterVtable,
-    query_interface : Proc(IWICPlanarFormatConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICPlanarFormatConverter*, UInt32),
-    release : Proc(IWICPlanarFormatConverter*, UInt32),
-    get_size : Proc(IWICPlanarFormatConverter*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICPlanarFormatConverter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICPlanarFormatConverter*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICPlanarFormatConverter*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICPlanarFormatConverter*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IWICPlanarFormatConverter*, Void**, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapDitherType, Void*, Float64, Win32cr::Graphics::Imaging::WICBitmapPaletteType, Win32cr::Foundation::HRESULT),
-    can_convert : Proc(IWICPlanarFormatConverter*, LibC::GUID*, UInt32, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWICPlanarFormatConverterVtable
+    getter query_interface : Proc(IWICPlanarFormatConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICPlanarFormatConverter*, UInt32)
+    getter release : Proc(IWICPlanarFormatConverter*, UInt32)
+    getter get_size : Proc(IWICPlanarFormatConverter*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICPlanarFormatConverter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICPlanarFormatConverter*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICPlanarFormatConverter*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICPlanarFormatConverter*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IWICPlanarFormatConverter*, Void**, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapDitherType, Void*, Float64, Win32cr::Graphics::Imaging::WICBitmapPaletteType, Win32cr::Foundation::HRESULT)
+    getter can_convert : Proc(IWICPlanarFormatConverter*, LibC::GUID*, UInt32, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @initialize__, @can_convert)
+    end
+  end
 
   @[Extern]
-  record IWICPlanarFormatConverter, lpVtbl : IWICPlanarFormatConverterVtable* do
+  struct IWICPlanarFormatConverter
     GUID = LibC::GUID.new(0xbebee9cb_u32, 0x83b0_u16, 0x4dcc_u16, StaticArray[0x81_u8, 0x32_u8, 0xb0_u8, 0xaa_u8, 0xa5_u8, 0x5e_u8, 0xac_u8, 0x96_u8])
+    getter lpVtbl : IWICPlanarFormatConverterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICPlanarFormatConverter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1089,22 +1105,26 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapScalerVtable,
-    query_interface : Proc(IWICBitmapScaler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapScaler*, UInt32),
-    release : Proc(IWICBitmapScaler*, UInt32),
-    get_size : Proc(IWICBitmapScaler*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICBitmapScaler*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICBitmapScaler*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICBitmapScaler*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICBitmapScaler*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IWICBitmapScaler*, Void*, UInt32, UInt32, Win32cr::Graphics::Imaging::WICBitmapInterpolationMode, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapScalerVtable
+    getter query_interface : Proc(IWICBitmapScaler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapScaler*, UInt32)
+    getter release : Proc(IWICBitmapScaler*, UInt32)
+    getter get_size : Proc(IWICBitmapScaler*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICBitmapScaler*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICBitmapScaler*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICBitmapScaler*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICBitmapScaler*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IWICBitmapScaler*, Void*, UInt32, UInt32, Win32cr::Graphics::Imaging::WICBitmapInterpolationMode, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapScaler, lpVtbl : IWICBitmapScalerVtable* do
+  struct IWICBitmapScaler
     GUID = LibC::GUID.new(0x302_u32, 0xa8f2_u16, 0x4877_u16, StaticArray[0xba_u8, 0xa_u8, 0xfd_u8, 0x2b_u8, 0x66_u8, 0x45_u8, 0xfb_u8, 0x94_u8])
+    getter lpVtbl : IWICBitmapScalerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapScaler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1136,22 +1156,26 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapClipperVtable,
-    query_interface : Proc(IWICBitmapClipper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapClipper*, UInt32),
-    release : Proc(IWICBitmapClipper*, UInt32),
-    get_size : Proc(IWICBitmapClipper*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICBitmapClipper*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICBitmapClipper*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICBitmapClipper*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICBitmapClipper*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IWICBitmapClipper*, Void*, Win32cr::Graphics::Imaging::WICRect*, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapClipperVtable
+    getter query_interface : Proc(IWICBitmapClipper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapClipper*, UInt32)
+    getter release : Proc(IWICBitmapClipper*, UInt32)
+    getter get_size : Proc(IWICBitmapClipper*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICBitmapClipper*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICBitmapClipper*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICBitmapClipper*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICBitmapClipper*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IWICBitmapClipper*, Void*, Win32cr::Graphics::Imaging::WICRect*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapClipper, lpVtbl : IWICBitmapClipperVtable* do
+  struct IWICBitmapClipper
     GUID = LibC::GUID.new(0xe4fbcf03_u32, 0x223d_u16, 0x4e81_u16, StaticArray[0x93_u8, 0x33_u8, 0xd6_u8, 0x35_u8, 0x55_u8, 0x6d_u8, 0xd1_u8, 0xb5_u8])
+    getter lpVtbl : IWICBitmapClipperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapClipper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1183,22 +1207,26 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapFlipRotatorVtable,
-    query_interface : Proc(IWICBitmapFlipRotator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapFlipRotator*, UInt32),
-    release : Proc(IWICBitmapFlipRotator*, UInt32),
-    get_size : Proc(IWICBitmapFlipRotator*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICBitmapFlipRotator*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICBitmapFlipRotator*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICBitmapFlipRotator*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICBitmapFlipRotator*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IWICBitmapFlipRotator*, Void*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapFlipRotatorVtable
+    getter query_interface : Proc(IWICBitmapFlipRotator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapFlipRotator*, UInt32)
+    getter release : Proc(IWICBitmapFlipRotator*, UInt32)
+    getter get_size : Proc(IWICBitmapFlipRotator*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICBitmapFlipRotator*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICBitmapFlipRotator*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICBitmapFlipRotator*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICBitmapFlipRotator*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IWICBitmapFlipRotator*, Void*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapFlipRotator, lpVtbl : IWICBitmapFlipRotatorVtable* do
+  struct IWICBitmapFlipRotator
     GUID = LibC::GUID.new(0x5009834f_u32, 0x2d6a_u16, 0x41ce_u16, StaticArray[0x9e_u8, 0x1b_u8, 0x17_u8, 0xc5_u8, 0xaf_u8, 0xf7_u8, 0xa7_u8, 0x82_u8])
+    getter lpVtbl : IWICBitmapFlipRotatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapFlipRotator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1230,23 +1258,27 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapToneMapperVtable,
-    query_interface : Proc(IWICBitmapToneMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapToneMapper*, UInt32),
-    release : Proc(IWICBitmapToneMapper*, UInt32),
-    get_size : Proc(IWICBitmapToneMapper*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICBitmapToneMapper*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICBitmapToneMapper*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICBitmapToneMapper*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICBitmapToneMapper*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    initialize_for_hdr_target : Proc(IWICBitmapToneMapper*, Void*, LibC::GUID*, Float32, Float32, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode, Win32cr::Foundation::HRESULT),
-    initialize_for_sdr_target : Proc(IWICBitmapToneMapper*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapToneMapperVtable
+    getter query_interface : Proc(IWICBitmapToneMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapToneMapper*, UInt32)
+    getter release : Proc(IWICBitmapToneMapper*, UInt32)
+    getter get_size : Proc(IWICBitmapToneMapper*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICBitmapToneMapper*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICBitmapToneMapper*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICBitmapToneMapper*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICBitmapToneMapper*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter initialize_for_hdr_target : Proc(IWICBitmapToneMapper*, Void*, LibC::GUID*, Float32, Float32, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode, Win32cr::Foundation::HRESULT)
+    getter initialize_for_sdr_target : Proc(IWICBitmapToneMapper*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @initialize_for_hdr_target, @initialize_for_sdr_target)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapToneMapper, lpVtbl : IWICBitmapToneMapperVtable* do
+  struct IWICBitmapToneMapper
     GUID = LibC::GUID.new(0x44728ded_u32, 0x1edf_u16, 0x4fe9_u16, StaticArray[0xb5_u8, 0xb_u8, 0xc8_u8, 0x9a_u8, 0x26_u8, 0x4c_u8, 0x94_u8, 0x39_u8])
+    getter lpVtbl : IWICBitmapToneMapperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapToneMapper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1281,20 +1313,24 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapLockVtable,
-    query_interface : Proc(IWICBitmapLock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapLock*, UInt32),
-    release : Proc(IWICBitmapLock*, UInt32),
-    get_size : Proc(IWICBitmapLock*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_stride : Proc(IWICBitmapLock*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_data_pointer : Proc(IWICBitmapLock*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICBitmapLock*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapLockVtable
+    getter query_interface : Proc(IWICBitmapLock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapLock*, UInt32)
+    getter release : Proc(IWICBitmapLock*, UInt32)
+    getter get_size : Proc(IWICBitmapLock*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_stride : Proc(IWICBitmapLock*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_data_pointer : Proc(IWICBitmapLock*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICBitmapLock*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_stride, @get_data_pointer, @get_pixel_format)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapLock, lpVtbl : IWICBitmapLockVtable* do
+  struct IWICBitmapLock
     GUID = LibC::GUID.new(0x123_u32, 0xa8f2_u16, 0x4877_u16, StaticArray[0xba_u8, 0xa_u8, 0xfd_u8, 0x2b_u8, 0x66_u8, 0x45_u8, 0xfb_u8, 0x94_u8])
+    getter lpVtbl : IWICBitmapLockVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapLock*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1320,24 +1356,28 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapVtable,
-    query_interface : Proc(IWICBitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmap*, UInt32),
-    release : Proc(IWICBitmap*, UInt32),
-    get_size : Proc(IWICBitmap*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICBitmap*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICBitmap*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICBitmap*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICBitmap*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IWICBitmap*, Win32cr::Graphics::Imaging::WICRect*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_palette : Proc(IWICBitmap*, Void*, Win32cr::Foundation::HRESULT),
-    set_resolution : Proc(IWICBitmap*, Float64, Float64, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapVtable
+    getter query_interface : Proc(IWICBitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmap*, UInt32)
+    getter release : Proc(IWICBitmap*, UInt32)
+    getter get_size : Proc(IWICBitmap*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICBitmap*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICBitmap*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICBitmap*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICBitmap*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IWICBitmap*, Win32cr::Graphics::Imaging::WICRect*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_palette : Proc(IWICBitmap*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_resolution : Proc(IWICBitmap*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @lock, @set_palette, @set_resolution)
+    end
+  end
 
   @[Extern]
-  record IWICBitmap, lpVtbl : IWICBitmapVtable* do
+  struct IWICBitmap
     GUID = LibC::GUID.new(0x121_u32, 0xa8f2_u16, 0x4877_u16, StaticArray[0xba_u8, 0xa_u8, 0xfd_u8, 0x2b_u8, 0x66_u8, 0x45_u8, 0xfb_u8, 0x94_u8])
+    getter lpVtbl : IWICBitmapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1375,22 +1415,26 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICColorContextVtable,
-    query_interface : Proc(IWICColorContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICColorContext*, UInt32),
-    release : Proc(IWICColorContext*, UInt32),
-    initialize_from_filename : Proc(IWICColorContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    initialize_from_memory : Proc(IWICColorContext*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    initialize_from_exif_color_space : Proc(IWICColorContext*, UInt32, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWICColorContext*, Win32cr::Graphics::Imaging::WICColorContextType*, Win32cr::Foundation::HRESULT),
-    get_profile_bytes : Proc(IWICColorContext*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_exif_color_space : Proc(IWICColorContext*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWICColorContextVtable
+    getter query_interface : Proc(IWICColorContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICColorContext*, UInt32)
+    getter release : Proc(IWICColorContext*, UInt32)
+    getter initialize_from_filename : Proc(IWICColorContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter initialize_from_memory : Proc(IWICColorContext*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter initialize_from_exif_color_space : Proc(IWICColorContext*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWICColorContext*, Win32cr::Graphics::Imaging::WICColorContextType*, Win32cr::Foundation::HRESULT)
+    getter get_profile_bytes : Proc(IWICColorContext*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_exif_color_space : Proc(IWICColorContext*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_from_filename, @initialize_from_memory, @initialize_from_exif_color_space, @get_type, @get_profile_bytes, @get_exif_color_space)
+    end
+  end
 
   @[Extern]
-  record IWICColorContext, lpVtbl : IWICColorContextVtable* do
+  struct IWICColorContext
     GUID = LibC::GUID.new(0x3c613a02_u32, 0x34b2_u16, 0x44ea_u16, StaticArray[0x9a_u8, 0x7c_u8, 0x45_u8, 0xae_u8, 0xa9_u8, 0xc6_u8, 0xfd_u8, 0x6d_u8])
+    getter lpVtbl : IWICColorContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICColorContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1422,22 +1466,26 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICColorTransformVtable,
-    query_interface : Proc(IWICColorTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICColorTransform*, UInt32),
-    release : Proc(IWICColorTransform*, UInt32),
-    get_size : Proc(IWICColorTransform*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICColorTransform*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICColorTransform*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICColorTransform*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICColorTransform*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IWICColorTransform*, Void*, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IWICColorTransformVtable
+    getter query_interface : Proc(IWICColorTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICColorTransform*, UInt32)
+    getter release : Proc(IWICColorTransform*, UInt32)
+    getter get_size : Proc(IWICColorTransform*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICColorTransform*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICColorTransform*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICColorTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICColorTransform*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IWICColorTransform*, Void*, Void*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IWICColorTransform, lpVtbl : IWICColorTransformVtable* do
+  struct IWICColorTransform
     GUID = LibC::GUID.new(0xb66f034f_u32, 0xd0e2_u16, 0x40ab_u16, StaticArray[0xb4_u8, 0x36_u8, 0x6d_u8, 0xe3_u8, 0x9e_u8, 0x32_u8, 0x1a_u8, 0x94_u8])
+    getter lpVtbl : IWICColorTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICColorTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1469,18 +1517,22 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICFastMetadataEncoderVtable,
-    query_interface : Proc(IWICFastMetadataEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICFastMetadataEncoder*, UInt32),
-    release : Proc(IWICFastMetadataEncoder*, UInt32),
-    commit : Proc(IWICFastMetadataEncoder*, Win32cr::Foundation::HRESULT),
-    get_metadata_query_writer : Proc(IWICFastMetadataEncoder*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICFastMetadataEncoderVtable
+    getter query_interface : Proc(IWICFastMetadataEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICFastMetadataEncoder*, UInt32)
+    getter release : Proc(IWICFastMetadataEncoder*, UInt32)
+    getter commit : Proc(IWICFastMetadataEncoder*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_query_writer : Proc(IWICFastMetadataEncoder*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @get_metadata_query_writer)
+    end
+  end
 
   @[Extern]
-  record IWICFastMetadataEncoder, lpVtbl : IWICFastMetadataEncoderVtable* do
+  struct IWICFastMetadataEncoder
     GUID = LibC::GUID.new(0xb84e2c09_u32, 0x78c9_u16, 0x4ac4_u16, StaticArray[0x8b_u8, 0xd3_u8, 0x52_u8, 0x4a_u8, 0xe1_u8, 0x66_u8, 0x3a_u8, 0x2f_u8])
+    getter lpVtbl : IWICFastMetadataEncoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICFastMetadataEncoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1500,31 +1552,35 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICStreamVtable,
-    query_interface : Proc(IWICStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICStream*, UInt32),
-    release : Proc(IWICStream*, UInt32),
-    read : Proc(IWICStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(IWICStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IWICStream*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(IWICStream*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IWICStream*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IWICStream*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(IWICStream*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(IWICStream*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(IWICStream*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(IWICStream*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWICStream*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_from_i_stream : Proc(IWICStream*, Void*, Win32cr::Foundation::HRESULT),
-    initialize_from_filename : Proc(IWICStream*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    initialize_from_memory : Proc(IWICStream*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    initialize_from_i_stream_region : Proc(IWICStream*, Void*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IWICStreamVtable
+    getter query_interface : Proc(IWICStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICStream*, UInt32)
+    getter release : Proc(IWICStream*, UInt32)
+    getter read : Proc(IWICStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IWICStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IWICStream*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(IWICStream*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IWICStream*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IWICStream*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(IWICStream*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(IWICStream*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(IWICStream*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(IWICStream*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWICStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_from_i_stream : Proc(IWICStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter initialize_from_filename : Proc(IWICStream*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter initialize_from_memory : Proc(IWICStream*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter initialize_from_i_stream_region : Proc(IWICStream*, Void*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @initialize_from_i_stream, @initialize_from_filename, @initialize_from_memory, @initialize_from_i_stream_region)
+    end
+  end
 
   @[Extern]
-  record IWICStream, lpVtbl : IWICStreamVtable* do
+  struct IWICStream
     GUID = LibC::GUID.new(0x135ff860_u32, 0x22b7_u16, 0x4ddf_u16, StaticArray[0xb0_u8, 0xf6_u8, 0x21_u8, 0x8f_u8, 0x4f_u8, 0x29_u8, 0x9a_u8, 0x43_u8])
+    getter lpVtbl : IWICStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1583,20 +1639,24 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICEnumMetadataItemVtable,
-    query_interface : Proc(IWICEnumMetadataItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICEnumMetadataItem*, UInt32),
-    release : Proc(IWICEnumMetadataItem*, UInt32),
-    next__ : Proc(IWICEnumMetadataItem*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IWICEnumMetadataItem*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IWICEnumMetadataItem*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWICEnumMetadataItem*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICEnumMetadataItemVtable
+    getter query_interface : Proc(IWICEnumMetadataItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICEnumMetadataItem*, UInt32)
+    getter release : Proc(IWICEnumMetadataItem*, UInt32)
+    getter next__ : Proc(IWICEnumMetadataItem*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IWICEnumMetadataItem*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IWICEnumMetadataItem*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWICEnumMetadataItem*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IWICEnumMetadataItem, lpVtbl : IWICEnumMetadataItemVtable* do
+  struct IWICEnumMetadataItem
     GUID = LibC::GUID.new(0xdc2bb46d_u32, 0x3f07_u16, 0x481e_u16, StaticArray[0x86_u8, 0x25_u8, 0x22_u8, 0xc_u8, 0x4a_u8, 0xed_u8, 0xbb_u8, 0x33_u8])
+    getter lpVtbl : IWICEnumMetadataItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICEnumMetadataItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1622,20 +1682,24 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICMetadataQueryReaderVtable,
-    query_interface : Proc(IWICMetadataQueryReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICMetadataQueryReader*, UInt32),
-    release : Proc(IWICMetadataQueryReader*, UInt32),
-    get_container_format : Proc(IWICMetadataQueryReader*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_location : Proc(IWICMetadataQueryReader*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metadata_by_name : Proc(IWICMetadataQueryReader*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IWICMetadataQueryReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICMetadataQueryReaderVtable
+    getter query_interface : Proc(IWICMetadataQueryReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICMetadataQueryReader*, UInt32)
+    getter release : Proc(IWICMetadataQueryReader*, UInt32)
+    getter get_container_format : Proc(IWICMetadataQueryReader*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_location : Proc(IWICMetadataQueryReader*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_by_name : Proc(IWICMetadataQueryReader*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IWICMetadataQueryReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_container_format, @get_location, @get_metadata_by_name, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IWICMetadataQueryReader, lpVtbl : IWICMetadataQueryReaderVtable* do
+  struct IWICMetadataQueryReader
     GUID = LibC::GUID.new(0x30989668_u32, 0xe1c9_u16, 0x4597_u16, StaticArray[0xb3_u8, 0x95_u8, 0x45_u8, 0x8e_u8, 0xed_u8, 0xb8_u8, 0x8_u8, 0xdf_u8])
+    getter lpVtbl : IWICMetadataQueryReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICMetadataQueryReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1661,22 +1725,26 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICMetadataQueryWriterVtable,
-    query_interface : Proc(IWICMetadataQueryWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICMetadataQueryWriter*, UInt32),
-    release : Proc(IWICMetadataQueryWriter*, UInt32),
-    get_container_format : Proc(IWICMetadataQueryWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_location : Proc(IWICMetadataQueryWriter*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metadata_by_name : Proc(IWICMetadataQueryWriter*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IWICMetadataQueryWriter*, Void**, Win32cr::Foundation::HRESULT),
-    set_metadata_by_name : Proc(IWICMetadataQueryWriter*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    remove_metadata_by_name : Proc(IWICMetadataQueryWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWICMetadataQueryWriterVtable
+    getter query_interface : Proc(IWICMetadataQueryWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICMetadataQueryWriter*, UInt32)
+    getter release : Proc(IWICMetadataQueryWriter*, UInt32)
+    getter get_container_format : Proc(IWICMetadataQueryWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_location : Proc(IWICMetadataQueryWriter*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_by_name : Proc(IWICMetadataQueryWriter*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IWICMetadataQueryWriter*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_metadata_by_name : Proc(IWICMetadataQueryWriter*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove_metadata_by_name : Proc(IWICMetadataQueryWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_container_format, @get_location, @get_metadata_by_name, @get_enumerator, @set_metadata_by_name, @remove_metadata_by_name)
+    end
+  end
 
   @[Extern]
-  record IWICMetadataQueryWriter, lpVtbl : IWICMetadataQueryWriterVtable* do
+  struct IWICMetadataQueryWriter
     GUID = LibC::GUID.new(0xa721791a_u32, 0xdef_u16, 0x4d06_u16, StaticArray[0xbd_u8, 0x91_u8, 0x21_u8, 0x18_u8, 0xbf_u8, 0x1d_u8, 0xb1_u8, 0xb_u8])
+    getter lpVtbl : IWICMetadataQueryWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICMetadataQueryWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1708,26 +1776,30 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapEncoderVtable,
-    query_interface : Proc(IWICBitmapEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapEncoder*, UInt32),
-    release : Proc(IWICBitmapEncoder*, UInt32),
-    initialize__ : Proc(IWICBitmapEncoder*, Void*, Win32cr::Graphics::Imaging::WICBitmapEncoderCacheOption, Win32cr::Foundation::HRESULT),
-    get_container_format : Proc(IWICBitmapEncoder*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_encoder_info : Proc(IWICBitmapEncoder*, Void**, Win32cr::Foundation::HRESULT),
-    set_color_contexts : Proc(IWICBitmapEncoder*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_palette : Proc(IWICBitmapEncoder*, Void*, Win32cr::Foundation::HRESULT),
-    set_thumbnail : Proc(IWICBitmapEncoder*, Void*, Win32cr::Foundation::HRESULT),
-    set_preview : Proc(IWICBitmapEncoder*, Void*, Win32cr::Foundation::HRESULT),
-    create_new_frame : Proc(IWICBitmapEncoder*, Void**, Void**, Win32cr::Foundation::HRESULT),
-    commit : Proc(IWICBitmapEncoder*, Win32cr::Foundation::HRESULT),
-    get_metadata_query_writer : Proc(IWICBitmapEncoder*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapEncoderVtable
+    getter query_interface : Proc(IWICBitmapEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapEncoder*, UInt32)
+    getter release : Proc(IWICBitmapEncoder*, UInt32)
+    getter initialize__ : Proc(IWICBitmapEncoder*, Void*, Win32cr::Graphics::Imaging::WICBitmapEncoderCacheOption, Win32cr::Foundation::HRESULT)
+    getter get_container_format : Proc(IWICBitmapEncoder*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_encoder_info : Proc(IWICBitmapEncoder*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_color_contexts : Proc(IWICBitmapEncoder*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_palette : Proc(IWICBitmapEncoder*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_thumbnail : Proc(IWICBitmapEncoder*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_preview : Proc(IWICBitmapEncoder*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_new_frame : Proc(IWICBitmapEncoder*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IWICBitmapEncoder*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_query_writer : Proc(IWICBitmapEncoder*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_container_format, @get_encoder_info, @set_color_contexts, @set_palette, @set_thumbnail, @set_preview, @create_new_frame, @commit, @get_metadata_query_writer)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapEncoder, lpVtbl : IWICBitmapEncoderVtable* do
+  struct IWICBitmapEncoder
     GUID = LibC::GUID.new(0x103_u32, 0xa8f2_u16, 0x4877_u16, StaticArray[0xba_u8, 0xa_u8, 0xfd_u8, 0x2b_u8, 0x66_u8, 0x45_u8, 0xfb_u8, 0x94_u8])
+    getter lpVtbl : IWICBitmapEncoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapEncoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1771,27 +1843,31 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapFrameEncodeVtable,
-    query_interface : Proc(IWICBitmapFrameEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapFrameEncode*, UInt32),
-    release : Proc(IWICBitmapFrameEncode*, UInt32),
-    initialize__ : Proc(IWICBitmapFrameEncode*, Void*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(IWICBitmapFrameEncode*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_resolution : Proc(IWICBitmapFrameEncode*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    set_pixel_format : Proc(IWICBitmapFrameEncode*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_color_contexts : Proc(IWICBitmapFrameEncode*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_palette : Proc(IWICBitmapFrameEncode*, Void*, Win32cr::Foundation::HRESULT),
-    set_thumbnail : Proc(IWICBitmapFrameEncode*, Void*, Win32cr::Foundation::HRESULT),
-    write_pixels : Proc(IWICBitmapFrameEncode*, UInt32, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    write_source : Proc(IWICBitmapFrameEncode*, Void*, Win32cr::Graphics::Imaging::WICRect*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IWICBitmapFrameEncode*, Win32cr::Foundation::HRESULT),
-    get_metadata_query_writer : Proc(IWICBitmapFrameEncode*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapFrameEncodeVtable
+    getter query_interface : Proc(IWICBitmapFrameEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapFrameEncode*, UInt32)
+    getter release : Proc(IWICBitmapFrameEncode*, UInt32)
+    getter initialize__ : Proc(IWICBitmapFrameEncode*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(IWICBitmapFrameEncode*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_resolution : Proc(IWICBitmapFrameEncode*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter set_pixel_format : Proc(IWICBitmapFrameEncode*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_color_contexts : Proc(IWICBitmapFrameEncode*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_palette : Proc(IWICBitmapFrameEncode*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_thumbnail : Proc(IWICBitmapFrameEncode*, Void*, Win32cr::Foundation::HRESULT)
+    getter write_pixels : Proc(IWICBitmapFrameEncode*, UInt32, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter write_source : Proc(IWICBitmapFrameEncode*, Void*, Win32cr::Graphics::Imaging::WICRect*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IWICBitmapFrameEncode*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_query_writer : Proc(IWICBitmapFrameEncode*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @set_size, @set_resolution, @set_pixel_format, @set_color_contexts, @set_palette, @set_thumbnail, @write_pixels, @write_source, @commit, @get_metadata_query_writer)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapFrameEncode, lpVtbl : IWICBitmapFrameEncodeVtable* do
+  struct IWICBitmapFrameEncode
     GUID = LibC::GUID.new(0x105_u32, 0xa8f2_u16, 0x4877_u16, StaticArray[0xba_u8, 0xa_u8, 0xfd_u8, 0x2b_u8, 0x66_u8, 0x45_u8, 0xfb_u8, 0x94_u8])
+    getter lpVtbl : IWICBitmapFrameEncodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapFrameEncode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1838,18 +1914,22 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICPlanarBitmapFrameEncodeVtable,
-    query_interface : Proc(IWICPlanarBitmapFrameEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICPlanarBitmapFrameEncode*, UInt32),
-    release : Proc(IWICPlanarBitmapFrameEncode*, UInt32),
-    write_pixels : Proc(IWICPlanarBitmapFrameEncode*, UInt32, Win32cr::Graphics::Imaging::WICBitmapPlane*, UInt32, Win32cr::Foundation::HRESULT),
-    write_source : Proc(IWICPlanarBitmapFrameEncode*, Void**, UInt32, Win32cr::Graphics::Imaging::WICRect*, Win32cr::Foundation::HRESULT)
-
+  struct IWICPlanarBitmapFrameEncodeVtable
+    getter query_interface : Proc(IWICPlanarBitmapFrameEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICPlanarBitmapFrameEncode*, UInt32)
+    getter release : Proc(IWICPlanarBitmapFrameEncode*, UInt32)
+    getter write_pixels : Proc(IWICPlanarBitmapFrameEncode*, UInt32, Win32cr::Graphics::Imaging::WICBitmapPlane*, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_source : Proc(IWICPlanarBitmapFrameEncode*, Void**, UInt32, Win32cr::Graphics::Imaging::WICRect*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @write_pixels, @write_source)
+    end
+  end
 
   @[Extern]
-  record IWICPlanarBitmapFrameEncode, lpVtbl : IWICPlanarBitmapFrameEncodeVtable* do
+  struct IWICPlanarBitmapFrameEncode
     GUID = LibC::GUID.new(0xf928b7b8_u32, 0x2221_u16, 0x40c1_u16, StaticArray[0xb7_u8, 0x2e_u8, 0x7e_u8, 0x82_u8, 0xf1_u8, 0x97_u8, 0x4d_u8, 0x1a_u8])
+    getter lpVtbl : IWICPlanarBitmapFrameEncodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICPlanarBitmapFrameEncode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1869,27 +1949,31 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapDecoderVtable,
-    query_interface : Proc(IWICBitmapDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapDecoder*, UInt32),
-    release : Proc(IWICBitmapDecoder*, UInt32),
-    query_capability : Proc(IWICBitmapDecoder*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IWICBitmapDecoder*, Void*, Win32cr::Graphics::Imaging::WICDecodeOptions, Win32cr::Foundation::HRESULT),
-    get_container_format : Proc(IWICBitmapDecoder*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_decoder_info : Proc(IWICBitmapDecoder*, Void**, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICBitmapDecoder*, Void*, Win32cr::Foundation::HRESULT),
-    get_metadata_query_reader : Proc(IWICBitmapDecoder*, Void**, Win32cr::Foundation::HRESULT),
-    get_preview : Proc(IWICBitmapDecoder*, Void**, Win32cr::Foundation::HRESULT),
-    get_color_contexts : Proc(IWICBitmapDecoder*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thumbnail : Proc(IWICBitmapDecoder*, Void**, Win32cr::Foundation::HRESULT),
-    get_frame_count : Proc(IWICBitmapDecoder*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_frame : Proc(IWICBitmapDecoder*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapDecoderVtable
+    getter query_interface : Proc(IWICBitmapDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapDecoder*, UInt32)
+    getter release : Proc(IWICBitmapDecoder*, UInt32)
+    getter query_capability : Proc(IWICBitmapDecoder*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IWICBitmapDecoder*, Void*, Win32cr::Graphics::Imaging::WICDecodeOptions, Win32cr::Foundation::HRESULT)
+    getter get_container_format : Proc(IWICBitmapDecoder*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_decoder_info : Proc(IWICBitmapDecoder*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICBitmapDecoder*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_query_reader : Proc(IWICBitmapDecoder*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_preview : Proc(IWICBitmapDecoder*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_color_contexts : Proc(IWICBitmapDecoder*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thumbnail : Proc(IWICBitmapDecoder*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_frame_count : Proc(IWICBitmapDecoder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_frame : Proc(IWICBitmapDecoder*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_capability, @initialize__, @get_container_format, @get_decoder_info, @copy_palette, @get_metadata_query_reader, @get_preview, @get_color_contexts, @get_thumbnail, @get_frame_count, @get_frame)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapDecoder, lpVtbl : IWICBitmapDecoderVtable* do
+  struct IWICBitmapDecoder
     GUID = LibC::GUID.new(0x9edde9e7_u32, 0x8dee_u16, 0x47ea_u16, StaticArray[0x99_u8, 0xdf_u8, 0xe6_u8, 0xfa_u8, 0xf2_u8, 0xed_u8, 0x44_u8, 0xbf_u8])
+    getter lpVtbl : IWICBitmapDecoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapDecoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1936,20 +2020,24 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapSourceTransformVtable,
-    query_interface : Proc(IWICBitmapSourceTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapSourceTransform*, UInt32),
-    release : Proc(IWICBitmapSourceTransform*, UInt32),
-    copy_pixels : Proc(IWICBitmapSourceTransform*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_closest_size : Proc(IWICBitmapSourceTransform*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_closest_pixel_format : Proc(IWICBitmapSourceTransform*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    does_support_transform : Proc(IWICBitmapSourceTransform*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapSourceTransformVtable
+    getter query_interface : Proc(IWICBitmapSourceTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapSourceTransform*, UInt32)
+    getter release : Proc(IWICBitmapSourceTransform*, UInt32)
+    getter copy_pixels : Proc(IWICBitmapSourceTransform*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_closest_size : Proc(IWICBitmapSourceTransform*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_closest_pixel_format : Proc(IWICBitmapSourceTransform*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter does_support_transform : Proc(IWICBitmapSourceTransform*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @copy_pixels, @get_closest_size, @get_closest_pixel_format, @does_support_transform)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapSourceTransform, lpVtbl : IWICBitmapSourceTransformVtable* do
+  struct IWICBitmapSourceTransform
     GUID = LibC::GUID.new(0x3b16811b_u32, 0x6a43_u16, 0x4ec9_u16, StaticArray[0xb7_u8, 0x13_u8, 0x3d_u8, 0x5a_u8, 0xc_u8, 0x13_u8, 0xb9_u8, 0x40_u8])
+    getter lpVtbl : IWICBitmapSourceTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapSourceTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1975,21 +2063,25 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapSourceTransform2Vtable,
-    query_interface : Proc(IWICBitmapSourceTransform2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapSourceTransform2*, UInt32),
-    release : Proc(IWICBitmapSourceTransform2*, UInt32),
-    copy_pixels : Proc(IWICBitmapSourceTransform2*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_closest_size : Proc(IWICBitmapSourceTransform2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_closest_pixel_format : Proc(IWICBitmapSourceTransform2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    does_support_transform : Proc(IWICBitmapSourceTransform2*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_color_contexts_for_pixel_format : Proc(IWICBitmapSourceTransform2*, LibC::GUID*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapSourceTransform2Vtable
+    getter query_interface : Proc(IWICBitmapSourceTransform2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapSourceTransform2*, UInt32)
+    getter release : Proc(IWICBitmapSourceTransform2*, UInt32)
+    getter copy_pixels : Proc(IWICBitmapSourceTransform2*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_closest_size : Proc(IWICBitmapSourceTransform2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_closest_pixel_format : Proc(IWICBitmapSourceTransform2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter does_support_transform : Proc(IWICBitmapSourceTransform2*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_color_contexts_for_pixel_format : Proc(IWICBitmapSourceTransform2*, LibC::GUID*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @copy_pixels, @get_closest_size, @get_closest_pixel_format, @does_support_transform, @get_color_contexts_for_pixel_format)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapSourceTransform2, lpVtbl : IWICBitmapSourceTransform2Vtable* do
+  struct IWICBitmapSourceTransform2
     GUID = LibC::GUID.new(0xc3373fdf_u32, 0x6d39_u16, 0x4e5f_u16, StaticArray[0x8e_u8, 0x79_u8, 0xbf_u8, 0x40_u8, 0xc0_u8, 0xb7_u8, 0xed_u8, 0x77_u8])
+    getter lpVtbl : IWICBitmapSourceTransform2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapSourceTransform2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2018,18 +2110,22 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICPlanarBitmapSourceTransformVtable,
-    query_interface : Proc(IWICPlanarBitmapSourceTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICPlanarBitmapSourceTransform*, UInt32),
-    release : Proc(IWICPlanarBitmapSourceTransform*, UInt32),
-    does_support_transform : Proc(IWICPlanarBitmapSourceTransform*, UInt32*, UInt32*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Graphics::Imaging::WICPlanarOptions, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapPlaneDescription*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICPlanarBitmapSourceTransform*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Graphics::Imaging::WICPlanarOptions, Win32cr::Graphics::Imaging::WICBitmapPlane*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWICPlanarBitmapSourceTransformVtable
+    getter query_interface : Proc(IWICPlanarBitmapSourceTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICPlanarBitmapSourceTransform*, UInt32)
+    getter release : Proc(IWICPlanarBitmapSourceTransform*, UInt32)
+    getter does_support_transform : Proc(IWICPlanarBitmapSourceTransform*, UInt32*, UInt32*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Graphics::Imaging::WICPlanarOptions, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapPlaneDescription*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICPlanarBitmapSourceTransform*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Win32cr::Graphics::Imaging::WICPlanarOptions, Win32cr::Graphics::Imaging::WICBitmapPlane*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @does_support_transform, @copy_pixels)
+    end
+  end
 
   @[Extern]
-  record IWICPlanarBitmapSourceTransform, lpVtbl : IWICPlanarBitmapSourceTransformVtable* do
+  struct IWICPlanarBitmapSourceTransform
     GUID = LibC::GUID.new(0x3aff9cce_u32, 0xbe95_u16, 0x4303_u16, StaticArray[0xb9_u8, 0x27_u8, 0xe7_u8, 0xd1_u8, 0x6f_u8, 0xf4_u8, 0xa6_u8, 0x13_u8])
+    getter lpVtbl : IWICPlanarBitmapSourceTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICPlanarBitmapSourceTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2049,24 +2145,28 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapFrameDecodeVtable,
-    query_interface : Proc(IWICBitmapFrameDecode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapFrameDecode*, UInt32),
-    release : Proc(IWICBitmapFrameDecode*, UInt32),
-    get_size : Proc(IWICBitmapFrameDecode*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICBitmapFrameDecode*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICBitmapFrameDecode*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICBitmapFrameDecode*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICBitmapFrameDecode*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_metadata_query_reader : Proc(IWICBitmapFrameDecode*, Void**, Win32cr::Foundation::HRESULT),
-    get_color_contexts : Proc(IWICBitmapFrameDecode*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thumbnail : Proc(IWICBitmapFrameDecode*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapFrameDecodeVtable
+    getter query_interface : Proc(IWICBitmapFrameDecode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapFrameDecode*, UInt32)
+    getter release : Proc(IWICBitmapFrameDecode*, UInt32)
+    getter get_size : Proc(IWICBitmapFrameDecode*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICBitmapFrameDecode*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICBitmapFrameDecode*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICBitmapFrameDecode*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICBitmapFrameDecode*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_query_reader : Proc(IWICBitmapFrameDecode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_color_contexts : Proc(IWICBitmapFrameDecode*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thumbnail : Proc(IWICBitmapFrameDecode*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @get_metadata_query_reader, @get_color_contexts, @get_thumbnail)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapFrameDecode, lpVtbl : IWICBitmapFrameDecodeVtable* do
+  struct IWICBitmapFrameDecode
     GUID = LibC::GUID.new(0x3b16811b_u32, 0x6a43_u16, 0x4ec9_u16, StaticArray[0xa8_u8, 0x13_u8, 0x3d_u8, 0x93_u8, 0xc_u8, 0x13_u8, 0xb9_u8, 0x40_u8])
+    getter lpVtbl : IWICBitmapFrameDecodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapFrameDecode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2104,18 +2204,22 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapFrameChainReaderVtable,
-    query_interface : Proc(IWICBitmapFrameChainReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapFrameChainReader*, UInt32),
-    release : Proc(IWICBitmapFrameChainReader*, UInt32),
-    get_chained_frame_count : Proc(IWICBitmapFrameChainReader*, Win32cr::Graphics::Imaging::WICBitmapChainType, UInt32*, Win32cr::Foundation::HRESULT),
-    get_chained_frame : Proc(IWICBitmapFrameChainReader*, Win32cr::Graphics::Imaging::WICBitmapChainType, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapFrameChainReaderVtable
+    getter query_interface : Proc(IWICBitmapFrameChainReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapFrameChainReader*, UInt32)
+    getter release : Proc(IWICBitmapFrameChainReader*, UInt32)
+    getter get_chained_frame_count : Proc(IWICBitmapFrameChainReader*, Win32cr::Graphics::Imaging::WICBitmapChainType, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_chained_frame : Proc(IWICBitmapFrameChainReader*, Win32cr::Graphics::Imaging::WICBitmapChainType, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_chained_frame_count, @get_chained_frame)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapFrameChainReader, lpVtbl : IWICBitmapFrameChainReaderVtable* do
+  struct IWICBitmapFrameChainReader
     GUID = LibC::GUID.new(0xc599495_u32, 0xa120_u16, 0x4222_u16, StaticArray[0x91_u8, 0x30_u8, 0xa8_u8, 0xc2_u8, 0x94_u8, 0x10_u8, 0xbd_u8, 0xb_u8])
+    getter lpVtbl : IWICBitmapFrameChainReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapFrameChainReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2135,18 +2239,22 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapFrameChainWriterVtable,
-    query_interface : Proc(IWICBitmapFrameChainWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapFrameChainWriter*, UInt32),
-    release : Proc(IWICBitmapFrameChainWriter*, UInt32),
-    append_frame_to_chain : Proc(IWICBitmapFrameChainWriter*, Win32cr::Graphics::Imaging::WICBitmapChainType, Void**, Void**, Win32cr::Foundation::HRESULT),
-    does_support_chain_type : Proc(IWICBitmapFrameChainWriter*, Win32cr::Graphics::Imaging::WICBitmapChainType, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapFrameChainWriterVtable
+    getter query_interface : Proc(IWICBitmapFrameChainWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapFrameChainWriter*, UInt32)
+    getter release : Proc(IWICBitmapFrameChainWriter*, UInt32)
+    getter append_frame_to_chain : Proc(IWICBitmapFrameChainWriter*, Win32cr::Graphics::Imaging::WICBitmapChainType, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter does_support_chain_type : Proc(IWICBitmapFrameChainWriter*, Win32cr::Graphics::Imaging::WICBitmapChainType, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @append_frame_to_chain, @does_support_chain_type)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapFrameChainWriter, lpVtbl : IWICBitmapFrameChainWriterVtable* do
+  struct IWICBitmapFrameChainWriter
     GUID = LibC::GUID.new(0x40d9ea28_u32, 0x4768_u16, 0x47b3_u16, StaticArray[0x8c_u8, 0x12_u8, 0x55_u8, 0x8a_u8, 0x48_u8, 0xe9_u8, 0x8e_u8, 0x38_u8])
+    getter lpVtbl : IWICBitmapFrameChainWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapFrameChainWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2166,19 +2274,23 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICProgressiveLevelControlVtable,
-    query_interface : Proc(IWICProgressiveLevelControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICProgressiveLevelControl*, UInt32),
-    release : Proc(IWICProgressiveLevelControl*, UInt32),
-    get_level_count : Proc(IWICProgressiveLevelControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_level : Proc(IWICProgressiveLevelControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_current_level : Proc(IWICProgressiveLevelControl*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWICProgressiveLevelControlVtable
+    getter query_interface : Proc(IWICProgressiveLevelControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICProgressiveLevelControl*, UInt32)
+    getter release : Proc(IWICProgressiveLevelControl*, UInt32)
+    getter get_level_count : Proc(IWICProgressiveLevelControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_level : Proc(IWICProgressiveLevelControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_current_level : Proc(IWICProgressiveLevelControl*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_level_count, @get_current_level, @set_current_level)
+    end
+  end
 
   @[Extern]
-  record IWICProgressiveLevelControl, lpVtbl : IWICProgressiveLevelControlVtable* do
+  struct IWICProgressiveLevelControl
     GUID = LibC::GUID.new(0xdaac296f_u32, 0x7aa5_u16, 0x4dbf_u16, StaticArray[0x8d_u8, 0x15_u8, 0x22_u8, 0x5c_u8, 0x59_u8, 0x76_u8, 0xf8_u8, 0x91_u8])
+    getter lpVtbl : IWICProgressiveLevelControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICProgressiveLevelControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2201,19 +2313,23 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICDisplayAdaptationControlVtable,
-    query_interface : Proc(IWICDisplayAdaptationControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICDisplayAdaptationControl*, UInt32),
-    release : Proc(IWICDisplayAdaptationControl*, UInt32),
-    does_support_changing_max_luminance : Proc(IWICDisplayAdaptationControl*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_display_max_luminance : Proc(IWICDisplayAdaptationControl*, Float32, Win32cr::Foundation::HRESULT),
-    get_display_max_luminance : Proc(IWICDisplayAdaptationControl*, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct IWICDisplayAdaptationControlVtable
+    getter query_interface : Proc(IWICDisplayAdaptationControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICDisplayAdaptationControl*, UInt32)
+    getter release : Proc(IWICDisplayAdaptationControl*, UInt32)
+    getter does_support_changing_max_luminance : Proc(IWICDisplayAdaptationControl*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_display_max_luminance : Proc(IWICDisplayAdaptationControl*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_display_max_luminance : Proc(IWICDisplayAdaptationControl*, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @does_support_changing_max_luminance, @set_display_max_luminance, @get_display_max_luminance)
+    end
+  end
 
   @[Extern]
-  record IWICDisplayAdaptationControl, lpVtbl : IWICDisplayAdaptationControlVtable* do
+  struct IWICDisplayAdaptationControl
     GUID = LibC::GUID.new(0xde9d91d2_u32, 0x70b4_u16, 0x4f41_u16, StaticArray[0x83_u8, 0x6c_u8, 0x25_u8, 0xfc_u8, 0xd3_u8, 0x96_u8, 0x26_u8, 0xd3_u8])
+    getter lpVtbl : IWICDisplayAdaptationControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICDisplayAdaptationControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2236,24 +2352,28 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICDisplayAdaptationControl2Vtable,
-    query_interface : Proc(IWICDisplayAdaptationControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICDisplayAdaptationControl2*, UInt32),
-    release : Proc(IWICDisplayAdaptationControl2*, UInt32),
-    does_support_changing_max_luminance : Proc(IWICDisplayAdaptationControl2*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_display_max_luminance : Proc(IWICDisplayAdaptationControl2*, Float32, Win32cr::Foundation::HRESULT),
-    get_display_max_luminance : Proc(IWICDisplayAdaptationControl2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_sdr_white_level : Proc(IWICDisplayAdaptationControl2*, Float32, Win32cr::Foundation::HRESULT),
-    get_sdr_white_level : Proc(IWICDisplayAdaptationControl2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_tone_mapping_mode : Proc(IWICDisplayAdaptationControl2*, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode, Win32cr::Foundation::HRESULT),
-    get_tone_mapping_mode : Proc(IWICDisplayAdaptationControl2*, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode*, Win32cr::Foundation::HRESULT),
-    does_support_tone_mapping_mode : Proc(IWICDisplayAdaptationControl2*, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWICDisplayAdaptationControl2Vtable
+    getter query_interface : Proc(IWICDisplayAdaptationControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICDisplayAdaptationControl2*, UInt32)
+    getter release : Proc(IWICDisplayAdaptationControl2*, UInt32)
+    getter does_support_changing_max_luminance : Proc(IWICDisplayAdaptationControl2*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_display_max_luminance : Proc(IWICDisplayAdaptationControl2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_display_max_luminance : Proc(IWICDisplayAdaptationControl2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_sdr_white_level : Proc(IWICDisplayAdaptationControl2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_sdr_white_level : Proc(IWICDisplayAdaptationControl2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_tone_mapping_mode : Proc(IWICDisplayAdaptationControl2*, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode, Win32cr::Foundation::HRESULT)
+    getter get_tone_mapping_mode : Proc(IWICDisplayAdaptationControl2*, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode*, Win32cr::Foundation::HRESULT)
+    getter does_support_tone_mapping_mode : Proc(IWICDisplayAdaptationControl2*, Win32cr::Graphics::Imaging::WICBitmapToneMappingMode, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @does_support_changing_max_luminance, @set_display_max_luminance, @get_display_max_luminance, @set_sdr_white_level, @get_sdr_white_level, @set_tone_mapping_mode, @get_tone_mapping_mode, @does_support_tone_mapping_mode)
+    end
+  end
 
   @[Extern]
-  record IWICDisplayAdaptationControl2, lpVtbl : IWICDisplayAdaptationControl2Vtable* do
+  struct IWICDisplayAdaptationControl2
     GUID = LibC::GUID.new(0xd7508d29_u32, 0x3ab7_u16, 0x447e_u16, StaticArray[0xa6_u8, 0x76_u8, 0x4d_u8, 0x80_u8, 0xd7_u8, 0xde_u8, 0x72_u8, 0x6b_u8])
+    getter lpVtbl : IWICDisplayAdaptationControl2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICDisplayAdaptationControl2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2291,20 +2411,24 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICD3DTextureSourceVtable,
-    query_interface : Proc(IWICD3DTextureSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICD3DTextureSource*, UInt32),
-    release : Proc(IWICD3DTextureSource*, UInt32),
-    get_texture : Proc(IWICD3DTextureSource*, Void*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_transformed_texture : Proc(IWICD3DTextureSource*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Void*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    does_support_d3_d_device_type : Proc(IWICD3DTextureSource*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_d3_d_texture_options : Proc(IWICD3DTextureSource*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICD3DTextureSourceVtable
+    getter query_interface : Proc(IWICD3DTextureSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICD3DTextureSource*, UInt32)
+    getter release : Proc(IWICD3DTextureSource*, UInt32)
+    getter get_texture : Proc(IWICD3DTextureSource*, Void*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transformed_texture : Proc(IWICD3DTextureSource*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapTransformOptions, Void*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter does_support_d3_d_device_type : Proc(IWICD3DTextureSource*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_d3_d_texture_options : Proc(IWICD3DTextureSource*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_texture, @get_transformed_texture, @does_support_d3_d_device_type, @get_d3_d_texture_options)
+    end
+  end
 
   @[Extern]
-  record IWICD3DTextureSource, lpVtbl : IWICD3DTextureSourceVtable* do
+  struct IWICD3DTextureSource
     GUID = LibC::GUID.new(0xcaf65cc4_u32, 0x8ebe_u16, 0x4718_u16, StaticArray[0xa2_u8, 0x1f_u8, 0x8d_u8, 0xbf_u8, 0x40_u8, 0xbb_u8, 0x7e_u8, 0x25_u8])
+    getter lpVtbl : IWICD3DTextureSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICD3DTextureSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2330,17 +2454,21 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICProgressCallbackVtable,
-    query_interface : Proc(IWICProgressCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICProgressCallback*, UInt32),
-    release : Proc(IWICProgressCallback*, UInt32),
-    notify : Proc(IWICProgressCallback*, UInt32, Win32cr::Graphics::Imaging::WICProgressOperation, Float64, Win32cr::Foundation::HRESULT)
-
+  struct IWICProgressCallbackVtable
+    getter query_interface : Proc(IWICProgressCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICProgressCallback*, UInt32)
+    getter release : Proc(IWICProgressCallback*, UInt32)
+    getter notify : Proc(IWICProgressCallback*, UInt32, Win32cr::Graphics::Imaging::WICProgressOperation, Float64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify)
+    end
+  end
 
   @[Extern]
-  record IWICProgressCallback, lpVtbl : IWICProgressCallbackVtable* do
+  struct IWICProgressCallback
     GUID = LibC::GUID.new(0x4776f9cd_u32, 0x9517_u16, 0x45fa_u16, StaticArray[0xbf_u8, 0x24_u8, 0xe8_u8, 0x9c_u8, 0x5e_u8, 0xc5_u8, 0xc6_u8, 0xc_u8])
+    getter lpVtbl : IWICProgressCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICProgressCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2357,17 +2485,21 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapCodecProgressNotificationVtable,
-    query_interface : Proc(IWICBitmapCodecProgressNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapCodecProgressNotification*, UInt32),
-    release : Proc(IWICBitmapCodecProgressNotification*, UInt32),
-    register_progress_notification : Proc(IWICBitmapCodecProgressNotification*, Win32cr::Graphics::Imaging::PFNProgressNotification, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapCodecProgressNotificationVtable
+    getter query_interface : Proc(IWICBitmapCodecProgressNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapCodecProgressNotification*, UInt32)
+    getter release : Proc(IWICBitmapCodecProgressNotification*, UInt32)
+    getter register_progress_notification : Proc(IWICBitmapCodecProgressNotification*, Win32cr::Graphics::Imaging::PFNProgressNotification, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_progress_notification)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapCodecProgressNotification, lpVtbl : IWICBitmapCodecProgressNotificationVtable* do
+  struct IWICBitmapCodecProgressNotification
     GUID = LibC::GUID.new(0x64c1024e_u32, 0xc3cf_u16, 0x4462_u16, StaticArray[0x80_u8, 0x78_u8, 0x88_u8, 0xc2_u8, 0xb1_u8, 0x1c_u8, 0x46_u8, 0xd9_u8])
+    getter lpVtbl : IWICBitmapCodecProgressNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapCodecProgressNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2384,24 +2516,28 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICComponentInfoVtable,
-    query_interface : Proc(IWICComponentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICComponentInfo*, UInt32),
-    release : Proc(IWICComponentInfo*, UInt32),
-    get_component_type : Proc(IWICComponentInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICComponentInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICComponentInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICComponentInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICComponentInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICComponentInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICComponentInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICComponentInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWICComponentInfoVtable
+    getter query_interface : Proc(IWICComponentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICComponentInfo*, UInt32)
+    getter release : Proc(IWICComponentInfo*, UInt32)
+    getter get_component_type : Proc(IWICComponentInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICComponentInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICComponentInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICComponentInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICComponentInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICComponentInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICComponentInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICComponentInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name)
+    end
+  end
 
   @[Extern]
-  record IWICComponentInfo, lpVtbl : IWICComponentInfoVtable* do
+  struct IWICComponentInfo
     GUID = LibC::GUID.new(0x23bc3f0a_u32, 0x698b_u16, 0x4357_u16, StaticArray[0x88_u8, 0x6b_u8, 0xf2_u8, 0x4d_u8, 0x50_u8, 0x67_u8, 0x13_u8, 0x34_u8])
+    getter lpVtbl : IWICComponentInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICComponentInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2439,26 +2575,30 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICFormatConverterInfoVtable,
-    query_interface : Proc(IWICFormatConverterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICFormatConverterInfo*, UInt32),
-    release : Proc(IWICFormatConverterInfo*, UInt32),
-    get_component_type : Proc(IWICFormatConverterInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICFormatConverterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICFormatConverterInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICFormatConverterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICFormatConverterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICFormatConverterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICFormatConverterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICFormatConverterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_formats : Proc(IWICFormatConverterInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(IWICFormatConverterInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICFormatConverterInfoVtable
+    getter query_interface : Proc(IWICFormatConverterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICFormatConverterInfo*, UInt32)
+    getter release : Proc(IWICFormatConverterInfo*, UInt32)
+    getter get_component_type : Proc(IWICFormatConverterInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICFormatConverterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICFormatConverterInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICFormatConverterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICFormatConverterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICFormatConverterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICFormatConverterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICFormatConverterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_formats : Proc(IWICFormatConverterInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(IWICFormatConverterInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name, @get_pixel_formats, @create_instance)
+    end
+  end
 
   @[Extern]
-  record IWICFormatConverterInfo, lpVtbl : IWICFormatConverterInfoVtable* do
+  struct IWICFormatConverterInfo
     GUID = LibC::GUID.new(0x9f34fb65_u32, 0x13f4_u16, 0x4f15_u16, StaticArray[0xbc_u8, 0x57_u8, 0x37_u8, 0x26_u8, 0xb5_u8, 0xe5_u8, 0x3d_u8, 0x9f_u8])
+    getter lpVtbl : IWICFormatConverterInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICFormatConverterInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2502,36 +2642,40 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapCodecInfoVtable,
-    query_interface : Proc(IWICBitmapCodecInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapCodecInfo*, UInt32),
-    release : Proc(IWICBitmapCodecInfo*, UInt32),
-    get_component_type : Proc(IWICBitmapCodecInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICBitmapCodecInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICBitmapCodecInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICBitmapCodecInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_container_format : Proc(IWICBitmapCodecInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_pixel_formats : Proc(IWICBitmapCodecInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_color_management_version : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_manufacturer : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_models : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_mime_types : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_file_extensions : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    does_support_animation : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_chromakey : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_lossless : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_multiframe : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    matches_mime_type : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapCodecInfoVtable
+    getter query_interface : Proc(IWICBitmapCodecInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapCodecInfo*, UInt32)
+    getter release : Proc(IWICBitmapCodecInfo*, UInt32)
+    getter get_component_type : Proc(IWICBitmapCodecInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICBitmapCodecInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICBitmapCodecInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICBitmapCodecInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_container_format : Proc(IWICBitmapCodecInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_formats : Proc(IWICBitmapCodecInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_color_management_version : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_manufacturer : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_models : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_mime_types : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_file_extensions : Proc(IWICBitmapCodecInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter does_support_animation : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_chromakey : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_lossless : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_multiframe : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter matches_mime_type : Proc(IWICBitmapCodecInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name, @get_container_format, @get_pixel_formats, @get_color_management_version, @get_device_manufacturer, @get_device_models, @get_mime_types, @get_file_extensions, @does_support_animation, @does_support_chromakey, @does_support_lossless, @does_support_multiframe, @matches_mime_type)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapCodecInfo, lpVtbl : IWICBitmapCodecInfoVtable* do
+  struct IWICBitmapCodecInfo
     GUID = LibC::GUID.new(0xe87a44c4_u32, 0xb76e_u16, 0x4c47_u16, StaticArray[0x8b_u8, 0x9_u8, 0x29_u8, 0x8e_u8, 0xb1_u8, 0x2a_u8, 0x27_u8, 0x14_u8])
+    getter lpVtbl : IWICBitmapCodecInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapCodecInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2605,37 +2749,41 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapEncoderInfoVtable,
-    query_interface : Proc(IWICBitmapEncoderInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapEncoderInfo*, UInt32),
-    release : Proc(IWICBitmapEncoderInfo*, UInt32),
-    get_component_type : Proc(IWICBitmapEncoderInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICBitmapEncoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICBitmapEncoderInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICBitmapEncoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_container_format : Proc(IWICBitmapEncoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_pixel_formats : Proc(IWICBitmapEncoderInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_color_management_version : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_manufacturer : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_models : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_mime_types : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_file_extensions : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    does_support_animation : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_chromakey : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_lossless : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_multiframe : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    matches_mime_type : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(IWICBitmapEncoderInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapEncoderInfoVtable
+    getter query_interface : Proc(IWICBitmapEncoderInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapEncoderInfo*, UInt32)
+    getter release : Proc(IWICBitmapEncoderInfo*, UInt32)
+    getter get_component_type : Proc(IWICBitmapEncoderInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICBitmapEncoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICBitmapEncoderInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICBitmapEncoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_container_format : Proc(IWICBitmapEncoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_formats : Proc(IWICBitmapEncoderInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_color_management_version : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_manufacturer : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_models : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_mime_types : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_file_extensions : Proc(IWICBitmapEncoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter does_support_animation : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_chromakey : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_lossless : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_multiframe : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter matches_mime_type : Proc(IWICBitmapEncoderInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(IWICBitmapEncoderInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name, @get_container_format, @get_pixel_formats, @get_color_management_version, @get_device_manufacturer, @get_device_models, @get_mime_types, @get_file_extensions, @does_support_animation, @does_support_chromakey, @does_support_lossless, @does_support_multiframe, @matches_mime_type, @create_instance)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapEncoderInfo, lpVtbl : IWICBitmapEncoderInfoVtable* do
+  struct IWICBitmapEncoderInfo
     GUID = LibC::GUID.new(0x94c9b4ee_u32, 0xa09f_u16, 0x4f92_u16, StaticArray[0x8a_u8, 0x1e_u8, 0x4a_u8, 0x9b_u8, 0xce_u8, 0x7e_u8, 0x76_u8, 0xfb_u8])
+    getter lpVtbl : IWICBitmapEncoderInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapEncoderInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2712,39 +2860,43 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICBitmapDecoderInfoVtable,
-    query_interface : Proc(IWICBitmapDecoderInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICBitmapDecoderInfo*, UInt32),
-    release : Proc(IWICBitmapDecoderInfo*, UInt32),
-    get_component_type : Proc(IWICBitmapDecoderInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICBitmapDecoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICBitmapDecoderInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICBitmapDecoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_container_format : Proc(IWICBitmapDecoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_pixel_formats : Proc(IWICBitmapDecoderInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_color_management_version : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_manufacturer : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_models : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_mime_types : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_file_extensions : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    does_support_animation : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_chromakey : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_lossless : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_multiframe : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    matches_mime_type : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_patterns : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Graphics::Imaging::WICBitmapPattern*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    matches_pattern : Proc(IWICBitmapDecoderInfo*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(IWICBitmapDecoderInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICBitmapDecoderInfoVtable
+    getter query_interface : Proc(IWICBitmapDecoderInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICBitmapDecoderInfo*, UInt32)
+    getter release : Proc(IWICBitmapDecoderInfo*, UInt32)
+    getter get_component_type : Proc(IWICBitmapDecoderInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICBitmapDecoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICBitmapDecoderInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICBitmapDecoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_container_format : Proc(IWICBitmapDecoderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_formats : Proc(IWICBitmapDecoderInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_color_management_version : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_manufacturer : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_models : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_mime_types : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_file_extensions : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter does_support_animation : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_chromakey : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_lossless : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_multiframe : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter matches_mime_type : Proc(IWICBitmapDecoderInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_patterns : Proc(IWICBitmapDecoderInfo*, UInt32, Win32cr::Graphics::Imaging::WICBitmapPattern*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter matches_pattern : Proc(IWICBitmapDecoderInfo*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(IWICBitmapDecoderInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name, @get_container_format, @get_pixel_formats, @get_color_management_version, @get_device_manufacturer, @get_device_models, @get_mime_types, @get_file_extensions, @does_support_animation, @does_support_chromakey, @does_support_lossless, @does_support_multiframe, @matches_mime_type, @get_patterns, @matches_pattern, @create_instance)
+    end
+  end
 
   @[Extern]
-  record IWICBitmapDecoderInfo, lpVtbl : IWICBitmapDecoderInfoVtable* do
+  struct IWICBitmapDecoderInfo
     GUID = LibC::GUID.new(0xd8cd007f_u32, 0xd08f_u16, 0x4191_u16, StaticArray[0x9b_u8, 0xfc_u8, 0x23_u8, 0x6e_u8, 0xa7_u8, 0xf0_u8, 0xe4_u8, 0xb5_u8])
+    getter lpVtbl : IWICBitmapDecoderInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICBitmapDecoderInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2827,29 +2979,33 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICPixelFormatInfoVtable,
-    query_interface : Proc(IWICPixelFormatInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICPixelFormatInfo*, UInt32),
-    release : Proc(IWICPixelFormatInfo*, UInt32),
-    get_component_type : Proc(IWICPixelFormatInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICPixelFormatInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICPixelFormatInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICPixelFormatInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICPixelFormatInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICPixelFormatInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICPixelFormatInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICPixelFormatInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format_guid : Proc(IWICPixelFormatInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_color_context : Proc(IWICPixelFormatInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_bits_per_pixel : Proc(IWICPixelFormatInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_channel_count : Proc(IWICPixelFormatInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_channel_mask : Proc(IWICPixelFormatInfo*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWICPixelFormatInfoVtable
+    getter query_interface : Proc(IWICPixelFormatInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICPixelFormatInfo*, UInt32)
+    getter release : Proc(IWICPixelFormatInfo*, UInt32)
+    getter get_component_type : Proc(IWICPixelFormatInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICPixelFormatInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICPixelFormatInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICPixelFormatInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICPixelFormatInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICPixelFormatInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICPixelFormatInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICPixelFormatInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format_guid : Proc(IWICPixelFormatInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_color_context : Proc(IWICPixelFormatInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_bits_per_pixel : Proc(IWICPixelFormatInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_channel_count : Proc(IWICPixelFormatInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_channel_mask : Proc(IWICPixelFormatInfo*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name, @get_format_guid, @get_color_context, @get_bits_per_pixel, @get_channel_count, @get_channel_mask)
+    end
+  end
 
   @[Extern]
-  record IWICPixelFormatInfo, lpVtbl : IWICPixelFormatInfoVtable* do
+  struct IWICPixelFormatInfo
     GUID = LibC::GUID.new(0xe8eda601_u32, 0x3d48_u16, 0x431a_u16, StaticArray[0xab_u8, 0x44_u8, 0x69_u8, 0x5_u8, 0x9b_u8, 0xe8_u8, 0x8b_u8, 0xbe_u8])
+    getter lpVtbl : IWICPixelFormatInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICPixelFormatInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2902,31 +3058,35 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICPixelFormatInfo2Vtable,
-    query_interface : Proc(IWICPixelFormatInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICPixelFormatInfo2*, UInt32),
-    release : Proc(IWICPixelFormatInfo2*, UInt32),
-    get_component_type : Proc(IWICPixelFormatInfo2*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICPixelFormatInfo2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICPixelFormatInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICPixelFormatInfo2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICPixelFormatInfo2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICPixelFormatInfo2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICPixelFormatInfo2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICPixelFormatInfo2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format_guid : Proc(IWICPixelFormatInfo2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_color_context : Proc(IWICPixelFormatInfo2*, Void**, Win32cr::Foundation::HRESULT),
-    get_bits_per_pixel : Proc(IWICPixelFormatInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_channel_count : Proc(IWICPixelFormatInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_channel_mask : Proc(IWICPixelFormatInfo2*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    supports_transparency : Proc(IWICPixelFormatInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_numeric_representation : Proc(IWICPixelFormatInfo2*, Win32cr::Graphics::Imaging::WICPixelFormatNumericRepresentation*, Win32cr::Foundation::HRESULT)
-
+  struct IWICPixelFormatInfo2Vtable
+    getter query_interface : Proc(IWICPixelFormatInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICPixelFormatInfo2*, UInt32)
+    getter release : Proc(IWICPixelFormatInfo2*, UInt32)
+    getter get_component_type : Proc(IWICPixelFormatInfo2*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICPixelFormatInfo2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICPixelFormatInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICPixelFormatInfo2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICPixelFormatInfo2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICPixelFormatInfo2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICPixelFormatInfo2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICPixelFormatInfo2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format_guid : Proc(IWICPixelFormatInfo2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_color_context : Proc(IWICPixelFormatInfo2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_bits_per_pixel : Proc(IWICPixelFormatInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_channel_count : Proc(IWICPixelFormatInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_channel_mask : Proc(IWICPixelFormatInfo2*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter supports_transparency : Proc(IWICPixelFormatInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_numeric_representation : Proc(IWICPixelFormatInfo2*, Win32cr::Graphics::Imaging::WICPixelFormatNumericRepresentation*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name, @get_format_guid, @get_color_context, @get_bits_per_pixel, @get_channel_count, @get_channel_mask, @supports_transparency, @get_numeric_representation)
+    end
+  end
 
   @[Extern]
-  record IWICPixelFormatInfo2, lpVtbl : IWICPixelFormatInfo2Vtable* do
+  struct IWICPixelFormatInfo2
     GUID = LibC::GUID.new(0xa9db33a2_u32, 0xaf5f_u16, 0x43c7_u16, StaticArray[0xb6_u8, 0x79_u8, 0x74_u8, 0xf5_u8, 0x98_u8, 0x4b_u8, 0x5a_u8, 0xa4_u8])
+    getter lpVtbl : IWICPixelFormatInfo2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICPixelFormatInfo2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2985,41 +3145,45 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICImagingFactoryVtable,
-    query_interface : Proc(IWICImagingFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICImagingFactory*, UInt32),
-    release : Proc(IWICImagingFactory*, UInt32),
-    create_decoder_from_filename : Proc(IWICImagingFactory*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::GENERIC_ACCESS_RIGHTS, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder_from_stream : Proc(IWICImagingFactory*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder_from_file_handle : Proc(IWICImagingFactory*, LibC::UIntPtrT, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_component_info : Proc(IWICImagingFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder : Proc(IWICImagingFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_encoder : Proc(IWICImagingFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_palette : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_format_converter : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_scaler : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_clipper : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_flip_rotator : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_stream : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_transformer : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap : Proc(IWICImagingFactory*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_source : Proc(IWICImagingFactory*, Void*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_source_rect : Proc(IWICImagingFactory*, Void*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_memory : Proc(IWICImagingFactory*, UInt32, UInt32, LibC::GUID*, UInt32, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_hbitmap : Proc(IWICImagingFactory*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HPALETTE, Win32cr::Graphics::Imaging::WICBitmapAlphaChannelOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_hicon : Proc(IWICImagingFactory*, Win32cr::UI::WindowsAndMessaging::HICON, Void**, Win32cr::Foundation::HRESULT),
-    create_component_enumerator : Proc(IWICImagingFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_fast_metadata_encoder_from_decoder : Proc(IWICImagingFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_fast_metadata_encoder_from_frame_decode : Proc(IWICImagingFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_writer : Proc(IWICImagingFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_writer_from_reader : Proc(IWICImagingFactory*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICImagingFactoryVtable
+    getter query_interface : Proc(IWICImagingFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICImagingFactory*, UInt32)
+    getter release : Proc(IWICImagingFactory*, UInt32)
+    getter create_decoder_from_filename : Proc(IWICImagingFactory*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::GENERIC_ACCESS_RIGHTS, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder_from_stream : Proc(IWICImagingFactory*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder_from_file_handle : Proc(IWICImagingFactory*, LibC::UIntPtrT, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_component_info : Proc(IWICImagingFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder : Proc(IWICImagingFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_encoder : Proc(IWICImagingFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_palette : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_format_converter : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_scaler : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_clipper : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_flip_rotator : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stream : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_transformer : Proc(IWICImagingFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap : Proc(IWICImagingFactory*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_source : Proc(IWICImagingFactory*, Void*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_source_rect : Proc(IWICImagingFactory*, Void*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_memory : Proc(IWICImagingFactory*, UInt32, UInt32, LibC::GUID*, UInt32, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_hbitmap : Proc(IWICImagingFactory*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HPALETTE, Win32cr::Graphics::Imaging::WICBitmapAlphaChannelOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_hicon : Proc(IWICImagingFactory*, Win32cr::UI::WindowsAndMessaging::HICON, Void**, Win32cr::Foundation::HRESULT)
+    getter create_component_enumerator : Proc(IWICImagingFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_fast_metadata_encoder_from_decoder : Proc(IWICImagingFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_fast_metadata_encoder_from_frame_decode : Proc(IWICImagingFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_writer : Proc(IWICImagingFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_writer_from_reader : Proc(IWICImagingFactory*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_decoder_from_filename, @create_decoder_from_stream, @create_decoder_from_file_handle, @create_component_info, @create_decoder, @create_encoder, @create_palette, @create_format_converter, @create_bitmap_scaler, @create_bitmap_clipper, @create_bitmap_flip_rotator, @create_stream, @create_color_context, @create_color_transformer, @create_bitmap, @create_bitmap_from_source, @create_bitmap_from_source_rect, @create_bitmap_from_memory, @create_bitmap_from_hbitmap, @create_bitmap_from_hicon, @create_component_enumerator, @create_fast_metadata_encoder_from_decoder, @create_fast_metadata_encoder_from_frame_decode, @create_query_writer, @create_query_writer_from_reader)
+    end
+  end
 
   @[Extern]
-  record IWICImagingFactory, lpVtbl : IWICImagingFactoryVtable* do
+  struct IWICImagingFactory
     GUID = LibC::GUID.new(0xec5ec8a9_u32, 0xc395_u16, 0x4314_u16, StaticArray[0x9c_u8, 0x77_u8, 0x54_u8, 0xd7_u8, 0xa9_u8, 0x35_u8, 0xff_u8, 0x70_u8])
+    getter lpVtbl : IWICImagingFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICImagingFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3108,17 +3272,21 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICDevelopRawNotificationCallbackVtable,
-    query_interface : Proc(IWICDevelopRawNotificationCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICDevelopRawNotificationCallback*, UInt32),
-    release : Proc(IWICDevelopRawNotificationCallback*, UInt32),
-    notify : Proc(IWICDevelopRawNotificationCallback*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWICDevelopRawNotificationCallbackVtable
+    getter query_interface : Proc(IWICDevelopRawNotificationCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICDevelopRawNotificationCallback*, UInt32)
+    getter release : Proc(IWICDevelopRawNotificationCallback*, UInt32)
+    getter notify : Proc(IWICDevelopRawNotificationCallback*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify)
+    end
+  end
 
   @[Extern]
-  record IWICDevelopRawNotificationCallback, lpVtbl : IWICDevelopRawNotificationCallbackVtable* do
+  struct IWICDevelopRawNotificationCallback
     GUID = LibC::GUID.new(0x95c75a6e_u32, 0x3e8c_u16, 0x4ec2_u16, StaticArray[0x85_u8, 0xa8_u8, 0xae_u8, 0xbc_u8, 0xc5_u8, 0x51_u8, 0xe5_u8, 0x9b_u8])
+    getter lpVtbl : IWICDevelopRawNotificationCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICDevelopRawNotificationCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3135,56 +3303,60 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICDevelopRawVtable,
-    query_interface : Proc(IWICDevelopRaw*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICDevelopRaw*, UInt32),
-    release : Proc(IWICDevelopRaw*, UInt32),
-    get_size : Proc(IWICDevelopRaw*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IWICDevelopRaw*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_resolution : Proc(IWICDevelopRaw*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    copy_palette : Proc(IWICDevelopRaw*, Void*, Win32cr::Foundation::HRESULT),
-    copy_pixels : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_metadata_query_reader : Proc(IWICDevelopRaw*, Void**, Win32cr::Foundation::HRESULT),
-    get_color_contexts : Proc(IWICDevelopRaw*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thumbnail : Proc(IWICDevelopRaw*, Void**, Win32cr::Foundation::HRESULT),
-    query_raw_capabilities_info : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRawCapabilitiesInfo*, Win32cr::Foundation::HRESULT),
-    load_parameter_set : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRawParameterSet, Win32cr::Foundation::HRESULT),
-    get_current_parameter_set : Proc(IWICDevelopRaw*, Void**, Win32cr::Foundation::HRESULT),
-    set_exposure_compensation : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT),
-    get_exposure_compensation : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT),
-    set_white_point_rgb : Proc(IWICDevelopRaw*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_white_point_rgb : Proc(IWICDevelopRaw*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_named_white_point : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICNamedWhitePoint, Win32cr::Foundation::HRESULT),
-    get_named_white_point : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICNamedWhitePoint*, Win32cr::Foundation::HRESULT),
-    set_white_point_kelvin : Proc(IWICDevelopRaw*, UInt32, Win32cr::Foundation::HRESULT),
-    get_white_point_kelvin : Proc(IWICDevelopRaw*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_kelvin_range_info : Proc(IWICDevelopRaw*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_contrast : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT),
-    get_contrast : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT),
-    set_gamma : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT),
-    get_gamma : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT),
-    set_sharpness : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT),
-    get_sharpness : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT),
-    set_saturation : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT),
-    get_saturation : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT),
-    set_tint : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT),
-    get_tint : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT),
-    set_noise_reduction : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT),
-    get_noise_reduction : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT),
-    set_destination_color_context : Proc(IWICDevelopRaw*, Void*, Win32cr::Foundation::HRESULT),
-    set_tone_curve : Proc(IWICDevelopRaw*, UInt32, Win32cr::Graphics::Imaging::WICRawToneCurve*, Win32cr::Foundation::HRESULT),
-    get_tone_curve : Proc(IWICDevelopRaw*, UInt32, Win32cr::Graphics::Imaging::WICRawToneCurve*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_rotation : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT),
-    get_rotation : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT),
-    set_render_mode : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRawRenderMode, Win32cr::Foundation::HRESULT),
-    get_render_mode : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRawRenderMode*, Win32cr::Foundation::HRESULT),
-    set_notification_callback : Proc(IWICDevelopRaw*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWICDevelopRawVtable
+    getter query_interface : Proc(IWICDevelopRaw*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICDevelopRaw*, UInt32)
+    getter release : Proc(IWICDevelopRaw*, UInt32)
+    getter get_size : Proc(IWICDevelopRaw*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IWICDevelopRaw*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_resolution : Proc(IWICDevelopRaw*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter copy_palette : Proc(IWICDevelopRaw*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_pixels : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_query_reader : Proc(IWICDevelopRaw*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_color_contexts : Proc(IWICDevelopRaw*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thumbnail : Proc(IWICDevelopRaw*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_raw_capabilities_info : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRawCapabilitiesInfo*, Win32cr::Foundation::HRESULT)
+    getter load_parameter_set : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRawParameterSet, Win32cr::Foundation::HRESULT)
+    getter get_current_parameter_set : Proc(IWICDevelopRaw*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_exposure_compensation : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_exposure_compensation : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_white_point_rgb : Proc(IWICDevelopRaw*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_white_point_rgb : Proc(IWICDevelopRaw*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_named_white_point : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICNamedWhitePoint, Win32cr::Foundation::HRESULT)
+    getter get_named_white_point : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICNamedWhitePoint*, Win32cr::Foundation::HRESULT)
+    getter set_white_point_kelvin : Proc(IWICDevelopRaw*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_white_point_kelvin : Proc(IWICDevelopRaw*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_kelvin_range_info : Proc(IWICDevelopRaw*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_contrast : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_contrast : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_gamma : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_gamma : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_sharpness : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_sharpness : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_saturation : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_saturation : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_tint : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_tint : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_noise_reduction : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_noise_reduction : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_destination_color_context : Proc(IWICDevelopRaw*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_tone_curve : Proc(IWICDevelopRaw*, UInt32, Win32cr::Graphics::Imaging::WICRawToneCurve*, Win32cr::Foundation::HRESULT)
+    getter get_tone_curve : Proc(IWICDevelopRaw*, UInt32, Win32cr::Graphics::Imaging::WICRawToneCurve*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_rotation : Proc(IWICDevelopRaw*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_rotation : Proc(IWICDevelopRaw*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_render_mode : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRawRenderMode, Win32cr::Foundation::HRESULT)
+    getter get_render_mode : Proc(IWICDevelopRaw*, Win32cr::Graphics::Imaging::WICRawRenderMode*, Win32cr::Foundation::HRESULT)
+    getter set_notification_callback : Proc(IWICDevelopRaw*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_pixel_format, @get_resolution, @copy_palette, @copy_pixels, @get_metadata_query_reader, @get_color_contexts, @get_thumbnail, @query_raw_capabilities_info, @load_parameter_set, @get_current_parameter_set, @set_exposure_compensation, @get_exposure_compensation, @set_white_point_rgb, @get_white_point_rgb, @set_named_white_point, @get_named_white_point, @set_white_point_kelvin, @get_white_point_kelvin, @get_kelvin_range_info, @set_contrast, @get_contrast, @set_gamma, @get_gamma, @set_sharpness, @get_sharpness, @set_saturation, @get_saturation, @set_tint, @get_tint, @set_noise_reduction, @get_noise_reduction, @set_destination_color_context, @set_tone_curve, @get_tone_curve, @set_rotation, @get_rotation, @set_render_mode, @get_render_mode, @set_notification_callback)
+    end
+  end
 
   @[Extern]
-  record IWICDevelopRaw, lpVtbl : IWICDevelopRawVtable* do
+  struct IWICDevelopRaw
     GUID = LibC::GUID.new(0xfbec5e44_u32, 0xf7be_u16, 0x4b65_u16, StaticArray[0xb7_u8, 0xf8_u8, 0xc0_u8, 0xc8_u8, 0x1f_u8, 0xef_u8, 0x2_u8, 0x6d_u8])
+    getter lpVtbl : IWICDevelopRawVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICDevelopRaw*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3318,18 +3490,22 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICDdsDecoderVtable,
-    query_interface : Proc(IWICDdsDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICDdsDecoder*, UInt32),
-    release : Proc(IWICDdsDecoder*, UInt32),
-    get_parameters : Proc(IWICDdsDecoder*, Win32cr::Graphics::Imaging::WICDdsParameters*, Win32cr::Foundation::HRESULT),
-    get_frame : Proc(IWICDdsDecoder*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICDdsDecoderVtable
+    getter query_interface : Proc(IWICDdsDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICDdsDecoder*, UInt32)
+    getter release : Proc(IWICDdsDecoder*, UInt32)
+    getter get_parameters : Proc(IWICDdsDecoder*, Win32cr::Graphics::Imaging::WICDdsParameters*, Win32cr::Foundation::HRESULT)
+    getter get_frame : Proc(IWICDdsDecoder*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_parameters, @get_frame)
+    end
+  end
 
   @[Extern]
-  record IWICDdsDecoder, lpVtbl : IWICDdsDecoderVtable* do
+  struct IWICDdsDecoder
     GUID = LibC::GUID.new(0x409cd537_u32, 0x8532_u16, 0x40cb_u16, StaticArray[0x97_u8, 0x74_u8, 0xe2_u8, 0xfe_u8, 0xb2_u8, 0xdf_u8, 0x4e_u8, 0x9c_u8])
+    getter lpVtbl : IWICDdsDecoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICDdsDecoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3349,19 +3525,23 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICDdsEncoderVtable,
-    query_interface : Proc(IWICDdsEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICDdsEncoder*, UInt32),
-    release : Proc(IWICDdsEncoder*, UInt32),
-    set_parameters : Proc(IWICDdsEncoder*, Win32cr::Graphics::Imaging::WICDdsParameters*, Win32cr::Foundation::HRESULT),
-    get_parameters : Proc(IWICDdsEncoder*, Win32cr::Graphics::Imaging::WICDdsParameters*, Win32cr::Foundation::HRESULT),
-    create_new_frame : Proc(IWICDdsEncoder*, Void**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWICDdsEncoderVtable
+    getter query_interface : Proc(IWICDdsEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICDdsEncoder*, UInt32)
+    getter release : Proc(IWICDdsEncoder*, UInt32)
+    getter set_parameters : Proc(IWICDdsEncoder*, Win32cr::Graphics::Imaging::WICDdsParameters*, Win32cr::Foundation::HRESULT)
+    getter get_parameters : Proc(IWICDdsEncoder*, Win32cr::Graphics::Imaging::WICDdsParameters*, Win32cr::Foundation::HRESULT)
+    getter create_new_frame : Proc(IWICDdsEncoder*, Void**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_parameters, @get_parameters, @create_new_frame)
+    end
+  end
 
   @[Extern]
-  record IWICDdsEncoder, lpVtbl : IWICDdsEncoderVtable* do
+  struct IWICDdsEncoder
     GUID = LibC::GUID.new(0x5cacdb4c_u32, 0x407e_u16, 0x41b3_u16, StaticArray[0xb9_u8, 0x36_u8, 0xd0_u8, 0xf0_u8, 0x10_u8, 0xcd_u8, 0x67_u8, 0x32_u8])
+    getter lpVtbl : IWICDdsEncoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICDdsEncoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3384,19 +3564,23 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICDdsFrameDecodeVtable,
-    query_interface : Proc(IWICDdsFrameDecode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICDdsFrameDecode*, UInt32),
-    release : Proc(IWICDdsFrameDecode*, UInt32),
-    get_size_in_blocks : Proc(IWICDdsFrameDecode*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format_info : Proc(IWICDdsFrameDecode*, Win32cr::Graphics::Imaging::WICDdsFormatInfo*, Win32cr::Foundation::HRESULT),
-    copy_blocks : Proc(IWICDdsFrameDecode*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWICDdsFrameDecodeVtable
+    getter query_interface : Proc(IWICDdsFrameDecode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICDdsFrameDecode*, UInt32)
+    getter release : Proc(IWICDdsFrameDecode*, UInt32)
+    getter get_size_in_blocks : Proc(IWICDdsFrameDecode*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format_info : Proc(IWICDdsFrameDecode*, Win32cr::Graphics::Imaging::WICDdsFormatInfo*, Win32cr::Foundation::HRESULT)
+    getter copy_blocks : Proc(IWICDdsFrameDecode*, Win32cr::Graphics::Imaging::WICRect*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size_in_blocks, @get_format_info, @copy_blocks)
+    end
+  end
 
   @[Extern]
-  record IWICDdsFrameDecode, lpVtbl : IWICDdsFrameDecodeVtable* do
+  struct IWICDdsFrameDecode
     GUID = LibC::GUID.new(0x3d4c0c61_u32, 0x18a4_u16, 0x41e4_u16, StaticArray[0xbd_u8, 0x80_u8, 0x48_u8, 0x1a_u8, 0x4f_u8, 0xc9_u8, 0xf4_u8, 0x64_u8])
+    getter lpVtbl : IWICDdsFrameDecodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICDdsFrameDecode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3419,26 +3603,30 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICJpegFrameDecodeVtable,
-    query_interface : Proc(IWICJpegFrameDecode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICJpegFrameDecode*, UInt32),
-    release : Proc(IWICJpegFrameDecode*, UInt32),
-    does_support_indexing : Proc(IWICJpegFrameDecode*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_indexing : Proc(IWICJpegFrameDecode*, Win32cr::Graphics::Imaging::WICJpegIndexingOptions, UInt32, Win32cr::Foundation::HRESULT),
-    clear_indexing : Proc(IWICJpegFrameDecode*, Win32cr::Foundation::HRESULT),
-    get_ac_huffman_table : Proc(IWICJpegFrameDecode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_AC_HUFFMAN_TABLE*, Win32cr::Foundation::HRESULT),
-    get_dc_huffman_table : Proc(IWICJpegFrameDecode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_DC_HUFFMAN_TABLE*, Win32cr::Foundation::HRESULT),
-    get_quantization_table : Proc(IWICJpegFrameDecode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_QUANTIZATION_TABLE*, Win32cr::Foundation::HRESULT),
-    get_frame_header : Proc(IWICJpegFrameDecode*, Win32cr::Graphics::Imaging::WICJpegFrameHeader*, Win32cr::Foundation::HRESULT),
-    get_scan_header : Proc(IWICJpegFrameDecode*, UInt32, Win32cr::Graphics::Imaging::WICJpegScanHeader*, Win32cr::Foundation::HRESULT),
-    copy_scan : Proc(IWICJpegFrameDecode*, UInt32, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    copy_minimal_stream : Proc(IWICJpegFrameDecode*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWICJpegFrameDecodeVtable
+    getter query_interface : Proc(IWICJpegFrameDecode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICJpegFrameDecode*, UInt32)
+    getter release : Proc(IWICJpegFrameDecode*, UInt32)
+    getter does_support_indexing : Proc(IWICJpegFrameDecode*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_indexing : Proc(IWICJpegFrameDecode*, Win32cr::Graphics::Imaging::WICJpegIndexingOptions, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_indexing : Proc(IWICJpegFrameDecode*, Win32cr::Foundation::HRESULT)
+    getter get_ac_huffman_table : Proc(IWICJpegFrameDecode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_AC_HUFFMAN_TABLE*, Win32cr::Foundation::HRESULT)
+    getter get_dc_huffman_table : Proc(IWICJpegFrameDecode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_DC_HUFFMAN_TABLE*, Win32cr::Foundation::HRESULT)
+    getter get_quantization_table : Proc(IWICJpegFrameDecode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_QUANTIZATION_TABLE*, Win32cr::Foundation::HRESULT)
+    getter get_frame_header : Proc(IWICJpegFrameDecode*, Win32cr::Graphics::Imaging::WICJpegFrameHeader*, Win32cr::Foundation::HRESULT)
+    getter get_scan_header : Proc(IWICJpegFrameDecode*, UInt32, Win32cr::Graphics::Imaging::WICJpegScanHeader*, Win32cr::Foundation::HRESULT)
+    getter copy_scan : Proc(IWICJpegFrameDecode*, UInt32, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter copy_minimal_stream : Proc(IWICJpegFrameDecode*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @does_support_indexing, @set_indexing, @clear_indexing, @get_ac_huffman_table, @get_dc_huffman_table, @get_quantization_table, @get_frame_header, @get_scan_header, @copy_scan, @copy_minimal_stream)
+    end
+  end
 
   @[Extern]
-  record IWICJpegFrameDecode, lpVtbl : IWICJpegFrameDecodeVtable* do
+  struct IWICJpegFrameDecode
     GUID = LibC::GUID.new(0x8939f66e_u32, 0xc46a_u16, 0x4c21_u16, StaticArray[0xa9_u8, 0xd1_u8, 0x98_u8, 0xb3_u8, 0x27_u8, 0xce_u8, 0x16_u8, 0x79_u8])
+    getter lpVtbl : IWICJpegFrameDecodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICJpegFrameDecode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3482,20 +3670,24 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICJpegFrameEncodeVtable,
-    query_interface : Proc(IWICJpegFrameEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICJpegFrameEncode*, UInt32),
-    release : Proc(IWICJpegFrameEncode*, UInt32),
-    get_ac_huffman_table : Proc(IWICJpegFrameEncode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_AC_HUFFMAN_TABLE*, Win32cr::Foundation::HRESULT),
-    get_dc_huffman_table : Proc(IWICJpegFrameEncode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_DC_HUFFMAN_TABLE*, Win32cr::Foundation::HRESULT),
-    get_quantization_table : Proc(IWICJpegFrameEncode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_QUANTIZATION_TABLE*, Win32cr::Foundation::HRESULT),
-    write_scan : Proc(IWICJpegFrameEncode*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWICJpegFrameEncodeVtable
+    getter query_interface : Proc(IWICJpegFrameEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICJpegFrameEncode*, UInt32)
+    getter release : Proc(IWICJpegFrameEncode*, UInt32)
+    getter get_ac_huffman_table : Proc(IWICJpegFrameEncode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_AC_HUFFMAN_TABLE*, Win32cr::Foundation::HRESULT)
+    getter get_dc_huffman_table : Proc(IWICJpegFrameEncode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_DC_HUFFMAN_TABLE*, Win32cr::Foundation::HRESULT)
+    getter get_quantization_table : Proc(IWICJpegFrameEncode*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_JPEG_QUANTIZATION_TABLE*, Win32cr::Foundation::HRESULT)
+    getter write_scan : Proc(IWICJpegFrameEncode*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ac_huffman_table, @get_dc_huffman_table, @get_quantization_table, @write_scan)
+    end
+  end
 
   @[Extern]
-  record IWICJpegFrameEncode, lpVtbl : IWICJpegFrameEncodeVtable* do
+  struct IWICJpegFrameEncode
     GUID = LibC::GUID.new(0x2f0c601f_u32, 0xd2c6_u16, 0x468c_u16, StaticArray[0xab_u8, 0xfa_u8, 0x49_u8, 0x49_u8, 0x5d_u8, 0x98_u8, 0x3e_u8, 0xd1_u8])
+    getter lpVtbl : IWICJpegFrameEncodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICJpegFrameEncode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3521,20 +3713,24 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICMetadataBlockReaderVtable,
-    query_interface : Proc(IWICMetadataBlockReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICMetadataBlockReader*, UInt32),
-    release : Proc(IWICMetadataBlockReader*, UInt32),
-    get_container_format : Proc(IWICMetadataBlockReader*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWICMetadataBlockReader*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_reader_by_index : Proc(IWICMetadataBlockReader*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IWICMetadataBlockReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICMetadataBlockReaderVtable
+    getter query_interface : Proc(IWICMetadataBlockReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICMetadataBlockReader*, UInt32)
+    getter release : Proc(IWICMetadataBlockReader*, UInt32)
+    getter get_container_format : Proc(IWICMetadataBlockReader*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWICMetadataBlockReader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_reader_by_index : Proc(IWICMetadataBlockReader*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IWICMetadataBlockReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_container_format, @get_count, @get_reader_by_index, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IWICMetadataBlockReader, lpVtbl : IWICMetadataBlockReaderVtable* do
+  struct IWICMetadataBlockReader
     GUID = LibC::GUID.new(0xfeaa2a8d_u32, 0xb3f3_u16, 0x43e4_u16, StaticArray[0xb2_u8, 0x5c_u8, 0xd1_u8, 0xde_u8, 0x99_u8, 0xa_u8, 0x1a_u8, 0xe1_u8])
+    getter lpVtbl : IWICMetadataBlockReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICMetadataBlockReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3560,25 +3756,29 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICMetadataBlockWriterVtable,
-    query_interface : Proc(IWICMetadataBlockWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICMetadataBlockWriter*, UInt32),
-    release : Proc(IWICMetadataBlockWriter*, UInt32),
-    get_container_format : Proc(IWICMetadataBlockWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWICMetadataBlockWriter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_reader_by_index : Proc(IWICMetadataBlockWriter*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IWICMetadataBlockWriter*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_from_block_reader : Proc(IWICMetadataBlockWriter*, Void*, Win32cr::Foundation::HRESULT),
-    get_writer_by_index : Proc(IWICMetadataBlockWriter*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add_writer : Proc(IWICMetadataBlockWriter*, Void*, Win32cr::Foundation::HRESULT),
-    set_writer_by_index : Proc(IWICMetadataBlockWriter*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_writer_by_index : Proc(IWICMetadataBlockWriter*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWICMetadataBlockWriterVtable
+    getter query_interface : Proc(IWICMetadataBlockWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICMetadataBlockWriter*, UInt32)
+    getter release : Proc(IWICMetadataBlockWriter*, UInt32)
+    getter get_container_format : Proc(IWICMetadataBlockWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWICMetadataBlockWriter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_reader_by_index : Proc(IWICMetadataBlockWriter*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IWICMetadataBlockWriter*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_from_block_reader : Proc(IWICMetadataBlockWriter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_writer_by_index : Proc(IWICMetadataBlockWriter*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add_writer : Proc(IWICMetadataBlockWriter*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_writer_by_index : Proc(IWICMetadataBlockWriter*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_writer_by_index : Proc(IWICMetadataBlockWriter*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_container_format, @get_count, @get_reader_by_index, @get_enumerator, @initialize_from_block_reader, @get_writer_by_index, @add_writer, @set_writer_by_index, @remove_writer_by_index)
+    end
+  end
 
   @[Extern]
-  record IWICMetadataBlockWriter, lpVtbl : IWICMetadataBlockWriterVtable* do
+  struct IWICMetadataBlockWriter
     GUID = LibC::GUID.new(0x8fb9676_u32, 0xb444_u16, 0x41e8_u16, StaticArray[0x8d_u8, 0xbe_u8, 0x6a_u8, 0x53_u8, 0xa5_u8, 0x42_u8, 0xbf_u8, 0xf1_u8])
+    getter lpVtbl : IWICMetadataBlockWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICMetadataBlockWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3619,22 +3819,26 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICMetadataReaderVtable,
-    query_interface : Proc(IWICMetadataReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICMetadataReader*, UInt32),
-    release : Proc(IWICMetadataReader*, UInt32),
-    get_metadata_format : Proc(IWICMetadataReader*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_metadata_handler_info : Proc(IWICMetadataReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWICMetadataReader*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_value_by_index : Proc(IWICMetadataReader*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IWICMetadataReader*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IWICMetadataReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICMetadataReaderVtable
+    getter query_interface : Proc(IWICMetadataReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICMetadataReader*, UInt32)
+    getter release : Proc(IWICMetadataReader*, UInt32)
+    getter get_metadata_format : Proc(IWICMetadataReader*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_handler_info : Proc(IWICMetadataReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWICMetadataReader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_value_by_index : Proc(IWICMetadataReader*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IWICMetadataReader*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IWICMetadataReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_metadata_format, @get_metadata_handler_info, @get_count, @get_value_by_index, @get_value, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IWICMetadataReader, lpVtbl : IWICMetadataReaderVtable* do
+  struct IWICMetadataReader
     GUID = LibC::GUID.new(0x9204fe99_u32, 0xd8fc_u16, 0x4fd5_u16, StaticArray[0xa0_u8, 0x1_u8, 0x95_u8, 0x36_u8, 0xb0_u8, 0x67_u8, 0xa8_u8, 0x99_u8])
+    getter lpVtbl : IWICMetadataReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICMetadataReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3666,26 +3870,30 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICMetadataWriterVtable,
-    query_interface : Proc(IWICMetadataWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICMetadataWriter*, UInt32),
-    release : Proc(IWICMetadataWriter*, UInt32),
-    get_metadata_format : Proc(IWICMetadataWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_metadata_handler_info : Proc(IWICMetadataWriter*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWICMetadataWriter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_value_by_index : Proc(IWICMetadataWriter*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IWICMetadataWriter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IWICMetadataWriter*, Void**, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IWICMetadataWriter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_value_by_index : Proc(IWICMetadataWriter*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    remove_value : Proc(IWICMetadataWriter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    remove_value_by_index : Proc(IWICMetadataWriter*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWICMetadataWriterVtable
+    getter query_interface : Proc(IWICMetadataWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICMetadataWriter*, UInt32)
+    getter release : Proc(IWICMetadataWriter*, UInt32)
+    getter get_metadata_format : Proc(IWICMetadataWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_handler_info : Proc(IWICMetadataWriter*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWICMetadataWriter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_value_by_index : Proc(IWICMetadataWriter*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IWICMetadataWriter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IWICMetadataWriter*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IWICMetadataWriter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value_by_index : Proc(IWICMetadataWriter*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove_value : Proc(IWICMetadataWriter*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove_value_by_index : Proc(IWICMetadataWriter*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_metadata_format, @get_metadata_handler_info, @get_count, @get_value_by_index, @get_value, @get_enumerator, @set_value, @set_value_by_index, @remove_value, @remove_value_by_index)
+    end
+  end
 
   @[Extern]
-  record IWICMetadataWriter, lpVtbl : IWICMetadataWriterVtable* do
+  struct IWICMetadataWriter
     GUID = LibC::GUID.new(0xf7836e16_u32, 0x3be0_u16, 0x470b_u16, StaticArray[0x86_u8, 0xbb_u8, 0x16_u8, 0xd_u8, 0xa_u8, 0xec_u8, 0xd7_u8, 0xde_u8])
+    getter lpVtbl : IWICMetadataWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICMetadataWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3729,20 +3937,24 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICStreamProviderVtable,
-    query_interface : Proc(IWICStreamProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICStreamProvider*, UInt32),
-    release : Proc(IWICStreamProvider*, UInt32),
-    get_stream : Proc(IWICStreamProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_persist_options : Proc(IWICStreamProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_preferred_vendor_guid : Proc(IWICStreamProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    refresh_stream : Proc(IWICStreamProvider*, Win32cr::Foundation::HRESULT)
-
+  struct IWICStreamProviderVtable
+    getter query_interface : Proc(IWICStreamProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICStreamProvider*, UInt32)
+    getter release : Proc(IWICStreamProvider*, UInt32)
+    getter get_stream : Proc(IWICStreamProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_persist_options : Proc(IWICStreamProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_preferred_vendor_guid : Proc(IWICStreamProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter refresh_stream : Proc(IWICStreamProvider*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_stream, @get_persist_options, @get_preferred_vendor_guid, @refresh_stream)
+    end
+  end
 
   @[Extern]
-  record IWICStreamProvider, lpVtbl : IWICStreamProviderVtable* do
+  struct IWICStreamProvider
     GUID = LibC::GUID.new(0x449494bc_u32, 0xb468_u16, 0x4927_u16, StaticArray[0x96_u8, 0xd7_u8, 0xba_u8, 0x90_u8, 0xd3_u8, 0x1a_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWICStreamProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICStreamProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3768,23 +3980,27 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICPersistStreamVtable,
-    query_interface : Proc(IWICPersistStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICPersistStream*, UInt32),
-    release : Proc(IWICPersistStream*, UInt32),
-    get_class_id : Proc(IWICPersistStream*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_dirty : Proc(IWICPersistStream*, Win32cr::Foundation::HRESULT),
-    load : Proc(IWICPersistStream*, Void*, Win32cr::Foundation::HRESULT),
-    save : Proc(IWICPersistStream*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_size_max : Proc(IWICPersistStream*, UInt64*, Win32cr::Foundation::HRESULT),
-    load_ex : Proc(IWICPersistStream*, Void*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    save_ex : Proc(IWICPersistStream*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWICPersistStreamVtable
+    getter query_interface : Proc(IWICPersistStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICPersistStream*, UInt32)
+    getter release : Proc(IWICPersistStream*, UInt32)
+    getter get_class_id : Proc(IWICPersistStream*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_dirty : Proc(IWICPersistStream*, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IWICPersistStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IWICPersistStream*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_size_max : Proc(IWICPersistStream*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter load_ex : Proc(IWICPersistStream*, Void*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_ex : Proc(IWICPersistStream*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @is_dirty, @load, @save, @get_size_max, @load_ex, @save_ex)
+    end
+  end
 
   @[Extern]
-  record IWICPersistStream, lpVtbl : IWICPersistStreamVtable* do
+  struct IWICPersistStream
     GUID = LibC::GUID.new(0x675040_u32, 0x6908_u16, 0x45f8_u16, StaticArray[0x86_u8, 0xa3_u8, 0x49_u8, 0xc7_u8, 0xdf_u8, 0xd6_u8, 0xd9_u8, 0xad_u8])
+    getter lpVtbl : IWICPersistStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICPersistStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3819,31 +4035,35 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICMetadataHandlerInfoVtable,
-    query_interface : Proc(IWICMetadataHandlerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICMetadataHandlerInfo*, UInt32),
-    release : Proc(IWICMetadataHandlerInfo*, UInt32),
-    get_component_type : Proc(IWICMetadataHandlerInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICMetadataHandlerInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICMetadataHandlerInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICMetadataHandlerInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metadata_format : Proc(IWICMetadataHandlerInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_container_formats : Proc(IWICMetadataHandlerInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_manufacturer : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_models : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    does_require_full_stream : Proc(IWICMetadataHandlerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_padding : Proc(IWICMetadataHandlerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_require_fixed_size : Proc(IWICMetadataHandlerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWICMetadataHandlerInfoVtable
+    getter query_interface : Proc(IWICMetadataHandlerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICMetadataHandlerInfo*, UInt32)
+    getter release : Proc(IWICMetadataHandlerInfo*, UInt32)
+    getter get_component_type : Proc(IWICMetadataHandlerInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICMetadataHandlerInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICMetadataHandlerInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICMetadataHandlerInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_format : Proc(IWICMetadataHandlerInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_container_formats : Proc(IWICMetadataHandlerInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_manufacturer : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_models : Proc(IWICMetadataHandlerInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter does_require_full_stream : Proc(IWICMetadataHandlerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_padding : Proc(IWICMetadataHandlerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_require_fixed_size : Proc(IWICMetadataHandlerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name, @get_metadata_format, @get_container_formats, @get_device_manufacturer, @get_device_models, @does_require_full_stream, @does_support_padding, @does_require_fixed_size)
+    end
+  end
 
   @[Extern]
-  record IWICMetadataHandlerInfo, lpVtbl : IWICMetadataHandlerInfoVtable* do
+  struct IWICMetadataHandlerInfo
     GUID = LibC::GUID.new(0xaba958bf_u32, 0xc672_u16, 0x44d1_u16, StaticArray[0x8d_u8, 0x61_u8, 0xce_u8, 0x6d_u8, 0xf2_u8, 0xe6_u8, 0x82_u8, 0xc2_u8])
+    getter lpVtbl : IWICMetadataHandlerInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICMetadataHandlerInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3902,34 +4122,38 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICMetadataReaderInfoVtable,
-    query_interface : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICMetadataReaderInfo*, UInt32),
-    release : Proc(IWICMetadataReaderInfo*, UInt32),
-    get_component_type : Proc(IWICMetadataReaderInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICMetadataReaderInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metadata_format : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_container_formats : Proc(IWICMetadataReaderInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_manufacturer : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_models : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    does_require_full_stream : Proc(IWICMetadataReaderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_padding : Proc(IWICMetadataReaderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_require_fixed_size : Proc(IWICMetadataReaderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_patterns : Proc(IWICMetadataReaderInfo*, LibC::GUID*, UInt32, Win32cr::Graphics::Imaging::WICMetadataPattern*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    matches_pattern : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(IWICMetadataReaderInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICMetadataReaderInfoVtable
+    getter query_interface : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICMetadataReaderInfo*, UInt32)
+    getter release : Proc(IWICMetadataReaderInfo*, UInt32)
+    getter get_component_type : Proc(IWICMetadataReaderInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICMetadataReaderInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_format : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_container_formats : Proc(IWICMetadataReaderInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_manufacturer : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_models : Proc(IWICMetadataReaderInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter does_require_full_stream : Proc(IWICMetadataReaderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_padding : Proc(IWICMetadataReaderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_require_fixed_size : Proc(IWICMetadataReaderInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_patterns : Proc(IWICMetadataReaderInfo*, LibC::GUID*, UInt32, Win32cr::Graphics::Imaging::WICMetadataPattern*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter matches_pattern : Proc(IWICMetadataReaderInfo*, LibC::GUID*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(IWICMetadataReaderInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name, @get_metadata_format, @get_container_formats, @get_device_manufacturer, @get_device_models, @does_require_full_stream, @does_support_padding, @does_require_fixed_size, @get_patterns, @matches_pattern, @create_instance)
+    end
+  end
 
   @[Extern]
-  record IWICMetadataReaderInfo, lpVtbl : IWICMetadataReaderInfoVtable* do
+  struct IWICMetadataReaderInfo
     GUID = LibC::GUID.new(0xeebf1f5b_u32, 0x7c1_u16, 0x4447_u16, StaticArray[0xa3_u8, 0xab_u8, 0x22_u8, 0xac_u8, 0xaf_u8, 0x78_u8, 0xa8_u8, 0x4_u8])
+    getter lpVtbl : IWICMetadataReaderInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICMetadataReaderInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3997,33 +4221,37 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICMetadataWriterInfoVtable,
-    query_interface : Proc(IWICMetadataWriterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICMetadataWriterInfo*, UInt32),
-    release : Proc(IWICMetadataWriterInfo*, UInt32),
-    get_component_type : Proc(IWICMetadataWriterInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT),
-    get_clsid : Proc(IWICMetadataWriterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signing_status : Proc(IWICMetadataWriterInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_author : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vendor_guid : Proc(IWICMetadataWriterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_spec_version : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metadata_format : Proc(IWICMetadataWriterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_container_formats : Proc(IWICMetadataWriterInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_manufacturer : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_models : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    does_require_full_stream : Proc(IWICMetadataWriterInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_support_padding : Proc(IWICMetadataWriterInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    does_require_fixed_size : Proc(IWICMetadataWriterInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_header : Proc(IWICMetadataWriterInfo*, LibC::GUID*, UInt32, Win32cr::Graphics::Imaging::WICMetadataHeader*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(IWICMetadataWriterInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICMetadataWriterInfoVtable
+    getter query_interface : Proc(IWICMetadataWriterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICMetadataWriterInfo*, UInt32)
+    getter release : Proc(IWICMetadataWriterInfo*, UInt32)
+    getter get_component_type : Proc(IWICMetadataWriterInfo*, Win32cr::Graphics::Imaging::WICComponentType*, Win32cr::Foundation::HRESULT)
+    getter get_clsid : Proc(IWICMetadataWriterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signing_status : Proc(IWICMetadataWriterInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_author : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vendor_guid : Proc(IWICMetadataWriterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_spec_version : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_format : Proc(IWICMetadataWriterInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_container_formats : Proc(IWICMetadataWriterInfo*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_manufacturer : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_models : Proc(IWICMetadataWriterInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter does_require_full_stream : Proc(IWICMetadataWriterInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_support_padding : Proc(IWICMetadataWriterInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter does_require_fixed_size : Proc(IWICMetadataWriterInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_header : Proc(IWICMetadataWriterInfo*, LibC::GUID*, UInt32, Win32cr::Graphics::Imaging::WICMetadataHeader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(IWICMetadataWriterInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_type, @get_clsid, @get_signing_status, @get_author, @get_vendor_guid, @get_version, @get_spec_version, @get_friendly_name, @get_metadata_format, @get_container_formats, @get_device_manufacturer, @get_device_models, @does_require_full_stream, @does_support_padding, @does_require_fixed_size, @get_header, @create_instance)
+    end
+  end
 
   @[Extern]
-  record IWICMetadataWriterInfo, lpVtbl : IWICMetadataWriterInfoVtable* do
+  struct IWICMetadataWriterInfo
     GUID = LibC::GUID.new(0xb22e3fba_u32, 0x3925_u16, 0x4323_u16, StaticArray[0xb5_u8, 0xc1_u8, 0x9e_u8, 0xbf_u8, 0xc4_u8, 0x30_u8, 0xf2_u8, 0x36_u8])
+    getter lpVtbl : IWICMetadataWriterInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICMetadataWriterInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4088,48 +4316,52 @@ module Win32cr::Graphics::Imaging
   end
 
   @[Extern]
-
-  record IWICComponentFactoryVtable,
-    query_interface : Proc(IWICComponentFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICComponentFactory*, UInt32),
-    release : Proc(IWICComponentFactory*, UInt32),
-    create_decoder_from_filename : Proc(IWICComponentFactory*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::GENERIC_ACCESS_RIGHTS, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder_from_stream : Proc(IWICComponentFactory*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder_from_file_handle : Proc(IWICComponentFactory*, LibC::UIntPtrT, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_component_info : Proc(IWICComponentFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_encoder : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_palette : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_format_converter : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_scaler : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_clipper : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_flip_rotator : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_stream : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_transformer : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap : Proc(IWICComponentFactory*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_source : Proc(IWICComponentFactory*, Void*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_source_rect : Proc(IWICComponentFactory*, Void*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_memory : Proc(IWICComponentFactory*, UInt32, UInt32, LibC::GUID*, UInt32, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_hbitmap : Proc(IWICComponentFactory*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HPALETTE, Win32cr::Graphics::Imaging::WICBitmapAlphaChannelOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_hicon : Proc(IWICComponentFactory*, Win32cr::UI::WindowsAndMessaging::HICON, Void**, Win32cr::Foundation::HRESULT),
-    create_component_enumerator : Proc(IWICComponentFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_fast_metadata_encoder_from_decoder : Proc(IWICComponentFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_fast_metadata_encoder_from_frame_decode : Proc(IWICComponentFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_writer : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_writer_from_reader : Proc(IWICComponentFactory*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_metadata_reader : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_metadata_reader_from_container : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_metadata_writer : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_metadata_writer_from_reader : Proc(IWICComponentFactory*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_reader_from_block_reader : Proc(IWICComponentFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_writer_from_block_writer : Proc(IWICComponentFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_encoder_property_bag : Proc(IWICComponentFactory*, Win32cr::System::Com::StructuredStorage::PROPBAG2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICComponentFactoryVtable
+    getter query_interface : Proc(IWICComponentFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICComponentFactory*, UInt32)
+    getter release : Proc(IWICComponentFactory*, UInt32)
+    getter create_decoder_from_filename : Proc(IWICComponentFactory*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::GENERIC_ACCESS_RIGHTS, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder_from_stream : Proc(IWICComponentFactory*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder_from_file_handle : Proc(IWICComponentFactory*, LibC::UIntPtrT, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_component_info : Proc(IWICComponentFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_encoder : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_palette : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_format_converter : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_scaler : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_clipper : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_flip_rotator : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stream : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_transformer : Proc(IWICComponentFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap : Proc(IWICComponentFactory*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_source : Proc(IWICComponentFactory*, Void*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_source_rect : Proc(IWICComponentFactory*, Void*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_memory : Proc(IWICComponentFactory*, UInt32, UInt32, LibC::GUID*, UInt32, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_hbitmap : Proc(IWICComponentFactory*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HPALETTE, Win32cr::Graphics::Imaging::WICBitmapAlphaChannelOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_hicon : Proc(IWICComponentFactory*, Win32cr::UI::WindowsAndMessaging::HICON, Void**, Win32cr::Foundation::HRESULT)
+    getter create_component_enumerator : Proc(IWICComponentFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_fast_metadata_encoder_from_decoder : Proc(IWICComponentFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_fast_metadata_encoder_from_frame_decode : Proc(IWICComponentFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_writer : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_writer_from_reader : Proc(IWICComponentFactory*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_metadata_reader : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_metadata_reader_from_container : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_metadata_writer : Proc(IWICComponentFactory*, LibC::GUID*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_metadata_writer_from_reader : Proc(IWICComponentFactory*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_reader_from_block_reader : Proc(IWICComponentFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_writer_from_block_writer : Proc(IWICComponentFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_encoder_property_bag : Proc(IWICComponentFactory*, Win32cr::System::Com::StructuredStorage::PROPBAG2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_decoder_from_filename, @create_decoder_from_stream, @create_decoder_from_file_handle, @create_component_info, @create_decoder, @create_encoder, @create_palette, @create_format_converter, @create_bitmap_scaler, @create_bitmap_clipper, @create_bitmap_flip_rotator, @create_stream, @create_color_context, @create_color_transformer, @create_bitmap, @create_bitmap_from_source, @create_bitmap_from_source_rect, @create_bitmap_from_memory, @create_bitmap_from_hbitmap, @create_bitmap_from_hicon, @create_component_enumerator, @create_fast_metadata_encoder_from_decoder, @create_fast_metadata_encoder_from_frame_decode, @create_query_writer, @create_query_writer_from_reader, @create_metadata_reader, @create_metadata_reader_from_container, @create_metadata_writer, @create_metadata_writer_from_reader, @create_query_reader_from_block_reader, @create_query_writer_from_block_writer, @create_encoder_property_bag)
+    end
+  end
 
   @[Extern]
-  record IWICComponentFactory, lpVtbl : IWICComponentFactoryVtable* do
+  struct IWICComponentFactory
     GUID = LibC::GUID.new(0x412d0c3a_u32, 0x9650_u16, 0x44fa_u16, StaticArray[0xaf_u8, 0x5b_u8, 0xdd_u8, 0x2a_u8, 0x6_u8, 0xc8_u8, 0xe8_u8, 0xfb_u8])
+    getter lpVtbl : IWICComponentFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICComponentFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

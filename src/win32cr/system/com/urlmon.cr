@@ -890,22 +890,26 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IPersistMonikerVtable,
-    query_interface : Proc(IPersistMoniker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPersistMoniker*, UInt32),
-    release : Proc(IPersistMoniker*, UInt32),
-    get_class_id : Proc(IPersistMoniker*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_dirty : Proc(IPersistMoniker*, Win32cr::Foundation::HRESULT),
-    load : Proc(IPersistMoniker*, Win32cr::Foundation::BOOL, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    save : Proc(IPersistMoniker*, Void*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    save_completed : Proc(IPersistMoniker*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_cur_moniker : Proc(IPersistMoniker*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPersistMonikerVtable
+    getter query_interface : Proc(IPersistMoniker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPersistMoniker*, UInt32)
+    getter release : Proc(IPersistMoniker*, UInt32)
+    getter get_class_id : Proc(IPersistMoniker*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_dirty : Proc(IPersistMoniker*, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IPersistMoniker*, Win32cr::Foundation::BOOL, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IPersistMoniker*, Void*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter save_completed : Proc(IPersistMoniker*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_cur_moniker : Proc(IPersistMoniker*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @is_dirty, @load, @save, @save_completed, @get_cur_moniker)
+    end
+  end
 
   @[Extern]
-  record IPersistMoniker, lpVtbl : IPersistMonikerVtable* do
+  struct IPersistMoniker
     GUID = LibC::GUID.new(0x79eac9c9_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IPersistMonikerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPersistMoniker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -937,17 +941,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IMonikerPropVtable,
-    query_interface : Proc(IMonikerProp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMonikerProp*, UInt32),
-    release : Proc(IMonikerProp*, UInt32),
-    put_property : Proc(IMonikerProp*, Win32cr::System::Com::Urlmon::MONIKERPROPERTY, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMonikerPropVtable
+    getter query_interface : Proc(IMonikerProp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMonikerProp*, UInt32)
+    getter release : Proc(IMonikerProp*, UInt32)
+    getter put_property : Proc(IMonikerProp*, Win32cr::System::Com::Urlmon::MONIKERPROPERTY, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_property)
+    end
+  end
 
   @[Extern]
-  record IMonikerProp, lpVtbl : IMonikerPropVtable* do
+  struct IMonikerProp
     GUID = LibC::GUID.new(0xa5ca5f7f_u32, 0x1847_u16, 0x4d87_u16, StaticArray[0x9c_u8, 0x5b_u8, 0x91_u8, 0x85_u8, 0x9_u8, 0xf7_u8, 0x51_u8, 0x1d_u8])
+    getter lpVtbl : IMonikerPropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMonikerProp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -964,17 +972,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IBindProtocolVtable,
-    query_interface : Proc(IBindProtocol*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBindProtocol*, UInt32),
-    release : Proc(IBindProtocol*, UInt32),
-    create_binding : Proc(IBindProtocol*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IBindProtocolVtable
+    getter query_interface : Proc(IBindProtocol*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBindProtocol*, UInt32)
+    getter release : Proc(IBindProtocol*, UInt32)
+    getter create_binding : Proc(IBindProtocol*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_binding)
+    end
+  end
 
   @[Extern]
-  record IBindProtocol, lpVtbl : IBindProtocolVtable* do
+  struct IBindProtocol
     GUID = LibC::GUID.new(0x79eac9cd_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IBindProtocolVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBindProtocol*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -991,18 +1003,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IHttpNegotiateVtable,
-    query_interface : Proc(IHttpNegotiate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHttpNegotiate*, UInt32),
-    release : Proc(IHttpNegotiate*, UInt32),
-    beginning_transaction : Proc(IHttpNegotiate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    on_response : Proc(IHttpNegotiate*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IHttpNegotiateVtable
+    getter query_interface : Proc(IHttpNegotiate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHttpNegotiate*, UInt32)
+    getter release : Proc(IHttpNegotiate*, UInt32)
+    getter beginning_transaction : Proc(IHttpNegotiate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter on_response : Proc(IHttpNegotiate*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @beginning_transaction, @on_response)
+    end
+  end
 
   @[Extern]
-  record IHttpNegotiate, lpVtbl : IHttpNegotiateVtable* do
+  struct IHttpNegotiate
     GUID = LibC::GUID.new(0x79eac9d2_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IHttpNegotiateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHttpNegotiate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1022,19 +1038,23 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IHttpNegotiate2Vtable,
-    query_interface : Proc(IHttpNegotiate2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHttpNegotiate2*, UInt32),
-    release : Proc(IHttpNegotiate2*, UInt32),
-    beginning_transaction : Proc(IHttpNegotiate2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    on_response : Proc(IHttpNegotiate2*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_root_security_id : Proc(IHttpNegotiate2*, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IHttpNegotiate2Vtable
+    getter query_interface : Proc(IHttpNegotiate2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHttpNegotiate2*, UInt32)
+    getter release : Proc(IHttpNegotiate2*, UInt32)
+    getter beginning_transaction : Proc(IHttpNegotiate2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter on_response : Proc(IHttpNegotiate2*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_root_security_id : Proc(IHttpNegotiate2*, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @beginning_transaction, @on_response, @get_root_security_id)
+    end
+  end
 
   @[Extern]
-  record IHttpNegotiate2, lpVtbl : IHttpNegotiate2Vtable* do
+  struct IHttpNegotiate2
     GUID = LibC::GUID.new(0x4f9f9fcb_u32, 0xe0f4_u16, 0x48eb_u16, StaticArray[0xb7_u8, 0xab_u8, 0xfa_u8, 0x2e_u8, 0xa9_u8, 0x36_u8, 0x5c_u8, 0xb4_u8])
+    getter lpVtbl : IHttpNegotiate2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHttpNegotiate2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1057,20 +1077,24 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IHttpNegotiate3Vtable,
-    query_interface : Proc(IHttpNegotiate3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHttpNegotiate3*, UInt32),
-    release : Proc(IHttpNegotiate3*, UInt32),
-    beginning_transaction : Proc(IHttpNegotiate3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    on_response : Proc(IHttpNegotiate3*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_root_security_id : Proc(IHttpNegotiate3*, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_serialized_client_cert_context : Proc(IHttpNegotiate3*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IHttpNegotiate3Vtable
+    getter query_interface : Proc(IHttpNegotiate3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHttpNegotiate3*, UInt32)
+    getter release : Proc(IHttpNegotiate3*, UInt32)
+    getter beginning_transaction : Proc(IHttpNegotiate3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter on_response : Proc(IHttpNegotiate3*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_root_security_id : Proc(IHttpNegotiate3*, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_serialized_client_cert_context : Proc(IHttpNegotiate3*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @beginning_transaction, @on_response, @get_root_security_id, @get_serialized_client_cert_context)
+    end
+  end
 
   @[Extern]
-  record IHttpNegotiate3, lpVtbl : IHttpNegotiate3Vtable* do
+  struct IHttpNegotiate3
     GUID = LibC::GUID.new(0x57b6c80a_u32, 0x34c2_u16, 0x4602_u16, StaticArray[0xbc_u8, 0x26_u8, 0x66_u8, 0xa0_u8, 0x2f_u8, 0xc5_u8, 0x71_u8, 0x53_u8])
+    getter lpVtbl : IHttpNegotiate3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHttpNegotiate3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1096,18 +1120,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IWinInetFileStreamVtable,
-    query_interface : Proc(IWinInetFileStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinInetFileStream*, UInt32),
-    release : Proc(IWinInetFileStream*, UInt32),
-    set_handle_for_unlock : Proc(IWinInetFileStream*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    set_delete_file : Proc(IWinInetFileStream*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IWinInetFileStreamVtable
+    getter query_interface : Proc(IWinInetFileStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinInetFileStream*, UInt32)
+    getter release : Proc(IWinInetFileStream*, UInt32)
+    getter set_handle_for_unlock : Proc(IWinInetFileStream*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_delete_file : Proc(IWinInetFileStream*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_handle_for_unlock, @set_delete_file)
+    end
+  end
 
   @[Extern]
-  record IWinInetFileStream, lpVtbl : IWinInetFileStreamVtable* do
+  struct IWinInetFileStream
     GUID = LibC::GUID.new(0xf134c4b7_u32, 0xb1f8_u16, 0x4e75_u16, StaticArray[0xb8_u8, 0x86_u8, 0x74_u8, 0xb9_u8, 0x9_u8, 0x43_u8, 0xbe_u8, 0xcb_u8])
+    getter lpVtbl : IWinInetFileStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinInetFileStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1127,17 +1155,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IWindowForBindingUIVtable,
-    query_interface : Proc(IWindowForBindingUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowForBindingUI*, UInt32),
-    release : Proc(IWindowForBindingUI*, UInt32),
-    get_window : Proc(IWindowForBindingUI*, LibC::GUID*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowForBindingUIVtable
+    getter query_interface : Proc(IWindowForBindingUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowForBindingUI*, UInt32)
+    getter release : Proc(IWindowForBindingUI*, UInt32)
+    getter get_window : Proc(IWindowForBindingUI*, LibC::GUID*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_window)
+    end
+  end
 
   @[Extern]
-  record IWindowForBindingUI, lpVtbl : IWindowForBindingUIVtable* do
+  struct IWindowForBindingUI
     GUID = LibC::GUID.new(0x79eac9d5_u32, 0xbafa_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IWindowForBindingUIVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowForBindingUI*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1154,18 +1186,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record ICodeInstallVtable,
-    query_interface : Proc(ICodeInstall*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICodeInstall*, UInt32),
-    release : Proc(ICodeInstall*, UInt32),
-    get_window : Proc(ICodeInstall*, LibC::GUID*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    on_code_install_problem : Proc(ICodeInstall*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ICodeInstallVtable
+    getter query_interface : Proc(ICodeInstall*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICodeInstall*, UInt32)
+    getter release : Proc(ICodeInstall*, UInt32)
+    getter get_window : Proc(ICodeInstall*, LibC::GUID*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter on_code_install_problem : Proc(ICodeInstall*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_window, @on_code_install_problem)
+    end
+  end
 
   @[Extern]
-  record ICodeInstall, lpVtbl : ICodeInstallVtable* do
+  struct ICodeInstall
     GUID = LibC::GUID.new(0x79eac9d1_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : ICodeInstallVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICodeInstall*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1185,17 +1221,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IUriContainerVtable,
-    query_interface : Proc(IUriContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUriContainer*, UInt32),
-    release : Proc(IUriContainer*, UInt32),
-    get_i_uri : Proc(IUriContainer*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUriContainerVtable
+    getter query_interface : Proc(IUriContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUriContainer*, UInt32)
+    getter release : Proc(IUriContainer*, UInt32)
+    getter get_i_uri : Proc(IUriContainer*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_i_uri)
+    end
+  end
 
   @[Extern]
-  record IUriContainer, lpVtbl : IUriContainerVtable* do
+  struct IUriContainer
     GUID = LibC::GUID.new(0xa158a630_u32, 0xed6f_u16, 0x45fb_u16, StaticArray[0xb9_u8, 0x87_u8, 0xf6_u8, 0x86_u8, 0x76_u8, 0xf5_u8, 0x77_u8, 0x52_u8])
+    getter lpVtbl : IUriContainerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUriContainer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1212,18 +1252,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IUriBuilderFactoryVtable,
-    query_interface : Proc(IUriBuilderFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUriBuilderFactory*, UInt32),
-    release : Proc(IUriBuilderFactory*, UInt32),
-    create_i_uri_builder : Proc(IUriBuilderFactory*, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_initialized_i_uri_builder : Proc(IUriBuilderFactory*, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUriBuilderFactoryVtable
+    getter query_interface : Proc(IUriBuilderFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUriBuilderFactory*, UInt32)
+    getter release : Proc(IUriBuilderFactory*, UInt32)
+    getter create_i_uri_builder : Proc(IUriBuilderFactory*, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_initialized_i_uri_builder : Proc(IUriBuilderFactory*, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_i_uri_builder, @create_initialized_i_uri_builder)
+    end
+  end
 
   @[Extern]
-  record IUriBuilderFactory, lpVtbl : IUriBuilderFactoryVtable* do
+  struct IUriBuilderFactory
     GUID = LibC::GUID.new(0xe982ce48_u32, 0xb96_u16, 0x440c_u16, StaticArray[0xbc_u8, 0x37_u8, 0xc_u8, 0x86_u8, 0x9b_u8, 0x27_u8, 0xa2_u8, 0x9e_u8])
+    getter lpVtbl : IUriBuilderFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUriBuilderFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1243,17 +1287,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IWinInetInfoVtable,
-    query_interface : Proc(IWinInetInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinInetInfo*, UInt32),
-    release : Proc(IWinInetInfo*, UInt32),
-    query_option : Proc(IWinInetInfo*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWinInetInfoVtable
+    getter query_interface : Proc(IWinInetInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinInetInfo*, UInt32)
+    getter release : Proc(IWinInetInfo*, UInt32)
+    getter query_option : Proc(IWinInetInfo*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_option)
+    end
+  end
 
   @[Extern]
-  record IWinInetInfo, lpVtbl : IWinInetInfoVtable* do
+  struct IWinInetInfo
     GUID = LibC::GUID.new(0x79eac9d6_u32, 0xbafa_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IWinInetInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinInetInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1270,18 +1318,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IHttpSecurityVtable,
-    query_interface : Proc(IHttpSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHttpSecurity*, UInt32),
-    release : Proc(IHttpSecurity*, UInt32),
-    get_window : Proc(IHttpSecurity*, LibC::GUID*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    on_security_problem : Proc(IHttpSecurity*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IHttpSecurityVtable
+    getter query_interface : Proc(IHttpSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHttpSecurity*, UInt32)
+    getter release : Proc(IHttpSecurity*, UInt32)
+    getter get_window : Proc(IHttpSecurity*, LibC::GUID*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter on_security_problem : Proc(IHttpSecurity*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_window, @on_security_problem)
+    end
+  end
 
   @[Extern]
-  record IHttpSecurity, lpVtbl : IHttpSecurityVtable* do
+  struct IHttpSecurity
     GUID = LibC::GUID.new(0x79eac9d7_u32, 0xbafa_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IHttpSecurityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHttpSecurity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1301,18 +1353,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IWinInetHttpInfoVtable,
-    query_interface : Proc(IWinInetHttpInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinInetHttpInfo*, UInt32),
-    release : Proc(IWinInetHttpInfo*, UInt32),
-    query_option : Proc(IWinInetHttpInfo*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    query_info : Proc(IWinInetHttpInfo*, UInt32, Void*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWinInetHttpInfoVtable
+    getter query_interface : Proc(IWinInetHttpInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinInetHttpInfo*, UInt32)
+    getter release : Proc(IWinInetHttpInfo*, UInt32)
+    getter query_option : Proc(IWinInetHttpInfo*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter query_info : Proc(IWinInetHttpInfo*, UInt32, Void*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_option, @query_info)
+    end
+  end
 
   @[Extern]
-  record IWinInetHttpInfo, lpVtbl : IWinInetHttpInfoVtable* do
+  struct IWinInetHttpInfo
     GUID = LibC::GUID.new(0x79eac9d8_u32, 0xbafa_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IWinInetHttpInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinInetHttpInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1332,17 +1388,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IWinInetHttpTimeoutsVtable,
-    query_interface : Proc(IWinInetHttpTimeouts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinInetHttpTimeouts*, UInt32),
-    release : Proc(IWinInetHttpTimeouts*, UInt32),
-    get_request_timeouts : Proc(IWinInetHttpTimeouts*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWinInetHttpTimeoutsVtable
+    getter query_interface : Proc(IWinInetHttpTimeouts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinInetHttpTimeouts*, UInt32)
+    getter release : Proc(IWinInetHttpTimeouts*, UInt32)
+    getter get_request_timeouts : Proc(IWinInetHttpTimeouts*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_request_timeouts)
+    end
+  end
 
   @[Extern]
-  record IWinInetHttpTimeouts, lpVtbl : IWinInetHttpTimeoutsVtable* do
+  struct IWinInetHttpTimeouts
     GUID = LibC::GUID.new(0xf286fa56_u32, 0xc1fd_u16, 0x4270_u16, StaticArray[0x8e_u8, 0x67_u8, 0xb3_u8, 0xeb_u8, 0x79_u8, 0xa_u8, 0x81_u8, 0xe8_u8])
+    getter lpVtbl : IWinInetHttpTimeoutsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinInetHttpTimeouts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1359,17 +1419,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IWinInetCacheHintsVtable,
-    query_interface : Proc(IWinInetCacheHints*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinInetCacheHints*, UInt32),
-    release : Proc(IWinInetCacheHints*, UInt32),
-    set_cache_extension : Proc(IWinInetCacheHints*, Win32cr::Foundation::PWSTR, Void*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWinInetCacheHintsVtable
+    getter query_interface : Proc(IWinInetCacheHints*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinInetCacheHints*, UInt32)
+    getter release : Proc(IWinInetCacheHints*, UInt32)
+    getter set_cache_extension : Proc(IWinInetCacheHints*, Win32cr::Foundation::PWSTR, Void*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_cache_extension)
+    end
+  end
 
   @[Extern]
-  record IWinInetCacheHints, lpVtbl : IWinInetCacheHintsVtable* do
+  struct IWinInetCacheHints
     GUID = LibC::GUID.new(0xdd1ec3b3_u32, 0x8391_u16, 0x4fdb_u16, StaticArray[0xa9_u8, 0xe6_u8, 0x34_u8, 0x7c_u8, 0x3c_u8, 0xaa_u8, 0xa7_u8, 0xdd_u8])
+    getter lpVtbl : IWinInetCacheHintsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinInetCacheHints*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1386,18 +1450,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IWinInetCacheHints2Vtable,
-    query_interface : Proc(IWinInetCacheHints2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinInetCacheHints2*, UInt32),
-    release : Proc(IWinInetCacheHints2*, UInt32),
-    set_cache_extension : Proc(IWinInetCacheHints2*, Win32cr::Foundation::PWSTR, Void*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_cache_extension2 : Proc(IWinInetCacheHints2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWinInetCacheHints2Vtable
+    getter query_interface : Proc(IWinInetCacheHints2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinInetCacheHints2*, UInt32)
+    getter release : Proc(IWinInetCacheHints2*, UInt32)
+    getter set_cache_extension : Proc(IWinInetCacheHints2*, Win32cr::Foundation::PWSTR, Void*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_cache_extension2 : Proc(IWinInetCacheHints2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_cache_extension, @set_cache_extension2)
+    end
+  end
 
   @[Extern]
-  record IWinInetCacheHints2, lpVtbl : IWinInetCacheHints2Vtable* do
+  struct IWinInetCacheHints2
     GUID = LibC::GUID.new(0x7857aeac_u32, 0xd31f_u16, 0x49bf_u16, StaticArray[0x88_u8, 0x4e_u8, 0xdd_u8, 0x46_u8, 0xdf_u8, 0x36_u8, 0x78_u8, 0xa_u8])
+    getter lpVtbl : IWinInetCacheHints2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinInetCacheHints2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1417,16 +1485,20 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetVtable,
-    query_interface : Proc(IInternet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternet*, UInt32),
-    release : Proc(IInternet*, UInt32)
-
+  struct IInternetVtable
+    getter query_interface : Proc(IInternet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternet*, UInt32)
+    getter release : Proc(IInternet*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IInternet, lpVtbl : IInternetVtable* do
+  struct IInternet
     GUID = LibC::GUID.new(0x79eac9e0_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1440,18 +1512,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetBindInfoVtable,
-    query_interface : Proc(IInternetBindInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetBindInfo*, UInt32),
-    release : Proc(IInternetBindInfo*, UInt32),
-    get_bind_info : Proc(IInternetBindInfo*, UInt32*, Win32cr::System::Com::BINDINFO*, Win32cr::Foundation::HRESULT),
-    get_bind_string : Proc(IInternetBindInfo*, UInt32, Win32cr::Foundation::PWSTR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInternetBindInfoVtable
+    getter query_interface : Proc(IInternetBindInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetBindInfo*, UInt32)
+    getter release : Proc(IInternetBindInfo*, UInt32)
+    getter get_bind_info : Proc(IInternetBindInfo*, UInt32*, Win32cr::System::Com::BINDINFO*, Win32cr::Foundation::HRESULT)
+    getter get_bind_string : Proc(IInternetBindInfo*, UInt32, Win32cr::Foundation::PWSTR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_bind_info, @get_bind_string)
+    end
+  end
 
   @[Extern]
-  record IInternetBindInfo, lpVtbl : IInternetBindInfoVtable* do
+  struct IInternetBindInfo
     GUID = LibC::GUID.new(0x79eac9e1_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetBindInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetBindInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1471,19 +1547,23 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetBindInfoExVtable,
-    query_interface : Proc(IInternetBindInfoEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetBindInfoEx*, UInt32),
-    release : Proc(IInternetBindInfoEx*, UInt32),
-    get_bind_info : Proc(IInternetBindInfoEx*, UInt32*, Win32cr::System::Com::BINDINFO*, Win32cr::Foundation::HRESULT),
-    get_bind_string : Proc(IInternetBindInfoEx*, UInt32, Win32cr::Foundation::PWSTR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_bind_info_ex : Proc(IInternetBindInfoEx*, UInt32*, Win32cr::System::Com::BINDINFO*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInternetBindInfoExVtable
+    getter query_interface : Proc(IInternetBindInfoEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetBindInfoEx*, UInt32)
+    getter release : Proc(IInternetBindInfoEx*, UInt32)
+    getter get_bind_info : Proc(IInternetBindInfoEx*, UInt32*, Win32cr::System::Com::BINDINFO*, Win32cr::Foundation::HRESULT)
+    getter get_bind_string : Proc(IInternetBindInfoEx*, UInt32, Win32cr::Foundation::PWSTR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_bind_info_ex : Proc(IInternetBindInfoEx*, UInt32*, Win32cr::System::Com::BINDINFO*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_bind_info, @get_bind_string, @get_bind_info_ex)
+    end
+  end
 
   @[Extern]
-  record IInternetBindInfoEx, lpVtbl : IInternetBindInfoExVtable* do
+  struct IInternetBindInfoEx
     GUID = LibC::GUID.new(0xa3e015b7_u32, 0xa82c_u16, 0x4dcd_u16, StaticArray[0xa1_u8, 0x50_u8, 0x56_u8, 0x9a_u8, 0xee_u8, 0xed_u8, 0x36_u8, 0xab_u8])
+    getter lpVtbl : IInternetBindInfoExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetBindInfoEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1506,22 +1586,26 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetProtocolRootVtable,
-    query_interface : Proc(IInternetProtocolRoot*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetProtocolRoot*, UInt32),
-    release : Proc(IInternetProtocolRoot*, UInt32),
-    start : Proc(IInternetProtocolRoot*, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    continue : Proc(IInternetProtocolRoot*, Win32cr::System::Com::Urlmon::PROTOCOLDATA*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IInternetProtocolRoot*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IInternetProtocolRoot*, UInt32, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IInternetProtocolRoot*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IInternetProtocolRoot*, Win32cr::Foundation::HRESULT)
-
+  struct IInternetProtocolRootVtable
+    getter query_interface : Proc(IInternetProtocolRoot*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetProtocolRoot*, UInt32)
+    getter release : Proc(IInternetProtocolRoot*, UInt32)
+    getter start : Proc(IInternetProtocolRoot*, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter continue : Proc(IInternetProtocolRoot*, Win32cr::System::Com::Urlmon::PROTOCOLDATA*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IInternetProtocolRoot*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IInternetProtocolRoot*, UInt32, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IInternetProtocolRoot*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IInternetProtocolRoot*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @continue, @abort, @terminate, @suspend, @resume)
+    end
+  end
 
   @[Extern]
-  record IInternetProtocolRoot, lpVtbl : IInternetProtocolRootVtable* do
+  struct IInternetProtocolRoot
     GUID = LibC::GUID.new(0x79eac9e3_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetProtocolRootVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetProtocolRoot*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1553,26 +1637,30 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetProtocolVtable,
-    query_interface : Proc(IInternetProtocol*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetProtocol*, UInt32),
-    release : Proc(IInternetProtocol*, UInt32),
-    start : Proc(IInternetProtocol*, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    continue : Proc(IInternetProtocol*, Win32cr::System::Com::Urlmon::PROTOCOLDATA*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IInternetProtocol*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IInternetProtocol*, UInt32, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IInternetProtocol*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IInternetProtocol*, Win32cr::Foundation::HRESULT),
-    read : Proc(IInternetProtocol*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IInternetProtocol*, Int64, UInt32, UInt64*, Win32cr::Foundation::HRESULT),
-    lock_request : Proc(IInternetProtocol*, UInt32, Win32cr::Foundation::HRESULT),
-    unlock_request : Proc(IInternetProtocol*, Win32cr::Foundation::HRESULT)
-
+  struct IInternetProtocolVtable
+    getter query_interface : Proc(IInternetProtocol*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetProtocol*, UInt32)
+    getter release : Proc(IInternetProtocol*, UInt32)
+    getter start : Proc(IInternetProtocol*, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter continue : Proc(IInternetProtocol*, Win32cr::System::Com::Urlmon::PROTOCOLDATA*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IInternetProtocol*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IInternetProtocol*, UInt32, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IInternetProtocol*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IInternetProtocol*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IInternetProtocol*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IInternetProtocol*, Int64, UInt32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter lock_request : Proc(IInternetProtocol*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock_request : Proc(IInternetProtocol*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @continue, @abort, @terminate, @suspend, @resume, @read, @seek, @lock_request, @unlock_request)
+    end
+  end
 
   @[Extern]
-  record IInternetProtocol, lpVtbl : IInternetProtocolVtable* do
+  struct IInternetProtocol
     GUID = LibC::GUID.new(0x79eac9e4_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetProtocolVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetProtocol*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1616,27 +1704,31 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetProtocolExVtable,
-    query_interface : Proc(IInternetProtocolEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetProtocolEx*, UInt32),
-    release : Proc(IInternetProtocolEx*, UInt32),
-    start : Proc(IInternetProtocolEx*, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    continue : Proc(IInternetProtocolEx*, Win32cr::System::Com::Urlmon::PROTOCOLDATA*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IInternetProtocolEx*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IInternetProtocolEx*, UInt32, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IInternetProtocolEx*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IInternetProtocolEx*, Win32cr::Foundation::HRESULT),
-    read : Proc(IInternetProtocolEx*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IInternetProtocolEx*, Int64, UInt32, UInt64*, Win32cr::Foundation::HRESULT),
-    lock_request : Proc(IInternetProtocolEx*, UInt32, Win32cr::Foundation::HRESULT),
-    unlock_request : Proc(IInternetProtocolEx*, Win32cr::Foundation::HRESULT),
-    start_ex : Proc(IInternetProtocolEx*, Void*, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
-
+  struct IInternetProtocolExVtable
+    getter query_interface : Proc(IInternetProtocolEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetProtocolEx*, UInt32)
+    getter release : Proc(IInternetProtocolEx*, UInt32)
+    getter start : Proc(IInternetProtocolEx*, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter continue : Proc(IInternetProtocolEx*, Win32cr::System::Com::Urlmon::PROTOCOLDATA*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IInternetProtocolEx*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IInternetProtocolEx*, UInt32, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IInternetProtocolEx*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IInternetProtocolEx*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IInternetProtocolEx*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IInternetProtocolEx*, Int64, UInt32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter lock_request : Proc(IInternetProtocolEx*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock_request : Proc(IInternetProtocolEx*, Win32cr::Foundation::HRESULT)
+    getter start_ex : Proc(IInternetProtocolEx*, Void*, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @continue, @abort, @terminate, @suspend, @resume, @read, @seek, @lock_request, @unlock_request, @start_ex)
+    end
+  end
 
   @[Extern]
-  record IInternetProtocolEx, lpVtbl : IInternetProtocolExVtable* do
+  struct IInternetProtocolEx
     GUID = LibC::GUID.new(0xc7a98e66_u32, 0x1010_u16, 0x492c_u16, StaticArray[0xa1_u8, 0xc8_u8, 0xc8_u8, 0x9_u8, 0xe1_u8, 0xf7_u8, 0x59_u8, 0x5_u8])
+    getter lpVtbl : IInternetProtocolExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetProtocolEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1683,20 +1775,24 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetProtocolSinkVtable,
-    query_interface : Proc(IInternetProtocolSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetProtocolSink*, UInt32),
-    release : Proc(IInternetProtocolSink*, UInt32),
-    switch : Proc(IInternetProtocolSink*, Win32cr::System::Com::Urlmon::PROTOCOLDATA*, Win32cr::Foundation::HRESULT),
-    report_progress : Proc(IInternetProtocolSink*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    report_data : Proc(IInternetProtocolSink*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    report_result : Proc(IInternetProtocolSink*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IInternetProtocolSinkVtable
+    getter query_interface : Proc(IInternetProtocolSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetProtocolSink*, UInt32)
+    getter release : Proc(IInternetProtocolSink*, UInt32)
+    getter switch : Proc(IInternetProtocolSink*, Win32cr::System::Com::Urlmon::PROTOCOLDATA*, Win32cr::Foundation::HRESULT)
+    getter report_progress : Proc(IInternetProtocolSink*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter report_data : Proc(IInternetProtocolSink*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter report_result : Proc(IInternetProtocolSink*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @switch, @report_progress, @report_data, @report_result)
+    end
+  end
 
   @[Extern]
-  record IInternetProtocolSink, lpVtbl : IInternetProtocolSinkVtable* do
+  struct IInternetProtocolSink
     GUID = LibC::GUID.new(0x79eac9e5_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetProtocolSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetProtocolSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1722,19 +1818,23 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetProtocolSinkStackableVtable,
-    query_interface : Proc(IInternetProtocolSinkStackable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetProtocolSinkStackable*, UInt32),
-    release : Proc(IInternetProtocolSinkStackable*, UInt32),
-    switch_sink : Proc(IInternetProtocolSinkStackable*, Void*, Win32cr::Foundation::HRESULT),
-    commit_switch : Proc(IInternetProtocolSinkStackable*, Win32cr::Foundation::HRESULT),
-    rollback_switch : Proc(IInternetProtocolSinkStackable*, Win32cr::Foundation::HRESULT)
-
+  struct IInternetProtocolSinkStackableVtable
+    getter query_interface : Proc(IInternetProtocolSinkStackable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetProtocolSinkStackable*, UInt32)
+    getter release : Proc(IInternetProtocolSinkStackable*, UInt32)
+    getter switch_sink : Proc(IInternetProtocolSinkStackable*, Void*, Win32cr::Foundation::HRESULT)
+    getter commit_switch : Proc(IInternetProtocolSinkStackable*, Win32cr::Foundation::HRESULT)
+    getter rollback_switch : Proc(IInternetProtocolSinkStackable*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @switch_sink, @commit_switch, @rollback_switch)
+    end
+  end
 
   @[Extern]
-  record IInternetProtocolSinkStackable, lpVtbl : IInternetProtocolSinkStackableVtable* do
+  struct IInternetProtocolSinkStackable
     GUID = LibC::GUID.new(0x79eac9f0_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetProtocolSinkStackableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetProtocolSinkStackable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1757,23 +1857,27 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetSessionVtable,
-    query_interface : Proc(IInternetSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetSession*, UInt32),
-    release : Proc(IInternetSession*, UInt32),
-    register_name_space : Proc(IInternetSession*, Void*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::HRESULT),
-    unregister_name_space : Proc(IInternetSession*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    register_mime_filter : Proc(IInternetSession*, Void*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unregister_mime_filter : Proc(IInternetSession*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    create_binding : Proc(IInternetSession*, Void*, Win32cr::Foundation::PWSTR, Void*, Void**, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    set_session_option : Proc(IInternetSession*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_session_option : Proc(IInternetSession*, UInt32, Void*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IInternetSessionVtable
+    getter query_interface : Proc(IInternetSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetSession*, UInt32)
+    getter release : Proc(IInternetSession*, UInt32)
+    getter register_name_space : Proc(IInternetSession*, Void*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unregister_name_space : Proc(IInternetSession*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter register_mime_filter : Proc(IInternetSession*, Void*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_mime_filter : Proc(IInternetSession*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter create_binding : Proc(IInternetSession*, Void*, Win32cr::Foundation::PWSTR, Void*, Void**, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_session_option : Proc(IInternetSession*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_session_option : Proc(IInternetSession*, UInt32, Void*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_name_space, @unregister_name_space, @register_mime_filter, @unregister_mime_filter, @create_binding, @set_session_option, @get_session_option)
+    end
+  end
 
   @[Extern]
-  record IInternetSession, lpVtbl : IInternetSessionVtable* do
+  struct IInternetSession
     GUID = LibC::GUID.new(0x79eac9e7_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1808,18 +1912,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetThreadSwitchVtable,
-    query_interface : Proc(IInternetThreadSwitch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetThreadSwitch*, UInt32),
-    release : Proc(IInternetThreadSwitch*, UInt32),
-    prepare : Proc(IInternetThreadSwitch*, Win32cr::Foundation::HRESULT),
-    continue : Proc(IInternetThreadSwitch*, Win32cr::Foundation::HRESULT)
-
+  struct IInternetThreadSwitchVtable
+    getter query_interface : Proc(IInternetThreadSwitch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetThreadSwitch*, UInt32)
+    getter release : Proc(IInternetThreadSwitch*, UInt32)
+    getter prepare : Proc(IInternetThreadSwitch*, Win32cr::Foundation::HRESULT)
+    getter continue : Proc(IInternetThreadSwitch*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @prepare, @continue)
+    end
+  end
 
   @[Extern]
-  record IInternetThreadSwitch, lpVtbl : IInternetThreadSwitchVtable* do
+  struct IInternetThreadSwitch
     GUID = LibC::GUID.new(0x79eac9e8_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetThreadSwitchVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetThreadSwitch*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1839,18 +1947,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetPriorityVtable,
-    query_interface : Proc(IInternetPriority*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetPriority*, UInt32),
-    release : Proc(IInternetPriority*, UInt32),
-    set_priority : Proc(IInternetPriority*, Int32, Win32cr::Foundation::HRESULT),
-    get_priority : Proc(IInternetPriority*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IInternetPriorityVtable
+    getter query_interface : Proc(IInternetPriority*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetPriority*, UInt32)
+    getter release : Proc(IInternetPriority*, UInt32)
+    getter set_priority : Proc(IInternetPriority*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_priority : Proc(IInternetPriority*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_priority, @get_priority)
+    end
+  end
 
   @[Extern]
-  record IInternetPriority, lpVtbl : IInternetPriorityVtable* do
+  struct IInternetPriority
     GUID = LibC::GUID.new(0x79eac9eb_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetPriorityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetPriority*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1870,20 +1982,24 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetProtocolInfoVtable,
-    query_interface : Proc(IInternetProtocolInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetProtocolInfo*, UInt32),
-    release : Proc(IInternetProtocolInfo*, UInt32),
-    parse_url : Proc(IInternetProtocolInfo*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::Urlmon::PARSEACTION, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    combine_url : Proc(IInternetProtocolInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    compare_url : Proc(IInternetProtocolInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    query_info : Proc(IInternetProtocolInfo*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::Urlmon::QUERYOPTION, UInt32, Void*, UInt32, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IInternetProtocolInfoVtable
+    getter query_interface : Proc(IInternetProtocolInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetProtocolInfo*, UInt32)
+    getter release : Proc(IInternetProtocolInfo*, UInt32)
+    getter parse_url : Proc(IInternetProtocolInfo*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::Urlmon::PARSEACTION, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter combine_url : Proc(IInternetProtocolInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter compare_url : Proc(IInternetProtocolInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_info : Proc(IInternetProtocolInfo*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::Urlmon::QUERYOPTION, UInt32, Void*, UInt32, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_url, @combine_url, @compare_url, @query_info)
+    end
+  end
 
   @[Extern]
-  record IInternetProtocolInfo, lpVtbl : IInternetProtocolInfoVtable* do
+  struct IInternetProtocolInfo
     GUID = LibC::GUID.new(0x79eac9ec_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetProtocolInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetProtocolInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1909,18 +2025,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetSecurityMgrSiteVtable,
-    query_interface : Proc(IInternetSecurityMgrSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetSecurityMgrSite*, UInt32),
-    release : Proc(IInternetSecurityMgrSite*, UInt32),
-    get_window : Proc(IInternetSecurityMgrSite*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    enable_modeless : Proc(IInternetSecurityMgrSite*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IInternetSecurityMgrSiteVtable
+    getter query_interface : Proc(IInternetSecurityMgrSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetSecurityMgrSite*, UInt32)
+    getter release : Proc(IInternetSecurityMgrSite*, UInt32)
+    getter get_window : Proc(IInternetSecurityMgrSite*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter enable_modeless : Proc(IInternetSecurityMgrSite*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_window, @enable_modeless)
+    end
+  end
 
   @[Extern]
-  record IInternetSecurityMgrSite, lpVtbl : IInternetSecurityMgrSiteVtable* do
+  struct IInternetSecurityMgrSite
     GUID = LibC::GUID.new(0x79eac9ed_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetSecurityMgrSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetSecurityMgrSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1940,24 +2060,28 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetSecurityManagerVtable,
-    query_interface : Proc(IInternetSecurityManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetSecurityManager*, UInt32),
-    release : Proc(IInternetSecurityManager*, UInt32),
-    set_security_site : Proc(IInternetSecurityManager*, Void*, Win32cr::Foundation::HRESULT),
-    get_security_site : Proc(IInternetSecurityManager*, Void**, Win32cr::Foundation::HRESULT),
-    map_url_to_zone : Proc(IInternetSecurityManager*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_security_id : Proc(IInternetSecurityManager*, Win32cr::Foundation::PWSTR, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    process_url_action : Proc(IInternetSecurityManager*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    query_custom_policy : Proc(IInternetSecurityManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_zone_mapping : Proc(IInternetSecurityManager*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_mappings : Proc(IInternetSecurityManager*, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IInternetSecurityManagerVtable
+    getter query_interface : Proc(IInternetSecurityManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetSecurityManager*, UInt32)
+    getter release : Proc(IInternetSecurityManager*, UInt32)
+    getter set_security_site : Proc(IInternetSecurityManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_security_site : Proc(IInternetSecurityManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter map_url_to_zone : Proc(IInternetSecurityManager*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_security_id : Proc(IInternetSecurityManager*, Win32cr::Foundation::PWSTR, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter process_url_action : Proc(IInternetSecurityManager*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_custom_policy : Proc(IInternetSecurityManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_zone_mapping : Proc(IInternetSecurityManager*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_mappings : Proc(IInternetSecurityManager*, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_security_site, @get_security_site, @map_url_to_zone, @get_security_id, @process_url_action, @query_custom_policy, @set_zone_mapping, @get_zone_mappings)
+    end
+  end
 
   @[Extern]
-  record IInternetSecurityManager, lpVtbl : IInternetSecurityManagerVtable* do
+  struct IInternetSecurityManager
     GUID = LibC::GUID.new(0x79eac9ee_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetSecurityManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetSecurityManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1995,25 +2119,29 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetSecurityManagerExVtable,
-    query_interface : Proc(IInternetSecurityManagerEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetSecurityManagerEx*, UInt32),
-    release : Proc(IInternetSecurityManagerEx*, UInt32),
-    set_security_site : Proc(IInternetSecurityManagerEx*, Void*, Win32cr::Foundation::HRESULT),
-    get_security_site : Proc(IInternetSecurityManagerEx*, Void**, Win32cr::Foundation::HRESULT),
-    map_url_to_zone : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_security_id : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    process_url_action : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    query_custom_policy : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_zone_mapping : Proc(IInternetSecurityManagerEx*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_mappings : Proc(IInternetSecurityManagerEx*, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    process_url_action_ex : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInternetSecurityManagerExVtable
+    getter query_interface : Proc(IInternetSecurityManagerEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetSecurityManagerEx*, UInt32)
+    getter release : Proc(IInternetSecurityManagerEx*, UInt32)
+    getter set_security_site : Proc(IInternetSecurityManagerEx*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_security_site : Proc(IInternetSecurityManagerEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter map_url_to_zone : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_security_id : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter process_url_action : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_custom_policy : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_zone_mapping : Proc(IInternetSecurityManagerEx*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_mappings : Proc(IInternetSecurityManagerEx*, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter process_url_action_ex : Proc(IInternetSecurityManagerEx*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_security_site, @get_security_site, @map_url_to_zone, @get_security_id, @process_url_action, @query_custom_policy, @set_zone_mapping, @get_zone_mappings, @process_url_action_ex)
+    end
+  end
 
   @[Extern]
-  record IInternetSecurityManagerEx, lpVtbl : IInternetSecurityManagerExVtable* do
+  struct IInternetSecurityManagerEx
     GUID = LibC::GUID.new(0xf164edf1_u32, 0xcc7c_u16, 0x4f0d_u16, StaticArray[0x9a_u8, 0x94_u8, 0x34_u8, 0x22_u8, 0x26_u8, 0x25_u8, 0xc3_u8, 0x93_u8])
+    getter lpVtbl : IInternetSecurityManagerExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetSecurityManagerEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2054,29 +2182,33 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetSecurityManagerEx2Vtable,
-    query_interface : Proc(IInternetSecurityManagerEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetSecurityManagerEx2*, UInt32),
-    release : Proc(IInternetSecurityManagerEx2*, UInt32),
-    set_security_site : Proc(IInternetSecurityManagerEx2*, Void*, Win32cr::Foundation::HRESULT),
-    get_security_site : Proc(IInternetSecurityManagerEx2*, Void**, Win32cr::Foundation::HRESULT),
-    map_url_to_zone : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_security_id : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    process_url_action : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    query_custom_policy : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_zone_mapping : Proc(IInternetSecurityManagerEx2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_mappings : Proc(IInternetSecurityManagerEx2*, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    process_url_action_ex : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    map_url_to_zone_ex2 : Proc(IInternetSecurityManagerEx2*, Void*, UInt32*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    process_url_action_ex2 : Proc(IInternetSecurityManagerEx2*, Void*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_security_id_ex2 : Proc(IInternetSecurityManagerEx2*, Void*, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    query_custom_policy_ex2 : Proc(IInternetSecurityManagerEx2*, Void*, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IInternetSecurityManagerEx2Vtable
+    getter query_interface : Proc(IInternetSecurityManagerEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetSecurityManagerEx2*, UInt32)
+    getter release : Proc(IInternetSecurityManagerEx2*, UInt32)
+    getter set_security_site : Proc(IInternetSecurityManagerEx2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_security_site : Proc(IInternetSecurityManagerEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter map_url_to_zone : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_security_id : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter process_url_action : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_custom_policy : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_zone_mapping : Proc(IInternetSecurityManagerEx2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_mappings : Proc(IInternetSecurityManagerEx2*, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter process_url_action_ex : Proc(IInternetSecurityManagerEx2*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter map_url_to_zone_ex2 : Proc(IInternetSecurityManagerEx2*, Void*, UInt32*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter process_url_action_ex2 : Proc(IInternetSecurityManagerEx2*, Void*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_security_id_ex2 : Proc(IInternetSecurityManagerEx2*, Void*, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter query_custom_policy_ex2 : Proc(IInternetSecurityManagerEx2*, Void*, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_security_site, @get_security_site, @map_url_to_zone, @get_security_id, @process_url_action, @query_custom_policy, @set_zone_mapping, @get_zone_mappings, @process_url_action_ex, @map_url_to_zone_ex2, @process_url_action_ex2, @get_security_id_ex2, @query_custom_policy_ex2)
+    end
+  end
 
   @[Extern]
-  record IInternetSecurityManagerEx2, lpVtbl : IInternetSecurityManagerEx2Vtable* do
+  struct IInternetSecurityManagerEx2
     GUID = LibC::GUID.new(0xf1e50292_u32, 0xa795_u16, 0x4117_u16, StaticArray[0x8e_u8, 0x9_u8, 0x2b_u8, 0x56_u8, 0xa_u8, 0x72_u8, 0xac_u8, 0x60_u8])
+    getter lpVtbl : IInternetSecurityManagerEx2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetSecurityManagerEx2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2129,19 +2261,23 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IZoneIdentifierVtable,
-    query_interface : Proc(IZoneIdentifier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IZoneIdentifier*, UInt32),
-    release : Proc(IZoneIdentifier*, UInt32),
-    get_id : Proc(IZoneIdentifier*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_id : Proc(IZoneIdentifier*, UInt32, Win32cr::Foundation::HRESULT),
-    remove : Proc(IZoneIdentifier*, Win32cr::Foundation::HRESULT)
-
+  struct IZoneIdentifierVtable
+    getter query_interface : Proc(IZoneIdentifier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IZoneIdentifier*, UInt32)
+    getter release : Proc(IZoneIdentifier*, UInt32)
+    getter get_id : Proc(IZoneIdentifier*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_id : Proc(IZoneIdentifier*, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IZoneIdentifier*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @set_id, @remove)
+    end
+  end
 
   @[Extern]
-  record IZoneIdentifier, lpVtbl : IZoneIdentifierVtable* do
+  struct IZoneIdentifier
     GUID = LibC::GUID.new(0xcd45f185_u32, 0x1b21_u16, 0x48e2_u16, StaticArray[0x96_u8, 0x7b_u8, 0xea_u8, 0xd7_u8, 0x43_u8, 0xa8_u8, 0x91_u8, 0x4e_u8])
+    getter lpVtbl : IZoneIdentifierVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IZoneIdentifier*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2164,25 +2300,29 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IZoneIdentifier2Vtable,
-    query_interface : Proc(IZoneIdentifier2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IZoneIdentifier2*, UInt32),
-    release : Proc(IZoneIdentifier2*, UInt32),
-    get_id : Proc(IZoneIdentifier2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_id : Proc(IZoneIdentifier2*, UInt32, Win32cr::Foundation::HRESULT),
-    remove : Proc(IZoneIdentifier2*, Win32cr::Foundation::HRESULT),
-    get_last_writer_package_family_name : Proc(IZoneIdentifier2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_last_writer_package_family_name : Proc(IZoneIdentifier2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_last_writer_package_family_name : Proc(IZoneIdentifier2*, Win32cr::Foundation::HRESULT),
-    get_app_zone_id : Proc(IZoneIdentifier2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_app_zone_id : Proc(IZoneIdentifier2*, UInt32, Win32cr::Foundation::HRESULT),
-    remove_app_zone_id : Proc(IZoneIdentifier2*, Win32cr::Foundation::HRESULT)
-
+  struct IZoneIdentifier2Vtable
+    getter query_interface : Proc(IZoneIdentifier2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IZoneIdentifier2*, UInt32)
+    getter release : Proc(IZoneIdentifier2*, UInt32)
+    getter get_id : Proc(IZoneIdentifier2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_id : Proc(IZoneIdentifier2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IZoneIdentifier2*, Win32cr::Foundation::HRESULT)
+    getter get_last_writer_package_family_name : Proc(IZoneIdentifier2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_last_writer_package_family_name : Proc(IZoneIdentifier2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_last_writer_package_family_name : Proc(IZoneIdentifier2*, Win32cr::Foundation::HRESULT)
+    getter get_app_zone_id : Proc(IZoneIdentifier2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_app_zone_id : Proc(IZoneIdentifier2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_app_zone_id : Proc(IZoneIdentifier2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @set_id, @remove, @get_last_writer_package_family_name, @set_last_writer_package_family_name, @remove_last_writer_package_family_name, @get_app_zone_id, @set_app_zone_id, @remove_app_zone_id)
+    end
+  end
 
   @[Extern]
-  record IZoneIdentifier2, lpVtbl : IZoneIdentifier2Vtable* do
+  struct IZoneIdentifier2
     GUID = LibC::GUID.new(0xeb5e760c_u32, 0x9ef_u16, 0x45c0_u16, StaticArray[0xb5_u8, 0x10_u8, 0x70_u8, 0x83_u8, 0xc_u8, 0xe3_u8, 0x1e_u8, 0x6a_u8])
+    getter lpVtbl : IZoneIdentifier2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IZoneIdentifier2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2223,19 +2363,23 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetHostSecurityManagerVtable,
-    query_interface : Proc(IInternetHostSecurityManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetHostSecurityManager*, UInt32),
-    release : Proc(IInternetHostSecurityManager*, UInt32),
-    get_security_id : Proc(IInternetHostSecurityManager*, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    process_url_action : Proc(IInternetHostSecurityManager*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    query_custom_policy : Proc(IInternetHostSecurityManager*, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IInternetHostSecurityManagerVtable
+    getter query_interface : Proc(IInternetHostSecurityManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetHostSecurityManager*, UInt32)
+    getter release : Proc(IInternetHostSecurityManager*, UInt32)
+    getter get_security_id : Proc(IInternetHostSecurityManager*, UInt8*, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter process_url_action : Proc(IInternetHostSecurityManager*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_custom_policy : Proc(IInternetHostSecurityManager*, LibC::GUID*, UInt8**, UInt32*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_security_id, @process_url_action, @query_custom_policy)
+    end
+  end
 
   @[Extern]
-  record IInternetHostSecurityManager, lpVtbl : IInternetHostSecurityManagerVtable* do
+  struct IInternetHostSecurityManager
     GUID = LibC::GUID.new(0x3af280b6_u32, 0xcb3f_u16, 0x11d0_u16, StaticArray[0x89_u8, 0x1e_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xbf_u8, 0xc4_u8])
+    getter lpVtbl : IInternetHostSecurityManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetHostSecurityManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2258,28 +2402,32 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetZoneManagerVtable,
-    query_interface : Proc(IInternetZoneManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetZoneManager*, UInt32),
-    release : Proc(IInternetZoneManager*, UInt32),
-    get_zone_attributes : Proc(IInternetZoneManager*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT),
-    set_zone_attributes : Proc(IInternetZoneManager*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT),
-    get_zone_custom_policy : Proc(IInternetZoneManager*, UInt32, LibC::GUID*, UInt8**, UInt32*, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    set_zone_custom_policy : Proc(IInternetZoneManager*, UInt32, LibC::GUID*, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    get_zone_action_policy : Proc(IInternetZoneManager*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    set_zone_action_policy : Proc(IInternetZoneManager*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    prompt_action : Proc(IInternetZoneManager*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    log_action : Proc(IInternetZoneManager*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    create_zone_enumerator : Proc(IInternetZoneManager*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_at : Proc(IInternetZoneManager*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    destroy_zone_enumerator : Proc(IInternetZoneManager*, UInt32, Win32cr::Foundation::HRESULT),
-    copy_template_policies_to_zone : Proc(IInternetZoneManager*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IInternetZoneManagerVtable
+    getter query_interface : Proc(IInternetZoneManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetZoneManager*, UInt32)
+    getter release : Proc(IInternetZoneManager*, UInt32)
+    getter get_zone_attributes : Proc(IInternetZoneManager*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT)
+    getter set_zone_attributes : Proc(IInternetZoneManager*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT)
+    getter get_zone_custom_policy : Proc(IInternetZoneManager*, UInt32, LibC::GUID*, UInt8**, UInt32*, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter set_zone_custom_policy : Proc(IInternetZoneManager*, UInt32, LibC::GUID*, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter get_zone_action_policy : Proc(IInternetZoneManager*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter set_zone_action_policy : Proc(IInternetZoneManager*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter prompt_action : Proc(IInternetZoneManager*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter log_action : Proc(IInternetZoneManager*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_zone_enumerator : Proc(IInternetZoneManager*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_at : Proc(IInternetZoneManager*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter destroy_zone_enumerator : Proc(IInternetZoneManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_template_policies_to_zone : Proc(IInternetZoneManager*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_zone_attributes, @set_zone_attributes, @get_zone_custom_policy, @set_zone_custom_policy, @get_zone_action_policy, @set_zone_action_policy, @prompt_action, @log_action, @create_zone_enumerator, @get_zone_at, @destroy_zone_enumerator, @copy_template_policies_to_zone)
+    end
+  end
 
   @[Extern]
-  record IInternetZoneManager, lpVtbl : IInternetZoneManagerVtable* do
+  struct IInternetZoneManager
     GUID = LibC::GUID.new(0x79eac9ef_u32, 0xbaf9_u16, 0x11ce_u16, StaticArray[0x8c_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xa9_u8, 0xb_u8])
+    getter lpVtbl : IInternetZoneManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetZoneManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2329,30 +2477,34 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetZoneManagerExVtable,
-    query_interface : Proc(IInternetZoneManagerEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetZoneManagerEx*, UInt32),
-    release : Proc(IInternetZoneManagerEx*, UInt32),
-    get_zone_attributes : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT),
-    set_zone_attributes : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT),
-    get_zone_custom_policy : Proc(IInternetZoneManagerEx*, UInt32, LibC::GUID*, UInt8**, UInt32*, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    set_zone_custom_policy : Proc(IInternetZoneManagerEx*, UInt32, LibC::GUID*, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    get_zone_action_policy : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    set_zone_action_policy : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    prompt_action : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    log_action : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    create_zone_enumerator : Proc(IInternetZoneManagerEx*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_at : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    destroy_zone_enumerator : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::Foundation::HRESULT),
-    copy_template_policies_to_zone : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_action_policy_ex : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, UInt32, Win32cr::Foundation::HRESULT),
-    set_zone_action_policy_ex : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IInternetZoneManagerExVtable
+    getter query_interface : Proc(IInternetZoneManagerEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetZoneManagerEx*, UInt32)
+    getter release : Proc(IInternetZoneManagerEx*, UInt32)
+    getter get_zone_attributes : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT)
+    getter set_zone_attributes : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT)
+    getter get_zone_custom_policy : Proc(IInternetZoneManagerEx*, UInt32, LibC::GUID*, UInt8**, UInt32*, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter set_zone_custom_policy : Proc(IInternetZoneManagerEx*, UInt32, LibC::GUID*, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter get_zone_action_policy : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter set_zone_action_policy : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter prompt_action : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter log_action : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_zone_enumerator : Proc(IInternetZoneManagerEx*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_at : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter destroy_zone_enumerator : Proc(IInternetZoneManagerEx*, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_template_policies_to_zone : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_action_policy_ex : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_zone_action_policy_ex : Proc(IInternetZoneManagerEx*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_zone_attributes, @set_zone_attributes, @get_zone_custom_policy, @set_zone_custom_policy, @get_zone_action_policy, @set_zone_action_policy, @prompt_action, @log_action, @create_zone_enumerator, @get_zone_at, @destroy_zone_enumerator, @copy_template_policies_to_zone, @get_zone_action_policy_ex, @set_zone_action_policy_ex)
+    end
+  end
 
   @[Extern]
-  record IInternetZoneManagerEx, lpVtbl : IInternetZoneManagerExVtable* do
+  struct IInternetZoneManagerEx
     GUID = LibC::GUID.new(0xa4c23339_u32, 0x8e06_u16, 0x431e_u16, StaticArray[0x9b_u8, 0xf4_u8, 0x7e_u8, 0x71_u8, 0x1c_u8, 0x8_u8, 0x56_u8, 0x48_u8])
+    getter lpVtbl : IInternetZoneManagerExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetZoneManagerEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2408,34 +2560,38 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IInternetZoneManagerEx2Vtable,
-    query_interface : Proc(IInternetZoneManagerEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetZoneManagerEx2*, UInt32),
-    release : Proc(IInternetZoneManagerEx2*, UInt32),
-    get_zone_attributes : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT),
-    set_zone_attributes : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT),
-    get_zone_custom_policy : Proc(IInternetZoneManagerEx2*, UInt32, LibC::GUID*, UInt8**, UInt32*, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    set_zone_custom_policy : Proc(IInternetZoneManagerEx2*, UInt32, LibC::GUID*, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    get_zone_action_policy : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    set_zone_action_policy : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT),
-    prompt_action : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    log_action : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    create_zone_enumerator : Proc(IInternetZoneManagerEx2*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_at : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    destroy_zone_enumerator : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::Foundation::HRESULT),
-    copy_template_policies_to_zone : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_action_policy_ex : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, UInt32, Win32cr::Foundation::HRESULT),
-    set_zone_action_policy_ex : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_attributes_ex : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, UInt32, Win32cr::Foundation::HRESULT),
-    get_zone_security_state : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ie_security_state : Proc(IInternetZoneManagerEx2*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    fix_unsecure_settings : Proc(IInternetZoneManagerEx2*, Win32cr::Foundation::HRESULT)
-
+  struct IInternetZoneManagerEx2Vtable
+    getter query_interface : Proc(IInternetZoneManagerEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetZoneManagerEx2*, UInt32)
+    getter release : Proc(IInternetZoneManagerEx2*, UInt32)
+    getter get_zone_attributes : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT)
+    getter set_zone_attributes : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, Win32cr::Foundation::HRESULT)
+    getter get_zone_custom_policy : Proc(IInternetZoneManagerEx2*, UInt32, LibC::GUID*, UInt8**, UInt32*, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter set_zone_custom_policy : Proc(IInternetZoneManagerEx2*, UInt32, LibC::GUID*, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter get_zone_action_policy : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter set_zone_action_policy : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, Win32cr::Foundation::HRESULT)
+    getter prompt_action : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter log_action : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_zone_enumerator : Proc(IInternetZoneManagerEx2*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_at : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter destroy_zone_enumerator : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_template_policies_to_zone : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_action_policy_ex : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_zone_action_policy_ex : Proc(IInternetZoneManagerEx2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::System::Com::Urlmon::URLZONEREG, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_attributes_ex : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::System::Com::Urlmon::ZONEATTRIBUTES*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_zone_security_state : Proc(IInternetZoneManagerEx2*, UInt32, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ie_security_state : Proc(IInternetZoneManagerEx2*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter fix_unsecure_settings : Proc(IInternetZoneManagerEx2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_zone_attributes, @set_zone_attributes, @get_zone_custom_policy, @set_zone_custom_policy, @get_zone_action_policy, @set_zone_action_policy, @prompt_action, @log_action, @create_zone_enumerator, @get_zone_at, @destroy_zone_enumerator, @copy_template_policies_to_zone, @get_zone_action_policy_ex, @set_zone_action_policy_ex, @get_zone_attributes_ex, @get_zone_security_state, @get_ie_security_state, @fix_unsecure_settings)
+    end
+  end
 
   @[Extern]
-  record IInternetZoneManagerEx2, lpVtbl : IInternetZoneManagerEx2Vtable* do
+  struct IInternetZoneManagerEx2
     GUID = LibC::GUID.new(0xedc17559_u32, 0xdd5d_u16, 0x4846_u16, StaticArray[0x8e_u8, 0xef_u8, 0x8b_u8, 0xec_u8, 0xba_u8, 0x5a_u8, 0x4a_u8, 0xbf_u8])
+    getter lpVtbl : IInternetZoneManagerEx2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetZoneManagerEx2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2503,20 +2659,24 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record ISoftDistExtVtable,
-    query_interface : Proc(ISoftDistExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISoftDistExt*, UInt32),
-    release : Proc(ISoftDistExt*, UInt32),
-    process_soft_dist : Proc(ISoftDistExt*, Win32cr::Foundation::PWSTR, Void*, Win32cr::System::Com::Urlmon::SOFTDISTINFO*, Win32cr::Foundation::HRESULT),
-    get_first_code_base : Proc(ISoftDistExt*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_next_code_base : Proc(ISoftDistExt*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    async_install_distribution_unit : Proc(ISoftDistExt*, Void*, Void*, UInt32, Win32cr::System::Com::Urlmon::CODEBASEHOLD*, Win32cr::Foundation::HRESULT)
-
+  struct ISoftDistExtVtable
+    getter query_interface : Proc(ISoftDistExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISoftDistExt*, UInt32)
+    getter release : Proc(ISoftDistExt*, UInt32)
+    getter process_soft_dist : Proc(ISoftDistExt*, Win32cr::Foundation::PWSTR, Void*, Win32cr::System::Com::Urlmon::SOFTDISTINFO*, Win32cr::Foundation::HRESULT)
+    getter get_first_code_base : Proc(ISoftDistExt*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_next_code_base : Proc(ISoftDistExt*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter async_install_distribution_unit : Proc(ISoftDistExt*, Void*, Void*, UInt32, Win32cr::System::Com::Urlmon::CODEBASEHOLD*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @process_soft_dist, @get_first_code_base, @get_next_code_base, @async_install_distribution_unit)
+    end
+  end
 
   @[Extern]
-  record ISoftDistExt, lpVtbl : ISoftDistExtVtable* do
+  struct ISoftDistExt
     GUID = LibC::GUID.new(0xb15b8dc1_u32, 0xc7e1_u16, 0x11d0_u16, StaticArray[0x86_u8, 0x80_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xcb_u8, 0x71_u8])
+    getter lpVtbl : ISoftDistExtVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISoftDistExt*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2542,18 +2702,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record ICatalogFileInfoVtable,
-    query_interface : Proc(ICatalogFileInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICatalogFileInfo*, UInt32),
-    release : Proc(ICatalogFileInfo*, UInt32),
-    get_catalog_file : Proc(ICatalogFileInfo*, Win32cr::Foundation::PSTR*, Win32cr::Foundation::HRESULT),
-    get_java_trust : Proc(ICatalogFileInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICatalogFileInfoVtable
+    getter query_interface : Proc(ICatalogFileInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICatalogFileInfo*, UInt32)
+    getter release : Proc(ICatalogFileInfo*, UInt32)
+    getter get_catalog_file : Proc(ICatalogFileInfo*, Win32cr::Foundation::PSTR*, Win32cr::Foundation::HRESULT)
+    getter get_java_trust : Proc(ICatalogFileInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_catalog_file, @get_java_trust)
+    end
+  end
 
   @[Extern]
-  record ICatalogFileInfo, lpVtbl : ICatalogFileInfoVtable* do
+  struct ICatalogFileInfo
     GUID = LibC::GUID.new(0x711c7600_u32, 0x6b48_u16, 0x11d1_u16, StaticArray[0xb4_u8, 0x3_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xb9_u8, 0x2a_u8, 0xf1_u8])
+    getter lpVtbl : ICatalogFileInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICatalogFileInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2573,19 +2737,23 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IDataFilterVtable,
-    query_interface : Proc(IDataFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDataFilter*, UInt32),
-    release : Proc(IDataFilter*, UInt32),
-    do_encode : Proc(IDataFilter*, UInt32, Int32, UInt8*, Int32, UInt8*, Int32, Int32*, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    do_decode : Proc(IDataFilter*, UInt32, Int32, UInt8*, Int32, UInt8*, Int32, Int32*, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_encoding_level : Proc(IDataFilter*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDataFilterVtable
+    getter query_interface : Proc(IDataFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDataFilter*, UInt32)
+    getter release : Proc(IDataFilter*, UInt32)
+    getter do_encode : Proc(IDataFilter*, UInt32, Int32, UInt8*, Int32, UInt8*, Int32, Int32*, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter do_decode : Proc(IDataFilter*, UInt32, Int32, UInt8*, Int32, UInt8*, Int32, Int32*, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_encoding_level : Proc(IDataFilter*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @do_encode, @do_decode, @set_encoding_level)
+    end
+  end
 
   @[Extern]
-  record IDataFilter, lpVtbl : IDataFilterVtable* do
+  struct IDataFilter
     GUID = LibC::GUID.new(0x69d14c80_u32, 0xc18e_u16, 0x11d0_u16, StaticArray[0xa9_u8, 0xce_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0x94_u8, 0x23_u8, 0x11_u8])
+    getter lpVtbl : IDataFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDataFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2608,18 +2776,22 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IEncodingFilterFactoryVtable,
-    query_interface : Proc(IEncodingFilterFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEncodingFilterFactory*, UInt32),
-    release : Proc(IEncodingFilterFactory*, UInt32),
-    find_best_filter : Proc(IEncodingFilterFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Com::Urlmon::DATAINFO, Void**, Win32cr::Foundation::HRESULT),
-    get_default_filter : Proc(IEncodingFilterFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEncodingFilterFactoryVtable
+    getter query_interface : Proc(IEncodingFilterFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEncodingFilterFactory*, UInt32)
+    getter release : Proc(IEncodingFilterFactory*, UInt32)
+    getter find_best_filter : Proc(IEncodingFilterFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Com::Urlmon::DATAINFO, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_filter : Proc(IEncodingFilterFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_best_filter, @get_default_filter)
+    end
+  end
 
   @[Extern]
-  record IEncodingFilterFactory, lpVtbl : IEncodingFilterFactoryVtable* do
+  struct IEncodingFilterFactory
     GUID = LibC::GUID.new(0x70bdde00_u32, 0xc18e_u16, 0x11d0_u16, StaticArray[0xa9_u8, 0xce_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0x94_u8, 0x23_u8, 0x11_u8])
+    getter lpVtbl : IEncodingFilterFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEncodingFilterFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2639,17 +2811,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IWrappedProtocolVtable,
-    query_interface : Proc(IWrappedProtocol*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWrappedProtocol*, UInt32),
-    release : Proc(IWrappedProtocol*, UInt32),
-    get_wrapper_code : Proc(IWrappedProtocol*, Int32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IWrappedProtocolVtable
+    getter query_interface : Proc(IWrappedProtocol*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWrappedProtocol*, UInt32)
+    getter release : Proc(IWrappedProtocol*, UInt32)
+    getter get_wrapper_code : Proc(IWrappedProtocol*, Int32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_wrapper_code)
+    end
+  end
 
   @[Extern]
-  record IWrappedProtocol, lpVtbl : IWrappedProtocolVtable* do
+  struct IWrappedProtocol
     GUID = LibC::GUID.new(0x53c84785_u32, 0x8425_u16, 0x4dc5_u16, StaticArray[0x97_u8, 0x1b_u8, 0xe5_u8, 0x8d_u8, 0x9c_u8, 0x19_u8, 0xf9_u8, 0xb6_u8])
+    getter lpVtbl : IWrappedProtocolVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWrappedProtocol*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2666,17 +2842,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IGetBindHandleVtable,
-    query_interface : Proc(IGetBindHandle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetBindHandle*, UInt32),
-    release : Proc(IGetBindHandle*, UInt32),
-    get_bind_handle : Proc(IGetBindHandle*, Win32cr::System::Com::Urlmon::BINDHANDLETYPES, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
-
+  struct IGetBindHandleVtable
+    getter query_interface : Proc(IGetBindHandle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetBindHandle*, UInt32)
+    getter release : Proc(IGetBindHandle*, UInt32)
+    getter get_bind_handle : Proc(IGetBindHandle*, Win32cr::System::Com::Urlmon::BINDHANDLETYPES, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_bind_handle)
+    end
+  end
 
   @[Extern]
-  record IGetBindHandle, lpVtbl : IGetBindHandleVtable* do
+  struct IGetBindHandle
     GUID = LibC::GUID.new(0xaf0ff408_u32, 0x129d_u16, 0x4b20_u16, StaticArray[0x91_u8, 0xf0_u8, 0x2_u8, 0xbd_u8, 0x23_u8, 0xd8_u8, 0x83_u8, 0x52_u8])
+    getter lpVtbl : IGetBindHandleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetBindHandle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2693,17 +2873,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IBindCallbackRedirectVtable,
-    query_interface : Proc(IBindCallbackRedirect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBindCallbackRedirect*, UInt32),
-    release : Proc(IBindCallbackRedirect*, UInt32),
-    redirect : Proc(IBindCallbackRedirect*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IBindCallbackRedirectVtable
+    getter query_interface : Proc(IBindCallbackRedirect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBindCallbackRedirect*, UInt32)
+    getter release : Proc(IBindCallbackRedirect*, UInt32)
+    getter redirect : Proc(IBindCallbackRedirect*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @redirect)
+    end
+  end
 
   @[Extern]
-  record IBindCallbackRedirect, lpVtbl : IBindCallbackRedirectVtable* do
+  struct IBindCallbackRedirect
     GUID = LibC::GUID.new(0x11c81bc2_u32, 0x121e_u16, 0x4ed5_u16, StaticArray[0xb9_u8, 0xc4_u8, 0xb4_u8, 0x30_u8, 0xbd_u8, 0x54_u8, 0xf2_u8, 0xc0_u8])
+    getter lpVtbl : IBindCallbackRedirectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBindCallbackRedirect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2720,17 +2904,21 @@ module Win32cr::System::Com::Urlmon
   end
 
   @[Extern]
-
-  record IBindHttpSecurityVtable,
-    query_interface : Proc(IBindHttpSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBindHttpSecurity*, UInt32),
-    release : Proc(IBindHttpSecurity*, UInt32),
-    get_ignore_cert_mask : Proc(IBindHttpSecurity*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBindHttpSecurityVtable
+    getter query_interface : Proc(IBindHttpSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBindHttpSecurity*, UInt32)
+    getter release : Proc(IBindHttpSecurity*, UInt32)
+    getter get_ignore_cert_mask : Proc(IBindHttpSecurity*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ignore_cert_mask)
+    end
+  end
 
   @[Extern]
-  record IBindHttpSecurity, lpVtbl : IBindHttpSecurityVtable* do
+  struct IBindHttpSecurity
     GUID = LibC::GUID.new(0xa9eda967_u32, 0xf50e_u16, 0x4a33_u16, StaticArray[0xb3_u8, 0x58_u8, 0x20_u8, 0x6f_u8, 0x6e_u8, 0xf3_u8, 0x8_u8, 0x6d_u8])
+    getter lpVtbl : IBindHttpSecurityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBindHttpSecurity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

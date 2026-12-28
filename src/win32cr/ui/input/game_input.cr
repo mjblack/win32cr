@@ -3,13 +3,13 @@ require "./../../system/com.cr"
 
 module Win32cr::UI::Input::GameInput
   extend self
-  alias GameInputReadingCallback = Proc(UInt64, Void*, Void*, Bool, Void)
+  alias GameInputReadingCallback = Proc(UInt64, Void*, Void*, Bool, Nil)
 
-  alias GameInputDeviceCallback = Proc(UInt64, Void*, Void*, UInt64, Win32cr::UI::Input::GameInput::GameInputDeviceStatus, Win32cr::UI::Input::GameInput::GameInputDeviceStatus, Void)
+  alias GameInputDeviceCallback = Proc(UInt64, Void*, Void*, UInt64, Win32cr::UI::Input::GameInput::GameInputDeviceStatus, Win32cr::UI::Input::GameInput::GameInputDeviceStatus, Nil)
 
-  alias GameInputSystemButtonCallback = Proc(UInt64, Void*, Void*, UInt64, Win32cr::UI::Input::GameInput::GameInputSystemButtons, Win32cr::UI::Input::GameInput::GameInputSystemButtons, Void)
+  alias GameInputSystemButtonCallback = Proc(UInt64, Void*, Void*, UInt64, Win32cr::UI::Input::GameInput::GameInputSystemButtons, Win32cr::UI::Input::GameInput::GameInputSystemButtons, Nil)
 
-  alias GameInputKeyboardLayoutCallback = Proc(UInt64, Void*, Void*, UInt64, UInt32, UInt32, Void)
+  alias GameInputKeyboardLayoutCallback = Proc(UInt64, Void*, Void*, UInt64, UInt32, UInt32, Nil)
 
   FACILITY_GAMEINPUT = 906_u32
   GAMEINPUT_E_DEVICE_DISCONNECTED = -2088108031_i32
@@ -1073,35 +1073,39 @@ module Win32cr::UI::Input::GameInput
   end
 
   @[Extern]
-
-  record IGameInputVtable,
-    query_interface : Proc(IGameInput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameInput*, UInt32),
-    release : Proc(IGameInput*, UInt32),
-    get_current_timestamp : Proc(IGameInput*, UInt64),
-    get_current_reading : Proc(IGameInput*, Win32cr::UI::Input::GameInput::GameInputKind, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_next_reading : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_previous_reading : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_temporal_reading : Proc(IGameInput*, UInt64, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_reading_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Float32, Void*, Win32cr::UI::Input::GameInput::GameInputReadingCallback, UInt64*, Win32cr::Foundation::HRESULT),
-    register_device_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Win32cr::UI::Input::GameInput::GameInputDeviceStatus, Win32cr::UI::Input::GameInput::GameInputEnumerationKind, Void*, Win32cr::UI::Input::GameInput::GameInputDeviceCallback, UInt64*, Win32cr::Foundation::HRESULT),
-    register_system_button_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputSystemButtons, Void*, Win32cr::UI::Input::GameInput::GameInputSystemButtonCallback, UInt64*, Win32cr::Foundation::HRESULT),
-    register_keyboard_layout_callback : Proc(IGameInput*, Void*, Void*, Win32cr::UI::Input::GameInput::GameInputKeyboardLayoutCallback, UInt64*, Win32cr::Foundation::HRESULT),
-    stop_callback : Proc(IGameInput*, UInt64, Void),
-    unregister_callback : Proc(IGameInput*, UInt64, UInt64, Bool),
-    create_dispatcher : Proc(IGameInput*, Void**, Win32cr::Foundation::HRESULT),
-    create_aggregate_device : Proc(IGameInput*, Win32cr::UI::Input::GameInput::GameInputKind, Void**, Win32cr::Foundation::HRESULT),
-    find_device_from_id : Proc(IGameInput*, Win32cr::Foundation::APP_LOCAL_DEVICE_ID*, Void**, Win32cr::Foundation::HRESULT),
-    find_device_from_object : Proc(IGameInput*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_device_from_platform_handle : Proc(IGameInput*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT),
-    find_device_from_platform_string : Proc(IGameInput*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enable_oem_device_support : Proc(IGameInput*, UInt16, UInt16, UInt8, UInt8, Win32cr::Foundation::HRESULT),
-    set_focus_policy : Proc(IGameInput*, Win32cr::UI::Input::GameInput::GameInputFocusPolicy, Void)
-
+  struct IGameInputVtable
+    getter query_interface : Proc(IGameInput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameInput*, UInt32)
+    getter release : Proc(IGameInput*, UInt32)
+    getter get_current_timestamp : Proc(IGameInput*, UInt64)
+    getter get_current_reading : Proc(IGameInput*, Win32cr::UI::Input::GameInput::GameInputKind, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_next_reading : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previous_reading : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_temporal_reading : Proc(IGameInput*, UInt64, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_reading_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Float32, Void*, Win32cr::UI::Input::GameInput::GameInputReadingCallback, UInt64*, Win32cr::Foundation::HRESULT)
+    getter register_device_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Win32cr::UI::Input::GameInput::GameInputDeviceStatus, Win32cr::UI::Input::GameInput::GameInputEnumerationKind, Void*, Win32cr::UI::Input::GameInput::GameInputDeviceCallback, UInt64*, Win32cr::Foundation::HRESULT)
+    getter register_system_button_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputSystemButtons, Void*, Win32cr::UI::Input::GameInput::GameInputSystemButtonCallback, UInt64*, Win32cr::Foundation::HRESULT)
+    getter register_keyboard_layout_callback : Proc(IGameInput*, Void*, Void*, Win32cr::UI::Input::GameInput::GameInputKeyboardLayoutCallback, UInt64*, Win32cr::Foundation::HRESULT)
+    getter stop_callback : Proc(IGameInput*, UInt64, Void)
+    getter unregister_callback : Proc(IGameInput*, UInt64, UInt64, Bool)
+    getter create_dispatcher : Proc(IGameInput*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_aggregate_device : Proc(IGameInput*, Win32cr::UI::Input::GameInput::GameInputKind, Void**, Win32cr::Foundation::HRESULT)
+    getter find_device_from_id : Proc(IGameInput*, Win32cr::Foundation::APP_LOCAL_DEVICE_ID*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_device_from_object : Proc(IGameInput*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_device_from_platform_handle : Proc(IGameInput*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter find_device_from_platform_string : Proc(IGameInput*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_oem_device_support : Proc(IGameInput*, UInt16, UInt16, UInt8, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_focus_policy : Proc(IGameInput*, Win32cr::UI::Input::GameInput::GameInputFocusPolicy, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_current_timestamp, @get_current_reading, @get_next_reading, @get_previous_reading, @get_temporal_reading, @register_reading_callback, @register_device_callback, @register_system_button_callback, @register_keyboard_layout_callback, @stop_callback, @unregister_callback, @create_dispatcher, @create_aggregate_device, @find_device_from_id, @find_device_from_object, @find_device_from_platform_handle, @find_device_from_platform_string, @enable_oem_device_support, @set_focus_policy)
+    end
+  end
 
   @[Extern]
-  record IGameInput, lpVtbl : IGameInputVtable* do
+  struct IGameInput
     GUID = LibC::GUID.new(0x11be2a7e_u32, 0x4254_u16, 0x445a_u16, StaticArray[0x9c_u8, 0x9_u8, 0xff_u8, 0xc4_u8, 0xf_u8, 0x0_u8, 0x69_u8, 0x18_u8])
+    getter lpVtbl : IGameInputVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameInput*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1172,38 +1176,42 @@ module Win32cr::UI::Input::GameInput
   end
 
   @[Extern]
-
-  record IGameInputReadingVtable,
-    query_interface : Proc(IGameInputReading*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameInputReading*, UInt32),
-    release : Proc(IGameInputReading*, UInt32),
-    get_input_kind : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputKind),
-    get_sequence_number : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputKind, UInt64),
-    get_timestamp : Proc(IGameInputReading*, UInt64),
-    get_device : Proc(IGameInputReading*, Void**, Void),
-    get_raw_report : Proc(IGameInputReading*, Void**, Bool),
-    get_controller_axis_count : Proc(IGameInputReading*, UInt32),
-    get_controller_axis_state : Proc(IGameInputReading*, UInt32, Float32*, UInt32),
-    get_controller_button_count : Proc(IGameInputReading*, UInt32),
-    get_controller_button_state : Proc(IGameInputReading*, UInt32, Bool*, UInt32),
-    get_controller_switch_count : Proc(IGameInputReading*, UInt32),
-    get_controller_switch_state : Proc(IGameInputReading*, UInt32, Win32cr::UI::Input::GameInput::GameInputSwitchPosition*, UInt32),
-    get_key_count : Proc(IGameInputReading*, UInt32),
-    get_key_state : Proc(IGameInputReading*, UInt32, Win32cr::UI::Input::GameInput::GameInputKeyState*, UInt32),
-    get_mouse_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputMouseState*, Bool),
-    get_touch_count : Proc(IGameInputReading*, UInt32),
-    get_touch_state : Proc(IGameInputReading*, UInt32, Win32cr::UI::Input::GameInput::GameInputTouchState*, UInt32),
-    get_motion_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputMotionState*, Bool),
-    get_arcade_stick_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputArcadeStickState*, Bool),
-    get_flight_stick_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputFlightStickState*, Bool),
-    get_gamepad_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputGamepadState*, Bool),
-    get_racing_wheel_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputRacingWheelState*, Bool),
-    get_ui_navigation_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputUiNavigationState*, Bool)
-
+  struct IGameInputReadingVtable
+    getter query_interface : Proc(IGameInputReading*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameInputReading*, UInt32)
+    getter release : Proc(IGameInputReading*, UInt32)
+    getter get_input_kind : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputKind)
+    getter get_sequence_number : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputKind, UInt64)
+    getter get_timestamp : Proc(IGameInputReading*, UInt64)
+    getter get_device : Proc(IGameInputReading*, Void**, Void)
+    getter get_raw_report : Proc(IGameInputReading*, Void**, Bool)
+    getter get_controller_axis_count : Proc(IGameInputReading*, UInt32)
+    getter get_controller_axis_state : Proc(IGameInputReading*, UInt32, Float32*, UInt32)
+    getter get_controller_button_count : Proc(IGameInputReading*, UInt32)
+    getter get_controller_button_state : Proc(IGameInputReading*, UInt32, Bool*, UInt32)
+    getter get_controller_switch_count : Proc(IGameInputReading*, UInt32)
+    getter get_controller_switch_state : Proc(IGameInputReading*, UInt32, Win32cr::UI::Input::GameInput::GameInputSwitchPosition*, UInt32)
+    getter get_key_count : Proc(IGameInputReading*, UInt32)
+    getter get_key_state : Proc(IGameInputReading*, UInt32, Win32cr::UI::Input::GameInput::GameInputKeyState*, UInt32)
+    getter get_mouse_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputMouseState*, Bool)
+    getter get_touch_count : Proc(IGameInputReading*, UInt32)
+    getter get_touch_state : Proc(IGameInputReading*, UInt32, Win32cr::UI::Input::GameInput::GameInputTouchState*, UInt32)
+    getter get_motion_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputMotionState*, Bool)
+    getter get_arcade_stick_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputArcadeStickState*, Bool)
+    getter get_flight_stick_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputFlightStickState*, Bool)
+    getter get_gamepad_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputGamepadState*, Bool)
+    getter get_racing_wheel_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputRacingWheelState*, Bool)
+    getter get_ui_navigation_state : Proc(IGameInputReading*, Win32cr::UI::Input::GameInput::GameInputUiNavigationState*, Bool)
+    def initialize(@query_interface, @add_ref, @release, @get_input_kind, @get_sequence_number, @get_timestamp, @get_device, @get_raw_report, @get_controller_axis_count, @get_controller_axis_state, @get_controller_button_count, @get_controller_button_state, @get_controller_switch_count, @get_controller_switch_state, @get_key_count, @get_key_state, @get_mouse_state, @get_touch_count, @get_touch_state, @get_motion_state, @get_arcade_stick_state, @get_flight_stick_state, @get_gamepad_state, @get_racing_wheel_state, @get_ui_navigation_state)
+    end
+  end
 
   @[Extern]
-  record IGameInputReading, lpVtbl : IGameInputReadingVtable* do
+  struct IGameInputReading
     GUID = LibC::GUID.new(0x2156947a_u32, 0xe1fa_u16, 0x4de0_u16, StaticArray[0xa3_u8, 0xb_u8, 0xd8_u8, 0x12_u8, 0x93_u8, 0x1d_u8, 0xbd_u8, 0x8d_u8])
+    getter lpVtbl : IGameInputReadingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameInputReading*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1283,35 +1291,39 @@ module Win32cr::UI::Input::GameInput
   end
 
   @[Extern]
-
-  record IGameInputDeviceVtable,
-    query_interface : Proc(IGameInputDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameInputDevice*, UInt32),
-    release : Proc(IGameInputDevice*, UInt32),
-    get_device_info : Proc(IGameInputDevice*, Win32cr::UI::Input::GameInput::GameInputDeviceInfo*),
-    get_device_status : Proc(IGameInputDevice*, Win32cr::UI::Input::GameInput::GameInputDeviceStatus),
-    get_battery_state : Proc(IGameInputDevice*, Win32cr::UI::Input::GameInput::GameInputBatteryState*, Void),
-    create_force_feedback_effect : Proc(IGameInputDevice*, UInt32, Win32cr::UI::Input::GameInput::GameInputForceFeedbackParams*, Void**, Win32cr::Foundation::HRESULT),
-    is_force_feedback_motor_powered_on : Proc(IGameInputDevice*, UInt32, Bool),
-    set_force_feedback_motor_gain : Proc(IGameInputDevice*, UInt32, Float32, Void),
-    set_haptic_motor_state : Proc(IGameInputDevice*, UInt32, Win32cr::UI::Input::GameInput::GameInputHapticFeedbackParams*, Win32cr::Foundation::HRESULT),
-    set_rumble_state : Proc(IGameInputDevice*, Win32cr::UI::Input::GameInput::GameInputRumbleParams*, Void),
-    set_input_synchronization_state : Proc(IGameInputDevice*, UInt8, Void),
-    send_input_synchronization_hint : Proc(IGameInputDevice*, Void),
-    power_off : Proc(IGameInputDevice*, Void),
-    create_raw_device_report : Proc(IGameInputDevice*, UInt32, Win32cr::UI::Input::GameInput::GameInputRawDeviceReportKind, Void**, Win32cr::Foundation::HRESULT),
-    get_raw_device_feature : Proc(IGameInputDevice*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_raw_device_feature : Proc(IGameInputDevice*, Void*, Win32cr::Foundation::HRESULT),
-    send_raw_device_output : Proc(IGameInputDevice*, Void*, Win32cr::Foundation::HRESULT),
-    send_raw_device_output_with_response : Proc(IGameInputDevice*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    execute_raw_device_io_control : Proc(IGameInputDevice*, UInt32, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    acquire_exclusive_raw_device_access : Proc(IGameInputDevice*, UInt64, Bool),
-    release_exclusive_raw_device_access : Proc(IGameInputDevice*, Void)
-
+  struct IGameInputDeviceVtable
+    getter query_interface : Proc(IGameInputDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameInputDevice*, UInt32)
+    getter release : Proc(IGameInputDevice*, UInt32)
+    getter get_device_info : Proc(IGameInputDevice*, Win32cr::UI::Input::GameInput::GameInputDeviceInfo*)
+    getter get_device_status : Proc(IGameInputDevice*, Win32cr::UI::Input::GameInput::GameInputDeviceStatus)
+    getter get_battery_state : Proc(IGameInputDevice*, Win32cr::UI::Input::GameInput::GameInputBatteryState*, Void)
+    getter create_force_feedback_effect : Proc(IGameInputDevice*, UInt32, Win32cr::UI::Input::GameInput::GameInputForceFeedbackParams*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_force_feedback_motor_powered_on : Proc(IGameInputDevice*, UInt32, Bool)
+    getter set_force_feedback_motor_gain : Proc(IGameInputDevice*, UInt32, Float32, Void)
+    getter set_haptic_motor_state : Proc(IGameInputDevice*, UInt32, Win32cr::UI::Input::GameInput::GameInputHapticFeedbackParams*, Win32cr::Foundation::HRESULT)
+    getter set_rumble_state : Proc(IGameInputDevice*, Win32cr::UI::Input::GameInput::GameInputRumbleParams*, Void)
+    getter set_input_synchronization_state : Proc(IGameInputDevice*, UInt8, Void)
+    getter send_input_synchronization_hint : Proc(IGameInputDevice*, Void)
+    getter power_off : Proc(IGameInputDevice*, Void)
+    getter create_raw_device_report : Proc(IGameInputDevice*, UInt32, Win32cr::UI::Input::GameInput::GameInputRawDeviceReportKind, Void**, Win32cr::Foundation::HRESULT)
+    getter get_raw_device_feature : Proc(IGameInputDevice*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_raw_device_feature : Proc(IGameInputDevice*, Void*, Win32cr::Foundation::HRESULT)
+    getter send_raw_device_output : Proc(IGameInputDevice*, Void*, Win32cr::Foundation::HRESULT)
+    getter send_raw_device_output_with_response : Proc(IGameInputDevice*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter execute_raw_device_io_control : Proc(IGameInputDevice*, UInt32, LibC::UIntPtrT, Void*, LibC::UIntPtrT, Void*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter acquire_exclusive_raw_device_access : Proc(IGameInputDevice*, UInt64, Bool)
+    getter release_exclusive_raw_device_access : Proc(IGameInputDevice*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device_info, @get_device_status, @get_battery_state, @create_force_feedback_effect, @is_force_feedback_motor_powered_on, @set_force_feedback_motor_gain, @set_haptic_motor_state, @set_rumble_state, @set_input_synchronization_state, @send_input_synchronization_hint, @power_off, @create_raw_device_report, @get_raw_device_feature, @set_raw_device_feature, @send_raw_device_output, @send_raw_device_output_with_response, @execute_raw_device_io_control, @acquire_exclusive_raw_device_access, @release_exclusive_raw_device_access)
+    end
+  end
 
   @[Extern]
-  record IGameInputDevice, lpVtbl : IGameInputDeviceVtable* do
+  struct IGameInputDevice
     GUID = LibC::GUID.new(0x31dd86fb_u32, 0x4c1b_u16, 0x408a_u16, StaticArray[0x86_u8, 0x8f_u8, 0x43_u8, 0x9b_u8, 0x3c_u8, 0xd4_u8, 0x71_u8, 0x25_u8])
+    getter lpVtbl : IGameInputDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameInputDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1382,18 +1394,22 @@ module Win32cr::UI::Input::GameInput
   end
 
   @[Extern]
-
-  record IGameInputDispatcherVtable,
-    query_interface : Proc(IGameInputDispatcher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameInputDispatcher*, UInt32),
-    release : Proc(IGameInputDispatcher*, UInt32),
-    dispatch : Proc(IGameInputDispatcher*, UInt64, Bool),
-    open_wait_handle : Proc(IGameInputDispatcher*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
-
+  struct IGameInputDispatcherVtable
+    getter query_interface : Proc(IGameInputDispatcher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameInputDispatcher*, UInt32)
+    getter release : Proc(IGameInputDispatcher*, UInt32)
+    getter dispatch : Proc(IGameInputDispatcher*, UInt64, Bool)
+    getter open_wait_handle : Proc(IGameInputDispatcher*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @dispatch, @open_wait_handle)
+    end
+  end
 
   @[Extern]
-  record IGameInputDispatcher, lpVtbl : IGameInputDispatcherVtable* do
+  struct IGameInputDispatcher
     GUID = LibC::GUID.new(0x415eed2e_u32, 0x98cb_u16, 0x42c2_u16, StaticArray[0x8f_u8, 0x28_u8, 0xb9_u8, 0x46_u8, 0x1_u8, 0x7_u8, 0x4e_u8, 0x31_u8])
+    getter lpVtbl : IGameInputDispatcherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameInputDispatcher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1413,24 +1429,28 @@ module Win32cr::UI::Input::GameInput
   end
 
   @[Extern]
-
-  record IGameInputForceFeedbackEffectVtable,
-    query_interface : Proc(IGameInputForceFeedbackEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameInputForceFeedbackEffect*, UInt32),
-    release : Proc(IGameInputForceFeedbackEffect*, UInt32),
-    get_device : Proc(IGameInputForceFeedbackEffect*, Void**, Void),
-    get_motor_index : Proc(IGameInputForceFeedbackEffect*, UInt32),
-    get_gain : Proc(IGameInputForceFeedbackEffect*, Float32),
-    set_gain : Proc(IGameInputForceFeedbackEffect*, Float32, Void),
-    get_params : Proc(IGameInputForceFeedbackEffect*, Win32cr::UI::Input::GameInput::GameInputForceFeedbackParams*, Void),
-    set_params : Proc(IGameInputForceFeedbackEffect*, Win32cr::UI::Input::GameInput::GameInputForceFeedbackParams*, Bool),
-    get_state : Proc(IGameInputForceFeedbackEffect*, Win32cr::UI::Input::GameInput::GameInputFeedbackEffectState),
-    set_state : Proc(IGameInputForceFeedbackEffect*, Win32cr::UI::Input::GameInput::GameInputFeedbackEffectState, Void)
-
+  struct IGameInputForceFeedbackEffectVtable
+    getter query_interface : Proc(IGameInputForceFeedbackEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameInputForceFeedbackEffect*, UInt32)
+    getter release : Proc(IGameInputForceFeedbackEffect*, UInt32)
+    getter get_device : Proc(IGameInputForceFeedbackEffect*, Void**, Void)
+    getter get_motor_index : Proc(IGameInputForceFeedbackEffect*, UInt32)
+    getter get_gain : Proc(IGameInputForceFeedbackEffect*, Float32)
+    getter set_gain : Proc(IGameInputForceFeedbackEffect*, Float32, Void)
+    getter get_params : Proc(IGameInputForceFeedbackEffect*, Win32cr::UI::Input::GameInput::GameInputForceFeedbackParams*, Void)
+    getter set_params : Proc(IGameInputForceFeedbackEffect*, Win32cr::UI::Input::GameInput::GameInputForceFeedbackParams*, Bool)
+    getter get_state : Proc(IGameInputForceFeedbackEffect*, Win32cr::UI::Input::GameInput::GameInputFeedbackEffectState)
+    getter set_state : Proc(IGameInputForceFeedbackEffect*, Win32cr::UI::Input::GameInput::GameInputFeedbackEffectState, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_motor_index, @get_gain, @set_gain, @get_params, @set_params, @get_state, @set_state)
+    end
+  end
 
   @[Extern]
-  record IGameInputForceFeedbackEffect, lpVtbl : IGameInputForceFeedbackEffectVtable* do
+  struct IGameInputForceFeedbackEffect
     GUID = LibC::GUID.new(0x51bda05e_u32, 0xf742_u16, 0x45d9_u16, StaticArray[0xb0_u8, 0x85_u8, 0x94_u8, 0x44_u8, 0xae_u8, 0x48_u8, 0x38_u8, 0x1d_u8])
+    getter lpVtbl : IGameInputForceFeedbackEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameInputForceFeedbackEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1468,25 +1488,29 @@ module Win32cr::UI::Input::GameInput
   end
 
   @[Extern]
-
-  record IGameInputRawDeviceReportVtable,
-    query_interface : Proc(IGameInputRawDeviceReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameInputRawDeviceReport*, UInt32),
-    release : Proc(IGameInputRawDeviceReport*, UInt32),
-    get_device : Proc(IGameInputRawDeviceReport*, Void**, Void),
-    get_report_info : Proc(IGameInputRawDeviceReport*, Win32cr::UI::Input::GameInput::GameInputRawDeviceReportInfo*),
-    get_raw_data_size : Proc(IGameInputRawDeviceReport*, LibC::UIntPtrT),
-    get_raw_data : Proc(IGameInputRawDeviceReport*, LibC::UIntPtrT, Void*, LibC::UIntPtrT),
-    set_raw_data : Proc(IGameInputRawDeviceReport*, LibC::UIntPtrT, Void*, Bool),
-    get_item_value : Proc(IGameInputRawDeviceReport*, UInt32, Int64*, Bool),
-    set_item_value : Proc(IGameInputRawDeviceReport*, UInt32, Int64, Bool),
-    reset_item_value : Proc(IGameInputRawDeviceReport*, UInt32, Bool),
-    reset_all_items : Proc(IGameInputRawDeviceReport*, Bool)
-
+  struct IGameInputRawDeviceReportVtable
+    getter query_interface : Proc(IGameInputRawDeviceReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameInputRawDeviceReport*, UInt32)
+    getter release : Proc(IGameInputRawDeviceReport*, UInt32)
+    getter get_device : Proc(IGameInputRawDeviceReport*, Void**, Void)
+    getter get_report_info : Proc(IGameInputRawDeviceReport*, Win32cr::UI::Input::GameInput::GameInputRawDeviceReportInfo*)
+    getter get_raw_data_size : Proc(IGameInputRawDeviceReport*, LibC::UIntPtrT)
+    getter get_raw_data : Proc(IGameInputRawDeviceReport*, LibC::UIntPtrT, Void*, LibC::UIntPtrT)
+    getter set_raw_data : Proc(IGameInputRawDeviceReport*, LibC::UIntPtrT, Void*, Bool)
+    getter get_item_value : Proc(IGameInputRawDeviceReport*, UInt32, Int64*, Bool)
+    getter set_item_value : Proc(IGameInputRawDeviceReport*, UInt32, Int64, Bool)
+    getter reset_item_value : Proc(IGameInputRawDeviceReport*, UInt32, Bool)
+    getter reset_all_items : Proc(IGameInputRawDeviceReport*, Bool)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_report_info, @get_raw_data_size, @get_raw_data, @set_raw_data, @get_item_value, @set_item_value, @reset_item_value, @reset_all_items)
+    end
+  end
 
   @[Extern]
-  record IGameInputRawDeviceReport, lpVtbl : IGameInputRawDeviceReportVtable* do
+  struct IGameInputRawDeviceReport
     GUID = LibC::GUID.new(0x61f08cf1_u32, 0x1ffc_u16, 0x40ca_u16, StaticArray[0xa2_u8, 0xb8_u8, 0xe1_u8, 0xab_u8, 0x8b_u8, 0xc5_u8, 0xb6_u8, 0xdc_u8])
+    getter lpVtbl : IGameInputRawDeviceReportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameInputRawDeviceReport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

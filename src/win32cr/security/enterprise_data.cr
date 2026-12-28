@@ -39,21 +39,25 @@ module Win32cr::Security::EnterpriseData
   end
 
   @[Extern]
-
-  record IProtectionPolicyManagerInteropVtable,
-    query_interface : Proc(IProtectionPolicyManagerInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProtectionPolicyManagerInterop*, UInt32),
-    release : Proc(IProtectionPolicyManagerInterop*, UInt32),
-    get_iids : Proc(IProtectionPolicyManagerInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IProtectionPolicyManagerInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IProtectionPolicyManagerInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    request_access_for_window_async : Proc(IProtectionPolicyManagerInterop*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_for_window : Proc(IProtectionPolicyManagerInterop*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IProtectionPolicyManagerInteropVtable
+    getter query_interface : Proc(IProtectionPolicyManagerInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProtectionPolicyManagerInterop*, UInt32)
+    getter release : Proc(IProtectionPolicyManagerInterop*, UInt32)
+    getter get_iids : Proc(IProtectionPolicyManagerInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IProtectionPolicyManagerInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IProtectionPolicyManagerInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter request_access_for_window_async : Proc(IProtectionPolicyManagerInterop*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_for_window : Proc(IProtectionPolicyManagerInterop*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @request_access_for_window_async, @get_for_window)
+    end
+  end
 
   @[Extern]
-  record IProtectionPolicyManagerInterop, lpVtbl : IProtectionPolicyManagerInteropVtable* do
+  struct IProtectionPolicyManagerInterop
     GUID = LibC::GUID.new(0x4652651d_u32, 0xc1fe_u16, 0x4ba1_u16, StaticArray[0x9f_u8, 0xa_u8, 0xc0_u8, 0xf5_u8, 0x65_u8, 0x96_u8, 0xf7_u8, 0x21_u8])
+    getter lpVtbl : IProtectionPolicyManagerInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProtectionPolicyManagerInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -82,24 +86,28 @@ module Win32cr::Security::EnterpriseData
   end
 
   @[Extern]
-
-  record IProtectionPolicyManagerInterop2Vtable,
-    query_interface : Proc(IProtectionPolicyManagerInterop2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProtectionPolicyManagerInterop2*, UInt32),
-    release : Proc(IProtectionPolicyManagerInterop2*, UInt32),
-    get_iids : Proc(IProtectionPolicyManagerInterop2*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IProtectionPolicyManagerInterop2*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IProtectionPolicyManagerInterop2*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    request_access_for_app_with_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    request_access_with_auditing_info_for_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    request_access_with_message_for_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    request_access_for_app_with_auditing_info_for_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    request_access_for_app_with_message_for_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IProtectionPolicyManagerInterop2Vtable
+    getter query_interface : Proc(IProtectionPolicyManagerInterop2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProtectionPolicyManagerInterop2*, UInt32)
+    getter release : Proc(IProtectionPolicyManagerInterop2*, UInt32)
+    getter get_iids : Proc(IProtectionPolicyManagerInterop2*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IProtectionPolicyManagerInterop2*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IProtectionPolicyManagerInterop2*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter request_access_for_app_with_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_access_with_auditing_info_for_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_access_with_message_for_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_access_for_app_with_auditing_info_for_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_access_for_app_with_message_for_window_async : Proc(IProtectionPolicyManagerInterop2*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @request_access_for_app_with_window_async, @request_access_with_auditing_info_for_window_async, @request_access_with_message_for_window_async, @request_access_for_app_with_auditing_info_for_window_async, @request_access_for_app_with_message_for_window_async)
+    end
+  end
 
   @[Extern]
-  record IProtectionPolicyManagerInterop2, lpVtbl : IProtectionPolicyManagerInterop2Vtable* do
+  struct IProtectionPolicyManagerInterop2
     GUID = LibC::GUID.new(0x157cfbe4_u32, 0xa78d_u16, 0x4156_u16, StaticArray[0xb3_u8, 0x84_u8, 0x61_u8, 0xfd_u8, 0xac_u8, 0x41_u8, 0xe6_u8, 0x86_u8])
+    getter lpVtbl : IProtectionPolicyManagerInterop2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProtectionPolicyManagerInterop2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -137,25 +145,29 @@ module Win32cr::Security::EnterpriseData
   end
 
   @[Extern]
-
-  record IProtectionPolicyManagerInterop3Vtable,
-    query_interface : Proc(IProtectionPolicyManagerInterop3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProtectionPolicyManagerInterop3*, UInt32),
-    release : Proc(IProtectionPolicyManagerInterop3*, UInt32),
-    get_iids : Proc(IProtectionPolicyManagerInterop3*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IProtectionPolicyManagerInterop3*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IProtectionPolicyManagerInterop3*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    request_access_with_behavior_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    request_access_for_app_with_behavior_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    request_access_to_files_for_app_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Void*, Win32cr::System::WinRT::HSTRING, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    request_access_to_files_for_app_with_message_and_behavior_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Void*, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    request_access_to_files_for_process_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Void*, UInt32, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    request_access_to_files_for_process_with_message_and_behavior_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Void*, UInt32, Void*, Win32cr::System::WinRT::HSTRING, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IProtectionPolicyManagerInterop3Vtable
+    getter query_interface : Proc(IProtectionPolicyManagerInterop3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProtectionPolicyManagerInterop3*, UInt32)
+    getter release : Proc(IProtectionPolicyManagerInterop3*, UInt32)
+    getter get_iids : Proc(IProtectionPolicyManagerInterop3*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IProtectionPolicyManagerInterop3*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IProtectionPolicyManagerInterop3*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter request_access_with_behavior_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_access_for_app_with_behavior_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Win32cr::System::WinRT::HSTRING, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_access_to_files_for_app_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Void*, Win32cr::System::WinRT::HSTRING, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_access_to_files_for_app_with_message_and_behavior_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Void*, Win32cr::System::WinRT::HSTRING, Void*, Win32cr::System::WinRT::HSTRING, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_access_to_files_for_process_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Void*, UInt32, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_access_to_files_for_process_with_message_and_behavior_for_window_async : Proc(IProtectionPolicyManagerInterop3*, Win32cr::Foundation::HWND, Void*, UInt32, Void*, Win32cr::System::WinRT::HSTRING, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @request_access_with_behavior_for_window_async, @request_access_for_app_with_behavior_for_window_async, @request_access_to_files_for_app_for_window_async, @request_access_to_files_for_app_with_message_and_behavior_for_window_async, @request_access_to_files_for_process_for_window_async, @request_access_to_files_for_process_with_message_and_behavior_for_window_async)
+    end
+  end
 
   @[Extern]
-  record IProtectionPolicyManagerInterop3, lpVtbl : IProtectionPolicyManagerInterop3Vtable* do
+  struct IProtectionPolicyManagerInterop3
     GUID = LibC::GUID.new(0xc1c03933_u32, 0xb398_u16, 0x4d93_u16, StaticArray[0xb0_u8, 0xfd_u8, 0x29_u8, 0x72_u8, 0xad_u8, 0xf8_u8, 0x2_u8, 0xc2_u8])
+    getter lpVtbl : IProtectionPolicyManagerInterop3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProtectionPolicyManagerInterop3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -8,13 +8,13 @@ require "./power.cr"
 
 module Win32cr::System::SystemServices
   extend self
-  alias PUMS_SCHEDULER_ENTRY_POINT = Proc(Win32cr::System::SystemServices::RTL_UMS_SCHEDULER_REASON, LibC::UIntPtrT, Void*, Void)
+  alias PUMS_SCHEDULER_ENTRY_POINT = Proc(Win32cr::System::SystemServices::RTL_UMS_SCHEDULER_REASON, LibC::UIntPtrT, Void*, Nil)
 
-  {% if flag?(:arm) %}
-  alias PTERMINATION_HANDLER = Proc(Win32cr::Foundation::BOOLEAN, UInt64, Void)
+  {% if flag?(:aarch64) %}
+  alias PTERMINATION_HANDLER = Proc(Win32cr::Foundation::BOOLEAN, UInt64, Nil)
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   alias POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Void*, UInt32*, Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY**, UInt32)
   {% end %}
 
@@ -22,15 +22,15 @@ module Win32cr::System::SystemServices
   alias POUT_OF_PROCESS_FUNCTION_TABLE_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Void*, UInt32*, Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY**, UInt32)
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   alias PEXCEPTION_FILTER = Proc(Win32cr::System::Diagnostics::Debug::EXCEPTION_POINTERS*, Void*, Int32)
   {% end %}
 
   {% if flag?(:x86_64) %}
-  alias PTERMINATION_HANDLER = Proc(Win32cr::Foundation::BOOLEAN, Void*, Void)
+  alias PTERMINATION_HANDLER = Proc(Win32cr::Foundation::BOOLEAN, Void*, Nil)
   {% end %}
 
-  alias PIMAGE_TLS_CALLBACK = Proc(Void*, UInt32, Void*, Void)
+  alias PIMAGE_TLS_CALLBACK = Proc(Void*, UInt32, Void*, Nil)
 
   MM_HINT_T0_ = 1_u32
   MM_HINT_T1_ = 2_u32
@@ -3058,7 +3058,7 @@ module Win32cr::System::SystemServices
     end
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct REARRANGE_FILE_DATA32
     property source_starting_offset : UInt64

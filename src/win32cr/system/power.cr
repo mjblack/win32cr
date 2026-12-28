@@ -6,7 +6,7 @@ require "./threading.cr"
 module Win32cr::System::Power
   extend self
   alias HPOWERNOTIFY = LibC::IntPtrT
-  alias EFFECTIVE_POWER_MODE_CALLBACK = Proc(Win32cr::System::Power::EFFECTIVE_POWER_MODE, Void*, Void)
+  alias EFFECTIVE_POWER_MODE_CALLBACK = Proc(Win32cr::System::Power::EFFECTIVE_POWER_MODE, Void*, Nil)
 
   alias PWRSCHEMESENUMPROC_V1 = Proc(UInt32, UInt32, Int8*, UInt32, Int8*, Win32cr::System::Power::POWER_POLICY*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOLEAN)
 

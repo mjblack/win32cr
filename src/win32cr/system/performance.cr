@@ -10,13 +10,13 @@ module Win32cr::System::Performance
   alias PDH_HLOG = Void*
   alias PDH_HQUERY = Void*
   alias PDH_HCOUNTER = Void*
-  alias PLA_CABEXTRACT_CALLBACK = Proc(Win32cr::Foundation::PWSTR, Void*, Void)
+  alias PLA_CABEXTRACT_CALLBACK = Proc(Win32cr::Foundation::PWSTR, Void*, Nil)
 
   alias PERFLIBREQUEST = Proc(UInt32, Void*, UInt32, UInt32)
 
   alias PERF_MEM_ALLOC = Proc(LibC::UIntPtrT, Void*, Void*)
 
-  alias PERF_MEM_FREE = Proc(Void*, Void*, Void)
+  alias PERF_MEM_FREE = Proc(Void*, Void*, Nil)
 
   alias PM_OPEN_PROC = Proc(Win32cr::Foundation::PWSTR, UInt32)
 
@@ -472,7 +472,7 @@ module Win32cr::System::Performance
     Sysmonbatchaddfilesautocounters = 3_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PERF_OBJECT_TYPE
     property total_byte_length : UInt32
@@ -494,7 +494,7 @@ module Win32cr::System::Performance
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PERF_COUNTER_DEFINITION
     property byte_length : UInt32
@@ -1168,80 +1168,84 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IDataCollectorSetVtable,
-    query_interface : Proc(IDataCollectorSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDataCollectorSet*, UInt32),
-    release : Proc(IDataCollectorSet*, UInt32),
-    get_type_info_count : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDataCollectorSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDataCollectorSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDataCollectorSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DataCollectors : Proc(IDataCollectorSet*, Void**, Win32cr::Foundation::HRESULT),
-    get_Duration : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Duration : Proc(IDataCollectorSet*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DescriptionUnresolved : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DisplayNameUnresolved : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Keywords : Proc(IDataCollectorSet*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Keywords : Proc(IDataCollectorSet*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_LatestOutputLocation : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LatestOutputLocation : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_OutputLocation : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RootPath : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RootPath : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Segment : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Segment : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SegmentMaxDuration : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SegmentMaxDuration : Proc(IDataCollectorSet*, UInt32, Win32cr::Foundation::HRESULT),
-    get_SegmentMaxSize : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SegmentMaxSize : Proc(IDataCollectorSet*, UInt32, Win32cr::Foundation::HRESULT),
-    get_SerialNumber : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SerialNumber : Proc(IDataCollectorSet*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Server : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IDataCollectorSet*, Win32cr::System::Performance::DataCollectorSetStatus*, Win32cr::Foundation::HRESULT),
-    get_Subdirectory : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Subdirectory : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SubdirectoryFormat : Proc(IDataCollectorSet*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT),
-    put_SubdirectoryFormat : Proc(IDataCollectorSet*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT),
-    get_SubdirectoryFormatPattern : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SubdirectoryFormatPattern : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Task : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Task : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TaskRunAsSelf : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_TaskRunAsSelf : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_TaskArguments : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TaskArguments : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TaskUserTextArguments : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TaskUserTextArguments : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Schedules : Proc(IDataCollectorSet*, Void**, Win32cr::Foundation::HRESULT),
-    get_SchedulesEnabled : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SchedulesEnabled : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UserAccount : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Xml : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Security : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Security : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StopOnCompletion : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StopOnCompletion : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DataManager : Proc(IDataCollectorSet*, Void**, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    query : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    commit : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Performance::CommitMode, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IDataCollectorSet*, Win32cr::Foundation::HRESULT),
-    start : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    stop : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_xml : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDataCollectorSetVtable
+    getter query_interface : Proc(IDataCollectorSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDataCollectorSet*, UInt32)
+    getter release : Proc(IDataCollectorSet*, UInt32)
+    getter get_type_info_count : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDataCollectorSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDataCollectorSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDataCollectorSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectors : Proc(IDataCollectorSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Duration : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Duration : Proc(IDataCollectorSet*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DescriptionUnresolved : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DisplayNameUnresolved : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Keywords : Proc(IDataCollectorSet*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Keywords : Proc(IDataCollectorSet*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_LatestOutputLocation : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LatestOutputLocation : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_OutputLocation : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RootPath : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RootPath : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Segment : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Segment : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SegmentMaxDuration : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SegmentMaxDuration : Proc(IDataCollectorSet*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_SegmentMaxSize : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SegmentMaxSize : Proc(IDataCollectorSet*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_SerialNumber : Proc(IDataCollectorSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SerialNumber : Proc(IDataCollectorSet*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Server : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IDataCollectorSet*, Win32cr::System::Performance::DataCollectorSetStatus*, Win32cr::Foundation::HRESULT)
+    getter get_Subdirectory : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Subdirectory : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SubdirectoryFormat : Proc(IDataCollectorSet*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT)
+    getter put_SubdirectoryFormat : Proc(IDataCollectorSet*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT)
+    getter get_SubdirectoryFormatPattern : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SubdirectoryFormatPattern : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Task : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Task : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TaskRunAsSelf : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_TaskRunAsSelf : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_TaskArguments : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TaskArguments : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TaskUserTextArguments : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TaskUserTextArguments : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Schedules : Proc(IDataCollectorSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SchedulesEnabled : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SchedulesEnabled : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UserAccount : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Xml : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Security : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Security : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StopOnCompletion : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StopOnCompletion : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DataManager : Proc(IDataCollectorSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Performance::CommitMode, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IDataCollectorSet*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IDataCollectorSet*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_xml : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IDataCollectorSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DataCollectors, @get_Duration, @put_Duration, @get_Description, @put_Description, @get_DescriptionUnresolved, @get_DisplayName, @put_DisplayName, @get_DisplayNameUnresolved, @get_Keywords, @put_Keywords, @get_LatestOutputLocation, @put_LatestOutputLocation, @get_Name, @get_OutputLocation, @get_RootPath, @put_RootPath, @get_Segment, @put_Segment, @get_SegmentMaxDuration, @put_SegmentMaxDuration, @get_SegmentMaxSize, @put_SegmentMaxSize, @get_SerialNumber, @put_SerialNumber, @get_Server, @get_Status, @get_Subdirectory, @put_Subdirectory, @get_SubdirectoryFormat, @put_SubdirectoryFormat, @get_SubdirectoryFormatPattern, @put_SubdirectoryFormatPattern, @get_Task, @put_Task, @get_TaskRunAsSelf, @put_TaskRunAsSelf, @get_TaskArguments, @put_TaskArguments, @get_TaskUserTextArguments, @put_TaskUserTextArguments, @get_Schedules, @get_SchedulesEnabled, @put_SchedulesEnabled, @get_UserAccount, @get_Xml, @get_Security, @put_Security, @get_StopOnCompletion, @put_StopOnCompletion, @get_DataManager, @set_credentials, @query, @commit, @delete, @start, @stop, @set_xml, @set_value, @get_value)
+    end
+  end
 
   @[Extern]
-  record IDataCollectorSet, lpVtbl : IDataCollectorSetVtable* do
+  struct IDataCollectorSet
     GUID = LibC::GUID.new(0x3837520_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IDataCollectorSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDataCollectorSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1447,45 +1451,49 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IDataManagerVtable,
-    query_interface : Proc(IDataManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDataManager*, UInt32),
-    release : Proc(IDataManager*, UInt32),
-    get_type_info_count : Proc(IDataManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDataManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDataManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDataManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IDataManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IDataManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_CheckBeforeRunning : Proc(IDataManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_CheckBeforeRunning : Proc(IDataManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MinFreeDisk : Proc(IDataManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_MinFreeDisk : Proc(IDataManager*, UInt32, Win32cr::Foundation::HRESULT),
-    get_MaxSize : Proc(IDataManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_MaxSize : Proc(IDataManager*, UInt32, Win32cr::Foundation::HRESULT),
-    get_MaxFolderCount : Proc(IDataManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_MaxFolderCount : Proc(IDataManager*, UInt32, Win32cr::Foundation::HRESULT),
-    get_ResourcePolicy : Proc(IDataManager*, Win32cr::System::Performance::ResourcePolicy*, Win32cr::Foundation::HRESULT),
-    put_ResourcePolicy : Proc(IDataManager*, Win32cr::System::Performance::ResourcePolicy, Win32cr::Foundation::HRESULT),
-    get_FolderActions : Proc(IDataManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReportSchema : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ReportSchema : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ReportFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ReportFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RuleTargetFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RuleTargetFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EventsFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EventsFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Rules : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Rules : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    run : Proc(IDataManager*, Win32cr::System::Performance::DataManagerSteps, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    extract : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDataManagerVtable
+    getter query_interface : Proc(IDataManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDataManager*, UInt32)
+    getter release : Proc(IDataManager*, UInt32)
+    getter get_type_info_count : Proc(IDataManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDataManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDataManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDataManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IDataManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IDataManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_CheckBeforeRunning : Proc(IDataManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_CheckBeforeRunning : Proc(IDataManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MinFreeDisk : Proc(IDataManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_MinFreeDisk : Proc(IDataManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_MaxSize : Proc(IDataManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxSize : Proc(IDataManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_MaxFolderCount : Proc(IDataManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxFolderCount : Proc(IDataManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_ResourcePolicy : Proc(IDataManager*, Win32cr::System::Performance::ResourcePolicy*, Win32cr::Foundation::HRESULT)
+    getter put_ResourcePolicy : Proc(IDataManager*, Win32cr::System::Performance::ResourcePolicy, Win32cr::Foundation::HRESULT)
+    getter get_FolderActions : Proc(IDataManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReportSchema : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ReportSchema : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ReportFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ReportFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RuleTargetFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RuleTargetFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EventsFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EventsFileName : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Rules : Proc(IDataManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Rules : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IDataManager*, Win32cr::System::Performance::DataManagerSteps, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter extract : Proc(IDataManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Enabled, @put_Enabled, @get_CheckBeforeRunning, @put_CheckBeforeRunning, @get_MinFreeDisk, @put_MinFreeDisk, @get_MaxSize, @put_MaxSize, @get_MaxFolderCount, @put_MaxFolderCount, @get_ResourcePolicy, @put_ResourcePolicy, @get_FolderActions, @get_ReportSchema, @put_ReportSchema, @get_ReportFileName, @put_ReportFileName, @get_RuleTargetFileName, @put_RuleTargetFileName, @get_EventsFileName, @put_EventsFileName, @get_Rules, @put_Rules, @run, @extract)
+    end
+  end
 
   @[Extern]
-  record IDataManager, lpVtbl : IDataManagerVtable* do
+  struct IDataManager
     GUID = LibC::GUID.new(0x3837541_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IDataManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDataManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1586,28 +1594,32 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IFolderActionVtable,
-    query_interface : Proc(IFolderAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFolderAction*, UInt32),
-    release : Proc(IFolderAction*, UInt32),
-    get_type_info_count : Proc(IFolderAction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFolderAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFolderAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFolderAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Age : Proc(IFolderAction*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Age : Proc(IFolderAction*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFolderAction*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Size : Proc(IFolderAction*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Actions : Proc(IFolderAction*, Win32cr::System::Performance::FolderActionSteps*, Win32cr::Foundation::HRESULT),
-    put_Actions : Proc(IFolderAction*, Win32cr::System::Performance::FolderActionSteps, Win32cr::Foundation::HRESULT),
-    get_SendCabTo : Proc(IFolderAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SendCabTo : Proc(IFolderAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFolderActionVtable
+    getter query_interface : Proc(IFolderAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFolderAction*, UInt32)
+    getter release : Proc(IFolderAction*, UInt32)
+    getter get_type_info_count : Proc(IFolderAction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFolderAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFolderAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFolderAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Age : Proc(IFolderAction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Age : Proc(IFolderAction*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFolderAction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Size : Proc(IFolderAction*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Actions : Proc(IFolderAction*, Win32cr::System::Performance::FolderActionSteps*, Win32cr::Foundation::HRESULT)
+    getter put_Actions : Proc(IFolderAction*, Win32cr::System::Performance::FolderActionSteps, Win32cr::Foundation::HRESULT)
+    getter get_SendCabTo : Proc(IFolderAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SendCabTo : Proc(IFolderAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Age, @put_Age, @get_Size, @put_Size, @get_Actions, @put_Actions, @get_SendCabTo, @put_SendCabTo)
+    end
+  end
 
   @[Extern]
-  record IFolderAction, lpVtbl : IFolderActionVtable* do
+  struct IFolderAction
     GUID = LibC::GUID.new(0x3837543_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IFolderActionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFolderAction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1657,28 +1669,32 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IFolderActionCollectionVtable,
-    query_interface : Proc(IFolderActionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFolderActionCollection*, UInt32),
-    release : Proc(IFolderActionCollection*, UInt32),
-    get_type_info_count : Proc(IFolderActionCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFolderActionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFolderActionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFolderActionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFolderActionCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFolderActionCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFolderActionCollection*, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IFolderActionCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFolderActionCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(IFolderActionCollection*, Win32cr::Foundation::HRESULT),
-    add_range : Proc(IFolderActionCollection*, Void*, Win32cr::Foundation::HRESULT),
-    create_folder_action : Proc(IFolderActionCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFolderActionCollectionVtable
+    getter query_interface : Proc(IFolderActionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFolderActionCollection*, UInt32)
+    getter release : Proc(IFolderActionCollection*, UInt32)
+    getter get_type_info_count : Proc(IFolderActionCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFolderActionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFolderActionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFolderActionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFolderActionCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFolderActionCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFolderActionCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFolderActionCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFolderActionCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IFolderActionCollection*, Win32cr::Foundation::HRESULT)
+    getter add_range : Proc(IFolderActionCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_folder_action : Proc(IFolderActionCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @add, @remove, @clear, @add_range, @create_folder_action)
+    end
+  end
 
   @[Extern]
-  record IFolderActionCollection, lpVtbl : IFolderActionCollectionVtable* do
+  struct IFolderActionCollection
     GUID = LibC::GUID.new(0x3837544_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IFolderActionCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFolderActionCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1728,45 +1744,49 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IDataCollectorVtable,
-    query_interface : Proc(IDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDataCollector*, UInt32),
-    release : Proc(IDataCollector*, UInt32),
-    get_type_info_count : Proc(IDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorSet : Proc(IDataCollector*, Void**, Win32cr::Foundation::HRESULT),
-    put_DataCollectorSet : Proc(IDataCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorType : Proc(IDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT),
-    get_FileName : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileName : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FileNameFormat : Proc(IDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormat : Proc(IDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT),
-    get_FileNameFormatPattern : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormatPattern : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LatestOutputLocation : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LatestOutputLocation : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogAppend : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogAppend : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogCircular : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogCircular : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogOverwrite : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogOverwrite : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OutputLocation : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Index : Proc(IDataCollector*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Index : Proc(IDataCollector*, Int32, Win32cr::Foundation::HRESULT),
-    get_Xml : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_xml : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_output_location : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDataCollectorVtable
+    getter query_interface : Proc(IDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDataCollector*, UInt32)
+    getter release : Proc(IDataCollector*, UInt32)
+    getter get_type_info_count : Proc(IDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorSet : Proc(IDataCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DataCollectorSet : Proc(IDataCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorType : Proc(IDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT)
+    getter get_FileName : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileName : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormat : Proc(IDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormat : Proc(IDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormatPattern : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormatPattern : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LatestOutputLocation : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LatestOutputLocation : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogAppend : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogAppend : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogCircular : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogCircular : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogOverwrite : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogOverwrite : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OutputLocation : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Index : Proc(IDataCollector*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Index : Proc(IDataCollector*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Xml : Proc(IDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_xml : Proc(IDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_output_location : Proc(IDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DataCollectorSet, @put_DataCollectorSet, @get_DataCollectorType, @get_FileName, @put_FileName, @get_FileNameFormat, @put_FileNameFormat, @get_FileNameFormatPattern, @put_FileNameFormatPattern, @get_LatestOutputLocation, @put_LatestOutputLocation, @get_LogAppend, @put_LogAppend, @get_LogCircular, @put_LogCircular, @get_LogOverwrite, @put_LogOverwrite, @get_Name, @put_Name, @get_OutputLocation, @get_Index, @put_Index, @get_Xml, @set_xml, @create_output_location)
+    end
+  end
 
   @[Extern]
-  record IDataCollector, lpVtbl : IDataCollectorVtable* do
+  struct IDataCollector
     GUID = LibC::GUID.new(0x38374ff_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IDataCollectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDataCollector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1867,55 +1887,59 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IPerformanceCounterDataCollectorVtable,
-    query_interface : Proc(IPerformanceCounterDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPerformanceCounterDataCollector*, UInt32),
-    release : Proc(IPerformanceCounterDataCollector*, UInt32),
-    get_type_info_count : Proc(IPerformanceCounterDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IPerformanceCounterDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IPerformanceCounterDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IPerformanceCounterDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorSet : Proc(IPerformanceCounterDataCollector*, Void**, Win32cr::Foundation::HRESULT),
-    put_DataCollectorSet : Proc(IPerformanceCounterDataCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorType : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT),
-    get_FileName : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileName : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FileNameFormat : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormat : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT),
-    get_FileNameFormatPattern : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormatPattern : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LatestOutputLocation : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LatestOutputLocation : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogAppend : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogAppend : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogCircular : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogCircular : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogOverwrite : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogOverwrite : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OutputLocation : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Index : Proc(IPerformanceCounterDataCollector*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Index : Proc(IPerformanceCounterDataCollector*, Int32, Win32cr::Foundation::HRESULT),
-    get_Xml : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_xml : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_output_location : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DataSourceName : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DataSourceName : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PerformanceCounters : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_PerformanceCounters : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_LogFileFormat : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::FileFormat*, Win32cr::Foundation::HRESULT),
-    put_LogFileFormat : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::FileFormat, Win32cr::Foundation::HRESULT),
-    get_SampleInterval : Proc(IPerformanceCounterDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SampleInterval : Proc(IPerformanceCounterDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_SegmentMaxRecords : Proc(IPerformanceCounterDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SegmentMaxRecords : Proc(IPerformanceCounterDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IPerformanceCounterDataCollectorVtable
+    getter query_interface : Proc(IPerformanceCounterDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPerformanceCounterDataCollector*, UInt32)
+    getter release : Proc(IPerformanceCounterDataCollector*, UInt32)
+    getter get_type_info_count : Proc(IPerformanceCounterDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IPerformanceCounterDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IPerformanceCounterDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IPerformanceCounterDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorSet : Proc(IPerformanceCounterDataCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DataCollectorSet : Proc(IPerformanceCounterDataCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorType : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT)
+    getter get_FileName : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileName : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormat : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormat : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormatPattern : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormatPattern : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LatestOutputLocation : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LatestOutputLocation : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogAppend : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogAppend : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogCircular : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogCircular : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogOverwrite : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogOverwrite : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OutputLocation : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Index : Proc(IPerformanceCounterDataCollector*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Index : Proc(IPerformanceCounterDataCollector*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Xml : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_xml : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_output_location : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DataSourceName : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DataSourceName : Proc(IPerformanceCounterDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PerformanceCounters : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_PerformanceCounters : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_LogFileFormat : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::FileFormat*, Win32cr::Foundation::HRESULT)
+    getter put_LogFileFormat : Proc(IPerformanceCounterDataCollector*, Win32cr::System::Performance::FileFormat, Win32cr::Foundation::HRESULT)
+    getter get_SampleInterval : Proc(IPerformanceCounterDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SampleInterval : Proc(IPerformanceCounterDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_SegmentMaxRecords : Proc(IPerformanceCounterDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SegmentMaxRecords : Proc(IPerformanceCounterDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DataCollectorSet, @put_DataCollectorSet, @get_DataCollectorType, @get_FileName, @put_FileName, @get_FileNameFormat, @put_FileNameFormat, @get_FileNameFormatPattern, @put_FileNameFormatPattern, @get_LatestOutputLocation, @put_LatestOutputLocation, @get_LogAppend, @put_LogAppend, @get_LogCircular, @put_LogCircular, @get_LogOverwrite, @put_LogOverwrite, @get_Name, @put_Name, @get_OutputLocation, @get_Index, @put_Index, @get_Xml, @set_xml, @create_output_location, @get_DataSourceName, @put_DataSourceName, @get_PerformanceCounters, @put_PerformanceCounters, @get_LogFileFormat, @put_LogFileFormat, @get_SampleInterval, @put_SampleInterval, @get_SegmentMaxRecords, @put_SegmentMaxRecords)
+    end
+  end
 
   @[Extern]
-  record IPerformanceCounterDataCollector, lpVtbl : IPerformanceCounterDataCollectorVtable* do
+  struct IPerformanceCounterDataCollector
     GUID = LibC::GUID.new(0x3837506_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IPerformanceCounterDataCollectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPerformanceCounterDataCollector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2046,85 +2070,89 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ITraceDataCollectorVtable,
-    query_interface : Proc(ITraceDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITraceDataCollector*, UInt32),
-    release : Proc(ITraceDataCollector*, UInt32),
-    get_type_info_count : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITraceDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITraceDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITraceDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorSet : Proc(ITraceDataCollector*, Void**, Win32cr::Foundation::HRESULT),
-    put_DataCollectorSet : Proc(ITraceDataCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorType : Proc(ITraceDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT),
-    get_FileName : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileName : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FileNameFormat : Proc(ITraceDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormat : Proc(ITraceDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT),
-    get_FileNameFormatPattern : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormatPattern : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LatestOutputLocation : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LatestOutputLocation : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogAppend : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogAppend : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogCircular : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogCircular : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogOverwrite : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogOverwrite : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OutputLocation : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Index : Proc(ITraceDataCollector*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Index : Proc(ITraceDataCollector*, Int32, Win32cr::Foundation::HRESULT),
-    get_Xml : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_xml : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_output_location : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BufferSize : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BufferSize : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_BuffersLost : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BuffersLost : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_BuffersWritten : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BuffersWritten : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_ClockType : Proc(ITraceDataCollector*, Win32cr::System::Performance::ClockType*, Win32cr::Foundation::HRESULT),
-    put_ClockType : Proc(ITraceDataCollector*, Win32cr::System::Performance::ClockType, Win32cr::Foundation::HRESULT),
-    get_EventsLost : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_EventsLost : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_ExtendedModes : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ExtendedModes : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_FlushTimer : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FlushTimer : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_FreeBuffers : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FreeBuffers : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Guid : Proc(ITraceDataCollector*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    put_Guid : Proc(ITraceDataCollector*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_IsKernelTrace : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MaximumBuffers : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_MaximumBuffers : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_MinimumBuffers : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_MinimumBuffers : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_NumberOfBuffers : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_NumberOfBuffers : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_PreallocateFile : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_PreallocateFile : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ProcessMode : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ProcessMode : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RealTimeBuffersLost : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_RealTimeBuffersLost : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_SessionId : Proc(ITraceDataCollector*, UInt64*, Win32cr::Foundation::HRESULT),
-    put_SessionId : Proc(ITraceDataCollector*, UInt64, Win32cr::Foundation::HRESULT),
-    get_SessionName : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SessionName : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SessionThreadId : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SessionThreadId : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_StreamMode : Proc(ITraceDataCollector*, Win32cr::System::Performance::StreamMode*, Win32cr::Foundation::HRESULT),
-    put_StreamMode : Proc(ITraceDataCollector*, Win32cr::System::Performance::StreamMode, Win32cr::Foundation::HRESULT),
-    get_TraceDataProviders : Proc(ITraceDataCollector*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITraceDataCollectorVtable
+    getter query_interface : Proc(ITraceDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITraceDataCollector*, UInt32)
+    getter release : Proc(ITraceDataCollector*, UInt32)
+    getter get_type_info_count : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITraceDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITraceDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITraceDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorSet : Proc(ITraceDataCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DataCollectorSet : Proc(ITraceDataCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorType : Proc(ITraceDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT)
+    getter get_FileName : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileName : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormat : Proc(ITraceDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormat : Proc(ITraceDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormatPattern : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormatPattern : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LatestOutputLocation : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LatestOutputLocation : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogAppend : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogAppend : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogCircular : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogCircular : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogOverwrite : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogOverwrite : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OutputLocation : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Index : Proc(ITraceDataCollector*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Index : Proc(ITraceDataCollector*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Xml : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_xml : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_output_location : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BufferSize : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BufferSize : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_BuffersLost : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BuffersLost : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_BuffersWritten : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BuffersWritten : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_ClockType : Proc(ITraceDataCollector*, Win32cr::System::Performance::ClockType*, Win32cr::Foundation::HRESULT)
+    getter put_ClockType : Proc(ITraceDataCollector*, Win32cr::System::Performance::ClockType, Win32cr::Foundation::HRESULT)
+    getter get_EventsLost : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_EventsLost : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedModes : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ExtendedModes : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_FlushTimer : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FlushTimer : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_FreeBuffers : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FreeBuffers : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Guid : Proc(ITraceDataCollector*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter put_Guid : Proc(ITraceDataCollector*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_IsKernelTrace : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MaximumBuffers : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_MaximumBuffers : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_MinimumBuffers : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_MinimumBuffers : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfBuffers : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_NumberOfBuffers : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_PreallocateFile : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PreallocateFile : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ProcessMode : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ProcessMode : Proc(ITraceDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RealTimeBuffersLost : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_RealTimeBuffersLost : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_SessionId : Proc(ITraceDataCollector*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter put_SessionId : Proc(ITraceDataCollector*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_SessionName : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SessionName : Proc(ITraceDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SessionThreadId : Proc(ITraceDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SessionThreadId : Proc(ITraceDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_StreamMode : Proc(ITraceDataCollector*, Win32cr::System::Performance::StreamMode*, Win32cr::Foundation::HRESULT)
+    getter put_StreamMode : Proc(ITraceDataCollector*, Win32cr::System::Performance::StreamMode, Win32cr::Foundation::HRESULT)
+    getter get_TraceDataProviders : Proc(ITraceDataCollector*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DataCollectorSet, @put_DataCollectorSet, @get_DataCollectorType, @get_FileName, @put_FileName, @get_FileNameFormat, @put_FileNameFormat, @get_FileNameFormatPattern, @put_FileNameFormatPattern, @get_LatestOutputLocation, @put_LatestOutputLocation, @get_LogAppend, @put_LogAppend, @get_LogCircular, @put_LogCircular, @get_LogOverwrite, @put_LogOverwrite, @get_Name, @put_Name, @get_OutputLocation, @get_Index, @put_Index, @get_Xml, @set_xml, @create_output_location, @get_BufferSize, @put_BufferSize, @get_BuffersLost, @put_BuffersLost, @get_BuffersWritten, @put_BuffersWritten, @get_ClockType, @put_ClockType, @get_EventsLost, @put_EventsLost, @get_ExtendedModes, @put_ExtendedModes, @get_FlushTimer, @put_FlushTimer, @get_FreeBuffers, @put_FreeBuffers, @get_Guid, @put_Guid, @get_IsKernelTrace, @get_MaximumBuffers, @put_MaximumBuffers, @get_MinimumBuffers, @put_MinimumBuffers, @get_NumberOfBuffers, @put_NumberOfBuffers, @get_PreallocateFile, @put_PreallocateFile, @get_ProcessMode, @put_ProcessMode, @get_RealTimeBuffersLost, @put_RealTimeBuffersLost, @get_SessionId, @put_SessionId, @get_SessionName, @put_SessionName, @get_SessionThreadId, @put_SessionThreadId, @get_StreamMode, @put_StreamMode, @get_TraceDataProviders)
+    end
+  end
 
   @[Extern]
-  record ITraceDataCollector, lpVtbl : ITraceDataCollectorVtable* do
+  struct ITraceDataCollector
     GUID = LibC::GUID.new(0x383750b_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : ITraceDataCollectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITraceDataCollector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2345,63 +2373,67 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IConfigurationDataCollectorVtable,
-    query_interface : Proc(IConfigurationDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConfigurationDataCollector*, UInt32),
-    release : Proc(IConfigurationDataCollector*, UInt32),
-    get_type_info_count : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IConfigurationDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IConfigurationDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IConfigurationDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorSet : Proc(IConfigurationDataCollector*, Void**, Win32cr::Foundation::HRESULT),
-    put_DataCollectorSet : Proc(IConfigurationDataCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorType : Proc(IConfigurationDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT),
-    get_FileName : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileName : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FileNameFormat : Proc(IConfigurationDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormat : Proc(IConfigurationDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT),
-    get_FileNameFormatPattern : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormatPattern : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LatestOutputLocation : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LatestOutputLocation : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogAppend : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogAppend : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogCircular : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogCircular : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogOverwrite : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogOverwrite : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OutputLocation : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Index : Proc(IConfigurationDataCollector*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Index : Proc(IConfigurationDataCollector*, Int32, Win32cr::Foundation::HRESULT),
-    get_Xml : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_xml : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_output_location : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FileMaxCount : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FileMaxCount : Proc(IConfigurationDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_FileMaxRecursiveDepth : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FileMaxRecursiveDepth : Proc(IConfigurationDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_FileMaxTotalSize : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FileMaxTotalSize : Proc(IConfigurationDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Files : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Files : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_ManagementQueries : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_ManagementQueries : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_QueryNetworkAdapters : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_QueryNetworkAdapters : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RegistryKeys : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_RegistryKeys : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_RegistryMaxRecursiveDepth : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_RegistryMaxRecursiveDepth : Proc(IConfigurationDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_SystemStateFile : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SystemStateFile : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IConfigurationDataCollectorVtable
+    getter query_interface : Proc(IConfigurationDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConfigurationDataCollector*, UInt32)
+    getter release : Proc(IConfigurationDataCollector*, UInt32)
+    getter get_type_info_count : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IConfigurationDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IConfigurationDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IConfigurationDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorSet : Proc(IConfigurationDataCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DataCollectorSet : Proc(IConfigurationDataCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorType : Proc(IConfigurationDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT)
+    getter get_FileName : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileName : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormat : Proc(IConfigurationDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormat : Proc(IConfigurationDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormatPattern : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormatPattern : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LatestOutputLocation : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LatestOutputLocation : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogAppend : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogAppend : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogCircular : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogCircular : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogOverwrite : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogOverwrite : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OutputLocation : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Index : Proc(IConfigurationDataCollector*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Index : Proc(IConfigurationDataCollector*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Xml : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_xml : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_output_location : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FileMaxCount : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FileMaxCount : Proc(IConfigurationDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_FileMaxRecursiveDepth : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FileMaxRecursiveDepth : Proc(IConfigurationDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_FileMaxTotalSize : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FileMaxTotalSize : Proc(IConfigurationDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Files : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Files : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_ManagementQueries : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_ManagementQueries : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_QueryNetworkAdapters : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_QueryNetworkAdapters : Proc(IConfigurationDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RegistryKeys : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_RegistryKeys : Proc(IConfigurationDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_RegistryMaxRecursiveDepth : Proc(IConfigurationDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_RegistryMaxRecursiveDepth : Proc(IConfigurationDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_SystemStateFile : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SystemStateFile : Proc(IConfigurationDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DataCollectorSet, @put_DataCollectorSet, @get_DataCollectorType, @get_FileName, @put_FileName, @get_FileNameFormat, @put_FileNameFormat, @get_FileNameFormatPattern, @put_FileNameFormatPattern, @get_LatestOutputLocation, @put_LatestOutputLocation, @get_LogAppend, @put_LogAppend, @get_LogCircular, @put_LogCircular, @get_LogOverwrite, @put_LogOverwrite, @get_Name, @put_Name, @get_OutputLocation, @get_Index, @put_Index, @get_Xml, @set_xml, @create_output_location, @get_FileMaxCount, @put_FileMaxCount, @get_FileMaxRecursiveDepth, @put_FileMaxRecursiveDepth, @get_FileMaxTotalSize, @put_FileMaxTotalSize, @get_Files, @put_Files, @get_ManagementQueries, @put_ManagementQueries, @get_QueryNetworkAdapters, @put_QueryNetworkAdapters, @get_RegistryKeys, @put_RegistryKeys, @get_RegistryMaxRecursiveDepth, @put_RegistryMaxRecursiveDepth, @get_SystemStateFile, @put_SystemStateFile)
+    end
+  end
 
   @[Extern]
-  record IConfigurationDataCollector, lpVtbl : IConfigurationDataCollectorVtable* do
+  struct IConfigurationDataCollector
     GUID = LibC::GUID.new(0x3837514_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IConfigurationDataCollectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConfigurationDataCollector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2556,61 +2588,65 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IAlertDataCollectorVtable,
-    query_interface : Proc(IAlertDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAlertDataCollector*, UInt32),
-    release : Proc(IAlertDataCollector*, UInt32),
-    get_type_info_count : Proc(IAlertDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAlertDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAlertDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAlertDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorSet : Proc(IAlertDataCollector*, Void**, Win32cr::Foundation::HRESULT),
-    put_DataCollectorSet : Proc(IAlertDataCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorType : Proc(IAlertDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT),
-    get_FileName : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileName : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FileNameFormat : Proc(IAlertDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormat : Proc(IAlertDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT),
-    get_FileNameFormatPattern : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormatPattern : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LatestOutputLocation : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LatestOutputLocation : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogAppend : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogAppend : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogCircular : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogCircular : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogOverwrite : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogOverwrite : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OutputLocation : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Index : Proc(IAlertDataCollector*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Index : Proc(IAlertDataCollector*, Int32, Win32cr::Foundation::HRESULT),
-    get_Xml : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_xml : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_output_location : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AlertThresholds : Proc(IAlertDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_AlertThresholds : Proc(IAlertDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_EventLog : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EventLog : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SampleInterval : Proc(IAlertDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SampleInterval : Proc(IAlertDataCollector*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Task : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Task : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TaskRunAsSelf : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_TaskRunAsSelf : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_TaskArguments : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TaskArguments : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TaskUserTextArguments : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TaskUserTextArguments : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TriggerDataCollectorSet : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TriggerDataCollectorSet : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAlertDataCollectorVtable
+    getter query_interface : Proc(IAlertDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAlertDataCollector*, UInt32)
+    getter release : Proc(IAlertDataCollector*, UInt32)
+    getter get_type_info_count : Proc(IAlertDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAlertDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAlertDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAlertDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorSet : Proc(IAlertDataCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DataCollectorSet : Proc(IAlertDataCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorType : Proc(IAlertDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT)
+    getter get_FileName : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileName : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormat : Proc(IAlertDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormat : Proc(IAlertDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormatPattern : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormatPattern : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LatestOutputLocation : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LatestOutputLocation : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogAppend : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogAppend : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogCircular : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogCircular : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogOverwrite : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogOverwrite : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OutputLocation : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Index : Proc(IAlertDataCollector*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Index : Proc(IAlertDataCollector*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Xml : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_xml : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_output_location : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AlertThresholds : Proc(IAlertDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_AlertThresholds : Proc(IAlertDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_EventLog : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EventLog : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SampleInterval : Proc(IAlertDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SampleInterval : Proc(IAlertDataCollector*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Task : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Task : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TaskRunAsSelf : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_TaskRunAsSelf : Proc(IAlertDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_TaskArguments : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TaskArguments : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TaskUserTextArguments : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TaskUserTextArguments : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TriggerDataCollectorSet : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TriggerDataCollectorSet : Proc(IAlertDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DataCollectorSet, @put_DataCollectorSet, @get_DataCollectorType, @get_FileName, @put_FileName, @get_FileNameFormat, @put_FileNameFormat, @get_FileNameFormatPattern, @put_FileNameFormatPattern, @get_LatestOutputLocation, @put_LatestOutputLocation, @get_LogAppend, @put_LogAppend, @get_LogCircular, @put_LogCircular, @get_LogOverwrite, @put_LogOverwrite, @get_Name, @put_Name, @get_OutputLocation, @get_Index, @put_Index, @get_Xml, @set_xml, @create_output_location, @get_AlertThresholds, @put_AlertThresholds, @get_EventLog, @put_EventLog, @get_SampleInterval, @put_SampleInterval, @get_Task, @put_Task, @get_TaskRunAsSelf, @put_TaskRunAsSelf, @get_TaskArguments, @put_TaskArguments, @get_TaskUserTextArguments, @put_TaskUserTextArguments, @get_TriggerDataCollectorSet, @put_TriggerDataCollectorSet)
+    end
+  end
 
   @[Extern]
-  record IAlertDataCollector, lpVtbl : IAlertDataCollectorVtable* do
+  struct IAlertDataCollector
     GUID = LibC::GUID.new(0x3837516_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IAlertDataCollectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAlertDataCollector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2759,59 +2795,63 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IApiTracingDataCollectorVtable,
-    query_interface : Proc(IApiTracingDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IApiTracingDataCollector*, UInt32),
-    release : Proc(IApiTracingDataCollector*, UInt32),
-    get_type_info_count : Proc(IApiTracingDataCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IApiTracingDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IApiTracingDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IApiTracingDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorSet : Proc(IApiTracingDataCollector*, Void**, Win32cr::Foundation::HRESULT),
-    put_DataCollectorSet : Proc(IApiTracingDataCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_DataCollectorType : Proc(IApiTracingDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT),
-    get_FileName : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileName : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FileNameFormat : Proc(IApiTracingDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormat : Proc(IApiTracingDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT),
-    get_FileNameFormatPattern : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileNameFormatPattern : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LatestOutputLocation : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LatestOutputLocation : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogAppend : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogAppend : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogCircular : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogCircular : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogOverwrite : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogOverwrite : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OutputLocation : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Index : Proc(IApiTracingDataCollector*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Index : Proc(IApiTracingDataCollector*, Int32, Win32cr::Foundation::HRESULT),
-    get_Xml : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_xml : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_output_location : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LogApiNamesOnly : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogApiNamesOnly : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogApisRecursively : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogApisRecursively : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ExePath : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExePath : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogFilePath : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LogFilePath : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IncludeModules : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_IncludeModules : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_IncludeApis : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_IncludeApis : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_ExcludeApis : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_ExcludeApis : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IApiTracingDataCollectorVtable
+    getter query_interface : Proc(IApiTracingDataCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IApiTracingDataCollector*, UInt32)
+    getter release : Proc(IApiTracingDataCollector*, UInt32)
+    getter get_type_info_count : Proc(IApiTracingDataCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IApiTracingDataCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IApiTracingDataCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IApiTracingDataCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorSet : Proc(IApiTracingDataCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DataCollectorSet : Proc(IApiTracingDataCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DataCollectorType : Proc(IApiTracingDataCollector*, Win32cr::System::Performance::DataCollectorType*, Win32cr::Foundation::HRESULT)
+    getter get_FileName : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileName : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormat : Proc(IApiTracingDataCollector*, Win32cr::System::Performance::AutoPathFormat*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormat : Proc(IApiTracingDataCollector*, Win32cr::System::Performance::AutoPathFormat, Win32cr::Foundation::HRESULT)
+    getter get_FileNameFormatPattern : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileNameFormatPattern : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LatestOutputLocation : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LatestOutputLocation : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogAppend : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogAppend : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogCircular : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogCircular : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogOverwrite : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogOverwrite : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OutputLocation : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Index : Proc(IApiTracingDataCollector*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Index : Proc(IApiTracingDataCollector*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Xml : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_xml : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_output_location : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LogApiNamesOnly : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogApiNamesOnly : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogApisRecursively : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogApisRecursively : Proc(IApiTracingDataCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ExePath : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExePath : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogFilePath : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LogFilePath : Proc(IApiTracingDataCollector*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IncludeModules : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_IncludeModules : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_IncludeApis : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_IncludeApis : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_ExcludeApis : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_ExcludeApis : Proc(IApiTracingDataCollector*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DataCollectorSet, @put_DataCollectorSet, @get_DataCollectorType, @get_FileName, @put_FileName, @get_FileNameFormat, @put_FileNameFormat, @get_FileNameFormatPattern, @put_FileNameFormatPattern, @get_LatestOutputLocation, @put_LatestOutputLocation, @get_LogAppend, @put_LogAppend, @get_LogCircular, @put_LogCircular, @get_LogOverwrite, @put_LogOverwrite, @get_Name, @put_Name, @get_OutputLocation, @get_Index, @put_Index, @get_Xml, @set_xml, @create_output_location, @get_LogApiNamesOnly, @put_LogApiNamesOnly, @get_LogApisRecursively, @put_LogApisRecursively, @get_ExePath, @put_ExePath, @get_LogFilePath, @put_LogFilePath, @get_IncludeModules, @put_IncludeModules, @get_IncludeApis, @put_IncludeApis, @get_ExcludeApis, @put_ExcludeApis)
+    end
+  end
 
   @[Extern]
-  record IApiTracingDataCollector, lpVtbl : IApiTracingDataCollectorVtable* do
+  struct IApiTracingDataCollector
     GUID = LibC::GUID.new(0x383751a_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IApiTracingDataCollectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IApiTracingDataCollector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2954,29 +2994,33 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IDataCollectorCollectionVtable,
-    query_interface : Proc(IDataCollectorCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDataCollectorCollection*, UInt32),
-    release : Proc(IDataCollectorCollection*, UInt32),
-    get_type_info_count : Proc(IDataCollectorCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDataCollectorCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDataCollectorCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDataCollectorCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IDataCollectorCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IDataCollectorCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IDataCollectorCollection*, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IDataCollectorCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IDataCollectorCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(IDataCollectorCollection*, Win32cr::Foundation::HRESULT),
-    add_range : Proc(IDataCollectorCollection*, Void*, Win32cr::Foundation::HRESULT),
-    create_data_collector_from_xml : Proc(IDataCollectorCollection*, Win32cr::Foundation::BSTR, Void**, Void**, Win32cr::Foundation::HRESULT),
-    create_data_collector : Proc(IDataCollectorCollection*, Win32cr::System::Performance::DataCollectorType, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDataCollectorCollectionVtable
+    getter query_interface : Proc(IDataCollectorCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDataCollectorCollection*, UInt32)
+    getter release : Proc(IDataCollectorCollection*, UInt32)
+    getter get_type_info_count : Proc(IDataCollectorCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDataCollectorCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDataCollectorCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDataCollectorCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IDataCollectorCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IDataCollectorCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IDataCollectorCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IDataCollectorCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IDataCollectorCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IDataCollectorCollection*, Win32cr::Foundation::HRESULT)
+    getter add_range : Proc(IDataCollectorCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_data_collector_from_xml : Proc(IDataCollectorCollection*, Win32cr::Foundation::BSTR, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter create_data_collector : Proc(IDataCollectorCollection*, Win32cr::System::Performance::DataCollectorType, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @add, @remove, @clear, @add_range, @create_data_collector_from_xml, @create_data_collector)
+    end
+  end
 
   @[Extern]
-  record IDataCollectorCollection, lpVtbl : IDataCollectorCollectionVtable* do
+  struct IDataCollectorCollection
     GUID = LibC::GUID.new(0x3837502_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IDataCollectorCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDataCollectorCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3029,28 +3073,32 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IDataCollectorSetCollectionVtable,
-    query_interface : Proc(IDataCollectorSetCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDataCollectorSetCollection*, UInt32),
-    release : Proc(IDataCollectorSetCollection*, UInt32),
-    get_type_info_count : Proc(IDataCollectorSetCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDataCollectorSetCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDataCollectorSetCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDataCollectorSetCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IDataCollectorSetCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IDataCollectorSetCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IDataCollectorSetCollection*, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IDataCollectorSetCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IDataCollectorSetCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(IDataCollectorSetCollection*, Win32cr::Foundation::HRESULT),
-    add_range : Proc(IDataCollectorSetCollection*, Void*, Win32cr::Foundation::HRESULT),
-    get_data_collector_sets : Proc(IDataCollectorSetCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDataCollectorSetCollectionVtable
+    getter query_interface : Proc(IDataCollectorSetCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDataCollectorSetCollection*, UInt32)
+    getter release : Proc(IDataCollectorSetCollection*, UInt32)
+    getter get_type_info_count : Proc(IDataCollectorSetCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDataCollectorSetCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDataCollectorSetCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDataCollectorSetCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IDataCollectorSetCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IDataCollectorSetCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IDataCollectorSetCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IDataCollectorSetCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IDataCollectorSetCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IDataCollectorSetCollection*, Win32cr::Foundation::HRESULT)
+    getter add_range : Proc(IDataCollectorSetCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_data_collector_sets : Proc(IDataCollectorSetCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @add, @remove, @clear, @add_range, @get_data_collector_sets)
+    end
+  end
 
   @[Extern]
-  record IDataCollectorSetCollection, lpVtbl : IDataCollectorSetCollectionVtable* do
+  struct IDataCollectorSetCollection
     GUID = LibC::GUID.new(0x3837524_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IDataCollectorSetCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDataCollectorSetCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3100,39 +3148,43 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ITraceDataProviderVtable,
-    query_interface : Proc(ITraceDataProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITraceDataProvider*, UInt32),
-    release : Proc(ITraceDataProvider*, UInt32),
-    get_type_info_count : Proc(ITraceDataProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITraceDataProvider*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITraceDataProvider*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITraceDataProvider*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(ITraceDataProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(ITraceDataProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Guid : Proc(ITraceDataProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    put_Guid : Proc(ITraceDataProvider*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_Level : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_KeywordsAny : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_KeywordsAll : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_FilterEnabled : Proc(ITraceDataProvider*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_FilterEnabled : Proc(ITraceDataProvider*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_FilterType : Proc(ITraceDataProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FilterType : Proc(ITraceDataProvider*, UInt32, Win32cr::Foundation::HRESULT),
-    get_FilterData : Proc(ITraceDataProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_FilterData : Proc(ITraceDataProvider*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    query : Proc(ITraceDataProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    resolve : Proc(ITraceDataProvider*, Void*, Win32cr::Foundation::HRESULT),
-    set_security : Proc(ITraceDataProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_security : Proc(ITraceDataProvider*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_registered_processes : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITraceDataProviderVtable
+    getter query_interface : Proc(ITraceDataProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITraceDataProvider*, UInt32)
+    getter release : Proc(ITraceDataProvider*, UInt32)
+    getter get_type_info_count : Proc(ITraceDataProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITraceDataProvider*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITraceDataProvider*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITraceDataProvider*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(ITraceDataProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(ITraceDataProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Guid : Proc(ITraceDataProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter put_Guid : Proc(ITraceDataProvider*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_Level : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KeywordsAny : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KeywordsAll : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_FilterEnabled : Proc(ITraceDataProvider*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_FilterEnabled : Proc(ITraceDataProvider*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_FilterType : Proc(ITraceDataProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FilterType : Proc(ITraceDataProvider*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_FilterData : Proc(ITraceDataProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_FilterData : Proc(ITraceDataProvider*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(ITraceDataProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter resolve : Proc(ITraceDataProvider*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_security : Proc(ITraceDataProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_security : Proc(ITraceDataProvider*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_registered_processes : Proc(ITraceDataProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DisplayName, @put_DisplayName, @get_Guid, @put_Guid, @get_Level, @get_KeywordsAny, @get_KeywordsAll, @get_Properties, @get_FilterEnabled, @put_FilterEnabled, @get_FilterType, @put_FilterType, @get_FilterData, @put_FilterData, @query, @resolve, @set_security, @get_security, @get_registered_processes)
+    end
+  end
 
   @[Extern]
-  record ITraceDataProvider, lpVtbl : ITraceDataProviderVtable* do
+  struct ITraceDataProvider
     GUID = LibC::GUID.new(0x3837512_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : ITraceDataProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITraceDataProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3215,30 +3267,34 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ITraceDataProviderCollectionVtable,
-    query_interface : Proc(ITraceDataProviderCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITraceDataProviderCollection*, UInt32),
-    release : Proc(ITraceDataProviderCollection*, UInt32),
-    get_type_info_count : Proc(ITraceDataProviderCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITraceDataProviderCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITraceDataProviderCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITraceDataProviderCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ITraceDataProviderCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ITraceDataProviderCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ITraceDataProviderCollection*, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(ITraceDataProviderCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(ITraceDataProviderCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(ITraceDataProviderCollection*, Win32cr::Foundation::HRESULT),
-    add_range : Proc(ITraceDataProviderCollection*, Void*, Win32cr::Foundation::HRESULT),
-    create_trace_data_provider : Proc(ITraceDataProviderCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_trace_data_providers : Proc(ITraceDataProviderCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_trace_data_providers_by_process : Proc(ITraceDataProviderCollection*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITraceDataProviderCollectionVtable
+    getter query_interface : Proc(ITraceDataProviderCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITraceDataProviderCollection*, UInt32)
+    getter release : Proc(ITraceDataProviderCollection*, UInt32)
+    getter get_type_info_count : Proc(ITraceDataProviderCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITraceDataProviderCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITraceDataProviderCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITraceDataProviderCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ITraceDataProviderCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ITraceDataProviderCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ITraceDataProviderCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ITraceDataProviderCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ITraceDataProviderCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ITraceDataProviderCollection*, Win32cr::Foundation::HRESULT)
+    getter add_range : Proc(ITraceDataProviderCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_trace_data_provider : Proc(ITraceDataProviderCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_trace_data_providers : Proc(ITraceDataProviderCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_trace_data_providers_by_process : Proc(ITraceDataProviderCollection*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @add, @remove, @clear, @add_range, @create_trace_data_provider, @get_trace_data_providers, @get_trace_data_providers_by_process)
+    end
+  end
 
   @[Extern]
-  record ITraceDataProviderCollection, lpVtbl : ITraceDataProviderCollectionVtable* do
+  struct ITraceDataProviderCollection
     GUID = LibC::GUID.new(0x3837510_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : ITraceDataProviderCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITraceDataProviderCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3294,28 +3350,32 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IScheduleVtable,
-    query_interface : Proc(ISchedule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchedule*, UInt32),
-    release : Proc(ISchedule*, UInt32),
-    get_type_info_count : Proc(ISchedule*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchedule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchedule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchedule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StartDate : Proc(ISchedule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_StartDate : Proc(ISchedule*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_EndDate : Proc(ISchedule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_EndDate : Proc(ISchedule*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_StartTime : Proc(ISchedule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_StartTime : Proc(ISchedule*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Days : Proc(ISchedule*, Win32cr::System::Performance::WeekDays*, Win32cr::Foundation::HRESULT),
-    put_Days : Proc(ISchedule*, Win32cr::System::Performance::WeekDays, Win32cr::Foundation::HRESULT)
-
+  struct IScheduleVtable
+    getter query_interface : Proc(ISchedule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchedule*, UInt32)
+    getter release : Proc(ISchedule*, UInt32)
+    getter get_type_info_count : Proc(ISchedule*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchedule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchedule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchedule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StartDate : Proc(ISchedule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_StartDate : Proc(ISchedule*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_EndDate : Proc(ISchedule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_EndDate : Proc(ISchedule*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_StartTime : Proc(ISchedule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_StartTime : Proc(ISchedule*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Days : Proc(ISchedule*, Win32cr::System::Performance::WeekDays*, Win32cr::Foundation::HRESULT)
+    getter put_Days : Proc(ISchedule*, Win32cr::System::Performance::WeekDays, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StartDate, @put_StartDate, @get_EndDate, @put_EndDate, @get_StartTime, @put_StartTime, @get_Days, @put_Days)
+    end
+  end
 
   @[Extern]
-  record ISchedule, lpVtbl : IScheduleVtable* do
+  struct ISchedule
     GUID = LibC::GUID.new(0x383753a_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IScheduleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchedule*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3365,28 +3425,32 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IScheduleCollectionVtable,
-    query_interface : Proc(IScheduleCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScheduleCollection*, UInt32),
-    release : Proc(IScheduleCollection*, UInt32),
-    get_type_info_count : Proc(IScheduleCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IScheduleCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IScheduleCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IScheduleCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IScheduleCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IScheduleCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IScheduleCollection*, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IScheduleCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IScheduleCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(IScheduleCollection*, Win32cr::Foundation::HRESULT),
-    add_range : Proc(IScheduleCollection*, Void*, Win32cr::Foundation::HRESULT),
-    create_schedule : Proc(IScheduleCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IScheduleCollectionVtable
+    getter query_interface : Proc(IScheduleCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScheduleCollection*, UInt32)
+    getter release : Proc(IScheduleCollection*, UInt32)
+    getter get_type_info_count : Proc(IScheduleCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IScheduleCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IScheduleCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IScheduleCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IScheduleCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IScheduleCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IScheduleCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IScheduleCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IScheduleCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IScheduleCollection*, Win32cr::Foundation::HRESULT)
+    getter add_range : Proc(IScheduleCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_schedule : Proc(IScheduleCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @add, @remove, @clear, @add_range, @create_schedule)
+    end
+  end
 
   @[Extern]
-  record IScheduleCollection, lpVtbl : IScheduleCollectionVtable* do
+  struct IScheduleCollection
     GUID = LibC::GUID.new(0x383753d_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IScheduleCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScheduleCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3436,30 +3500,34 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IValueMapItemVtable,
-    query_interface : Proc(IValueMapItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IValueMapItem*, UInt32),
-    release : Proc(IValueMapItem*, UInt32),
-    get_type_info_count : Proc(IValueMapItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IValueMapItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IValueMapItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IValueMapItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IValueMapItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IValueMapItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IValueMapItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IValueMapItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Key : Proc(IValueMapItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Key : Proc(IValueMapItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IValueMapItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(IValueMapItem*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ValueMapType : Proc(IValueMapItem*, Win32cr::System::Performance::ValueMapType*, Win32cr::Foundation::HRESULT),
-    put_ValueMapType : Proc(IValueMapItem*, Win32cr::System::Performance::ValueMapType, Win32cr::Foundation::HRESULT)
-
+  struct IValueMapItemVtable
+    getter query_interface : Proc(IValueMapItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IValueMapItem*, UInt32)
+    getter release : Proc(IValueMapItem*, UInt32)
+    getter get_type_info_count : Proc(IValueMapItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IValueMapItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IValueMapItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IValueMapItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IValueMapItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IValueMapItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IValueMapItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IValueMapItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Key : Proc(IValueMapItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Key : Proc(IValueMapItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IValueMapItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(IValueMapItem*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ValueMapType : Proc(IValueMapItem*, Win32cr::System::Performance::ValueMapType*, Win32cr::Foundation::HRESULT)
+    getter put_ValueMapType : Proc(IValueMapItem*, Win32cr::System::Performance::ValueMapType, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Description, @put_Description, @get_Enabled, @put_Enabled, @get_Key, @put_Key, @get_Value, @put_Value, @get_ValueMapType, @put_ValueMapType)
+    end
+  end
 
   @[Extern]
-  record IValueMapItem, lpVtbl : IValueMapItemVtable* do
+  struct IValueMapItem
     GUID = LibC::GUID.new(0x3837533_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IValueMapItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IValueMapItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3515,34 +3583,38 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record IValueMapVtable,
-    query_interface : Proc(IValueMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IValueMap*, UInt32),
-    release : Proc(IValueMap*, UInt32),
-    get_type_info_count : Proc(IValueMap*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IValueMap*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IValueMap*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IValueMap*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IValueMap*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IValueMap*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IValueMap*, Void**, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IValueMap*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IValueMap*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IValueMap*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(IValueMap*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ValueMapType : Proc(IValueMap*, Win32cr::System::Performance::ValueMapType*, Win32cr::Foundation::HRESULT),
-    put_ValueMapType : Proc(IValueMap*, Win32cr::System::Performance::ValueMapType, Win32cr::Foundation::HRESULT),
-    add : Proc(IValueMap*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    remove : Proc(IValueMap*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(IValueMap*, Win32cr::Foundation::HRESULT),
-    add_range : Proc(IValueMap*, Void*, Win32cr::Foundation::HRESULT),
-    create_value_map_item : Proc(IValueMap*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IValueMapVtable
+    getter query_interface : Proc(IValueMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IValueMap*, UInt32)
+    getter release : Proc(IValueMap*, UInt32)
+    getter get_type_info_count : Proc(IValueMap*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IValueMap*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IValueMap*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IValueMap*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IValueMap*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IValueMap*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IValueMap*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IValueMap*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IValueMap*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IValueMap*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(IValueMap*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ValueMapType : Proc(IValueMap*, Win32cr::System::Performance::ValueMapType*, Win32cr::Foundation::HRESULT)
+    getter put_ValueMapType : Proc(IValueMap*, Win32cr::System::Performance::ValueMapType, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IValueMap*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IValueMap*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IValueMap*, Win32cr::Foundation::HRESULT)
+    getter add_range : Proc(IValueMap*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_value_map_item : Proc(IValueMap*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @get_Description, @put_Description, @get_Value, @put_Value, @get_ValueMapType, @put_ValueMapType, @add, @remove, @clear, @add_range, @create_value_map_item)
+    end
+  end
 
   @[Extern]
-  record IValueMap, lpVtbl : IValueMapVtable* do
+  struct IValueMap
     GUID = LibC::GUID.new(0x3837534_u32, 0x98b_u16, 0x11d8_u16, StaticArray[0x94_u8, 0x14_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : IValueMapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IValueMap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3610,28 +3682,32 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ICounterItemVtable,
-    query_interface : Proc(ICounterItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICounterItem*, UInt32),
-    release : Proc(ICounterItem*, UInt32),
-    get_Value : Proc(ICounterItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_Color : Proc(ICounterItem*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Color : Proc(ICounterItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Width : Proc(ICounterItem*, Int32, Win32cr::Foundation::HRESULT),
-    get_Width : Proc(ICounterItem*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LineStyle : Proc(ICounterItem*, Int32, Win32cr::Foundation::HRESULT),
-    get_LineStyle : Proc(ICounterItem*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScaleFactor : Proc(ICounterItem*, Int32, Win32cr::Foundation::HRESULT),
-    get_ScaleFactor : Proc(ICounterItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(ICounterItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ICounterItem*, Float64*, Int32*, Win32cr::Foundation::HRESULT),
-    get_statistics : Proc(ICounterItem*, Float64*, Float64*, Float64*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ICounterItemVtable
+    getter query_interface : Proc(ICounterItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICounterItem*, UInt32)
+    getter release : Proc(ICounterItem*, UInt32)
+    getter get_Value : Proc(ICounterItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_Color : Proc(ICounterItem*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Color : Proc(ICounterItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Width : Proc(ICounterItem*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Width : Proc(ICounterItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LineStyle : Proc(ICounterItem*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LineStyle : Proc(ICounterItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScaleFactor : Proc(ICounterItem*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ScaleFactor : Proc(ICounterItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(ICounterItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ICounterItem*, Float64*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_statistics : Proc(ICounterItem*, Float64*, Float64*, Float64*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Value, @put_Color, @get_Color, @put_Width, @get_Width, @put_LineStyle, @get_LineStyle, @put_ScaleFactor, @get_ScaleFactor, @get_Path, @get_value, @get_statistics)
+    end
+  end
 
   @[Extern]
-  record ICounterItem, lpVtbl : ICounterItemVtable* do
+  struct ICounterItem
     GUID = LibC::GUID.new(0x771a9520_u32, 0xee28_u16, 0x11ce_u16, StaticArray[0x94_u8, 0x1e_u8, 0x0_u8, 0x80_u8, 0x29_u8, 0x0_u8, 0x43_u8, 0x47_u8])
+    getter lpVtbl : ICounterItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICounterItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3681,33 +3757,37 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ICounterItem2Vtable,
-    query_interface : Proc(ICounterItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICounterItem2*, UInt32),
-    release : Proc(ICounterItem2*, UInt32),
-    get_Value : Proc(ICounterItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_Color : Proc(ICounterItem2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Color : Proc(ICounterItem2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Width : Proc(ICounterItem2*, Int32, Win32cr::Foundation::HRESULT),
-    get_Width : Proc(ICounterItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LineStyle : Proc(ICounterItem2*, Int32, Win32cr::Foundation::HRESULT),
-    get_LineStyle : Proc(ICounterItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScaleFactor : Proc(ICounterItem2*, Int32, Win32cr::Foundation::HRESULT),
-    get_ScaleFactor : Proc(ICounterItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(ICounterItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ICounterItem2*, Float64*, Int32*, Win32cr::Foundation::HRESULT),
-    get_statistics : Proc(ICounterItem2*, Float64*, Float64*, Float64*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Selected : Proc(ICounterItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Selected : Proc(ICounterItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Visible : Proc(ICounterItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Visible : Proc(ICounterItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_data_at : Proc(ICounterItem2*, Int32, Win32cr::System::Performance::SysmonDataType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ICounterItem2Vtable
+    getter query_interface : Proc(ICounterItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICounterItem2*, UInt32)
+    getter release : Proc(ICounterItem2*, UInt32)
+    getter get_Value : Proc(ICounterItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_Color : Proc(ICounterItem2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Color : Proc(ICounterItem2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Width : Proc(ICounterItem2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Width : Proc(ICounterItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LineStyle : Proc(ICounterItem2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LineStyle : Proc(ICounterItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScaleFactor : Proc(ICounterItem2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ScaleFactor : Proc(ICounterItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(ICounterItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ICounterItem2*, Float64*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_statistics : Proc(ICounterItem2*, Float64*, Float64*, Float64*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Selected : Proc(ICounterItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Selected : Proc(ICounterItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Visible : Proc(ICounterItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Visible : Proc(ICounterItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_data_at : Proc(ICounterItem2*, Int32, Win32cr::System::Performance::SysmonDataType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Value, @put_Color, @get_Color, @put_Width, @get_Width, @put_LineStyle, @get_LineStyle, @put_ScaleFactor, @get_ScaleFactor, @get_Path, @get_value, @get_statistics, @put_Selected, @get_Selected, @put_Visible, @get_Visible, @get_data_at)
+    end
+  end
 
   @[Extern]
-  record ICounterItem2, lpVtbl : ICounterItem2Vtable* do
+  struct ICounterItem2
     GUID = LibC::GUID.new(0xeefcd4e1_u32, 0xea1c_u16, 0x4435_u16, StaticArray[0xb7_u8, 0xf4_u8, 0xe3_u8, 0x41_u8, 0xba_u8, 0x3_u8, 0xb4_u8, 0xf9_u8])
+    getter lpVtbl : ICounterItem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICounterItem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3772,33 +3852,37 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ICounterItemUnion_Vtable,
-    query_interface : Proc(ICounterItemUnion_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICounterItemUnion_*, UInt32),
-    release : Proc(ICounterItemUnion_*, UInt32),
-    get_Value : Proc(ICounterItemUnion_*, Float64*, Win32cr::Foundation::HRESULT),
-    put_Color : Proc(ICounterItemUnion_*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Color : Proc(ICounterItemUnion_*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Width : Proc(ICounterItemUnion_*, Int32, Win32cr::Foundation::HRESULT),
-    get_Width : Proc(ICounterItemUnion_*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LineStyle : Proc(ICounterItemUnion_*, Int32, Win32cr::Foundation::HRESULT),
-    get_LineStyle : Proc(ICounterItemUnion_*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScaleFactor : Proc(ICounterItemUnion_*, Int32, Win32cr::Foundation::HRESULT),
-    get_ScaleFactor : Proc(ICounterItemUnion_*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(ICounterItemUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ICounterItemUnion_*, Float64*, Int32*, Win32cr::Foundation::HRESULT),
-    get_statistics : Proc(ICounterItemUnion_*, Float64*, Float64*, Float64*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Selected : Proc(ICounterItemUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Selected : Proc(ICounterItemUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Visible : Proc(ICounterItemUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Visible : Proc(ICounterItemUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_data_at : Proc(ICounterItemUnion_*, Int32, Win32cr::System::Performance::SysmonDataType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ICounterItemUnion_Vtable
+    getter query_interface : Proc(ICounterItemUnion_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICounterItemUnion_*, UInt32)
+    getter release : Proc(ICounterItemUnion_*, UInt32)
+    getter get_Value : Proc(ICounterItemUnion_*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_Color : Proc(ICounterItemUnion_*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Color : Proc(ICounterItemUnion_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Width : Proc(ICounterItemUnion_*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Width : Proc(ICounterItemUnion_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LineStyle : Proc(ICounterItemUnion_*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LineStyle : Proc(ICounterItemUnion_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScaleFactor : Proc(ICounterItemUnion_*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ScaleFactor : Proc(ICounterItemUnion_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(ICounterItemUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ICounterItemUnion_*, Float64*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_statistics : Proc(ICounterItemUnion_*, Float64*, Float64*, Float64*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Selected : Proc(ICounterItemUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Selected : Proc(ICounterItemUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Visible : Proc(ICounterItemUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Visible : Proc(ICounterItemUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_data_at : Proc(ICounterItemUnion_*, Int32, Win32cr::System::Performance::SysmonDataType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Value, @put_Color, @get_Color, @put_Width, @get_Width, @put_LineStyle, @get_LineStyle, @put_ScaleFactor, @get_ScaleFactor, @get_Path, @get_value, @get_statistics, @put_Selected, @get_Selected, @put_Visible, @get_Visible, @get_data_at)
+    end
+  end
 
   @[Extern]
-  record ICounterItemUnion_, lpVtbl : ICounterItemUnion_Vtable* do
+  struct ICounterItemUnion_
     GUID = LibC::GUID.new(0xde1a6b74_u32, 0x9182_u16, 0x4c41_u16, StaticArray[0x8e_u8, 0x2c_u8, 0x24_u8, 0xc2_u8, 0xcd_u8, 0x30_u8, 0xee_u8, 0x83_u8])
+    getter lpVtbl : ICounterItemUnion_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICounterItemUnion_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3863,20 +3947,24 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record DICounterItemVtable,
-    query_interface : Proc(DICounterItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DICounterItem*, UInt32),
-    release : Proc(DICounterItem*, UInt32),
-    get_type_info_count : Proc(DICounterItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DICounterItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DICounterItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DICounterItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct DICounterItemVtable
+    getter query_interface : Proc(DICounterItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DICounterItem*, UInt32)
+    getter release : Proc(DICounterItem*, UInt32)
+    getter get_type_info_count : Proc(DICounterItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DICounterItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DICounterItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DICounterItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record DICounterItem, lpVtbl : DICounterItemVtable* do
+  struct DICounterItem
     GUID = LibC::GUID.new(0xc08c4ff2_u32, 0xe2e_u16, 0x11cf_u16, StaticArray[0x94_u8, 0x2c_u8, 0x0_u8, 0x80_u8, 0x29_u8, 0x0_u8, 0x43_u8, 0x47_u8])
+    getter lpVtbl : DICounterItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DICounterItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3902,25 +3990,29 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ICountersVtable,
-    query_interface : Proc(ICounters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICounters*, UInt32),
-    release : Proc(ICounters*, UInt32),
-    get_type_info_count : Proc(ICounters*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICounters*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICounters*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICounters*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ICounters*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ICounters*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ICounters*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(ICounters*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ICounters*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ICountersVtable
+    getter query_interface : Proc(ICounters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICounters*, UInt32)
+    getter release : Proc(ICounters*, UInt32)
+    getter get_type_info_count : Proc(ICounters*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICounters*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICounters*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICounters*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ICounters*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ICounters*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ICounters*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ICounters*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ICounters*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Item, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record ICounters, lpVtbl : ICountersVtable* do
+  struct ICounters
     GUID = LibC::GUID.new(0x79167962_u32, 0x28fc_u16, 0x11cf_u16, StaticArray[0x94_u8, 0x2f_u8, 0x0_u8, 0x80_u8, 0x29_u8, 0x0_u8, 0x43_u8, 0x47_u8])
+    getter lpVtbl : ICountersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICounters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3961,17 +4053,21 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ILogFileItemVtable,
-    query_interface : Proc(ILogFileItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILogFileItem*, UInt32),
-    release : Proc(ILogFileItem*, UInt32),
-    get_Path : Proc(ILogFileItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ILogFileItemVtable
+    getter query_interface : Proc(ILogFileItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILogFileItem*, UInt32)
+    getter release : Proc(ILogFileItem*, UInt32)
+    getter get_Path : Proc(ILogFileItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Path)
+    end
+  end
 
   @[Extern]
-  record ILogFileItem, lpVtbl : ILogFileItemVtable* do
+  struct ILogFileItem
     GUID = LibC::GUID.new(0xd6b518dd_u32, 0x5c7_u16, 0x418a_u16, StaticArray[0x89_u8, 0xe6_u8, 0x4f_u8, 0x9c_u8, 0xe8_u8, 0xc6_u8, 0x84_u8, 0x1e_u8])
+    getter lpVtbl : ILogFileItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILogFileItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3988,20 +4084,24 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record DILogFileItemVtable,
-    query_interface : Proc(DILogFileItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DILogFileItem*, UInt32),
-    release : Proc(DILogFileItem*, UInt32),
-    get_type_info_count : Proc(DILogFileItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DILogFileItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DILogFileItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DILogFileItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct DILogFileItemVtable
+    getter query_interface : Proc(DILogFileItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DILogFileItem*, UInt32)
+    getter release : Proc(DILogFileItem*, UInt32)
+    getter get_type_info_count : Proc(DILogFileItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DILogFileItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DILogFileItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DILogFileItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record DILogFileItem, lpVtbl : DILogFileItemVtable* do
+  struct DILogFileItem
     GUID = LibC::GUID.new(0x8d093ffc_u32, 0xf777_u16, 0x4917_u16, StaticArray[0x82_u8, 0xd1_u8, 0x83_u8, 0x3f_u8, 0xbc_u8, 0x54_u8, 0xc5_u8, 0x8f_u8])
+    getter lpVtbl : DILogFileItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DILogFileItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4027,25 +4127,29 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ILogFilesVtable,
-    query_interface : Proc(ILogFiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILogFiles*, UInt32),
-    release : Proc(ILogFiles*, UInt32),
-    get_type_info_count : Proc(ILogFiles*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ILogFiles*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ILogFiles*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ILogFiles*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ILogFiles*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ILogFiles*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ILogFiles*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(ILogFiles*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ILogFiles*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ILogFilesVtable
+    getter query_interface : Proc(ILogFiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILogFiles*, UInt32)
+    getter release : Proc(ILogFiles*, UInt32)
+    getter get_type_info_count : Proc(ILogFiles*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ILogFiles*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ILogFiles*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ILogFiles*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ILogFiles*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ILogFiles*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ILogFiles*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ILogFiles*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ILogFiles*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Item, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record ILogFiles, lpVtbl : ILogFilesVtable* do
+  struct ILogFiles
     GUID = LibC::GUID.new(0x6a2a97e6_u32, 0x6851_u16, 0x41ea_u16, StaticArray[0x87_u8, 0xad_u8, 0x2a_u8, 0x82_u8, 0x25_u8, 0x33_u8, 0x58_u8, 0x65_u8])
+    getter lpVtbl : ILogFilesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILogFiles*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4086,92 +4190,96 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ISystemMonitorVtable,
-    query_interface : Proc(ISystemMonitor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISystemMonitor*, UInt32),
-    release : Proc(ISystemMonitor*, UInt32),
-    get_Appearance : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Appearance : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT),
-    get_BackColor : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BackColor : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT),
-    get_BorderStyle : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BorderStyle : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT),
-    get_ForeColor : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ForeColor : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Font : Proc(ISystemMonitor*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Font : Proc(ISystemMonitor*, Void*, Win32cr::Foundation::HRESULT),
-    get_Counters : Proc(ISystemMonitor*, Void**, Win32cr::Foundation::HRESULT),
-    put_ShowVerticalGrid : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowVerticalGrid : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowHorizontalGrid : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowHorizontalGrid : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowLegend : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowLegend : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowScaleLabels : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowScaleLabels : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowValueBar : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowValueBar : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MaximumScale : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaximumScale : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MinimumScale : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT),
-    get_MinimumScale : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT),
-    put_UpdateInterval : Proc(ISystemMonitor*, Float32, Win32cr::Foundation::HRESULT),
-    get_UpdateInterval : Proc(ISystemMonitor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_DisplayType : Proc(ISystemMonitor*, Win32cr::System::Performance::DisplayTypeConstants, Win32cr::Foundation::HRESULT),
-    get_DisplayType : Proc(ISystemMonitor*, Win32cr::System::Performance::DisplayTypeConstants*, Win32cr::Foundation::HRESULT),
-    put_ManualUpdate : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ManualUpdate : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_GraphTitle : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_GraphTitle : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_YAxisLabel : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_YAxisLabel : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    collect_sample : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT),
-    update_graph : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT),
-    browse_counters : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT),
-    display_properties : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT),
-    counter : Proc(ISystemMonitor*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    add_counter : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_counter : Proc(ISystemMonitor*, Void*, Win32cr::Foundation::HRESULT),
-    get_BackColorCtl : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BackColorCtl : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT),
-    put_LogFileName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogFileName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LogViewStart : Proc(ISystemMonitor*, Float64, Win32cr::Foundation::HRESULT),
-    get_LogViewStart : Proc(ISystemMonitor*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LogViewStop : Proc(ISystemMonitor*, Float64, Win32cr::Foundation::HRESULT),
-    get_LogViewStop : Proc(ISystemMonitor*, Float64*, Win32cr::Foundation::HRESULT),
-    get_GridColor : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_GridColor : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TimeBarColor : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_TimeBarColor : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Highlight : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Highlight : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowToolbar : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowToolbar : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    paste : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT),
-    copy : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT),
-    put_ReadOnly : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ReportValueType : Proc(ISystemMonitor*, Win32cr::System::Performance::ReportValueTypeConstants, Win32cr::Foundation::HRESULT),
-    get_ReportValueType : Proc(ISystemMonitor*, Win32cr::System::Performance::ReportValueTypeConstants*, Win32cr::Foundation::HRESULT),
-    put_MonitorDuplicateInstances : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MonitorDuplicateInstances : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisplayFilter : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT),
-    get_DisplayFilter : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LogFiles : Proc(ISystemMonitor*, Void**, Win32cr::Foundation::HRESULT),
-    put_DataSourceType : Proc(ISystemMonitor*, Win32cr::System::Performance::DataSourceTypeConstants, Win32cr::Foundation::HRESULT),
-    get_DataSourceType : Proc(ISystemMonitor*, Win32cr::System::Performance::DataSourceTypeConstants*, Win32cr::Foundation::HRESULT),
-    put_SqlDsnName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SqlDsnName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SqlLogSetName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SqlLogSetName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISystemMonitorVtable
+    getter query_interface : Proc(ISystemMonitor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISystemMonitor*, UInt32)
+    getter release : Proc(ISystemMonitor*, UInt32)
+    getter get_Appearance : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Appearance : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BackColor : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BackColor : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_BorderStyle : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BorderStyle : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ForeColor : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ForeColor : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Font : Proc(ISystemMonitor*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Font : Proc(ISystemMonitor*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Counters : Proc(ISystemMonitor*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_ShowVerticalGrid : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowVerticalGrid : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowHorizontalGrid : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowHorizontalGrid : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowLegend : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowLegend : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowScaleLabels : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowScaleLabels : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowValueBar : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowValueBar : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MaximumScale : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaximumScale : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MinimumScale : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MinimumScale : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_UpdateInterval : Proc(ISystemMonitor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_UpdateInterval : Proc(ISystemMonitor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayType : Proc(ISystemMonitor*, Win32cr::System::Performance::DisplayTypeConstants, Win32cr::Foundation::HRESULT)
+    getter get_DisplayType : Proc(ISystemMonitor*, Win32cr::System::Performance::DisplayTypeConstants*, Win32cr::Foundation::HRESULT)
+    getter put_ManualUpdate : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ManualUpdate : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GraphTitle : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_GraphTitle : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_YAxisLabel : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_YAxisLabel : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter collect_sample : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT)
+    getter update_graph : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT)
+    getter browse_counters : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT)
+    getter display_properties : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT)
+    getter counter : Proc(ISystemMonitor*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter add_counter : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_counter : Proc(ISystemMonitor*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BackColorCtl : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BackColorCtl : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT)
+    getter put_LogFileName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogFileName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LogViewStart : Proc(ISystemMonitor*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LogViewStart : Proc(ISystemMonitor*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LogViewStop : Proc(ISystemMonitor*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LogViewStop : Proc(ISystemMonitor*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_GridColor : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_GridColor : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TimeBarColor : Proc(ISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_TimeBarColor : Proc(ISystemMonitor*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Highlight : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Highlight : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowToolbar : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowToolbar : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter paste : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ISystemMonitor*, Win32cr::Foundation::HRESULT)
+    getter put_ReadOnly : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ReportValueType : Proc(ISystemMonitor*, Win32cr::System::Performance::ReportValueTypeConstants, Win32cr::Foundation::HRESULT)
+    getter get_ReportValueType : Proc(ISystemMonitor*, Win32cr::System::Performance::ReportValueTypeConstants*, Win32cr::Foundation::HRESULT)
+    getter put_MonitorDuplicateInstances : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MonitorDuplicateInstances : Proc(ISystemMonitor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayFilter : Proc(ISystemMonitor*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DisplayFilter : Proc(ISystemMonitor*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LogFiles : Proc(ISystemMonitor*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DataSourceType : Proc(ISystemMonitor*, Win32cr::System::Performance::DataSourceTypeConstants, Win32cr::Foundation::HRESULT)
+    getter get_DataSourceType : Proc(ISystemMonitor*, Win32cr::System::Performance::DataSourceTypeConstants*, Win32cr::Foundation::HRESULT)
+    getter put_SqlDsnName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SqlDsnName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SqlLogSetName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SqlLogSetName : Proc(ISystemMonitor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Appearance, @put_Appearance, @get_BackColor, @put_BackColor, @get_BorderStyle, @put_BorderStyle, @get_ForeColor, @put_ForeColor, @get_Font, @putref_Font, @get_Counters, @put_ShowVerticalGrid, @get_ShowVerticalGrid, @put_ShowHorizontalGrid, @get_ShowHorizontalGrid, @put_ShowLegend, @get_ShowLegend, @put_ShowScaleLabels, @get_ShowScaleLabels, @put_ShowValueBar, @get_ShowValueBar, @put_MaximumScale, @get_MaximumScale, @put_MinimumScale, @get_MinimumScale, @put_UpdateInterval, @get_UpdateInterval, @put_DisplayType, @get_DisplayType, @put_ManualUpdate, @get_ManualUpdate, @put_GraphTitle, @get_GraphTitle, @put_YAxisLabel, @get_YAxisLabel, @collect_sample, @update_graph, @browse_counters, @display_properties, @counter, @add_counter, @delete_counter, @get_BackColorCtl, @put_BackColorCtl, @put_LogFileName, @get_LogFileName, @put_LogViewStart, @get_LogViewStart, @put_LogViewStop, @get_LogViewStop, @get_GridColor, @put_GridColor, @get_TimeBarColor, @put_TimeBarColor, @get_Highlight, @put_Highlight, @get_ShowToolbar, @put_ShowToolbar, @paste, @copy, @reset, @put_ReadOnly, @get_ReadOnly, @put_ReportValueType, @get_ReportValueType, @put_MonitorDuplicateInstances, @get_MonitorDuplicateInstances, @put_DisplayFilter, @get_DisplayFilter, @get_LogFiles, @put_DataSourceType, @get_DataSourceType, @put_SqlDsnName, @get_SqlDsnName, @put_SqlLogSetName, @get_SqlLogSetName)
+    end
+  end
 
   @[Extern]
-  record ISystemMonitor, lpVtbl : ISystemMonitorVtable* do
+  struct ISystemMonitor
     GUID = LibC::GUID.new(0x194eb241_u32, 0xc32c_u16, 0x11cf_u16, StaticArray[0x93_u8, 0x98_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa3_u8, 0xdd_u8, 0xea_u8])
+    getter lpVtbl : ISystemMonitorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISystemMonitor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4413,112 +4521,116 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ISystemMonitor2Vtable,
-    query_interface : Proc(ISystemMonitor2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISystemMonitor2*, UInt32),
-    release : Proc(ISystemMonitor2*, UInt32),
-    get_Appearance : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Appearance : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT),
-    get_BackColor : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BackColor : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_BorderStyle : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BorderStyle : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT),
-    get_ForeColor : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ForeColor : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Font : Proc(ISystemMonitor2*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Font : Proc(ISystemMonitor2*, Void*, Win32cr::Foundation::HRESULT),
-    get_Counters : Proc(ISystemMonitor2*, Void**, Win32cr::Foundation::HRESULT),
-    put_ShowVerticalGrid : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowVerticalGrid : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowHorizontalGrid : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowHorizontalGrid : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowLegend : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowLegend : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowScaleLabels : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowScaleLabels : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowValueBar : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowValueBar : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MaximumScale : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaximumScale : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MinimumScale : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT),
-    get_MinimumScale : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_UpdateInterval : Proc(ISystemMonitor2*, Float32, Win32cr::Foundation::HRESULT),
-    get_UpdateInterval : Proc(ISystemMonitor2*, Float32*, Win32cr::Foundation::HRESULT),
-    put_DisplayType : Proc(ISystemMonitor2*, Win32cr::System::Performance::DisplayTypeConstants, Win32cr::Foundation::HRESULT),
-    get_DisplayType : Proc(ISystemMonitor2*, Win32cr::System::Performance::DisplayTypeConstants*, Win32cr::Foundation::HRESULT),
-    put_ManualUpdate : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ManualUpdate : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_GraphTitle : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_GraphTitle : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_YAxisLabel : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_YAxisLabel : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    collect_sample : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT),
-    update_graph : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT),
-    browse_counters : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT),
-    display_properties : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT),
-    counter : Proc(ISystemMonitor2*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    add_counter : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_counter : Proc(ISystemMonitor2*, Void*, Win32cr::Foundation::HRESULT),
-    get_BackColorCtl : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BackColorCtl : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT),
-    put_LogFileName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogFileName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LogViewStart : Proc(ISystemMonitor2*, Float64, Win32cr::Foundation::HRESULT),
-    get_LogViewStart : Proc(ISystemMonitor2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LogViewStop : Proc(ISystemMonitor2*, Float64, Win32cr::Foundation::HRESULT),
-    get_LogViewStop : Proc(ISystemMonitor2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_GridColor : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_GridColor : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TimeBarColor : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_TimeBarColor : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Highlight : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Highlight : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowToolbar : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowToolbar : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    paste : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT),
-    copy : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT),
-    put_ReadOnly : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ReportValueType : Proc(ISystemMonitor2*, Win32cr::System::Performance::ReportValueTypeConstants, Win32cr::Foundation::HRESULT),
-    get_ReportValueType : Proc(ISystemMonitor2*, Win32cr::System::Performance::ReportValueTypeConstants*, Win32cr::Foundation::HRESULT),
-    put_MonitorDuplicateInstances : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MonitorDuplicateInstances : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisplayFilter : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT),
-    get_DisplayFilter : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LogFiles : Proc(ISystemMonitor2*, Void**, Win32cr::Foundation::HRESULT),
-    put_DataSourceType : Proc(ISystemMonitor2*, Win32cr::System::Performance::DataSourceTypeConstants, Win32cr::Foundation::HRESULT),
-    get_DataSourceType : Proc(ISystemMonitor2*, Win32cr::System::Performance::DataSourceTypeConstants*, Win32cr::Foundation::HRESULT),
-    put_SqlDsnName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SqlDsnName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SqlLogSetName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SqlLogSetName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EnableDigitGrouping : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EnableDigitGrouping : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EnableToolTips : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EnableToolTips : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowTimeAxisLabels : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowTimeAxisLabels : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ChartScroll : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ChartScroll : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DataPointCount : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT),
-    get_DataPointCount : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT),
-    scale_to_fit : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    save_as : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::System::Performance::SysmonFileType, Win32cr::Foundation::HRESULT),
-    relog : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::System::Performance::SysmonFileType, Int32, Win32cr::Foundation::HRESULT),
-    clear_data : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT),
-    get_LogSourceStartTime : Proc(ISystemMonitor2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_LogSourceStopTime : Proc(ISystemMonitor2*, Float64*, Win32cr::Foundation::HRESULT),
-    set_log_view_range : Proc(ISystemMonitor2*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    get_log_view_range : Proc(ISystemMonitor2*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    batching_lock : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Performance::SysmonBatchReason, Win32cr::Foundation::HRESULT),
-    load_settings : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISystemMonitor2Vtable
+    getter query_interface : Proc(ISystemMonitor2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISystemMonitor2*, UInt32)
+    getter release : Proc(ISystemMonitor2*, UInt32)
+    getter get_Appearance : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Appearance : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BackColor : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BackColor : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_BorderStyle : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BorderStyle : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ForeColor : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ForeColor : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Font : Proc(ISystemMonitor2*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Font : Proc(ISystemMonitor2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Counters : Proc(ISystemMonitor2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_ShowVerticalGrid : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowVerticalGrid : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowHorizontalGrid : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowHorizontalGrid : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowLegend : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowLegend : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowScaleLabels : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowScaleLabels : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowValueBar : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowValueBar : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MaximumScale : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaximumScale : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MinimumScale : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MinimumScale : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_UpdateInterval : Proc(ISystemMonitor2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_UpdateInterval : Proc(ISystemMonitor2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayType : Proc(ISystemMonitor2*, Win32cr::System::Performance::DisplayTypeConstants, Win32cr::Foundation::HRESULT)
+    getter get_DisplayType : Proc(ISystemMonitor2*, Win32cr::System::Performance::DisplayTypeConstants*, Win32cr::Foundation::HRESULT)
+    getter put_ManualUpdate : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ManualUpdate : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GraphTitle : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_GraphTitle : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_YAxisLabel : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_YAxisLabel : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter collect_sample : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT)
+    getter update_graph : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT)
+    getter browse_counters : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT)
+    getter display_properties : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT)
+    getter counter : Proc(ISystemMonitor2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter add_counter : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_counter : Proc(ISystemMonitor2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BackColorCtl : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BackColorCtl : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter put_LogFileName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogFileName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LogViewStart : Proc(ISystemMonitor2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LogViewStart : Proc(ISystemMonitor2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LogViewStop : Proc(ISystemMonitor2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LogViewStop : Proc(ISystemMonitor2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_GridColor : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_GridColor : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TimeBarColor : Proc(ISystemMonitor2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_TimeBarColor : Proc(ISystemMonitor2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Highlight : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Highlight : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowToolbar : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowToolbar : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter paste : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT)
+    getter put_ReadOnly : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ReportValueType : Proc(ISystemMonitor2*, Win32cr::System::Performance::ReportValueTypeConstants, Win32cr::Foundation::HRESULT)
+    getter get_ReportValueType : Proc(ISystemMonitor2*, Win32cr::System::Performance::ReportValueTypeConstants*, Win32cr::Foundation::HRESULT)
+    getter put_MonitorDuplicateInstances : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MonitorDuplicateInstances : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayFilter : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DisplayFilter : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LogFiles : Proc(ISystemMonitor2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DataSourceType : Proc(ISystemMonitor2*, Win32cr::System::Performance::DataSourceTypeConstants, Win32cr::Foundation::HRESULT)
+    getter get_DataSourceType : Proc(ISystemMonitor2*, Win32cr::System::Performance::DataSourceTypeConstants*, Win32cr::Foundation::HRESULT)
+    getter put_SqlDsnName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SqlDsnName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SqlLogSetName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SqlLogSetName : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EnableDigitGrouping : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnableDigitGrouping : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EnableToolTips : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnableToolTips : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowTimeAxisLabels : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowTimeAxisLabels : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ChartScroll : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ChartScroll : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DataPointCount : Proc(ISystemMonitor2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DataPointCount : Proc(ISystemMonitor2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter scale_to_fit : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter save_as : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::System::Performance::SysmonFileType, Win32cr::Foundation::HRESULT)
+    getter relog : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::System::Performance::SysmonFileType, Int32, Win32cr::Foundation::HRESULT)
+    getter clear_data : Proc(ISystemMonitor2*, Win32cr::Foundation::HRESULT)
+    getter get_LogSourceStartTime : Proc(ISystemMonitor2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_LogSourceStopTime : Proc(ISystemMonitor2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_log_view_range : Proc(ISystemMonitor2*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter get_log_view_range : Proc(ISystemMonitor2*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter batching_lock : Proc(ISystemMonitor2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Performance::SysmonBatchReason, Win32cr::Foundation::HRESULT)
+    getter load_settings : Proc(ISystemMonitor2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Appearance, @put_Appearance, @get_BackColor, @put_BackColor, @get_BorderStyle, @put_BorderStyle, @get_ForeColor, @put_ForeColor, @get_Font, @putref_Font, @get_Counters, @put_ShowVerticalGrid, @get_ShowVerticalGrid, @put_ShowHorizontalGrid, @get_ShowHorizontalGrid, @put_ShowLegend, @get_ShowLegend, @put_ShowScaleLabels, @get_ShowScaleLabels, @put_ShowValueBar, @get_ShowValueBar, @put_MaximumScale, @get_MaximumScale, @put_MinimumScale, @get_MinimumScale, @put_UpdateInterval, @get_UpdateInterval, @put_DisplayType, @get_DisplayType, @put_ManualUpdate, @get_ManualUpdate, @put_GraphTitle, @get_GraphTitle, @put_YAxisLabel, @get_YAxisLabel, @collect_sample, @update_graph, @browse_counters, @display_properties, @counter, @add_counter, @delete_counter, @get_BackColorCtl, @put_BackColorCtl, @put_LogFileName, @get_LogFileName, @put_LogViewStart, @get_LogViewStart, @put_LogViewStop, @get_LogViewStop, @get_GridColor, @put_GridColor, @get_TimeBarColor, @put_TimeBarColor, @get_Highlight, @put_Highlight, @get_ShowToolbar, @put_ShowToolbar, @paste, @copy, @reset, @put_ReadOnly, @get_ReadOnly, @put_ReportValueType, @get_ReportValueType, @put_MonitorDuplicateInstances, @get_MonitorDuplicateInstances, @put_DisplayFilter, @get_DisplayFilter, @get_LogFiles, @put_DataSourceType, @get_DataSourceType, @put_SqlDsnName, @get_SqlDsnName, @put_SqlLogSetName, @get_SqlLogSetName, @put_EnableDigitGrouping, @get_EnableDigitGrouping, @put_EnableToolTips, @get_EnableToolTips, @put_ShowTimeAxisLabels, @get_ShowTimeAxisLabels, @put_ChartScroll, @get_ChartScroll, @put_DataPointCount, @get_DataPointCount, @scale_to_fit, @save_as, @relog, @clear_data, @get_LogSourceStartTime, @get_LogSourceStopTime, @set_log_view_range, @get_log_view_range, @batching_lock, @load_settings)
+    end
+  end
 
   @[Extern]
-  record ISystemMonitor2, lpVtbl : ISystemMonitor2Vtable* do
+  struct ISystemMonitor2
     GUID = LibC::GUID.new(0x8e3206a_u32, 0x5fd2_u16, 0x4fde_u16, StaticArray[0xa8_u8, 0xa5_u8, 0x8c_u8, 0xb3_u8, 0xb6_u8, 0x3d_u8, 0x26_u8, 0x77_u8])
+    getter lpVtbl : ISystemMonitor2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISystemMonitor2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4820,112 +4932,116 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ISystemMonitorUnion_Vtable,
-    query_interface : Proc(ISystemMonitorUnion_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISystemMonitorUnion_*, UInt32),
-    release : Proc(ISystemMonitorUnion_*, UInt32),
-    get_Appearance : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Appearance : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT),
-    get_BackColor : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BackColor : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT),
-    get_BorderStyle : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BorderStyle : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT),
-    get_ForeColor : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ForeColor : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Font : Proc(ISystemMonitorUnion_*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Font : Proc(ISystemMonitorUnion_*, Void*, Win32cr::Foundation::HRESULT),
-    get_Counters : Proc(ISystemMonitorUnion_*, Void**, Win32cr::Foundation::HRESULT),
-    put_ShowVerticalGrid : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowVerticalGrid : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowHorizontalGrid : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowHorizontalGrid : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowLegend : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowLegend : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowScaleLabels : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowScaleLabels : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowValueBar : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowValueBar : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MaximumScale : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaximumScale : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MinimumScale : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT),
-    get_MinimumScale : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT),
-    put_UpdateInterval : Proc(ISystemMonitorUnion_*, Float32, Win32cr::Foundation::HRESULT),
-    get_UpdateInterval : Proc(ISystemMonitorUnion_*, Float32*, Win32cr::Foundation::HRESULT),
-    put_DisplayType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::DisplayTypeConstants, Win32cr::Foundation::HRESULT),
-    get_DisplayType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::DisplayTypeConstants*, Win32cr::Foundation::HRESULT),
-    put_ManualUpdate : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ManualUpdate : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_GraphTitle : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_GraphTitle : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_YAxisLabel : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_YAxisLabel : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    collect_sample : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT),
-    update_graph : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT),
-    browse_counters : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT),
-    display_properties : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT),
-    counter : Proc(ISystemMonitorUnion_*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    add_counter : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_counter : Proc(ISystemMonitorUnion_*, Void*, Win32cr::Foundation::HRESULT),
-    get_BackColorCtl : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BackColorCtl : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT),
-    put_LogFileName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogFileName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LogViewStart : Proc(ISystemMonitorUnion_*, Float64, Win32cr::Foundation::HRESULT),
-    get_LogViewStart : Proc(ISystemMonitorUnion_*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LogViewStop : Proc(ISystemMonitorUnion_*, Float64, Win32cr::Foundation::HRESULT),
-    get_LogViewStop : Proc(ISystemMonitorUnion_*, Float64*, Win32cr::Foundation::HRESULT),
-    get_GridColor : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_GridColor : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TimeBarColor : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_TimeBarColor : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Highlight : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Highlight : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowToolbar : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowToolbar : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    paste : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT),
-    copy : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT),
-    put_ReadOnly : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ReportValueType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::ReportValueTypeConstants, Win32cr::Foundation::HRESULT),
-    get_ReportValueType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::ReportValueTypeConstants*, Win32cr::Foundation::HRESULT),
-    put_MonitorDuplicateInstances : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MonitorDuplicateInstances : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisplayFilter : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT),
-    get_DisplayFilter : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LogFiles : Proc(ISystemMonitorUnion_*, Void**, Win32cr::Foundation::HRESULT),
-    put_DataSourceType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::DataSourceTypeConstants, Win32cr::Foundation::HRESULT),
-    get_DataSourceType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::DataSourceTypeConstants*, Win32cr::Foundation::HRESULT),
-    put_SqlDsnName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SqlDsnName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SqlLogSetName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SqlLogSetName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EnableDigitGrouping : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EnableDigitGrouping : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EnableToolTips : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EnableToolTips : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ShowTimeAxisLabels : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ShowTimeAxisLabels : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ChartScroll : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ChartScroll : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DataPointCount : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT),
-    get_DataPointCount : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT),
-    scale_to_fit : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    save_as : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::System::Performance::SysmonFileType, Win32cr::Foundation::HRESULT),
-    relog : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::System::Performance::SysmonFileType, Int32, Win32cr::Foundation::HRESULT),
-    clear_data : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT),
-    get_LogSourceStartTime : Proc(ISystemMonitorUnion_*, Float64*, Win32cr::Foundation::HRESULT),
-    get_LogSourceStopTime : Proc(ISystemMonitorUnion_*, Float64*, Win32cr::Foundation::HRESULT),
-    set_log_view_range : Proc(ISystemMonitorUnion_*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    get_log_view_range : Proc(ISystemMonitorUnion_*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    batching_lock : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Performance::SysmonBatchReason, Win32cr::Foundation::HRESULT),
-    load_settings : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISystemMonitorUnion_Vtable
+    getter query_interface : Proc(ISystemMonitorUnion_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISystemMonitorUnion_*, UInt32)
+    getter release : Proc(ISystemMonitorUnion_*, UInt32)
+    getter get_Appearance : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Appearance : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BackColor : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BackColor : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_BorderStyle : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BorderStyle : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ForeColor : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ForeColor : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Font : Proc(ISystemMonitorUnion_*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Font : Proc(ISystemMonitorUnion_*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Counters : Proc(ISystemMonitorUnion_*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_ShowVerticalGrid : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowVerticalGrid : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowHorizontalGrid : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowHorizontalGrid : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowLegend : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowLegend : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowScaleLabels : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowScaleLabels : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowValueBar : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowValueBar : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MaximumScale : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaximumScale : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MinimumScale : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MinimumScale : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_UpdateInterval : Proc(ISystemMonitorUnion_*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_UpdateInterval : Proc(ISystemMonitorUnion_*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::DisplayTypeConstants, Win32cr::Foundation::HRESULT)
+    getter get_DisplayType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::DisplayTypeConstants*, Win32cr::Foundation::HRESULT)
+    getter put_ManualUpdate : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ManualUpdate : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GraphTitle : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_GraphTitle : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_YAxisLabel : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_YAxisLabel : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter collect_sample : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT)
+    getter update_graph : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT)
+    getter browse_counters : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT)
+    getter display_properties : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT)
+    getter counter : Proc(ISystemMonitorUnion_*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter add_counter : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_counter : Proc(ISystemMonitorUnion_*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BackColorCtl : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BackColorCtl : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT)
+    getter put_LogFileName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogFileName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LogViewStart : Proc(ISystemMonitorUnion_*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LogViewStart : Proc(ISystemMonitorUnion_*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LogViewStop : Proc(ISystemMonitorUnion_*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LogViewStop : Proc(ISystemMonitorUnion_*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_GridColor : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_GridColor : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TimeBarColor : Proc(ISystemMonitorUnion_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_TimeBarColor : Proc(ISystemMonitorUnion_*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Highlight : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Highlight : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowToolbar : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowToolbar : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter paste : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT)
+    getter put_ReadOnly : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ReportValueType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::ReportValueTypeConstants, Win32cr::Foundation::HRESULT)
+    getter get_ReportValueType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::ReportValueTypeConstants*, Win32cr::Foundation::HRESULT)
+    getter put_MonitorDuplicateInstances : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MonitorDuplicateInstances : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayFilter : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DisplayFilter : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LogFiles : Proc(ISystemMonitorUnion_*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DataSourceType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::DataSourceTypeConstants, Win32cr::Foundation::HRESULT)
+    getter get_DataSourceType : Proc(ISystemMonitorUnion_*, Win32cr::System::Performance::DataSourceTypeConstants*, Win32cr::Foundation::HRESULT)
+    getter put_SqlDsnName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SqlDsnName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SqlLogSetName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SqlLogSetName : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EnableDigitGrouping : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnableDigitGrouping : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EnableToolTips : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnableToolTips : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ShowTimeAxisLabels : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ShowTimeAxisLabels : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ChartScroll : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ChartScroll : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DataPointCount : Proc(ISystemMonitorUnion_*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DataPointCount : Proc(ISystemMonitorUnion_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter scale_to_fit : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter save_as : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::System::Performance::SysmonFileType, Win32cr::Foundation::HRESULT)
+    getter relog : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::System::Performance::SysmonFileType, Int32, Win32cr::Foundation::HRESULT)
+    getter clear_data : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::HRESULT)
+    getter get_LogSourceStartTime : Proc(ISystemMonitorUnion_*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_LogSourceStopTime : Proc(ISystemMonitorUnion_*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_log_view_range : Proc(ISystemMonitorUnion_*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter get_log_view_range : Proc(ISystemMonitorUnion_*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter batching_lock : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Performance::SysmonBatchReason, Win32cr::Foundation::HRESULT)
+    getter load_settings : Proc(ISystemMonitorUnion_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Appearance, @put_Appearance, @get_BackColor, @put_BackColor, @get_BorderStyle, @put_BorderStyle, @get_ForeColor, @put_ForeColor, @get_Font, @putref_Font, @get_Counters, @put_ShowVerticalGrid, @get_ShowVerticalGrid, @put_ShowHorizontalGrid, @get_ShowHorizontalGrid, @put_ShowLegend, @get_ShowLegend, @put_ShowScaleLabels, @get_ShowScaleLabels, @put_ShowValueBar, @get_ShowValueBar, @put_MaximumScale, @get_MaximumScale, @put_MinimumScale, @get_MinimumScale, @put_UpdateInterval, @get_UpdateInterval, @put_DisplayType, @get_DisplayType, @put_ManualUpdate, @get_ManualUpdate, @put_GraphTitle, @get_GraphTitle, @put_YAxisLabel, @get_YAxisLabel, @collect_sample, @update_graph, @browse_counters, @display_properties, @counter, @add_counter, @delete_counter, @get_BackColorCtl, @put_BackColorCtl, @put_LogFileName, @get_LogFileName, @put_LogViewStart, @get_LogViewStart, @put_LogViewStop, @get_LogViewStop, @get_GridColor, @put_GridColor, @get_TimeBarColor, @put_TimeBarColor, @get_Highlight, @put_Highlight, @get_ShowToolbar, @put_ShowToolbar, @paste, @copy, @reset, @put_ReadOnly, @get_ReadOnly, @put_ReportValueType, @get_ReportValueType, @put_MonitorDuplicateInstances, @get_MonitorDuplicateInstances, @put_DisplayFilter, @get_DisplayFilter, @get_LogFiles, @put_DataSourceType, @get_DataSourceType, @put_SqlDsnName, @get_SqlDsnName, @put_SqlLogSetName, @get_SqlLogSetName, @put_EnableDigitGrouping, @get_EnableDigitGrouping, @put_EnableToolTips, @get_EnableToolTips, @put_ShowTimeAxisLabels, @get_ShowTimeAxisLabels, @put_ChartScroll, @get_ChartScroll, @put_DataPointCount, @get_DataPointCount, @scale_to_fit, @save_as, @relog, @clear_data, @get_LogSourceStartTime, @get_LogSourceStopTime, @set_log_view_range, @get_log_view_range, @batching_lock, @load_settings)
+    end
+  end
 
   @[Extern]
-  record ISystemMonitorUnion_, lpVtbl : ISystemMonitorUnion_Vtable* do
+  struct ISystemMonitorUnion_
     GUID = LibC::GUID.new(0xc8a77338_u32, 0x265f_u16, 0x4de5_u16, StaticArray[0xaa_u8, 0x25_u8, 0xc7_u8, 0xda_u8, 0x1c_u8, 0xe5_u8, 0xa8_u8, 0xf4_u8])
+    getter lpVtbl : ISystemMonitorUnion_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISystemMonitorUnion_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5227,20 +5343,24 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record DISystemMonitorVtable,
-    query_interface : Proc(DISystemMonitor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DISystemMonitor*, UInt32),
-    release : Proc(DISystemMonitor*, UInt32),
-    get_type_info_count : Proc(DISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DISystemMonitor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DISystemMonitor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DISystemMonitor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct DISystemMonitorVtable
+    getter query_interface : Proc(DISystemMonitor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DISystemMonitor*, UInt32)
+    getter release : Proc(DISystemMonitor*, UInt32)
+    getter get_type_info_count : Proc(DISystemMonitor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DISystemMonitor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DISystemMonitor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DISystemMonitor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record DISystemMonitor, lpVtbl : DISystemMonitorVtable* do
+  struct DISystemMonitor
     GUID = LibC::GUID.new(0x13d73d81_u32, 0xc32e_u16, 0x11cf_u16, StaticArray[0x93_u8, 0x98_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa3_u8, 0xdd_u8, 0xea_u8])
+    getter lpVtbl : DISystemMonitorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DISystemMonitor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5266,20 +5386,24 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record DISystemMonitorInternalVtable,
-    query_interface : Proc(DISystemMonitorInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DISystemMonitorInternal*, UInt32),
-    release : Proc(DISystemMonitorInternal*, UInt32),
-    get_type_info_count : Proc(DISystemMonitorInternal*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DISystemMonitorInternal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DISystemMonitorInternal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DISystemMonitorInternal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct DISystemMonitorInternalVtable
+    getter query_interface : Proc(DISystemMonitorInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DISystemMonitorInternal*, UInt32)
+    getter release : Proc(DISystemMonitorInternal*, UInt32)
+    getter get_type_info_count : Proc(DISystemMonitorInternal*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DISystemMonitorInternal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DISystemMonitorInternal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DISystemMonitorInternal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record DISystemMonitorInternal, lpVtbl : DISystemMonitorInternalVtable* do
+  struct DISystemMonitorInternal
     GUID = LibC::GUID.new(0x194eb242_u32, 0xc32c_u16, 0x11cf_u16, StaticArray[0x93_u8, 0x98_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa3_u8, 0xdd_u8, 0xea_u8])
+    getter lpVtbl : DISystemMonitorInternalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DISystemMonitorInternal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5305,21 +5429,25 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record ISystemMonitorEventsVtable,
-    query_interface : Proc(ISystemMonitorEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISystemMonitorEvents*, UInt32),
-    release : Proc(ISystemMonitorEvents*, UInt32),
-    on_counter_selected : Proc(ISystemMonitorEvents*, Int32, Void),
-    on_counter_added : Proc(ISystemMonitorEvents*, Int32, Void),
-    on_counter_deleted : Proc(ISystemMonitorEvents*, Int32, Void),
-    on_sample_collected : Proc(ISystemMonitorEvents*, Void),
-    on_dbl_click : Proc(ISystemMonitorEvents*, Int32, Void)
-
+  struct ISystemMonitorEventsVtable
+    getter query_interface : Proc(ISystemMonitorEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISystemMonitorEvents*, UInt32)
+    getter release : Proc(ISystemMonitorEvents*, UInt32)
+    getter on_counter_selected : Proc(ISystemMonitorEvents*, Int32, Void)
+    getter on_counter_added : Proc(ISystemMonitorEvents*, Int32, Void)
+    getter on_counter_deleted : Proc(ISystemMonitorEvents*, Int32, Void)
+    getter on_sample_collected : Proc(ISystemMonitorEvents*, Void)
+    getter on_dbl_click : Proc(ISystemMonitorEvents*, Int32, Void)
+    def initialize(@query_interface, @add_ref, @release, @on_counter_selected, @on_counter_added, @on_counter_deleted, @on_sample_collected, @on_dbl_click)
+    end
+  end
 
   @[Extern]
-  record ISystemMonitorEvents, lpVtbl : ISystemMonitorEventsVtable* do
+  struct ISystemMonitorEvents
     GUID = LibC::GUID.new(0xee660ea0_u32, 0x4abd_u16, 0x11cf_u16, StaticArray[0x94_u8, 0x3a_u8, 0x0_u8, 0x80_u8, 0x29_u8, 0x0_u8, 0x43_u8, 0x47_u8])
+    getter lpVtbl : ISystemMonitorEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISystemMonitorEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5348,20 +5476,24 @@ module Win32cr::System::Performance
   end
 
   @[Extern]
-
-  record DISystemMonitorEventsVtable,
-    query_interface : Proc(DISystemMonitorEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DISystemMonitorEvents*, UInt32),
-    release : Proc(DISystemMonitorEvents*, UInt32),
-    get_type_info_count : Proc(DISystemMonitorEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DISystemMonitorEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DISystemMonitorEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DISystemMonitorEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct DISystemMonitorEventsVtable
+    getter query_interface : Proc(DISystemMonitorEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DISystemMonitorEvents*, UInt32)
+    getter release : Proc(DISystemMonitorEvents*, UInt32)
+    getter get_type_info_count : Proc(DISystemMonitorEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DISystemMonitorEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DISystemMonitorEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DISystemMonitorEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record DISystemMonitorEvents, lpVtbl : DISystemMonitorEventsVtable* do
+  struct DISystemMonitorEvents
     GUID = LibC::GUID.new(0x84979930_u32, 0x4ab3_u16, 0x11cf_u16, StaticArray[0x94_u8, 0x3a_u8, 0x0_u8, 0x80_u8, 0x29_u8, 0x0_u8, 0x43_u8, 0x47_u8])
+    getter lpVtbl : DISystemMonitorEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DISystemMonitorEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

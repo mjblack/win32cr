@@ -21,11 +21,11 @@ module Win32cr::Media::Audio
   alias HACMDRIVER = Void*
   alias HACMSTREAM = Void*
   alias HACMOBJ = Void*
-  alias LPWAVECALLBACK = Proc(Win32cr::Media::Multimedia::HDRVR, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias LPWAVECALLBACK = Proc(Win32cr::Media::Multimedia::HDRVR, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
-  alias LPMIDICALLBACK = Proc(Win32cr::Media::Multimedia::HDRVR, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias LPMIDICALLBACK = Proc(Win32cr::Media::Multimedia::HDRVR, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
-  alias PAudioStateMonitorCallback = Proc(Void*, Void*, Void)
+  alias PAudioStateMonitorCallback = Proc(Void*, Void*, Nil)
 
   alias ACMDRIVERENUMCB = Proc(Win32cr::Media::Audio::HACMDRIVERID, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL)
 
@@ -841,7 +841,7 @@ module Win32cr::Media::Audio
     end
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ACMSTREAMHEADER
     property cbStruct : UInt32
@@ -2188,19 +2188,23 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IMessageFilterVtable,
-    query_interface : Proc(IMessageFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMessageFilter*, UInt32),
-    release : Proc(IMessageFilter*, UInt32),
-    handle_in_coming_call : Proc(IMessageFilter*, UInt32, Win32cr::Foundation::HTASK, UInt32, Win32cr::System::Com::INTERFACEINFO*, UInt32),
-    retry_rejected_call : Proc(IMessageFilter*, Win32cr::Foundation::HTASK, UInt32, UInt32, UInt32),
-    message_pending : Proc(IMessageFilter*, Win32cr::Foundation::HTASK, UInt32, UInt32, UInt32)
-
+  struct IMessageFilterVtable
+    getter query_interface : Proc(IMessageFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMessageFilter*, UInt32)
+    getter release : Proc(IMessageFilter*, UInt32)
+    getter handle_in_coming_call : Proc(IMessageFilter*, UInt32, Win32cr::Foundation::HTASK, UInt32, Win32cr::System::Com::INTERFACEINFO*, UInt32)
+    getter retry_rejected_call : Proc(IMessageFilter*, Win32cr::Foundation::HTASK, UInt32, UInt32, UInt32)
+    getter message_pending : Proc(IMessageFilter*, Win32cr::Foundation::HTASK, UInt32, UInt32, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @handle_in_coming_call, @retry_rejected_call, @message_pending)
+    end
+  end
 
   @[Extern]
-  record IMessageFilter, lpVtbl : IMessageFilterVtable* do
+  struct IMessageFilter
     GUID = LibC::GUID.new(0x16_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IMessageFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMessageFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2223,28 +2227,32 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioClientVtable,
-    query_interface : Proc(IAudioClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioClient*, UInt32),
-    release : Proc(IAudioClient*, UInt32),
-    initialize__ : Proc(IAudioClient*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, UInt32, Int64, Int64, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_buffer_size : Proc(IAudioClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_stream_latency : Proc(IAudioClient*, Int64*, Win32cr::Foundation::HRESULT),
-    get_current_padding : Proc(IAudioClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_format_supported : Proc(IAudioClient*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    get_mix_format : Proc(IAudioClient*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    get_device_period : Proc(IAudioClient*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    start : Proc(IAudioClient*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IAudioClient*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IAudioClient*, Win32cr::Foundation::HRESULT),
-    set_event_handle : Proc(IAudioClient*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    get_service : Proc(IAudioClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAudioClientVtable
+    getter query_interface : Proc(IAudioClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioClient*, UInt32)
+    getter release : Proc(IAudioClient*, UInt32)
+    getter initialize__ : Proc(IAudioClient*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, UInt32, Int64, Int64, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_buffer_size : Proc(IAudioClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_stream_latency : Proc(IAudioClient*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_current_padding : Proc(IAudioClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_format_supported : Proc(IAudioClient*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter get_mix_format : Proc(IAudioClient*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter get_device_period : Proc(IAudioClient*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IAudioClient*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IAudioClient*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IAudioClient*, Win32cr::Foundation::HRESULT)
+    getter set_event_handle : Proc(IAudioClient*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_service : Proc(IAudioClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_buffer_size, @get_stream_latency, @get_current_padding, @is_format_supported, @get_mix_format, @get_device_period, @start, @stop, @reset, @set_event_handle, @get_service)
+    end
+  end
 
   @[Extern]
-  record IAudioClient, lpVtbl : IAudioClientVtable* do
+  struct IAudioClient
     GUID = LibC::GUID.new(0x1cb9ad4c_u32, 0xdbfa_u16, 0x4c32_u16, StaticArray[0xb1_u8, 0x78_u8, 0xc2_u8, 0xf5_u8, 0x68_u8, 0xa7_u8, 0x3_u8, 0xb2_u8])
+    getter lpVtbl : IAudioClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2294,31 +2302,35 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioClient2Vtable,
-    query_interface : Proc(IAudioClient2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioClient2*, UInt32),
-    release : Proc(IAudioClient2*, UInt32),
-    initialize__ : Proc(IAudioClient2*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, UInt32, Int64, Int64, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_buffer_size : Proc(IAudioClient2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_stream_latency : Proc(IAudioClient2*, Int64*, Win32cr::Foundation::HRESULT),
-    get_current_padding : Proc(IAudioClient2*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_format_supported : Proc(IAudioClient2*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    get_mix_format : Proc(IAudioClient2*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    get_device_period : Proc(IAudioClient2*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    start : Proc(IAudioClient2*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IAudioClient2*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IAudioClient2*, Win32cr::Foundation::HRESULT),
-    set_event_handle : Proc(IAudioClient2*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    get_service : Proc(IAudioClient2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    is_offload_capable : Proc(IAudioClient2*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_client_properties : Proc(IAudioClient2*, Win32cr::Media::Audio::AudioClientProperties*, Win32cr::Foundation::HRESULT),
-    get_buffer_size_limits : Proc(IAudioClient2*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::BOOL, Int64*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioClient2Vtable
+    getter query_interface : Proc(IAudioClient2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioClient2*, UInt32)
+    getter release : Proc(IAudioClient2*, UInt32)
+    getter initialize__ : Proc(IAudioClient2*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, UInt32, Int64, Int64, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_buffer_size : Proc(IAudioClient2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_stream_latency : Proc(IAudioClient2*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_current_padding : Proc(IAudioClient2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_format_supported : Proc(IAudioClient2*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter get_mix_format : Proc(IAudioClient2*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter get_device_period : Proc(IAudioClient2*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IAudioClient2*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IAudioClient2*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IAudioClient2*, Win32cr::Foundation::HRESULT)
+    getter set_event_handle : Proc(IAudioClient2*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_service : Proc(IAudioClient2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_offload_capable : Proc(IAudioClient2*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_client_properties : Proc(IAudioClient2*, Win32cr::Media::Audio::AudioClientProperties*, Win32cr::Foundation::HRESULT)
+    getter get_buffer_size_limits : Proc(IAudioClient2*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::BOOL, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_buffer_size, @get_stream_latency, @get_current_padding, @is_format_supported, @get_mix_format, @get_device_period, @start, @stop, @reset, @set_event_handle, @get_service, @is_offload_capable, @set_client_properties, @get_buffer_size_limits)
+    end
+  end
 
   @[Extern]
-  record IAudioClient2, lpVtbl : IAudioClient2Vtable* do
+  struct IAudioClient2
     GUID = LibC::GUID.new(0x726778cd_u32, 0xf60a_u16, 0x4eda_u16, StaticArray[0x82_u8, 0xde_u8, 0xe4_u8, 0x76_u8, 0x10_u8, 0xcd_u8, 0x78_u8, 0xaa_u8])
+    getter lpVtbl : IAudioClient2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioClient2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2377,34 +2389,38 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioClient3Vtable,
-    query_interface : Proc(IAudioClient3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioClient3*, UInt32),
-    release : Proc(IAudioClient3*, UInt32),
-    initialize__ : Proc(IAudioClient3*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, UInt32, Int64, Int64, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_buffer_size : Proc(IAudioClient3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_stream_latency : Proc(IAudioClient3*, Int64*, Win32cr::Foundation::HRESULT),
-    get_current_padding : Proc(IAudioClient3*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_format_supported : Proc(IAudioClient3*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    get_mix_format : Proc(IAudioClient3*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    get_device_period : Proc(IAudioClient3*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    start : Proc(IAudioClient3*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IAudioClient3*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IAudioClient3*, Win32cr::Foundation::HRESULT),
-    set_event_handle : Proc(IAudioClient3*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    get_service : Proc(IAudioClient3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    is_offload_capable : Proc(IAudioClient3*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_client_properties : Proc(IAudioClient3*, Win32cr::Media::Audio::AudioClientProperties*, Win32cr::Foundation::HRESULT),
-    get_buffer_size_limits : Proc(IAudioClient3*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::BOOL, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    get_shared_mode_engine_period : Proc(IAudioClient3*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_shared_mode_engine_period : Proc(IAudioClient3*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize_shared_audio_stream : Proc(IAudioClient3*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioClient3Vtable
+    getter query_interface : Proc(IAudioClient3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioClient3*, UInt32)
+    getter release : Proc(IAudioClient3*, UInt32)
+    getter initialize__ : Proc(IAudioClient3*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, UInt32, Int64, Int64, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_buffer_size : Proc(IAudioClient3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_stream_latency : Proc(IAudioClient3*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_current_padding : Proc(IAudioClient3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_format_supported : Proc(IAudioClient3*, Win32cr::Media::Audio::AUDCLNT_SHAREMODE, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter get_mix_format : Proc(IAudioClient3*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter get_device_period : Proc(IAudioClient3*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IAudioClient3*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IAudioClient3*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IAudioClient3*, Win32cr::Foundation::HRESULT)
+    getter set_event_handle : Proc(IAudioClient3*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_service : Proc(IAudioClient3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_offload_capable : Proc(IAudioClient3*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_client_properties : Proc(IAudioClient3*, Win32cr::Media::Audio::AudioClientProperties*, Win32cr::Foundation::HRESULT)
+    getter get_buffer_size_limits : Proc(IAudioClient3*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::BOOL, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_shared_mode_engine_period : Proc(IAudioClient3*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_shared_mode_engine_period : Proc(IAudioClient3*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize_shared_audio_stream : Proc(IAudioClient3*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_buffer_size, @get_stream_latency, @get_current_padding, @is_format_supported, @get_mix_format, @get_device_period, @start, @stop, @reset, @set_event_handle, @get_service, @is_offload_capable, @set_client_properties, @get_buffer_size_limits, @get_shared_mode_engine_period, @get_current_shared_mode_engine_period, @initialize_shared_audio_stream)
+    end
+  end
 
   @[Extern]
-  record IAudioClient3, lpVtbl : IAudioClient3Vtable* do
+  struct IAudioClient3
     GUID = LibC::GUID.new(0x7ed4ee07_u32, 0x8e67_u16, 0x4cd4_u16, StaticArray[0x8c_u8, 0x1a_u8, 0x2b_u8, 0x7a_u8, 0x59_u8, 0x87_u8, 0xad_u8, 0x42_u8])
+    getter lpVtbl : IAudioClient3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioClient3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2472,18 +2488,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioRenderClientVtable,
-    query_interface : Proc(IAudioRenderClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioRenderClient*, UInt32),
-    release : Proc(IAudioRenderClient*, UInt32),
-    get_buffer : Proc(IAudioRenderClient*, UInt32, UInt8**, Win32cr::Foundation::HRESULT),
-    release_buffer : Proc(IAudioRenderClient*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IAudioRenderClientVtable
+    getter query_interface : Proc(IAudioRenderClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioRenderClient*, UInt32)
+    getter release : Proc(IAudioRenderClient*, UInt32)
+    getter get_buffer : Proc(IAudioRenderClient*, UInt32, UInt8**, Win32cr::Foundation::HRESULT)
+    getter release_buffer : Proc(IAudioRenderClient*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer, @release_buffer)
+    end
+  end
 
   @[Extern]
-  record IAudioRenderClient, lpVtbl : IAudioRenderClientVtable* do
+  struct IAudioRenderClient
     GUID = LibC::GUID.new(0xf294acfc_u32, 0x3146_u16, 0x4483_u16, StaticArray[0xa7_u8, 0xbf_u8, 0xad_u8, 0xdc_u8, 0xa7_u8, 0xc2_u8, 0x60_u8, 0xe2_u8])
+    getter lpVtbl : IAudioRenderClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioRenderClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2503,19 +2523,23 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioCaptureClientVtable,
-    query_interface : Proc(IAudioCaptureClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioCaptureClient*, UInt32),
-    release : Proc(IAudioCaptureClient*, UInt32),
-    get_buffer : Proc(IAudioCaptureClient*, UInt8**, UInt32*, UInt32*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    release_buffer : Proc(IAudioCaptureClient*, UInt32, Win32cr::Foundation::HRESULT),
-    get_next_packet_size : Proc(IAudioCaptureClient*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioCaptureClientVtable
+    getter query_interface : Proc(IAudioCaptureClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioCaptureClient*, UInt32)
+    getter release : Proc(IAudioCaptureClient*, UInt32)
+    getter get_buffer : Proc(IAudioCaptureClient*, UInt8**, UInt32*, UInt32*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter release_buffer : Proc(IAudioCaptureClient*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_next_packet_size : Proc(IAudioCaptureClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer, @release_buffer, @get_next_packet_size)
+    end
+  end
 
   @[Extern]
-  record IAudioCaptureClient, lpVtbl : IAudioCaptureClientVtable* do
+  struct IAudioCaptureClient
     GUID = LibC::GUID.new(0xc8adbd64_u32, 0xe71e_u16, 0x48a0_u16, StaticArray[0xa4_u8, 0xde_u8, 0x18_u8, 0x5c_u8, 0x39_u8, 0x5c_u8, 0xd3_u8, 0x17_u8])
+    getter lpVtbl : IAudioCaptureClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioCaptureClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2538,19 +2562,23 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioClockVtable,
-    query_interface : Proc(IAudioClock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioClock*, UInt32),
-    release : Proc(IAudioClock*, UInt32),
-    get_frequency : Proc(IAudioClock*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_position : Proc(IAudioClock*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_characteristics : Proc(IAudioClock*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioClockVtable
+    getter query_interface : Proc(IAudioClock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioClock*, UInt32)
+    getter release : Proc(IAudioClock*, UInt32)
+    getter get_frequency : Proc(IAudioClock*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_position : Proc(IAudioClock*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_characteristics : Proc(IAudioClock*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_frequency, @get_position, @get_characteristics)
+    end
+  end
 
   @[Extern]
-  record IAudioClock, lpVtbl : IAudioClockVtable* do
+  struct IAudioClock
     GUID = LibC::GUID.new(0xcd63314f_u32, 0x3fba_u16, 0x4a1b_u16, StaticArray[0x81_u8, 0x2c_u8, 0xef_u8, 0x96_u8, 0x35_u8, 0x87_u8, 0x28_u8, 0xe7_u8])
+    getter lpVtbl : IAudioClockVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioClock*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2573,17 +2601,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioClock2Vtable,
-    query_interface : Proc(IAudioClock2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioClock2*, UInt32),
-    release : Proc(IAudioClock2*, UInt32),
-    get_device_position : Proc(IAudioClock2*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioClock2Vtable
+    getter query_interface : Proc(IAudioClock2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioClock2*, UInt32)
+    getter release : Proc(IAudioClock2*, UInt32)
+    getter get_device_position : Proc(IAudioClock2*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device_position)
+    end
+  end
 
   @[Extern]
-  record IAudioClock2, lpVtbl : IAudioClock2Vtable* do
+  struct IAudioClock2
     GUID = LibC::GUID.new(0x6f49ff73_u32, 0x6727_u16, 0x49ac_u16, StaticArray[0xa0_u8, 0x8_u8, 0xd9_u8, 0x8c_u8, 0xf5_u8, 0xe7_u8, 0x0_u8, 0x48_u8])
+    getter lpVtbl : IAudioClock2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioClock2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2600,17 +2632,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioClockAdjustmentVtable,
-    query_interface : Proc(IAudioClockAdjustment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioClockAdjustment*, UInt32),
-    release : Proc(IAudioClockAdjustment*, UInt32),
-    set_sample_rate : Proc(IAudioClockAdjustment*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IAudioClockAdjustmentVtable
+    getter query_interface : Proc(IAudioClockAdjustment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioClockAdjustment*, UInt32)
+    getter release : Proc(IAudioClockAdjustment*, UInt32)
+    getter set_sample_rate : Proc(IAudioClockAdjustment*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_sample_rate)
+    end
+  end
 
   @[Extern]
-  record IAudioClockAdjustment, lpVtbl : IAudioClockAdjustmentVtable* do
+  struct IAudioClockAdjustment
     GUID = LibC::GUID.new(0xf6e4c0a0_u32, 0x46d9_u16, 0x4fb8_u16, StaticArray[0xbe_u8, 0x21_u8, 0x57_u8, 0xa3_u8, 0xef_u8, 0x2b_u8, 0x62_u8, 0x6c_u8])
+    getter lpVtbl : IAudioClockAdjustmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioClockAdjustment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2627,20 +2663,24 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISimpleAudioVolumeVtable,
-    query_interface : Proc(ISimpleAudioVolume*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISimpleAudioVolume*, UInt32),
-    release : Proc(ISimpleAudioVolume*, UInt32),
-    set_master_volume : Proc(ISimpleAudioVolume*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_master_volume : Proc(ISimpleAudioVolume*, Float32*, Win32cr::Foundation::HRESULT),
-    set_mute : Proc(ISimpleAudioVolume*, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_mute : Proc(ISimpleAudioVolume*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISimpleAudioVolumeVtable
+    getter query_interface : Proc(ISimpleAudioVolume*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISimpleAudioVolume*, UInt32)
+    getter release : Proc(ISimpleAudioVolume*, UInt32)
+    getter set_master_volume : Proc(ISimpleAudioVolume*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_master_volume : Proc(ISimpleAudioVolume*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_mute : Proc(ISimpleAudioVolume*, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_mute : Proc(ISimpleAudioVolume*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_master_volume, @get_master_volume, @set_mute, @get_mute)
+    end
+  end
 
   @[Extern]
-  record ISimpleAudioVolume, lpVtbl : ISimpleAudioVolumeVtable* do
+  struct ISimpleAudioVolume
     GUID = LibC::GUID.new(0x87ce5498_u32, 0x68d6_u16, 0x44e5_u16, StaticArray[0x92_u8, 0x15_u8, 0x6d_u8, 0xa4_u8, 0x7e_u8, 0xf8_u8, 0x83_u8, 0xd8_u8])
+    getter lpVtbl : ISimpleAudioVolumeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISimpleAudioVolume*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2666,17 +2706,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioClientDuckingControlVtable,
-    query_interface : Proc(IAudioClientDuckingControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioClientDuckingControl*, UInt32),
-    release : Proc(IAudioClientDuckingControl*, UInt32),
-    set_ducking_options_for_current_stream : Proc(IAudioClientDuckingControl*, Win32cr::Media::Audio::AUDIO_DUCKING_OPTIONS, Win32cr::Foundation::HRESULT)
-
+  struct IAudioClientDuckingControlVtable
+    getter query_interface : Proc(IAudioClientDuckingControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioClientDuckingControl*, UInt32)
+    getter release : Proc(IAudioClientDuckingControl*, UInt32)
+    getter set_ducking_options_for_current_stream : Proc(IAudioClientDuckingControl*, Win32cr::Media::Audio::AUDIO_DUCKING_OPTIONS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_ducking_options_for_current_stream)
+    end
+  end
 
   @[Extern]
-  record IAudioClientDuckingControl, lpVtbl : IAudioClientDuckingControlVtable* do
+  struct IAudioClientDuckingControl
     GUID = LibC::GUID.new(0xc789d381_u32, 0xa28c_u16, 0x4168_u16, StaticArray[0xb2_u8, 0x8f_u8, 0xd3_u8, 0xa8_u8, 0x37_u8, 0x92_u8, 0x4d_u8, 0xc3_u8])
+    getter lpVtbl : IAudioClientDuckingControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioClientDuckingControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2693,17 +2737,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioViewManagerServiceVtable,
-    query_interface : Proc(IAudioViewManagerService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioViewManagerService*, UInt32),
-    release : Proc(IAudioViewManagerService*, UInt32),
-    set_audio_stream_window : Proc(IAudioViewManagerService*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
-
+  struct IAudioViewManagerServiceVtable
+    getter query_interface : Proc(IAudioViewManagerService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioViewManagerService*, UInt32)
+    getter release : Proc(IAudioViewManagerService*, UInt32)
+    getter set_audio_stream_window : Proc(IAudioViewManagerService*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_audio_stream_window)
+    end
+  end
 
   @[Extern]
-  record IAudioViewManagerService, lpVtbl : IAudioViewManagerServiceVtable* do
+  struct IAudioViewManagerService
     GUID = LibC::GUID.new(0xa7a7ef10_u32, 0x1f49_u16, 0x45e0_u16, StaticArray[0xad_u8, 0x35_u8, 0x61_u8, 0x20_u8, 0x57_u8, 0xcc_u8, 0x8f_u8, 0x74_u8])
+    getter lpVtbl : IAudioViewManagerServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioViewManagerService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2720,17 +2768,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioEffectsChangedNotificationClientVtable,
-    query_interface : Proc(IAudioEffectsChangedNotificationClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioEffectsChangedNotificationClient*, UInt32),
-    release : Proc(IAudioEffectsChangedNotificationClient*, UInt32),
-    on_audio_effects_changed : Proc(IAudioEffectsChangedNotificationClient*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioEffectsChangedNotificationClientVtable
+    getter query_interface : Proc(IAudioEffectsChangedNotificationClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioEffectsChangedNotificationClient*, UInt32)
+    getter release : Proc(IAudioEffectsChangedNotificationClient*, UInt32)
+    getter on_audio_effects_changed : Proc(IAudioEffectsChangedNotificationClient*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_audio_effects_changed)
+    end
+  end
 
   @[Extern]
-  record IAudioEffectsChangedNotificationClient, lpVtbl : IAudioEffectsChangedNotificationClientVtable* do
+  struct IAudioEffectsChangedNotificationClient
     GUID = LibC::GUID.new(0xa5ded44f_u32, 0x3c5d_u16, 0x4b2b_u16, StaticArray[0xbd_u8, 0x1e_u8, 0x5d_u8, 0xc1_u8, 0xee_u8, 0x20_u8, 0xbb_u8, 0xf6_u8])
+    getter lpVtbl : IAudioEffectsChangedNotificationClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioEffectsChangedNotificationClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2747,20 +2799,24 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioEffectsManagerVtable,
-    query_interface : Proc(IAudioEffectsManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioEffectsManager*, UInt32),
-    release : Proc(IAudioEffectsManager*, UInt32),
-    register_audio_effects_changed_notification_callback : Proc(IAudioEffectsManager*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_audio_effects_changed_notification_callback : Proc(IAudioEffectsManager*, Void*, Win32cr::Foundation::HRESULT),
-    get_audio_effects : Proc(IAudioEffectsManager*, Win32cr::Media::Audio::AUDIO_EFFECT**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_audio_effect_state : Proc(IAudioEffectsManager*, LibC::GUID, Win32cr::Media::Audio::AUDIO_EFFECT_STATE, Win32cr::Foundation::HRESULT)
-
+  struct IAudioEffectsManagerVtable
+    getter query_interface : Proc(IAudioEffectsManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioEffectsManager*, UInt32)
+    getter release : Proc(IAudioEffectsManager*, UInt32)
+    getter register_audio_effects_changed_notification_callback : Proc(IAudioEffectsManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_audio_effects_changed_notification_callback : Proc(IAudioEffectsManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_audio_effects : Proc(IAudioEffectsManager*, Win32cr::Media::Audio::AUDIO_EFFECT**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_audio_effect_state : Proc(IAudioEffectsManager*, LibC::GUID, Win32cr::Media::Audio::AUDIO_EFFECT_STATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_audio_effects_changed_notification_callback, @unregister_audio_effects_changed_notification_callback, @get_audio_effects, @set_audio_effect_state)
+    end
+  end
 
   @[Extern]
-  record IAudioEffectsManager, lpVtbl : IAudioEffectsManagerVtable* do
+  struct IAudioEffectsManager
     GUID = LibC::GUID.new(0x4460b3ae_u32, 0x4b44_u16, 0x4527_u16, StaticArray[0x86_u8, 0x76_u8, 0x75_u8, 0x48_u8, 0xa8_u8, 0xac_u8, 0xd2_u8, 0x60_u8])
+    getter lpVtbl : IAudioEffectsManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioEffectsManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2786,21 +2842,25 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioStreamVolumeVtable,
-    query_interface : Proc(IAudioStreamVolume*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioStreamVolume*, UInt32),
-    release : Proc(IAudioStreamVolume*, UInt32),
-    get_channel_count : Proc(IAudioStreamVolume*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_channel_volume : Proc(IAudioStreamVolume*, UInt32, Float32, Win32cr::Foundation::HRESULT),
-    get_channel_volume : Proc(IAudioStreamVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_all_volumes : Proc(IAudioStreamVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    get_all_volumes : Proc(IAudioStreamVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioStreamVolumeVtable
+    getter query_interface : Proc(IAudioStreamVolume*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioStreamVolume*, UInt32)
+    getter release : Proc(IAudioStreamVolume*, UInt32)
+    getter get_channel_count : Proc(IAudioStreamVolume*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_channel_volume : Proc(IAudioStreamVolume*, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_channel_volume : Proc(IAudioStreamVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_all_volumes : Proc(IAudioStreamVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_all_volumes : Proc(IAudioStreamVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_channel_count, @set_channel_volume, @get_channel_volume, @set_all_volumes, @get_all_volumes)
+    end
+  end
 
   @[Extern]
-  record IAudioStreamVolume, lpVtbl : IAudioStreamVolumeVtable* do
+  struct IAudioStreamVolume
     GUID = LibC::GUID.new(0x93014887_u32, 0x242d_u16, 0x4068_u16, StaticArray[0x8a_u8, 0x15_u8, 0xcf_u8, 0x5e_u8, 0x93_u8, 0xb9_u8, 0xf_u8, 0xe3_u8])
+    getter lpVtbl : IAudioStreamVolumeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioStreamVolume*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2829,20 +2889,24 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioAmbisonicsControlVtable,
-    query_interface : Proc(IAudioAmbisonicsControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioAmbisonicsControl*, UInt32),
-    release : Proc(IAudioAmbisonicsControl*, UInt32),
-    set_data : Proc(IAudioAmbisonicsControl*, Win32cr::Media::Audio::AMBISONICS_PARAMS*, UInt32, Win32cr::Foundation::HRESULT),
-    set_head_tracking : Proc(IAudioAmbisonicsControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_head_tracking : Proc(IAudioAmbisonicsControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_rotation : Proc(IAudioAmbisonicsControl*, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IAudioAmbisonicsControlVtable
+    getter query_interface : Proc(IAudioAmbisonicsControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioAmbisonicsControl*, UInt32)
+    getter release : Proc(IAudioAmbisonicsControl*, UInt32)
+    getter set_data : Proc(IAudioAmbisonicsControl*, Win32cr::Media::Audio::AMBISONICS_PARAMS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_head_tracking : Proc(IAudioAmbisonicsControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_head_tracking : Proc(IAudioAmbisonicsControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_rotation : Proc(IAudioAmbisonicsControl*, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_data, @set_head_tracking, @get_head_tracking, @set_rotation)
+    end
+  end
 
   @[Extern]
-  record IAudioAmbisonicsControl, lpVtbl : IAudioAmbisonicsControlVtable* do
+  struct IAudioAmbisonicsControl
     GUID = LibC::GUID.new(0x28724c91_u32, 0xdf35_u16, 0x4856_u16, StaticArray[0x9f_u8, 0x76_u8, 0xd6_u8, 0xa2_u8, 0x64_u8, 0x13_u8, 0xf3_u8, 0xdf_u8])
+    getter lpVtbl : IAudioAmbisonicsControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioAmbisonicsControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2868,21 +2932,25 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IChannelAudioVolumeVtable,
-    query_interface : Proc(IChannelAudioVolume*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IChannelAudioVolume*, UInt32),
-    release : Proc(IChannelAudioVolume*, UInt32),
-    get_channel_count : Proc(IChannelAudioVolume*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_channel_volume : Proc(IChannelAudioVolume*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_channel_volume : Proc(IChannelAudioVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_all_volumes : Proc(IChannelAudioVolume*, UInt32, Float32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_all_volumes : Proc(IChannelAudioVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct IChannelAudioVolumeVtable
+    getter query_interface : Proc(IChannelAudioVolume*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IChannelAudioVolume*, UInt32)
+    getter release : Proc(IChannelAudioVolume*, UInt32)
+    getter get_channel_count : Proc(IChannelAudioVolume*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_channel_volume : Proc(IChannelAudioVolume*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_channel_volume : Proc(IChannelAudioVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_all_volumes : Proc(IChannelAudioVolume*, UInt32, Float32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_all_volumes : Proc(IChannelAudioVolume*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_channel_count, @set_channel_volume, @get_channel_volume, @set_all_volumes, @get_all_volumes)
+    end
+  end
 
   @[Extern]
-  record IChannelAudioVolume, lpVtbl : IChannelAudioVolumeVtable* do
+  struct IChannelAudioVolume
     GUID = LibC::GUID.new(0x1c158861_u32, 0xb533_u16, 0x4b30_u16, StaticArray[0xb1_u8, 0xcf_u8, 0xe8_u8, 0x53_u8, 0xe5_u8, 0x1c_u8, 0x59_u8, 0xb8_u8])
+    getter lpVtbl : IChannelAudioVolumeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IChannelAudioVolume*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2911,17 +2979,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAcousticEchoCancellationControlVtable,
-    query_interface : Proc(IAcousticEchoCancellationControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAcousticEchoCancellationControl*, UInt32),
-    release : Proc(IAcousticEchoCancellationControl*, UInt32),
-    set_echo_cancellation_render_endpoint : Proc(IAcousticEchoCancellationControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAcousticEchoCancellationControlVtable
+    getter query_interface : Proc(IAcousticEchoCancellationControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAcousticEchoCancellationControl*, UInt32)
+    getter release : Proc(IAcousticEchoCancellationControl*, UInt32)
+    getter set_echo_cancellation_render_endpoint : Proc(IAcousticEchoCancellationControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_echo_cancellation_render_endpoint)
+    end
+  end
 
   @[Extern]
-  record IAcousticEchoCancellationControl, lpVtbl : IAcousticEchoCancellationControlVtable* do
+  struct IAcousticEchoCancellationControl
     GUID = LibC::GUID.new(0xf4ae25b5_u32, 0xaaa3_u16, 0x437d_u16, StaticArray[0xb6_u8, 0xb3_u8, 0xdb_u8, 0xbe_u8, 0x2d_u8, 0xe_u8, 0x95_u8, 0x49_u8])
+    getter lpVtbl : IAcousticEchoCancellationControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAcousticEchoCancellationControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2938,18 +3010,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioFormatEnumeratorVtable,
-    query_interface : Proc(IAudioFormatEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioFormatEnumerator*, UInt32),
-    release : Proc(IAudioFormatEnumerator*, UInt32),
-    get_count : Proc(IAudioFormatEnumerator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IAudioFormatEnumerator*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
-
+  struct IAudioFormatEnumeratorVtable
+    getter query_interface : Proc(IAudioFormatEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioFormatEnumerator*, UInt32)
+    getter release : Proc(IAudioFormatEnumerator*, UInt32)
+    getter get_count : Proc(IAudioFormatEnumerator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IAudioFormatEnumerator*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_format)
+    end
+  end
 
   @[Extern]
-  record IAudioFormatEnumerator, lpVtbl : IAudioFormatEnumeratorVtable* do
+  struct IAudioFormatEnumerator
     GUID = LibC::GUID.new(0xdcdaa858_u32, 0x895a_u16, 0x4a22_u16, StaticArray[0xa5_u8, 0xeb_u8, 0x67_u8, 0xbd_u8, 0xa5_u8, 0x6_u8, 0x9_u8, 0x6d_u8])
+    getter lpVtbl : IAudioFormatEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioFormatEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2969,20 +3045,24 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectBaseVtable,
-    query_interface : Proc(ISpatialAudioObjectBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObjectBase*, UInt32),
-    release : Proc(ISpatialAudioObjectBase*, UInt32),
-    get_buffer : Proc(ISpatialAudioObjectBase*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_end_of_stream : Proc(ISpatialAudioObjectBase*, UInt32, Win32cr::Foundation::HRESULT),
-    is_active : Proc(ISpatialAudioObjectBase*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_audio_object_type : Proc(ISpatialAudioObjectBase*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectBaseVtable
+    getter query_interface : Proc(ISpatialAudioObjectBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObjectBase*, UInt32)
+    getter release : Proc(ISpatialAudioObjectBase*, UInt32)
+    getter get_buffer : Proc(ISpatialAudioObjectBase*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_end_of_stream : Proc(ISpatialAudioObjectBase*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_active : Proc(ISpatialAudioObjectBase*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_audio_object_type : Proc(ISpatialAudioObjectBase*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer, @set_end_of_stream, @is_active, @get_audio_object_type)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObjectBase, lpVtbl : ISpatialAudioObjectBaseVtable* do
+  struct ISpatialAudioObjectBase
     GUID = LibC::GUID.new(0xcce0b8f2_u32, 0x8d4d_u16, 0x4efb_u16, StaticArray[0xa8_u8, 0xcf_u8, 0x3d_u8, 0x6e_u8, 0xcf_u8, 0x1c_u8, 0x30_u8, 0xe0_u8])
+    getter lpVtbl : ISpatialAudioObjectBaseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObjectBase*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3008,22 +3088,26 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectVtable,
-    query_interface : Proc(ISpatialAudioObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObject*, UInt32),
-    release : Proc(ISpatialAudioObject*, UInt32),
-    get_buffer : Proc(ISpatialAudioObject*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_end_of_stream : Proc(ISpatialAudioObject*, UInt32, Win32cr::Foundation::HRESULT),
-    is_active : Proc(ISpatialAudioObject*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_audio_object_type : Proc(ISpatialAudioObject*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT),
-    set_position : Proc(ISpatialAudioObject*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    set_volume : Proc(ISpatialAudioObject*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectVtable
+    getter query_interface : Proc(ISpatialAudioObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObject*, UInt32)
+    getter release : Proc(ISpatialAudioObject*, UInt32)
+    getter get_buffer : Proc(ISpatialAudioObject*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_end_of_stream : Proc(ISpatialAudioObject*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_active : Proc(ISpatialAudioObject*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_audio_object_type : Proc(ISpatialAudioObject*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT)
+    getter set_position : Proc(ISpatialAudioObject*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_volume : Proc(ISpatialAudioObject*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer, @set_end_of_stream, @is_active, @get_audio_object_type, @set_position, @set_volume)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObject, lpVtbl : ISpatialAudioObjectVtable* do
+  struct ISpatialAudioObject
     GUID = LibC::GUID.new(0xdde28967_u32, 0x521b_u16, 0x46e5_u16, StaticArray[0x8f_u8, 0x0_u8, 0xbd_u8, 0x6f_u8, 0x2b_u8, 0xc8_u8, 0xab_u8, 0x1d_u8])
+    getter lpVtbl : ISpatialAudioObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3055,23 +3139,27 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectRenderStreamBaseVtable,
-    query_interface : Proc(ISpatialAudioObjectRenderStreamBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObjectRenderStreamBase*, UInt32),
-    release : Proc(ISpatialAudioObjectRenderStreamBase*, UInt32),
-    get_available_dynamic_object_count : Proc(ISpatialAudioObjectRenderStreamBase*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_service : Proc(ISpatialAudioObjectRenderStreamBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    start : Proc(ISpatialAudioObjectRenderStreamBase*, Win32cr::Foundation::HRESULT),
-    stop : Proc(ISpatialAudioObjectRenderStreamBase*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ISpatialAudioObjectRenderStreamBase*, Win32cr::Foundation::HRESULT),
-    begin_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamBase*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    end_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamBase*, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectRenderStreamBaseVtable
+    getter query_interface : Proc(ISpatialAudioObjectRenderStreamBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObjectRenderStreamBase*, UInt32)
+    getter release : Proc(ISpatialAudioObjectRenderStreamBase*, UInt32)
+    getter get_available_dynamic_object_count : Proc(ISpatialAudioObjectRenderStreamBase*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_service : Proc(ISpatialAudioObjectRenderStreamBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter start : Proc(ISpatialAudioObjectRenderStreamBase*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(ISpatialAudioObjectRenderStreamBase*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ISpatialAudioObjectRenderStreamBase*, Win32cr::Foundation::HRESULT)
+    getter begin_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamBase*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamBase*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_available_dynamic_object_count, @get_service, @start, @stop, @reset, @begin_updating_audio_objects, @end_updating_audio_objects)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObjectRenderStreamBase, lpVtbl : ISpatialAudioObjectRenderStreamBaseVtable* do
+  struct ISpatialAudioObjectRenderStreamBase
     GUID = LibC::GUID.new(0xfeaaf403_u32, 0xc1d8_u16, 0x450d_u16, StaticArray[0xaa_u8, 0x5_u8, 0xe0_u8, 0xcc_u8, 0xee_u8, 0x75_u8, 0x2_u8, 0xa8_u8])
+    getter lpVtbl : ISpatialAudioObjectRenderStreamBaseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObjectRenderStreamBase*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3106,24 +3194,28 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectRenderStreamVtable,
-    query_interface : Proc(ISpatialAudioObjectRenderStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObjectRenderStream*, UInt32),
-    release : Proc(ISpatialAudioObjectRenderStream*, UInt32),
-    get_available_dynamic_object_count : Proc(ISpatialAudioObjectRenderStream*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_service : Proc(ISpatialAudioObjectRenderStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    start : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Foundation::HRESULT),
-    stop : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Foundation::HRESULT),
-    begin_updating_audio_objects : Proc(ISpatialAudioObjectRenderStream*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    end_updating_audio_objects : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Foundation::HRESULT),
-    activate_spatial_audio_object : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Media::Audio::AudioObjectType, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectRenderStreamVtable
+    getter query_interface : Proc(ISpatialAudioObjectRenderStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObjectRenderStream*, UInt32)
+    getter release : Proc(ISpatialAudioObjectRenderStream*, UInt32)
+    getter get_available_dynamic_object_count : Proc(ISpatialAudioObjectRenderStream*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_service : Proc(ISpatialAudioObjectRenderStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter start : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Foundation::HRESULT)
+    getter begin_updating_audio_objects : Proc(ISpatialAudioObjectRenderStream*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_updating_audio_objects : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Foundation::HRESULT)
+    getter activate_spatial_audio_object : Proc(ISpatialAudioObjectRenderStream*, Win32cr::Media::Audio::AudioObjectType, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_available_dynamic_object_count, @get_service, @start, @stop, @reset, @begin_updating_audio_objects, @end_updating_audio_objects, @activate_spatial_audio_object)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObjectRenderStream, lpVtbl : ISpatialAudioObjectRenderStreamVtable* do
+  struct ISpatialAudioObjectRenderStream
     GUID = LibC::GUID.new(0xbab5f473_u32, 0xb423_u16, 0x477b_u16, StaticArray[0x85_u8, 0xf5_u8, 0xb5_u8, 0xa3_u8, 0x32_u8, 0xa0_u8, 0x41_u8, 0x53_u8])
+    getter lpVtbl : ISpatialAudioObjectRenderStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObjectRenderStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3161,17 +3253,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectRenderStreamNotifyVtable,
-    query_interface : Proc(ISpatialAudioObjectRenderStreamNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObjectRenderStreamNotify*, UInt32),
-    release : Proc(ISpatialAudioObjectRenderStreamNotify*, UInt32),
-    on_available_dynamic_object_count_change : Proc(ISpatialAudioObjectRenderStreamNotify*, Void*, Int64, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectRenderStreamNotifyVtable
+    getter query_interface : Proc(ISpatialAudioObjectRenderStreamNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObjectRenderStreamNotify*, UInt32)
+    getter release : Proc(ISpatialAudioObjectRenderStreamNotify*, UInt32)
+    getter on_available_dynamic_object_count_change : Proc(ISpatialAudioObjectRenderStreamNotify*, Void*, Int64, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_available_dynamic_object_count_change)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObjectRenderStreamNotify, lpVtbl : ISpatialAudioObjectRenderStreamNotifyVtable* do
+  struct ISpatialAudioObjectRenderStreamNotify
     GUID = LibC::GUID.new(0xdddf83e6_u32, 0x68d7_u16, 0x4c70_u16, StaticArray[0x88_u8, 0x3f_u8, 0xa1_u8, 0x83_u8, 0x6a_u8, 0xfb_u8, 0x4a_u8, 0x50_u8])
+    getter lpVtbl : ISpatialAudioObjectRenderStreamNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObjectRenderStreamNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3188,24 +3284,28 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioClientVtable,
-    query_interface : Proc(ISpatialAudioClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioClient*, UInt32),
-    release : Proc(ISpatialAudioClient*, UInt32),
-    get_static_object_position : Proc(ISpatialAudioClient*, Win32cr::Media::Audio::AudioObjectType, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_native_static_object_type_mask : Proc(ISpatialAudioClient*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT),
-    get_max_dynamic_object_count : Proc(ISpatialAudioClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_supported_audio_object_format_enumerator : Proc(ISpatialAudioClient*, Void**, Win32cr::Foundation::HRESULT),
-    get_max_frame_count : Proc(ISpatialAudioClient*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_audio_object_format_supported : Proc(ISpatialAudioClient*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    is_spatial_audio_stream_available : Proc(ISpatialAudioClient*, LibC::GUID*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    activate_spatial_audio_stream : Proc(ISpatialAudioClient*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioClientVtable
+    getter query_interface : Proc(ISpatialAudioClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioClient*, UInt32)
+    getter release : Proc(ISpatialAudioClient*, UInt32)
+    getter get_static_object_position : Proc(ISpatialAudioClient*, Win32cr::Media::Audio::AudioObjectType, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_native_static_object_type_mask : Proc(ISpatialAudioClient*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT)
+    getter get_max_dynamic_object_count : Proc(ISpatialAudioClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_supported_audio_object_format_enumerator : Proc(ISpatialAudioClient*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_max_frame_count : Proc(ISpatialAudioClient*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_audio_object_format_supported : Proc(ISpatialAudioClient*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter is_spatial_audio_stream_available : Proc(ISpatialAudioClient*, LibC::GUID*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter activate_spatial_audio_stream : Proc(ISpatialAudioClient*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_static_object_position, @get_native_static_object_type_mask, @get_max_dynamic_object_count, @get_supported_audio_object_format_enumerator, @get_max_frame_count, @is_audio_object_format_supported, @is_spatial_audio_stream_available, @activate_spatial_audio_stream)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioClient, lpVtbl : ISpatialAudioClientVtable* do
+  struct ISpatialAudioClient
     GUID = LibC::GUID.new(0xbbf8e066_u32, 0xaaaa_u16, 0x49be_u16, StaticArray[0x9a_u8, 0x4d_u8, 0xfd_u8, 0x2a_u8, 0x85_u8, 0x8e_u8, 0xa2_u8, 0x7f_u8])
+    getter lpVtbl : ISpatialAudioClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3243,26 +3343,30 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioClient2Vtable,
-    query_interface : Proc(ISpatialAudioClient2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioClient2*, UInt32),
-    release : Proc(ISpatialAudioClient2*, UInt32),
-    get_static_object_position : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::AudioObjectType, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_native_static_object_type_mask : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT),
-    get_max_dynamic_object_count : Proc(ISpatialAudioClient2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_supported_audio_object_format_enumerator : Proc(ISpatialAudioClient2*, Void**, Win32cr::Foundation::HRESULT),
-    get_max_frame_count : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_audio_object_format_supported : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    is_spatial_audio_stream_available : Proc(ISpatialAudioClient2*, LibC::GUID*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    activate_spatial_audio_stream : Proc(ISpatialAudioClient2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    is_offload_capable : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_max_frame_count_for_category : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::BOOL, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioClient2Vtable
+    getter query_interface : Proc(ISpatialAudioClient2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioClient2*, UInt32)
+    getter release : Proc(ISpatialAudioClient2*, UInt32)
+    getter get_static_object_position : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::AudioObjectType, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_native_static_object_type_mask : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT)
+    getter get_max_dynamic_object_count : Proc(ISpatialAudioClient2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_supported_audio_object_format_enumerator : Proc(ISpatialAudioClient2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_max_frame_count : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_audio_object_format_supported : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter is_spatial_audio_stream_available : Proc(ISpatialAudioClient2*, LibC::GUID*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter activate_spatial_audio_stream : Proc(ISpatialAudioClient2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_offload_capable : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_max_frame_count_for_category : Proc(ISpatialAudioClient2*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::BOOL, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_static_object_position, @get_native_static_object_type_mask, @get_max_dynamic_object_count, @get_supported_audio_object_format_enumerator, @get_max_frame_count, @is_audio_object_format_supported, @is_spatial_audio_stream_available, @activate_spatial_audio_stream, @is_offload_capable, @get_max_frame_count_for_category)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioClient2, lpVtbl : ISpatialAudioClient2Vtable* do
+  struct ISpatialAudioClient2
     GUID = LibC::GUID.new(0xcaabe452_u32, 0xa66a_u16, 0x4bee_u16, StaticArray[0xa9_u8, 0x3e_u8, 0xe3_u8, 0x20_u8, 0x46_u8, 0x3f_u8, 0x6a_u8, 0x53_u8])
+    getter lpVtbl : ISpatialAudioClient2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioClient2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3306,26 +3410,30 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectForHrtfVtable,
-    query_interface : Proc(ISpatialAudioObjectForHrtf*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObjectForHrtf*, UInt32),
-    release : Proc(ISpatialAudioObjectForHrtf*, UInt32),
-    get_buffer : Proc(ISpatialAudioObjectForHrtf*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_end_of_stream : Proc(ISpatialAudioObjectForHrtf*, UInt32, Win32cr::Foundation::HRESULT),
-    is_active : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_audio_object_type : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT),
-    set_position : Proc(ISpatialAudioObjectForHrtf*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    set_gain : Proc(ISpatialAudioObjectForHrtf*, Float32, Win32cr::Foundation::HRESULT),
-    set_orientation : Proc(ISpatialAudioObjectForHrtf*, Float32**, Win32cr::Foundation::HRESULT),
-    set_environment : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Media::Audio::SpatialAudioHrtfEnvironmentType, Win32cr::Foundation::HRESULT),
-    set_distance_decay : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Media::Audio::SpatialAudioHrtfDistanceDecay*, Win32cr::Foundation::HRESULT),
-    set_directivity : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Media::Audio::SpatialAudioHrtfDirectivityUnion*, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectForHrtfVtable
+    getter query_interface : Proc(ISpatialAudioObjectForHrtf*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObjectForHrtf*, UInt32)
+    getter release : Proc(ISpatialAudioObjectForHrtf*, UInt32)
+    getter get_buffer : Proc(ISpatialAudioObjectForHrtf*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_end_of_stream : Proc(ISpatialAudioObjectForHrtf*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_active : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_audio_object_type : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT)
+    getter set_position : Proc(ISpatialAudioObjectForHrtf*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_gain : Proc(ISpatialAudioObjectForHrtf*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_orientation : Proc(ISpatialAudioObjectForHrtf*, Float32**, Win32cr::Foundation::HRESULT)
+    getter set_environment : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Media::Audio::SpatialAudioHrtfEnvironmentType, Win32cr::Foundation::HRESULT)
+    getter set_distance_decay : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Media::Audio::SpatialAudioHrtfDistanceDecay*, Win32cr::Foundation::HRESULT)
+    getter set_directivity : Proc(ISpatialAudioObjectForHrtf*, Win32cr::Media::Audio::SpatialAudioHrtfDirectivityUnion*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer, @set_end_of_stream, @is_active, @get_audio_object_type, @set_position, @set_gain, @set_orientation, @set_environment, @set_distance_decay, @set_directivity)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObjectForHrtf, lpVtbl : ISpatialAudioObjectForHrtfVtable* do
+  struct ISpatialAudioObjectForHrtf
     GUID = LibC::GUID.new(0xd7436ade_u32, 0x1978_u16, 0x4e14_u16, StaticArray[0xab_u8, 0xa0_u8, 0x55_u8, 0x5b_u8, 0xd8_u8, 0xeb_u8, 0x83_u8, 0xb4_u8])
+    getter lpVtbl : ISpatialAudioObjectForHrtfVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObjectForHrtf*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3369,24 +3477,28 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectRenderStreamForHrtfVtable,
-    query_interface : Proc(ISpatialAudioObjectRenderStreamForHrtf*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObjectRenderStreamForHrtf*, UInt32),
-    release : Proc(ISpatialAudioObjectRenderStreamForHrtf*, UInt32),
-    get_available_dynamic_object_count : Proc(ISpatialAudioObjectRenderStreamForHrtf*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_service : Proc(ISpatialAudioObjectRenderStreamForHrtf*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    start : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Foundation::HRESULT),
-    stop : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Foundation::HRESULT),
-    begin_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamForHrtf*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    end_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Foundation::HRESULT),
-    activate_spatial_audio_object_for_hrtf : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Media::Audio::AudioObjectType, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectRenderStreamForHrtfVtable
+    getter query_interface : Proc(ISpatialAudioObjectRenderStreamForHrtf*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObjectRenderStreamForHrtf*, UInt32)
+    getter release : Proc(ISpatialAudioObjectRenderStreamForHrtf*, UInt32)
+    getter get_available_dynamic_object_count : Proc(ISpatialAudioObjectRenderStreamForHrtf*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_service : Proc(ISpatialAudioObjectRenderStreamForHrtf*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter start : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Foundation::HRESULT)
+    getter begin_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamForHrtf*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Foundation::HRESULT)
+    getter activate_spatial_audio_object_for_hrtf : Proc(ISpatialAudioObjectRenderStreamForHrtf*, Win32cr::Media::Audio::AudioObjectType, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_available_dynamic_object_count, @get_service, @start, @stop, @reset, @begin_updating_audio_objects, @end_updating_audio_objects, @activate_spatial_audio_object_for_hrtf)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObjectRenderStreamForHrtf, lpVtbl : ISpatialAudioObjectRenderStreamForHrtfVtable* do
+  struct ISpatialAudioObjectRenderStreamForHrtf
     GUID = LibC::GUID.new(0xe08deef9_u32, 0x5363_u16, 0x406e_u16, StaticArray[0x9f_u8, 0xdc_u8, 0x8_u8, 0xe_u8, 0xe2_u8, 0x47_u8, 0xbb_u8, 0xe0_u8])
+    getter lpVtbl : ISpatialAudioObjectRenderStreamForHrtfVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObjectRenderStreamForHrtf*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3424,21 +3536,25 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IMMNotificationClientVtable,
-    query_interface : Proc(IMMNotificationClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMMNotificationClient*, UInt32),
-    release : Proc(IMMNotificationClient*, UInt32),
-    on_device_state_changed : Proc(IMMNotificationClient*, Win32cr::Foundation::PWSTR, Win32cr::Media::Audio::DEVICE_STATE, Win32cr::Foundation::HRESULT),
-    on_device_added : Proc(IMMNotificationClient*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_device_removed : Proc(IMMNotificationClient*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_default_device_changed : Proc(IMMNotificationClient*, Win32cr::Media::Audio::EDataFlow, Win32cr::Media::Audio::ERole, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_property_value_changed : Proc(IMMNotificationClient*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PROPERTYKEY, Win32cr::Foundation::HRESULT)
-
+  struct IMMNotificationClientVtable
+    getter query_interface : Proc(IMMNotificationClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMMNotificationClient*, UInt32)
+    getter release : Proc(IMMNotificationClient*, UInt32)
+    getter on_device_state_changed : Proc(IMMNotificationClient*, Win32cr::Foundation::PWSTR, Win32cr::Media::Audio::DEVICE_STATE, Win32cr::Foundation::HRESULT)
+    getter on_device_added : Proc(IMMNotificationClient*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_device_removed : Proc(IMMNotificationClient*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_default_device_changed : Proc(IMMNotificationClient*, Win32cr::Media::Audio::EDataFlow, Win32cr::Media::Audio::ERole, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_property_value_changed : Proc(IMMNotificationClient*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PROPERTYKEY, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_device_state_changed, @on_device_added, @on_device_removed, @on_default_device_changed, @on_property_value_changed)
+    end
+  end
 
   @[Extern]
-  record IMMNotificationClient, lpVtbl : IMMNotificationClientVtable* do
+  struct IMMNotificationClient
     GUID = LibC::GUID.new(0x7991eec9_u32, 0x7e89_u16, 0x4d85_u16, StaticArray[0x83_u8, 0x90_u8, 0x6c_u8, 0x70_u8, 0x3c_u8, 0xec_u8, 0x60_u8, 0xc0_u8])
+    getter lpVtbl : IMMNotificationClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMMNotificationClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3467,20 +3583,24 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IMMDeviceVtable,
-    query_interface : Proc(IMMDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMMDevice*, UInt32),
-    release : Proc(IMMDevice*, UInt32),
-    activate : Proc(IMMDevice*, LibC::GUID*, Win32cr::System::Com::CLSCTX, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    open_property_store : Proc(IMMDevice*, Win32cr::System::Com::STGM, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IMMDevice*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IMMDevice*, Win32cr::Media::Audio::DEVICE_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct IMMDeviceVtable
+    getter query_interface : Proc(IMMDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMMDevice*, UInt32)
+    getter release : Proc(IMMDevice*, UInt32)
+    getter activate : Proc(IMMDevice*, LibC::GUID*, Win32cr::System::Com::CLSCTX, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_property_store : Proc(IMMDevice*, Win32cr::System::Com::STGM, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IMMDevice*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IMMDevice*, Win32cr::Media::Audio::DEVICE_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate, @open_property_store, @get_id, @get_state)
+    end
+  end
 
   @[Extern]
-  record IMMDevice, lpVtbl : IMMDeviceVtable* do
+  struct IMMDevice
     GUID = LibC::GUID.new(0xd666063f_u32, 0x1587_u16, 0x4e43_u16, StaticArray[0x81_u8, 0xf1_u8, 0xb9_u8, 0x48_u8, 0xe8_u8, 0x7_u8, 0x36_u8, 0x3f_u8])
+    getter lpVtbl : IMMDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMMDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3506,18 +3626,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IMMDeviceCollectionVtable,
-    query_interface : Proc(IMMDeviceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMMDeviceCollection*, UInt32),
-    release : Proc(IMMDeviceCollection*, UInt32),
-    get_count : Proc(IMMDeviceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IMMDeviceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMMDeviceCollectionVtable
+    getter query_interface : Proc(IMMDeviceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMMDeviceCollection*, UInt32)
+    getter release : Proc(IMMDeviceCollection*, UInt32)
+    getter get_count : Proc(IMMDeviceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IMMDeviceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @item)
+    end
+  end
 
   @[Extern]
-  record IMMDeviceCollection, lpVtbl : IMMDeviceCollectionVtable* do
+  struct IMMDeviceCollection
     GUID = LibC::GUID.new(0xbd7a1be_u32, 0x7a1a_u16, 0x44db_u16, StaticArray[0x83_u8, 0x97_u8, 0xcc_u8, 0x53_u8, 0x92_u8, 0x38_u8, 0x7b_u8, 0x5e_u8])
+    getter lpVtbl : IMMDeviceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMMDeviceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3537,17 +3661,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IMMEndpointVtable,
-    query_interface : Proc(IMMEndpoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMMEndpoint*, UInt32),
-    release : Proc(IMMEndpoint*, UInt32),
-    get_data_flow : Proc(IMMEndpoint*, Win32cr::Media::Audio::EDataFlow*, Win32cr::Foundation::HRESULT)
-
+  struct IMMEndpointVtable
+    getter query_interface : Proc(IMMEndpoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMMEndpoint*, UInt32)
+    getter release : Proc(IMMEndpoint*, UInt32)
+    getter get_data_flow : Proc(IMMEndpoint*, Win32cr::Media::Audio::EDataFlow*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_data_flow)
+    end
+  end
 
   @[Extern]
-  record IMMEndpoint, lpVtbl : IMMEndpointVtable* do
+  struct IMMEndpoint
     GUID = LibC::GUID.new(0x1be09788_u32, 0x6894_u16, 0x4089_u16, StaticArray[0x85_u8, 0x86_u8, 0x9a_u8, 0x2a_u8, 0x6c_u8, 0x26_u8, 0x5a_u8, 0xc5_u8])
+    getter lpVtbl : IMMEndpointVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMMEndpoint*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3564,21 +3692,25 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IMMDeviceEnumeratorVtable,
-    query_interface : Proc(IMMDeviceEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMMDeviceEnumerator*, UInt32),
-    release : Proc(IMMDeviceEnumerator*, UInt32),
-    enum_audio_endpoints : Proc(IMMDeviceEnumerator*, Win32cr::Media::Audio::EDataFlow, Win32cr::Media::Audio::DEVICE_STATE, Void**, Win32cr::Foundation::HRESULT),
-    get_default_audio_endpoint : Proc(IMMDeviceEnumerator*, Win32cr::Media::Audio::EDataFlow, Win32cr::Media::Audio::ERole, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IMMDeviceEnumerator*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    register_endpoint_notification_callback : Proc(IMMDeviceEnumerator*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_endpoint_notification_callback : Proc(IMMDeviceEnumerator*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMMDeviceEnumeratorVtable
+    getter query_interface : Proc(IMMDeviceEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMMDeviceEnumerator*, UInt32)
+    getter release : Proc(IMMDeviceEnumerator*, UInt32)
+    getter enum_audio_endpoints : Proc(IMMDeviceEnumerator*, Win32cr::Media::Audio::EDataFlow, Win32cr::Media::Audio::DEVICE_STATE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_audio_endpoint : Proc(IMMDeviceEnumerator*, Win32cr::Media::Audio::EDataFlow, Win32cr::Media::Audio::ERole, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IMMDeviceEnumerator*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter register_endpoint_notification_callback : Proc(IMMDeviceEnumerator*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_endpoint_notification_callback : Proc(IMMDeviceEnumerator*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_audio_endpoints, @get_default_audio_endpoint, @get_device, @register_endpoint_notification_callback, @unregister_endpoint_notification_callback)
+    end
+  end
 
   @[Extern]
-  record IMMDeviceEnumerator, lpVtbl : IMMDeviceEnumeratorVtable* do
+  struct IMMDeviceEnumerator
     GUID = LibC::GUID.new(0xa95664d2_u32, 0x9614_u16, 0x4f35_u16, StaticArray[0xa7_u8, 0x46_u8, 0xde_u8, 0x8d_u8, 0xb6_u8, 0x36_u8, 0x17_u8, 0xe6_u8])
+    getter lpVtbl : IMMDeviceEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMMDeviceEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3607,17 +3739,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IMMDeviceActivatorVtable,
-    query_interface : Proc(IMMDeviceActivator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMMDeviceActivator*, UInt32),
-    release : Proc(IMMDeviceActivator*, UInt32),
-    activate : Proc(IMMDeviceActivator*, LibC::GUID*, Void*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMMDeviceActivatorVtable
+    getter query_interface : Proc(IMMDeviceActivator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMMDeviceActivator*, UInt32)
+    getter release : Proc(IMMDeviceActivator*, UInt32)
+    getter activate : Proc(IMMDeviceActivator*, LibC::GUID*, Void*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate)
+    end
+  end
 
   @[Extern]
-  record IMMDeviceActivator, lpVtbl : IMMDeviceActivatorVtable* do
+  struct IMMDeviceActivator
     GUID = LibC::GUID.new(0x3b0d0ea4_u32, 0xd0a9_u16, 0x4b0e_u16, StaticArray[0x93_u8, 0x5b_u8, 0x9_u8, 0x51_u8, 0x67_u8, 0x46_u8, 0xfa_u8, 0xc0_u8])
+    getter lpVtbl : IMMDeviceActivatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMMDeviceActivator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3634,17 +3770,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IActivateAudioInterfaceCompletionHandlerVtable,
-    query_interface : Proc(IActivateAudioInterfaceCompletionHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActivateAudioInterfaceCompletionHandler*, UInt32),
-    release : Proc(IActivateAudioInterfaceCompletionHandler*, UInt32),
-    activate_completed : Proc(IActivateAudioInterfaceCompletionHandler*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IActivateAudioInterfaceCompletionHandlerVtable
+    getter query_interface : Proc(IActivateAudioInterfaceCompletionHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActivateAudioInterfaceCompletionHandler*, UInt32)
+    getter release : Proc(IActivateAudioInterfaceCompletionHandler*, UInt32)
+    getter activate_completed : Proc(IActivateAudioInterfaceCompletionHandler*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate_completed)
+    end
+  end
 
   @[Extern]
-  record IActivateAudioInterfaceCompletionHandler, lpVtbl : IActivateAudioInterfaceCompletionHandlerVtable* do
+  struct IActivateAudioInterfaceCompletionHandler
     GUID = LibC::GUID.new(0x41d949ab_u32, 0x9862_u16, 0x444a_u16, StaticArray[0x80_u8, 0xf6_u8, 0xc2_u8, 0x61_u8, 0x33_u8, 0x4d_u8, 0xa5_u8, 0xeb_u8])
+    getter lpVtbl : IActivateAudioInterfaceCompletionHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActivateAudioInterfaceCompletionHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3661,17 +3801,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IActivateAudioInterfaceAsyncOperationVtable,
-    query_interface : Proc(IActivateAudioInterfaceAsyncOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActivateAudioInterfaceAsyncOperation*, UInt32),
-    release : Proc(IActivateAudioInterfaceAsyncOperation*, UInt32),
-    get_activate_result : Proc(IActivateAudioInterfaceAsyncOperation*, Win32cr::Foundation::HRESULT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActivateAudioInterfaceAsyncOperationVtable
+    getter query_interface : Proc(IActivateAudioInterfaceAsyncOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActivateAudioInterfaceAsyncOperation*, UInt32)
+    getter release : Proc(IActivateAudioInterfaceAsyncOperation*, UInt32)
+    getter get_activate_result : Proc(IActivateAudioInterfaceAsyncOperation*, Win32cr::Foundation::HRESULT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_activate_result)
+    end
+  end
 
   @[Extern]
-  record IActivateAudioInterfaceAsyncOperation, lpVtbl : IActivateAudioInterfaceAsyncOperationVtable* do
+  struct IActivateAudioInterfaceAsyncOperation
     GUID = LibC::GUID.new(0x72a22d78_u32, 0xcde4_u16, 0x431d_u16, StaticArray[0xb8_u8, 0xcc_u8, 0x84_u8, 0x3a_u8, 0x71_u8, 0x19_u8, 0x9b_u8, 0x6d_u8])
+    getter lpVtbl : IActivateAudioInterfaceAsyncOperationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActivateAudioInterfaceAsyncOperation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3688,17 +3832,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioSystemEffectsPropertyChangeNotificationClientVtable,
-    query_interface : Proc(IAudioSystemEffectsPropertyChangeNotificationClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSystemEffectsPropertyChangeNotificationClient*, UInt32),
-    release : Proc(IAudioSystemEffectsPropertyChangeNotificationClient*, UInt32),
-    on_property_changed : Proc(IAudioSystemEffectsPropertyChangeNotificationClient*, Win32cr::Media::Audio::AUDIO_SYSTEMEFFECTS_PROPERTYSTORE_TYPE, Win32cr::Foundation::PROPERTYKEY, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSystemEffectsPropertyChangeNotificationClientVtable
+    getter query_interface : Proc(IAudioSystemEffectsPropertyChangeNotificationClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSystemEffectsPropertyChangeNotificationClient*, UInt32)
+    getter release : Proc(IAudioSystemEffectsPropertyChangeNotificationClient*, UInt32)
+    getter on_property_changed : Proc(IAudioSystemEffectsPropertyChangeNotificationClient*, Win32cr::Media::Audio::AUDIO_SYSTEMEFFECTS_PROPERTYSTORE_TYPE, Win32cr::Foundation::PROPERTYKEY, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_property_changed)
+    end
+  end
 
   @[Extern]
-  record IAudioSystemEffectsPropertyChangeNotificationClient, lpVtbl : IAudioSystemEffectsPropertyChangeNotificationClientVtable* do
+  struct IAudioSystemEffectsPropertyChangeNotificationClient
     GUID = LibC::GUID.new(0x20049d40_u32, 0x56d5_u16, 0x400e_u16, StaticArray[0xa2_u8, 0xef_u8, 0x38_u8, 0x55_u8, 0x99_u8, 0xfe_u8, 0xed_u8, 0x49_u8])
+    getter lpVtbl : IAudioSystemEffectsPropertyChangeNotificationClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSystemEffectsPropertyChangeNotificationClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3715,23 +3863,27 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioSystemEffectsPropertyStoreVtable,
-    query_interface : Proc(IAudioSystemEffectsPropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSystemEffectsPropertyStore*, UInt32),
-    release : Proc(IAudioSystemEffectsPropertyStore*, UInt32),
-    open_default_property_store : Proc(IAudioSystemEffectsPropertyStore*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_user_property_store : Proc(IAudioSystemEffectsPropertyStore*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_volatile_property_store : Proc(IAudioSystemEffectsPropertyStore*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    reset_user_property_store : Proc(IAudioSystemEffectsPropertyStore*, Win32cr::Foundation::HRESULT),
-    reset_volatile_property_store : Proc(IAudioSystemEffectsPropertyStore*, Win32cr::Foundation::HRESULT),
-    register_property_change_notification : Proc(IAudioSystemEffectsPropertyStore*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_property_change_notification : Proc(IAudioSystemEffectsPropertyStore*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSystemEffectsPropertyStoreVtable
+    getter query_interface : Proc(IAudioSystemEffectsPropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSystemEffectsPropertyStore*, UInt32)
+    getter release : Proc(IAudioSystemEffectsPropertyStore*, UInt32)
+    getter open_default_property_store : Proc(IAudioSystemEffectsPropertyStore*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_user_property_store : Proc(IAudioSystemEffectsPropertyStore*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_volatile_property_store : Proc(IAudioSystemEffectsPropertyStore*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter reset_user_property_store : Proc(IAudioSystemEffectsPropertyStore*, Win32cr::Foundation::HRESULT)
+    getter reset_volatile_property_store : Proc(IAudioSystemEffectsPropertyStore*, Win32cr::Foundation::HRESULT)
+    getter register_property_change_notification : Proc(IAudioSystemEffectsPropertyStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_property_change_notification : Proc(IAudioSystemEffectsPropertyStore*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open_default_property_store, @open_user_property_store, @open_volatile_property_store, @reset_user_property_store, @reset_volatile_property_store, @register_property_change_notification, @unregister_property_change_notification)
+    end
+  end
 
   @[Extern]
-  record IAudioSystemEffectsPropertyStore, lpVtbl : IAudioSystemEffectsPropertyStoreVtable* do
+  struct IAudioSystemEffectsPropertyStore
     GUID = LibC::GUID.new(0x302ae7f9_u32, 0xd7e0_u16, 0x43e4_u16, StaticArray[0x97_u8, 0x1b_u8, 0x1f_u8, 0x82_u8, 0x93_u8, 0x61_u8, 0x3d_u8, 0x2a_u8])
+    getter lpVtbl : IAudioSystemEffectsPropertyStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSystemEffectsPropertyStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3766,22 +3918,26 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IPerChannelDbLevelVtable,
-    query_interface : Proc(IPerChannelDbLevel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPerChannelDbLevel*, UInt32),
-    release : Proc(IPerChannelDbLevel*, UInt32),
-    get_channel_count : Proc(IPerChannelDbLevel*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_level_range : Proc(IPerChannelDbLevel*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_level : Proc(IPerChannelDbLevel*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_level : Proc(IPerChannelDbLevel*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_uniform : Proc(IPerChannelDbLevel*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_all_channels : Proc(IPerChannelDbLevel*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IPerChannelDbLevelVtable
+    getter query_interface : Proc(IPerChannelDbLevel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPerChannelDbLevel*, UInt32)
+    getter release : Proc(IPerChannelDbLevel*, UInt32)
+    getter get_channel_count : Proc(IPerChannelDbLevel*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_level_range : Proc(IPerChannelDbLevel*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_level : Proc(IPerChannelDbLevel*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_level : Proc(IPerChannelDbLevel*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_uniform : Proc(IPerChannelDbLevel*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_all_channels : Proc(IPerChannelDbLevel*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_channel_count, @get_level_range, @get_level, @set_level, @set_level_uniform, @set_level_all_channels)
+    end
+  end
 
   @[Extern]
-  record IPerChannelDbLevel, lpVtbl : IPerChannelDbLevelVtable* do
+  struct IPerChannelDbLevel
     GUID = LibC::GUID.new(0xc2f8e001_u32, 0xf205_u16, 0x4bc9_u16, StaticArray[0x99_u8, 0xbc_u8, 0xc1_u8, 0x3b_u8, 0x1e_u8, 0x4_u8, 0x8c_u8, 0xcb_u8])
+    getter lpVtbl : IPerChannelDbLevelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPerChannelDbLevel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3813,22 +3969,26 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioVolumeLevelVtable,
-    query_interface : Proc(IAudioVolumeLevel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioVolumeLevel*, UInt32),
-    release : Proc(IAudioVolumeLevel*, UInt32),
-    get_channel_count : Proc(IAudioVolumeLevel*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_level_range : Proc(IAudioVolumeLevel*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_level : Proc(IAudioVolumeLevel*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_level : Proc(IAudioVolumeLevel*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_uniform : Proc(IAudioVolumeLevel*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_all_channels : Proc(IAudioVolumeLevel*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioVolumeLevelVtable
+    getter query_interface : Proc(IAudioVolumeLevel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioVolumeLevel*, UInt32)
+    getter release : Proc(IAudioVolumeLevel*, UInt32)
+    getter get_channel_count : Proc(IAudioVolumeLevel*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_level_range : Proc(IAudioVolumeLevel*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_level : Proc(IAudioVolumeLevel*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_level : Proc(IAudioVolumeLevel*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_uniform : Proc(IAudioVolumeLevel*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_all_channels : Proc(IAudioVolumeLevel*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_channel_count, @get_level_range, @get_level, @set_level, @set_level_uniform, @set_level_all_channels)
+    end
+  end
 
   @[Extern]
-  record IAudioVolumeLevel, lpVtbl : IAudioVolumeLevelVtable* do
+  struct IAudioVolumeLevel
     GUID = LibC::GUID.new(0x7fb7b48f_u32, 0x531d_u16, 0x44a2_u16, StaticArray[0xbc_u8, 0xb3_u8, 0x5a_u8, 0xd5_u8, 0xa1_u8, 0x34_u8, 0xb3_u8, 0xdc_u8])
+    getter lpVtbl : IAudioVolumeLevelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioVolumeLevel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3860,18 +4020,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioChannelConfigVtable,
-    query_interface : Proc(IAudioChannelConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioChannelConfig*, UInt32),
-    release : Proc(IAudioChannelConfig*, UInt32),
-    set_channel_config : Proc(IAudioChannelConfig*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_channel_config : Proc(IAudioChannelConfig*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioChannelConfigVtable
+    getter query_interface : Proc(IAudioChannelConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioChannelConfig*, UInt32)
+    getter release : Proc(IAudioChannelConfig*, UInt32)
+    getter set_channel_config : Proc(IAudioChannelConfig*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_channel_config : Proc(IAudioChannelConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_channel_config, @get_channel_config)
+    end
+  end
 
   @[Extern]
-  record IAudioChannelConfig, lpVtbl : IAudioChannelConfigVtable* do
+  struct IAudioChannelConfig
     GUID = LibC::GUID.new(0xbb11c46f_u32, 0xec28_u16, 0x493c_u16, StaticArray[0xb8_u8, 0x8a_u8, 0x5d_u8, 0xb8_u8, 0x80_u8, 0x62_u8, 0xce_u8, 0x98_u8])
+    getter lpVtbl : IAudioChannelConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioChannelConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3891,18 +4055,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioLoudnessVtable,
-    query_interface : Proc(IAudioLoudness*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioLoudness*, UInt32),
-    release : Proc(IAudioLoudness*, UInt32),
-    get_enabled : Proc(IAudioLoudness*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_enabled : Proc(IAudioLoudness*, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioLoudnessVtable
+    getter query_interface : Proc(IAudioLoudness*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioLoudness*, UInt32)
+    getter release : Proc(IAudioLoudness*, UInt32)
+    getter get_enabled : Proc(IAudioLoudness*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_enabled : Proc(IAudioLoudness*, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_enabled, @set_enabled)
+    end
+  end
 
   @[Extern]
-  record IAudioLoudness, lpVtbl : IAudioLoudnessVtable* do
+  struct IAudioLoudness
     GUID = LibC::GUID.new(0x7d8b1437_u32, 0xdd53_u16, 0x4350_u16, StaticArray[0x9c_u8, 0x1b_u8, 0x1e_u8, 0xe2_u8, 0x89_u8, 0xb_u8, 0xd9_u8, 0x38_u8])
+    getter lpVtbl : IAudioLoudnessVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioLoudness*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3922,18 +4090,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioInputSelectorVtable,
-    query_interface : Proc(IAudioInputSelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioInputSelector*, UInt32),
-    release : Proc(IAudioInputSelector*, UInt32),
-    get_selection : Proc(IAudioInputSelector*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_selection : Proc(IAudioInputSelector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioInputSelectorVtable
+    getter query_interface : Proc(IAudioInputSelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioInputSelector*, UInt32)
+    getter release : Proc(IAudioInputSelector*, UInt32)
+    getter get_selection : Proc(IAudioInputSelector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_selection : Proc(IAudioInputSelector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_selection, @set_selection)
+    end
+  end
 
   @[Extern]
-  record IAudioInputSelector, lpVtbl : IAudioInputSelectorVtable* do
+  struct IAudioInputSelector
     GUID = LibC::GUID.new(0x4f03dc02_u32, 0x5e6e_u16, 0x4653_u16, StaticArray[0x8f_u8, 0x72_u8, 0xa0_u8, 0x30_u8, 0xc1_u8, 0x23_u8, 0xd5_u8, 0x98_u8])
+    getter lpVtbl : IAudioInputSelectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioInputSelector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3953,18 +4125,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioOutputSelectorVtable,
-    query_interface : Proc(IAudioOutputSelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioOutputSelector*, UInt32),
-    release : Proc(IAudioOutputSelector*, UInt32),
-    get_selection : Proc(IAudioOutputSelector*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_selection : Proc(IAudioOutputSelector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioOutputSelectorVtable
+    getter query_interface : Proc(IAudioOutputSelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioOutputSelector*, UInt32)
+    getter release : Proc(IAudioOutputSelector*, UInt32)
+    getter get_selection : Proc(IAudioOutputSelector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_selection : Proc(IAudioOutputSelector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_selection, @set_selection)
+    end
+  end
 
   @[Extern]
-  record IAudioOutputSelector, lpVtbl : IAudioOutputSelectorVtable* do
+  struct IAudioOutputSelector
     GUID = LibC::GUID.new(0xbb515f69_u32, 0x94a7_u16, 0x429e_u16, StaticArray[0x8b_u8, 0x9c_u8, 0x27_u8, 0x1b_u8, 0x3f_u8, 0x11_u8, 0xa3_u8, 0xab_u8])
+    getter lpVtbl : IAudioOutputSelectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioOutputSelector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3984,18 +4160,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioMuteVtable,
-    query_interface : Proc(IAudioMute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioMute*, UInt32),
-    release : Proc(IAudioMute*, UInt32),
-    set_mute : Proc(IAudioMute*, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_mute : Proc(IAudioMute*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioMuteVtable
+    getter query_interface : Proc(IAudioMute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioMute*, UInt32)
+    getter release : Proc(IAudioMute*, UInt32)
+    getter set_mute : Proc(IAudioMute*, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_mute : Proc(IAudioMute*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_mute, @get_mute)
+    end
+  end
 
   @[Extern]
-  record IAudioMute, lpVtbl : IAudioMuteVtable* do
+  struct IAudioMute
     GUID = LibC::GUID.new(0xdf45aeea_u32, 0xb74a_u16, 0x4b6b_u16, StaticArray[0xaf_u8, 0xad_u8, 0x23_u8, 0x66_u8, 0xb6_u8, 0xaa_u8, 0x1_u8, 0x2e_u8])
+    getter lpVtbl : IAudioMuteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioMute*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4015,22 +4195,26 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioBassVtable,
-    query_interface : Proc(IAudioBass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioBass*, UInt32),
-    release : Proc(IAudioBass*, UInt32),
-    get_channel_count : Proc(IAudioBass*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_level_range : Proc(IAudioBass*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_level : Proc(IAudioBass*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_level : Proc(IAudioBass*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_uniform : Proc(IAudioBass*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_all_channels : Proc(IAudioBass*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioBassVtable
+    getter query_interface : Proc(IAudioBass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioBass*, UInt32)
+    getter release : Proc(IAudioBass*, UInt32)
+    getter get_channel_count : Proc(IAudioBass*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_level_range : Proc(IAudioBass*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_level : Proc(IAudioBass*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_level : Proc(IAudioBass*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_uniform : Proc(IAudioBass*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_all_channels : Proc(IAudioBass*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_channel_count, @get_level_range, @get_level, @set_level, @set_level_uniform, @set_level_all_channels)
+    end
+  end
 
   @[Extern]
-  record IAudioBass, lpVtbl : IAudioBassVtable* do
+  struct IAudioBass
     GUID = LibC::GUID.new(0xa2b1a1d9_u32, 0x4db3_u16, 0x425d_u16, StaticArray[0xa2_u8, 0xb2_u8, 0xbd_u8, 0x33_u8, 0x5c_u8, 0xb3_u8, 0xe2_u8, 0xe5_u8])
+    getter lpVtbl : IAudioBassVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioBass*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4062,22 +4246,26 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioMidrangeVtable,
-    query_interface : Proc(IAudioMidrange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioMidrange*, UInt32),
-    release : Proc(IAudioMidrange*, UInt32),
-    get_channel_count : Proc(IAudioMidrange*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_level_range : Proc(IAudioMidrange*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_level : Proc(IAudioMidrange*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_level : Proc(IAudioMidrange*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_uniform : Proc(IAudioMidrange*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_all_channels : Proc(IAudioMidrange*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioMidrangeVtable
+    getter query_interface : Proc(IAudioMidrange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioMidrange*, UInt32)
+    getter release : Proc(IAudioMidrange*, UInt32)
+    getter get_channel_count : Proc(IAudioMidrange*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_level_range : Proc(IAudioMidrange*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_level : Proc(IAudioMidrange*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_level : Proc(IAudioMidrange*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_uniform : Proc(IAudioMidrange*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_all_channels : Proc(IAudioMidrange*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_channel_count, @get_level_range, @get_level, @set_level, @set_level_uniform, @set_level_all_channels)
+    end
+  end
 
   @[Extern]
-  record IAudioMidrange, lpVtbl : IAudioMidrangeVtable* do
+  struct IAudioMidrange
     GUID = LibC::GUID.new(0x5e54b6d7_u32, 0xb44b_u16, 0x40d9_u16, StaticArray[0x9a_u8, 0x9e_u8, 0xe6_u8, 0x91_u8, 0xd9_u8, 0xce_u8, 0x6e_u8, 0xdf_u8])
+    getter lpVtbl : IAudioMidrangeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioMidrange*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4109,22 +4297,26 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioTrebleVtable,
-    query_interface : Proc(IAudioTreble*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioTreble*, UInt32),
-    release : Proc(IAudioTreble*, UInt32),
-    get_channel_count : Proc(IAudioTreble*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_level_range : Proc(IAudioTreble*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_level : Proc(IAudioTreble*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_level : Proc(IAudioTreble*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_uniform : Proc(IAudioTreble*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_level_all_channels : Proc(IAudioTreble*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioTrebleVtable
+    getter query_interface : Proc(IAudioTreble*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioTreble*, UInt32)
+    getter release : Proc(IAudioTreble*, UInt32)
+    getter get_channel_count : Proc(IAudioTreble*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_level_range : Proc(IAudioTreble*, UInt32, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_level : Proc(IAudioTreble*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_level : Proc(IAudioTreble*, UInt32, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_uniform : Proc(IAudioTreble*, Float32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_level_all_channels : Proc(IAudioTreble*, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_channel_count, @get_level_range, @get_level, @set_level, @set_level_uniform, @set_level_all_channels)
+    end
+  end
 
   @[Extern]
-  record IAudioTreble, lpVtbl : IAudioTrebleVtable* do
+  struct IAudioTreble
     GUID = LibC::GUID.new(0xa717812_u32, 0x694e_u16, 0x4907_u16, StaticArray[0xb7_u8, 0x4b_u8, 0xba_u8, 0xfa_u8, 0x5c_u8, 0xfd_u8, 0xca_u8, 0x7b_u8])
+    getter lpVtbl : IAudioTrebleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioTreble*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4156,18 +4348,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioAutoGainControlVtable,
-    query_interface : Proc(IAudioAutoGainControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioAutoGainControl*, UInt32),
-    release : Proc(IAudioAutoGainControl*, UInt32),
-    get_enabled : Proc(IAudioAutoGainControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_enabled : Proc(IAudioAutoGainControl*, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioAutoGainControlVtable
+    getter query_interface : Proc(IAudioAutoGainControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioAutoGainControl*, UInt32)
+    getter release : Proc(IAudioAutoGainControl*, UInt32)
+    getter get_enabled : Proc(IAudioAutoGainControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_enabled : Proc(IAudioAutoGainControl*, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_enabled, @set_enabled)
+    end
+  end
 
   @[Extern]
-  record IAudioAutoGainControl, lpVtbl : IAudioAutoGainControlVtable* do
+  struct IAudioAutoGainControl
     GUID = LibC::GUID.new(0x85401fd4_u32, 0x6de4_u16, 0x4b9d_u16, StaticArray[0x98_u8, 0x69_u8, 0x2d_u8, 0x67_u8, 0x53_u8, 0xa8_u8, 0x2f_u8, 0x3c_u8])
+    getter lpVtbl : IAudioAutoGainControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioAutoGainControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4187,18 +4383,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioPeakMeterVtable,
-    query_interface : Proc(IAudioPeakMeter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioPeakMeter*, UInt32),
-    release : Proc(IAudioPeakMeter*, UInt32),
-    get_channel_count : Proc(IAudioPeakMeter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_level : Proc(IAudioPeakMeter*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioPeakMeterVtable
+    getter query_interface : Proc(IAudioPeakMeter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioPeakMeter*, UInt32)
+    getter release : Proc(IAudioPeakMeter*, UInt32)
+    getter get_channel_count : Proc(IAudioPeakMeter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_level : Proc(IAudioPeakMeter*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_channel_count, @get_level)
+    end
+  end
 
   @[Extern]
-  record IAudioPeakMeter, lpVtbl : IAudioPeakMeterVtable* do
+  struct IAudioPeakMeter
     GUID = LibC::GUID.new(0xdd79923c_u32, 0x599_u16, 0x45e0_u16, StaticArray[0xb8_u8, 0xb6_u8, 0xc8_u8, 0xdf_u8, 0x7d_u8, 0xb6_u8, 0xe7_u8, 0x96_u8])
+    getter lpVtbl : IAudioPeakMeterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioPeakMeter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4218,20 +4418,24 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IDeviceSpecificPropertyVtable,
-    query_interface : Proc(IDeviceSpecificProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDeviceSpecificProperty*, UInt32),
-    release : Proc(IDeviceSpecificProperty*, UInt32),
-    get_type : Proc(IDeviceSpecificProperty*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IDeviceSpecificProperty*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IDeviceSpecificProperty*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get4_b_range : Proc(IDeviceSpecificProperty*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IDeviceSpecificPropertyVtable
+    getter query_interface : Proc(IDeviceSpecificProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDeviceSpecificProperty*, UInt32)
+    getter release : Proc(IDeviceSpecificProperty*, UInt32)
+    getter get_type : Proc(IDeviceSpecificProperty*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IDeviceSpecificProperty*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IDeviceSpecificProperty*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get4_b_range : Proc(IDeviceSpecificProperty*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_value, @set_value, @get4_b_range)
+    end
+  end
 
   @[Extern]
-  record IDeviceSpecificProperty, lpVtbl : IDeviceSpecificPropertyVtable* do
+  struct IDeviceSpecificProperty
     GUID = LibC::GUID.new(0x3b22bcbf_u32, 0x2586_u16, 0x4af0_u16, StaticArray[0x85_u8, 0x83_u8, 0x20_u8, 0x5d_u8, 0x39_u8, 0x1b_u8, 0x80_u8, 0x7c_u8])
+    getter lpVtbl : IDeviceSpecificPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDeviceSpecificProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4257,18 +4461,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IPartsListVtable,
-    query_interface : Proc(IPartsList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPartsList*, UInt32),
-    release : Proc(IPartsList*, UInt32),
-    get_count : Proc(IPartsList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_part : Proc(IPartsList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPartsListVtable
+    getter query_interface : Proc(IPartsList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPartsList*, UInt32)
+    getter release : Proc(IPartsList*, UInt32)
+    getter get_count : Proc(IPartsList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_part : Proc(IPartsList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_part)
+    end
+  end
 
   @[Extern]
-  record IPartsList, lpVtbl : IPartsListVtable* do
+  struct IPartsList
     GUID = LibC::GUID.new(0x6daa848c_u32, 0x5eb0_u16, 0x45cc_u16, StaticArray[0xae_u8, 0xa5_u8, 0x99_u8, 0x8a_u8, 0x2c_u8, 0xda_u8, 0x1f_u8, 0xfb_u8])
+    getter lpVtbl : IPartsListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPartsList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4288,29 +4496,33 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IPartVtable,
-    query_interface : Proc(IPart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPart*, UInt32),
-    release : Proc(IPart*, UInt32),
-    get_name : Proc(IPart*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_local_id : Proc(IPart*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_global_id : Proc(IPart*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_part_type : Proc(IPart*, Win32cr::Media::Audio::PartType*, Win32cr::Foundation::HRESULT),
-    get_sub_type : Proc(IPart*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_control_interface_count : Proc(IPart*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_control_interface : Proc(IPart*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    enum_parts_incoming : Proc(IPart*, Void**, Win32cr::Foundation::HRESULT),
-    enum_parts_outgoing : Proc(IPart*, Void**, Win32cr::Foundation::HRESULT),
-    get_topology_object : Proc(IPart*, Void**, Win32cr::Foundation::HRESULT),
-    activate : Proc(IPart*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    register_control_change_callback : Proc(IPart*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_control_change_callback : Proc(IPart*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPartVtable
+    getter query_interface : Proc(IPart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPart*, UInt32)
+    getter release : Proc(IPart*, UInt32)
+    getter get_name : Proc(IPart*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_id : Proc(IPart*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_global_id : Proc(IPart*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_part_type : Proc(IPart*, Win32cr::Media::Audio::PartType*, Win32cr::Foundation::HRESULT)
+    getter get_sub_type : Proc(IPart*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_control_interface_count : Proc(IPart*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_control_interface : Proc(IPart*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_parts_incoming : Proc(IPart*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_parts_outgoing : Proc(IPart*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_topology_object : Proc(IPart*, Void**, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IPart*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_control_change_callback : Proc(IPart*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_control_change_callback : Proc(IPart*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_local_id, @get_global_id, @get_part_type, @get_sub_type, @get_control_interface_count, @get_control_interface, @enum_parts_incoming, @enum_parts_outgoing, @get_topology_object, @activate, @register_control_change_callback, @unregister_control_change_callback)
+    end
+  end
 
   @[Extern]
-  record IPart, lpVtbl : IPartVtable* do
+  struct IPart
     GUID = LibC::GUID.new(0xae2de0e4_u32, 0x5bca_u16, 0x4f2d_u16, StaticArray[0xaa_u8, 0x46_u8, 0x5d_u8, 0x13_u8, 0xf8_u8, 0xfd_u8, 0xb3_u8, 0xa9_u8])
+    getter lpVtbl : IPartVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPart*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4363,24 +4575,28 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IConnectorVtable,
-    query_interface : Proc(IConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConnector*, UInt32),
-    release : Proc(IConnector*, UInt32),
-    get_type : Proc(IConnector*, Win32cr::Media::Audio::ConnectorType*, Win32cr::Foundation::HRESULT),
-    get_data_flow : Proc(IConnector*, Win32cr::Media::Audio::DataFlow*, Win32cr::Foundation::HRESULT),
-    connect_to : Proc(IConnector*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IConnector*, Win32cr::Foundation::HRESULT),
-    is_connected : Proc(IConnector*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_connected_to : Proc(IConnector*, Void**, Win32cr::Foundation::HRESULT),
-    get_connector_id_connected_to : Proc(IConnector*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_device_id_connected_to : Proc(IConnector*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IConnectorVtable
+    getter query_interface : Proc(IConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConnector*, UInt32)
+    getter release : Proc(IConnector*, UInt32)
+    getter get_type : Proc(IConnector*, Win32cr::Media::Audio::ConnectorType*, Win32cr::Foundation::HRESULT)
+    getter get_data_flow : Proc(IConnector*, Win32cr::Media::Audio::DataFlow*, Win32cr::Foundation::HRESULT)
+    getter connect_to : Proc(IConnector*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IConnector*, Win32cr::Foundation::HRESULT)
+    getter is_connected : Proc(IConnector*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_connected_to : Proc(IConnector*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_connector_id_connected_to : Proc(IConnector*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_device_id_connected_to : Proc(IConnector*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_data_flow, @connect_to, @disconnect, @is_connected, @get_connected_to, @get_connector_id_connected_to, @get_device_id_connected_to)
+    end
+  end
 
   @[Extern]
-  record IConnector, lpVtbl : IConnectorVtable* do
+  struct IConnector
     GUID = LibC::GUID.new(0x9c2c4058_u32, 0x23f5_u16, 0x41de_u16, StaticArray[0x87_u8, 0x7a_u8, 0xdf_u8, 0x3a_u8, 0xf2_u8, 0x36_u8, 0xa0_u8, 0x9e_u8])
+    getter lpVtbl : IConnectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConnector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4418,16 +4634,20 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISubunitVtable,
-    query_interface : Proc(ISubunit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISubunit*, UInt32),
-    release : Proc(ISubunit*, UInt32)
-
+  struct ISubunitVtable
+    getter query_interface : Proc(ISubunit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISubunit*, UInt32)
+    getter release : Proc(ISubunit*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record ISubunit, lpVtbl : ISubunitVtable* do
+  struct ISubunit
     GUID = LibC::GUID.new(0x82149a85_u32, 0xdba6_u16, 0x4487_u16, StaticArray[0x86_u8, 0xbb_u8, 0xea_u8, 0x8f_u8, 0x7f_u8, 0xef_u8, 0xcc_u8, 0x71_u8])
+    getter lpVtbl : ISubunitVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISubunit*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4441,18 +4661,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IControlInterfaceVtable,
-    query_interface : Proc(IControlInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IControlInterface*, UInt32),
-    release : Proc(IControlInterface*, UInt32),
-    get_name : Proc(IControlInterface*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_iid : Proc(IControlInterface*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IControlInterfaceVtable
+    getter query_interface : Proc(IControlInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IControlInterface*, UInt32)
+    getter release : Proc(IControlInterface*, UInt32)
+    getter get_name : Proc(IControlInterface*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_iid : Proc(IControlInterface*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_iid)
+    end
+  end
 
   @[Extern]
-  record IControlInterface, lpVtbl : IControlInterfaceVtable* do
+  struct IControlInterface
     GUID = LibC::GUID.new(0x45d37c3f_u32, 0x5140_u16, 0x444a_u16, StaticArray[0xae_u8, 0x24_u8, 0x40_u8, 0x7_u8, 0x89_u8, 0xf3_u8, 0xcb_u8, 0xf3_u8])
+    getter lpVtbl : IControlInterfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IControlInterface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4472,17 +4696,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IControlChangeNotifyVtable,
-    query_interface : Proc(IControlChangeNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IControlChangeNotify*, UInt32),
-    release : Proc(IControlChangeNotify*, UInt32),
-    on_notify : Proc(IControlChangeNotify*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IControlChangeNotifyVtable
+    getter query_interface : Proc(IControlChangeNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IControlChangeNotify*, UInt32)
+    getter release : Proc(IControlChangeNotify*, UInt32)
+    getter on_notify : Proc(IControlChangeNotify*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_notify)
+    end
+  end
 
   @[Extern]
-  record IControlChangeNotify, lpVtbl : IControlChangeNotifyVtable* do
+  struct IControlChangeNotify
     GUID = LibC::GUID.new(0xa09513ed_u32, 0xc709_u16, 0x4d21_u16, StaticArray[0xbd_u8, 0x7b_u8, 0x5f_u8, 0x34_u8, 0xc4_u8, 0x7f_u8, 0x39_u8, 0x47_u8])
+    getter lpVtbl : IControlChangeNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IControlChangeNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4499,23 +4727,27 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IDeviceTopologyVtable,
-    query_interface : Proc(IDeviceTopology*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDeviceTopology*, UInt32),
-    release : Proc(IDeviceTopology*, UInt32),
-    get_connector_count : Proc(IDeviceTopology*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_connector : Proc(IDeviceTopology*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_subunit_count : Proc(IDeviceTopology*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_subunit : Proc(IDeviceTopology*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_part_by_id : Proc(IDeviceTopology*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_device_id : Proc(IDeviceTopology*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_signal_path : Proc(IDeviceTopology*, Void*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDeviceTopologyVtable
+    getter query_interface : Proc(IDeviceTopology*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDeviceTopology*, UInt32)
+    getter release : Proc(IDeviceTopology*, UInt32)
+    getter get_connector_count : Proc(IDeviceTopology*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_connector : Proc(IDeviceTopology*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_subunit_count : Proc(IDeviceTopology*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_subunit : Proc(IDeviceTopology*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_part_by_id : Proc(IDeviceTopology*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_id : Proc(IDeviceTopology*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_signal_path : Proc(IDeviceTopology*, Void*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_connector_count, @get_connector, @get_subunit_count, @get_subunit, @get_part_by_id, @get_device_id, @get_signal_path)
+    end
+  end
 
   @[Extern]
-  record IDeviceTopology, lpVtbl : IDeviceTopologyVtable* do
+  struct IDeviceTopology
     GUID = LibC::GUID.new(0x2a07407e_u32, 0x6497_u16, 0x4a18_u16, StaticArray[0x97_u8, 0x87_u8, 0x32_u8, 0xf7_u8, 0x9b_u8, 0xd0_u8, 0xd9_u8, 0x8f_u8])
+    getter lpVtbl : IDeviceTopologyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDeviceTopology*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4550,23 +4782,27 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioSessionEventsVtable,
-    query_interface : Proc(IAudioSessionEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSessionEvents*, UInt32),
-    release : Proc(IAudioSessionEvents*, UInt32),
-    on_display_name_changed : Proc(IAudioSessionEvents*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_icon_path_changed : Proc(IAudioSessionEvents*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_simple_volume_changed : Proc(IAudioSessionEvents*, Float32, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_channel_volume_changed : Proc(IAudioSessionEvents*, UInt32, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_grouping_param_changed : Proc(IAudioSessionEvents*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_state_changed : Proc(IAudioSessionEvents*, Win32cr::Media::Audio::AudioSessionState, Win32cr::Foundation::HRESULT),
-    on_session_disconnected : Proc(IAudioSessionEvents*, Win32cr::Media::Audio::AudioSessionDisconnectReason, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSessionEventsVtable
+    getter query_interface : Proc(IAudioSessionEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSessionEvents*, UInt32)
+    getter release : Proc(IAudioSessionEvents*, UInt32)
+    getter on_display_name_changed : Proc(IAudioSessionEvents*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_icon_path_changed : Proc(IAudioSessionEvents*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_simple_volume_changed : Proc(IAudioSessionEvents*, Float32, Win32cr::Foundation::BOOL, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_channel_volume_changed : Proc(IAudioSessionEvents*, UInt32, Float32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_grouping_param_changed : Proc(IAudioSessionEvents*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_state_changed : Proc(IAudioSessionEvents*, Win32cr::Media::Audio::AudioSessionState, Win32cr::Foundation::HRESULT)
+    getter on_session_disconnected : Proc(IAudioSessionEvents*, Win32cr::Media::Audio::AudioSessionDisconnectReason, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_display_name_changed, @on_icon_path_changed, @on_simple_volume_changed, @on_channel_volume_changed, @on_grouping_param_changed, @on_state_changed, @on_session_disconnected)
+    end
+  end
 
   @[Extern]
-  record IAudioSessionEvents, lpVtbl : IAudioSessionEventsVtable* do
+  struct IAudioSessionEvents
     GUID = LibC::GUID.new(0x24918acc_u32, 0x64b3_u16, 0x37c1_u16, StaticArray[0x8c_u8, 0xa9_u8, 0x74_u8, 0xa6_u8, 0x6e_u8, 0x99_u8, 0x57_u8, 0xa8_u8])
+    getter lpVtbl : IAudioSessionEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSessionEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4601,25 +4837,29 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioSessionControlVtable,
-    query_interface : Proc(IAudioSessionControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSessionControl*, UInt32),
-    release : Proc(IAudioSessionControl*, UInt32),
-    get_state : Proc(IAudioSessionControl*, Win32cr::Media::Audio::AudioSessionState*, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IAudioSessionControl*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_display_name : Proc(IAudioSessionControl*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_icon_path : Proc(IAudioSessionControl*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_icon_path : Proc(IAudioSessionControl*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_grouping_param : Proc(IAudioSessionControl*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_grouping_param : Proc(IAudioSessionControl*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    register_audio_session_notification : Proc(IAudioSessionControl*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_audio_session_notification : Proc(IAudioSessionControl*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSessionControlVtable
+    getter query_interface : Proc(IAudioSessionControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSessionControl*, UInt32)
+    getter release : Proc(IAudioSessionControl*, UInt32)
+    getter get_state : Proc(IAudioSessionControl*, Win32cr::Media::Audio::AudioSessionState*, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IAudioSessionControl*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_display_name : Proc(IAudioSessionControl*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_icon_path : Proc(IAudioSessionControl*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_icon_path : Proc(IAudioSessionControl*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_grouping_param : Proc(IAudioSessionControl*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_grouping_param : Proc(IAudioSessionControl*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter register_audio_session_notification : Proc(IAudioSessionControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_audio_session_notification : Proc(IAudioSessionControl*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_state, @get_display_name, @set_display_name, @get_icon_path, @set_icon_path, @get_grouping_param, @set_grouping_param, @register_audio_session_notification, @unregister_audio_session_notification)
+    end
+  end
 
   @[Extern]
-  record IAudioSessionControl, lpVtbl : IAudioSessionControlVtable* do
+  struct IAudioSessionControl
     GUID = LibC::GUID.new(0xf4b1a599_u32, 0x7266_u16, 0x4319_u16, StaticArray[0xa8_u8, 0xca_u8, 0xe7_u8, 0xa_u8, 0xcb_u8, 0x11_u8, 0xe8_u8, 0xcd_u8])
+    getter lpVtbl : IAudioSessionControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSessionControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4660,30 +4900,34 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioSessionControl2Vtable,
-    query_interface : Proc(IAudioSessionControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSessionControl2*, UInt32),
-    release : Proc(IAudioSessionControl2*, UInt32),
-    get_state : Proc(IAudioSessionControl2*, Win32cr::Media::Audio::AudioSessionState*, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_display_name : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_icon_path : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_icon_path : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_grouping_param : Proc(IAudioSessionControl2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_grouping_param : Proc(IAudioSessionControl2*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    register_audio_session_notification : Proc(IAudioSessionControl2*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_audio_session_notification : Proc(IAudioSessionControl2*, Void*, Win32cr::Foundation::HRESULT),
-    get_session_identifier : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_session_instance_identifier : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_process_id : Proc(IAudioSessionControl2*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_system_sounds_session : Proc(IAudioSessionControl2*, Win32cr::Foundation::HRESULT),
-    set_ducking_preference : Proc(IAudioSessionControl2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSessionControl2Vtable
+    getter query_interface : Proc(IAudioSessionControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSessionControl2*, UInt32)
+    getter release : Proc(IAudioSessionControl2*, UInt32)
+    getter get_state : Proc(IAudioSessionControl2*, Win32cr::Media::Audio::AudioSessionState*, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_display_name : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_icon_path : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_icon_path : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_grouping_param : Proc(IAudioSessionControl2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_grouping_param : Proc(IAudioSessionControl2*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter register_audio_session_notification : Proc(IAudioSessionControl2*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_audio_session_notification : Proc(IAudioSessionControl2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_session_identifier : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_session_instance_identifier : Proc(IAudioSessionControl2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_process_id : Proc(IAudioSessionControl2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_system_sounds_session : Proc(IAudioSessionControl2*, Win32cr::Foundation::HRESULT)
+    getter set_ducking_preference : Proc(IAudioSessionControl2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_state, @get_display_name, @set_display_name, @get_icon_path, @set_icon_path, @get_grouping_param, @set_grouping_param, @register_audio_session_notification, @unregister_audio_session_notification, @get_session_identifier, @get_session_instance_identifier, @get_process_id, @is_system_sounds_session, @set_ducking_preference)
+    end
+  end
 
   @[Extern]
-  record IAudioSessionControl2, lpVtbl : IAudioSessionControl2Vtable* do
+  struct IAudioSessionControl2
     GUID = LibC::GUID.new(0xbfb7ff88_u32, 0x7239_u16, 0x4fc9_u16, StaticArray[0x8f_u8, 0xa2_u8, 0x7_u8, 0xc9_u8, 0x50_u8, 0xbe_u8, 0x9c_u8, 0x6d_u8])
+    getter lpVtbl : IAudioSessionControl2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSessionControl2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4739,18 +4983,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioSessionManagerVtable,
-    query_interface : Proc(IAudioSessionManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSessionManager*, UInt32),
-    release : Proc(IAudioSessionManager*, UInt32),
-    get_audio_session_control : Proc(IAudioSessionManager*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_simple_audio_volume : Proc(IAudioSessionManager*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSessionManagerVtable
+    getter query_interface : Proc(IAudioSessionManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSessionManager*, UInt32)
+    getter release : Proc(IAudioSessionManager*, UInt32)
+    getter get_audio_session_control : Proc(IAudioSessionManager*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_simple_audio_volume : Proc(IAudioSessionManager*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_audio_session_control, @get_simple_audio_volume)
+    end
+  end
 
   @[Extern]
-  record IAudioSessionManager, lpVtbl : IAudioSessionManagerVtable* do
+  struct IAudioSessionManager
     GUID = LibC::GUID.new(0xbfa971f1_u32, 0x4d5e_u16, 0x40bb_u16, StaticArray[0x93_u8, 0x5e_u8, 0x96_u8, 0x70_u8, 0x39_u8, 0xbf_u8, 0xbe_u8, 0xe4_u8])
+    getter lpVtbl : IAudioSessionManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSessionManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4770,18 +5018,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioVolumeDuckNotificationVtable,
-    query_interface : Proc(IAudioVolumeDuckNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioVolumeDuckNotification*, UInt32),
-    release : Proc(IAudioVolumeDuckNotification*, UInt32),
-    on_volume_duck_notification : Proc(IAudioVolumeDuckNotification*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    on_volume_unduck_notification : Proc(IAudioVolumeDuckNotification*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAudioVolumeDuckNotificationVtable
+    getter query_interface : Proc(IAudioVolumeDuckNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioVolumeDuckNotification*, UInt32)
+    getter release : Proc(IAudioVolumeDuckNotification*, UInt32)
+    getter on_volume_duck_notification : Proc(IAudioVolumeDuckNotification*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_volume_unduck_notification : Proc(IAudioVolumeDuckNotification*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_volume_duck_notification, @on_volume_unduck_notification)
+    end
+  end
 
   @[Extern]
-  record IAudioVolumeDuckNotification, lpVtbl : IAudioVolumeDuckNotificationVtable* do
+  struct IAudioVolumeDuckNotification
     GUID = LibC::GUID.new(0xc3b284d4_u32, 0x6d39_u16, 0x4359_u16, StaticArray[0xb3_u8, 0xcf_u8, 0xb5_u8, 0x6d_u8, 0xdb_u8, 0x3b_u8, 0xb3_u8, 0x9c_u8])
+    getter lpVtbl : IAudioVolumeDuckNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioVolumeDuckNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4801,17 +5053,21 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioSessionNotificationVtable,
-    query_interface : Proc(IAudioSessionNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSessionNotification*, UInt32),
-    release : Proc(IAudioSessionNotification*, UInt32),
-    on_session_created : Proc(IAudioSessionNotification*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSessionNotificationVtable
+    getter query_interface : Proc(IAudioSessionNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSessionNotification*, UInt32)
+    getter release : Proc(IAudioSessionNotification*, UInt32)
+    getter on_session_created : Proc(IAudioSessionNotification*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_session_created)
+    end
+  end
 
   @[Extern]
-  record IAudioSessionNotification, lpVtbl : IAudioSessionNotificationVtable* do
+  struct IAudioSessionNotification
     GUID = LibC::GUID.new(0x641dd20b_u32, 0x4d41_u16, 0x49cc_u16, StaticArray[0xab_u8, 0xa3_u8, 0x17_u8, 0x4b_u8, 0x94_u8, 0x77_u8, 0xbb_u8, 0x8_u8])
+    getter lpVtbl : IAudioSessionNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSessionNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4828,18 +5084,22 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioSessionEnumeratorVtable,
-    query_interface : Proc(IAudioSessionEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSessionEnumerator*, UInt32),
-    release : Proc(IAudioSessionEnumerator*, UInt32),
-    get_count : Proc(IAudioSessionEnumerator*, Int32*, Win32cr::Foundation::HRESULT),
-    get_session : Proc(IAudioSessionEnumerator*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSessionEnumeratorVtable
+    getter query_interface : Proc(IAudioSessionEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSessionEnumerator*, UInt32)
+    getter release : Proc(IAudioSessionEnumerator*, UInt32)
+    getter get_count : Proc(IAudioSessionEnumerator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_session : Proc(IAudioSessionEnumerator*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_session)
+    end
+  end
 
   @[Extern]
-  record IAudioSessionEnumerator, lpVtbl : IAudioSessionEnumeratorVtable* do
+  struct IAudioSessionEnumerator
     GUID = LibC::GUID.new(0xe2f5bb11_u32, 0x570_u16, 0x40ca_u16, StaticArray[0xac_u8, 0xdd_u8, 0x3a_u8, 0xa0_u8, 0x12_u8, 0x77_u8, 0xde_u8, 0xe8_u8])
+    getter lpVtbl : IAudioSessionEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSessionEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4859,23 +5119,27 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioSessionManager2Vtable,
-    query_interface : Proc(IAudioSessionManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSessionManager2*, UInt32),
-    release : Proc(IAudioSessionManager2*, UInt32),
-    get_audio_session_control : Proc(IAudioSessionManager2*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_simple_audio_volume : Proc(IAudioSessionManager2*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_session_enumerator : Proc(IAudioSessionManager2*, Void**, Win32cr::Foundation::HRESULT),
-    register_session_notification : Proc(IAudioSessionManager2*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_session_notification : Proc(IAudioSessionManager2*, Void*, Win32cr::Foundation::HRESULT),
-    register_duck_notification : Proc(IAudioSessionManager2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    unregister_duck_notification : Proc(IAudioSessionManager2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSessionManager2Vtable
+    getter query_interface : Proc(IAudioSessionManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSessionManager2*, UInt32)
+    getter release : Proc(IAudioSessionManager2*, UInt32)
+    getter get_audio_session_control : Proc(IAudioSessionManager2*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_simple_audio_volume : Proc(IAudioSessionManager2*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_session_enumerator : Proc(IAudioSessionManager2*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_session_notification : Proc(IAudioSessionManager2*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_session_notification : Proc(IAudioSessionManager2*, Void*, Win32cr::Foundation::HRESULT)
+    getter register_duck_notification : Proc(IAudioSessionManager2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_duck_notification : Proc(IAudioSessionManager2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_audio_session_control, @get_simple_audio_volume, @get_session_enumerator, @register_session_notification, @unregister_session_notification, @register_duck_notification, @unregister_duck_notification)
+    end
+  end
 
   @[Extern]
-  record IAudioSessionManager2, lpVtbl : IAudioSessionManager2Vtable* do
+  struct IAudioSessionManager2
     GUID = LibC::GUID.new(0x77aa99a0_u32, 0x1bd6_u16, 0x484f_u16, StaticArray[0x8b_u8, 0xc7_u8, 0x2c_u8, 0x65_u8, 0x4c_u8, 0x9a_u8, 0x9b_u8, 0x6f_u8])
+    getter lpVtbl : IAudioSessionManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSessionManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4910,21 +5174,25 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioMetadataItemsVtable,
-    query_interface : Proc(ISpatialAudioMetadataItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioMetadataItems*, UInt32),
-    release : Proc(ISpatialAudioMetadataItems*, UInt32),
-    get_frame_count : Proc(ISpatialAudioMetadataItems*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_item_count : Proc(ISpatialAudioMetadataItems*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_max_item_count : Proc(ISpatialAudioMetadataItems*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_max_value_buffer_length : Proc(ISpatialAudioMetadataItems*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(ISpatialAudioMetadataItems*, Win32cr::Media::Audio::SpatialAudioMetadataItemsInfo*, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioMetadataItemsVtable
+    getter query_interface : Proc(ISpatialAudioMetadataItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioMetadataItems*, UInt32)
+    getter release : Proc(ISpatialAudioMetadataItems*, UInt32)
+    getter get_frame_count : Proc(ISpatialAudioMetadataItems*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_item_count : Proc(ISpatialAudioMetadataItems*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_max_item_count : Proc(ISpatialAudioMetadataItems*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_max_value_buffer_length : Proc(ISpatialAudioMetadataItems*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(ISpatialAudioMetadataItems*, Win32cr::Media::Audio::SpatialAudioMetadataItemsInfo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_frame_count, @get_item_count, @get_max_item_count, @get_max_value_buffer_length, @get_info)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioMetadataItems, lpVtbl : ISpatialAudioMetadataItemsVtable* do
+  struct ISpatialAudioMetadataItems
     GUID = LibC::GUID.new(0xbcd7c78f_u32, 0x3098_u16, 0x4f22_u16, StaticArray[0xb5_u8, 0x47_u8, 0xa2_u8, 0xf2_u8, 0x5a_u8, 0x38_u8, 0x12_u8, 0x69_u8])
+    getter lpVtbl : ISpatialAudioMetadataItemsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioMetadataItems*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4953,20 +5221,24 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioMetadataWriterVtable,
-    query_interface : Proc(ISpatialAudioMetadataWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioMetadataWriter*, UInt32),
-    release : Proc(ISpatialAudioMetadataWriter*, UInt32),
-    open : Proc(ISpatialAudioMetadataWriter*, Void*, Win32cr::Foundation::HRESULT),
-    write_next_item : Proc(ISpatialAudioMetadataWriter*, UInt16, Win32cr::Foundation::HRESULT),
-    write_next_item_command : Proc(ISpatialAudioMetadataWriter*, UInt8, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    close : Proc(ISpatialAudioMetadataWriter*, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioMetadataWriterVtable
+    getter query_interface : Proc(ISpatialAudioMetadataWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioMetadataWriter*, UInt32)
+    getter release : Proc(ISpatialAudioMetadataWriter*, UInt32)
+    getter open : Proc(ISpatialAudioMetadataWriter*, Void*, Win32cr::Foundation::HRESULT)
+    getter write_next_item : Proc(ISpatialAudioMetadataWriter*, UInt16, Win32cr::Foundation::HRESULT)
+    getter write_next_item_command : Proc(ISpatialAudioMetadataWriter*, UInt8, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ISpatialAudioMetadataWriter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @write_next_item, @write_next_item_command, @close)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioMetadataWriter, lpVtbl : ISpatialAudioMetadataWriterVtable* do
+  struct ISpatialAudioMetadataWriter
     GUID = LibC::GUID.new(0x1b17ca01_u32, 0x2955_u16, 0x444d_u16, StaticArray[0xa4_u8, 0x30_u8, 0x53_u8, 0x7d_u8, 0xc5_u8, 0x89_u8, 0xa8_u8, 0x44_u8])
+    getter lpVtbl : ISpatialAudioMetadataWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioMetadataWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4992,20 +5264,24 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioMetadataReaderVtable,
-    query_interface : Proc(ISpatialAudioMetadataReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioMetadataReader*, UInt32),
-    release : Proc(ISpatialAudioMetadataReader*, UInt32),
-    open : Proc(ISpatialAudioMetadataReader*, Void*, Win32cr::Foundation::HRESULT),
-    read_next_item : Proc(ISpatialAudioMetadataReader*, UInt8*, UInt16*, Win32cr::Foundation::HRESULT),
-    read_next_item_command : Proc(ISpatialAudioMetadataReader*, UInt8*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(ISpatialAudioMetadataReader*, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioMetadataReaderVtable
+    getter query_interface : Proc(ISpatialAudioMetadataReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioMetadataReader*, UInt32)
+    getter release : Proc(ISpatialAudioMetadataReader*, UInt32)
+    getter open : Proc(ISpatialAudioMetadataReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter read_next_item : Proc(ISpatialAudioMetadataReader*, UInt8*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter read_next_item_command : Proc(ISpatialAudioMetadataReader*, UInt8*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ISpatialAudioMetadataReader*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @read_next_item, @read_next_item_command, @close)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioMetadataReader, lpVtbl : ISpatialAudioMetadataReaderVtable* do
+  struct ISpatialAudioMetadataReader
     GUID = LibC::GUID.new(0xb78e86a2_u32, 0x31d9_u16, 0x4c32_u16, StaticArray[0x94_u8, 0xd2_u8, 0x7d_u8, 0xf4_u8, 0xf_u8, 0xc7_u8, 0xeb_u8, 0xec_u8])
+    getter lpVtbl : ISpatialAudioMetadataReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioMetadataReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5031,19 +5307,23 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioMetadataCopierVtable,
-    query_interface : Proc(ISpatialAudioMetadataCopier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioMetadataCopier*, UInt32),
-    release : Proc(ISpatialAudioMetadataCopier*, UInt32),
-    open : Proc(ISpatialAudioMetadataCopier*, Void*, Win32cr::Foundation::HRESULT),
-    copy_metadata_for_frames : Proc(ISpatialAudioMetadataCopier*, UInt16, Win32cr::Media::Audio::SpatialAudioMetadataCopyMode, Void*, UInt16*, Win32cr::Foundation::HRESULT),
-    close : Proc(ISpatialAudioMetadataCopier*, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioMetadataCopierVtable
+    getter query_interface : Proc(ISpatialAudioMetadataCopier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioMetadataCopier*, UInt32)
+    getter release : Proc(ISpatialAudioMetadataCopier*, UInt32)
+    getter open : Proc(ISpatialAudioMetadataCopier*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_metadata_for_frames : Proc(ISpatialAudioMetadataCopier*, UInt16, Win32cr::Media::Audio::SpatialAudioMetadataCopyMode, Void*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ISpatialAudioMetadataCopier*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @copy_metadata_for_frames, @close)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioMetadataCopier, lpVtbl : ISpatialAudioMetadataCopierVtable* do
+  struct ISpatialAudioMetadataCopier
     GUID = LibC::GUID.new(0xd224b233_u32, 0xe251_u16, 0x4fd0_u16, StaticArray[0x9c_u8, 0xa2_u8, 0xd5_u8, 0xec_u8, 0xf9_u8, 0xa6_u8, 0x84_u8, 0x4_u8])
+    getter lpVtbl : ISpatialAudioMetadataCopierVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioMetadataCopier*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5066,19 +5346,23 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioMetadataItemsBufferVtable,
-    query_interface : Proc(ISpatialAudioMetadataItemsBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioMetadataItemsBuffer*, UInt32),
-    release : Proc(ISpatialAudioMetadataItemsBuffer*, UInt32),
-    attach_to_buffer : Proc(ISpatialAudioMetadataItemsBuffer*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    attach_to_populated_buffer : Proc(ISpatialAudioMetadataItemsBuffer*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    detach_buffer : Proc(ISpatialAudioMetadataItemsBuffer*, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioMetadataItemsBufferVtable
+    getter query_interface : Proc(ISpatialAudioMetadataItemsBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioMetadataItemsBuffer*, UInt32)
+    getter release : Proc(ISpatialAudioMetadataItemsBuffer*, UInt32)
+    getter attach_to_buffer : Proc(ISpatialAudioMetadataItemsBuffer*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter attach_to_populated_buffer : Proc(ISpatialAudioMetadataItemsBuffer*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter detach_buffer : Proc(ISpatialAudioMetadataItemsBuffer*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @attach_to_buffer, @attach_to_populated_buffer, @detach_buffer)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioMetadataItemsBuffer, lpVtbl : ISpatialAudioMetadataItemsBufferVtable* do
+  struct ISpatialAudioMetadataItemsBuffer
     GUID = LibC::GUID.new(0x42640a16_u32, 0xe1bd_u16, 0x42d9_u16, StaticArray[0x9f_u8, 0xf6_u8, 0x3_u8, 0x1a_u8, 0xb7_u8, 0x1a_u8, 0x2d_u8, 0xba_u8])
+    getter lpVtbl : ISpatialAudioMetadataItemsBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioMetadataItemsBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5101,21 +5385,25 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioMetadataClientVtable,
-    query_interface : Proc(ISpatialAudioMetadataClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioMetadataClient*, UInt32),
-    release : Proc(ISpatialAudioMetadataClient*, UInt32),
-    activate_spatial_audio_metadata_items : Proc(ISpatialAudioMetadataClient*, UInt16, UInt16, Void**, Void**, Win32cr::Foundation::HRESULT),
-    get_spatial_audio_metadata_items_buffer_length : Proc(ISpatialAudioMetadataClient*, UInt16, UInt32*, Win32cr::Foundation::HRESULT),
-    activate_spatial_audio_metadata_writer : Proc(ISpatialAudioMetadataClient*, Win32cr::Media::Audio::SpatialAudioMetadataWriterOverflowMode, Void**, Win32cr::Foundation::HRESULT),
-    activate_spatial_audio_metadata_copier : Proc(ISpatialAudioMetadataClient*, Void**, Win32cr::Foundation::HRESULT),
-    activate_spatial_audio_metadata_reader : Proc(ISpatialAudioMetadataClient*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioMetadataClientVtable
+    getter query_interface : Proc(ISpatialAudioMetadataClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioMetadataClient*, UInt32)
+    getter release : Proc(ISpatialAudioMetadataClient*, UInt32)
+    getter activate_spatial_audio_metadata_items : Proc(ISpatialAudioMetadataClient*, UInt16, UInt16, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter get_spatial_audio_metadata_items_buffer_length : Proc(ISpatialAudioMetadataClient*, UInt16, UInt32*, Win32cr::Foundation::HRESULT)
+    getter activate_spatial_audio_metadata_writer : Proc(ISpatialAudioMetadataClient*, Win32cr::Media::Audio::SpatialAudioMetadataWriterOverflowMode, Void**, Win32cr::Foundation::HRESULT)
+    getter activate_spatial_audio_metadata_copier : Proc(ISpatialAudioMetadataClient*, Void**, Win32cr::Foundation::HRESULT)
+    getter activate_spatial_audio_metadata_reader : Proc(ISpatialAudioMetadataClient*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate_spatial_audio_metadata_items, @get_spatial_audio_metadata_items_buffer_length, @activate_spatial_audio_metadata_writer, @activate_spatial_audio_metadata_copier, @activate_spatial_audio_metadata_reader)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioMetadataClient, lpVtbl : ISpatialAudioMetadataClientVtable* do
+  struct ISpatialAudioMetadataClient
     GUID = LibC::GUID.new(0x777d4a3b_u32, 0xf6ff_u16, 0x4a26_u16, StaticArray[0x85_u8, 0xdc_u8, 0x68_u8, 0xd7_u8, 0xcd_u8, 0xed_u8, 0xa1_u8, 0xd4_u8])
+    getter lpVtbl : ISpatialAudioMetadataClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioMetadataClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5144,21 +5432,25 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectForMetadataCommandsVtable,
-    query_interface : Proc(ISpatialAudioObjectForMetadataCommands*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObjectForMetadataCommands*, UInt32),
-    release : Proc(ISpatialAudioObjectForMetadataCommands*, UInt32),
-    get_buffer : Proc(ISpatialAudioObjectForMetadataCommands*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_end_of_stream : Proc(ISpatialAudioObjectForMetadataCommands*, UInt32, Win32cr::Foundation::HRESULT),
-    is_active : Proc(ISpatialAudioObjectForMetadataCommands*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_audio_object_type : Proc(ISpatialAudioObjectForMetadataCommands*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT),
-    write_next_metadata_command : Proc(ISpatialAudioObjectForMetadataCommands*, UInt8, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectForMetadataCommandsVtable
+    getter query_interface : Proc(ISpatialAudioObjectForMetadataCommands*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObjectForMetadataCommands*, UInt32)
+    getter release : Proc(ISpatialAudioObjectForMetadataCommands*, UInt32)
+    getter get_buffer : Proc(ISpatialAudioObjectForMetadataCommands*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_end_of_stream : Proc(ISpatialAudioObjectForMetadataCommands*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_active : Proc(ISpatialAudioObjectForMetadataCommands*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_audio_object_type : Proc(ISpatialAudioObjectForMetadataCommands*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT)
+    getter write_next_metadata_command : Proc(ISpatialAudioObjectForMetadataCommands*, UInt8, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer, @set_end_of_stream, @is_active, @get_audio_object_type, @write_next_metadata_command)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObjectForMetadataCommands, lpVtbl : ISpatialAudioObjectForMetadataCommandsVtable* do
+  struct ISpatialAudioObjectForMetadataCommands
     GUID = LibC::GUID.new(0xdf2c94b_u32, 0xf5f9_u16, 0x472d_u16, StaticArray[0xaf_u8, 0x6b_u8, 0xc4_u8, 0x6e_u8, 0xa_u8, 0xc9_u8, 0xcd_u8, 0x5_u8])
+    getter lpVtbl : ISpatialAudioObjectForMetadataCommandsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObjectForMetadataCommands*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5187,21 +5479,25 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectForMetadataItemsVtable,
-    query_interface : Proc(ISpatialAudioObjectForMetadataItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObjectForMetadataItems*, UInt32),
-    release : Proc(ISpatialAudioObjectForMetadataItems*, UInt32),
-    get_buffer : Proc(ISpatialAudioObjectForMetadataItems*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_end_of_stream : Proc(ISpatialAudioObjectForMetadataItems*, UInt32, Win32cr::Foundation::HRESULT),
-    is_active : Proc(ISpatialAudioObjectForMetadataItems*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_audio_object_type : Proc(ISpatialAudioObjectForMetadataItems*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT),
-    get_spatial_audio_metadata_items : Proc(ISpatialAudioObjectForMetadataItems*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectForMetadataItemsVtable
+    getter query_interface : Proc(ISpatialAudioObjectForMetadataItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObjectForMetadataItems*, UInt32)
+    getter release : Proc(ISpatialAudioObjectForMetadataItems*, UInt32)
+    getter get_buffer : Proc(ISpatialAudioObjectForMetadataItems*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_end_of_stream : Proc(ISpatialAudioObjectForMetadataItems*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_active : Proc(ISpatialAudioObjectForMetadataItems*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_audio_object_type : Proc(ISpatialAudioObjectForMetadataItems*, Win32cr::Media::Audio::AudioObjectType*, Win32cr::Foundation::HRESULT)
+    getter get_spatial_audio_metadata_items : Proc(ISpatialAudioObjectForMetadataItems*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer, @set_end_of_stream, @is_active, @get_audio_object_type, @get_spatial_audio_metadata_items)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObjectForMetadataItems, lpVtbl : ISpatialAudioObjectForMetadataItemsVtable* do
+  struct ISpatialAudioObjectForMetadataItems
     GUID = LibC::GUID.new(0xddea49ff_u32, 0x3bc0_u16, 0x4377_u16, StaticArray[0x8a_u8, 0xad_u8, 0x9f_u8, 0xbc_u8, 0xfd_u8, 0x80_u8, 0x85_u8, 0x66_u8])
+    getter lpVtbl : ISpatialAudioObjectForMetadataItemsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObjectForMetadataItems*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5230,25 +5526,29 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record ISpatialAudioObjectRenderStreamForMetadataVtable,
-    query_interface : Proc(ISpatialAudioObjectRenderStreamForMetadata*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpatialAudioObjectRenderStreamForMetadata*, UInt32),
-    release : Proc(ISpatialAudioObjectRenderStreamForMetadata*, UInt32),
-    get_available_dynamic_object_count : Proc(ISpatialAudioObjectRenderStreamForMetadata*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_service : Proc(ISpatialAudioObjectRenderStreamForMetadata*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    start : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Foundation::HRESULT),
-    stop : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Foundation::HRESULT),
-    begin_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamForMetadata*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    end_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Foundation::HRESULT),
-    activate_spatial_audio_object_for_metadata_commands : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Media::Audio::AudioObjectType, Void**, Win32cr::Foundation::HRESULT),
-    activate_spatial_audio_object_for_metadata_items : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Media::Audio::AudioObjectType, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpatialAudioObjectRenderStreamForMetadataVtable
+    getter query_interface : Proc(ISpatialAudioObjectRenderStreamForMetadata*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpatialAudioObjectRenderStreamForMetadata*, UInt32)
+    getter release : Proc(ISpatialAudioObjectRenderStreamForMetadata*, UInt32)
+    getter get_available_dynamic_object_count : Proc(ISpatialAudioObjectRenderStreamForMetadata*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_service : Proc(ISpatialAudioObjectRenderStreamForMetadata*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter start : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Foundation::HRESULT)
+    getter begin_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamForMetadata*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_updating_audio_objects : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Foundation::HRESULT)
+    getter activate_spatial_audio_object_for_metadata_commands : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Media::Audio::AudioObjectType, Void**, Win32cr::Foundation::HRESULT)
+    getter activate_spatial_audio_object_for_metadata_items : Proc(ISpatialAudioObjectRenderStreamForMetadata*, Win32cr::Media::Audio::AudioObjectType, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_available_dynamic_object_count, @get_service, @start, @stop, @reset, @begin_updating_audio_objects, @end_updating_audio_objects, @activate_spatial_audio_object_for_metadata_commands, @activate_spatial_audio_object_for_metadata_items)
+    end
+  end
 
   @[Extern]
-  record ISpatialAudioObjectRenderStreamForMetadata, lpVtbl : ISpatialAudioObjectRenderStreamForMetadataVtable* do
+  struct ISpatialAudioObjectRenderStreamForMetadata
     GUID = LibC::GUID.new(0xbbc9c907_u32, 0x48d5_u16, 0x4a2e_u16, StaticArray[0xa0_u8, 0xc7_u8, 0xf7_u8, 0xf0_u8, 0xd6_u8, 0x7c_u8, 0x1f_u8, 0xb1_u8])
+    getter lpVtbl : ISpatialAudioObjectRenderStreamForMetadataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpatialAudioObjectRenderStreamForMetadata*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5289,19 +5589,23 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
-
-  record IAudioStateMonitorVtable,
-    query_interface : Proc(IAudioStateMonitor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioStateMonitor*, UInt32),
-    release : Proc(IAudioStateMonitor*, UInt32),
-    register_callback : Proc(IAudioStateMonitor*, Win32cr::Media::Audio::PAudioStateMonitorCallback, Void*, Int64*, Win32cr::Foundation::HRESULT),
-    unregister_callback : Proc(IAudioStateMonitor*, Int64, Void),
-    get_sound_level : Proc(IAudioStateMonitor*, Win32cr::Media::Audio::AudioStateMonitorSoundLevel)
-
+  struct IAudioStateMonitorVtable
+    getter query_interface : Proc(IAudioStateMonitor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioStateMonitor*, UInt32)
+    getter release : Proc(IAudioStateMonitor*, UInt32)
+    getter register_callback : Proc(IAudioStateMonitor*, Win32cr::Media::Audio::PAudioStateMonitorCallback, Void*, Int64*, Win32cr::Foundation::HRESULT)
+    getter unregister_callback : Proc(IAudioStateMonitor*, Int64, Void)
+    getter get_sound_level : Proc(IAudioStateMonitor*, Win32cr::Media::Audio::AudioStateMonitorSoundLevel)
+    def initialize(@query_interface, @add_ref, @release, @register_callback, @unregister_callback, @get_sound_level)
+    end
+  end
 
   @[Extern]
-  record IAudioStateMonitor, lpVtbl : IAudioStateMonitorVtable* do
+  struct IAudioStateMonitor
     GUID = LibC::GUID.new(0x63bd8738_u32, 0xe30d_u16, 0x4c77_u16, StaticArray[0xbf_u8, 0x5c_u8, 0x83_u8, 0x4e_u8, 0x87_u8, 0xc6_u8, 0x57_u8, 0xe2_u8])
+    getter lpVtbl : IAudioStateMonitorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioStateMonitor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

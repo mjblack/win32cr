@@ -6,7 +6,7 @@ module Win32cr::Storage::Compression
   alias DECOMPRESSOR_HANDLE = Void*
   alias PFN_COMPRESS_ALLOCATE = Proc(Void*, LibC::UIntPtrT, Void*)
 
-  alias PFN_COMPRESS_FREE = Proc(Void*, Void*, Void)
+  alias PFN_COMPRESS_FREE = Proc(Void*, Void*, Nil)
 
   COMPRESS_ALGORITHM_INVALID = 0_u32
   COMPRESS_ALGORITHM_NULL = 1_u32

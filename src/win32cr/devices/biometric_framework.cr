@@ -6,19 +6,19 @@ module Win32cr::Devices::BiometricFramework
   alias WINIBIO_SENSOR_CONTEXT = LibC::IntPtrT
   alias WINIBIO_ENGINE_CONTEXT = LibC::IntPtrT
   alias WINIBIO_STORAGE_CONTEXT = LibC::IntPtrT
-  alias PWINBIO_ASYNC_COMPLETION_CALLBACK = Proc(Win32cr::Devices::BiometricFramework::WINBIO_ASYNC_RESULT*, Void)
+  alias PWINBIO_ASYNC_COMPLETION_CALLBACK = Proc(Win32cr::Devices::BiometricFramework::WINBIO_ASYNC_RESULT*, Nil)
 
-  alias PWINBIO_VERIFY_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::BOOLEAN, UInt32, Void)
+  alias PWINBIO_VERIFY_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::BOOLEAN, UInt32, Nil)
 
-  alias PWINBIO_IDENTIFY_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Devices::BiometricFramework::WINBIO_IDENTITY*, UInt8, UInt32, Void)
+  alias PWINBIO_IDENTIFY_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Devices::BiometricFramework::WINBIO_IDENTITY*, UInt8, UInt32, Nil)
 
-  alias PWINBIO_LOCATE_SENSOR_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Void)
+  alias PWINBIO_LOCATE_SENSOR_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Nil)
 
-  alias PWINBIO_ENROLL_CAPTURE_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Void)
+  alias PWINBIO_ENROLL_CAPTURE_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Nil)
 
-  alias PWINBIO_EVENT_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, Win32cr::Devices::BiometricFramework::WINBIO_EVENT*, Void)
+  alias PWINBIO_EVENT_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, Win32cr::Devices::BiometricFramework::WINBIO_EVENT*, Nil)
 
-  alias PWINBIO_CAPTURE_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Devices::BiometricFramework::WINBIO_BIR*, LibC::UIntPtrT, UInt32, Void)
+  alias PWINBIO_CAPTURE_CALLBACK = Proc(Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Devices::BiometricFramework::WINBIO_BIR*, LibC::UIntPtrT, UInt32, Nil)
 
   alias PIBIO_SENSOR_ATTACH_FN = Proc(Win32cr::Devices::BiometricFramework::WINBIO_PIPELINE*, Win32cr::Foundation::HRESULT)
 

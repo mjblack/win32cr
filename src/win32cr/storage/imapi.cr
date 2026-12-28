@@ -7,7 +7,7 @@ require "./../system/address_book.cr"
 module Win32cr::Storage::Imapi
   extend self
   alias LPMSGSESS = LibC::IntPtrT
-  alias MSGCALLRELEASE = Proc(UInt32, Void*, Void)
+  alias MSGCALLRELEASE = Proc(UInt32, Void*, Nil)
 
   IMAPI_SECTOR_SIZE = 2048_u32
   IMAPI2_DEFAULT_COMMAND_TIMEOUT = 10_u32
@@ -771,24 +771,28 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscMaster2Vtable,
-    query_interface : Proc(IDiscMaster2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscMaster2*, UInt32),
-    release : Proc(IDiscMaster2*, UInt32),
-    get_type_info_count : Proc(IDiscMaster2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscMaster2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscMaster2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscMaster2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IDiscMaster2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IDiscMaster2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IDiscMaster2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IsSupportedEnvironment : Proc(IDiscMaster2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IDiscMaster2Vtable
+    getter query_interface : Proc(IDiscMaster2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscMaster2*, UInt32)
+    getter release : Proc(IDiscMaster2*, UInt32)
+    getter get_type_info_count : Proc(IDiscMaster2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscMaster2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscMaster2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscMaster2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IDiscMaster2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IDiscMaster2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IDiscMaster2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IsSupportedEnvironment : Proc(IDiscMaster2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @get_IsSupportedEnvironment)
+    end
+  end
 
   @[Extern]
-  record IDiscMaster2, lpVtbl : IDiscMaster2Vtable* do
+  struct IDiscMaster2
     GUID = LibC::GUID.new(0x27354130_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscMaster2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscMaster2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -826,22 +830,26 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record DDiscMaster2EventsVtable,
-    query_interface : Proc(DDiscMaster2Events*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DDiscMaster2Events*, UInt32),
-    release : Proc(DDiscMaster2Events*, UInt32),
-    get_type_info_count : Proc(DDiscMaster2Events*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DDiscMaster2Events*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DDiscMaster2Events*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DDiscMaster2Events*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    notify_device_added : Proc(DDiscMaster2Events*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    notify_device_removed : Proc(DDiscMaster2Events*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct DDiscMaster2EventsVtable
+    getter query_interface : Proc(DDiscMaster2Events*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DDiscMaster2Events*, UInt32)
+    getter release : Proc(DDiscMaster2Events*, UInt32)
+    getter get_type_info_count : Proc(DDiscMaster2Events*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DDiscMaster2Events*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DDiscMaster2Events*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DDiscMaster2Events*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter notify_device_added : Proc(DDiscMaster2Events*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter notify_device_removed : Proc(DDiscMaster2Events*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @notify_device_added, @notify_device_removed)
+    end
+  end
 
   @[Extern]
-  record DDiscMaster2Events, lpVtbl : DDiscMaster2EventsVtable* do
+  struct DDiscMaster2Events
     GUID = LibC::GUID.new(0x27354131_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : DDiscMaster2EventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DDiscMaster2Events*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -873,34 +881,38 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscRecorder2ExVtable,
-    query_interface : Proc(IDiscRecorder2Ex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscRecorder2Ex*, UInt32),
-    release : Proc(IDiscRecorder2Ex*, UInt32),
-    send_command_no_data : Proc(IDiscRecorder2Ex*, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    send_command_send_data_to_device : Proc(IDiscRecorder2Ex*, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    send_command_get_data_from_device : Proc(IDiscRecorder2Ex*, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    read_dvd_structure : Proc(IDiscRecorder2Ex*, UInt32, UInt32, UInt32, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    send_dvd_structure : Proc(IDiscRecorder2Ex*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_adapter_descriptor : Proc(IDiscRecorder2Ex*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_descriptor : Proc(IDiscRecorder2Ex*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_disc_information : Proc(IDiscRecorder2Ex*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_track_information : Proc(IDiscRecorder2Ex*, UInt32, Win32cr::Storage::Imapi::IMAPI_READ_TRACK_ADDRESS_TYPE, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_feature_page : Proc(IDiscRecorder2Ex*, Win32cr::Storage::Imapi::IMAPI_FEATURE_PAGE_TYPE, Win32cr::Foundation::BOOLEAN, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_mode_page : Proc(IDiscRecorder2Ex*, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_TYPE, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_REQUEST_TYPE, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_mode_page : Proc(IDiscRecorder2Ex*, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_REQUEST_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_supported_feature_pages : Proc(IDiscRecorder2Ex*, Win32cr::Foundation::BOOLEAN, Win32cr::Storage::Imapi::IMAPI_FEATURE_PAGE_TYPE**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_supported_profiles : Proc(IDiscRecorder2Ex*, Win32cr::Foundation::BOOLEAN, Win32cr::Storage::Imapi::IMAPI_PROFILE_TYPE**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_supported_mode_pages : Proc(IDiscRecorder2Ex*, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_REQUEST_TYPE, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_TYPE**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_byte_alignment_mask : Proc(IDiscRecorder2Ex*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_maximum_non_page_aligned_transfer_size : Proc(IDiscRecorder2Ex*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_maximum_page_aligned_transfer_size : Proc(IDiscRecorder2Ex*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDiscRecorder2ExVtable
+    getter query_interface : Proc(IDiscRecorder2Ex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscRecorder2Ex*, UInt32)
+    getter release : Proc(IDiscRecorder2Ex*, UInt32)
+    getter send_command_no_data : Proc(IDiscRecorder2Ex*, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter send_command_send_data_to_device : Proc(IDiscRecorder2Ex*, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter send_command_get_data_from_device : Proc(IDiscRecorder2Ex*, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_dvd_structure : Proc(IDiscRecorder2Ex*, UInt32, UInt32, UInt32, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_dvd_structure : Proc(IDiscRecorder2Ex*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_adapter_descriptor : Proc(IDiscRecorder2Ex*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_descriptor : Proc(IDiscRecorder2Ex*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_disc_information : Proc(IDiscRecorder2Ex*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_track_information : Proc(IDiscRecorder2Ex*, UInt32, Win32cr::Storage::Imapi::IMAPI_READ_TRACK_ADDRESS_TYPE, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_feature_page : Proc(IDiscRecorder2Ex*, Win32cr::Storage::Imapi::IMAPI_FEATURE_PAGE_TYPE, Win32cr::Foundation::BOOLEAN, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_mode_page : Proc(IDiscRecorder2Ex*, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_TYPE, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_REQUEST_TYPE, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_mode_page : Proc(IDiscRecorder2Ex*, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_REQUEST_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_supported_feature_pages : Proc(IDiscRecorder2Ex*, Win32cr::Foundation::BOOLEAN, Win32cr::Storage::Imapi::IMAPI_FEATURE_PAGE_TYPE**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_supported_profiles : Proc(IDiscRecorder2Ex*, Win32cr::Foundation::BOOLEAN, Win32cr::Storage::Imapi::IMAPI_PROFILE_TYPE**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_supported_mode_pages : Proc(IDiscRecorder2Ex*, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_REQUEST_TYPE, Win32cr::Storage::Imapi::IMAPI_MODE_PAGE_TYPE**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_byte_alignment_mask : Proc(IDiscRecorder2Ex*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_maximum_non_page_aligned_transfer_size : Proc(IDiscRecorder2Ex*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_maximum_page_aligned_transfer_size : Proc(IDiscRecorder2Ex*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @send_command_no_data, @send_command_send_data_to_device, @send_command_get_data_from_device, @read_dvd_structure, @send_dvd_structure, @get_adapter_descriptor, @get_device_descriptor, @get_disc_information, @get_track_information, @get_feature_page, @get_mode_page, @set_mode_page, @get_supported_feature_pages, @get_supported_profiles, @get_supported_mode_pages, @get_byte_alignment_mask, @get_maximum_non_page_aligned_transfer_size, @get_maximum_page_aligned_transfer_size)
+    end
+  end
 
   @[Extern]
-  record IDiscRecorder2Ex, lpVtbl : IDiscRecorder2ExVtable* do
+  struct IDiscRecorder2Ex
     GUID = LibC::GUID.new(0x27354132_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscRecorder2ExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscRecorder2Ex*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -968,41 +980,45 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscRecorder2Vtable,
-    query_interface : Proc(IDiscRecorder2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscRecorder2*, UInt32),
-    release : Proc(IDiscRecorder2*, UInt32),
-    get_type_info_count : Proc(IDiscRecorder2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscRecorder2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscRecorder2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscRecorder2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    eject_media : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT),
-    close_tray : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT),
-    acquire_exclusive_access : Proc(IDiscRecorder2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    release_exclusive_access : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT),
-    disable_mcn : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT),
-    enable_mcn : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT),
-    initialize_disc_recorder : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ActiveDiscRecorder : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VendorId : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductId : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductRevision : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeName : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumePathNames : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_DeviceCanLoadMedia : Proc(IDiscRecorder2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_LegacyDeviceNumber : Proc(IDiscRecorder2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SupportedFeaturePages : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CurrentFeaturePages : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_SupportedProfiles : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CurrentProfiles : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_SupportedModePages : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_ExclusiveAccessOwner : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDiscRecorder2Vtable
+    getter query_interface : Proc(IDiscRecorder2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscRecorder2*, UInt32)
+    getter release : Proc(IDiscRecorder2*, UInt32)
+    getter get_type_info_count : Proc(IDiscRecorder2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscRecorder2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscRecorder2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscRecorder2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter eject_media : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT)
+    getter close_tray : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT)
+    getter acquire_exclusive_access : Proc(IDiscRecorder2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter release_exclusive_access : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT)
+    getter disable_mcn : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT)
+    getter enable_mcn : Proc(IDiscRecorder2*, Win32cr::Foundation::HRESULT)
+    getter initialize_disc_recorder : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ActiveDiscRecorder : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VendorId : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductId : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductRevision : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeName : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumePathNames : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_DeviceCanLoadMedia : Proc(IDiscRecorder2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_LegacyDeviceNumber : Proc(IDiscRecorder2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedFeaturePages : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFeaturePages : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedProfiles : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProfiles : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedModePages : Proc(IDiscRecorder2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_ExclusiveAccessOwner : Proc(IDiscRecorder2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @eject_media, @close_tray, @acquire_exclusive_access, @release_exclusive_access, @disable_mcn, @enable_mcn, @initialize_disc_recorder, @get_ActiveDiscRecorder, @get_VendorId, @get_ProductId, @get_ProductRevision, @get_VolumeName, @get_VolumePathNames, @get_DeviceCanLoadMedia, @get_LegacyDeviceNumber, @get_SupportedFeaturePages, @get_CurrentFeaturePages, @get_SupportedProfiles, @get_CurrentProfiles, @get_SupportedModePages, @get_ExclusiveAccessOwner)
+    end
+  end
 
   @[Extern]
-  record IDiscRecorder2, lpVtbl : IDiscRecorder2Vtable* do
+  struct IDiscRecorder2
     GUID = LibC::GUID.new(0x27354133_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscRecorder2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscRecorder2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1091,33 +1107,37 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IWriteEngine2Vtable,
-    query_interface : Proc(IWriteEngine2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWriteEngine2*, UInt32),
-    release : Proc(IWriteEngine2*, UInt32),
-    get_type_info_count : Proc(IWriteEngine2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWriteEngine2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWriteEngine2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWriteEngine2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    write_section : Proc(IWriteEngine2*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    cancel_write : Proc(IWriteEngine2*, Win32cr::Foundation::HRESULT),
-    put_Recorder : Proc(IWriteEngine2*, Void*, Win32cr::Foundation::HRESULT),
-    get_Recorder : Proc(IWriteEngine2*, Void**, Win32cr::Foundation::HRESULT),
-    put_UseStreamingWrite12 : Proc(IWriteEngine2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UseStreamingWrite12 : Proc(IWriteEngine2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StartingSectorsPerSecond : Proc(IWriteEngine2*, Int32, Win32cr::Foundation::HRESULT),
-    get_StartingSectorsPerSecond : Proc(IWriteEngine2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EndingSectorsPerSecond : Proc(IWriteEngine2*, Int32, Win32cr::Foundation::HRESULT),
-    get_EndingSectorsPerSecond : Proc(IWriteEngine2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BytesPerSector : Proc(IWriteEngine2*, Int32, Win32cr::Foundation::HRESULT),
-    get_BytesPerSector : Proc(IWriteEngine2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_WriteInProgress : Proc(IWriteEngine2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWriteEngine2Vtable
+    getter query_interface : Proc(IWriteEngine2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWriteEngine2*, UInt32)
+    getter release : Proc(IWriteEngine2*, UInt32)
+    getter get_type_info_count : Proc(IWriteEngine2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWriteEngine2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWriteEngine2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWriteEngine2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write_section : Proc(IWriteEngine2*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter cancel_write : Proc(IWriteEngine2*, Win32cr::Foundation::HRESULT)
+    getter put_Recorder : Proc(IWriteEngine2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Recorder : Proc(IWriteEngine2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_UseStreamingWrite12 : Proc(IWriteEngine2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UseStreamingWrite12 : Proc(IWriteEngine2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StartingSectorsPerSecond : Proc(IWriteEngine2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_StartingSectorsPerSecond : Proc(IWriteEngine2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EndingSectorsPerSecond : Proc(IWriteEngine2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EndingSectorsPerSecond : Proc(IWriteEngine2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BytesPerSector : Proc(IWriteEngine2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BytesPerSector : Proc(IWriteEngine2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_WriteInProgress : Proc(IWriteEngine2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @write_section, @cancel_write, @put_Recorder, @get_Recorder, @put_UseStreamingWrite12, @get_UseStreamingWrite12, @put_StartingSectorsPerSecond, @get_StartingSectorsPerSecond, @put_EndingSectorsPerSecond, @get_EndingSectorsPerSecond, @put_BytesPerSector, @get_BytesPerSector, @get_WriteInProgress)
+    end
+  end
 
   @[Extern]
-  record IWriteEngine2, lpVtbl : IWriteEngine2Vtable* do
+  struct IWriteEngine2
     GUID = LibC::GUID.new(0x27354135_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IWriteEngine2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWriteEngine2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1182,27 +1202,31 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IWriteEngine2EventArgsVtable,
-    query_interface : Proc(IWriteEngine2EventArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWriteEngine2EventArgs*, UInt32),
-    release : Proc(IWriteEngine2EventArgs*, UInt32),
-    get_type_info_count : Proc(IWriteEngine2EventArgs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWriteEngine2EventArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWriteEngine2EventArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWriteEngine2EventArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StartLba : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SectorCount : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastReadLba : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastWrittenLba : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalSystemBuffer : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UsedSystemBuffer : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FreeSystemBuffer : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWriteEngine2EventArgsVtable
+    getter query_interface : Proc(IWriteEngine2EventArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWriteEngine2EventArgs*, UInt32)
+    getter release : Proc(IWriteEngine2EventArgs*, UInt32)
+    getter get_type_info_count : Proc(IWriteEngine2EventArgs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWriteEngine2EventArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWriteEngine2EventArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWriteEngine2EventArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StartLba : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SectorCount : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastReadLba : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastWrittenLba : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalSystemBuffer : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UsedSystemBuffer : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeSystemBuffer : Proc(IWriteEngine2EventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StartLba, @get_SectorCount, @get_LastReadLba, @get_LastWrittenLba, @get_TotalSystemBuffer, @get_UsedSystemBuffer, @get_FreeSystemBuffer)
+    end
+  end
 
   @[Extern]
-  record IWriteEngine2EventArgs, lpVtbl : IWriteEngine2EventArgsVtable* do
+  struct IWriteEngine2EventArgs
     GUID = LibC::GUID.new(0x27354136_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IWriteEngine2EventArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWriteEngine2EventArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1249,21 +1273,25 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record DWriteEngine2EventsVtable,
-    query_interface : Proc(DWriteEngine2Events*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DWriteEngine2Events*, UInt32),
-    release : Proc(DWriteEngine2Events*, UInt32),
-    get_type_info_count : Proc(DWriteEngine2Events*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DWriteEngine2Events*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DWriteEngine2Events*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DWriteEngine2Events*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    update : Proc(DWriteEngine2Events*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct DWriteEngine2EventsVtable
+    getter query_interface : Proc(DWriteEngine2Events*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DWriteEngine2Events*, UInt32)
+    getter release : Proc(DWriteEngine2Events*, UInt32)
+    getter get_type_info_count : Proc(DWriteEngine2Events*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DWriteEngine2Events*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DWriteEngine2Events*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DWriteEngine2Events*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(DWriteEngine2Events*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @update)
+    end
+  end
 
   @[Extern]
-  record DWriteEngine2Events, lpVtbl : DWriteEngine2EventsVtable* do
+  struct DWriteEngine2Events
     GUID = LibC::GUID.new(0x27354137_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : DWriteEngine2EventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DWriteEngine2Events*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1292,25 +1320,29 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscFormat2Vtable,
-    query_interface : Proc(IDiscFormat2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscFormat2*, UInt32),
-    release : Proc(IDiscFormat2*, UInt32),
-    get_type_info_count : Proc(IDiscFormat2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscFormat2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscFormat2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscFormat2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_recorder_supported : Proc(IDiscFormat2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_current_media_supported : Proc(IDiscFormat2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaPhysicallyBlank : Proc(IDiscFormat2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaHeuristicallyBlank : Proc(IDiscFormat2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SupportedMediaTypes : Proc(IDiscFormat2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IDiscFormat2Vtable
+    getter query_interface : Proc(IDiscFormat2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscFormat2*, UInt32)
+    getter release : Proc(IDiscFormat2*, UInt32)
+    getter get_type_info_count : Proc(IDiscFormat2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscFormat2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscFormat2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscFormat2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_recorder_supported : Proc(IDiscFormat2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_current_media_supported : Proc(IDiscFormat2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaPhysicallyBlank : Proc(IDiscFormat2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaHeuristicallyBlank : Proc(IDiscFormat2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedMediaTypes : Proc(IDiscFormat2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @is_recorder_supported, @is_current_media_supported, @get_MediaPhysicallyBlank, @get_MediaHeuristicallyBlank, @get_SupportedMediaTypes)
+    end
+  end
 
   @[Extern]
-  record IDiscFormat2, lpVtbl : IDiscFormat2Vtable* do
+  struct IDiscFormat2
     GUID = LibC::GUID.new(0x27354152_u32, 0x8f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscFormat2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscFormat2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1351,33 +1383,37 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscFormat2EraseVtable,
-    query_interface : Proc(IDiscFormat2Erase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscFormat2Erase*, UInt32),
-    release : Proc(IDiscFormat2Erase*, UInt32),
-    get_type_info_count : Proc(IDiscFormat2Erase*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscFormat2Erase*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscFormat2Erase*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscFormat2Erase*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_recorder_supported : Proc(IDiscFormat2Erase*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_current_media_supported : Proc(IDiscFormat2Erase*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaPhysicallyBlank : Proc(IDiscFormat2Erase*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaHeuristicallyBlank : Proc(IDiscFormat2Erase*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SupportedMediaTypes : Proc(IDiscFormat2Erase*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Recorder : Proc(IDiscFormat2Erase*, Void*, Win32cr::Foundation::HRESULT),
-    get_Recorder : Proc(IDiscFormat2Erase*, Void**, Win32cr::Foundation::HRESULT),
-    put_FullErase : Proc(IDiscFormat2Erase*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_FullErase : Proc(IDiscFormat2Erase*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentPhysicalMediaType : Proc(IDiscFormat2Erase*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT),
-    put_ClientName : Proc(IDiscFormat2Erase*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ClientName : Proc(IDiscFormat2Erase*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    erase_media : Proc(IDiscFormat2Erase*, Win32cr::Foundation::HRESULT)
-
+  struct IDiscFormat2EraseVtable
+    getter query_interface : Proc(IDiscFormat2Erase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscFormat2Erase*, UInt32)
+    getter release : Proc(IDiscFormat2Erase*, UInt32)
+    getter get_type_info_count : Proc(IDiscFormat2Erase*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscFormat2Erase*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscFormat2Erase*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscFormat2Erase*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_recorder_supported : Proc(IDiscFormat2Erase*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_current_media_supported : Proc(IDiscFormat2Erase*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaPhysicallyBlank : Proc(IDiscFormat2Erase*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaHeuristicallyBlank : Proc(IDiscFormat2Erase*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedMediaTypes : Proc(IDiscFormat2Erase*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Recorder : Proc(IDiscFormat2Erase*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Recorder : Proc(IDiscFormat2Erase*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_FullErase : Proc(IDiscFormat2Erase*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_FullErase : Proc(IDiscFormat2Erase*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPhysicalMediaType : Proc(IDiscFormat2Erase*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_ClientName : Proc(IDiscFormat2Erase*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ClientName : Proc(IDiscFormat2Erase*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter erase_media : Proc(IDiscFormat2Erase*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @is_recorder_supported, @is_current_media_supported, @get_MediaPhysicallyBlank, @get_MediaHeuristicallyBlank, @get_SupportedMediaTypes, @put_Recorder, @get_Recorder, @put_FullErase, @get_FullErase, @get_CurrentPhysicalMediaType, @put_ClientName, @get_ClientName, @erase_media)
+    end
+  end
 
   @[Extern]
-  record IDiscFormat2Erase, lpVtbl : IDiscFormat2EraseVtable* do
+  struct IDiscFormat2Erase
     GUID = LibC::GUID.new(0x27354156_u32, 0x8f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscFormat2EraseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscFormat2Erase*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1442,21 +1478,25 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record DDiscFormat2EraseEventsVtable,
-    query_interface : Proc(DDiscFormat2EraseEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DDiscFormat2EraseEvents*, UInt32),
-    release : Proc(DDiscFormat2EraseEvents*, UInt32),
-    get_type_info_count : Proc(DDiscFormat2EraseEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DDiscFormat2EraseEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DDiscFormat2EraseEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DDiscFormat2EraseEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    update : Proc(DDiscFormat2EraseEvents*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct DDiscFormat2EraseEventsVtable
+    getter query_interface : Proc(DDiscFormat2EraseEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DDiscFormat2EraseEvents*, UInt32)
+    getter release : Proc(DDiscFormat2EraseEvents*, UInt32)
+    getter get_type_info_count : Proc(DDiscFormat2EraseEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DDiscFormat2EraseEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DDiscFormat2EraseEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DDiscFormat2EraseEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(DDiscFormat2EraseEvents*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @update)
+    end
+  end
 
   @[Extern]
-  record DDiscFormat2EraseEvents, lpVtbl : DDiscFormat2EraseEventsVtable* do
+  struct DDiscFormat2EraseEvents
     GUID = LibC::GUID.new(0x2735413a_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : DDiscFormat2EraseEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DDiscFormat2EraseEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1485,57 +1525,61 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscFormat2DataVtable,
-    query_interface : Proc(IDiscFormat2Data*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscFormat2Data*, UInt32),
-    release : Proc(IDiscFormat2Data*, UInt32),
-    get_type_info_count : Proc(IDiscFormat2Data*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscFormat2Data*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscFormat2Data*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscFormat2Data*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_recorder_supported : Proc(IDiscFormat2Data*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_current_media_supported : Proc(IDiscFormat2Data*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaPhysicallyBlank : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaHeuristicallyBlank : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SupportedMediaTypes : Proc(IDiscFormat2Data*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Recorder : Proc(IDiscFormat2Data*, Void*, Win32cr::Foundation::HRESULT),
-    get_Recorder : Proc(IDiscFormat2Data*, Void**, Win32cr::Foundation::HRESULT),
-    put_BufferUnderrunFreeDisabled : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_BufferUnderrunFreeDisabled : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_PostgapAlreadyInImage : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_PostgapAlreadyInImage : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentMediaStatus : Proc(IDiscFormat2Data*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_DATA_MEDIA_STATE*, Win32cr::Foundation::HRESULT),
-    get_WriteProtectStatus : Proc(IDiscFormat2Data*, Win32cr::Storage::Imapi::IMAPI_MEDIA_WRITE_PROTECT_STATE*, Win32cr::Foundation::HRESULT),
-    get_TotalSectorsOnMedia : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FreeSectorsOnMedia : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NextWritableAddress : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StartAddressOfPreviousSession : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastWrittenAddressOfPreviousSession : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ForceMediaToBeClosed : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ForceMediaToBeClosed : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisableConsumerDvdCompatibilityMode : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DisableConsumerDvdCompatibilityMode : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentPhysicalMediaType : Proc(IDiscFormat2Data*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT),
-    put_ClientName : Proc(IDiscFormat2Data*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ClientName : Proc(IDiscFormat2Data*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RequestedWriteSpeed : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RequestedRotationTypeIsPureCAV : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentWriteSpeed : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentRotationTypeIsPureCAV : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SupportedWriteSpeeds : Proc(IDiscFormat2Data*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_SupportedWriteSpeedDescriptors : Proc(IDiscFormat2Data*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_ForceOverwrite : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ForceOverwrite : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MultisessionInterfaces : Proc(IDiscFormat2Data*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    write : Proc(IDiscFormat2Data*, Void*, Win32cr::Foundation::HRESULT),
-    cancel_write : Proc(IDiscFormat2Data*, Win32cr::Foundation::HRESULT),
-    set_write_speed : Proc(IDiscFormat2Data*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IDiscFormat2DataVtable
+    getter query_interface : Proc(IDiscFormat2Data*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscFormat2Data*, UInt32)
+    getter release : Proc(IDiscFormat2Data*, UInt32)
+    getter get_type_info_count : Proc(IDiscFormat2Data*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscFormat2Data*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscFormat2Data*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscFormat2Data*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_recorder_supported : Proc(IDiscFormat2Data*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_current_media_supported : Proc(IDiscFormat2Data*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaPhysicallyBlank : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaHeuristicallyBlank : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedMediaTypes : Proc(IDiscFormat2Data*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Recorder : Proc(IDiscFormat2Data*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Recorder : Proc(IDiscFormat2Data*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BufferUnderrunFreeDisabled : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_BufferUnderrunFreeDisabled : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PostgapAlreadyInImage : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PostgapAlreadyInImage : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentMediaStatus : Proc(IDiscFormat2Data*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_DATA_MEDIA_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_WriteProtectStatus : Proc(IDiscFormat2Data*, Win32cr::Storage::Imapi::IMAPI_MEDIA_WRITE_PROTECT_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_TotalSectorsOnMedia : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeSectorsOnMedia : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NextWritableAddress : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StartAddressOfPreviousSession : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastWrittenAddressOfPreviousSession : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ForceMediaToBeClosed : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ForceMediaToBeClosed : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisableConsumerDvdCompatibilityMode : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DisableConsumerDvdCompatibilityMode : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPhysicalMediaType : Proc(IDiscFormat2Data*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_ClientName : Proc(IDiscFormat2Data*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ClientName : Proc(IDiscFormat2Data*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RequestedWriteSpeed : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RequestedRotationTypeIsPureCAV : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentWriteSpeed : Proc(IDiscFormat2Data*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentRotationTypeIsPureCAV : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedWriteSpeeds : Proc(IDiscFormat2Data*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedWriteSpeedDescriptors : Proc(IDiscFormat2Data*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_ForceOverwrite : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ForceOverwrite : Proc(IDiscFormat2Data*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MultisessionInterfaces : Proc(IDiscFormat2Data*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IDiscFormat2Data*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel_write : Proc(IDiscFormat2Data*, Win32cr::Foundation::HRESULT)
+    getter set_write_speed : Proc(IDiscFormat2Data*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @is_recorder_supported, @is_current_media_supported, @get_MediaPhysicallyBlank, @get_MediaHeuristicallyBlank, @get_SupportedMediaTypes, @put_Recorder, @get_Recorder, @put_BufferUnderrunFreeDisabled, @get_BufferUnderrunFreeDisabled, @put_PostgapAlreadyInImage, @get_PostgapAlreadyInImage, @get_CurrentMediaStatus, @get_WriteProtectStatus, @get_TotalSectorsOnMedia, @get_FreeSectorsOnMedia, @get_NextWritableAddress, @get_StartAddressOfPreviousSession, @get_LastWrittenAddressOfPreviousSession, @put_ForceMediaToBeClosed, @get_ForceMediaToBeClosed, @put_DisableConsumerDvdCompatibilityMode, @get_DisableConsumerDvdCompatibilityMode, @get_CurrentPhysicalMediaType, @put_ClientName, @get_ClientName, @get_RequestedWriteSpeed, @get_RequestedRotationTypeIsPureCAV, @get_CurrentWriteSpeed, @get_CurrentRotationTypeIsPureCAV, @get_SupportedWriteSpeeds, @get_SupportedWriteSpeedDescriptors, @put_ForceOverwrite, @get_ForceOverwrite, @get_MultisessionInterfaces, @write, @cancel_write, @set_write_speed)
+    end
+  end
 
   @[Extern]
-  record IDiscFormat2Data, lpVtbl : IDiscFormat2DataVtable* do
+  struct IDiscFormat2Data
     GUID = LibC::GUID.new(0x27354153_u32, 0x9f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscFormat2DataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscFormat2Data*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1672,21 +1716,25 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record DDiscFormat2DataEventsVtable,
-    query_interface : Proc(DDiscFormat2DataEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DDiscFormat2DataEvents*, UInt32),
-    release : Proc(DDiscFormat2DataEvents*, UInt32),
-    get_type_info_count : Proc(DDiscFormat2DataEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DDiscFormat2DataEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DDiscFormat2DataEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DDiscFormat2DataEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    update : Proc(DDiscFormat2DataEvents*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct DDiscFormat2DataEventsVtable
+    getter query_interface : Proc(DDiscFormat2DataEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DDiscFormat2DataEvents*, UInt32)
+    getter release : Proc(DDiscFormat2DataEvents*, UInt32)
+    getter get_type_info_count : Proc(DDiscFormat2DataEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DDiscFormat2DataEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DDiscFormat2DataEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DDiscFormat2DataEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(DDiscFormat2DataEvents*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @update)
+    end
+  end
 
   @[Extern]
-  record DDiscFormat2DataEvents, lpVtbl : DDiscFormat2DataEventsVtable* do
+  struct DDiscFormat2DataEvents
     GUID = LibC::GUID.new(0x2735413c_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : DDiscFormat2DataEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DDiscFormat2DataEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1715,31 +1763,35 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscFormat2DataEventArgsVtable,
-    query_interface : Proc(IDiscFormat2DataEventArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscFormat2DataEventArgs*, UInt32),
-    release : Proc(IDiscFormat2DataEventArgs*, UInt32),
-    get_type_info_count : Proc(IDiscFormat2DataEventArgs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscFormat2DataEventArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscFormat2DataEventArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscFormat2DataEventArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StartLba : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SectorCount : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastReadLba : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastWrittenLba : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalSystemBuffer : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UsedSystemBuffer : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FreeSystemBuffer : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ElapsedTime : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RemainingTime : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalTime : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentAction : Proc(IDiscFormat2DataEventArgs*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_DATA_WRITE_ACTION*, Win32cr::Foundation::HRESULT)
-
+  struct IDiscFormat2DataEventArgsVtable
+    getter query_interface : Proc(IDiscFormat2DataEventArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscFormat2DataEventArgs*, UInt32)
+    getter release : Proc(IDiscFormat2DataEventArgs*, UInt32)
+    getter get_type_info_count : Proc(IDiscFormat2DataEventArgs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscFormat2DataEventArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscFormat2DataEventArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscFormat2DataEventArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StartLba : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SectorCount : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastReadLba : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastWrittenLba : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalSystemBuffer : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UsedSystemBuffer : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeSystemBuffer : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ElapsedTime : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RemainingTime : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalTime : Proc(IDiscFormat2DataEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAction : Proc(IDiscFormat2DataEventArgs*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_DATA_WRITE_ACTION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StartLba, @get_SectorCount, @get_LastReadLba, @get_LastWrittenLba, @get_TotalSystemBuffer, @get_UsedSystemBuffer, @get_FreeSystemBuffer, @get_ElapsedTime, @get_RemainingTime, @get_TotalTime, @get_CurrentAction)
+    end
+  end
 
   @[Extern]
-  record IDiscFormat2DataEventArgs, lpVtbl : IDiscFormat2DataEventArgsVtable* do
+  struct IDiscFormat2DataEventArgs
     GUID = LibC::GUID.new(0x2735413d_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscFormat2DataEventArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscFormat2DataEventArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1798,50 +1850,54 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscFormat2TrackAtOnceVtable,
-    query_interface : Proc(IDiscFormat2TrackAtOnce*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscFormat2TrackAtOnce*, UInt32),
-    release : Proc(IDiscFormat2TrackAtOnce*, UInt32),
-    get_type_info_count : Proc(IDiscFormat2TrackAtOnce*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscFormat2TrackAtOnce*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscFormat2TrackAtOnce*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscFormat2TrackAtOnce*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_recorder_supported : Proc(IDiscFormat2TrackAtOnce*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_current_media_supported : Proc(IDiscFormat2TrackAtOnce*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaPhysicallyBlank : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaHeuristicallyBlank : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SupportedMediaTypes : Proc(IDiscFormat2TrackAtOnce*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    prepare_media : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::HRESULT),
-    add_audio_track : Proc(IDiscFormat2TrackAtOnce*, Void*, Win32cr::Foundation::HRESULT),
-    cancel_add_track : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::HRESULT),
-    release_media : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::HRESULT),
-    set_write_speed : Proc(IDiscFormat2TrackAtOnce*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_Recorder : Proc(IDiscFormat2TrackAtOnce*, Void*, Win32cr::Foundation::HRESULT),
-    get_Recorder : Proc(IDiscFormat2TrackAtOnce*, Void**, Win32cr::Foundation::HRESULT),
-    put_BufferUnderrunFreeDisabled : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_BufferUnderrunFreeDisabled : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_NumberOfExistingTracks : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalSectorsOnMedia : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FreeSectorsOnMedia : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UsedSectorsOnMedia : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DoNotFinalizeMedia : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DoNotFinalizeMedia : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ExpectedTableOfContents : Proc(IDiscFormat2TrackAtOnce*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CurrentPhysicalMediaType : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT),
-    put_ClientName : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ClientName : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RequestedWriteSpeed : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RequestedRotationTypeIsPureCAV : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentWriteSpeed : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentRotationTypeIsPureCAV : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SupportedWriteSpeeds : Proc(IDiscFormat2TrackAtOnce*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_SupportedWriteSpeedDescriptors : Proc(IDiscFormat2TrackAtOnce*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IDiscFormat2TrackAtOnceVtable
+    getter query_interface : Proc(IDiscFormat2TrackAtOnce*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscFormat2TrackAtOnce*, UInt32)
+    getter release : Proc(IDiscFormat2TrackAtOnce*, UInt32)
+    getter get_type_info_count : Proc(IDiscFormat2TrackAtOnce*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscFormat2TrackAtOnce*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscFormat2TrackAtOnce*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscFormat2TrackAtOnce*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_recorder_supported : Proc(IDiscFormat2TrackAtOnce*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_current_media_supported : Proc(IDiscFormat2TrackAtOnce*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaPhysicallyBlank : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaHeuristicallyBlank : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedMediaTypes : Proc(IDiscFormat2TrackAtOnce*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter prepare_media : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::HRESULT)
+    getter add_audio_track : Proc(IDiscFormat2TrackAtOnce*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel_add_track : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::HRESULT)
+    getter release_media : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::HRESULT)
+    getter set_write_speed : Proc(IDiscFormat2TrackAtOnce*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_Recorder : Proc(IDiscFormat2TrackAtOnce*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Recorder : Proc(IDiscFormat2TrackAtOnce*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BufferUnderrunFreeDisabled : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_BufferUnderrunFreeDisabled : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfExistingTracks : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalSectorsOnMedia : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeSectorsOnMedia : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UsedSectorsOnMedia : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DoNotFinalizeMedia : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DoNotFinalizeMedia : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ExpectedTableOfContents : Proc(IDiscFormat2TrackAtOnce*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPhysicalMediaType : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_ClientName : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ClientName : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RequestedWriteSpeed : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RequestedRotationTypeIsPureCAV : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentWriteSpeed : Proc(IDiscFormat2TrackAtOnce*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentRotationTypeIsPureCAV : Proc(IDiscFormat2TrackAtOnce*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedWriteSpeeds : Proc(IDiscFormat2TrackAtOnce*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedWriteSpeedDescriptors : Proc(IDiscFormat2TrackAtOnce*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @is_recorder_supported, @is_current_media_supported, @get_MediaPhysicallyBlank, @get_MediaHeuristicallyBlank, @get_SupportedMediaTypes, @prepare_media, @add_audio_track, @cancel_add_track, @release_media, @set_write_speed, @put_Recorder, @get_Recorder, @put_BufferUnderrunFreeDisabled, @get_BufferUnderrunFreeDisabled, @get_NumberOfExistingTracks, @get_TotalSectorsOnMedia, @get_FreeSectorsOnMedia, @get_UsedSectorsOnMedia, @put_DoNotFinalizeMedia, @get_DoNotFinalizeMedia, @get_ExpectedTableOfContents, @get_CurrentPhysicalMediaType, @put_ClientName, @get_ClientName, @get_RequestedWriteSpeed, @get_RequestedRotationTypeIsPureCAV, @get_CurrentWriteSpeed, @get_CurrentRotationTypeIsPureCAV, @get_SupportedWriteSpeeds, @get_SupportedWriteSpeedDescriptors)
+    end
+  end
 
   @[Extern]
-  record IDiscFormat2TrackAtOnce, lpVtbl : IDiscFormat2TrackAtOnceVtable* do
+  struct IDiscFormat2TrackAtOnce
     GUID = LibC::GUID.new(0x27354154_u32, 0x8f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscFormat2TrackAtOnceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscFormat2TrackAtOnce*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1957,21 +2013,25 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record DDiscFormat2TrackAtOnceEventsVtable,
-    query_interface : Proc(DDiscFormat2TrackAtOnceEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DDiscFormat2TrackAtOnceEvents*, UInt32),
-    release : Proc(DDiscFormat2TrackAtOnceEvents*, UInt32),
-    get_type_info_count : Proc(DDiscFormat2TrackAtOnceEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DDiscFormat2TrackAtOnceEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DDiscFormat2TrackAtOnceEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DDiscFormat2TrackAtOnceEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    update : Proc(DDiscFormat2TrackAtOnceEvents*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct DDiscFormat2TrackAtOnceEventsVtable
+    getter query_interface : Proc(DDiscFormat2TrackAtOnceEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DDiscFormat2TrackAtOnceEvents*, UInt32)
+    getter release : Proc(DDiscFormat2TrackAtOnceEvents*, UInt32)
+    getter get_type_info_count : Proc(DDiscFormat2TrackAtOnceEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DDiscFormat2TrackAtOnceEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DDiscFormat2TrackAtOnceEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DDiscFormat2TrackAtOnceEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(DDiscFormat2TrackAtOnceEvents*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @update)
+    end
+  end
 
   @[Extern]
-  record DDiscFormat2TrackAtOnceEvents, lpVtbl : DDiscFormat2TrackAtOnceEventsVtable* do
+  struct DDiscFormat2TrackAtOnceEvents
     GUID = LibC::GUID.new(0x2735413f_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : DDiscFormat2TrackAtOnceEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DDiscFormat2TrackAtOnceEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2000,31 +2060,35 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscFormat2TrackAtOnceEventArgsVtable,
-    query_interface : Proc(IDiscFormat2TrackAtOnceEventArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscFormat2TrackAtOnceEventArgs*, UInt32),
-    release : Proc(IDiscFormat2TrackAtOnceEventArgs*, UInt32),
-    get_type_info_count : Proc(IDiscFormat2TrackAtOnceEventArgs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscFormat2TrackAtOnceEventArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscFormat2TrackAtOnceEventArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StartLba : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SectorCount : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastReadLba : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastWrittenLba : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalSystemBuffer : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UsedSystemBuffer : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FreeSystemBuffer : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentTrackNumber : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentAction : Proc(IDiscFormat2TrackAtOnceEventArgs*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_TAO_WRITE_ACTION*, Win32cr::Foundation::HRESULT),
-    get_ElapsedTime : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RemainingTime : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IDiscFormat2TrackAtOnceEventArgsVtable
+    getter query_interface : Proc(IDiscFormat2TrackAtOnceEventArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscFormat2TrackAtOnceEventArgs*, UInt32)
+    getter release : Proc(IDiscFormat2TrackAtOnceEventArgs*, UInt32)
+    getter get_type_info_count : Proc(IDiscFormat2TrackAtOnceEventArgs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscFormat2TrackAtOnceEventArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscFormat2TrackAtOnceEventArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StartLba : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SectorCount : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastReadLba : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastWrittenLba : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalSystemBuffer : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UsedSystemBuffer : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeSystemBuffer : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentTrackNumber : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAction : Proc(IDiscFormat2TrackAtOnceEventArgs*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_TAO_WRITE_ACTION*, Win32cr::Foundation::HRESULT)
+    getter get_ElapsedTime : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RemainingTime : Proc(IDiscFormat2TrackAtOnceEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StartLba, @get_SectorCount, @get_LastReadLba, @get_LastWrittenLba, @get_TotalSystemBuffer, @get_UsedSystemBuffer, @get_FreeSystemBuffer, @get_CurrentTrackNumber, @get_CurrentAction, @get_ElapsedTime, @get_RemainingTime)
+    end
+  end
 
   @[Extern]
-  record IDiscFormat2TrackAtOnceEventArgs, lpVtbl : IDiscFormat2TrackAtOnceEventArgsVtable* do
+  struct IDiscFormat2TrackAtOnceEventArgs
     GUID = LibC::GUID.new(0x27354140_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscFormat2TrackAtOnceEventArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscFormat2TrackAtOnceEventArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2083,49 +2147,53 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscFormat2RawCDVtable,
-    query_interface : Proc(IDiscFormat2RawCD*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscFormat2RawCD*, UInt32),
-    release : Proc(IDiscFormat2RawCD*, UInt32),
-    get_type_info_count : Proc(IDiscFormat2RawCD*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscFormat2RawCD*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscFormat2RawCD*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscFormat2RawCD*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_recorder_supported : Proc(IDiscFormat2RawCD*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_current_media_supported : Proc(IDiscFormat2RawCD*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaPhysicallyBlank : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MediaHeuristicallyBlank : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SupportedMediaTypes : Proc(IDiscFormat2RawCD*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    prepare_media : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::HRESULT),
-    write_media : Proc(IDiscFormat2RawCD*, Void*, Win32cr::Foundation::HRESULT),
-    write_media2 : Proc(IDiscFormat2RawCD*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    cancel_write : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::HRESULT),
-    release_media : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::HRESULT),
-    set_write_speed : Proc(IDiscFormat2RawCD*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_Recorder : Proc(IDiscFormat2RawCD*, Void*, Win32cr::Foundation::HRESULT),
-    get_Recorder : Proc(IDiscFormat2RawCD*, Void**, Win32cr::Foundation::HRESULT),
-    put_BufferUnderrunFreeDisabled : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_BufferUnderrunFreeDisabled : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_StartOfNextSession : Proc(IDiscFormat2RawCD*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastPossibleStartOfLeadout : Proc(IDiscFormat2RawCD*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentPhysicalMediaType : Proc(IDiscFormat2RawCD*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT),
-    get_SupportedSectorTypes : Proc(IDiscFormat2RawCD*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_RequestedSectorType : Proc(IDiscFormat2RawCD*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_DATA_SECTOR_TYPE, Win32cr::Foundation::HRESULT),
-    get_RequestedSectorType : Proc(IDiscFormat2RawCD*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_DATA_SECTOR_TYPE*, Win32cr::Foundation::HRESULT),
-    put_ClientName : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ClientName : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RequestedWriteSpeed : Proc(IDiscFormat2RawCD*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RequestedRotationTypeIsPureCAV : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentWriteSpeed : Proc(IDiscFormat2RawCD*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentRotationTypeIsPureCAV : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SupportedWriteSpeeds : Proc(IDiscFormat2RawCD*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_SupportedWriteSpeedDescriptors : Proc(IDiscFormat2RawCD*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IDiscFormat2RawCDVtable
+    getter query_interface : Proc(IDiscFormat2RawCD*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscFormat2RawCD*, UInt32)
+    getter release : Proc(IDiscFormat2RawCD*, UInt32)
+    getter get_type_info_count : Proc(IDiscFormat2RawCD*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscFormat2RawCD*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscFormat2RawCD*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscFormat2RawCD*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_recorder_supported : Proc(IDiscFormat2RawCD*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_current_media_supported : Proc(IDiscFormat2RawCD*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaPhysicallyBlank : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MediaHeuristicallyBlank : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedMediaTypes : Proc(IDiscFormat2RawCD*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter prepare_media : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::HRESULT)
+    getter write_media : Proc(IDiscFormat2RawCD*, Void*, Win32cr::Foundation::HRESULT)
+    getter write_media2 : Proc(IDiscFormat2RawCD*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter cancel_write : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::HRESULT)
+    getter release_media : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::HRESULT)
+    getter set_write_speed : Proc(IDiscFormat2RawCD*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_Recorder : Proc(IDiscFormat2RawCD*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Recorder : Proc(IDiscFormat2RawCD*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BufferUnderrunFreeDisabled : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_BufferUnderrunFreeDisabled : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_StartOfNextSession : Proc(IDiscFormat2RawCD*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastPossibleStartOfLeadout : Proc(IDiscFormat2RawCD*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPhysicalMediaType : Proc(IDiscFormat2RawCD*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedSectorTypes : Proc(IDiscFormat2RawCD*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_RequestedSectorType : Proc(IDiscFormat2RawCD*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_DATA_SECTOR_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_RequestedSectorType : Proc(IDiscFormat2RawCD*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_DATA_SECTOR_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_ClientName : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ClientName : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RequestedWriteSpeed : Proc(IDiscFormat2RawCD*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RequestedRotationTypeIsPureCAV : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentWriteSpeed : Proc(IDiscFormat2RawCD*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentRotationTypeIsPureCAV : Proc(IDiscFormat2RawCD*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedWriteSpeeds : Proc(IDiscFormat2RawCD*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedWriteSpeedDescriptors : Proc(IDiscFormat2RawCD*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @is_recorder_supported, @is_current_media_supported, @get_MediaPhysicallyBlank, @get_MediaHeuristicallyBlank, @get_SupportedMediaTypes, @prepare_media, @write_media, @write_media2, @cancel_write, @release_media, @set_write_speed, @put_Recorder, @get_Recorder, @put_BufferUnderrunFreeDisabled, @get_BufferUnderrunFreeDisabled, @get_StartOfNextSession, @get_LastPossibleStartOfLeadout, @get_CurrentPhysicalMediaType, @get_SupportedSectorTypes, @put_RequestedSectorType, @get_RequestedSectorType, @put_ClientName, @get_ClientName, @get_RequestedWriteSpeed, @get_RequestedRotationTypeIsPureCAV, @get_CurrentWriteSpeed, @get_CurrentRotationTypeIsPureCAV, @get_SupportedWriteSpeeds, @get_SupportedWriteSpeedDescriptors)
+    end
+  end
 
   @[Extern]
-  record IDiscFormat2RawCD, lpVtbl : IDiscFormat2RawCDVtable* do
+  struct IDiscFormat2RawCD
     GUID = LibC::GUID.new(0x27354155_u32, 0x8f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscFormat2RawCDVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscFormat2RawCD*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2238,21 +2306,25 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record DDiscFormat2RawCDEventsVtable,
-    query_interface : Proc(DDiscFormat2RawCDEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DDiscFormat2RawCDEvents*, UInt32),
-    release : Proc(DDiscFormat2RawCDEvents*, UInt32),
-    get_type_info_count : Proc(DDiscFormat2RawCDEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DDiscFormat2RawCDEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DDiscFormat2RawCDEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DDiscFormat2RawCDEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    update : Proc(DDiscFormat2RawCDEvents*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct DDiscFormat2RawCDEventsVtable
+    getter query_interface : Proc(DDiscFormat2RawCDEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DDiscFormat2RawCDEvents*, UInt32)
+    getter release : Proc(DDiscFormat2RawCDEvents*, UInt32)
+    getter get_type_info_count : Proc(DDiscFormat2RawCDEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DDiscFormat2RawCDEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DDiscFormat2RawCDEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DDiscFormat2RawCDEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(DDiscFormat2RawCDEvents*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @update)
+    end
+  end
 
   @[Extern]
-  record DDiscFormat2RawCDEvents, lpVtbl : DDiscFormat2RawCDEventsVtable* do
+  struct DDiscFormat2RawCDEvents
     GUID = LibC::GUID.new(0x27354142_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : DDiscFormat2RawCDEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DDiscFormat2RawCDEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2281,30 +2353,34 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscFormat2RawCDEventArgsVtable,
-    query_interface : Proc(IDiscFormat2RawCDEventArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscFormat2RawCDEventArgs*, UInt32),
-    release : Proc(IDiscFormat2RawCDEventArgs*, UInt32),
-    get_type_info_count : Proc(IDiscFormat2RawCDEventArgs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDiscFormat2RawCDEventArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDiscFormat2RawCDEventArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDiscFormat2RawCDEventArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StartLba : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SectorCount : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastReadLba : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastWrittenLba : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalSystemBuffer : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UsedSystemBuffer : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FreeSystemBuffer : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentAction : Proc(IDiscFormat2RawCDEventArgs*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_WRITE_ACTION*, Win32cr::Foundation::HRESULT),
-    get_ElapsedTime : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RemainingTime : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IDiscFormat2RawCDEventArgsVtable
+    getter query_interface : Proc(IDiscFormat2RawCDEventArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscFormat2RawCDEventArgs*, UInt32)
+    getter release : Proc(IDiscFormat2RawCDEventArgs*, UInt32)
+    getter get_type_info_count : Proc(IDiscFormat2RawCDEventArgs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDiscFormat2RawCDEventArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDiscFormat2RawCDEventArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDiscFormat2RawCDEventArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StartLba : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SectorCount : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastReadLba : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastWrittenLba : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalSystemBuffer : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UsedSystemBuffer : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeSystemBuffer : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAction : Proc(IDiscFormat2RawCDEventArgs*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_WRITE_ACTION*, Win32cr::Foundation::HRESULT)
+    getter get_ElapsedTime : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RemainingTime : Proc(IDiscFormat2RawCDEventArgs*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StartLba, @get_SectorCount, @get_LastReadLba, @get_LastWrittenLba, @get_TotalSystemBuffer, @get_UsedSystemBuffer, @get_FreeSystemBuffer, @get_CurrentAction, @get_ElapsedTime, @get_RemainingTime)
+    end
+  end
 
   @[Extern]
-  record IDiscFormat2RawCDEventArgs, lpVtbl : IDiscFormat2RawCDEventArgsVtable* do
+  struct IDiscFormat2RawCDEventArgs
     GUID = LibC::GUID.new(0x27354143_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IDiscFormat2RawCDEventArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscFormat2RawCDEventArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2360,18 +2436,22 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IBurnVerificationVtable,
-    query_interface : Proc(IBurnVerification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBurnVerification*, UInt32),
-    release : Proc(IBurnVerification*, UInt32),
-    put_BurnVerificationLevel : Proc(IBurnVerification*, Win32cr::Storage::Imapi::IMAPI_BURN_VERIFICATION_LEVEL, Win32cr::Foundation::HRESULT),
-    get_BurnVerificationLevel : Proc(IBurnVerification*, Win32cr::Storage::Imapi::IMAPI_BURN_VERIFICATION_LEVEL*, Win32cr::Foundation::HRESULT)
-
+  struct IBurnVerificationVtable
+    getter query_interface : Proc(IBurnVerification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBurnVerification*, UInt32)
+    getter release : Proc(IBurnVerification*, UInt32)
+    getter put_BurnVerificationLevel : Proc(IBurnVerification*, Win32cr::Storage::Imapi::IMAPI_BURN_VERIFICATION_LEVEL, Win32cr::Foundation::HRESULT)
+    getter get_BurnVerificationLevel : Proc(IBurnVerification*, Win32cr::Storage::Imapi::IMAPI_BURN_VERIFICATION_LEVEL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_BurnVerificationLevel, @get_BurnVerificationLevel)
+    end
+  end
 
   @[Extern]
-  record IBurnVerification, lpVtbl : IBurnVerificationVtable* do
+  struct IBurnVerification
     GUID = LibC::GUID.new(0xd2ffd834_u32, 0x958b_u16, 0x426d_u16, StaticArray[0x84_u8, 0x70_u8, 0x2a_u8, 0x13_u8, 0x87_u8, 0x9c_u8, 0x6a_u8, 0x91_u8])
+    getter lpVtbl : IBurnVerificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBurnVerification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2391,23 +2471,27 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IWriteSpeedDescriptorVtable,
-    query_interface : Proc(IWriteSpeedDescriptor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWriteSpeedDescriptor*, UInt32),
-    release : Proc(IWriteSpeedDescriptor*, UInt32),
-    get_type_info_count : Proc(IWriteSpeedDescriptor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWriteSpeedDescriptor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWriteSpeedDescriptor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWriteSpeedDescriptor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MediaType : Proc(IWriteSpeedDescriptor*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT),
-    get_RotationTypeIsPureCAV : Proc(IWriteSpeedDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_WriteSpeed : Proc(IWriteSpeedDescriptor*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWriteSpeedDescriptorVtable
+    getter query_interface : Proc(IWriteSpeedDescriptor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWriteSpeedDescriptor*, UInt32)
+    getter release : Proc(IWriteSpeedDescriptor*, UInt32)
+    getter get_type_info_count : Proc(IWriteSpeedDescriptor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWriteSpeedDescriptor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWriteSpeedDescriptor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWriteSpeedDescriptor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MediaType : Proc(IWriteSpeedDescriptor*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_RotationTypeIsPureCAV : Proc(IWriteSpeedDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_WriteSpeed : Proc(IWriteSpeedDescriptor*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_MediaType, @get_RotationTypeIsPureCAV, @get_WriteSpeed)
+    end
+  end
 
   @[Extern]
-  record IWriteSpeedDescriptor, lpVtbl : IWriteSpeedDescriptorVtable* do
+  struct IWriteSpeedDescriptor
     GUID = LibC::GUID.new(0x27354144_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IWriteSpeedDescriptorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWriteSpeedDescriptor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2442,24 +2526,28 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IMultisessionVtable,
-    query_interface : Proc(IMultisession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultisession*, UInt32),
-    release : Proc(IMultisession*, UInt32),
-    get_type_info_count : Proc(IMultisession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMultisession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMultisession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMultisession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsSupportedOnCurrentMediaState : Proc(IMultisession*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_InUse : Proc(IMultisession*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_InUse : Proc(IMultisession*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ImportRecorder : Proc(IMultisession*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMultisessionVtable
+    getter query_interface : Proc(IMultisession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultisession*, UInt32)
+    getter release : Proc(IMultisession*, UInt32)
+    getter get_type_info_count : Proc(IMultisession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMultisession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMultisession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMultisession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsSupportedOnCurrentMediaState : Proc(IMultisession*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_InUse : Proc(IMultisession*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_InUse : Proc(IMultisession*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ImportRecorder : Proc(IMultisession*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IsSupportedOnCurrentMediaState, @put_InUse, @get_InUse, @get_ImportRecorder)
+    end
+  end
 
   @[Extern]
-  record IMultisession, lpVtbl : IMultisessionVtable* do
+  struct IMultisession
     GUID = LibC::GUID.new(0x27354150_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IMultisessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultisession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2497,29 +2585,33 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IMultisessionSequentialVtable,
-    query_interface : Proc(IMultisessionSequential*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultisessionSequential*, UInt32),
-    release : Proc(IMultisessionSequential*, UInt32),
-    get_type_info_count : Proc(IMultisessionSequential*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMultisessionSequential*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMultisessionSequential*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMultisessionSequential*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsSupportedOnCurrentMediaState : Proc(IMultisessionSequential*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_InUse : Proc(IMultisessionSequential*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_InUse : Proc(IMultisessionSequential*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ImportRecorder : Proc(IMultisessionSequential*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsFirstDataSession : Proc(IMultisessionSequential*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_StartAddressOfPreviousSession : Proc(IMultisessionSequential*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastWrittenAddressOfPreviousSession : Proc(IMultisessionSequential*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NextWritableAddress : Proc(IMultisessionSequential*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FreeSectorsOnMedia : Proc(IMultisessionSequential*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMultisessionSequentialVtable
+    getter query_interface : Proc(IMultisessionSequential*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultisessionSequential*, UInt32)
+    getter release : Proc(IMultisessionSequential*, UInt32)
+    getter get_type_info_count : Proc(IMultisessionSequential*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMultisessionSequential*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMultisessionSequential*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMultisessionSequential*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsSupportedOnCurrentMediaState : Proc(IMultisessionSequential*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_InUse : Proc(IMultisessionSequential*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_InUse : Proc(IMultisessionSequential*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ImportRecorder : Proc(IMultisessionSequential*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsFirstDataSession : Proc(IMultisessionSequential*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_StartAddressOfPreviousSession : Proc(IMultisessionSequential*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastWrittenAddressOfPreviousSession : Proc(IMultisessionSequential*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NextWritableAddress : Proc(IMultisessionSequential*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeSectorsOnMedia : Proc(IMultisessionSequential*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IsSupportedOnCurrentMediaState, @put_InUse, @get_InUse, @get_ImportRecorder, @get_IsFirstDataSession, @get_StartAddressOfPreviousSession, @get_LastWrittenAddressOfPreviousSession, @get_NextWritableAddress, @get_FreeSectorsOnMedia)
+    end
+  end
 
   @[Extern]
-  record IMultisessionSequential, lpVtbl : IMultisessionSequentialVtable* do
+  struct IMultisessionSequential
     GUID = LibC::GUID.new(0x27354151_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IMultisessionSequentialVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultisessionSequential*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2572,30 +2664,34 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IMultisessionSequential2Vtable,
-    query_interface : Proc(IMultisessionSequential2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultisessionSequential2*, UInt32),
-    release : Proc(IMultisessionSequential2*, UInt32),
-    get_type_info_count : Proc(IMultisessionSequential2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMultisessionSequential2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMultisessionSequential2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMultisessionSequential2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsSupportedOnCurrentMediaState : Proc(IMultisessionSequential2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_InUse : Proc(IMultisessionSequential2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_InUse : Proc(IMultisessionSequential2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ImportRecorder : Proc(IMultisessionSequential2*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsFirstDataSession : Proc(IMultisessionSequential2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_StartAddressOfPreviousSession : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastWrittenAddressOfPreviousSession : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NextWritableAddress : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FreeSectorsOnMedia : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_WriteUnitSize : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMultisessionSequential2Vtable
+    getter query_interface : Proc(IMultisessionSequential2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultisessionSequential2*, UInt32)
+    getter release : Proc(IMultisessionSequential2*, UInt32)
+    getter get_type_info_count : Proc(IMultisessionSequential2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMultisessionSequential2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMultisessionSequential2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMultisessionSequential2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsSupportedOnCurrentMediaState : Proc(IMultisessionSequential2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_InUse : Proc(IMultisessionSequential2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_InUse : Proc(IMultisessionSequential2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ImportRecorder : Proc(IMultisessionSequential2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsFirstDataSession : Proc(IMultisessionSequential2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_StartAddressOfPreviousSession : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastWrittenAddressOfPreviousSession : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NextWritableAddress : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeSectorsOnMedia : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_WriteUnitSize : Proc(IMultisessionSequential2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IsSupportedOnCurrentMediaState, @put_InUse, @get_InUse, @get_ImportRecorder, @get_IsFirstDataSession, @get_StartAddressOfPreviousSession, @get_LastWrittenAddressOfPreviousSession, @get_NextWritableAddress, @get_FreeSectorsOnMedia, @get_WriteUnitSize)
+    end
+  end
 
   @[Extern]
-  record IMultisessionSequential2, lpVtbl : IMultisessionSequential2Vtable* do
+  struct IMultisessionSequential2
     GUID = LibC::GUID.new(0xb507ca22_u32, 0x2204_u16, 0x11dd_u16, StaticArray[0x96_u8, 0x6a_u8, 0x0_u8, 0x1a_u8, 0xa0_u8, 0x1b_u8, 0xbc_u8, 0x58_u8])
+    getter lpVtbl : IMultisessionSequential2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultisessionSequential2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2651,27 +2747,31 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IMultisessionRandomWriteVtable,
-    query_interface : Proc(IMultisessionRandomWrite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultisessionRandomWrite*, UInt32),
-    release : Proc(IMultisessionRandomWrite*, UInt32),
-    get_type_info_count : Proc(IMultisessionRandomWrite*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMultisessionRandomWrite*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMultisessionRandomWrite*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMultisessionRandomWrite*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsSupportedOnCurrentMediaState : Proc(IMultisessionRandomWrite*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_InUse : Proc(IMultisessionRandomWrite*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_InUse : Proc(IMultisessionRandomWrite*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ImportRecorder : Proc(IMultisessionRandomWrite*, Void**, Win32cr::Foundation::HRESULT),
-    get_WriteUnitSize : Proc(IMultisessionRandomWrite*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastWrittenAddress : Proc(IMultisessionRandomWrite*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalSectorsOnMedia : Proc(IMultisessionRandomWrite*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMultisessionRandomWriteVtable
+    getter query_interface : Proc(IMultisessionRandomWrite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultisessionRandomWrite*, UInt32)
+    getter release : Proc(IMultisessionRandomWrite*, UInt32)
+    getter get_type_info_count : Proc(IMultisessionRandomWrite*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMultisessionRandomWrite*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMultisessionRandomWrite*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMultisessionRandomWrite*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsSupportedOnCurrentMediaState : Proc(IMultisessionRandomWrite*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_InUse : Proc(IMultisessionRandomWrite*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_InUse : Proc(IMultisessionRandomWrite*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ImportRecorder : Proc(IMultisessionRandomWrite*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_WriteUnitSize : Proc(IMultisessionRandomWrite*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastWrittenAddress : Proc(IMultisessionRandomWrite*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalSectorsOnMedia : Proc(IMultisessionRandomWrite*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IsSupportedOnCurrentMediaState, @put_InUse, @get_InUse, @get_ImportRecorder, @get_WriteUnitSize, @get_LastWrittenAddress, @get_TotalSectorsOnMedia)
+    end
+  end
 
   @[Extern]
-  record IMultisessionRandomWrite, lpVtbl : IMultisessionRandomWriteVtable* do
+  struct IMultisessionRandomWrite
     GUID = LibC::GUID.new(0xb507ca23_u32, 0x2204_u16, 0x11dd_u16, StaticArray[0x96_u8, 0x6a_u8, 0x0_u8, 0x1a_u8, 0xa0_u8, 0x1b_u8, 0xbc_u8, 0x58_u8])
+    getter lpVtbl : IMultisessionRandomWriteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultisessionRandomWrite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2718,31 +2818,35 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IStreamPseudoRandomBasedVtable,
-    query_interface : Proc(IStreamPseudoRandomBased*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStreamPseudoRandomBased*, UInt32),
-    release : Proc(IStreamPseudoRandomBased*, UInt32),
-    read : Proc(IStreamPseudoRandomBased*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(IStreamPseudoRandomBased*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IStreamPseudoRandomBased*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(IStreamPseudoRandomBased*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IStreamPseudoRandomBased*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IStreamPseudoRandomBased*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(IStreamPseudoRandomBased*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(IStreamPseudoRandomBased*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(IStreamPseudoRandomBased*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(IStreamPseudoRandomBased*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(IStreamPseudoRandomBased*, Void**, Win32cr::Foundation::HRESULT),
-    put_Seed : Proc(IStreamPseudoRandomBased*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Seed : Proc(IStreamPseudoRandomBased*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ExtendedSeed : Proc(IStreamPseudoRandomBased*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_ExtendedSeed : Proc(IStreamPseudoRandomBased*, UInt32**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IStreamPseudoRandomBasedVtable
+    getter query_interface : Proc(IStreamPseudoRandomBased*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStreamPseudoRandomBased*, UInt32)
+    getter release : Proc(IStreamPseudoRandomBased*, UInt32)
+    getter read : Proc(IStreamPseudoRandomBased*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IStreamPseudoRandomBased*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IStreamPseudoRandomBased*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(IStreamPseudoRandomBased*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IStreamPseudoRandomBased*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IStreamPseudoRandomBased*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(IStreamPseudoRandomBased*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(IStreamPseudoRandomBased*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(IStreamPseudoRandomBased*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(IStreamPseudoRandomBased*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IStreamPseudoRandomBased*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Seed : Proc(IStreamPseudoRandomBased*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Seed : Proc(IStreamPseudoRandomBased*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ExtendedSeed : Proc(IStreamPseudoRandomBased*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedSeed : Proc(IStreamPseudoRandomBased*, UInt32**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @put_Seed, @get_Seed, @put_ExtendedSeed, @get_ExtendedSeed)
+    end
+  end
 
   @[Extern]
-  record IStreamPseudoRandomBased, lpVtbl : IStreamPseudoRandomBasedVtable* do
+  struct IStreamPseudoRandomBased
     GUID = LibC::GUID.new(0x27354145_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IStreamPseudoRandomBasedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStreamPseudoRandomBased*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2801,31 +2905,35 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IStreamConcatenateVtable,
-    query_interface : Proc(IStreamConcatenate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStreamConcatenate*, UInt32),
-    release : Proc(IStreamConcatenate*, UInt32),
-    read : Proc(IStreamConcatenate*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(IStreamConcatenate*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IStreamConcatenate*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(IStreamConcatenate*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IStreamConcatenate*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IStreamConcatenate*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(IStreamConcatenate*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(IStreamConcatenate*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(IStreamConcatenate*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(IStreamConcatenate*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(IStreamConcatenate*, Void**, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IStreamConcatenate*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    initialize2 : Proc(IStreamConcatenate*, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    append : Proc(IStreamConcatenate*, Void*, Win32cr::Foundation::HRESULT),
-    append2 : Proc(IStreamConcatenate*, Void**, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IStreamConcatenateVtable
+    getter query_interface : Proc(IStreamConcatenate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStreamConcatenate*, UInt32)
+    getter release : Proc(IStreamConcatenate*, UInt32)
+    getter read : Proc(IStreamConcatenate*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IStreamConcatenate*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IStreamConcatenate*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(IStreamConcatenate*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IStreamConcatenate*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IStreamConcatenate*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(IStreamConcatenate*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(IStreamConcatenate*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(IStreamConcatenate*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(IStreamConcatenate*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IStreamConcatenate*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IStreamConcatenate*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter initialize2 : Proc(IStreamConcatenate*, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IStreamConcatenate*, Void*, Win32cr::Foundation::HRESULT)
+    getter append2 : Proc(IStreamConcatenate*, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @initialize__, @initialize2, @append, @append2)
+    end
+  end
 
   @[Extern]
-  record IStreamConcatenate, lpVtbl : IStreamConcatenateVtable* do
+  struct IStreamConcatenate
     GUID = LibC::GUID.new(0x27354146_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IStreamConcatenateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStreamConcatenate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2884,28 +2992,32 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IStreamInterleaveVtable,
-    query_interface : Proc(IStreamInterleave*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStreamInterleave*, UInt32),
-    release : Proc(IStreamInterleave*, UInt32),
-    read : Proc(IStreamInterleave*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(IStreamInterleave*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IStreamInterleave*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(IStreamInterleave*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IStreamInterleave*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IStreamInterleave*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(IStreamInterleave*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(IStreamInterleave*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(IStreamInterleave*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(IStreamInterleave*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(IStreamInterleave*, Void**, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IStreamInterleave*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IStreamInterleaveVtable
+    getter query_interface : Proc(IStreamInterleave*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStreamInterleave*, UInt32)
+    getter release : Proc(IStreamInterleave*, UInt32)
+    getter read : Proc(IStreamInterleave*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IStreamInterleave*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IStreamInterleave*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(IStreamInterleave*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IStreamInterleave*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IStreamInterleave*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(IStreamInterleave*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(IStreamInterleave*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(IStreamInterleave*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(IStreamInterleave*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IStreamInterleave*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IStreamInterleave*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IStreamInterleave, lpVtbl : IStreamInterleaveVtable* do
+  struct IStreamInterleave
     GUID = LibC::GUID.new(0x27354147_u32, 0x7f64_u16, 0x5b0f_u16, StaticArray[0x8f_u8, 0x0_u8, 0x5d_u8, 0x77_u8, 0xaf_u8, 0xbe_u8, 0x26_u8, 0x1e_u8])
+    getter lpVtbl : IStreamInterleaveVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStreamInterleave*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2955,39 +3067,43 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IRawCDImageCreatorVtable,
-    query_interface : Proc(IRawCDImageCreator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawCDImageCreator*, UInt32),
-    release : Proc(IRawCDImageCreator*, UInt32),
-    get_type_info_count : Proc(IRawCDImageCreator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRawCDImageCreator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRawCDImageCreator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRawCDImageCreator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_result_image : Proc(IRawCDImageCreator*, Void**, Win32cr::Foundation::HRESULT),
-    add_track : Proc(IRawCDImageCreator*, Win32cr::Storage::Imapi::IMAPI_CD_SECTOR_TYPE, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    add_special_pregap : Proc(IRawCDImageCreator*, Void*, Win32cr::Foundation::HRESULT),
-    add_subcode_rw_generator : Proc(IRawCDImageCreator*, Void*, Win32cr::Foundation::HRESULT),
-    put_ResultingImageType : Proc(IRawCDImageCreator*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_DATA_SECTOR_TYPE, Win32cr::Foundation::HRESULT),
-    get_ResultingImageType : Proc(IRawCDImageCreator*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_DATA_SECTOR_TYPE*, Win32cr::Foundation::HRESULT),
-    get_StartOfLeadout : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT),
-    put_StartOfLeadoutLimit : Proc(IRawCDImageCreator*, Int32, Win32cr::Foundation::HRESULT),
-    get_StartOfLeadoutLimit : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DisableGaplessAudio : Proc(IRawCDImageCreator*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DisableGaplessAudio : Proc(IRawCDImageCreator*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MediaCatalogNumber : Proc(IRawCDImageCreator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MediaCatalogNumber : Proc(IRawCDImageCreator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartingTrackNumber : Proc(IRawCDImageCreator*, Int32, Win32cr::Foundation::HRESULT),
-    get_StartingTrackNumber : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TrackInfo : Proc(IRawCDImageCreator*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_NumberOfExistingTracks : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastUsedUserSectorInImage : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ExpectedTableOfContents : Proc(IRawCDImageCreator*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IRawCDImageCreatorVtable
+    getter query_interface : Proc(IRawCDImageCreator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawCDImageCreator*, UInt32)
+    getter release : Proc(IRawCDImageCreator*, UInt32)
+    getter get_type_info_count : Proc(IRawCDImageCreator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRawCDImageCreator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRawCDImageCreator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRawCDImageCreator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_result_image : Proc(IRawCDImageCreator*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_track : Proc(IRawCDImageCreator*, Win32cr::Storage::Imapi::IMAPI_CD_SECTOR_TYPE, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add_special_pregap : Proc(IRawCDImageCreator*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_subcode_rw_generator : Proc(IRawCDImageCreator*, Void*, Win32cr::Foundation::HRESULT)
+    getter put_ResultingImageType : Proc(IRawCDImageCreator*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_DATA_SECTOR_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_ResultingImageType : Proc(IRawCDImageCreator*, Win32cr::Storage::Imapi::IMAPI_FORMAT2_RAW_CD_DATA_SECTOR_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_StartOfLeadout : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_StartOfLeadoutLimit : Proc(IRawCDImageCreator*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_StartOfLeadoutLimit : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DisableGaplessAudio : Proc(IRawCDImageCreator*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DisableGaplessAudio : Proc(IRawCDImageCreator*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MediaCatalogNumber : Proc(IRawCDImageCreator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MediaCatalogNumber : Proc(IRawCDImageCreator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartingTrackNumber : Proc(IRawCDImageCreator*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_StartingTrackNumber : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TrackInfo : Proc(IRawCDImageCreator*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfExistingTracks : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastUsedUserSectorInImage : Proc(IRawCDImageCreator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ExpectedTableOfContents : Proc(IRawCDImageCreator*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_result_image, @add_track, @add_special_pregap, @add_subcode_rw_generator, @put_ResultingImageType, @get_ResultingImageType, @get_StartOfLeadout, @put_StartOfLeadoutLimit, @get_StartOfLeadoutLimit, @put_DisableGaplessAudio, @get_DisableGaplessAudio, @put_MediaCatalogNumber, @get_MediaCatalogNumber, @put_StartingTrackNumber, @get_StartingTrackNumber, @get_TrackInfo, @get_NumberOfExistingTracks, @get_LastUsedUserSectorInImage, @get_ExpectedTableOfContents)
+    end
+  end
 
   @[Extern]
-  record IRawCDImageCreator, lpVtbl : IRawCDImageCreatorVtable* do
+  struct IRawCDImageCreator
     GUID = LibC::GUID.new(0x25983550_u32, 0x9d65_u16, 0x49ce_u16, StaticArray[0xb3_u8, 0x35_u8, 0x40_u8, 0x63_u8, 0xd_u8, 0x90_u8, 0x12_u8, 0x27_u8])
+    getter lpVtbl : IRawCDImageCreatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawCDImageCreator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3070,33 +3186,37 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IRawCDImageTrackInfoVtable,
-    query_interface : Proc(IRawCDImageTrackInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawCDImageTrackInfo*, UInt32),
-    release : Proc(IRawCDImageTrackInfo*, UInt32),
-    get_type_info_count : Proc(IRawCDImageTrackInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRawCDImageTrackInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRawCDImageTrackInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRawCDImageTrackInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StartingLba : Proc(IRawCDImageTrackInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SectorCount : Proc(IRawCDImageTrackInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TrackNumber : Proc(IRawCDImageTrackInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SectorType : Proc(IRawCDImageTrackInfo*, Win32cr::Storage::Imapi::IMAPI_CD_SECTOR_TYPE*, Win32cr::Foundation::HRESULT),
-    get_ISRC : Proc(IRawCDImageTrackInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ISRC : Proc(IRawCDImageTrackInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DigitalAudioCopySetting : Proc(IRawCDImageTrackInfo*, Win32cr::Storage::Imapi::IMAPI_CD_TRACK_DIGITAL_COPY_SETTING*, Win32cr::Foundation::HRESULT),
-    put_DigitalAudioCopySetting : Proc(IRawCDImageTrackInfo*, Win32cr::Storage::Imapi::IMAPI_CD_TRACK_DIGITAL_COPY_SETTING, Win32cr::Foundation::HRESULT),
-    get_AudioHasPreemphasis : Proc(IRawCDImageTrackInfo*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AudioHasPreemphasis : Proc(IRawCDImageTrackInfo*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_TrackIndexes : Proc(IRawCDImageTrackInfo*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    add_track_index : Proc(IRawCDImageTrackInfo*, Int32, Win32cr::Foundation::HRESULT),
-    clear_track_index : Proc(IRawCDImageTrackInfo*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IRawCDImageTrackInfoVtable
+    getter query_interface : Proc(IRawCDImageTrackInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawCDImageTrackInfo*, UInt32)
+    getter release : Proc(IRawCDImageTrackInfo*, UInt32)
+    getter get_type_info_count : Proc(IRawCDImageTrackInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRawCDImageTrackInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRawCDImageTrackInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRawCDImageTrackInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StartingLba : Proc(IRawCDImageTrackInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SectorCount : Proc(IRawCDImageTrackInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TrackNumber : Proc(IRawCDImageTrackInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SectorType : Proc(IRawCDImageTrackInfo*, Win32cr::Storage::Imapi::IMAPI_CD_SECTOR_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_ISRC : Proc(IRawCDImageTrackInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ISRC : Proc(IRawCDImageTrackInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DigitalAudioCopySetting : Proc(IRawCDImageTrackInfo*, Win32cr::Storage::Imapi::IMAPI_CD_TRACK_DIGITAL_COPY_SETTING*, Win32cr::Foundation::HRESULT)
+    getter put_DigitalAudioCopySetting : Proc(IRawCDImageTrackInfo*, Win32cr::Storage::Imapi::IMAPI_CD_TRACK_DIGITAL_COPY_SETTING, Win32cr::Foundation::HRESULT)
+    getter get_AudioHasPreemphasis : Proc(IRawCDImageTrackInfo*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AudioHasPreemphasis : Proc(IRawCDImageTrackInfo*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_TrackIndexes : Proc(IRawCDImageTrackInfo*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter add_track_index : Proc(IRawCDImageTrackInfo*, Int32, Win32cr::Foundation::HRESULT)
+    getter clear_track_index : Proc(IRawCDImageTrackInfo*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StartingLba, @get_SectorCount, @get_TrackNumber, @get_SectorType, @get_ISRC, @put_ISRC, @get_DigitalAudioCopySetting, @put_DigitalAudioCopySetting, @get_AudioHasPreemphasis, @put_AudioHasPreemphasis, @get_TrackIndexes, @add_track_index, @clear_track_index)
+    end
+  end
 
   @[Extern]
-  record IRawCDImageTrackInfo, lpVtbl : IRawCDImageTrackInfoVtable* do
+  struct IRawCDImageTrackInfo
     GUID = LibC::GUID.new(0x25983551_u32, 0x9d65_u16, 0x49ce_u16, StaticArray[0xb3_u8, 0x35_u8, 0x40_u8, 0x63_u8, 0xd_u8, 0x90_u8, 0x12_u8, 0x27_u8])
+    getter lpVtbl : IRawCDImageTrackInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawCDImageTrackInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3161,22 +3281,26 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IBlockRangeVtable,
-    query_interface : Proc(IBlockRange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBlockRange*, UInt32),
-    release : Proc(IBlockRange*, UInt32),
-    get_type_info_count : Proc(IBlockRange*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IBlockRange*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IBlockRange*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IBlockRange*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StartLba : Proc(IBlockRange*, Int32*, Win32cr::Foundation::HRESULT),
-    get_EndLba : Proc(IBlockRange*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IBlockRangeVtable
+    getter query_interface : Proc(IBlockRange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBlockRange*, UInt32)
+    getter release : Proc(IBlockRange*, UInt32)
+    getter get_type_info_count : Proc(IBlockRange*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IBlockRange*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IBlockRange*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IBlockRange*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StartLba : Proc(IBlockRange*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_EndLba : Proc(IBlockRange*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StartLba, @get_EndLba)
+    end
+  end
 
   @[Extern]
-  record IBlockRange, lpVtbl : IBlockRangeVtable* do
+  struct IBlockRange
     GUID = LibC::GUID.new(0xb507ca25_u32, 0x2204_u16, 0x11dd_u16, StaticArray[0x96_u8, 0x6a_u8, 0x0_u8, 0x1a_u8, 0xa0_u8, 0x1b_u8, 0xbc_u8, 0x58_u8])
+    getter lpVtbl : IBlockRangeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBlockRange*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3208,21 +3332,25 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IBlockRangeListVtable,
-    query_interface : Proc(IBlockRangeList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBlockRangeList*, UInt32),
-    release : Proc(IBlockRangeList*, UInt32),
-    get_type_info_count : Proc(IBlockRangeList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IBlockRangeList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IBlockRangeList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IBlockRangeList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BlockRanges : Proc(IBlockRangeList*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IBlockRangeListVtable
+    getter query_interface : Proc(IBlockRangeList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBlockRangeList*, UInt32)
+    getter release : Proc(IBlockRangeList*, UInt32)
+    getter get_type_info_count : Proc(IBlockRangeList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IBlockRangeList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IBlockRangeList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IBlockRangeList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BlockRanges : Proc(IBlockRangeList*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_BlockRanges)
+    end
+  end
 
   @[Extern]
-  record IBlockRangeList, lpVtbl : IBlockRangeListVtable* do
+  struct IBlockRangeList
     GUID = LibC::GUID.new(0xb507ca26_u32, 0x2204_u16, 0x11dd_u16, StaticArray[0x96_u8, 0x6a_u8, 0x0_u8, 0x1a_u8, 0xa0_u8, 0x1b_u8, 0xbc_u8, 0x58_u8])
+    getter lpVtbl : IBlockRangeListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBlockRangeList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3251,29 +3379,33 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IBootOptionsVtable,
-    query_interface : Proc(IBootOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBootOptions*, UInt32),
-    release : Proc(IBootOptions*, UInt32),
-    get_type_info_count : Proc(IBootOptions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IBootOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IBootOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IBootOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BootImage : Proc(IBootOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_Manufacturer : Proc(IBootOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Manufacturer : Proc(IBootOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PlatformId : Proc(IBootOptions*, Win32cr::Storage::Imapi::PlatformId*, Win32cr::Foundation::HRESULT),
-    put_PlatformId : Proc(IBootOptions*, Win32cr::Storage::Imapi::PlatformId, Win32cr::Foundation::HRESULT),
-    get_Emulation : Proc(IBootOptions*, Win32cr::Storage::Imapi::EmulationType*, Win32cr::Foundation::HRESULT),
-    put_Emulation : Proc(IBootOptions*, Win32cr::Storage::Imapi::EmulationType, Win32cr::Foundation::HRESULT),
-    get_ImageSize : Proc(IBootOptions*, UInt32*, Win32cr::Foundation::HRESULT),
-    assign_boot_image : Proc(IBootOptions*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IBootOptionsVtable
+    getter query_interface : Proc(IBootOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBootOptions*, UInt32)
+    getter release : Proc(IBootOptions*, UInt32)
+    getter get_type_info_count : Proc(IBootOptions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IBootOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IBootOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IBootOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BootImage : Proc(IBootOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Manufacturer : Proc(IBootOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Manufacturer : Proc(IBootOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PlatformId : Proc(IBootOptions*, Win32cr::Storage::Imapi::PlatformId*, Win32cr::Foundation::HRESULT)
+    getter put_PlatformId : Proc(IBootOptions*, Win32cr::Storage::Imapi::PlatformId, Win32cr::Foundation::HRESULT)
+    getter get_Emulation : Proc(IBootOptions*, Win32cr::Storage::Imapi::EmulationType*, Win32cr::Foundation::HRESULT)
+    getter put_Emulation : Proc(IBootOptions*, Win32cr::Storage::Imapi::EmulationType, Win32cr::Foundation::HRESULT)
+    getter get_ImageSize : Proc(IBootOptions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter assign_boot_image : Proc(IBootOptions*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_BootImage, @get_Manufacturer, @put_Manufacturer, @get_PlatformId, @put_PlatformId, @get_Emulation, @put_Emulation, @get_ImageSize, @assign_boot_image)
+    end
+  end
 
   @[Extern]
-  record IBootOptions, lpVtbl : IBootOptionsVtable* do
+  struct IBootOptions
     GUID = LibC::GUID.new(0x2c941fd4_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IBootOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBootOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3326,24 +3458,28 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IProgressItemVtable,
-    query_interface : Proc(IProgressItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProgressItem*, UInt32),
-    release : Proc(IProgressItem*, UInt32),
-    get_type_info_count : Proc(IProgressItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IProgressItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IProgressItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IProgressItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IProgressItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FirstBlock : Proc(IProgressItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_LastBlock : Proc(IProgressItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BlockCount : Proc(IProgressItem*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IProgressItemVtable
+    getter query_interface : Proc(IProgressItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProgressItem*, UInt32)
+    getter release : Proc(IProgressItem*, UInt32)
+    getter get_type_info_count : Proc(IProgressItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IProgressItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IProgressItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IProgressItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IProgressItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FirstBlock : Proc(IProgressItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_LastBlock : Proc(IProgressItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BlockCount : Proc(IProgressItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Description, @get_FirstBlock, @get_LastBlock, @get_BlockCount)
+    end
+  end
 
   @[Extern]
-  record IProgressItem, lpVtbl : IProgressItemVtable* do
+  struct IProgressItem
     GUID = LibC::GUID.new(0x2c941fd5_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IProgressItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProgressItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3381,20 +3517,24 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IEnumProgressItemsVtable,
-    query_interface : Proc(IEnumProgressItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumProgressItems*, UInt32),
-    release : Proc(IEnumProgressItems*, UInt32),
-    next__ : Proc(IEnumProgressItems*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumProgressItems*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumProgressItems*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumProgressItems*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumProgressItemsVtable
+    getter query_interface : Proc(IEnumProgressItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumProgressItems*, UInt32)
+    getter release : Proc(IEnumProgressItems*, UInt32)
+    getter next__ : Proc(IEnumProgressItems*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumProgressItems*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumProgressItems*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumProgressItems*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumProgressItems, lpVtbl : IEnumProgressItemsVtable* do
+  struct IEnumProgressItems
     GUID = LibC::GUID.new(0x2c941fd6_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IEnumProgressItemsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumProgressItems*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3420,26 +3560,30 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IProgressItemsVtable,
-    query_interface : Proc(IProgressItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProgressItems*, UInt32),
-    release : Proc(IProgressItems*, UInt32),
-    get_type_info_count : Proc(IProgressItems*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IProgressItems*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IProgressItems*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IProgressItems*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IProgressItems*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IProgressItems*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IProgressItems*, Int32*, Win32cr::Foundation::HRESULT),
-    progress_item_from_block : Proc(IProgressItems*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    progress_item_from_description : Proc(IProgressItems*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_EnumProgressItems : Proc(IProgressItems*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IProgressItemsVtable
+    getter query_interface : Proc(IProgressItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProgressItems*, UInt32)
+    getter release : Proc(IProgressItems*, UInt32)
+    getter get_type_info_count : Proc(IProgressItems*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IProgressItems*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IProgressItems*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IProgressItems*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IProgressItems*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IProgressItems*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IProgressItems*, Int32*, Win32cr::Foundation::HRESULT)
+    getter progress_item_from_block : Proc(IProgressItems*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter progress_item_from_description : Proc(IProgressItems*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_EnumProgressItems : Proc(IProgressItems*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @progress_item_from_block, @progress_item_from_description, @get_EnumProgressItems)
+    end
+  end
 
   @[Extern]
-  record IProgressItems, lpVtbl : IProgressItemsVtable* do
+  struct IProgressItems
     GUID = LibC::GUID.new(0x2c941fd7_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IProgressItemsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProgressItems*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3483,25 +3627,29 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFileSystemImageResultVtable,
-    query_interface : Proc(IFileSystemImageResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFileSystemImageResult*, UInt32),
-    release : Proc(IFileSystemImageResult*, UInt32),
-    get_type_info_count : Proc(IFileSystemImageResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFileSystemImageResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFileSystemImageResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFileSystemImageResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ImageStream : Proc(IFileSystemImageResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_ProgressItems : Proc(IFileSystemImageResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_TotalBlocks : Proc(IFileSystemImageResult*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BlockSize : Proc(IFileSystemImageResult*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DiscId : Proc(IFileSystemImageResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IFileSystemImageResultVtable
+    getter query_interface : Proc(IFileSystemImageResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFileSystemImageResult*, UInt32)
+    getter release : Proc(IFileSystemImageResult*, UInt32)
+    getter get_type_info_count : Proc(IFileSystemImageResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFileSystemImageResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFileSystemImageResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFileSystemImageResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ImageStream : Proc(IFileSystemImageResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProgressItems : Proc(IFileSystemImageResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TotalBlocks : Proc(IFileSystemImageResult*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BlockSize : Proc(IFileSystemImageResult*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DiscId : Proc(IFileSystemImageResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ImageStream, @get_ProgressItems, @get_TotalBlocks, @get_BlockSize, @get_DiscId)
+    end
+  end
 
   @[Extern]
-  record IFileSystemImageResult, lpVtbl : IFileSystemImageResultVtable* do
+  struct IFileSystemImageResult
     GUID = LibC::GUID.new(0x2c941fd8_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IFileSystemImageResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFileSystemImageResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3542,26 +3690,30 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFileSystemImageResult2Vtable,
-    query_interface : Proc(IFileSystemImageResult2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFileSystemImageResult2*, UInt32),
-    release : Proc(IFileSystemImageResult2*, UInt32),
-    get_type_info_count : Proc(IFileSystemImageResult2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFileSystemImageResult2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFileSystemImageResult2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFileSystemImageResult2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ImageStream : Proc(IFileSystemImageResult2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ProgressItems : Proc(IFileSystemImageResult2*, Void**, Win32cr::Foundation::HRESULT),
-    get_TotalBlocks : Proc(IFileSystemImageResult2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BlockSize : Proc(IFileSystemImageResult2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DiscId : Proc(IFileSystemImageResult2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ModifiedBlocks : Proc(IFileSystemImageResult2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFileSystemImageResult2Vtable
+    getter query_interface : Proc(IFileSystemImageResult2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFileSystemImageResult2*, UInt32)
+    getter release : Proc(IFileSystemImageResult2*, UInt32)
+    getter get_type_info_count : Proc(IFileSystemImageResult2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFileSystemImageResult2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFileSystemImageResult2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFileSystemImageResult2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ImageStream : Proc(IFileSystemImageResult2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProgressItems : Proc(IFileSystemImageResult2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TotalBlocks : Proc(IFileSystemImageResult2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BlockSize : Proc(IFileSystemImageResult2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DiscId : Proc(IFileSystemImageResult2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ModifiedBlocks : Proc(IFileSystemImageResult2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ImageStream, @get_ProgressItems, @get_TotalBlocks, @get_BlockSize, @get_DiscId, @get_ModifiedBlocks)
+    end
+  end
 
   @[Extern]
-  record IFileSystemImageResult2, lpVtbl : IFileSystemImageResult2Vtable* do
+  struct IFileSystemImageResult2
     GUID = LibC::GUID.new(0xb507ca29_u32, 0x2204_u16, 0x11dd_u16, StaticArray[0x96_u8, 0x6a_u8, 0x0_u8, 0x1a_u8, 0xa0_u8, 0x1b_u8, 0xbc_u8, 0x58_u8])
+    getter lpVtbl : IFileSystemImageResult2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFileSystemImageResult2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3605,32 +3757,36 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFsiItemVtable,
-    query_interface : Proc(IFsiItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsiItem*, UInt32),
-    release : Proc(IFsiItem*, UInt32),
-    get_type_info_count : Proc(IFsiItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsiItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsiItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsiItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsiItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FullPath : Proc(IFsiItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IFsiItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_CreationTime : Proc(IFsiItem*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastAccessedTime : Proc(IFsiItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastAccessedTime : Proc(IFsiItem*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastModifiedTime : Proc(IFsiItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastModifiedTime : Proc(IFsiItem*, Float64, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IFsiItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IFsiItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    file_system_name : Proc(IFsiItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    file_system_path : Proc(IFsiItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IFsiItemVtable
+    getter query_interface : Proc(IFsiItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsiItem*, UInt32)
+    getter release : Proc(IFsiItem*, UInt32)
+    getter get_type_info_count : Proc(IFsiItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsiItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsiItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsiItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsiItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FullPath : Proc(IFsiItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IFsiItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_CreationTime : Proc(IFsiItem*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastAccessedTime : Proc(IFsiItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastAccessedTime : Proc(IFsiItem*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastModifiedTime : Proc(IFsiItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastModifiedTime : Proc(IFsiItem*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IFsiItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IFsiItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter file_system_name : Proc(IFsiItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter file_system_path : Proc(IFsiItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_FullPath, @get_CreationTime, @put_CreationTime, @get_LastAccessedTime, @put_LastAccessedTime, @get_LastModifiedTime, @put_LastModifiedTime, @get_IsHidden, @put_IsHidden, @file_system_name, @file_system_path)
+    end
+  end
 
   @[Extern]
-  record IFsiItem, lpVtbl : IFsiItemVtable* do
+  struct IFsiItem
     GUID = LibC::GUID.new(0x2c941fd9_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IFsiItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsiItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3692,20 +3848,24 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IEnumFsiItemsVtable,
-    query_interface : Proc(IEnumFsiItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumFsiItems*, UInt32),
-    release : Proc(IEnumFsiItems*, UInt32),
-    next__ : Proc(IEnumFsiItems*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumFsiItems*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumFsiItems*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumFsiItems*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumFsiItemsVtable
+    getter query_interface : Proc(IEnumFsiItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumFsiItems*, UInt32)
+    getter release : Proc(IEnumFsiItems*, UInt32)
+    getter next__ : Proc(IEnumFsiItems*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumFsiItems*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumFsiItems*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumFsiItems*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumFsiItems, lpVtbl : IEnumFsiItemsVtable* do
+  struct IEnumFsiItems
     GUID = LibC::GUID.new(0x2c941fda_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IEnumFsiItemsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumFsiItems*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3731,37 +3891,41 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFsiFileItemVtable,
-    query_interface : Proc(IFsiFileItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsiFileItem*, UInt32),
-    release : Proc(IFsiFileItem*, UInt32),
-    get_type_info_count : Proc(IFsiFileItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsiFileItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsiFileItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsiFileItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsiFileItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FullPath : Proc(IFsiFileItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IFsiFileItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_CreationTime : Proc(IFsiFileItem*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastAccessedTime : Proc(IFsiFileItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastAccessedTime : Proc(IFsiFileItem*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastModifiedTime : Proc(IFsiFileItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastModifiedTime : Proc(IFsiFileItem*, Float64, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IFsiFileItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IFsiFileItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    file_system_name : Proc(IFsiFileItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    file_system_path : Proc(IFsiFileItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DataSize : Proc(IFsiFileItem*, Int64*, Win32cr::Foundation::HRESULT),
-    get_DataSize32BitLow : Proc(IFsiFileItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DataSize32BitHigh : Proc(IFsiFileItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IFsiFileItem*, Void**, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IFsiFileItem*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFsiFileItemVtable
+    getter query_interface : Proc(IFsiFileItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsiFileItem*, UInt32)
+    getter release : Proc(IFsiFileItem*, UInt32)
+    getter get_type_info_count : Proc(IFsiFileItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsiFileItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsiFileItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsiFileItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsiFileItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FullPath : Proc(IFsiFileItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IFsiFileItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_CreationTime : Proc(IFsiFileItem*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastAccessedTime : Proc(IFsiFileItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastAccessedTime : Proc(IFsiFileItem*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastModifiedTime : Proc(IFsiFileItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastModifiedTime : Proc(IFsiFileItem*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IFsiFileItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IFsiFileItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter file_system_name : Proc(IFsiFileItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter file_system_path : Proc(IFsiFileItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DataSize : Proc(IFsiFileItem*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_DataSize32BitLow : Proc(IFsiFileItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DataSize32BitHigh : Proc(IFsiFileItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IFsiFileItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IFsiFileItem*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_FullPath, @get_CreationTime, @put_CreationTime, @get_LastAccessedTime, @put_LastAccessedTime, @get_LastModifiedTime, @put_LastModifiedTime, @get_IsHidden, @put_IsHidden, @file_system_name, @file_system_path, @get_DataSize, @get_DataSize32BitLow, @get_DataSize32BitHigh, @get_Data, @put_Data)
+    end
+  end
 
   @[Extern]
-  record IFsiFileItem, lpVtbl : IFsiFileItemVtable* do
+  struct IFsiFileItem
     GUID = LibC::GUID.new(0x2c941fdb_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IFsiFileItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsiFileItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3838,43 +4002,47 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFsiFileItem2Vtable,
-    query_interface : Proc(IFsiFileItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsiFileItem2*, UInt32),
-    release : Proc(IFsiFileItem2*, UInt32),
-    get_type_info_count : Proc(IFsiFileItem2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsiFileItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsiFileItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsiFileItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsiFileItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FullPath : Proc(IFsiFileItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IFsiFileItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_CreationTime : Proc(IFsiFileItem2*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastAccessedTime : Proc(IFsiFileItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastAccessedTime : Proc(IFsiFileItem2*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastModifiedTime : Proc(IFsiFileItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastModifiedTime : Proc(IFsiFileItem2*, Float64, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    file_system_name : Proc(IFsiFileItem2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    file_system_path : Proc(IFsiFileItem2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DataSize : Proc(IFsiFileItem2*, Int64*, Win32cr::Foundation::HRESULT),
-    get_DataSize32BitLow : Proc(IFsiFileItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DataSize32BitHigh : Proc(IFsiFileItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IFsiFileItem2*, Void**, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IFsiFileItem2*, Void*, Win32cr::Foundation::HRESULT),
-    get_FsiNamedStreams : Proc(IFsiFileItem2*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsNamedStream : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    add_stream : Proc(IFsiFileItem2*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    remove_stream : Proc(IFsiFileItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsRealTime : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsRealTime : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFsiFileItem2Vtable
+    getter query_interface : Proc(IFsiFileItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsiFileItem2*, UInt32)
+    getter release : Proc(IFsiFileItem2*, UInt32)
+    getter get_type_info_count : Proc(IFsiFileItem2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsiFileItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsiFileItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsiFileItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsiFileItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FullPath : Proc(IFsiFileItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IFsiFileItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_CreationTime : Proc(IFsiFileItem2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastAccessedTime : Proc(IFsiFileItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastAccessedTime : Proc(IFsiFileItem2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastModifiedTime : Proc(IFsiFileItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastModifiedTime : Proc(IFsiFileItem2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter file_system_name : Proc(IFsiFileItem2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter file_system_path : Proc(IFsiFileItem2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DataSize : Proc(IFsiFileItem2*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_DataSize32BitLow : Proc(IFsiFileItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DataSize32BitHigh : Proc(IFsiFileItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IFsiFileItem2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IFsiFileItem2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_FsiNamedStreams : Proc(IFsiFileItem2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsNamedStream : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter add_stream : Proc(IFsiFileItem2*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_stream : Proc(IFsiFileItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsRealTime : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsRealTime : Proc(IFsiFileItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_FullPath, @get_CreationTime, @put_CreationTime, @get_LastAccessedTime, @put_LastAccessedTime, @get_LastModifiedTime, @put_LastModifiedTime, @get_IsHidden, @put_IsHidden, @file_system_name, @file_system_path, @get_DataSize, @get_DataSize32BitLow, @get_DataSize32BitHigh, @get_Data, @put_Data, @get_FsiNamedStreams, @get_IsNamedStream, @add_stream, @remove_stream, @get_IsRealTime, @put_IsRealTime)
+    end
+  end
 
   @[Extern]
-  record IFsiFileItem2, lpVtbl : IFsiFileItem2Vtable* do
+  struct IFsiFileItem2
     GUID = LibC::GUID.new(0x199d0c19_u32, 0x11e1_u16, 0x40eb_u16, StaticArray[0x8e_u8, 0xc2_u8, 0xc8_u8, 0xc8_u8, 0x22_u8, 0xa0_u8, 0x77_u8, 0x92_u8])
+    getter lpVtbl : IFsiFileItem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsiFileItem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3969,24 +4137,28 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFsiNamedStreamsVtable,
-    query_interface : Proc(IFsiNamedStreams*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsiNamedStreams*, UInt32),
-    release : Proc(IFsiNamedStreams*, UInt32),
-    get_type_info_count : Proc(IFsiNamedStreams*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsiNamedStreams*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsiNamedStreams*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsiNamedStreams*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFsiNamedStreams*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFsiNamedStreams*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFsiNamedStreams*, Int32*, Win32cr::Foundation::HRESULT),
-    get_EnumNamedStreams : Proc(IFsiNamedStreams*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsiNamedStreamsVtable
+    getter query_interface : Proc(IFsiNamedStreams*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsiNamedStreams*, UInt32)
+    getter release : Proc(IFsiNamedStreams*, UInt32)
+    getter get_type_info_count : Proc(IFsiNamedStreams*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsiNamedStreams*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsiNamedStreams*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsiNamedStreams*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFsiNamedStreams*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFsiNamedStreams*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFsiNamedStreams*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_EnumNamedStreams : Proc(IFsiNamedStreams*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @get_EnumNamedStreams)
+    end
+  end
 
   @[Extern]
-  record IFsiNamedStreams, lpVtbl : IFsiNamedStreamsVtable* do
+  struct IFsiNamedStreams
     GUID = LibC::GUID.new(0xed79ba56_u32, 0x5294_u16, 0x4250_u16, StaticArray[0x8d_u8, 0x46_u8, 0xf9_u8, 0xae_u8, 0xce_u8, 0xe2_u8, 0x34_u8, 0x59_u8])
+    getter lpVtbl : IFsiNamedStreamsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsiNamedStreams*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4024,42 +4196,46 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFsiDirectoryItemVtable,
-    query_interface : Proc(IFsiDirectoryItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsiDirectoryItem*, UInt32),
-    release : Proc(IFsiDirectoryItem*, UInt32),
-    get_type_info_count : Proc(IFsiDirectoryItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsiDirectoryItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsiDirectoryItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsiDirectoryItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FullPath : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IFsiDirectoryItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_CreationTime : Proc(IFsiDirectoryItem*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastAccessedTime : Proc(IFsiDirectoryItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastAccessedTime : Proc(IFsiDirectoryItem*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastModifiedTime : Proc(IFsiDirectoryItem*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastModifiedTime : Proc(IFsiDirectoryItem*, Float64, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IFsiDirectoryItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IFsiDirectoryItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    file_system_name : Proc(IFsiDirectoryItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    file_system_path : Proc(IFsiDirectoryItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFsiDirectoryItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFsiDirectoryItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_EnumFsiItems : Proc(IFsiDirectoryItem*, Void**, Win32cr::Foundation::HRESULT),
-    add_directory : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_file : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    add_tree : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    add : Proc(IFsiDirectoryItem*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_tree : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFsiDirectoryItemVtable
+    getter query_interface : Proc(IFsiDirectoryItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsiDirectoryItem*, UInt32)
+    getter release : Proc(IFsiDirectoryItem*, UInt32)
+    getter get_type_info_count : Proc(IFsiDirectoryItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsiDirectoryItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsiDirectoryItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsiDirectoryItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FullPath : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IFsiDirectoryItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_CreationTime : Proc(IFsiDirectoryItem*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastAccessedTime : Proc(IFsiDirectoryItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastAccessedTime : Proc(IFsiDirectoryItem*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastModifiedTime : Proc(IFsiDirectoryItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastModifiedTime : Proc(IFsiDirectoryItem*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IFsiDirectoryItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IFsiDirectoryItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter file_system_name : Proc(IFsiDirectoryItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter file_system_path : Proc(IFsiDirectoryItem*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFsiDirectoryItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFsiDirectoryItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_EnumFsiItems : Proc(IFsiDirectoryItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_directory : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_file : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter add_tree : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFsiDirectoryItem*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_tree : Proc(IFsiDirectoryItem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_FullPath, @get_CreationTime, @put_CreationTime, @get_LastAccessedTime, @put_LastAccessedTime, @get_LastModifiedTime, @put_LastModifiedTime, @get_IsHidden, @put_IsHidden, @file_system_name, @file_system_path, @get__NewEnum, @get_Item, @get_Count, @get_EnumFsiItems, @add_directory, @add_file, @add_tree, @add, @remove, @remove_tree)
+    end
+  end
 
   @[Extern]
-  record IFsiDirectoryItem, lpVtbl : IFsiDirectoryItemVtable* do
+  struct IFsiDirectoryItem
     GUID = LibC::GUID.new(0x2c941fdc_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IFsiDirectoryItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsiDirectoryItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4151,43 +4327,47 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFsiDirectoryItem2Vtable,
-    query_interface : Proc(IFsiDirectoryItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsiDirectoryItem2*, UInt32),
-    release : Proc(IFsiDirectoryItem2*, UInt32),
-    get_type_info_count : Proc(IFsiDirectoryItem2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsiDirectoryItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsiDirectoryItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsiDirectoryItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FullPath : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IFsiDirectoryItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_CreationTime : Proc(IFsiDirectoryItem2*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastAccessedTime : Proc(IFsiDirectoryItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastAccessedTime : Proc(IFsiDirectoryItem2*, Float64, Win32cr::Foundation::HRESULT),
-    get_LastModifiedTime : Proc(IFsiDirectoryItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LastModifiedTime : Proc(IFsiDirectoryItem2*, Float64, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    file_system_name : Proc(IFsiDirectoryItem2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    file_system_path : Proc(IFsiDirectoryItem2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFsiDirectoryItem2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFsiDirectoryItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_EnumFsiItems : Proc(IFsiDirectoryItem2*, Void**, Win32cr::Foundation::HRESULT),
-    add_directory : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_file : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    add_tree : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    add : Proc(IFsiDirectoryItem2*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_tree : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_tree_with_named_streams : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFsiDirectoryItem2Vtable
+    getter query_interface : Proc(IFsiDirectoryItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsiDirectoryItem2*, UInt32)
+    getter release : Proc(IFsiDirectoryItem2*, UInt32)
+    getter get_type_info_count : Proc(IFsiDirectoryItem2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsiDirectoryItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsiDirectoryItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsiDirectoryItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FullPath : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IFsiDirectoryItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_CreationTime : Proc(IFsiDirectoryItem2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastAccessedTime : Proc(IFsiDirectoryItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastAccessedTime : Proc(IFsiDirectoryItem2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LastModifiedTime : Proc(IFsiDirectoryItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LastModifiedTime : Proc(IFsiDirectoryItem2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter file_system_name : Proc(IFsiDirectoryItem2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter file_system_path : Proc(IFsiDirectoryItem2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFsiDirectoryItem2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFsiDirectoryItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_EnumFsiItems : Proc(IFsiDirectoryItem2*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_directory : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_file : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter add_tree : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFsiDirectoryItem2*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_tree : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_tree_with_named_streams : Proc(IFsiDirectoryItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_FullPath, @get_CreationTime, @put_CreationTime, @get_LastAccessedTime, @put_LastAccessedTime, @get_LastModifiedTime, @put_LastModifiedTime, @get_IsHidden, @put_IsHidden, @file_system_name, @file_system_path, @get__NewEnum, @get_Item, @get_Count, @get_EnumFsiItems, @add_directory, @add_file, @add_tree, @add, @remove, @remove_tree, @add_tree_with_named_streams)
+    end
+  end
 
   @[Extern]
-  record IFsiDirectoryItem2, lpVtbl : IFsiDirectoryItem2Vtable* do
+  struct IFsiDirectoryItem2
     GUID = LibC::GUID.new(0xf7fb4b9b_u32, 0x6d96_u16, 0x4d7b_u16, StaticArray[0x91_u8, 0x15_u8, 0x20_u8, 0x1b_u8, 0x14_u8, 0x48_u8, 0x11_u8, 0xef_u8])
+    getter lpVtbl : IFsiDirectoryItem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsiDirectoryItem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4282,70 +4462,74 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFileSystemImageVtable,
-    query_interface : Proc(IFileSystemImage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFileSystemImage*, UInt32),
-    release : Proc(IFileSystemImage*, UInt32),
-    get_type_info_count : Proc(IFileSystemImage*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFileSystemImage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFileSystemImage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFileSystemImage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Root : Proc(IFileSystemImage*, Void**, Win32cr::Foundation::HRESULT),
-    get_SessionStartBlock : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SessionStartBlock : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT),
-    get_FreeMediaBlocks : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FreeMediaBlocks : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT),
-    set_max_media_blocks_from_device : Proc(IFileSystemImage*, Void*, Win32cr::Foundation::HRESULT),
-    get_UsedBlocks : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VolumeName : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_VolumeName : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ImportedVolumeName : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BootImageOptions : Proc(IFileSystemImage*, Void**, Win32cr::Foundation::HRESULT),
-    put_BootImageOptions : Proc(IFileSystemImage*, Void*, Win32cr::Foundation::HRESULT),
-    get_FileCount : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DirectoryCount : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_WorkingDirectory : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_WorkingDirectory : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ChangePoint : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StrictFileSystemCompliance : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StrictFileSystemCompliance : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UseRestrictedCharacterSet : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseRestrictedCharacterSet : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_FileSystemsToCreate : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    put_FileSystemsToCreate : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT),
-    get_FileSystemsSupported : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    put_UDFRevision : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT),
-    get_UDFRevision : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UDFRevisionsSupported : Proc(IFileSystemImage*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    choose_image_defaults : Proc(IFileSystemImage*, Void*, Win32cr::Foundation::HRESULT),
-    choose_image_defaults_for_media_type : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE, Win32cr::Foundation::HRESULT),
-    put_ISO9660InterchangeLevel : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT),
-    get_ISO9660InterchangeLevel : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ISO9660InterchangeLevelsSupported : Proc(IFileSystemImage*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    create_result_image : Proc(IFileSystemImage*, Void**, Win32cr::Foundation::HRESULT),
-    exists : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Win32cr::Storage::Imapi::FsiItemType*, Win32cr::Foundation::HRESULT),
-    calculate_disc_identifier : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    identify_file_systems_on_disc : Proc(IFileSystemImage*, Void*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    get_default_file_system_for_import : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    import_file_system : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    import_specific_file_system : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT),
-    rollback_to_change_point : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT),
-    lock_in_change_point : Proc(IFileSystemImage*, Win32cr::Foundation::HRESULT),
-    create_directory_item : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_file_item : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_VolumeNameUDF : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeNameJoliet : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeNameISO9660 : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_StageFiles : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StageFiles : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MultisessionInterfaces : Proc(IFileSystemImage*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_MultisessionInterfaces : Proc(IFileSystemImage*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IFileSystemImageVtable
+    getter query_interface : Proc(IFileSystemImage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFileSystemImage*, UInt32)
+    getter release : Proc(IFileSystemImage*, UInt32)
+    getter get_type_info_count : Proc(IFileSystemImage*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFileSystemImage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFileSystemImage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFileSystemImage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Root : Proc(IFileSystemImage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SessionStartBlock : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SessionStartBlock : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_FreeMediaBlocks : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FreeMediaBlocks : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_max_media_blocks_from_device : Proc(IFileSystemImage*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_UsedBlocks : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeName : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_VolumeName : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ImportedVolumeName : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BootImageOptions : Proc(IFileSystemImage*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BootImageOptions : Proc(IFileSystemImage*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_FileCount : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DirectoryCount : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_WorkingDirectory : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_WorkingDirectory : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ChangePoint : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StrictFileSystemCompliance : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StrictFileSystemCompliance : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UseRestrictedCharacterSet : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseRestrictedCharacterSet : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_FileSystemsToCreate : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter put_FileSystemsToCreate : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT)
+    getter get_FileSystemsSupported : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter put_UDFRevision : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_UDFRevision : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UDFRevisionsSupported : Proc(IFileSystemImage*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter choose_image_defaults : Proc(IFileSystemImage*, Void*, Win32cr::Foundation::HRESULT)
+    getter choose_image_defaults_for_media_type : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE, Win32cr::Foundation::HRESULT)
+    getter put_ISO9660InterchangeLevel : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ISO9660InterchangeLevel : Proc(IFileSystemImage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ISO9660InterchangeLevelsSupported : Proc(IFileSystemImage*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter create_result_image : Proc(IFileSystemImage*, Void**, Win32cr::Foundation::HRESULT)
+    getter exists : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Win32cr::Storage::Imapi::FsiItemType*, Win32cr::Foundation::HRESULT)
+    getter calculate_disc_identifier : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter identify_file_systems_on_disc : Proc(IFileSystemImage*, Void*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter get_default_file_system_for_import : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter import_file_system : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter import_specific_file_system : Proc(IFileSystemImage*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT)
+    getter rollback_to_change_point : Proc(IFileSystemImage*, Int32, Win32cr::Foundation::HRESULT)
+    getter lock_in_change_point : Proc(IFileSystemImage*, Win32cr::Foundation::HRESULT)
+    getter create_directory_item : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_file_item : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_VolumeNameUDF : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeNameJoliet : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeNameISO9660 : Proc(IFileSystemImage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_StageFiles : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StageFiles : Proc(IFileSystemImage*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MultisessionInterfaces : Proc(IFileSystemImage*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_MultisessionInterfaces : Proc(IFileSystemImage*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Root, @get_SessionStartBlock, @put_SessionStartBlock, @get_FreeMediaBlocks, @put_FreeMediaBlocks, @set_max_media_blocks_from_device, @get_UsedBlocks, @get_VolumeName, @put_VolumeName, @get_ImportedVolumeName, @get_BootImageOptions, @put_BootImageOptions, @get_FileCount, @get_DirectoryCount, @get_WorkingDirectory, @put_WorkingDirectory, @get_ChangePoint, @get_StrictFileSystemCompliance, @put_StrictFileSystemCompliance, @get_UseRestrictedCharacterSet, @put_UseRestrictedCharacterSet, @get_FileSystemsToCreate, @put_FileSystemsToCreate, @get_FileSystemsSupported, @put_UDFRevision, @get_UDFRevision, @get_UDFRevisionsSupported, @choose_image_defaults, @choose_image_defaults_for_media_type, @put_ISO9660InterchangeLevel, @get_ISO9660InterchangeLevel, @get_ISO9660InterchangeLevelsSupported, @create_result_image, @exists, @calculate_disc_identifier, @identify_file_systems_on_disc, @get_default_file_system_for_import, @import_file_system, @import_specific_file_system, @rollback_to_change_point, @lock_in_change_point, @create_directory_item, @create_file_item, @get_VolumeNameUDF, @get_VolumeNameJoliet, @get_VolumeNameISO9660, @get_StageFiles, @put_StageFiles, @get_MultisessionInterfaces, @put_MultisessionInterfaces)
+    end
+  end
 
   @[Extern]
-  record IFileSystemImage, lpVtbl : IFileSystemImageVtable* do
+  struct IFileSystemImage
     GUID = LibC::GUID.new(0x2c941fe1_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : IFileSystemImageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFileSystemImage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4521,72 +4705,76 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFileSystemImage2Vtable,
-    query_interface : Proc(IFileSystemImage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFileSystemImage2*, UInt32),
-    release : Proc(IFileSystemImage2*, UInt32),
-    get_type_info_count : Proc(IFileSystemImage2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFileSystemImage2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFileSystemImage2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFileSystemImage2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Root : Proc(IFileSystemImage2*, Void**, Win32cr::Foundation::HRESULT),
-    get_SessionStartBlock : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SessionStartBlock : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_FreeMediaBlocks : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FreeMediaBlocks : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT),
-    set_max_media_blocks_from_device : Proc(IFileSystemImage2*, Void*, Win32cr::Foundation::HRESULT),
-    get_UsedBlocks : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VolumeName : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_VolumeName : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ImportedVolumeName : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BootImageOptions : Proc(IFileSystemImage2*, Void**, Win32cr::Foundation::HRESULT),
-    put_BootImageOptions : Proc(IFileSystemImage2*, Void*, Win32cr::Foundation::HRESULT),
-    get_FileCount : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DirectoryCount : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_WorkingDirectory : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_WorkingDirectory : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ChangePoint : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StrictFileSystemCompliance : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StrictFileSystemCompliance : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UseRestrictedCharacterSet : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseRestrictedCharacterSet : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_FileSystemsToCreate : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    put_FileSystemsToCreate : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT),
-    get_FileSystemsSupported : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    put_UDFRevision : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_UDFRevision : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UDFRevisionsSupported : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    choose_image_defaults : Proc(IFileSystemImage2*, Void*, Win32cr::Foundation::HRESULT),
-    choose_image_defaults_for_media_type : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE, Win32cr::Foundation::HRESULT),
-    put_ISO9660InterchangeLevel : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_ISO9660InterchangeLevel : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ISO9660InterchangeLevelsSupported : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    create_result_image : Proc(IFileSystemImage2*, Void**, Win32cr::Foundation::HRESULT),
-    exists : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Win32cr::Storage::Imapi::FsiItemType*, Win32cr::Foundation::HRESULT),
-    calculate_disc_identifier : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    identify_file_systems_on_disc : Proc(IFileSystemImage2*, Void*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    get_default_file_system_for_import : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    import_file_system : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    import_specific_file_system : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT),
-    rollback_to_change_point : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT),
-    lock_in_change_point : Proc(IFileSystemImage2*, Win32cr::Foundation::HRESULT),
-    create_directory_item : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_file_item : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_VolumeNameUDF : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeNameJoliet : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeNameISO9660 : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_StageFiles : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StageFiles : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MultisessionInterfaces : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_MultisessionInterfaces : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_BootImageOptionsArray : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_BootImageOptionsArray : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IFileSystemImage2Vtable
+    getter query_interface : Proc(IFileSystemImage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFileSystemImage2*, UInt32)
+    getter release : Proc(IFileSystemImage2*, UInt32)
+    getter get_type_info_count : Proc(IFileSystemImage2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFileSystemImage2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFileSystemImage2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFileSystemImage2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Root : Proc(IFileSystemImage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SessionStartBlock : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SessionStartBlock : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_FreeMediaBlocks : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FreeMediaBlocks : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_max_media_blocks_from_device : Proc(IFileSystemImage2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_UsedBlocks : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeName : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_VolumeName : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ImportedVolumeName : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BootImageOptions : Proc(IFileSystemImage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BootImageOptions : Proc(IFileSystemImage2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_FileCount : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DirectoryCount : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_WorkingDirectory : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_WorkingDirectory : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ChangePoint : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StrictFileSystemCompliance : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StrictFileSystemCompliance : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UseRestrictedCharacterSet : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseRestrictedCharacterSet : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_FileSystemsToCreate : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter put_FileSystemsToCreate : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT)
+    getter get_FileSystemsSupported : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter put_UDFRevision : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_UDFRevision : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UDFRevisionsSupported : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter choose_image_defaults : Proc(IFileSystemImage2*, Void*, Win32cr::Foundation::HRESULT)
+    getter choose_image_defaults_for_media_type : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE, Win32cr::Foundation::HRESULT)
+    getter put_ISO9660InterchangeLevel : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ISO9660InterchangeLevel : Proc(IFileSystemImage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ISO9660InterchangeLevelsSupported : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter create_result_image : Proc(IFileSystemImage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter exists : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Win32cr::Storage::Imapi::FsiItemType*, Win32cr::Foundation::HRESULT)
+    getter calculate_disc_identifier : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter identify_file_systems_on_disc : Proc(IFileSystemImage2*, Void*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter get_default_file_system_for_import : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter import_file_system : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter import_specific_file_system : Proc(IFileSystemImage2*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT)
+    getter rollback_to_change_point : Proc(IFileSystemImage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter lock_in_change_point : Proc(IFileSystemImage2*, Win32cr::Foundation::HRESULT)
+    getter create_directory_item : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_file_item : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_VolumeNameUDF : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeNameJoliet : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeNameISO9660 : Proc(IFileSystemImage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_StageFiles : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StageFiles : Proc(IFileSystemImage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MultisessionInterfaces : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_MultisessionInterfaces : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_BootImageOptionsArray : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_BootImageOptionsArray : Proc(IFileSystemImage2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Root, @get_SessionStartBlock, @put_SessionStartBlock, @get_FreeMediaBlocks, @put_FreeMediaBlocks, @set_max_media_blocks_from_device, @get_UsedBlocks, @get_VolumeName, @put_VolumeName, @get_ImportedVolumeName, @get_BootImageOptions, @put_BootImageOptions, @get_FileCount, @get_DirectoryCount, @get_WorkingDirectory, @put_WorkingDirectory, @get_ChangePoint, @get_StrictFileSystemCompliance, @put_StrictFileSystemCompliance, @get_UseRestrictedCharacterSet, @put_UseRestrictedCharacterSet, @get_FileSystemsToCreate, @put_FileSystemsToCreate, @get_FileSystemsSupported, @put_UDFRevision, @get_UDFRevision, @get_UDFRevisionsSupported, @choose_image_defaults, @choose_image_defaults_for_media_type, @put_ISO9660InterchangeLevel, @get_ISO9660InterchangeLevel, @get_ISO9660InterchangeLevelsSupported, @create_result_image, @exists, @calculate_disc_identifier, @identify_file_systems_on_disc, @get_default_file_system_for_import, @import_file_system, @import_specific_file_system, @rollback_to_change_point, @lock_in_change_point, @create_directory_item, @create_file_item, @get_VolumeNameUDF, @get_VolumeNameJoliet, @get_VolumeNameISO9660, @get_StageFiles, @put_StageFiles, @get_MultisessionInterfaces, @put_MultisessionInterfaces, @get_BootImageOptionsArray, @put_BootImageOptionsArray)
+    end
+  end
 
   @[Extern]
-  record IFileSystemImage2, lpVtbl : IFileSystemImage2Vtable* do
+  struct IFileSystemImage2
     GUID = LibC::GUID.new(0xd7644b2c_u32, 0x1537_u16, 0x4767_u16, StaticArray[0xb6_u8, 0x2f_u8, 0xf1_u8, 0x38_u8, 0x7b_u8, 0x2_u8, 0xdd_u8, 0xfd_u8])
+    getter lpVtbl : IFileSystemImage2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFileSystemImage2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4768,75 +4956,79 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IFileSystemImage3Vtable,
-    query_interface : Proc(IFileSystemImage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFileSystemImage3*, UInt32),
-    release : Proc(IFileSystemImage3*, UInt32),
-    get_type_info_count : Proc(IFileSystemImage3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFileSystemImage3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFileSystemImage3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFileSystemImage3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Root : Proc(IFileSystemImage3*, Void**, Win32cr::Foundation::HRESULT),
-    get_SessionStartBlock : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SessionStartBlock : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_FreeMediaBlocks : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FreeMediaBlocks : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT),
-    set_max_media_blocks_from_device : Proc(IFileSystemImage3*, Void*, Win32cr::Foundation::HRESULT),
-    get_UsedBlocks : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VolumeName : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_VolumeName : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ImportedVolumeName : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BootImageOptions : Proc(IFileSystemImage3*, Void**, Win32cr::Foundation::HRESULT),
-    put_BootImageOptions : Proc(IFileSystemImage3*, Void*, Win32cr::Foundation::HRESULT),
-    get_FileCount : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DirectoryCount : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_WorkingDirectory : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_WorkingDirectory : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ChangePoint : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StrictFileSystemCompliance : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StrictFileSystemCompliance : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UseRestrictedCharacterSet : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseRestrictedCharacterSet : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_FileSystemsToCreate : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    put_FileSystemsToCreate : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT),
-    get_FileSystemsSupported : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    put_UDFRevision : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_UDFRevision : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UDFRevisionsSupported : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    choose_image_defaults : Proc(IFileSystemImage3*, Void*, Win32cr::Foundation::HRESULT),
-    choose_image_defaults_for_media_type : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE, Win32cr::Foundation::HRESULT),
-    put_ISO9660InterchangeLevel : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_ISO9660InterchangeLevel : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ISO9660InterchangeLevelsSupported : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    create_result_image : Proc(IFileSystemImage3*, Void**, Win32cr::Foundation::HRESULT),
-    exists : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Win32cr::Storage::Imapi::FsiItemType*, Win32cr::Foundation::HRESULT),
-    calculate_disc_identifier : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    identify_file_systems_on_disc : Proc(IFileSystemImage3*, Void*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    get_default_file_system_for_import : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    import_file_system : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT),
-    import_specific_file_system : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT),
-    rollback_to_change_point : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT),
-    lock_in_change_point : Proc(IFileSystemImage3*, Win32cr::Foundation::HRESULT),
-    create_directory_item : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_file_item : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_VolumeNameUDF : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeNameJoliet : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeNameISO9660 : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_StageFiles : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StageFiles : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MultisessionInterfaces : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_MultisessionInterfaces : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_BootImageOptionsArray : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_BootImageOptionsArray : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_CreateRedundantUdfMetadataFiles : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_CreateRedundantUdfMetadataFiles : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    probe_specific_file_system : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IFileSystemImage3Vtable
+    getter query_interface : Proc(IFileSystemImage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFileSystemImage3*, UInt32)
+    getter release : Proc(IFileSystemImage3*, UInt32)
+    getter get_type_info_count : Proc(IFileSystemImage3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFileSystemImage3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFileSystemImage3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFileSystemImage3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Root : Proc(IFileSystemImage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SessionStartBlock : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SessionStartBlock : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_FreeMediaBlocks : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FreeMediaBlocks : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_max_media_blocks_from_device : Proc(IFileSystemImage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_UsedBlocks : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeName : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_VolumeName : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ImportedVolumeName : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BootImageOptions : Proc(IFileSystemImage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BootImageOptions : Proc(IFileSystemImage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_FileCount : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DirectoryCount : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_WorkingDirectory : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_WorkingDirectory : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ChangePoint : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StrictFileSystemCompliance : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StrictFileSystemCompliance : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UseRestrictedCharacterSet : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseRestrictedCharacterSet : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_FileSystemsToCreate : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter put_FileSystemsToCreate : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT)
+    getter get_FileSystemsSupported : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter put_UDFRevision : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_UDFRevision : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UDFRevisionsSupported : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter choose_image_defaults : Proc(IFileSystemImage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter choose_image_defaults_for_media_type : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::IMAPI_MEDIA_PHYSICAL_TYPE, Win32cr::Foundation::HRESULT)
+    getter put_ISO9660InterchangeLevel : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ISO9660InterchangeLevel : Proc(IFileSystemImage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ISO9660InterchangeLevelsSupported : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter create_result_image : Proc(IFileSystemImage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter exists : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Win32cr::Storage::Imapi::FsiItemType*, Win32cr::Foundation::HRESULT)
+    getter calculate_disc_identifier : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter identify_file_systems_on_disc : Proc(IFileSystemImage3*, Void*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter get_default_file_system_for_import : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter import_file_system : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems*, Win32cr::Foundation::HRESULT)
+    getter import_specific_file_system : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::HRESULT)
+    getter rollback_to_change_point : Proc(IFileSystemImage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter lock_in_change_point : Proc(IFileSystemImage3*, Win32cr::Foundation::HRESULT)
+    getter create_directory_item : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_file_item : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_VolumeNameUDF : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeNameJoliet : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeNameISO9660 : Proc(IFileSystemImage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_StageFiles : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StageFiles : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MultisessionInterfaces : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_MultisessionInterfaces : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_BootImageOptionsArray : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_BootImageOptionsArray : Proc(IFileSystemImage3*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_CreateRedundantUdfMetadataFiles : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_CreateRedundantUdfMetadataFiles : Proc(IFileSystemImage3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter probe_specific_file_system : Proc(IFileSystemImage3*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Root, @get_SessionStartBlock, @put_SessionStartBlock, @get_FreeMediaBlocks, @put_FreeMediaBlocks, @set_max_media_blocks_from_device, @get_UsedBlocks, @get_VolumeName, @put_VolumeName, @get_ImportedVolumeName, @get_BootImageOptions, @put_BootImageOptions, @get_FileCount, @get_DirectoryCount, @get_WorkingDirectory, @put_WorkingDirectory, @get_ChangePoint, @get_StrictFileSystemCompliance, @put_StrictFileSystemCompliance, @get_UseRestrictedCharacterSet, @put_UseRestrictedCharacterSet, @get_FileSystemsToCreate, @put_FileSystemsToCreate, @get_FileSystemsSupported, @put_UDFRevision, @get_UDFRevision, @get_UDFRevisionsSupported, @choose_image_defaults, @choose_image_defaults_for_media_type, @put_ISO9660InterchangeLevel, @get_ISO9660InterchangeLevel, @get_ISO9660InterchangeLevelsSupported, @create_result_image, @exists, @calculate_disc_identifier, @identify_file_systems_on_disc, @get_default_file_system_for_import, @import_file_system, @import_specific_file_system, @rollback_to_change_point, @lock_in_change_point, @create_directory_item, @create_file_item, @get_VolumeNameUDF, @get_VolumeNameJoliet, @get_VolumeNameISO9660, @get_StageFiles, @put_StageFiles, @get_MultisessionInterfaces, @put_MultisessionInterfaces, @get_BootImageOptionsArray, @put_BootImageOptionsArray, @get_CreateRedundantUdfMetadataFiles, @put_CreateRedundantUdfMetadataFiles, @probe_specific_file_system)
+    end
+  end
 
   @[Extern]
-  record IFileSystemImage3, lpVtbl : IFileSystemImage3Vtable* do
+  struct IFileSystemImage3
     GUID = LibC::GUID.new(0x7cff842c_u32, 0x7e97_u16, 0x4807_u16, StaticArray[0x83_u8, 0x4_u8, 0x91_u8, 0xd_u8, 0xd8_u8, 0xf7_u8, 0xc0_u8, 0x51_u8])
+    getter lpVtbl : IFileSystemImage3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFileSystemImage3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5027,21 +5219,25 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record DFileSystemImageEventsVtable,
-    query_interface : Proc(DFileSystemImageEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DFileSystemImageEvents*, UInt32),
-    release : Proc(DFileSystemImageEvents*, UInt32),
-    get_type_info_count : Proc(DFileSystemImageEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DFileSystemImageEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DFileSystemImageEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DFileSystemImageEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    update : Proc(DFileSystemImageEvents*, Void*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct DFileSystemImageEventsVtable
+    getter query_interface : Proc(DFileSystemImageEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DFileSystemImageEvents*, UInt32)
+    getter release : Proc(DFileSystemImageEvents*, UInt32)
+    getter get_type_info_count : Proc(DFileSystemImageEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DFileSystemImageEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DFileSystemImageEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DFileSystemImageEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(DFileSystemImageEvents*, Void*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @update)
+    end
+  end
 
   @[Extern]
-  record DFileSystemImageEvents, lpVtbl : DFileSystemImageEventsVtable* do
+  struct DFileSystemImageEvents
     GUID = LibC::GUID.new(0x2c941fdf_u32, 0x975b_u16, 0x59be_u16, StaticArray[0xa9_u8, 0x60_u8, 0x9a_u8, 0x2a_u8, 0x26_u8, 0x28_u8, 0x53_u8, 0xa5_u8])
+    getter lpVtbl : DFileSystemImageEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DFileSystemImageEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5070,21 +5266,25 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record DFileSystemImageImportEventsVtable,
-    query_interface : Proc(DFileSystemImageImportEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DFileSystemImageImportEvents*, UInt32),
-    release : Proc(DFileSystemImageImportEvents*, UInt32),
-    get_type_info_count : Proc(DFileSystemImageImportEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DFileSystemImageImportEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DFileSystemImageImportEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DFileSystemImageImportEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    update_import : Proc(DFileSystemImageImportEvents*, Void*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct DFileSystemImageImportEventsVtable
+    getter query_interface : Proc(DFileSystemImageImportEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DFileSystemImageImportEvents*, UInt32)
+    getter release : Proc(DFileSystemImageImportEvents*, UInt32)
+    getter get_type_info_count : Proc(DFileSystemImageImportEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DFileSystemImageImportEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DFileSystemImageImportEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DFileSystemImageImportEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update_import : Proc(DFileSystemImageImportEvents*, Void*, Win32cr::Storage::Imapi::FsiFileSystems, Win32cr::Foundation::BSTR, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @update_import)
+    end
+  end
 
   @[Extern]
-  record DFileSystemImageImportEvents, lpVtbl : DFileSystemImageImportEventsVtable* do
+  struct DFileSystemImageImportEvents
     GUID = LibC::GUID.new(0xd25c30f9_u32, 0x4087_u16, 0x4366_u16, StaticArray[0x9e_u8, 0x24_u8, 0xe5_u8, 0x5b_u8, 0xe2_u8, 0x86_u8, 0x42_u8, 0x4b_u8])
+    getter lpVtbl : DFileSystemImageImportEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DFileSystemImageImportEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5113,25 +5313,29 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IIsoImageManagerVtable,
-    query_interface : Proc(IIsoImageManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIsoImageManager*, UInt32),
-    release : Proc(IIsoImageManager*, UInt32),
-    get_type_info_count : Proc(IIsoImageManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IIsoImageManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IIsoImageManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IIsoImageManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IIsoImageManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Stream : Proc(IIsoImageManager*, Void**, Win32cr::Foundation::HRESULT),
-    set_path : Proc(IIsoImageManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_stream : Proc(IIsoImageManager*, Void*, Win32cr::Foundation::HRESULT),
-    validate : Proc(IIsoImageManager*, Win32cr::Foundation::HRESULT)
-
+  struct IIsoImageManagerVtable
+    getter query_interface : Proc(IIsoImageManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIsoImageManager*, UInt32)
+    getter release : Proc(IIsoImageManager*, UInt32)
+    getter get_type_info_count : Proc(IIsoImageManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IIsoImageManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IIsoImageManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IIsoImageManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IIsoImageManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Stream : Proc(IIsoImageManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_path : Proc(IIsoImageManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_stream : Proc(IIsoImageManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter validate : Proc(IIsoImageManager*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Path, @get_Stream, @set_path, @set_stream, @validate)
+    end
+  end
 
   @[Extern]
-  record IIsoImageManager, lpVtbl : IIsoImageManagerVtable* do
+  struct IIsoImageManager
     GUID = LibC::GUID.new(0x6ca38be5_u32, 0xfbbb_u16, 0x4800_u16, StaticArray[0x95_u8, 0xa1_u8, 0xa4_u8, 0x38_u8, 0x86_u8, 0x5e_u8, 0xb0_u8, 0xd4_u8])
+    getter lpVtbl : IIsoImageManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIsoImageManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5172,31 +5376,35 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscRecorderVtable,
-    query_interface : Proc(IDiscRecorder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscRecorder*, UInt32),
-    release : Proc(IDiscRecorder*, UInt32),
-    init : Proc(IDiscRecorder*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_recorder_guid : Proc(IDiscRecorder*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_recorder_type : Proc(IDiscRecorder*, Win32cr::Storage::Imapi::RECORDER_TYPES*, Win32cr::Foundation::HRESULT),
-    get_display_names : Proc(IDiscRecorder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_base_pn_pid : Proc(IDiscRecorder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IDiscRecorder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_recorder_properties : Proc(IDiscRecorder*, Void**, Win32cr::Foundation::HRESULT),
-    set_recorder_properties : Proc(IDiscRecorder*, Void*, Win32cr::Foundation::HRESULT),
-    get_recorder_state : Proc(IDiscRecorder*, Win32cr::Storage::Imapi::DISC_RECORDER_STATE_FLAGS*, Win32cr::Foundation::HRESULT),
-    open_exclusive : Proc(IDiscRecorder*, Win32cr::Foundation::HRESULT),
-    query_media_type : Proc(IDiscRecorder*, Win32cr::Storage::Imapi::MEDIA_TYPES*, Win32cr::Storage::Imapi::MEDIA_FLAGS*, Win32cr::Foundation::HRESULT),
-    query_media_info : Proc(IDiscRecorder*, UInt8*, UInt8*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    eject : Proc(IDiscRecorder*, Win32cr::Foundation::HRESULT),
-    erase : Proc(IDiscRecorder*, UInt8, Win32cr::Foundation::HRESULT),
-    close : Proc(IDiscRecorder*, Win32cr::Foundation::HRESULT)
-
+  struct IDiscRecorderVtable
+    getter query_interface : Proc(IDiscRecorder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscRecorder*, UInt32)
+    getter release : Proc(IDiscRecorder*, UInt32)
+    getter init : Proc(IDiscRecorder*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_recorder_guid : Proc(IDiscRecorder*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_recorder_type : Proc(IDiscRecorder*, Win32cr::Storage::Imapi::RECORDER_TYPES*, Win32cr::Foundation::HRESULT)
+    getter get_display_names : Proc(IDiscRecorder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_base_pn_pid : Proc(IDiscRecorder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IDiscRecorder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_recorder_properties : Proc(IDiscRecorder*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_recorder_properties : Proc(IDiscRecorder*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recorder_state : Proc(IDiscRecorder*, Win32cr::Storage::Imapi::DISC_RECORDER_STATE_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter open_exclusive : Proc(IDiscRecorder*, Win32cr::Foundation::HRESULT)
+    getter query_media_type : Proc(IDiscRecorder*, Win32cr::Storage::Imapi::MEDIA_TYPES*, Win32cr::Storage::Imapi::MEDIA_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter query_media_info : Proc(IDiscRecorder*, UInt8*, UInt8*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter eject : Proc(IDiscRecorder*, Win32cr::Foundation::HRESULT)
+    getter erase : Proc(IDiscRecorder*, UInt8, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IDiscRecorder*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init, @get_recorder_guid, @get_recorder_type, @get_display_names, @get_base_pn_pid, @get_path, @get_recorder_properties, @set_recorder_properties, @get_recorder_state, @open_exclusive, @query_media_type, @query_media_info, @eject, @erase, @close)
+    end
+  end
 
   @[Extern]
-  record IDiscRecorder, lpVtbl : IDiscRecorderVtable* do
+  struct IDiscRecorder
     GUID = LibC::GUID.new(0x85ac9776_u32, 0xca88_u16, 0x4cf2_u16, StaticArray[0x89_u8, 0x4e_u8, 0x9_u8, 0x59_u8, 0x8c_u8, 0x7_u8, 0x8a_u8, 0x41_u8])
+    getter lpVtbl : IDiscRecorderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscRecorder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5255,20 +5463,24 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IEnumDiscRecordersVtable,
-    query_interface : Proc(IEnumDiscRecorders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDiscRecorders*, UInt32),
-    release : Proc(IEnumDiscRecorders*, UInt32),
-    next__ : Proc(IEnumDiscRecorders*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDiscRecorders*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDiscRecorders*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDiscRecorders*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDiscRecordersVtable
+    getter query_interface : Proc(IEnumDiscRecorders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDiscRecorders*, UInt32)
+    getter release : Proc(IEnumDiscRecorders*, UInt32)
+    getter next__ : Proc(IEnumDiscRecorders*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDiscRecorders*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDiscRecorders*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDiscRecorders*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDiscRecorders, lpVtbl : IEnumDiscRecordersVtable* do
+  struct IEnumDiscRecorders
     GUID = LibC::GUID.new(0x9b1921e1_u32, 0x54ac_u16, 0x11d3_u16, StaticArray[0x91_u8, 0x44_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0xa1_u8, 0x1c_u8, 0x5e_u8])
+    getter lpVtbl : IEnumDiscRecordersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDiscRecorders*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5294,20 +5506,24 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IEnumDiscMasterFormatsVtable,
-    query_interface : Proc(IEnumDiscMasterFormats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDiscMasterFormats*, UInt32),
-    release : Proc(IEnumDiscMasterFormats*, UInt32),
-    next__ : Proc(IEnumDiscMasterFormats*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDiscMasterFormats*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDiscMasterFormats*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDiscMasterFormats*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDiscMasterFormatsVtable
+    getter query_interface : Proc(IEnumDiscMasterFormats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDiscMasterFormats*, UInt32)
+    getter release : Proc(IEnumDiscMasterFormats*, UInt32)
+    getter next__ : Proc(IEnumDiscMasterFormats*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDiscMasterFormats*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDiscMasterFormats*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDiscMasterFormats*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDiscMasterFormats, lpVtbl : IEnumDiscMasterFormatsVtable* do
+  struct IEnumDiscMasterFormats
     GUID = LibC::GUID.new(0xddf445e1_u32, 0x54ba_u16, 0x11d3_u16, StaticArray[0x91_u8, 0x44_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0xa1_u8, 0x1c_u8, 0x5e_u8])
+    getter lpVtbl : IEnumDiscMasterFormatsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDiscMasterFormats*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5333,24 +5549,28 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IRedbookDiscMasterVtable,
-    query_interface : Proc(IRedbookDiscMaster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRedbookDiscMaster*, UInt32),
-    release : Proc(IRedbookDiscMaster*, UInt32),
-    get_total_audio_tracks : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT),
-    get_total_audio_blocks : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT),
-    get_used_audio_blocks : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT),
-    get_available_audio_track_blocks : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT),
-    get_audio_block_size : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT),
-    create_audio_track : Proc(IRedbookDiscMaster*, Int32, Win32cr::Foundation::HRESULT),
-    add_audio_track_blocks : Proc(IRedbookDiscMaster*, UInt8*, Int32, Win32cr::Foundation::HRESULT),
-    close_audio_track : Proc(IRedbookDiscMaster*, Win32cr::Foundation::HRESULT)
-
+  struct IRedbookDiscMasterVtable
+    getter query_interface : Proc(IRedbookDiscMaster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRedbookDiscMaster*, UInt32)
+    getter release : Proc(IRedbookDiscMaster*, UInt32)
+    getter get_total_audio_tracks : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_total_audio_blocks : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_used_audio_blocks : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_available_audio_track_blocks : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_audio_block_size : Proc(IRedbookDiscMaster*, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_audio_track : Proc(IRedbookDiscMaster*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_audio_track_blocks : Proc(IRedbookDiscMaster*, UInt8*, Int32, Win32cr::Foundation::HRESULT)
+    getter close_audio_track : Proc(IRedbookDiscMaster*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_total_audio_tracks, @get_total_audio_blocks, @get_used_audio_blocks, @get_available_audio_track_blocks, @get_audio_block_size, @create_audio_track, @add_audio_track_blocks, @close_audio_track)
+    end
+  end
 
   @[Extern]
-  record IRedbookDiscMaster, lpVtbl : IRedbookDiscMasterVtable* do
+  struct IRedbookDiscMaster
     GUID = LibC::GUID.new(0xe3bc42cd_u32, 0x4e5c_u16, 0x11d3_u16, StaticArray[0x91_u8, 0x44_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0xa1_u8, 0x1c_u8, 0x5e_u8])
+    getter lpVtbl : IRedbookDiscMasterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRedbookDiscMaster*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5388,22 +5608,26 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IJolietDiscMasterVtable,
-    query_interface : Proc(IJolietDiscMaster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IJolietDiscMaster*, UInt32),
-    release : Proc(IJolietDiscMaster*, UInt32),
-    get_total_data_blocks : Proc(IJolietDiscMaster*, Int32*, Win32cr::Foundation::HRESULT),
-    get_used_data_blocks : Proc(IJolietDiscMaster*, Int32*, Win32cr::Foundation::HRESULT),
-    get_data_block_size : Proc(IJolietDiscMaster*, Int32*, Win32cr::Foundation::HRESULT),
-    add_data : Proc(IJolietDiscMaster*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    get_joliet_properties : Proc(IJolietDiscMaster*, Void**, Win32cr::Foundation::HRESULT),
-    set_joliet_properties : Proc(IJolietDiscMaster*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IJolietDiscMasterVtable
+    getter query_interface : Proc(IJolietDiscMaster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IJolietDiscMaster*, UInt32)
+    getter release : Proc(IJolietDiscMaster*, UInt32)
+    getter get_total_data_blocks : Proc(IJolietDiscMaster*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_used_data_blocks : Proc(IJolietDiscMaster*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_data_block_size : Proc(IJolietDiscMaster*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add_data : Proc(IJolietDiscMaster*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_joliet_properties : Proc(IJolietDiscMaster*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_joliet_properties : Proc(IJolietDiscMaster*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_total_data_blocks, @get_used_data_blocks, @get_data_block_size, @add_data, @get_joliet_properties, @set_joliet_properties)
+    end
+  end
 
   @[Extern]
-  record IJolietDiscMaster, lpVtbl : IJolietDiscMasterVtable* do
+  struct IJolietDiscMaster
     GUID = LibC::GUID.new(0xe3bc42ce_u32, 0x4e5c_u16, 0x11d3_u16, StaticArray[0x91_u8, 0x44_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0xa1_u8, 0x1c_u8, 0x5e_u8])
+    getter lpVtbl : IJolietDiscMasterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IJolietDiscMaster*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5435,25 +5659,29 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscMasterProgressEventsVtable,
-    query_interface : Proc(IDiscMasterProgressEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscMasterProgressEvents*, UInt32),
-    release : Proc(IDiscMasterProgressEvents*, UInt32),
-    query_cancel : Proc(IDiscMasterProgressEvents*, UInt8*, Win32cr::Foundation::HRESULT),
-    notify_pn_p_activity : Proc(IDiscMasterProgressEvents*, Win32cr::Foundation::HRESULT),
-    notify_add_progress : Proc(IDiscMasterProgressEvents*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    notify_block_progress : Proc(IDiscMasterProgressEvents*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    notify_track_progress : Proc(IDiscMasterProgressEvents*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    notify_preparing_burn : Proc(IDiscMasterProgressEvents*, Int32, Win32cr::Foundation::HRESULT),
-    notify_closing_disc : Proc(IDiscMasterProgressEvents*, Int32, Win32cr::Foundation::HRESULT),
-    notify_burn_complete : Proc(IDiscMasterProgressEvents*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    notify_erase_complete : Proc(IDiscMasterProgressEvents*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IDiscMasterProgressEventsVtable
+    getter query_interface : Proc(IDiscMasterProgressEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscMasterProgressEvents*, UInt32)
+    getter release : Proc(IDiscMasterProgressEvents*, UInt32)
+    getter query_cancel : Proc(IDiscMasterProgressEvents*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter notify_pn_p_activity : Proc(IDiscMasterProgressEvents*, Win32cr::Foundation::HRESULT)
+    getter notify_add_progress : Proc(IDiscMasterProgressEvents*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter notify_block_progress : Proc(IDiscMasterProgressEvents*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter notify_track_progress : Proc(IDiscMasterProgressEvents*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter notify_preparing_burn : Proc(IDiscMasterProgressEvents*, Int32, Win32cr::Foundation::HRESULT)
+    getter notify_closing_disc : Proc(IDiscMasterProgressEvents*, Int32, Win32cr::Foundation::HRESULT)
+    getter notify_burn_complete : Proc(IDiscMasterProgressEvents*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter notify_erase_complete : Proc(IDiscMasterProgressEvents*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_cancel, @notify_pn_p_activity, @notify_add_progress, @notify_block_progress, @notify_track_progress, @notify_preparing_burn, @notify_closing_disc, @notify_burn_complete, @notify_erase_complete)
+    end
+  end
 
   @[Extern]
-  record IDiscMasterProgressEvents, lpVtbl : IDiscMasterProgressEventsVtable* do
+  struct IDiscMasterProgressEvents
     GUID = LibC::GUID.new(0xec9e51c1_u32, 0x4e5d_u16, 0x11d3_u16, StaticArray[0x91_u8, 0x44_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0xa1_u8, 0x1c_u8, 0x5e_u8])
+    getter lpVtbl : IDiscMasterProgressEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscMasterProgressEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5494,28 +5722,32 @@ module Win32cr::Storage::Imapi
   end
 
   @[Extern]
-
-  record IDiscMasterVtable,
-    query_interface : Proc(IDiscMaster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiscMaster*, UInt32),
-    release : Proc(IDiscMaster*, UInt32),
-    open : Proc(IDiscMaster*, Win32cr::Foundation::HRESULT),
-    enum_disc_master_formats : Proc(IDiscMaster*, Void**, Win32cr::Foundation::HRESULT),
-    get_active_disc_master_format : Proc(IDiscMaster*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_active_disc_master_format : Proc(IDiscMaster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_disc_recorders : Proc(IDiscMaster*, Void**, Win32cr::Foundation::HRESULT),
-    get_active_disc_recorder : Proc(IDiscMaster*, Void**, Win32cr::Foundation::HRESULT),
-    set_active_disc_recorder : Proc(IDiscMaster*, Void*, Win32cr::Foundation::HRESULT),
-    clear_format_content : Proc(IDiscMaster*, Win32cr::Foundation::HRESULT),
-    progress_advise : Proc(IDiscMaster*, Void*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    progress_unadvise : Proc(IDiscMaster*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    record_disc : Proc(IDiscMaster*, UInt8, UInt8, Win32cr::Foundation::HRESULT),
-    close : Proc(IDiscMaster*, Win32cr::Foundation::HRESULT)
-
+  struct IDiscMasterVtable
+    getter query_interface : Proc(IDiscMaster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiscMaster*, UInt32)
+    getter release : Proc(IDiscMaster*, UInt32)
+    getter open : Proc(IDiscMaster*, Win32cr::Foundation::HRESULT)
+    getter enum_disc_master_formats : Proc(IDiscMaster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_active_disc_master_format : Proc(IDiscMaster*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_active_disc_master_format : Proc(IDiscMaster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_disc_recorders : Proc(IDiscMaster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_active_disc_recorder : Proc(IDiscMaster*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_active_disc_recorder : Proc(IDiscMaster*, Void*, Win32cr::Foundation::HRESULT)
+    getter clear_format_content : Proc(IDiscMaster*, Win32cr::Foundation::HRESULT)
+    getter progress_advise : Proc(IDiscMaster*, Void*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter progress_unadvise : Proc(IDiscMaster*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter record_disc : Proc(IDiscMaster*, UInt8, UInt8, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IDiscMaster*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @enum_disc_master_formats, @get_active_disc_master_format, @set_active_disc_master_format, @enum_disc_recorders, @get_active_disc_recorder, @set_active_disc_recorder, @clear_format_content, @progress_advise, @progress_unadvise, @record_disc, @close)
+    end
+  end
 
   @[Extern]
-  record IDiscMaster, lpVtbl : IDiscMasterVtable* do
+  struct IDiscMaster
     GUID = LibC::GUID.new(0x520cca62_u32, 0x51a5_u16, 0x11d3_u16, StaticArray[0x91_u8, 0x44_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0xa1_u8, 0x1c_u8, 0x5e_u8])
+    getter lpVtbl : IDiscMasterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiscMaster*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

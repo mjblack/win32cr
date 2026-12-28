@@ -4,9 +4,9 @@ require "./foundation.cr"
 
 module Win32cr::Media
   extend self
-  alias LPDRVCALLBACK = Proc(Win32cr::Media::Multimedia::HDRVR, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias LPDRVCALLBACK = Proc(Win32cr::Media::Multimedia::HDRVR, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
-  alias LPTIMECALLBACK = Proc(UInt32, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias LPTIMECALLBACK = Proc(UInt32, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
   TIMERR_NOERROR = 0_u32
   TIMERR_NOCANDO = 97_u32
@@ -201,20 +201,24 @@ module Win32cr::Media
   end
 
   @[Extern]
-
-  record IReferenceClockVtable,
-    query_interface : Proc(IReferenceClock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IReferenceClock*, UInt32),
-    release : Proc(IReferenceClock*, UInt32),
-    get_time : Proc(IReferenceClock*, Int64*, Win32cr::Foundation::HRESULT),
-    advise_time : Proc(IReferenceClock*, Int64, Int64, Win32cr::Foundation::HANDLE, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    advise_periodic : Proc(IReferenceClock*, Int64, Int64, Win32cr::Foundation::HANDLE, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IReferenceClock*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IReferenceClockVtable
+    getter query_interface : Proc(IReferenceClock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IReferenceClock*, UInt32)
+    getter release : Proc(IReferenceClock*, UInt32)
+    getter get_time : Proc(IReferenceClock*, Int64*, Win32cr::Foundation::HRESULT)
+    getter advise_time : Proc(IReferenceClock*, Int64, Int64, Win32cr::Foundation::HANDLE, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter advise_periodic : Proc(IReferenceClock*, Int64, Int64, Win32cr::Foundation::HANDLE, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IReferenceClock*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_time, @advise_time, @advise_periodic, @unadvise)
+    end
+  end
 
   @[Extern]
-  record IReferenceClock, lpVtbl : IReferenceClockVtable* do
+  struct IReferenceClock
     GUID = LibC::GUID.new(0x56a86897_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IReferenceClockVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IReferenceClock*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -240,18 +244,22 @@ module Win32cr::Media
   end
 
   @[Extern]
-
-  record IReferenceClockTimerControlVtable,
-    query_interface : Proc(IReferenceClockTimerControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IReferenceClockTimerControl*, UInt32),
-    release : Proc(IReferenceClockTimerControl*, UInt32),
-    set_default_timer_resolution : Proc(IReferenceClockTimerControl*, Int64, Win32cr::Foundation::HRESULT),
-    get_default_timer_resolution : Proc(IReferenceClockTimerControl*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IReferenceClockTimerControlVtable
+    getter query_interface : Proc(IReferenceClockTimerControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IReferenceClockTimerControl*, UInt32)
+    getter release : Proc(IReferenceClockTimerControl*, UInt32)
+    getter set_default_timer_resolution : Proc(IReferenceClockTimerControl*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_default_timer_resolution : Proc(IReferenceClockTimerControl*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_default_timer_resolution, @get_default_timer_resolution)
+    end
+  end
 
   @[Extern]
-  record IReferenceClockTimerControl, lpVtbl : IReferenceClockTimerControlVtable* do
+  struct IReferenceClockTimerControl
     GUID = LibC::GUID.new(0xebec459c_u32, 0x2eca_u16, 0x4d42_u16, StaticArray[0xa8_u8, 0xaf_u8, 0x30_u8, 0xdf_u8, 0x55_u8, 0x76_u8, 0x14_u8, 0xb8_u8])
+    getter lpVtbl : IReferenceClockTimerControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IReferenceClockTimerControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -271,20 +279,24 @@ module Win32cr::Media
   end
 
   @[Extern]
-
-  record IReferenceClock2Vtable,
-    query_interface : Proc(IReferenceClock2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IReferenceClock2*, UInt32),
-    release : Proc(IReferenceClock2*, UInt32),
-    get_time : Proc(IReferenceClock2*, Int64*, Win32cr::Foundation::HRESULT),
-    advise_time : Proc(IReferenceClock2*, Int64, Int64, Win32cr::Foundation::HANDLE, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    advise_periodic : Proc(IReferenceClock2*, Int64, Int64, Win32cr::Foundation::HANDLE, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IReferenceClock2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IReferenceClock2Vtable
+    getter query_interface : Proc(IReferenceClock2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IReferenceClock2*, UInt32)
+    getter release : Proc(IReferenceClock2*, UInt32)
+    getter get_time : Proc(IReferenceClock2*, Int64*, Win32cr::Foundation::HRESULT)
+    getter advise_time : Proc(IReferenceClock2*, Int64, Int64, Win32cr::Foundation::HANDLE, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter advise_periodic : Proc(IReferenceClock2*, Int64, Int64, Win32cr::Foundation::HANDLE, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IReferenceClock2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_time, @advise_time, @advise_periodic, @unadvise)
+    end
+  end
 
   @[Extern]
-  record IReferenceClock2, lpVtbl : IReferenceClock2Vtable* do
+  struct IReferenceClock2
     GUID = LibC::GUID.new(0x36b73885_u32, 0xc2c8_u16, 0x11cf_u16, StaticArray[0x8b_u8, 0x46_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x6c_u8, 0xef_u8, 0x60_u8])
+    getter lpVtbl : IReferenceClock2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IReferenceClock2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

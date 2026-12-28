@@ -645,19 +645,23 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ISnapinPropertiesVtable,
-    query_interface : Proc(ISnapinProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISnapinProperties*, UInt32),
-    release : Proc(ISnapinProperties*, UInt32),
-    initialize__ : Proc(ISnapinProperties*, Void*, Win32cr::Foundation::HRESULT),
-    query_property_names : Proc(ISnapinProperties*, Void*, Win32cr::Foundation::HRESULT),
-    properties_changed : Proc(ISnapinProperties*, Int32, Win32cr::System::Mmc::MMC_SNAPIN_PROPERTY*, Win32cr::Foundation::HRESULT)
-
+  struct ISnapinPropertiesVtable
+    getter query_interface : Proc(ISnapinProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISnapinProperties*, UInt32)
+    getter release : Proc(ISnapinProperties*, UInt32)
+    getter initialize__ : Proc(ISnapinProperties*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_property_names : Proc(ISnapinProperties*, Void*, Win32cr::Foundation::HRESULT)
+    getter properties_changed : Proc(ISnapinProperties*, Int32, Win32cr::System::Mmc::MMC_SNAPIN_PROPERTY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @query_property_names, @properties_changed)
+    end
+  end
 
   @[Extern]
-  record ISnapinProperties, lpVtbl : ISnapinPropertiesVtable* do
+  struct ISnapinProperties
     GUID = LibC::GUID.new(0xf7889da9_u32, 0x4a02_u16, 0x4837_u16, StaticArray[0xbf_u8, 0x89_u8, 0x1a_u8, 0x6f_u8, 0x2a_u8, 0x2_u8, 0x10_u8, 0x10_u8])
+    getter lpVtbl : ISnapinPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISnapinProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -680,17 +684,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ISnapinPropertiesCallbackVtable,
-    query_interface : Proc(ISnapinPropertiesCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISnapinPropertiesCallback*, UInt32),
-    release : Proc(ISnapinPropertiesCallback*, UInt32),
-    add_property_name : Proc(ISnapinPropertiesCallback*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISnapinPropertiesCallbackVtable
+    getter query_interface : Proc(ISnapinPropertiesCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISnapinPropertiesCallback*, UInt32)
+    getter release : Proc(ISnapinPropertiesCallback*, UInt32)
+    getter add_property_name : Proc(ISnapinPropertiesCallback*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_property_name)
+    end
+  end
 
   @[Extern]
-  record ISnapinPropertiesCallback, lpVtbl : ISnapinPropertiesCallbackVtable* do
+  struct ISnapinPropertiesCallback
     GUID = LibC::GUID.new(0xa50fa2e5_u32, 0x7e61_u16, 0x45eb_u16, StaticArray[0xa8_u8, 0xd4_u8, 0x9a_u8, 0x7_u8, 0xb3_u8, 0xe8_u8, 0x51_u8, 0xa8_u8])
+    getter lpVtbl : ISnapinPropertiesCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISnapinPropertiesCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -707,32 +715,36 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record Application_Vtable,
-    query_interface : Proc(Application_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Application_*, UInt32),
-    release : Proc(Application_*, UInt32),
-    get_type_info_count : Proc(Application_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Application_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Application_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Application_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    help : Proc(Application_*, Void),
-    quit : Proc(Application_*, Void),
-    get_Document : Proc(Application_*, Void**, Win32cr::Foundation::HRESULT),
-    load : Proc(Application_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Frame : Proc(Application_*, Void**, Win32cr::Foundation::HRESULT),
-    get_Visible : Proc(Application_*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    show : Proc(Application_*, Win32cr::Foundation::HRESULT),
-    hide : Proc(Application_*, Win32cr::Foundation::HRESULT),
-    get_UserControl : Proc(Application_*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_UserControl : Proc(Application_*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_VersionMajor : Proc(Application_*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VersionMinor : Proc(Application_*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct Application_Vtable
+    getter query_interface : Proc(Application_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Application_*, UInt32)
+    getter release : Proc(Application_*, UInt32)
+    getter get_type_info_count : Proc(Application_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Application_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Application_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Application_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter help : Proc(Application_*, Void)
+    getter quit : Proc(Application_*, Void)
+    getter get_Document : Proc(Application_*, Void**, Win32cr::Foundation::HRESULT)
+    getter load : Proc(Application_*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Frame : Proc(Application_*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Visible : Proc(Application_*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(Application_*, Win32cr::Foundation::HRESULT)
+    getter hide : Proc(Application_*, Win32cr::Foundation::HRESULT)
+    getter get_UserControl : Proc(Application_*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UserControl : Proc(Application_*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_VersionMajor : Proc(Application_*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VersionMinor : Proc(Application_*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @help, @quit, @get_Document, @load, @get_Frame, @get_Visible, @show, @hide, @get_UserControl, @put_UserControl, @get_VersionMajor, @get_VersionMinor)
+    end
+  end
 
   @[Extern]
-  record Application_, lpVtbl : Application_Vtable* do
+  struct Application_
     GUID = LibC::GUID.new(0xa3afb9cc_u32, 0xb653_u16, 0x4741_u16, StaticArray[0x86_u8, 0xab_u8, 0xf0_u8, 0x47_u8, 0xe_u8, 0xc1_u8, 0x38_u8, 0x4c_u8])
+    getter lpVtbl : Application_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Application_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -794,32 +806,36 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record AppEvents_Vtable,
-    query_interface : Proc(AppEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AppEvents_*, UInt32),
-    release : Proc(AppEvents_*, UInt32),
-    get_type_info_count : Proc(AppEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(AppEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(AppEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(AppEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    on_quit : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT),
-    on_document_open : Proc(AppEvents_*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    on_document_close : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT),
-    on_snap_in_added : Proc(AppEvents_*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_snap_in_removed : Proc(AppEvents_*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_new_view : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT),
-    on_view_close : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT),
-    on_view_change : Proc(AppEvents_*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_selection_change : Proc(AppEvents_*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_context_menu_executed : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT),
-    on_toolbar_button_clicked : Proc(AppEvents_*, Win32cr::Foundation::HRESULT),
-    on_list_updated : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct AppEvents_Vtable
+    getter query_interface : Proc(AppEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AppEvents_*, UInt32)
+    getter release : Proc(AppEvents_*, UInt32)
+    getter get_type_info_count : Proc(AppEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(AppEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(AppEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(AppEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_quit : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_document_open : Proc(AppEvents_*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter on_document_close : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_snap_in_added : Proc(AppEvents_*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_snap_in_removed : Proc(AppEvents_*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_new_view : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_view_close : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_view_change : Proc(AppEvents_*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_selection_change : Proc(AppEvents_*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_context_menu_executed : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_toolbar_button_clicked : Proc(AppEvents_*, Win32cr::Foundation::HRESULT)
+    getter on_list_updated : Proc(AppEvents_*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @on_quit, @on_document_open, @on_document_close, @on_snap_in_added, @on_snap_in_removed, @on_new_view, @on_view_close, @on_view_change, @on_selection_change, @on_context_menu_executed, @on_toolbar_button_clicked, @on_list_updated)
+    end
+  end
 
   @[Extern]
-  record AppEvents_, lpVtbl : AppEvents_Vtable* do
+  struct AppEvents_
     GUID = LibC::GUID.new(0xde46cbdd_u32, 0x53f5_u16, 0x4635_u16, StaticArray[0xaf_u8, 0x54_u8, 0x4f_u8, 0xe7_u8, 0x1e_u8, 0x92_u8, 0x3d_u8, 0x3f_u8])
+    getter lpVtbl : AppEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AppEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -881,20 +897,24 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record AppEventsVtable,
-    query_interface : Proc(AppEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AppEvents*, UInt32),
-    release : Proc(AppEvents*, UInt32),
-    get_type_info_count : Proc(AppEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(AppEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(AppEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(AppEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct AppEventsVtable
+    getter query_interface : Proc(AppEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AppEvents*, UInt32)
+    getter release : Proc(AppEvents*, UInt32)
+    getter get_type_info_count : Proc(AppEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(AppEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(AppEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(AppEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record AppEvents, lpVtbl : AppEventsVtable* do
+  struct AppEvents
     GUID = LibC::GUID.new(0xfc7a4252_u32, 0x78ac_u16, 0x4532_u16, StaticArray[0x8c_u8, 0x5a_u8, 0x56_u8, 0x3c_u8, 0xfe_u8, 0x13_u8, 0x88_u8, 0x63_u8])
+    getter lpVtbl : AppEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AppEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -920,22 +940,26 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record EventConnector_Vtable,
-    query_interface : Proc(EventConnector_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(EventConnector_*, UInt32),
-    release : Proc(EventConnector_*, UInt32),
-    get_type_info_count : Proc(EventConnector_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(EventConnector_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(EventConnector_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(EventConnector_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    connect_to : Proc(EventConnector_*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(EventConnector_*, Win32cr::Foundation::HRESULT)
-
+  struct EventConnector_Vtable
+    getter query_interface : Proc(EventConnector_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(EventConnector_*, UInt32)
+    getter release : Proc(EventConnector_*, UInt32)
+    getter get_type_info_count : Proc(EventConnector_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(EventConnector_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(EventConnector_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(EventConnector_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter connect_to : Proc(EventConnector_*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(EventConnector_*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @connect_to, @disconnect)
+    end
+  end
 
   @[Extern]
-  record EventConnector_, lpVtbl : EventConnector_Vtable* do
+  struct EventConnector_
     GUID = LibC::GUID.new(0xc0bccd30_u32, 0xde44_u16, 0x4528_u16, StaticArray[0x84_u8, 0x3_u8, 0xa0_u8, 0x5a_u8, 0x6a_u8, 0x1c_u8, 0xc8_u8, 0xea_u8])
+    getter lpVtbl : EventConnector_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : EventConnector_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -967,31 +991,35 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record FrameVtable,
-    query_interface : Proc(Frame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Frame*, UInt32),
-    release : Proc(Frame*, UInt32),
-    get_type_info_count : Proc(Frame*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Frame*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Frame*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Frame*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    maximize : Proc(Frame*, Win32cr::Foundation::HRESULT),
-    minimize : Proc(Frame*, Win32cr::Foundation::HRESULT),
-    restore : Proc(Frame*, Win32cr::Foundation::HRESULT),
-    get_Top : Proc(Frame*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Top : Proc(Frame*, Int32, Win32cr::Foundation::HRESULT),
-    get_Bottom : Proc(Frame*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Bottom : Proc(Frame*, Int32, Win32cr::Foundation::HRESULT),
-    get_Left : Proc(Frame*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Left : Proc(Frame*, Int32, Win32cr::Foundation::HRESULT),
-    get_Right : Proc(Frame*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Right : Proc(Frame*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct FrameVtable
+    getter query_interface : Proc(Frame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Frame*, UInt32)
+    getter release : Proc(Frame*, UInt32)
+    getter get_type_info_count : Proc(Frame*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Frame*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Frame*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Frame*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter maximize : Proc(Frame*, Win32cr::Foundation::HRESULT)
+    getter minimize : Proc(Frame*, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(Frame*, Win32cr::Foundation::HRESULT)
+    getter get_Top : Proc(Frame*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Top : Proc(Frame*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Bottom : Proc(Frame*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Bottom : Proc(Frame*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Left : Proc(Frame*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Left : Proc(Frame*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Right : Proc(Frame*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Right : Proc(Frame*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @maximize, @minimize, @restore, @get_Top, @put_Top, @get_Bottom, @put_Bottom, @get_Left, @put_Left, @get_Right, @put_Right)
+    end
+  end
 
   @[Extern]
-  record Frame, lpVtbl : FrameVtable* do
+  struct Frame
     GUID = LibC::GUID.new(0xe5e2d970_u32, 0x5bb3_u16, 0x4306_u16, StaticArray[0x88_u8, 0x4_u8, 0xb0_u8, 0x96_u8, 0x8a_u8, 0x31_u8, 0xc8_u8, 0xe6_u8])
+    getter lpVtbl : FrameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Frame*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1050,25 +1078,29 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record NodeVtable,
-    query_interface : Proc(Node*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Node*, UInt32),
-    release : Proc(Node*, UInt32),
-    get_type_info_count : Proc(Node*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Node*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Node*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Node*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(Node*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Property : Proc(Node*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Bookmark : Proc(Node*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    is_scope_node : Proc(Node*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_Nodetype : Proc(Node*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct NodeVtable
+    getter query_interface : Proc(Node*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Node*, UInt32)
+    getter release : Proc(Node*, UInt32)
+    getter get_type_info_count : Proc(Node*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Node*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Node*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Node*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(Node*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Property : Proc(Node*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Bookmark : Proc(Node*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter is_scope_node : Proc(Node*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Nodetype : Proc(Node*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Property, @get_Bookmark, @is_scope_node, @get_Nodetype)
+    end
+  end
 
   @[Extern]
-  record Node, lpVtbl : NodeVtable* do
+  struct Node
     GUID = LibC::GUID.new(0xf81ed800_u32, 0x7839_u16, 0x4447_u16, StaticArray[0x94_u8, 0x5d_u8, 0x8e_u8, 0x15_u8, 0xda_u8, 0x59_u8, 0xca_u8, 0x55_u8])
+    getter lpVtbl : NodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Node*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1109,25 +1141,29 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ScopeNamespaceVtable,
-    query_interface : Proc(ScopeNamespace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ScopeNamespace*, UInt32),
-    release : Proc(ScopeNamespace*, UInt32),
-    get_type_info_count : Proc(ScopeNamespace*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ScopeNamespace*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ScopeNamespace*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ScopeNamespace*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(ScopeNamespace*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_child : Proc(ScopeNamespace*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_next : Proc(ScopeNamespace*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_root : Proc(ScopeNamespace*, Void**, Win32cr::Foundation::HRESULT),
-    expand : Proc(ScopeNamespace*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ScopeNamespaceVtable
+    getter query_interface : Proc(ScopeNamespace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ScopeNamespace*, UInt32)
+    getter release : Proc(ScopeNamespace*, UInt32)
+    getter get_type_info_count : Proc(ScopeNamespace*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ScopeNamespace*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ScopeNamespace*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ScopeNamespace*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(ScopeNamespace*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_child : Proc(ScopeNamespace*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_next : Proc(ScopeNamespace*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root : Proc(ScopeNamespace*, Void**, Win32cr::Foundation::HRESULT)
+    getter expand : Proc(ScopeNamespace*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_parent, @get_child, @get_next, @get_root, @expand)
+    end
+  end
 
   @[Extern]
-  record ScopeNamespace, lpVtbl : ScopeNamespaceVtable* do
+  struct ScopeNamespace
     GUID = LibC::GUID.new(0xebbb48dc_u32, 0x1a3b_u16, 0x4d86_u16, StaticArray[0xb7_u8, 0x86_u8, 0xc2_u8, 0x1b_u8, 0x28_u8, 0x38_u8, 0x90_u8, 0x12_u8])
+    getter lpVtbl : ScopeNamespaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ScopeNamespace*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1168,36 +1204,40 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record DocumentVtable,
-    query_interface : Proc(Document*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Document*, UInt32),
-    release : Proc(Document*, UInt32),
-    get_type_info_count : Proc(Document*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Document*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Document*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Document*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    save : Proc(Document*, Win32cr::Foundation::HRESULT),
-    save_as : Proc(Document*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    close : Proc(Document*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Views : Proc(Document*, Void**, Win32cr::Foundation::HRESULT),
-    get_SnapIns : Proc(Document*, Void**, Win32cr::Foundation::HRESULT),
-    get_ActiveView : Proc(Document*, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(Document*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(Document*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Location : Proc(Document*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsSaved : Proc(Document*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_Mode : Proc(Document*, Win32cr::System::Mmc::DocumentMode_*, Win32cr::Foundation::HRESULT),
-    put_Mode : Proc(Document*, Win32cr::System::Mmc::DocumentMode_, Win32cr::Foundation::HRESULT),
-    get_RootNode : Proc(Document*, Void**, Win32cr::Foundation::HRESULT),
-    get_ScopeNamespace : Proc(Document*, Void**, Win32cr::Foundation::HRESULT),
-    create_properties : Proc(Document*, Void**, Win32cr::Foundation::HRESULT),
-    get_Application : Proc(Document*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct DocumentVtable
+    getter query_interface : Proc(Document*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Document*, UInt32)
+    getter release : Proc(Document*, UInt32)
+    getter get_type_info_count : Proc(Document*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Document*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Document*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Document*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(Document*, Win32cr::Foundation::HRESULT)
+    getter save_as : Proc(Document*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter close : Proc(Document*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Views : Proc(Document*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SnapIns : Proc(Document*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ActiveView : Proc(Document*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(Document*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(Document*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Location : Proc(Document*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsSaved : Proc(Document*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Mode : Proc(Document*, Win32cr::System::Mmc::DocumentMode_*, Win32cr::Foundation::HRESULT)
+    getter put_Mode : Proc(Document*, Win32cr::System::Mmc::DocumentMode_, Win32cr::Foundation::HRESULT)
+    getter get_RootNode : Proc(Document*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ScopeNamespace : Proc(Document*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_properties : Proc(Document*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Application : Proc(Document*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @save, @save_as, @close, @get_Views, @get_SnapIns, @get_ActiveView, @get_Name, @put_Name, @get_Location, @get_IsSaved, @get_Mode, @put_Mode, @get_RootNode, @get_ScopeNamespace, @create_properties, @get_Application)
+    end
+  end
 
   @[Extern]
-  record Document, lpVtbl : DocumentVtable* do
+  struct Document
     GUID = LibC::GUID.new(0x225120d6_u32, 0x1e0f_u16, 0x40a3_u16, StaticArray[0x93_u8, 0xfe_u8, 0x10_u8, 0x79_u8, 0xe6_u8, 0xa8_u8, 0x1_u8, 0x7b_u8])
+    getter lpVtbl : DocumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Document*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1271,27 +1311,31 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record SnapInVtable,
-    query_interface : Proc(SnapIn*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(SnapIn*, UInt32),
-    release : Proc(SnapIn*, UInt32),
-    get_type_info_count : Proc(SnapIn*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(SnapIn*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(SnapIn*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(SnapIn*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(SnapIn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Vendor : Proc(SnapIn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(SnapIn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Extensions : Proc(SnapIn*, Void**, Win32cr::Foundation::HRESULT),
-    get_SnapinCLSID : Proc(SnapIn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(SnapIn*, Void**, Win32cr::Foundation::HRESULT),
-    enable_all_extensions : Proc(SnapIn*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct SnapInVtable
+    getter query_interface : Proc(SnapIn*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(SnapIn*, UInt32)
+    getter release : Proc(SnapIn*, UInt32)
+    getter get_type_info_count : Proc(SnapIn*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(SnapIn*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(SnapIn*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(SnapIn*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(SnapIn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Vendor : Proc(SnapIn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(SnapIn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Extensions : Proc(SnapIn*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SnapinCLSID : Proc(SnapIn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(SnapIn*, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_all_extensions : Proc(SnapIn*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Vendor, @get_Version, @get_Extensions, @get_SnapinCLSID, @get_Properties, @enable_all_extensions)
+    end
+  end
 
   @[Extern]
-  record SnapIn, lpVtbl : SnapInVtable* do
+  struct SnapIn
     GUID = LibC::GUID.new(0x3be910f6_u32, 0x3459_u16, 0x49c6_u16, StaticArray[0xa1_u8, 0xbb_u8, 0x41_u8, 0xe6_u8, 0xbe_u8, 0x9d_u8, 0xf3_u8, 0xea_u8])
+    getter lpVtbl : SnapInVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : SnapIn*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1338,25 +1382,29 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record SnapInsVtable,
-    query_interface : Proc(SnapIns*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(SnapIns*, UInt32),
-    release : Proc(SnapIns*, UInt32),
-    get_type_info_count : Proc(SnapIns*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(SnapIns*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(SnapIns*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(SnapIns*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(SnapIns*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(SnapIns*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(SnapIns*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(SnapIns*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(SnapIns*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct SnapInsVtable
+    getter query_interface : Proc(SnapIns*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(SnapIns*, UInt32)
+    getter release : Proc(SnapIns*, UInt32)
+    getter get_type_info_count : Proc(SnapIns*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(SnapIns*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(SnapIns*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(SnapIns*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(SnapIns*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(SnapIns*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(SnapIns*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(SnapIns*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(SnapIns*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record SnapIns, lpVtbl : SnapInsVtable* do
+  struct SnapIns
     GUID = LibC::GUID.new(0x2ef3de1d_u32, 0xb12a_u16, 0x49d1_u16, StaticArray[0x92_u8, 0xc5_u8, 0xb_u8, 0x0_u8, 0x79_u8, 0x87_u8, 0x68_u8, 0xf1_u8])
+    getter lpVtbl : SnapInsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : SnapIns*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1397,27 +1445,31 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ExtensionVtable,
-    query_interface : Proc(Extension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Extension*, UInt32),
-    release : Proc(Extension*, UInt32),
-    get_type_info_count : Proc(Extension*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Extension*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Extension*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Extension*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(Extension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Vendor : Proc(Extension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(Extension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Extensions : Proc(Extension*, Void**, Win32cr::Foundation::HRESULT),
-    get_SnapinCLSID : Proc(Extension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enable_all_extensions : Proc(Extension*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    enable : Proc(Extension*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ExtensionVtable
+    getter query_interface : Proc(Extension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Extension*, UInt32)
+    getter release : Proc(Extension*, UInt32)
+    getter get_type_info_count : Proc(Extension*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Extension*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Extension*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Extension*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(Extension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Vendor : Proc(Extension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(Extension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Extensions : Proc(Extension*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SnapinCLSID : Proc(Extension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enable_all_extensions : Proc(Extension*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(Extension*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Vendor, @get_Version, @get_Extensions, @get_SnapinCLSID, @enable_all_extensions, @enable)
+    end
+  end
 
   @[Extern]
-  record Extension, lpVtbl : ExtensionVtable* do
+  struct Extension
     GUID = LibC::GUID.new(0xad4d6ca6_u32, 0x912f_u16, 0x409b_u16, StaticArray[0xa2_u8, 0x6e_u8, 0x7f_u8, 0xd2_u8, 0x34_u8, 0xae_u8, 0xf5_u8, 0x42_u8])
+    getter lpVtbl : ExtensionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Extension*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1464,23 +1516,27 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ExtensionsVtable,
-    query_interface : Proc(Extensions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Extensions*, UInt32),
-    release : Proc(Extensions*, UInt32),
-    get_type_info_count : Proc(Extensions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Extensions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Extensions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Extensions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(Extensions*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(Extensions*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(Extensions*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ExtensionsVtable
+    getter query_interface : Proc(Extensions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Extensions*, UInt32)
+    getter release : Proc(Extensions*, UInt32)
+    getter get_type_info_count : Proc(Extensions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Extensions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Extensions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Extensions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(Extensions*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(Extensions*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(Extensions*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record Extensions, lpVtbl : ExtensionsVtable* do
+  struct Extensions
     GUID = LibC::GUID.new(0x82dbea43_u32, 0x8ca4_u16, 0x44bc_u16, StaticArray[0xa2_u8, 0xca_u8, 0xd1_u8, 0x87_u8, 0x41_u8, 0x5_u8, 0x9e_u8, 0xc8_u8])
+    getter lpVtbl : ExtensionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Extensions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1515,23 +1571,27 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ColumnsVtable,
-    query_interface : Proc(Columns*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Columns*, UInt32),
-    release : Proc(Columns*, UInt32),
-    get_type_info_count : Proc(Columns*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Columns*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Columns*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Columns*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    item : Proc(Columns*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(Columns*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(Columns*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ColumnsVtable
+    getter query_interface : Proc(Columns*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Columns*, UInt32)
+    getter release : Proc(Columns*, UInt32)
+    getter get_type_info_count : Proc(Columns*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Columns*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Columns*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Columns*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(Columns*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(Columns*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(Columns*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record Columns, lpVtbl : ColumnsVtable* do
+  struct Columns
     GUID = LibC::GUID.new(0x383d4d97_u32, 0xfc44_u16, 0x478b_u16, StaticArray[0xb1_u8, 0x39_u8, 0x63_u8, 0x23_u8, 0xdc_u8, 0x48_u8, 0x61_u8, 0x1c_u8])
+    getter lpVtbl : ColumnsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Columns*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1566,29 +1626,33 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ColumnVtable,
-    query_interface : Proc(Column*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Column*, UInt32),
-    release : Proc(Column*, UInt32),
-    get_type_info_count : Proc(Column*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Column*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Column*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Column*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    name : Proc(Column*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Width : Proc(Column*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Width : Proc(Column*, Int32, Win32cr::Foundation::HRESULT),
-    get_DisplayPosition : Proc(Column*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DisplayPosition : Proc(Column*, Int32, Win32cr::Foundation::HRESULT),
-    get_Hidden : Proc(Column*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_Hidden : Proc(Column*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_as_sort_column : Proc(Column*, Win32cr::System::Mmc::ColumnSortOrder_, Win32cr::Foundation::HRESULT),
-    is_sort_column : Proc(Column*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ColumnVtable
+    getter query_interface : Proc(Column*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Column*, UInt32)
+    getter release : Proc(Column*, UInt32)
+    getter get_type_info_count : Proc(Column*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Column*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Column*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Column*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter name : Proc(Column*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Width : Proc(Column*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Width : Proc(Column*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DisplayPosition : Proc(Column*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayPosition : Proc(Column*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Hidden : Proc(Column*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Hidden : Proc(Column*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_as_sort_column : Proc(Column*, Win32cr::System::Mmc::ColumnSortOrder_, Win32cr::Foundation::HRESULT)
+    getter is_sort_column : Proc(Column*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @name, @get_Width, @put_Width, @get_DisplayPosition, @put_DisplayPosition, @get_Hidden, @put_Hidden, @set_as_sort_column, @is_sort_column)
+    end
+  end
 
   @[Extern]
-  record Column, lpVtbl : ColumnVtable* do
+  struct Column
     GUID = LibC::GUID.new(0xfd1c5f63_u32, 0x2b16_u16, 0x4d06_u16, StaticArray[0x9a_u8, 0xb3_u8, 0xf4_u8, 0x53_u8, 0x50_u8, 0xb9_u8, 0x40_u8, 0xab_u8])
+    getter lpVtbl : ColumnVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Column*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1641,24 +1705,28 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ViewsVtable,
-    query_interface : Proc(Views*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Views*, UInt32),
-    release : Proc(Views*, UInt32),
-    get_type_info_count : Proc(Views*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Views*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Views*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Views*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    item : Proc(Views*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(Views*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(Views*, Void*, Win32cr::System::Mmc::ViewOptions_, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(Views*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ViewsVtable
+    getter query_interface : Proc(Views*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Views*, UInt32)
+    getter release : Proc(Views*, UInt32)
+    getter get_type_info_count : Proc(Views*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Views*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Views*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Views*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(Views*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(Views*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(Views*, Void*, Win32cr::System::Mmc::ViewOptions_, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(Views*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @item, @get_Count, @add, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record Views, lpVtbl : ViewsVtable* do
+  struct Views
     GUID = LibC::GUID.new(0xd6b8c29d_u32, 0xa1ff_u16, 0x4d72_u16, StaticArray[0xaa_u8, 0xb0_u8, 0xe3_u8, 0x81_u8, 0xe9_u8, 0xb9_u8, 0x33_u8, 0x8d_u8])
+    getter lpVtbl : ViewsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Views*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1696,62 +1764,66 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ViewVtable,
-    query_interface : Proc(View*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(View*, UInt32),
-    release : Proc(View*, UInt32),
-    get_type_info_count : Proc(View*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(View*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(View*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(View*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ActiveScopeNode : Proc(View*, Void**, Win32cr::Foundation::HRESULT),
-    put_ActiveScopeNode : Proc(View*, Void*, Win32cr::Foundation::HRESULT),
-    get_Selection : Proc(View*, Void**, Win32cr::Foundation::HRESULT),
-    get_ListItems : Proc(View*, Void**, Win32cr::Foundation::HRESULT),
-    snapin_scope_object : Proc(View*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    snapin_selection_object : Proc(View*, Void**, Win32cr::Foundation::HRESULT),
-    is : Proc(View*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Document : Proc(View*, Void**, Win32cr::Foundation::HRESULT),
-    select_all : Proc(View*, Win32cr::Foundation::HRESULT),
-    select__ : Proc(View*, Void*, Win32cr::Foundation::HRESULT),
-    deselect : Proc(View*, Void*, Win32cr::Foundation::HRESULT),
-    is_selected : Proc(View*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    display_scope_node_property_sheet : Proc(View*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    display_selection_property_sheet : Proc(View*, Win32cr::Foundation::HRESULT),
-    copy_scope_node : Proc(View*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    copy_selection : Proc(View*, Win32cr::Foundation::HRESULT),
-    delete_scope_node : Proc(View*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_selection : Proc(View*, Win32cr::Foundation::HRESULT),
-    rename_scope_node : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    rename_selected_item : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ScopeNodeContextMenu : Proc(View*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_SelectionContextMenu : Proc(View*, Void**, Win32cr::Foundation::HRESULT),
-    refresh_scope_node : Proc(View*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    refresh_selection : Proc(View*, Win32cr::Foundation::HRESULT),
-    execute_selection_menu_item : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    execute_scope_node_menu_item : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    execute_shell_command : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Frame : Proc(View*, Void**, Win32cr::Foundation::HRESULT),
-    close : Proc(View*, Win32cr::Foundation::HRESULT),
-    get_ScopeTreeVisible : Proc(View*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_ScopeTreeVisible : Proc(View*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    back : Proc(View*, Win32cr::Foundation::HRESULT),
-    forward : Proc(View*, Win32cr::Foundation::HRESULT),
-    put_StatusBarText : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Memento : Proc(View*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    view_memento : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Columns : Proc(View*, Void**, Win32cr::Foundation::HRESULT),
-    get_CellContents : Proc(View*, Void*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    export_list : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::System::Mmc::ExportListOptions_, Win32cr::Foundation::HRESULT),
-    get_ListViewMode : Proc(View*, Win32cr::System::Mmc::ListViewMode_*, Win32cr::Foundation::HRESULT),
-    put_ListViewMode : Proc(View*, Win32cr::System::Mmc::ListViewMode_, Win32cr::Foundation::HRESULT),
-    get_ControlObject : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ViewVtable
+    getter query_interface : Proc(View*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(View*, UInt32)
+    getter release : Proc(View*, UInt32)
+    getter get_type_info_count : Proc(View*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(View*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(View*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(View*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ActiveScopeNode : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_ActiveScopeNode : Proc(View*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Selection : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ListItems : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
+    getter snapin_scope_object : Proc(View*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter snapin_selection_object : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
+    getter is : Proc(View*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Document : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
+    getter select_all : Proc(View*, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(View*, Void*, Win32cr::Foundation::HRESULT)
+    getter deselect : Proc(View*, Void*, Win32cr::Foundation::HRESULT)
+    getter is_selected : Proc(View*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter display_scope_node_property_sheet : Proc(View*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter display_selection_property_sheet : Proc(View*, Win32cr::Foundation::HRESULT)
+    getter copy_scope_node : Proc(View*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter copy_selection : Proc(View*, Win32cr::Foundation::HRESULT)
+    getter delete_scope_node : Proc(View*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_selection : Proc(View*, Win32cr::Foundation::HRESULT)
+    getter rename_scope_node : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter rename_selected_item : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ScopeNodeContextMenu : Proc(View*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SelectionContextMenu : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh_scope_node : Proc(View*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter refresh_selection : Proc(View*, Win32cr::Foundation::HRESULT)
+    getter execute_selection_menu_item : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter execute_scope_node_menu_item : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter execute_shell_command : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Frame : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
+    getter close : Proc(View*, Win32cr::Foundation::HRESULT)
+    getter get_ScopeTreeVisible : Proc(View*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ScopeTreeVisible : Proc(View*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter back : Proc(View*, Win32cr::Foundation::HRESULT)
+    getter forward : Proc(View*, Win32cr::Foundation::HRESULT)
+    getter put_StatusBarText : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Memento : Proc(View*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter view_memento : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Columns : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CellContents : Proc(View*, Void*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter export_list : Proc(View*, Win32cr::Foundation::BSTR, Win32cr::System::Mmc::ExportListOptions_, Win32cr::Foundation::HRESULT)
+    getter get_ListViewMode : Proc(View*, Win32cr::System::Mmc::ListViewMode_*, Win32cr::Foundation::HRESULT)
+    getter put_ListViewMode : Proc(View*, Win32cr::System::Mmc::ListViewMode_, Win32cr::Foundation::HRESULT)
+    getter get_ControlObject : Proc(View*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ActiveScopeNode, @put_ActiveScopeNode, @get_Selection, @get_ListItems, @snapin_scope_object, @snapin_selection_object, @is, @get_Document, @select_all, @select__, @deselect, @is_selected, @display_scope_node_property_sheet, @display_selection_property_sheet, @copy_scope_node, @copy_selection, @delete_scope_node, @delete_selection, @rename_scope_node, @rename_selected_item, @get_ScopeNodeContextMenu, @get_SelectionContextMenu, @refresh_scope_node, @refresh_selection, @execute_selection_menu_item, @execute_scope_node_menu_item, @execute_shell_command, @get_Frame, @close, @get_ScopeTreeVisible, @put_ScopeTreeVisible, @back, @forward, @put_StatusBarText, @get_Memento, @view_memento, @get_Columns, @get_CellContents, @export_list, @get_ListViewMode, @put_ListViewMode, @get_ControlObject)
+    end
+  end
 
   @[Extern]
-  record View, lpVtbl : ViewVtable* do
+  struct View
     GUID = LibC::GUID.new(0x6efc2da2_u32, 0xb38c_u16, 0x457e_u16, StaticArray[0x9a_u8, 0xbb_u8, 0xed_u8, 0x2d_u8, 0x18_u8, 0x9b_u8, 0x8c_u8, 0x38_u8])
+    getter lpVtbl : ViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : View*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1903,23 +1975,27 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record NodesVtable,
-    query_interface : Proc(Nodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Nodes*, UInt32),
-    release : Proc(Nodes*, UInt32),
-    get_type_info_count : Proc(Nodes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Nodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Nodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Nodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(Nodes*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(Nodes*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(Nodes*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct NodesVtable
+    getter query_interface : Proc(Nodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Nodes*, UInt32)
+    getter release : Proc(Nodes*, UInt32)
+    getter get_type_info_count : Proc(Nodes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Nodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Nodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Nodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(Nodes*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(Nodes*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(Nodes*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record Nodes, lpVtbl : NodesVtable* do
+  struct Nodes
     GUID = LibC::GUID.new(0x313b01df_u32, 0xb22f_u16, 0x4d42_u16, StaticArray[0xb1_u8, 0xb8_u8, 0x48_u8, 0x3c_u8, 0xdc_u8, 0xf5_u8, 0x1d_u8, 0x35_u8])
+    getter lpVtbl : NodesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Nodes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1954,23 +2030,27 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ContextMenuVtable,
-    query_interface : Proc(ContextMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ContextMenu*, UInt32),
-    release : Proc(ContextMenu*, UInt32),
-    get_type_info_count : Proc(ContextMenu*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ContextMenu*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ContextMenu*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ContextMenu*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ContextMenu*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ContextMenu*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ContextMenu*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ContextMenuVtable
+    getter query_interface : Proc(ContextMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ContextMenu*, UInt32)
+    getter release : Proc(ContextMenu*, UInt32)
+    getter get_type_info_count : Proc(ContextMenu*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ContextMenu*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ContextMenu*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ContextMenu*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ContextMenu*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ContextMenu*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ContextMenu*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record ContextMenu, lpVtbl : ContextMenuVtable* do
+  struct ContextMenu
     GUID = LibC::GUID.new(0xdab39ce0_u32, 0x25e6_u16, 0x4e07_u16, StaticArray[0x83_u8, 0x62_u8, 0xba_u8, 0x9c_u8, 0x95_u8, 0x70_u8, 0x65_u8, 0x45_u8])
+    getter lpVtbl : ContextMenuVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ContextMenu*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2005,26 +2085,30 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record MenuItemVtable,
-    query_interface : Proc(MenuItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(MenuItem*, UInt32),
-    release : Proc(MenuItem*, UInt32),
-    get_type_info_count : Proc(MenuItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(MenuItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(MenuItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(MenuItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(MenuItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LanguageIndependentName : Proc(MenuItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(MenuItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LanguageIndependentPath : Proc(MenuItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    execute : Proc(MenuItem*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(MenuItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct MenuItemVtable
+    getter query_interface : Proc(MenuItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(MenuItem*, UInt32)
+    getter release : Proc(MenuItem*, UInt32)
+    getter get_type_info_count : Proc(MenuItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(MenuItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(MenuItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(MenuItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(MenuItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LanguageIndependentName : Proc(MenuItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(MenuItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LanguageIndependentPath : Proc(MenuItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter execute : Proc(MenuItem*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(MenuItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DisplayName, @get_LanguageIndependentName, @get_Path, @get_LanguageIndependentPath, @execute, @get_Enabled)
+    end
+  end
 
   @[Extern]
-  record MenuItem, lpVtbl : MenuItemVtable* do
+  struct MenuItem
     GUID = LibC::GUID.new(0x178fad1_u32, 0xb361_u16, 0x4b27_u16, StaticArray[0x96_u8, 0xad_u8, 0x67_u8, 0xc5_u8, 0x7e_u8, 0xbf_u8, 0x2e_u8, 0x1d_u8])
+    getter lpVtbl : MenuItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : MenuItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2068,24 +2152,28 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record PropertiesVtable,
-    query_interface : Proc(Properties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Properties*, UInt32),
-    release : Proc(Properties*, UInt32),
-    get_type_info_count : Proc(Properties*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Properties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Properties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Properties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(Properties*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(Properties*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(Properties*, Int32*, Win32cr::Foundation::HRESULT),
-    remove : Proc(Properties*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct PropertiesVtable
+    getter query_interface : Proc(Properties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Properties*, UInt32)
+    getter release : Proc(Properties*, UInt32)
+    getter get_type_info_count : Proc(Properties*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Properties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Properties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Properties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(Properties*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(Properties*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(Properties*, Int32*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(Properties*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count, @remove)
+    end
+  end
 
   @[Extern]
-  record Properties, lpVtbl : PropertiesVtable* do
+  struct Properties
     GUID = LibC::GUID.new(0x2886abc2_u32, 0xa425_u16, 0x42b2_u16, StaticArray[0x91_u8, 0xc6_u8, 0xe2_u8, 0x5c_u8, 0xe_u8, 0x4_u8, 0x58_u8, 0x1c_u8])
+    getter lpVtbl : PropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Properties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2123,23 +2211,27 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record PropertyVtable,
-    query_interface : Proc(Property*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Property*, UInt32),
-    release : Proc(Property*, UInt32),
-    get_type_info_count : Proc(Property*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Property*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Property*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Property*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(Property*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(Property*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(Property*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct PropertyVtable
+    getter query_interface : Proc(Property*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Property*, UInt32)
+    getter release : Proc(Property*, UInt32)
+    getter get_type_info_count : Proc(Property*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Property*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Property*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Property*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(Property*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(Property*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(Property*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Value, @put_Value, @get_Name)
+    end
+  end
 
   @[Extern]
-  record Property, lpVtbl : PropertyVtable* do
+  struct Property
     GUID = LibC::GUID.new(0x4600c3a5_u32, 0xe301_u16, 0x41d8_u16, StaticArray[0xb6_u8, 0xd0_u8, 0xef_u8, 0x2e_u8, 0x42_u8, 0x12_u8, 0xe0_u8, 0xca_u8])
+    getter lpVtbl : PropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Property*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2174,23 +2266,27 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IComponentDataVtable,
-    query_interface : Proc(IComponentData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IComponentData*, UInt32),
-    release : Proc(IComponentData*, UInt32),
-    initialize__ : Proc(IComponentData*, Void*, Win32cr::Foundation::HRESULT),
-    create_component : Proc(IComponentData*, Void**, Win32cr::Foundation::HRESULT),
-    notify : Proc(IComponentData*, Void*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IComponentData*, Win32cr::Foundation::HRESULT),
-    query_data_object : Proc(IComponentData*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT),
-    get_display_info : Proc(IComponentData*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT),
-    compare_objects : Proc(IComponentData*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IComponentDataVtable
+    getter query_interface : Proc(IComponentData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IComponentData*, UInt32)
+    getter release : Proc(IComponentData*, UInt32)
+    getter initialize__ : Proc(IComponentData*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_component : Proc(IComponentData*, Void**, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(IComponentData*, Void*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IComponentData*, Win32cr::Foundation::HRESULT)
+    getter query_data_object : Proc(IComponentData*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT)
+    getter get_display_info : Proc(IComponentData*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter compare_objects : Proc(IComponentData*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @create_component, @notify, @destroy, @query_data_object, @get_display_info, @compare_objects)
+    end
+  end
 
   @[Extern]
-  record IComponentData, lpVtbl : IComponentDataVtable* do
+  struct IComponentData
     GUID = LibC::GUID.new(0x955ab28a_u32, 0x5218_u16, 0x11d0_u16, StaticArray[0xa9_u8, 0x85_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x65_u8])
+    getter lpVtbl : IComponentDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IComponentData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2225,23 +2321,27 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IComponentVtable,
-    query_interface : Proc(IComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IComponent*, UInt32),
-    release : Proc(IComponent*, UInt32),
-    initialize__ : Proc(IComponent*, Void*, Win32cr::Foundation::HRESULT),
-    notify : Proc(IComponent*, Void*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IComponent*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    query_data_object : Proc(IComponent*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT),
-    get_result_view_type : Proc(IComponent*, LibC::IntPtrT, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::Foundation::HRESULT),
-    get_display_info : Proc(IComponent*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    compare_objects : Proc(IComponent*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IComponentVtable
+    getter query_interface : Proc(IComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IComponent*, UInt32)
+    getter release : Proc(IComponent*, UInt32)
+    getter initialize__ : Proc(IComponent*, Void*, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(IComponent*, Void*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IComponent*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter query_data_object : Proc(IComponent*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT)
+    getter get_result_view_type : Proc(IComponent*, LibC::IntPtrT, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_display_info : Proc(IComponent*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter compare_objects : Proc(IComponent*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @notify, @destroy, @query_data_object, @get_result_view_type, @get_display_info, @compare_objects)
+    end
+  end
 
   @[Extern]
-  record IComponent, lpVtbl : IComponentVtable* do
+  struct IComponent
     GUID = LibC::GUID.new(0x43136eb2_u32, 0xd36c_u16, 0x11cf_u16, StaticArray[0xad_u8, 0xbc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa8_u8, 0x0_u8, 0x33_u8])
+    getter lpVtbl : IComponentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IComponent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2276,17 +2376,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IResultDataCompareVtable,
-    query_interface : Proc(IResultDataCompare*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResultDataCompare*, UInt32),
-    release : Proc(IResultDataCompare*, UInt32),
-    compare : Proc(IResultDataCompare*, Win32cr::Foundation::LPARAM, LibC::IntPtrT, LibC::IntPtrT, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IResultDataCompareVtable
+    getter query_interface : Proc(IResultDataCompare*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResultDataCompare*, UInt32)
+    getter release : Proc(IResultDataCompare*, UInt32)
+    getter compare : Proc(IResultDataCompare*, Win32cr::Foundation::LPARAM, LibC::IntPtrT, LibC::IntPtrT, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compare)
+    end
+  end
 
   @[Extern]
-  record IResultDataCompare, lpVtbl : IResultDataCompareVtable* do
+  struct IResultDataCompare
     GUID = LibC::GUID.new(0xe8315a52_u32, 0x7a1a_u16, 0x11d0_u16, StaticArray[0xa2_u8, 0xd2_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x9_u8, 0xdd_u8])
+    getter lpVtbl : IResultDataCompareVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResultDataCompare*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2303,19 +2407,23 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IResultOwnerDataVtable,
-    query_interface : Proc(IResultOwnerData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResultOwnerData*, UInt32),
-    release : Proc(IResultOwnerData*, UInt32),
-    find_item : Proc(IResultOwnerData*, Win32cr::System::Mmc::RESULTFINDINFO*, Int32*, Win32cr::Foundation::HRESULT),
-    cache_hint : Proc(IResultOwnerData*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    sort_items : Proc(IResultOwnerData*, Int32, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
-
+  struct IResultOwnerDataVtable
+    getter query_interface : Proc(IResultOwnerData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResultOwnerData*, UInt32)
+    getter release : Proc(IResultOwnerData*, UInt32)
+    getter find_item : Proc(IResultOwnerData*, Win32cr::System::Mmc::RESULTFINDINFO*, Int32*, Win32cr::Foundation::HRESULT)
+    getter cache_hint : Proc(IResultOwnerData*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter sort_items : Proc(IResultOwnerData*, Int32, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_item, @cache_hint, @sort_items)
+    end
+  end
 
   @[Extern]
-  record IResultOwnerData, lpVtbl : IResultOwnerDataVtable* do
+  struct IResultOwnerData
     GUID = LibC::GUID.new(0x9cb396d8_u32, 0xea83_u16, 0x11d0_u16, StaticArray[0xae_u8, 0xf1_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xdd_u8, 0x2c_u8])
+    getter lpVtbl : IResultOwnerDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResultOwnerData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2338,27 +2446,31 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IConsoleVtable,
-    query_interface : Proc(IConsole*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConsole*, UInt32),
-    release : Proc(IConsole*, UInt32),
-    set_header : Proc(IConsole*, Void*, Win32cr::Foundation::HRESULT),
-    set_toolbar : Proc(IConsole*, Void*, Win32cr::Foundation::HRESULT),
-    query_result_view : Proc(IConsole*, Void**, Win32cr::Foundation::HRESULT),
-    query_scope_image_list : Proc(IConsole*, Void**, Win32cr::Foundation::HRESULT),
-    query_result_image_list : Proc(IConsole*, Void**, Win32cr::Foundation::HRESULT),
-    update_all_views : Proc(IConsole*, Void*, Win32cr::Foundation::LPARAM, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    message_box : Proc(IConsole*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    query_console_verb : Proc(IConsole*, Void**, Win32cr::Foundation::HRESULT),
-    select_scope_item : Proc(IConsole*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_main_window : Proc(IConsole*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    new_window : Proc(IConsole*, LibC::IntPtrT, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IConsoleVtable
+    getter query_interface : Proc(IConsole*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConsole*, UInt32)
+    getter release : Proc(IConsole*, UInt32)
+    getter set_header : Proc(IConsole*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_toolbar : Proc(IConsole*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_result_view : Proc(IConsole*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_scope_image_list : Proc(IConsole*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_result_image_list : Proc(IConsole*, Void**, Win32cr::Foundation::HRESULT)
+    getter update_all_views : Proc(IConsole*, Void*, Win32cr::Foundation::LPARAM, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter message_box : Proc(IConsole*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter query_console_verb : Proc(IConsole*, Void**, Win32cr::Foundation::HRESULT)
+    getter select_scope_item : Proc(IConsole*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_main_window : Proc(IConsole*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter new_window : Proc(IConsole*, LibC::IntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_header, @set_toolbar, @query_result_view, @query_scope_image_list, @query_result_image_list, @update_all_views, @message_box, @query_console_verb, @select_scope_item, @get_main_window, @new_window)
+    end
+  end
 
   @[Extern]
-  record IConsole, lpVtbl : IConsoleVtable* do
+  struct IConsole
     GUID = LibC::GUID.new(0x43136eb1_u32, 0xd36c_u16, 0x11cf_u16, StaticArray[0xad_u8, 0xbc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa8_u8, 0x0_u8, 0x33_u8])
+    getter lpVtbl : IConsoleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConsole*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2405,22 +2517,26 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IHeaderCtrlVtable,
-    query_interface : Proc(IHeaderCtrl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHeaderCtrl*, UInt32),
-    release : Proc(IHeaderCtrl*, UInt32),
-    insert_column : Proc(IHeaderCtrl*, Int32, Win32cr::Foundation::PWSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    delete_column : Proc(IHeaderCtrl*, Int32, Win32cr::Foundation::HRESULT),
-    set_column_text : Proc(IHeaderCtrl*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_column_text : Proc(IHeaderCtrl*, Int32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_column_width : Proc(IHeaderCtrl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_column_width : Proc(IHeaderCtrl*, Int32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IHeaderCtrlVtable
+    getter query_interface : Proc(IHeaderCtrl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHeaderCtrl*, UInt32)
+    getter release : Proc(IHeaderCtrl*, UInt32)
+    getter insert_column : Proc(IHeaderCtrl*, Int32, Win32cr::Foundation::PWSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_column : Proc(IHeaderCtrl*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_column_text : Proc(IHeaderCtrl*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_column_text : Proc(IHeaderCtrl*, Int32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_column_width : Proc(IHeaderCtrl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_column_width : Proc(IHeaderCtrl*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert_column, @delete_column, @set_column_text, @get_column_text, @set_column_width, @get_column_width)
+    end
+  end
 
   @[Extern]
-  record IHeaderCtrl, lpVtbl : IHeaderCtrlVtable* do
+  struct IHeaderCtrl
     GUID = LibC::GUID.new(0x43136eb3_u32, 0xd36c_u16, 0x11cf_u16, StaticArray[0xad_u8, 0xbc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa8_u8, 0x0_u8, 0x33_u8])
+    getter lpVtbl : IHeaderCtrlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHeaderCtrl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2452,17 +2568,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IContextMenuCallbackVtable,
-    query_interface : Proc(IContextMenuCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContextMenuCallback*, UInt32),
-    release : Proc(IContextMenuCallback*, UInt32),
-    add_item : Proc(IContextMenuCallback*, Win32cr::System::Mmc::CONTEXTMENUITEM*, Win32cr::Foundation::HRESULT)
-
+  struct IContextMenuCallbackVtable
+    getter query_interface : Proc(IContextMenuCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContextMenuCallback*, UInt32)
+    getter release : Proc(IContextMenuCallback*, UInt32)
+    getter add_item : Proc(IContextMenuCallback*, Win32cr::System::Mmc::CONTEXTMENUITEM*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_item)
+    end
+  end
 
   @[Extern]
-  record IContextMenuCallback, lpVtbl : IContextMenuCallbackVtable* do
+  struct IContextMenuCallback
     GUID = LibC::GUID.new(0x43136eb7_u32, 0xd36c_u16, 0x11cf_u16, StaticArray[0xad_u8, 0xbc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa8_u8, 0x0_u8, 0x33_u8])
+    getter lpVtbl : IContextMenuCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContextMenuCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2479,21 +2599,25 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IContextMenuProviderVtable,
-    query_interface : Proc(IContextMenuProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContextMenuProvider*, UInt32),
-    release : Proc(IContextMenuProvider*, UInt32),
-    add_item : Proc(IContextMenuProvider*, Win32cr::System::Mmc::CONTEXTMENUITEM*, Win32cr::Foundation::HRESULT),
-    empty_menu_list : Proc(IContextMenuProvider*, Win32cr::Foundation::HRESULT),
-    add_primary_extension_items : Proc(IContextMenuProvider*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_third_party_extension_items : Proc(IContextMenuProvider*, Void*, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IContextMenuProvider*, Win32cr::Foundation::HWND, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IContextMenuProviderVtable
+    getter query_interface : Proc(IContextMenuProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContextMenuProvider*, UInt32)
+    getter release : Proc(IContextMenuProvider*, UInt32)
+    getter add_item : Proc(IContextMenuProvider*, Win32cr::System::Mmc::CONTEXTMENUITEM*, Win32cr::Foundation::HRESULT)
+    getter empty_menu_list : Proc(IContextMenuProvider*, Win32cr::Foundation::HRESULT)
+    getter add_primary_extension_items : Proc(IContextMenuProvider*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_third_party_extension_items : Proc(IContextMenuProvider*, Void*, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IContextMenuProvider*, Win32cr::Foundation::HWND, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_item, @empty_menu_list, @add_primary_extension_items, @add_third_party_extension_items, @show_context_menu)
+    end
+  end
 
   @[Extern]
-  record IContextMenuProvider, lpVtbl : IContextMenuProviderVtable* do
+  struct IContextMenuProvider
     GUID = LibC::GUID.new(0x43136eb6_u32, 0xd36c_u16, 0x11cf_u16, StaticArray[0xad_u8, 0xbc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa8_u8, 0x0_u8, 0x33_u8])
+    getter lpVtbl : IContextMenuProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContextMenuProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2522,18 +2646,22 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IExtendContextMenuVtable,
-    query_interface : Proc(IExtendContextMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExtendContextMenu*, UInt32),
-    release : Proc(IExtendContextMenu*, UInt32),
-    add_menu_items : Proc(IExtendContextMenu*, Void*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    command : Proc(IExtendContextMenu*, Int32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IExtendContextMenuVtable
+    getter query_interface : Proc(IExtendContextMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExtendContextMenu*, UInt32)
+    getter release : Proc(IExtendContextMenu*, UInt32)
+    getter add_menu_items : Proc(IExtendContextMenu*, Void*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter command : Proc(IExtendContextMenu*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_menu_items, @command)
+    end
+  end
 
   @[Extern]
-  record IExtendContextMenu, lpVtbl : IExtendContextMenuVtable* do
+  struct IExtendContextMenu
     GUID = LibC::GUID.new(0x4f3b7a4f_u32, 0xcfac_u16, 0x11cf_u16, StaticArray[0xb8_u8, 0xe3_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0xb0_u8])
+    getter lpVtbl : IExtendContextMenuVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExtendContextMenu*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2553,18 +2681,22 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IImageListVtable,
-    query_interface : Proc(IImageList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImageList*, UInt32),
-    release : Proc(IImageList*, UInt32),
-    image_list_set_icon : Proc(IImageList*, LibC::IntPtrT*, Int32, Win32cr::Foundation::HRESULT),
-    image_list_set_strip : Proc(IImageList*, LibC::IntPtrT*, LibC::IntPtrT*, Int32, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
-
+  struct IImageListVtable
+    getter query_interface : Proc(IImageList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImageList*, UInt32)
+    getter release : Proc(IImageList*, UInt32)
+    getter image_list_set_icon : Proc(IImageList*, LibC::IntPtrT*, Int32, Win32cr::Foundation::HRESULT)
+    getter image_list_set_strip : Proc(IImageList*, LibC::IntPtrT*, LibC::IntPtrT*, Int32, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @image_list_set_icon, @image_list_set_strip)
+    end
+  end
 
   @[Extern]
-  record IImageList, lpVtbl : IImageListVtable* do
+  struct IImageList
     GUID = LibC::GUID.new(0x43136eb8_u32, 0xd36c_u16, 0x11cf_u16, StaticArray[0xad_u8, 0xbc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa8_u8, 0x0_u8, 0x33_u8])
+    getter lpVtbl : IImageListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImageList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2584,31 +2716,35 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IResultDataVtable,
-    query_interface : Proc(IResultData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResultData*, UInt32),
-    release : Proc(IResultData*, UInt32),
-    insert_item : Proc(IResultData*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(IResultData*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT),
-    find_item_by_l_param : Proc(IResultData*, Win32cr::Foundation::LPARAM, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    delete_all_rslt_items : Proc(IResultData*, Win32cr::Foundation::HRESULT),
-    set_item : Proc(IResultData*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IResultData*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    get_next_item : Proc(IResultData*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    modify_item_state : Proc(IResultData*, Int32, LibC::IntPtrT, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    modify_view_style : Proc(IResultData*, Win32cr::System::Mmc::MMC_RESULT_VIEW_STYLE, Win32cr::System::Mmc::MMC_RESULT_VIEW_STYLE, Win32cr::Foundation::HRESULT),
-    set_view_mode : Proc(IResultData*, Int32, Win32cr::Foundation::HRESULT),
-    get_view_mode : Proc(IResultData*, Int32*, Win32cr::Foundation::HRESULT),
-    update_item : Proc(IResultData*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    sort : Proc(IResultData*, Int32, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_desc_bar_text : Proc(IResultData*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_item_count : Proc(IResultData*, Int32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IResultDataVtable
+    getter query_interface : Proc(IResultData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResultData*, UInt32)
+    getter release : Proc(IResultData*, UInt32)
+    getter insert_item : Proc(IResultData*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(IResultData*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT)
+    getter find_item_by_l_param : Proc(IResultData*, Win32cr::Foundation::LPARAM, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter delete_all_rslt_items : Proc(IResultData*, Win32cr::Foundation::HRESULT)
+    getter set_item : Proc(IResultData*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IResultData*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter get_next_item : Proc(IResultData*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter modify_item_state : Proc(IResultData*, Int32, LibC::IntPtrT, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter modify_view_style : Proc(IResultData*, Win32cr::System::Mmc::MMC_RESULT_VIEW_STYLE, Win32cr::System::Mmc::MMC_RESULT_VIEW_STYLE, Win32cr::Foundation::HRESULT)
+    getter set_view_mode : Proc(IResultData*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_view_mode : Proc(IResultData*, Int32*, Win32cr::Foundation::HRESULT)
+    getter update_item : Proc(IResultData*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter sort : Proc(IResultData*, Int32, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_desc_bar_text : Proc(IResultData*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_item_count : Proc(IResultData*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert_item, @delete_item, @find_item_by_l_param, @delete_all_rslt_items, @set_item, @get_item, @get_next_item, @modify_item_state, @modify_view_style, @set_view_mode, @get_view_mode, @update_item, @sort, @set_desc_bar_text, @set_item_count)
+    end
+  end
 
   @[Extern]
-  record IResultData, lpVtbl : IResultDataVtable* do
+  struct IResultData
     GUID = LibC::GUID.new(0x31da5fa0_u32, 0xe0eb_u16, 0x11cf_u16, StaticArray[0x9f_u8, 0x21_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xa9_u8, 0xf6_u8])
+    getter lpVtbl : IResultDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResultData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2667,23 +2803,27 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IConsoleNameSpaceVtable,
-    query_interface : Proc(IConsoleNameSpace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConsoleNameSpace*, UInt32),
-    release : Proc(IConsoleNameSpace*, UInt32),
-    insert_item : Proc(IConsoleNameSpace*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(IConsoleNameSpace*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT),
-    set_item : Proc(IConsoleNameSpace*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IConsoleNameSpace*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT),
-    get_child_item : Proc(IConsoleNameSpace*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_next_item : Proc(IConsoleNameSpace*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_parent_item : Proc(IConsoleNameSpace*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct IConsoleNameSpaceVtable
+    getter query_interface : Proc(IConsoleNameSpace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConsoleNameSpace*, UInt32)
+    getter release : Proc(IConsoleNameSpace*, UInt32)
+    getter insert_item : Proc(IConsoleNameSpace*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(IConsoleNameSpace*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT)
+    getter set_item : Proc(IConsoleNameSpace*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IConsoleNameSpace*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter get_child_item : Proc(IConsoleNameSpace*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_next_item : Proc(IConsoleNameSpace*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_parent_item : Proc(IConsoleNameSpace*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert_item, @delete_item, @set_item, @get_item, @get_child_item, @get_next_item, @get_parent_item)
+    end
+  end
 
   @[Extern]
-  record IConsoleNameSpace, lpVtbl : IConsoleNameSpaceVtable* do
+  struct IConsoleNameSpace
     GUID = LibC::GUID.new(0xbedeb620_u32, 0xf24d_u16, 0x11cf_u16, StaticArray[0x8a_u8, 0xfc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xa9_u8, 0xf6_u8])
+    getter lpVtbl : IConsoleNameSpaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConsoleNameSpace*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2718,25 +2858,29 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IConsoleNameSpace2Vtable,
-    query_interface : Proc(IConsoleNameSpace2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConsoleNameSpace2*, UInt32),
-    release : Proc(IConsoleNameSpace2*, UInt32),
-    insert_item : Proc(IConsoleNameSpace2*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(IConsoleNameSpace2*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT),
-    set_item : Proc(IConsoleNameSpace2*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IConsoleNameSpace2*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT),
-    get_child_item : Proc(IConsoleNameSpace2*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_next_item : Proc(IConsoleNameSpace2*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_parent_item : Proc(IConsoleNameSpace2*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    expand : Proc(IConsoleNameSpace2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    add_extension : Proc(IConsoleNameSpace2*, LibC::IntPtrT, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IConsoleNameSpace2Vtable
+    getter query_interface : Proc(IConsoleNameSpace2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConsoleNameSpace2*, UInt32)
+    getter release : Proc(IConsoleNameSpace2*, UInt32)
+    getter insert_item : Proc(IConsoleNameSpace2*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(IConsoleNameSpace2*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT)
+    getter set_item : Proc(IConsoleNameSpace2*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IConsoleNameSpace2*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter get_child_item : Proc(IConsoleNameSpace2*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_next_item : Proc(IConsoleNameSpace2*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_parent_item : Proc(IConsoleNameSpace2*, LibC::IntPtrT, LibC::IntPtrT*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter expand : Proc(IConsoleNameSpace2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter add_extension : Proc(IConsoleNameSpace2*, LibC::IntPtrT, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert_item, @delete_item, @set_item, @get_item, @get_child_item, @get_next_item, @get_parent_item, @expand, @add_extension)
+    end
+  end
 
   @[Extern]
-  record IConsoleNameSpace2, lpVtbl : IConsoleNameSpace2Vtable* do
+  struct IConsoleNameSpace2
     GUID = LibC::GUID.new(0x255f18cc_u32, 0x65db_u16, 0x11d1_u16, StaticArray[0xa7_u8, 0xdc_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x65_u8])
+    getter lpVtbl : IConsoleNameSpace2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConsoleNameSpace2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2777,18 +2921,22 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IPropertySheetCallbackVtable,
-    query_interface : Proc(IPropertySheetCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertySheetCallback*, UInt32),
-    release : Proc(IPropertySheetCallback*, UInt32),
-    add_page : Proc(IPropertySheetCallback*, Win32cr::UI::Controls::HPROPSHEETPAGE, Win32cr::Foundation::HRESULT),
-    remove_page : Proc(IPropertySheetCallback*, Win32cr::UI::Controls::HPROPSHEETPAGE, Win32cr::Foundation::HRESULT)
-
+  struct IPropertySheetCallbackVtable
+    getter query_interface : Proc(IPropertySheetCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertySheetCallback*, UInt32)
+    getter release : Proc(IPropertySheetCallback*, UInt32)
+    getter add_page : Proc(IPropertySheetCallback*, Win32cr::UI::Controls::HPROPSHEETPAGE, Win32cr::Foundation::HRESULT)
+    getter remove_page : Proc(IPropertySheetCallback*, Win32cr::UI::Controls::HPROPSHEETPAGE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_page, @remove_page)
+    end
+  end
 
   @[Extern]
-  record IPropertySheetCallback, lpVtbl : IPropertySheetCallbackVtable* do
+  struct IPropertySheetCallback
     GUID = LibC::GUID.new(0x85de64dd_u32, 0xef21_u16, 0x11cf_u16, StaticArray[0xa2_u8, 0x85_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xdb_u8, 0xe6_u8])
+    getter lpVtbl : IPropertySheetCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertySheetCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2808,21 +2956,25 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IPropertySheetProviderVtable,
-    query_interface : Proc(IPropertySheetProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertySheetProvider*, UInt32),
-    release : Proc(IPropertySheetProvider*, UInt32),
-    create_property_sheet : Proc(IPropertySheetProvider*, Win32cr::Foundation::PWSTR, UInt8, LibC::IntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    find_property_sheet : Proc(IPropertySheetProvider*, LibC::IntPtrT, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_primary_pages : Proc(IPropertySheetProvider*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    add_extension_pages : Proc(IPropertySheetProvider*, Win32cr::Foundation::HRESULT),
-    show : Proc(IPropertySheetProvider*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IPropertySheetProviderVtable
+    getter query_interface : Proc(IPropertySheetProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertySheetProvider*, UInt32)
+    getter release : Proc(IPropertySheetProvider*, UInt32)
+    getter create_property_sheet : Proc(IPropertySheetProvider*, Win32cr::Foundation::PWSTR, UInt8, LibC::IntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter find_property_sheet : Proc(IPropertySheetProvider*, LibC::IntPtrT, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_primary_pages : Proc(IPropertySheetProvider*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter add_extension_pages : Proc(IPropertySheetProvider*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(IPropertySheetProvider*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_property_sheet, @find_property_sheet, @add_primary_pages, @add_extension_pages, @show)
+    end
+  end
 
   @[Extern]
-  record IPropertySheetProvider, lpVtbl : IPropertySheetProviderVtable* do
+  struct IPropertySheetProvider
     GUID = LibC::GUID.new(0x85de64de_u32, 0xef21_u16, 0x11cf_u16, StaticArray[0xa2_u8, 0x85_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xdb_u8, 0xe6_u8])
+    getter lpVtbl : IPropertySheetProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertySheetProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2851,18 +3003,22 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IExtendPropertySheetVtable,
-    query_interface : Proc(IExtendPropertySheet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExtendPropertySheet*, UInt32),
-    release : Proc(IExtendPropertySheet*, UInt32),
-    create_property_pages : Proc(IExtendPropertySheet*, Void*, LibC::IntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    query_pages_for : Proc(IExtendPropertySheet*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IExtendPropertySheetVtable
+    getter query_interface : Proc(IExtendPropertySheet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExtendPropertySheet*, UInt32)
+    getter release : Proc(IExtendPropertySheet*, UInt32)
+    getter create_property_pages : Proc(IExtendPropertySheet*, Void*, LibC::IntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter query_pages_for : Proc(IExtendPropertySheet*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_property_pages, @query_pages_for)
+    end
+  end
 
   @[Extern]
-  record IExtendPropertySheet, lpVtbl : IExtendPropertySheetVtable* do
+  struct IExtendPropertySheet
     GUID = LibC::GUID.new(0x85de64dc_u32, 0xef21_u16, 0x11cf_u16, StaticArray[0xa2_u8, 0x85_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xdb_u8, 0xe6_u8])
+    getter lpVtbl : IExtendPropertySheetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExtendPropertySheet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2882,19 +3038,23 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IControlbarVtable,
-    query_interface : Proc(IControlbar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IControlbar*, UInt32),
-    release : Proc(IControlbar*, UInt32),
-    create : Proc(IControlbar*, Win32cr::System::Mmc::MMC_CONTROL_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    attach : Proc(IControlbar*, Win32cr::System::Mmc::MMC_CONTROL_TYPE, Void*, Win32cr::Foundation::HRESULT),
-    detach : Proc(IControlbar*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IControlbarVtable
+    getter query_interface : Proc(IControlbar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IControlbar*, UInt32)
+    getter release : Proc(IControlbar*, UInt32)
+    getter create : Proc(IControlbar*, Win32cr::System::Mmc::MMC_CONTROL_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter attach : Proc(IControlbar*, Win32cr::System::Mmc::MMC_CONTROL_TYPE, Void*, Win32cr::Foundation::HRESULT)
+    getter detach : Proc(IControlbar*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @attach, @detach)
+    end
+  end
 
   @[Extern]
-  record IControlbar, lpVtbl : IControlbarVtable* do
+  struct IControlbar
     GUID = LibC::GUID.new(0x69fb811e_u32, 0x6c1c_u16, 0x11d0_u16, StaticArray[0xa2_u8, 0xcb_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x9_u8, 0xdd_u8])
+    getter lpVtbl : IControlbarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IControlbar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2917,18 +3077,22 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IExtendControlbarVtable,
-    query_interface : Proc(IExtendControlbar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExtendControlbar*, UInt32),
-    release : Proc(IExtendControlbar*, UInt32),
-    set_controlbar : Proc(IExtendControlbar*, Void*, Win32cr::Foundation::HRESULT),
-    controlbar_notify : Proc(IExtendControlbar*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
-
+  struct IExtendControlbarVtable
+    getter query_interface : Proc(IExtendControlbar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExtendControlbar*, UInt32)
+    getter release : Proc(IExtendControlbar*, UInt32)
+    getter set_controlbar : Proc(IExtendControlbar*, Void*, Win32cr::Foundation::HRESULT)
+    getter controlbar_notify : Proc(IExtendControlbar*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_controlbar, @controlbar_notify)
+    end
+  end
 
   @[Extern]
-  record IExtendControlbar, lpVtbl : IExtendControlbarVtable* do
+  struct IExtendControlbar
     GUID = LibC::GUID.new(0x49506520_u32, 0x6f40_u16, 0x11d0_u16, StaticArray[0xa9_u8, 0x8b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x65_u8])
+    getter lpVtbl : IExtendControlbarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExtendControlbar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2948,22 +3112,26 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IToolbarVtable,
-    query_interface : Proc(IToolbar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IToolbar*, UInt32),
-    release : Proc(IToolbar*, UInt32),
-    add_bitmap : Proc(IToolbar*, Int32, Win32cr::Graphics::Gdi::HBITMAP, Int32, Int32, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT),
-    add_buttons : Proc(IToolbar*, Int32, Win32cr::System::Mmc::MMCBUTTON*, Win32cr::Foundation::HRESULT),
-    insert_button : Proc(IToolbar*, Int32, Win32cr::System::Mmc::MMCBUTTON*, Win32cr::Foundation::HRESULT),
-    delete_button : Proc(IToolbar*, Int32, Win32cr::Foundation::HRESULT),
-    get_button_state : Proc(IToolbar*, Int32, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_button_state : Proc(IToolbar*, Int32, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IToolbarVtable
+    getter query_interface : Proc(IToolbar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IToolbar*, UInt32)
+    getter release : Proc(IToolbar*, UInt32)
+    getter add_bitmap : Proc(IToolbar*, Int32, Win32cr::Graphics::Gdi::HBITMAP, Int32, Int32, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
+    getter add_buttons : Proc(IToolbar*, Int32, Win32cr::System::Mmc::MMCBUTTON*, Win32cr::Foundation::HRESULT)
+    getter insert_button : Proc(IToolbar*, Int32, Win32cr::System::Mmc::MMCBUTTON*, Win32cr::Foundation::HRESULT)
+    getter delete_button : Proc(IToolbar*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_button_state : Proc(IToolbar*, Int32, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_button_state : Proc(IToolbar*, Int32, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_bitmap, @add_buttons, @insert_button, @delete_button, @get_button_state, @set_button_state)
+    end
+  end
 
   @[Extern]
-  record IToolbar, lpVtbl : IToolbarVtable* do
+  struct IToolbar
     GUID = LibC::GUID.new(0x43136eb9_u32, 0xd36c_u16, 0x11cf_u16, StaticArray[0xad_u8, 0xbc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa8_u8, 0x0_u8, 0x33_u8])
+    getter lpVtbl : IToolbarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IToolbar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2995,20 +3163,24 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IConsoleVerbVtable,
-    query_interface : Proc(IConsoleVerb*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConsoleVerb*, UInt32),
-    release : Proc(IConsoleVerb*, UInt32),
-    get_verb_state : Proc(IConsoleVerb*, Win32cr::System::Mmc::MMC_CONSOLE_VERB, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_verb_state : Proc(IConsoleVerb*, Win32cr::System::Mmc::MMC_CONSOLE_VERB, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_default_verb : Proc(IConsoleVerb*, Win32cr::System::Mmc::MMC_CONSOLE_VERB, Win32cr::Foundation::HRESULT),
-    get_default_verb : Proc(IConsoleVerb*, Win32cr::System::Mmc::MMC_CONSOLE_VERB*, Win32cr::Foundation::HRESULT)
-
+  struct IConsoleVerbVtable
+    getter query_interface : Proc(IConsoleVerb*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConsoleVerb*, UInt32)
+    getter release : Proc(IConsoleVerb*, UInt32)
+    getter get_verb_state : Proc(IConsoleVerb*, Win32cr::System::Mmc::MMC_CONSOLE_VERB, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_verb_state : Proc(IConsoleVerb*, Win32cr::System::Mmc::MMC_CONSOLE_VERB, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_default_verb : Proc(IConsoleVerb*, Win32cr::System::Mmc::MMC_CONSOLE_VERB, Win32cr::Foundation::HRESULT)
+    getter get_default_verb : Proc(IConsoleVerb*, Win32cr::System::Mmc::MMC_CONSOLE_VERB*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_verb_state, @set_verb_state, @set_default_verb, @get_default_verb)
+    end
+  end
 
   @[Extern]
-  record IConsoleVerb, lpVtbl : IConsoleVerbVtable* do
+  struct IConsoleVerb
     GUID = LibC::GUID.new(0xe49f7a60_u32, 0x74af_u16, 0x11d0_u16, StaticArray[0xa2_u8, 0x86_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xfe_u8, 0x93_u8])
+    getter lpVtbl : IConsoleVerbVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConsoleVerb*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3034,21 +3206,25 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ISnapinAboutVtable,
-    query_interface : Proc(ISnapinAbout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISnapinAbout*, UInt32),
-    release : Proc(ISnapinAbout*, UInt32),
-    get_snapin_description : Proc(ISnapinAbout*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_provider : Proc(ISnapinAbout*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_snapin_version : Proc(ISnapinAbout*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_snapin_image : Proc(ISnapinAbout*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT),
-    get_static_folder_image : Proc(ISnapinAbout*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
-
+  struct ISnapinAboutVtable
+    getter query_interface : Proc(ISnapinAbout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISnapinAbout*, UInt32)
+    getter release : Proc(ISnapinAbout*, UInt32)
+    getter get_snapin_description : Proc(ISnapinAbout*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_provider : Proc(ISnapinAbout*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_snapin_version : Proc(ISnapinAbout*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_snapin_image : Proc(ISnapinAbout*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT)
+    getter get_static_folder_image : Proc(ISnapinAbout*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_snapin_description, @get_provider, @get_snapin_version, @get_snapin_image, @get_static_folder_image)
+    end
+  end
 
   @[Extern]
-  record ISnapinAbout, lpVtbl : ISnapinAboutVtable* do
+  struct ISnapinAbout
     GUID = LibC::GUID.new(0x1245208c_u32, 0xa151_u16, 0x11d0_u16, StaticArray[0xa7_u8, 0xd7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x9_u8, 0xdd_u8])
+    getter lpVtbl : ISnapinAboutVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISnapinAbout*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3077,19 +3253,23 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IMenuButtonVtable,
-    query_interface : Proc(IMenuButton*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMenuButton*, UInt32),
-    release : Proc(IMenuButton*, UInt32),
-    add_button : Proc(IMenuButton*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_button : Proc(IMenuButton*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_button_state : Proc(IMenuButton*, Int32, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IMenuButtonVtable
+    getter query_interface : Proc(IMenuButton*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMenuButton*, UInt32)
+    getter release : Proc(IMenuButton*, UInt32)
+    getter add_button : Proc(IMenuButton*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_button : Proc(IMenuButton*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_button_state : Proc(IMenuButton*, Int32, Win32cr::System::Mmc::MMC_BUTTON_STATE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_button, @set_button, @set_button_state)
+    end
+  end
 
   @[Extern]
-  record IMenuButton, lpVtbl : IMenuButtonVtable* do
+  struct IMenuButton
     GUID = LibC::GUID.new(0x951ed750_u32, 0xd080_u16, 0x11d0_u16, StaticArray[0xb1_u8, 0x97_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMenuButtonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMenuButton*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3112,17 +3292,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ISnapinHelpVtable,
-    query_interface : Proc(ISnapinHelp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISnapinHelp*, UInt32),
-    release : Proc(ISnapinHelp*, UInt32),
-    get_help_topic : Proc(ISnapinHelp*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISnapinHelpVtable
+    getter query_interface : Proc(ISnapinHelp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISnapinHelp*, UInt32)
+    getter release : Proc(ISnapinHelp*, UInt32)
+    getter get_help_topic : Proc(ISnapinHelp*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_help_topic)
+    end
+  end
 
   @[Extern]
-  record ISnapinHelp, lpVtbl : ISnapinHelpVtable* do
+  struct ISnapinHelp
     GUID = LibC::GUID.new(0xa6b15ace_u32, 0xdf59_u16, 0x11d0_u16, StaticArray[0xa7_u8, 0xdd_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x9_u8, 0xdd_u8])
+    getter lpVtbl : ISnapinHelpVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISnapinHelp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3139,19 +3323,23 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IExtendPropertySheet2Vtable,
-    query_interface : Proc(IExtendPropertySheet2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExtendPropertySheet2*, UInt32),
-    release : Proc(IExtendPropertySheet2*, UInt32),
-    create_property_pages : Proc(IExtendPropertySheet2*, Void*, LibC::IntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    query_pages_for : Proc(IExtendPropertySheet2*, Void*, Win32cr::Foundation::HRESULT),
-    get_watermarks : Proc(IExtendPropertySheet2*, Void*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HPALETTE*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IExtendPropertySheet2Vtable
+    getter query_interface : Proc(IExtendPropertySheet2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExtendPropertySheet2*, UInt32)
+    getter release : Proc(IExtendPropertySheet2*, UInt32)
+    getter create_property_pages : Proc(IExtendPropertySheet2*, Void*, LibC::IntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter query_pages_for : Proc(IExtendPropertySheet2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_watermarks : Proc(IExtendPropertySheet2*, Void*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HPALETTE*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_property_pages, @query_pages_for, @get_watermarks)
+    end
+  end
 
   @[Extern]
-  record IExtendPropertySheet2, lpVtbl : IExtendPropertySheet2Vtable* do
+  struct IExtendPropertySheet2
     GUID = LibC::GUID.new(0xb7a87232_u32, 0x4a51_u16, 0x11d1_u16, StaticArray[0xa7_u8, 0xea_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x9_u8, 0xdd_u8])
+    getter lpVtbl : IExtendPropertySheet2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExtendPropertySheet2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3174,25 +3362,29 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IHeaderCtrl2Vtable,
-    query_interface : Proc(IHeaderCtrl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHeaderCtrl2*, UInt32),
-    release : Proc(IHeaderCtrl2*, UInt32),
-    insert_column : Proc(IHeaderCtrl2*, Int32, Win32cr::Foundation::PWSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    delete_column : Proc(IHeaderCtrl2*, Int32, Win32cr::Foundation::HRESULT),
-    set_column_text : Proc(IHeaderCtrl2*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_column_text : Proc(IHeaderCtrl2*, Int32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_column_width : Proc(IHeaderCtrl2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_column_width : Proc(IHeaderCtrl2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_change_time_out : Proc(IHeaderCtrl2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_column_filter : Proc(IHeaderCtrl2*, UInt32, UInt32, Win32cr::System::Mmc::MMC_FILTERDATA*, Win32cr::Foundation::HRESULT),
-    get_column_filter : Proc(IHeaderCtrl2*, UInt32, UInt32*, Win32cr::System::Mmc::MMC_FILTERDATA*, Win32cr::Foundation::HRESULT)
-
+  struct IHeaderCtrl2Vtable
+    getter query_interface : Proc(IHeaderCtrl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHeaderCtrl2*, UInt32)
+    getter release : Proc(IHeaderCtrl2*, UInt32)
+    getter insert_column : Proc(IHeaderCtrl2*, Int32, Win32cr::Foundation::PWSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_column : Proc(IHeaderCtrl2*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_column_text : Proc(IHeaderCtrl2*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_column_text : Proc(IHeaderCtrl2*, Int32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_column_width : Proc(IHeaderCtrl2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_column_width : Proc(IHeaderCtrl2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_change_time_out : Proc(IHeaderCtrl2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_column_filter : Proc(IHeaderCtrl2*, UInt32, UInt32, Win32cr::System::Mmc::MMC_FILTERDATA*, Win32cr::Foundation::HRESULT)
+    getter get_column_filter : Proc(IHeaderCtrl2*, UInt32, UInt32*, Win32cr::System::Mmc::MMC_FILTERDATA*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert_column, @delete_column, @set_column_text, @get_column_text, @set_column_width, @get_column_width, @set_change_time_out, @set_column_filter, @get_column_filter)
+    end
+  end
 
   @[Extern]
-  record IHeaderCtrl2, lpVtbl : IHeaderCtrl2Vtable* do
+  struct IHeaderCtrl2
     GUID = LibC::GUID.new(0x9757abb8_u32, 0x1b32_u16, 0x11d1_u16, StaticArray[0xa7_u8, 0xce_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x65_u8])
+    getter lpVtbl : IHeaderCtrl2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHeaderCtrl2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3233,18 +3425,22 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record ISnapinHelp2Vtable,
-    query_interface : Proc(ISnapinHelp2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISnapinHelp2*, UInt32),
-    release : Proc(ISnapinHelp2*, UInt32),
-    get_help_topic : Proc(ISnapinHelp2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_linked_topics : Proc(ISnapinHelp2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISnapinHelp2Vtable
+    getter query_interface : Proc(ISnapinHelp2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISnapinHelp2*, UInt32)
+    getter release : Proc(ISnapinHelp2*, UInt32)
+    getter get_help_topic : Proc(ISnapinHelp2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_linked_topics : Proc(ISnapinHelp2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_help_topic, @get_linked_topics)
+    end
+  end
 
   @[Extern]
-  record ISnapinHelp2, lpVtbl : ISnapinHelp2Vtable* do
+  struct ISnapinHelp2
     GUID = LibC::GUID.new(0x4861a010_u32, 0x20f9_u16, 0x11d2_u16, StaticArray[0xa5_u8, 0x10_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xdd_u8, 0x2c_u8])
+    getter lpVtbl : ISnapinHelp2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISnapinHelp2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3264,20 +3460,24 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IEnumTASKVtable,
-    query_interface : Proc(IEnumTASK*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTASK*, UInt32),
-    release : Proc(IEnumTASK*, UInt32),
-    next__ : Proc(IEnumTASK*, UInt32, Win32cr::System::Mmc::MMC_TASK*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTASK*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTASK*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumTASK*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTASKVtable
+    getter query_interface : Proc(IEnumTASK*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTASK*, UInt32)
+    getter release : Proc(IEnumTASK*, UInt32)
+    getter next__ : Proc(IEnumTASK*, UInt32, Win32cr::System::Mmc::MMC_TASK*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTASK*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTASK*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumTASK*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumTASK, lpVtbl : IEnumTASKVtable* do
+  struct IEnumTASK
     GUID = LibC::GUID.new(0x338698b1_u32, 0x5a02_u16, 0x11d1_u16, StaticArray[0x9f_u8, 0xec_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x32_u8, 0xdb_u8, 0x4a_u8])
+    getter lpVtbl : IEnumTASKVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTASK*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3303,22 +3503,26 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IExtendTaskPadVtable,
-    query_interface : Proc(IExtendTaskPad*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExtendTaskPad*, UInt32),
-    release : Proc(IExtendTaskPad*, UInt32),
-    task_notify : Proc(IExtendTaskPad*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enum_tasks : Proc(IExtendTaskPad*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_title : Proc(IExtendTaskPad*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_descriptive_text : Proc(IExtendTaskPad*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_background : Proc(IExtendTaskPad*, Win32cr::Foundation::PWSTR, Win32cr::System::Mmc::MMC_TASK_DISPLAY_OBJECT*, Win32cr::Foundation::HRESULT),
-    get_list_pad_info : Proc(IExtendTaskPad*, Win32cr::Foundation::PWSTR, Win32cr::System::Mmc::MMC_LISTPAD_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct IExtendTaskPadVtable
+    getter query_interface : Proc(IExtendTaskPad*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExtendTaskPad*, UInt32)
+    getter release : Proc(IExtendTaskPad*, UInt32)
+    getter task_notify : Proc(IExtendTaskPad*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enum_tasks : Proc(IExtendTaskPad*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_title : Proc(IExtendTaskPad*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_descriptive_text : Proc(IExtendTaskPad*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_background : Proc(IExtendTaskPad*, Win32cr::Foundation::PWSTR, Win32cr::System::Mmc::MMC_TASK_DISPLAY_OBJECT*, Win32cr::Foundation::HRESULT)
+    getter get_list_pad_info : Proc(IExtendTaskPad*, Win32cr::Foundation::PWSTR, Win32cr::System::Mmc::MMC_LISTPAD_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @task_notify, @enum_tasks, @get_title, @get_descriptive_text, @get_background, @get_list_pad_info)
+    end
+  end
 
   @[Extern]
-  record IExtendTaskPad, lpVtbl : IExtendTaskPadVtable* do
+  struct IExtendTaskPad
     GUID = LibC::GUID.new(0x8dee6511_u32, 0x554d_u16, 0x11d1_u16, StaticArray[0x9f_u8, 0xea_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x32_u8, 0xdb_u8, 0x4a_u8])
+    getter lpVtbl : IExtendTaskPadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExtendTaskPad*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3350,30 +3554,34 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IConsole2Vtable,
-    query_interface : Proc(IConsole2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConsole2*, UInt32),
-    release : Proc(IConsole2*, UInt32),
-    set_header : Proc(IConsole2*, Void*, Win32cr::Foundation::HRESULT),
-    set_toolbar : Proc(IConsole2*, Void*, Win32cr::Foundation::HRESULT),
-    query_result_view : Proc(IConsole2*, Void**, Win32cr::Foundation::HRESULT),
-    query_scope_image_list : Proc(IConsole2*, Void**, Win32cr::Foundation::HRESULT),
-    query_result_image_list : Proc(IConsole2*, Void**, Win32cr::Foundation::HRESULT),
-    update_all_views : Proc(IConsole2*, Void*, Win32cr::Foundation::LPARAM, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    message_box : Proc(IConsole2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    query_console_verb : Proc(IConsole2*, Void**, Win32cr::Foundation::HRESULT),
-    select_scope_item : Proc(IConsole2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_main_window : Proc(IConsole2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    new_window : Proc(IConsole2*, LibC::IntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    expand : Proc(IConsole2*, LibC::IntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_taskpad_view_preferred : Proc(IConsole2*, Win32cr::Foundation::HRESULT),
-    set_status_text : Proc(IConsole2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IConsole2Vtable
+    getter query_interface : Proc(IConsole2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConsole2*, UInt32)
+    getter release : Proc(IConsole2*, UInt32)
+    getter set_header : Proc(IConsole2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_toolbar : Proc(IConsole2*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_result_view : Proc(IConsole2*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_scope_image_list : Proc(IConsole2*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_result_image_list : Proc(IConsole2*, Void**, Win32cr::Foundation::HRESULT)
+    getter update_all_views : Proc(IConsole2*, Void*, Win32cr::Foundation::LPARAM, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter message_box : Proc(IConsole2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter query_console_verb : Proc(IConsole2*, Void**, Win32cr::Foundation::HRESULT)
+    getter select_scope_item : Proc(IConsole2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_main_window : Proc(IConsole2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter new_window : Proc(IConsole2*, LibC::IntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter expand : Proc(IConsole2*, LibC::IntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_taskpad_view_preferred : Proc(IConsole2*, Win32cr::Foundation::HRESULT)
+    getter set_status_text : Proc(IConsole2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_header, @set_toolbar, @query_result_view, @query_scope_image_list, @query_result_image_list, @update_all_views, @message_box, @query_console_verb, @select_scope_item, @get_main_window, @new_window, @expand, @is_taskpad_view_preferred, @set_status_text)
+    end
+  end
 
   @[Extern]
-  record IConsole2, lpVtbl : IConsole2Vtable* do
+  struct IConsole2
     GUID = LibC::GUID.new(0x103d842a_u32, 0xaa63_u16, 0x11d1_u16, StaticArray[0xa7_u8, 0xe1_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x65_u8])
+    getter lpVtbl : IConsole2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConsole2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3429,17 +3637,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IDisplayHelpVtable,
-    query_interface : Proc(IDisplayHelp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDisplayHelp*, UInt32),
-    release : Proc(IDisplayHelp*, UInt32),
-    show_topic : Proc(IDisplayHelp*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDisplayHelpVtable
+    getter query_interface : Proc(IDisplayHelp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDisplayHelp*, UInt32)
+    getter release : Proc(IDisplayHelp*, UInt32)
+    getter show_topic : Proc(IDisplayHelp*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @show_topic)
+    end
+  end
 
   @[Extern]
-  record IDisplayHelp, lpVtbl : IDisplayHelpVtable* do
+  struct IDisplayHelp
     GUID = LibC::GUID.new(0xcc593830_u32, 0xb926_u16, 0x11d1_u16, StaticArray[0x80_u8, 0x63_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0xa9_u8, 0xce_u8])
+    getter lpVtbl : IDisplayHelpVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDisplayHelp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3456,19 +3668,23 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IRequiredExtensionsVtable,
-    query_interface : Proc(IRequiredExtensions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRequiredExtensions*, UInt32),
-    release : Proc(IRequiredExtensions*, UInt32),
-    enable_all_extensions : Proc(IRequiredExtensions*, Win32cr::Foundation::HRESULT),
-    get_first_extension : Proc(IRequiredExtensions*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_next_extension : Proc(IRequiredExtensions*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IRequiredExtensionsVtable
+    getter query_interface : Proc(IRequiredExtensions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRequiredExtensions*, UInt32)
+    getter release : Proc(IRequiredExtensions*, UInt32)
+    getter enable_all_extensions : Proc(IRequiredExtensions*, Win32cr::Foundation::HRESULT)
+    getter get_first_extension : Proc(IRequiredExtensions*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_next_extension : Proc(IRequiredExtensions*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable_all_extensions, @get_first_extension, @get_next_extension)
+    end
+  end
 
   @[Extern]
-  record IRequiredExtensions, lpVtbl : IRequiredExtensionsVtable* do
+  struct IRequiredExtensions
     GUID = LibC::GUID.new(0x72782d7a_u32, 0xa4a0_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xf_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xdd_u8, 0x2c_u8])
+    getter lpVtbl : IRequiredExtensionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRequiredExtensions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3491,23 +3707,27 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IStringTableVtable,
-    query_interface : Proc(IStringTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStringTable*, UInt32),
-    release : Proc(IStringTable*, UInt32),
-    add_string : Proc(IStringTable*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(IStringTable*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string_length : Proc(IStringTable*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_string : Proc(IStringTable*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_all_strings : Proc(IStringTable*, Win32cr::Foundation::HRESULT),
-    find_string : Proc(IStringTable*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    enumerate : Proc(IStringTable*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IStringTableVtable
+    getter query_interface : Proc(IStringTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStringTable*, UInt32)
+    getter release : Proc(IStringTable*, UInt32)
+    getter add_string : Proc(IStringTable*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(IStringTable*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string_length : Proc(IStringTable*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_string : Proc(IStringTable*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_all_strings : Proc(IStringTable*, Win32cr::Foundation::HRESULT)
+    getter find_string : Proc(IStringTable*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enumerate : Proc(IStringTable*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_string, @get_string, @get_string_length, @delete_string, @delete_all_strings, @find_string, @enumerate)
+    end
+  end
 
   @[Extern]
-  record IStringTable, lpVtbl : IStringTableVtable* do
+  struct IStringTable
     GUID = LibC::GUID.new(0xde40b7a4_u32, 0xf65_u16, 0x11d2_u16, StaticArray[0x8e_u8, 0x25_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xcd_u8, 0x78_u8])
+    getter lpVtbl : IStringTableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStringTable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3542,20 +3762,24 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IColumnDataVtable,
-    query_interface : Proc(IColumnData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IColumnData*, UInt32),
-    release : Proc(IColumnData*, UInt32),
-    set_column_config_data : Proc(IColumnData*, Win32cr::System::Mmc::SColumnSetID*, Win32cr::System::Mmc::MMC_COLUMN_SET_DATA*, Win32cr::Foundation::HRESULT),
-    get_column_config_data : Proc(IColumnData*, Win32cr::System::Mmc::SColumnSetID*, Win32cr::System::Mmc::MMC_COLUMN_SET_DATA**, Win32cr::Foundation::HRESULT),
-    set_column_sort_data : Proc(IColumnData*, Win32cr::System::Mmc::SColumnSetID*, Win32cr::System::Mmc::MMC_SORT_SET_DATA*, Win32cr::Foundation::HRESULT),
-    get_column_sort_data : Proc(IColumnData*, Win32cr::System::Mmc::SColumnSetID*, Win32cr::System::Mmc::MMC_SORT_SET_DATA**, Win32cr::Foundation::HRESULT)
-
+  struct IColumnDataVtable
+    getter query_interface : Proc(IColumnData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IColumnData*, UInt32)
+    getter release : Proc(IColumnData*, UInt32)
+    getter set_column_config_data : Proc(IColumnData*, Win32cr::System::Mmc::SColumnSetID*, Win32cr::System::Mmc::MMC_COLUMN_SET_DATA*, Win32cr::Foundation::HRESULT)
+    getter get_column_config_data : Proc(IColumnData*, Win32cr::System::Mmc::SColumnSetID*, Win32cr::System::Mmc::MMC_COLUMN_SET_DATA**, Win32cr::Foundation::HRESULT)
+    getter set_column_sort_data : Proc(IColumnData*, Win32cr::System::Mmc::SColumnSetID*, Win32cr::System::Mmc::MMC_SORT_SET_DATA*, Win32cr::Foundation::HRESULT)
+    getter get_column_sort_data : Proc(IColumnData*, Win32cr::System::Mmc::SColumnSetID*, Win32cr::System::Mmc::MMC_SORT_SET_DATA**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_column_config_data, @get_column_config_data, @set_column_sort_data, @get_column_sort_data)
+    end
+  end
 
   @[Extern]
-  record IColumnData, lpVtbl : IColumnDataVtable* do
+  struct IColumnData
     GUID = LibC::GUID.new(0x547c1354_u32, 0x24d_u16, 0x11d3_u16, StaticArray[0xa7_u8, 0x7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xf4_u8, 0xcb_u8])
+    getter lpVtbl : IColumnDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IColumnData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3581,20 +3805,24 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IMessageViewVtable,
-    query_interface : Proc(IMessageView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMessageView*, UInt32),
-    release : Proc(IMessageView*, UInt32),
-    set_title_text : Proc(IMessageView*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_body_text : Proc(IMessageView*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_icon : Proc(IMessageView*, Win32cr::System::Mmc::IconIdentifier, Win32cr::Foundation::HRESULT),
-    clear : Proc(IMessageView*, Win32cr::Foundation::HRESULT)
-
+  struct IMessageViewVtable
+    getter query_interface : Proc(IMessageView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMessageView*, UInt32)
+    getter release : Proc(IMessageView*, UInt32)
+    getter set_title_text : Proc(IMessageView*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_body_text : Proc(IMessageView*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_icon : Proc(IMessageView*, Win32cr::System::Mmc::IconIdentifier, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IMessageView*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_title_text, @set_body_text, @set_icon, @clear)
+    end
+  end
 
   @[Extern]
-  record IMessageView, lpVtbl : IMessageViewVtable* do
+  struct IMessageView
     GUID = LibC::GUID.new(0x80f94174_u32, 0xfccc_u16, 0x11d2_u16, StaticArray[0xb9_u8, 0x91_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xcd_u8, 0x78_u8])
+    getter lpVtbl : IMessageViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMessageView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3620,17 +3848,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IResultDataCompareExVtable,
-    query_interface : Proc(IResultDataCompareEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResultDataCompareEx*, UInt32),
-    release : Proc(IResultDataCompareEx*, UInt32),
-    compare : Proc(IResultDataCompareEx*, Win32cr::System::Mmc::RDCOMPARE*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IResultDataCompareExVtable
+    getter query_interface : Proc(IResultDataCompareEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResultDataCompareEx*, UInt32)
+    getter release : Proc(IResultDataCompareEx*, UInt32)
+    getter compare : Proc(IResultDataCompareEx*, Win32cr::System::Mmc::RDCOMPARE*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compare)
+    end
+  end
 
   @[Extern]
-  record IResultDataCompareEx, lpVtbl : IResultDataCompareExVtable* do
+  struct IResultDataCompareEx
     GUID = LibC::GUID.new(0x96933476_u32, 0x251_u16, 0x11d3_u16, StaticArray[0xae_u8, 0xb0_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xcd_u8, 0x78_u8])
+    getter lpVtbl : IResultDataCompareExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResultDataCompareEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3647,24 +3879,28 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IComponentData2Vtable,
-    query_interface : Proc(IComponentData2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IComponentData2*, UInt32),
-    release : Proc(IComponentData2*, UInt32),
-    initialize__ : Proc(IComponentData2*, Void*, Win32cr::Foundation::HRESULT),
-    create_component : Proc(IComponentData2*, Void**, Win32cr::Foundation::HRESULT),
-    notify : Proc(IComponentData2*, Void*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IComponentData2*, Win32cr::Foundation::HRESULT),
-    query_data_object : Proc(IComponentData2*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT),
-    get_display_info : Proc(IComponentData2*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT),
-    compare_objects : Proc(IComponentData2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    query_dispatch : Proc(IComponentData2*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IComponentData2Vtable
+    getter query_interface : Proc(IComponentData2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IComponentData2*, UInt32)
+    getter release : Proc(IComponentData2*, UInt32)
+    getter initialize__ : Proc(IComponentData2*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_component : Proc(IComponentData2*, Void**, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(IComponentData2*, Void*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IComponentData2*, Win32cr::Foundation::HRESULT)
+    getter query_data_object : Proc(IComponentData2*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT)
+    getter get_display_info : Proc(IComponentData2*, Win32cr::System::Mmc::SCOPEDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter compare_objects : Proc(IComponentData2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_dispatch : Proc(IComponentData2*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @create_component, @notify, @destroy, @query_data_object, @get_display_info, @compare_objects, @query_dispatch)
+    end
+  end
 
   @[Extern]
-  record IComponentData2, lpVtbl : IComponentData2Vtable* do
+  struct IComponentData2
     GUID = LibC::GUID.new(0xcca0f2d2_u32, 0x82de_u16, 0x41b5_u16, StaticArray[0xbf_u8, 0x47_u8, 0x3b_u8, 0x20_u8, 0x76_u8, 0x27_u8, 0x3d_u8, 0x5c_u8])
+    getter lpVtbl : IComponentData2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IComponentData2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3702,26 +3938,30 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IComponent2Vtable,
-    query_interface : Proc(IComponent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IComponent2*, UInt32),
-    release : Proc(IComponent2*, UInt32),
-    initialize__ : Proc(IComponent2*, Void*, Win32cr::Foundation::HRESULT),
-    notify : Proc(IComponent2*, Void*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IComponent2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    query_data_object : Proc(IComponent2*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT),
-    get_result_view_type : Proc(IComponent2*, LibC::IntPtrT, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::Foundation::HRESULT),
-    get_display_info : Proc(IComponent2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    compare_objects : Proc(IComponent2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    query_dispatch : Proc(IComponent2*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT),
-    get_result_view_type2 : Proc(IComponent2*, LibC::IntPtrT, Win32cr::System::Mmc::RESULT_VIEW_TYPE_INFO*, Win32cr::Foundation::HRESULT),
-    restore_result_view : Proc(IComponent2*, LibC::IntPtrT, Win32cr::System::Mmc::RESULT_VIEW_TYPE_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct IComponent2Vtable
+    getter query_interface : Proc(IComponent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IComponent2*, UInt32)
+    getter release : Proc(IComponent2*, UInt32)
+    getter initialize__ : Proc(IComponent2*, Void*, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(IComponent2*, Void*, Win32cr::System::Mmc::MMC_NOTIFY_TYPE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IComponent2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter query_data_object : Proc(IComponent2*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT)
+    getter get_result_view_type : Proc(IComponent2*, LibC::IntPtrT, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_display_info : Proc(IComponent2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter compare_objects : Proc(IComponent2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_dispatch : Proc(IComponent2*, LibC::IntPtrT, Win32cr::System::Mmc::DATA_OBJECT_TYPES, Void**, Win32cr::Foundation::HRESULT)
+    getter get_result_view_type2 : Proc(IComponent2*, LibC::IntPtrT, Win32cr::System::Mmc::RESULT_VIEW_TYPE_INFO*, Win32cr::Foundation::HRESULT)
+    getter restore_result_view : Proc(IComponent2*, LibC::IntPtrT, Win32cr::System::Mmc::RESULT_VIEW_TYPE_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @notify, @destroy, @query_data_object, @get_result_view_type, @get_display_info, @compare_objects, @query_dispatch, @get_result_view_type2, @restore_result_view)
+    end
+  end
 
   @[Extern]
-  record IComponent2, lpVtbl : IComponent2Vtable* do
+  struct IComponent2
     GUID = LibC::GUID.new(0x79a2d615_u32, 0x4a10_u16, 0x4ed4_u16, StaticArray[0x8c_u8, 0x65_u8, 0x86_u8, 0x33_u8, 0xf9_u8, 0x33_u8, 0x50_u8, 0x95_u8])
+    getter lpVtbl : IComponent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IComponent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3765,17 +4005,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IContextMenuCallback2Vtable,
-    query_interface : Proc(IContextMenuCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContextMenuCallback2*, UInt32),
-    release : Proc(IContextMenuCallback2*, UInt32),
-    add_item : Proc(IContextMenuCallback2*, Win32cr::System::Mmc::CONTEXTMENUITEM2*, Win32cr::Foundation::HRESULT)
-
+  struct IContextMenuCallback2Vtable
+    getter query_interface : Proc(IContextMenuCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContextMenuCallback2*, UInt32)
+    getter release : Proc(IContextMenuCallback2*, UInt32)
+    getter add_item : Proc(IContextMenuCallback2*, Win32cr::System::Mmc::CONTEXTMENUITEM2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_item)
+    end
+  end
 
   @[Extern]
-  record IContextMenuCallback2, lpVtbl : IContextMenuCallback2Vtable* do
+  struct IContextMenuCallback2
     GUID = LibC::GUID.new(0xe178bc0e_u32, 0x2ed0_u16, 0x4b5e_u16, StaticArray[0x80_u8, 0x97_u8, 0x42_u8, 0xc9_u8, 0x8_u8, 0x7e_u8, 0x8b_u8, 0x33_u8])
+    getter lpVtbl : IContextMenuCallback2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContextMenuCallback2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3792,17 +4036,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IMMCVersionInfoVtable,
-    query_interface : Proc(IMMCVersionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMMCVersionInfo*, UInt32),
-    release : Proc(IMMCVersionInfo*, UInt32),
-    get_mmc_version : Proc(IMMCVersionInfo*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMMCVersionInfoVtable
+    getter query_interface : Proc(IMMCVersionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMMCVersionInfo*, UInt32)
+    getter release : Proc(IMMCVersionInfo*, UInt32)
+    getter get_mmc_version : Proc(IMMCVersionInfo*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_mmc_version)
+    end
+  end
 
   @[Extern]
-  record IMMCVersionInfo, lpVtbl : IMMCVersionInfoVtable* do
+  struct IMMCVersionInfo
     GUID = LibC::GUID.new(0xa8d2c5fe_u32, 0xcdcb_u16, 0x4b9d_u16, StaticArray[0xbd_u8, 0xe5_u8, 0xa2_u8, 0x73_u8, 0x43_u8, 0xff_u8, 0x54_u8, 0xbc_u8])
+    getter lpVtbl : IMMCVersionInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMMCVersionInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3819,17 +4067,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IExtendViewVtable,
-    query_interface : Proc(IExtendView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExtendView*, UInt32),
-    release : Proc(IExtendView*, UInt32),
-    get_views : Proc(IExtendView*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IExtendViewVtable
+    getter query_interface : Proc(IExtendView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExtendView*, UInt32)
+    getter release : Proc(IExtendView*, UInt32)
+    getter get_views : Proc(IExtendView*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_views)
+    end
+  end
 
   @[Extern]
-  record IExtendView, lpVtbl : IExtendViewVtable* do
+  struct IExtendView
     GUID = LibC::GUID.new(0x89995cee_u32, 0xd2ed_u16, 0x4c0e_u16, StaticArray[0xae_u8, 0x5e_u8, 0xdf_u8, 0x7e_u8, 0x76_u8, 0xf3_u8, 0xfa_u8, 0x53_u8])
+    getter lpVtbl : IExtendViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExtendView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3846,17 +4098,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IViewExtensionCallbackVtable,
-    query_interface : Proc(IViewExtensionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IViewExtensionCallback*, UInt32),
-    release : Proc(IViewExtensionCallback*, UInt32),
-    add_view : Proc(IViewExtensionCallback*, Win32cr::System::Mmc::MMC_EXT_VIEW_DATA*, Win32cr::Foundation::HRESULT)
-
+  struct IViewExtensionCallbackVtable
+    getter query_interface : Proc(IViewExtensionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IViewExtensionCallback*, UInt32)
+    getter release : Proc(IViewExtensionCallback*, UInt32)
+    getter add_view : Proc(IViewExtensionCallback*, Win32cr::System::Mmc::MMC_EXT_VIEW_DATA*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_view)
+    end
+  end
 
   @[Extern]
-  record IViewExtensionCallback, lpVtbl : IViewExtensionCallbackVtable* do
+  struct IViewExtensionCallback
     GUID = LibC::GUID.new(0x34dd928a_u32, 0x7599_u16, 0x41e5_u16, StaticArray[0x9f_u8, 0x5e_u8, 0xd6_u8, 0xbc_u8, 0x30_u8, 0x62_u8, 0xc2_u8, 0xda_u8])
+    getter lpVtbl : IViewExtensionCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IViewExtensionCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3873,18 +4129,22 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IConsolePowerVtable,
-    query_interface : Proc(IConsolePower*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConsolePower*, UInt32),
-    release : Proc(IConsolePower*, UInt32),
-    set_execution_state : Proc(IConsolePower*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    reset_idle_timer : Proc(IConsolePower*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IConsolePowerVtable
+    getter query_interface : Proc(IConsolePower*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConsolePower*, UInt32)
+    getter release : Proc(IConsolePower*, UInt32)
+    getter set_execution_state : Proc(IConsolePower*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset_idle_timer : Proc(IConsolePower*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_execution_state, @reset_idle_timer)
+    end
+  end
 
   @[Extern]
-  record IConsolePower, lpVtbl : IConsolePowerVtable* do
+  struct IConsolePower
     GUID = LibC::GUID.new(0x1cfbdd0e_u32, 0x62ca_u16, 0x49ce_u16, StaticArray[0xa3_u8, 0xaf_u8, 0xdb_u8, 0xb2_u8, 0xde_u8, 0x61_u8, 0xb0_u8, 0x68_u8])
+    getter lpVtbl : IConsolePowerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConsolePower*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3904,17 +4164,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IConsolePowerSinkVtable,
-    query_interface : Proc(IConsolePowerSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConsolePowerSink*, UInt32),
-    release : Proc(IConsolePowerSink*, UInt32),
-    on_power_broadcast : Proc(IConsolePowerSink*, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
-
+  struct IConsolePowerSinkVtable
+    getter query_interface : Proc(IConsolePowerSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConsolePowerSink*, UInt32)
+    getter release : Proc(IConsolePowerSink*, UInt32)
+    getter on_power_broadcast : Proc(IConsolePowerSink*, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_power_broadcast)
+    end
+  end
 
   @[Extern]
-  record IConsolePowerSink, lpVtbl : IConsolePowerSinkVtable* do
+  struct IConsolePowerSink
     GUID = LibC::GUID.new(0x3333759f_u32, 0xfe4f_u16, 0x4975_u16, StaticArray[0xb1_u8, 0x43_u8, 0xfe_u8, 0xc0_u8, 0xa5_u8, 0xdd_u8, 0x6d_u8, 0x65_u8])
+    getter lpVtbl : IConsolePowerSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConsolePowerSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3931,17 +4195,21 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record INodePropertiesVtable,
-    query_interface : Proc(INodeProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INodeProperties*, UInt32),
-    release : Proc(INodeProperties*, UInt32),
-    get_property : Proc(INodeProperties*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct INodePropertiesVtable
+    getter query_interface : Proc(INodeProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INodeProperties*, UInt32)
+    getter release : Proc(INodeProperties*, UInt32)
+    getter get_property : Proc(INodeProperties*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property)
+    end
+  end
 
   @[Extern]
-  record INodeProperties, lpVtbl : INodePropertiesVtable* do
+  struct INodeProperties
     GUID = LibC::GUID.new(0x15bc4d24_u32, 0xa522_u16, 0x4406_u16, StaticArray[0xaa_u8, 0x55_u8, 0x7_u8, 0x49_u8, 0x53_u8, 0x7a_u8, 0x68_u8, 0x65_u8])
+    getter lpVtbl : INodePropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INodeProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3958,31 +4226,35 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IConsole3Vtable,
-    query_interface : Proc(IConsole3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConsole3*, UInt32),
-    release : Proc(IConsole3*, UInt32),
-    set_header : Proc(IConsole3*, Void*, Win32cr::Foundation::HRESULT),
-    set_toolbar : Proc(IConsole3*, Void*, Win32cr::Foundation::HRESULT),
-    query_result_view : Proc(IConsole3*, Void**, Win32cr::Foundation::HRESULT),
-    query_scope_image_list : Proc(IConsole3*, Void**, Win32cr::Foundation::HRESULT),
-    query_result_image_list : Proc(IConsole3*, Void**, Win32cr::Foundation::HRESULT),
-    update_all_views : Proc(IConsole3*, Void*, Win32cr::Foundation::LPARAM, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    message_box : Proc(IConsole3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    query_console_verb : Proc(IConsole3*, Void**, Win32cr::Foundation::HRESULT),
-    select_scope_item : Proc(IConsole3*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_main_window : Proc(IConsole3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    new_window : Proc(IConsole3*, LibC::IntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    expand : Proc(IConsole3*, LibC::IntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_taskpad_view_preferred : Proc(IConsole3*, Win32cr::Foundation::HRESULT),
-    set_status_text : Proc(IConsole3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    rename_scope_item : Proc(IConsole3*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IConsole3Vtable
+    getter query_interface : Proc(IConsole3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConsole3*, UInt32)
+    getter release : Proc(IConsole3*, UInt32)
+    getter set_header : Proc(IConsole3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_toolbar : Proc(IConsole3*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_result_view : Proc(IConsole3*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_scope_image_list : Proc(IConsole3*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_result_image_list : Proc(IConsole3*, Void**, Win32cr::Foundation::HRESULT)
+    getter update_all_views : Proc(IConsole3*, Void*, Win32cr::Foundation::LPARAM, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter message_box : Proc(IConsole3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter query_console_verb : Proc(IConsole3*, Void**, Win32cr::Foundation::HRESULT)
+    getter select_scope_item : Proc(IConsole3*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_main_window : Proc(IConsole3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter new_window : Proc(IConsole3*, LibC::IntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter expand : Proc(IConsole3*, LibC::IntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_taskpad_view_preferred : Proc(IConsole3*, Win32cr::Foundation::HRESULT)
+    getter set_status_text : Proc(IConsole3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter rename_scope_item : Proc(IConsole3*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_header, @set_toolbar, @query_result_view, @query_scope_image_list, @query_result_image_list, @update_all_views, @message_box, @query_console_verb, @select_scope_item, @get_main_window, @new_window, @expand, @is_taskpad_view_preferred, @set_status_text, @rename_scope_item)
+    end
+  end
 
   @[Extern]
-  record IConsole3, lpVtbl : IConsole3Vtable* do
+  struct IConsole3
     GUID = LibC::GUID.new(0x4f85efdb_u32, 0xd0e1_u16, 0x498c_u16, StaticArray[0x8d_u8, 0x4a_u8, 0xd0_u8, 0x10_u8, 0xdf_u8, 0xdd_u8, 0x40_u8, 0x4f_u8])
+    getter lpVtbl : IConsole3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConsole3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4041,32 +4313,36 @@ module Win32cr::System::Mmc
   end
 
   @[Extern]
-
-  record IResultData2Vtable,
-    query_interface : Proc(IResultData2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResultData2*, UInt32),
-    release : Proc(IResultData2*, UInt32),
-    insert_item : Proc(IResultData2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(IResultData2*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT),
-    find_item_by_l_param : Proc(IResultData2*, Win32cr::Foundation::LPARAM, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    delete_all_rslt_items : Proc(IResultData2*, Win32cr::Foundation::HRESULT),
-    set_item : Proc(IResultData2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IResultData2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    get_next_item : Proc(IResultData2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT),
-    modify_item_state : Proc(IResultData2*, Int32, LibC::IntPtrT, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    modify_view_style : Proc(IResultData2*, Win32cr::System::Mmc::MMC_RESULT_VIEW_STYLE, Win32cr::System::Mmc::MMC_RESULT_VIEW_STYLE, Win32cr::Foundation::HRESULT),
-    set_view_mode : Proc(IResultData2*, Int32, Win32cr::Foundation::HRESULT),
-    get_view_mode : Proc(IResultData2*, Int32*, Win32cr::Foundation::HRESULT),
-    update_item : Proc(IResultData2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    sort : Proc(IResultData2*, Int32, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_desc_bar_text : Proc(IResultData2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_item_count : Proc(IResultData2*, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    rename_result_item : Proc(IResultData2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IResultData2Vtable
+    getter query_interface : Proc(IResultData2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResultData2*, UInt32)
+    getter release : Proc(IResultData2*, UInt32)
+    getter insert_item : Proc(IResultData2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(IResultData2*, LibC::IntPtrT, Int32, Win32cr::Foundation::HRESULT)
+    getter find_item_by_l_param : Proc(IResultData2*, Win32cr::Foundation::LPARAM, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter delete_all_rslt_items : Proc(IResultData2*, Win32cr::Foundation::HRESULT)
+    getter set_item : Proc(IResultData2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IResultData2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter get_next_item : Proc(IResultData2*, Win32cr::System::Mmc::RESULTDATAITEM*, Win32cr::Foundation::HRESULT)
+    getter modify_item_state : Proc(IResultData2*, Int32, LibC::IntPtrT, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter modify_view_style : Proc(IResultData2*, Win32cr::System::Mmc::MMC_RESULT_VIEW_STYLE, Win32cr::System::Mmc::MMC_RESULT_VIEW_STYLE, Win32cr::Foundation::HRESULT)
+    getter set_view_mode : Proc(IResultData2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_view_mode : Proc(IResultData2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter update_item : Proc(IResultData2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter sort : Proc(IResultData2*, Int32, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_desc_bar_text : Proc(IResultData2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_item_count : Proc(IResultData2*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter rename_result_item : Proc(IResultData2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert_item, @delete_item, @find_item_by_l_param, @delete_all_rslt_items, @set_item, @get_item, @get_next_item, @modify_item_state, @modify_view_style, @set_view_mode, @get_view_mode, @update_item, @sort, @set_desc_bar_text, @set_item_count, @rename_result_item)
+    end
+  end
 
   @[Extern]
-  record IResultData2, lpVtbl : IResultData2Vtable* do
+  struct IResultData2
     GUID = LibC::GUID.new(0xf36e0eb_u32, 0xa7f1_u16, 0x4a81_u16, StaticArray[0xbe_u8, 0x5a_u8, 0x92_u8, 0x47_u8, 0xf7_u8, 0xde_u8, 0x4b_u8, 0x1b_u8])
+    getter lpVtbl : IResultData2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResultData2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

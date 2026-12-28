@@ -101,23 +101,27 @@ module Win32cr::Networking::DeliveryOptimization
   end
 
   @[Extern]
-
-  record IDODownloadVtable,
-    query_interface : Proc(IDODownload*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDODownload*, UInt32),
-    release : Proc(IDODownload*, UInt32),
-    start : Proc(IDODownload*, Win32cr::Networking::DeliveryOptimization::DO_DOWNLOAD_RANGES_INFO*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IDODownload*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IDODownload*, Win32cr::Foundation::HRESULT),
-    finalize__ : Proc(IDODownload*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDODownload*, Win32cr::Networking::DeliveryOptimization::DO_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IDODownload*, Win32cr::Networking::DeliveryOptimization::DODownloadProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IDODownload*, Win32cr::Networking::DeliveryOptimization::DODownloadProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IDODownloadVtable
+    getter query_interface : Proc(IDODownload*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDODownload*, UInt32)
+    getter release : Proc(IDODownload*, UInt32)
+    getter start : Proc(IDODownload*, Win32cr::Networking::DeliveryOptimization::DO_DOWNLOAD_RANGES_INFO*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IDODownload*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IDODownload*, Win32cr::Foundation::HRESULT)
+    getter finalize__ : Proc(IDODownload*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDODownload*, Win32cr::Networking::DeliveryOptimization::DO_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IDODownload*, Win32cr::Networking::DeliveryOptimization::DODownloadProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IDODownload*, Win32cr::Networking::DeliveryOptimization::DODownloadProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @pause, @abort, @finalize__, @get_status, @get_property, @set_property)
+    end
+  end
 
   @[Extern]
-  record IDODownload, lpVtbl : IDODownloadVtable* do
+  struct IDODownload
     GUID = LibC::GUID.new(0xfbbd7fc0_u32, 0xc147_u16, 0x4727_u16, StaticArray[0xa3_u8, 0x8d_u8, 0x82_u8, 0x7e_u8, 0xf0_u8, 0x71_u8, 0xee_u8, 0x77_u8])
+    getter lpVtbl : IDODownloadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDODownload*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -152,17 +156,21 @@ module Win32cr::Networking::DeliveryOptimization
   end
 
   @[Extern]
-
-  record IDODownloadStatusCallbackVtable,
-    query_interface : Proc(IDODownloadStatusCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDODownloadStatusCallback*, UInt32),
-    release : Proc(IDODownloadStatusCallback*, UInt32),
-    on_status_change : Proc(IDODownloadStatusCallback*, Void*, Win32cr::Networking::DeliveryOptimization::DO_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IDODownloadStatusCallbackVtable
+    getter query_interface : Proc(IDODownloadStatusCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDODownloadStatusCallback*, UInt32)
+    getter release : Proc(IDODownloadStatusCallback*, UInt32)
+    getter on_status_change : Proc(IDODownloadStatusCallback*, Void*, Win32cr::Networking::DeliveryOptimization::DO_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_status_change)
+    end
+  end
 
   @[Extern]
-  record IDODownloadStatusCallback, lpVtbl : IDODownloadStatusCallbackVtable* do
+  struct IDODownloadStatusCallback
     GUID = LibC::GUID.new(0xd166e8e3_u32, 0xa90e_u16, 0x4392_u16, StaticArray[0x8e_u8, 0x87_u8, 0x5_u8, 0xe9_u8, 0x96_u8, 0xd3_u8, 0x74_u8, 0x7d_u8])
+    getter lpVtbl : IDODownloadStatusCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDODownloadStatusCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -179,18 +187,22 @@ module Win32cr::Networking::DeliveryOptimization
   end
 
   @[Extern]
-
-  record IDOManagerVtable,
-    query_interface : Proc(IDOManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDOManager*, UInt32),
-    release : Proc(IDOManager*, UInt32),
-    create_download : Proc(IDOManager*, Void**, Win32cr::Foundation::HRESULT),
-    enum_downloads : Proc(IDOManager*, Win32cr::Networking::DeliveryOptimization::DO_DOWNLOAD_ENUM_CATEGORY*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDOManagerVtable
+    getter query_interface : Proc(IDOManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDOManager*, UInt32)
+    getter release : Proc(IDOManager*, UInt32)
+    getter create_download : Proc(IDOManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_downloads : Proc(IDOManager*, Win32cr::Networking::DeliveryOptimization::DO_DOWNLOAD_ENUM_CATEGORY*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_download, @enum_downloads)
+    end
+  end
 
   @[Extern]
-  record IDOManager, lpVtbl : IDOManagerVtable* do
+  struct IDOManager
     GUID = LibC::GUID.new(0x400e2d4a_u32, 0x1431_u16, 0x4c1a_u16, StaticArray[0xa7_u8, 0x48_u8, 0x39_u8, 0xca_u8, 0x47_u8, 0x2c_u8, 0xfd_u8, 0xb1_u8])
+    getter lpVtbl : IDOManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDOManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -1441,18 +1441,22 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IFEClassFactoryVtable,
-    query_interface : Proc(IFEClassFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFEClassFactory*, UInt32),
-    release : Proc(IFEClassFactory*, UInt32),
-    create_instance : Proc(IFEClassFactory*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    lock_server : Proc(IFEClassFactory*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFEClassFactoryVtable
+    getter query_interface : Proc(IFEClassFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFEClassFactory*, UInt32)
+    getter release : Proc(IFEClassFactory*, UInt32)
+    getter create_instance : Proc(IFEClassFactory*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter lock_server : Proc(IFEClassFactory*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_instance, @lock_server)
+    end
+  end
 
   @[Extern]
-  record IFEClassFactory, lpVtbl : IFEClassFactoryVtable* do
+  struct IFEClassFactory
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IFEClassFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFEClassFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1472,20 +1476,24 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IFECommonVtable,
-    query_interface : Proc(IFECommon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFECommon*, UInt32),
-    release : Proc(IFECommon*, UInt32),
-    is_default_ime : Proc(IFECommon*, Win32cr::Foundation::PSTR, Int32, Win32cr::Foundation::HRESULT),
-    set_default_ime : Proc(IFECommon*, Win32cr::Foundation::HRESULT),
-    invoke_word_reg_dialog : Proc(IFECommon*, Win32cr::UI::Input::Ime::IMEDLG*, Win32cr::Foundation::HRESULT),
-    invoke_dict_tool_dialog : Proc(IFECommon*, Win32cr::UI::Input::Ime::IMEDLG*, Win32cr::Foundation::HRESULT)
-
+  struct IFECommonVtable
+    getter query_interface : Proc(IFECommon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFECommon*, UInt32)
+    getter release : Proc(IFECommon*, UInt32)
+    getter is_default_ime : Proc(IFECommon*, Win32cr::Foundation::PSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter set_default_ime : Proc(IFECommon*, Win32cr::Foundation::HRESULT)
+    getter invoke_word_reg_dialog : Proc(IFECommon*, Win32cr::UI::Input::Ime::IMEDLG*, Win32cr::Foundation::HRESULT)
+    getter invoke_dict_tool_dialog : Proc(IFECommon*, Win32cr::UI::Input::Ime::IMEDLG*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_default_ime, @set_default_ime, @invoke_word_reg_dialog, @invoke_dict_tool_dialog)
+    end
+  end
 
   @[Extern]
-  record IFECommon, lpVtbl : IFECommonVtable* do
+  struct IFECommon
     GUID = LibC::GUID.new(0x19f7151_u32, 0xe6db_u16, 0x11d0_u16, StaticArray[0x83_u8, 0xc3_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xdd_u8, 0xb8_u8, 0x2e_u8])
+    getter lpVtbl : IFECommonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFECommon*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1511,22 +1519,26 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IFELanguageVtable,
-    query_interface : Proc(IFELanguage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFELanguage*, UInt32),
-    release : Proc(IFELanguage*, UInt32),
-    open : Proc(IFELanguage*, Win32cr::Foundation::HRESULT),
-    close : Proc(IFELanguage*, Win32cr::Foundation::HRESULT),
-    get_j_morph_result : Proc(IFELanguage*, UInt32, UInt32, Int32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::UI::Input::Ime::MORRSLT**, Win32cr::Foundation::HRESULT),
-    get_conversion_mode_caps : Proc(IFELanguage*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_phonetic : Proc(IFELanguage*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_conversion : Proc(IFELanguage*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IFELanguageVtable
+    getter query_interface : Proc(IFELanguage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFELanguage*, UInt32)
+    getter release : Proc(IFELanguage*, UInt32)
+    getter open : Proc(IFELanguage*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IFELanguage*, Win32cr::Foundation::HRESULT)
+    getter get_j_morph_result : Proc(IFELanguage*, UInt32, UInt32, Int32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::UI::Input::Ime::MORRSLT**, Win32cr::Foundation::HRESULT)
+    getter get_conversion_mode_caps : Proc(IFELanguage*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_phonetic : Proc(IFELanguage*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_conversion : Proc(IFELanguage*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @close, @get_j_morph_result, @get_conversion_mode_caps, @get_phonetic, @get_conversion)
+    end
+  end
 
   @[Extern]
-  record IFELanguage, lpVtbl : IFELanguageVtable* do
+  struct IFELanguage
     GUID = LibC::GUID.new(0x19f7152_u32, 0xe6db_u16, 0x11d0_u16, StaticArray[0x83_u8, 0xc3_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xdd_u8, 0xb8_u8, 0x2e_u8])
+    getter lpVtbl : IFELanguageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFELanguage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1558,33 +1570,37 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IFEDictionaryVtable,
-    query_interface : Proc(IFEDictionary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFEDictionary*, UInt32),
-    release : Proc(IFEDictionary*, UInt32),
-    open : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Win32cr::UI::Input::Ime::IMESHF*, Win32cr::Foundation::HRESULT),
-    close : Proc(IFEDictionary*, Win32cr::Foundation::HRESULT),
-    get_header : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Win32cr::UI::Input::Ime::IMESHF*, Win32cr::UI::Input::Ime::IMEFMT*, UInt32*, Win32cr::Foundation::HRESULT),
-    display_property : Proc(IFEDictionary*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_pos_table : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::POSTBL**, Int32*, Win32cr::Foundation::HRESULT),
-    get_words : Proc(IFEDictionary*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    next_words : Proc(IFEDictionary*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    create : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Win32cr::UI::Input::Ime::IMESHF*, Win32cr::Foundation::HRESULT),
-    set_header : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMESHF*, Win32cr::Foundation::HRESULT),
-    exist_word : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMEWRD*, Win32cr::Foundation::HRESULT),
-    exist_dependency : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMEDP*, Win32cr::Foundation::HRESULT),
-    register_word : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMEREG, Win32cr::UI::Input::Ime::IMEWRD*, Win32cr::Foundation::HRESULT),
-    register_dependency : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMEREG, Win32cr::UI::Input::Ime::IMEDP*, Win32cr::Foundation::HRESULT),
-    get_dependencies : Proc(IFEDictionary*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::UI::Input::Ime::IMEREL, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    next_dependencies : Proc(IFEDictionary*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_from_old_msime : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Win32cr::UI::Input::Ime::PFNLOG, Win32cr::UI::Input::Ime::IMEREG, Win32cr::Foundation::HRESULT),
-    convert_from_user_to_sys : Proc(IFEDictionary*, Win32cr::Foundation::HRESULT)
-
+  struct IFEDictionaryVtable
+    getter query_interface : Proc(IFEDictionary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFEDictionary*, UInt32)
+    getter release : Proc(IFEDictionary*, UInt32)
+    getter open : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Win32cr::UI::Input::Ime::IMESHF*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IFEDictionary*, Win32cr::Foundation::HRESULT)
+    getter get_header : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Win32cr::UI::Input::Ime::IMESHF*, Win32cr::UI::Input::Ime::IMEFMT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter display_property : Proc(IFEDictionary*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_pos_table : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::POSTBL**, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_words : Proc(IFEDictionary*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next_words : Proc(IFEDictionary*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Win32cr::UI::Input::Ime::IMESHF*, Win32cr::Foundation::HRESULT)
+    getter set_header : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMESHF*, Win32cr::Foundation::HRESULT)
+    getter exist_word : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMEWRD*, Win32cr::Foundation::HRESULT)
+    getter exist_dependency : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMEDP*, Win32cr::Foundation::HRESULT)
+    getter register_word : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMEREG, Win32cr::UI::Input::Ime::IMEWRD*, Win32cr::Foundation::HRESULT)
+    getter register_dependency : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMEREG, Win32cr::UI::Input::Ime::IMEDP*, Win32cr::Foundation::HRESULT)
+    getter get_dependencies : Proc(IFEDictionary*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::UI::Input::Ime::IMEREL, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next_dependencies : Proc(IFEDictionary*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_from_old_msime : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Win32cr::UI::Input::Ime::PFNLOG, Win32cr::UI::Input::Ime::IMEREG, Win32cr::Foundation::HRESULT)
+    getter convert_from_user_to_sys : Proc(IFEDictionary*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @close, @get_header, @display_property, @get_pos_table, @get_words, @next_words, @create, @set_header, @exist_word, @exist_dependency, @register_word, @register_dependency, @get_dependencies, @next_dependencies, @convert_from_old_msime, @convert_from_user_to_sys)
+    end
+  end
 
   @[Extern]
-  record IFEDictionary, lpVtbl : IFEDictionaryVtable* do
+  struct IFEDictionary
     GUID = LibC::GUID.new(0x19f7153_u32, 0xe6db_u16, 0x11d0_u16, StaticArray[0x83_u8, 0xc3_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xdd_u8, 0xb8_u8, 0x2e_u8])
+    getter lpVtbl : IFEDictionaryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFEDictionary*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1649,17 +1665,21 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IImeSpecifyAppletsVtable,
-    query_interface : Proc(IImeSpecifyApplets*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImeSpecifyApplets*, UInt32),
-    release : Proc(IImeSpecifyApplets*, UInt32),
-    get_applet_iid_list : Proc(IImeSpecifyApplets*, LibC::GUID*, Win32cr::UI::Input::Ime::APPLETIDLIST*, Win32cr::Foundation::HRESULT)
-
+  struct IImeSpecifyAppletsVtable
+    getter query_interface : Proc(IImeSpecifyApplets*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImeSpecifyApplets*, UInt32)
+    getter release : Proc(IImeSpecifyApplets*, UInt32)
+    getter get_applet_iid_list : Proc(IImeSpecifyApplets*, LibC::GUID*, Win32cr::UI::Input::Ime::APPLETIDLIST*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_applet_iid_list)
+    end
+  end
 
   @[Extern]
-  record IImeSpecifyApplets, lpVtbl : IImeSpecifyAppletsVtable* do
+  struct IImeSpecifyApplets
     GUID = LibC::GUID.new(0x5d8e643c_u32, 0xc3a9_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xef_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc_u8, 0x8b_u8, 0x6d_u8])
+    getter lpVtbl : IImeSpecifyAppletsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImeSpecifyApplets*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1676,21 +1696,25 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IImePadAppletVtable,
-    query_interface : Proc(IImePadApplet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImePadApplet*, UInt32),
-    release : Proc(IImePadApplet*, UInt32),
-    initialize__ : Proc(IImePadApplet*, Void*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IImePadApplet*, Win32cr::Foundation::HRESULT),
-    get_applet_config : Proc(IImePadApplet*, Win32cr::UI::Input::Ime::IMEAPPLETCFG*, Win32cr::Foundation::HRESULT),
-    create_ui : Proc(IImePadApplet*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::IMEAPPLETUI*, Win32cr::Foundation::HRESULT),
-    notify : Proc(IImePadApplet*, Void*, Int32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
-
+  struct IImePadAppletVtable
+    getter query_interface : Proc(IImePadApplet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImePadApplet*, UInt32)
+    getter release : Proc(IImePadApplet*, UInt32)
+    getter initialize__ : Proc(IImePadApplet*, Void*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IImePadApplet*, Win32cr::Foundation::HRESULT)
+    getter get_applet_config : Proc(IImePadApplet*, Win32cr::UI::Input::Ime::IMEAPPLETCFG*, Win32cr::Foundation::HRESULT)
+    getter create_ui : Proc(IImePadApplet*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::IMEAPPLETUI*, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(IImePadApplet*, Void*, Int32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @terminate, @get_applet_config, @create_ui, @notify)
+    end
+  end
 
   @[Extern]
-  record IImePadApplet, lpVtbl : IImePadAppletVtable* do
+  struct IImePadApplet
     GUID = LibC::GUID.new(0x5d8e643b_u32, 0xc3a9_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xef_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc_u8, 0x8b_u8, 0x6d_u8])
+    getter lpVtbl : IImePadAppletVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImePadApplet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1719,17 +1743,21 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IImePadVtable,
-    query_interface : Proc(IImePad*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImePad*, UInt32),
-    release : Proc(IImePad*, UInt32),
-    request : Proc(IImePad*, Void*, Win32cr::UI::Input::Ime::IME_PAD_REQUEST_FLAGS, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
-
+  struct IImePadVtable
+    getter query_interface : Proc(IImePad*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImePad*, UInt32)
+    getter release : Proc(IImePad*, UInt32)
+    getter request : Proc(IImePad*, Void*, Win32cr::UI::Input::Ime::IME_PAD_REQUEST_FLAGS, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @request)
+    end
+  end
 
   @[Extern]
-  record IImePad, lpVtbl : IImePadVtable* do
+  struct IImePad
     GUID = LibC::GUID.new(0x5d8e643a_u32, 0xc3a9_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xef_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc_u8, 0x8b_u8, 0x6d_u8])
+    getter lpVtbl : IImePadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImePad*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1746,18 +1774,22 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IImePlugInDictDictionaryListVtable,
-    query_interface : Proc(IImePlugInDictDictionaryList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImePlugInDictDictionaryList*, UInt32),
-    release : Proc(IImePlugInDictDictionaryList*, UInt32),
-    get_dictionaries_in_use : Proc(IImePlugInDictDictionaryList*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    delete_dictionary : Proc(IImePlugInDictDictionaryList*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IImePlugInDictDictionaryListVtable
+    getter query_interface : Proc(IImePlugInDictDictionaryList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImePlugInDictDictionaryList*, UInt32)
+    getter release : Proc(IImePlugInDictDictionaryList*, UInt32)
+    getter get_dictionaries_in_use : Proc(IImePlugInDictDictionaryList*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter delete_dictionary : Proc(IImePlugInDictDictionaryList*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dictionaries_in_use, @delete_dictionary)
+    end
+  end
 
   @[Extern]
-  record IImePlugInDictDictionaryList, lpVtbl : IImePlugInDictDictionaryListVtable* do
+  struct IImePlugInDictDictionaryList
     GUID = LibC::GUID.new(0x98752974_u32, 0xb0a6_u16, 0x489b_u16, StaticArray[0x8f_u8, 0x6f_u8, 0xbf_u8, 0xf3_u8, 0x76_u8, 0x9c_u8, 0x8e_u8, 0xeb_u8])
+    getter lpVtbl : IImePlugInDictDictionaryListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImePlugInDictDictionaryList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1777,20 +1809,24 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IEnumRegisterWordAVtable,
-    query_interface : Proc(IEnumRegisterWordA*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumRegisterWordA*, UInt32),
-    release : Proc(IEnumRegisterWordA*, UInt32),
-    clone : Proc(IEnumRegisterWordA*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumRegisterWordA*, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDA*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumRegisterWordA*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumRegisterWordA*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumRegisterWordAVtable
+    getter query_interface : Proc(IEnumRegisterWordA*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumRegisterWordA*, UInt32)
+    getter release : Proc(IEnumRegisterWordA*, UInt32)
+    getter clone : Proc(IEnumRegisterWordA*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumRegisterWordA*, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDA*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumRegisterWordA*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumRegisterWordA*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumRegisterWordA, lpVtbl : IEnumRegisterWordAVtable* do
+  struct IEnumRegisterWordA
     GUID = LibC::GUID.new(0x8c03412_u32, 0xf96b_u16, 0x11d0_u16, StaticArray[0xa4_u8, 0x75_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xcc_u8, 0x59_u8])
+    getter lpVtbl : IEnumRegisterWordAVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumRegisterWordA*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1816,20 +1852,24 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IEnumRegisterWordWVtable,
-    query_interface : Proc(IEnumRegisterWordW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumRegisterWordW*, UInt32),
-    release : Proc(IEnumRegisterWordW*, UInt32),
-    clone : Proc(IEnumRegisterWordW*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumRegisterWordW*, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumRegisterWordW*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumRegisterWordW*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumRegisterWordWVtable
+    getter query_interface : Proc(IEnumRegisterWordW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumRegisterWordW*, UInt32)
+    getter release : Proc(IEnumRegisterWordW*, UInt32)
+    getter clone : Proc(IEnumRegisterWordW*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumRegisterWordW*, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumRegisterWordW*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumRegisterWordW*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumRegisterWordW, lpVtbl : IEnumRegisterWordWVtable* do
+  struct IEnumRegisterWordW
     GUID = LibC::GUID.new(0x4955dd31_u32, 0xb159_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xcf_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xcc_u8, 0x59_u8])
+    getter lpVtbl : IEnumRegisterWordWVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumRegisterWordW*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1855,20 +1895,24 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IEnumInputContextVtable,
-    query_interface : Proc(IEnumInputContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumInputContext*, UInt32),
-    release : Proc(IEnumInputContext*, UInt32),
-    clone : Proc(IEnumInputContext*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumInputContext*, UInt32, Win32cr::UI::Input::Ime::HIMC*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumInputContext*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumInputContext*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumInputContextVtable
+    getter query_interface : Proc(IEnumInputContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumInputContext*, UInt32)
+    getter release : Proc(IEnumInputContext*, UInt32)
+    getter clone : Proc(IEnumInputContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumInputContext*, UInt32, Win32cr::UI::Input::Ime::HIMC*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumInputContext*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumInputContext*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumInputContext, lpVtbl : IEnumInputContextVtable* do
+  struct IEnumInputContext
     GUID = LibC::GUID.new(0x9b5eab0_u32, 0xf997_u16, 0x11d1_u16, StaticArray[0x93_u8, 0xd4_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : IEnumInputContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumInputContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1894,18 +1938,22 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IActiveIMMRegistrarVtable,
-    query_interface : Proc(IActiveIMMRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveIMMRegistrar*, UInt32),
-    release : Proc(IActiveIMMRegistrar*, UInt32),
-    register_ime : Proc(IActiveIMMRegistrar*, LibC::GUID*, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unregister_ime : Proc(IActiveIMMRegistrar*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveIMMRegistrarVtable
+    getter query_interface : Proc(IActiveIMMRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveIMMRegistrar*, UInt32)
+    getter release : Proc(IActiveIMMRegistrar*, UInt32)
+    getter register_ime : Proc(IActiveIMMRegistrar*, LibC::GUID*, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_ime : Proc(IActiveIMMRegistrar*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_ime, @unregister_ime)
+    end
+  end
 
   @[Extern]
-  record IActiveIMMRegistrar, lpVtbl : IActiveIMMRegistrarVtable* do
+  struct IActiveIMMRegistrar
     GUID = LibC::GUID.new(0xb3458082_u32, 0xbd00_u16, 0x11d1_u16, StaticArray[0x93_u8, 0x9b_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : IActiveIMMRegistrarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveIMMRegistrar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1925,21 +1973,25 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IActiveIMMMessagePumpOwnerVtable,
-    query_interface : Proc(IActiveIMMMessagePumpOwner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveIMMMessagePumpOwner*, UInt32),
-    release : Proc(IActiveIMMMessagePumpOwner*, UInt32),
-    start : Proc(IActiveIMMMessagePumpOwner*, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IActiveIMMMessagePumpOwner*, Win32cr::Foundation::HRESULT),
-    on_translate_message : Proc(IActiveIMMMessagePumpOwner*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IActiveIMMMessagePumpOwner*, UInt32*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IActiveIMMMessagePumpOwner*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IActiveIMMMessagePumpOwnerVtable
+    getter query_interface : Proc(IActiveIMMMessagePumpOwner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveIMMMessagePumpOwner*, UInt32)
+    getter release : Proc(IActiveIMMMessagePumpOwner*, UInt32)
+    getter start : Proc(IActiveIMMMessagePumpOwner*, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IActiveIMMMessagePumpOwner*, Win32cr::Foundation::HRESULT)
+    getter on_translate_message : Proc(IActiveIMMMessagePumpOwner*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IActiveIMMMessagePumpOwner*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IActiveIMMMessagePumpOwner*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @end__, @on_translate_message, @pause, @resume)
+    end
+  end
 
   @[Extern]
-  record IActiveIMMMessagePumpOwner, lpVtbl : IActiveIMMMessagePumpOwnerVtable* do
+  struct IActiveIMMMessagePumpOwner
     GUID = LibC::GUID.new(0xb5cf2cfa_u32, 0x8aeb_u16, 0x11d1_u16, StaticArray[0x93_u8, 0x64_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : IActiveIMMMessagePumpOwnerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveIMMMessagePumpOwner*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1968,84 +2020,88 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IActiveIMMAppVtable,
-    query_interface : Proc(IActiveIMMApp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveIMMApp*, UInt32),
-    release : Proc(IActiveIMMApp*, UInt32),
-    associate_context : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT),
-    configure_imea : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDA*, Win32cr::Foundation::HRESULT),
-    configure_imew : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, Win32cr::Foundation::HRESULT),
-    create_context : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT),
-    destroy_context : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT),
-    enum_register_word_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    enum_register_word_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    escape_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    escape_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    get_candidate_list_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_candidate_list_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_candidate_list_count_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_candidate_list_count_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_candidate_window : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, Win32cr::UI::Input::Ime::CANDIDATEFORM*, Win32cr::Foundation::HRESULT),
-    get_composition_font_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTA*, Win32cr::Foundation::HRESULT),
-    get_composition_font_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT),
-    get_composition_string_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Int32*, Void*, Win32cr::Foundation::HRESULT),
-    get_composition_string_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Int32*, Void*, Win32cr::Foundation::HRESULT),
-    get_composition_window : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::COMPOSITIONFORM*, Win32cr::Foundation::HRESULT),
-    get_context : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT),
-    get_conversion_list_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_conversion_list_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_conversion_status : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_default_ime_wnd : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_description_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_description_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_guide_line_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_guide_line_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ime_file_name_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ime_file_name_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_open_status : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_register_word_style_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::UI::Input::Ime::STYLEBUFA*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_register_word_style_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::UI::Input::Ime::STYLEBUFW*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status_window_pos : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    get_virtual_key : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32*, Win32cr::Foundation::HRESULT),
-    install_imea : Proc(IActiveIMMApp*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT),
-    install_imew : Proc(IActiveIMMApp*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT),
-    is_ime : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT),
-    is_ui_message_a : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    is_ui_message_w : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    notify_ime : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    register_word_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    register_word_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    release_context : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT),
-    set_candidate_window : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::CANDIDATEFORM*, Win32cr::Foundation::HRESULT),
-    set_composition_font_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTA*, Win32cr::Foundation::HRESULT),
-    set_composition_font_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT),
-    set_composition_string_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_composition_string_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_composition_window : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::COMPOSITIONFORM*, Win32cr::Foundation::HRESULT),
-    set_conversion_status : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_open_status : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_status_window_pos : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    simulate_hot_key : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    unregister_word_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    unregister_word_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    activate : Proc(IActiveIMMApp*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(IActiveIMMApp*, Win32cr::Foundation::HRESULT),
-    on_def_window_proc : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    filter_client_windows : Proc(IActiveIMMApp*, UInt16*, UInt32, Win32cr::Foundation::HRESULT),
-    get_code_page_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32*, Win32cr::Foundation::HRESULT),
-    get_lang_id : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt16*, Win32cr::Foundation::HRESULT),
-    associate_context_ex : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, UInt32, Win32cr::Foundation::HRESULT),
-    disable_ime : Proc(IActiveIMMApp*, UInt32, Win32cr::Foundation::HRESULT),
-    get_ime_menu_items_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ime_menu_items_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_input_context : Proc(IActiveIMMApp*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveIMMAppVtable
+    getter query_interface : Proc(IActiveIMMApp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveIMMApp*, UInt32)
+    getter release : Proc(IActiveIMMApp*, UInt32)
+    getter associate_context : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT)
+    getter configure_imea : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDA*, Win32cr::Foundation::HRESULT)
+    getter configure_imew : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, Win32cr::Foundation::HRESULT)
+    getter create_context : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT)
+    getter destroy_context : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT)
+    getter enum_register_word_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_register_word_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter escape_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter escape_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_list_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_list_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_list_count_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_list_count_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_window : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, Win32cr::UI::Input::Ime::CANDIDATEFORM*, Win32cr::Foundation::HRESULT)
+    getter get_composition_font_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTA*, Win32cr::Foundation::HRESULT)
+    getter get_composition_font_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT)
+    getter get_composition_string_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Int32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_composition_string_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Int32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_composition_window : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::COMPOSITIONFORM*, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT)
+    getter get_conversion_list_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_conversion_list_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_conversion_status : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_default_ime_wnd : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_description_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_description_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_guide_line_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_guide_line_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ime_file_name_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ime_file_name_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_open_status : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_register_word_style_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::UI::Input::Ime::STYLEBUFA*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_register_word_style_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::UI::Input::Ime::STYLEBUFW*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status_window_pos : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter get_virtual_key : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32*, Win32cr::Foundation::HRESULT)
+    getter install_imea : Proc(IActiveIMMApp*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT)
+    getter install_imew : Proc(IActiveIMMApp*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT)
+    getter is_ime : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT)
+    getter is_ui_message_a : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter is_ui_message_w : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter notify_ime : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter register_word_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter register_word_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter release_context : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT)
+    getter set_candidate_window : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::CANDIDATEFORM*, Win32cr::Foundation::HRESULT)
+    getter set_composition_font_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTA*, Win32cr::Foundation::HRESULT)
+    getter set_composition_font_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT)
+    getter set_composition_string_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_composition_string_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_composition_window : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::COMPOSITIONFORM*, Win32cr::Foundation::HRESULT)
+    getter set_conversion_status : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_open_status : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_status_window_pos : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter simulate_hot_key : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter unregister_word_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_word_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IActiveIMMApp*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(IActiveIMMApp*, Win32cr::Foundation::HRESULT)
+    getter on_def_window_proc : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter filter_client_windows : Proc(IActiveIMMApp*, UInt16*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_code_page_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_lang_id : Proc(IActiveIMMApp*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt16*, Win32cr::Foundation::HRESULT)
+    getter associate_context_ex : Proc(IActiveIMMApp*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_ime : Proc(IActiveIMMApp*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_ime_menu_items_a : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ime_menu_items_w : Proc(IActiveIMMApp*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_input_context : Proc(IActiveIMMApp*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @associate_context, @configure_imea, @configure_imew, @create_context, @destroy_context, @enum_register_word_a, @enum_register_word_w, @escape_a, @escape_w, @get_candidate_list_a, @get_candidate_list_w, @get_candidate_list_count_a, @get_candidate_list_count_w, @get_candidate_window, @get_composition_font_a, @get_composition_font_w, @get_composition_string_a, @get_composition_string_w, @get_composition_window, @get_context, @get_conversion_list_a, @get_conversion_list_w, @get_conversion_status, @get_default_ime_wnd, @get_description_a, @get_description_w, @get_guide_line_a, @get_guide_line_w, @get_ime_file_name_a, @get_ime_file_name_w, @get_open_status, @get_property, @get_register_word_style_a, @get_register_word_style_w, @get_status_window_pos, @get_virtual_key, @install_imea, @install_imew, @is_ime, @is_ui_message_a, @is_ui_message_w, @notify_ime, @register_word_a, @register_word_w, @release_context, @set_candidate_window, @set_composition_font_a, @set_composition_font_w, @set_composition_string_a, @set_composition_string_w, @set_composition_window, @set_conversion_status, @set_open_status, @set_status_window_pos, @simulate_hot_key, @unregister_word_a, @unregister_word_w, @activate, @deactivate, @on_def_window_proc, @filter_client_windows, @get_code_page_a, @get_lang_id, @associate_context_ex, @disable_ime, @get_ime_menu_items_a, @get_ime_menu_items_w, @enum_input_context)
+    end
+  end
 
   @[Extern]
-  record IActiveIMMApp, lpVtbl : IActiveIMMAppVtable* do
+  struct IActiveIMMApp
     GUID = LibC::GUID.new(0x8c0e040_u32, 0x62d1_u16, 0x11d1_u16, StaticArray[0x93_u8, 0x26_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : IActiveIMMAppVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveIMMApp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2263,104 +2319,108 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IActiveIMMIMEVtable,
-    query_interface : Proc(IActiveIMMIME*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveIMMIME*, UInt32),
-    release : Proc(IActiveIMMIME*, UInt32),
-    associate_context : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT),
-    configure_imea : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDA*, Win32cr::Foundation::HRESULT),
-    configure_imew : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, Win32cr::Foundation::HRESULT),
-    create_context : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT),
-    destroy_context : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT),
-    enum_register_word_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    enum_register_word_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    escape_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    escape_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    get_candidate_list_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_candidate_list_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_candidate_list_count_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_candidate_list_count_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_candidate_window : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Win32cr::UI::Input::Ime::CANDIDATEFORM*, Win32cr::Foundation::HRESULT),
-    get_composition_font_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTA*, Win32cr::Foundation::HRESULT),
-    get_composition_font_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT),
-    get_composition_string_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Int32*, Void*, Win32cr::Foundation::HRESULT),
-    get_composition_string_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Int32*, Void*, Win32cr::Foundation::HRESULT),
-    get_composition_window : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::COMPOSITIONFORM*, Win32cr::Foundation::HRESULT),
-    get_context : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT),
-    get_conversion_list_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_conversion_list_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_conversion_status : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_default_ime_wnd : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_description_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_description_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_guide_line_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_guide_line_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ime_file_name_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ime_file_name_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_open_status : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_register_word_style_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::UI::Input::Ime::STYLEBUFA*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_register_word_style_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::UI::Input::Ime::STYLEBUFW*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status_window_pos : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    get_virtual_key : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32*, Win32cr::Foundation::HRESULT),
-    install_imea : Proc(IActiveIMMIME*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT),
-    install_imew : Proc(IActiveIMMIME*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT),
-    is_ime : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT),
-    is_ui_message_a : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    is_ui_message_w : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    notify_ime : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    register_word_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    register_word_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    release_context : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT),
-    set_candidate_window : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::CANDIDATEFORM*, Win32cr::Foundation::HRESULT),
-    set_composition_font_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTA*, Win32cr::Foundation::HRESULT),
-    set_composition_font_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT),
-    set_composition_string_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_composition_string_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_composition_window : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::COMPOSITIONFORM*, Win32cr::Foundation::HRESULT),
-    set_conversion_status : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_open_status : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_status_window_pos : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    simulate_hot_key : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    unregister_word_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    unregister_word_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    generate_message : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT),
-    lock_imc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::INPUTCONTEXT**, Win32cr::Foundation::HRESULT),
-    unlock_imc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT),
-    get_imc_lock_count : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32*, Win32cr::Foundation::HRESULT),
-    create_imcc : Proc(IActiveIMMIME*, UInt32, Win32cr::UI::Input::Ime::HIMCC*, Win32cr::Foundation::HRESULT),
-    destroy_imcc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, Win32cr::Foundation::HRESULT),
-    lock_imcc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, Void**, Win32cr::Foundation::HRESULT),
-    unlock_imcc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, Win32cr::Foundation::HRESULT),
-    re_size_imcc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, UInt32, Win32cr::UI::Input::Ime::HIMCC*, Win32cr::Foundation::HRESULT),
-    get_imcc_size : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, UInt32*, Win32cr::Foundation::HRESULT),
-    get_imcc_lock_count : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, UInt32*, Win32cr::Foundation::HRESULT),
-    get_hot_key : Proc(IActiveIMMIME*, UInt32, UInt32*, UInt32*, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT),
-    set_hot_key : Proc(IActiveIMMIME*, UInt32, UInt32, UInt32, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT),
-    create_soft_keyboard : Proc(IActiveIMMIME*, UInt32, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    destroy_soft_keyboard : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    show_soft_keyboard : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Int32, Win32cr::Foundation::HRESULT),
-    get_code_page_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32*, Win32cr::Foundation::HRESULT),
-    get_lang_id : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt16*, Win32cr::Foundation::HRESULT),
-    keybd_event : Proc(IActiveIMMIME*, UInt16, UInt8, UInt8, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    lock_modal : Proc(IActiveIMMIME*, Win32cr::Foundation::HRESULT),
-    unlock_modal : Proc(IActiveIMMIME*, Win32cr::Foundation::HRESULT),
-    associate_context_ex : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, UInt32, Win32cr::Foundation::HRESULT),
-    disable_ime : Proc(IActiveIMMIME*, UInt32, Win32cr::Foundation::HRESULT),
-    get_ime_menu_items_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ime_menu_items_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_input_context : Proc(IActiveIMMIME*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    request_message_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    request_message_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    send_imca : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    send_imcw : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    is_sleeping : Proc(IActiveIMMIME*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveIMMIMEVtable
+    getter query_interface : Proc(IActiveIMMIME*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveIMMIME*, UInt32)
+    getter release : Proc(IActiveIMMIME*, UInt32)
+    getter associate_context : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT)
+    getter configure_imea : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDA*, Win32cr::Foundation::HRESULT)
+    getter configure_imew : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, Win32cr::Foundation::HRESULT)
+    getter create_context : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT)
+    getter destroy_context : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT)
+    getter enum_register_word_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_register_word_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter escape_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter escape_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_list_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_list_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_list_count_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_list_count_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_candidate_window : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Win32cr::UI::Input::Ime::CANDIDATEFORM*, Win32cr::Foundation::HRESULT)
+    getter get_composition_font_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTA*, Win32cr::Foundation::HRESULT)
+    getter get_composition_font_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT)
+    getter get_composition_string_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Int32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_composition_string_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Int32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_composition_window : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::COMPOSITIONFORM*, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC*, Win32cr::Foundation::HRESULT)
+    getter get_conversion_list_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_conversion_list_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_conversion_status : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_default_ime_wnd : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_description_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_description_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_guide_line_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_guide_line_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ime_file_name_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ime_file_name_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_open_status : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_register_word_style_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::UI::Input::Ime::STYLEBUFA*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_register_word_style_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::UI::Input::Ime::STYLEBUFW*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status_window_pos : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter get_virtual_key : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32*, Win32cr::Foundation::HRESULT)
+    getter install_imea : Proc(IActiveIMMIME*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT)
+    getter install_imew : Proc(IActiveIMMIME*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT)
+    getter is_ime : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT)
+    getter is_ui_message_a : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter is_ui_message_w : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter notify_ime : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter register_word_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter register_word_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter release_context : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT)
+    getter set_candidate_window : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::CANDIDATEFORM*, Win32cr::Foundation::HRESULT)
+    getter set_composition_font_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTA*, Win32cr::Foundation::HRESULT)
+    getter set_composition_font_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT)
+    getter set_composition_string_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_composition_string_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_composition_window : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::COMPOSITIONFORM*, Win32cr::Foundation::HRESULT)
+    getter set_conversion_status : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_open_status : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_status_window_pos : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter simulate_hot_key : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter unregister_word_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_word_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter generate_message : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT)
+    getter lock_imc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::UI::Input::Ime::INPUTCONTEXT**, Win32cr::Foundation::HRESULT)
+    getter unlock_imc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::HRESULT)
+    getter get_imc_lock_count : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_imcc : Proc(IActiveIMMIME*, UInt32, Win32cr::UI::Input::Ime::HIMCC*, Win32cr::Foundation::HRESULT)
+    getter destroy_imcc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, Win32cr::Foundation::HRESULT)
+    getter lock_imcc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, Void**, Win32cr::Foundation::HRESULT)
+    getter unlock_imcc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, Win32cr::Foundation::HRESULT)
+    getter re_size_imcc : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, UInt32, Win32cr::UI::Input::Ime::HIMCC*, Win32cr::Foundation::HRESULT)
+    getter get_imcc_size : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_imcc_lock_count : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMCC, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_hot_key : Proc(IActiveIMMIME*, UInt32, UInt32*, UInt32*, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT)
+    getter set_hot_key : Proc(IActiveIMMIME*, UInt32, UInt32, UInt32, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT)
+    getter create_soft_keyboard : Proc(IActiveIMMIME*, UInt32, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter destroy_soft_keyboard : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter show_soft_keyboard : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Int32, Win32cr::Foundation::HRESULT)
+    getter get_code_page_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_lang_id : Proc(IActiveIMMIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt16*, Win32cr::Foundation::HRESULT)
+    getter keybd_event : Proc(IActiveIMMIME*, UInt16, UInt8, UInt8, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter lock_modal : Proc(IActiveIMMIME*, Win32cr::Foundation::HRESULT)
+    getter unlock_modal : Proc(IActiveIMMIME*, Win32cr::Foundation::HRESULT)
+    getter associate_context_ex : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, Win32cr::UI::Input::Ime::HIMC, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_ime : Proc(IActiveIMMIME*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_ime_menu_items_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ime_menu_items_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_input_context : Proc(IActiveIMMIME*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter request_message_a : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter request_message_w : Proc(IActiveIMMIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter send_imca : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter send_imcw : Proc(IActiveIMMIME*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter is_sleeping : Proc(IActiveIMMIME*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @associate_context, @configure_imea, @configure_imew, @create_context, @destroy_context, @enum_register_word_a, @enum_register_word_w, @escape_a, @escape_w, @get_candidate_list_a, @get_candidate_list_w, @get_candidate_list_count_a, @get_candidate_list_count_w, @get_candidate_window, @get_composition_font_a, @get_composition_font_w, @get_composition_string_a, @get_composition_string_w, @get_composition_window, @get_context, @get_conversion_list_a, @get_conversion_list_w, @get_conversion_status, @get_default_ime_wnd, @get_description_a, @get_description_w, @get_guide_line_a, @get_guide_line_w, @get_ime_file_name_a, @get_ime_file_name_w, @get_open_status, @get_property, @get_register_word_style_a, @get_register_word_style_w, @get_status_window_pos, @get_virtual_key, @install_imea, @install_imew, @is_ime, @is_ui_message_a, @is_ui_message_w, @notify_ime, @register_word_a, @register_word_w, @release_context, @set_candidate_window, @set_composition_font_a, @set_composition_font_w, @set_composition_string_a, @set_composition_string_w, @set_composition_window, @set_conversion_status, @set_open_status, @set_status_window_pos, @simulate_hot_key, @unregister_word_a, @unregister_word_w, @generate_message, @lock_imc, @unlock_imc, @get_imc_lock_count, @create_imcc, @destroy_imcc, @lock_imcc, @unlock_imcc, @re_size_imcc, @get_imcc_size, @get_imcc_lock_count, @get_hot_key, @set_hot_key, @create_soft_keyboard, @destroy_soft_keyboard, @show_soft_keyboard, @get_code_page_a, @get_lang_id, @keybd_event, @lock_modal, @unlock_modal, @associate_context_ex, @disable_ime, @get_ime_menu_items_a, @get_ime_menu_items_w, @enum_input_context, @request_message_a, @request_message_w, @send_imca, @send_imcw, @is_sleeping)
+    end
+  end
 
   @[Extern]
-  record IActiveIMMIME, lpVtbl : IActiveIMMIMEVtable* do
+  struct IActiveIMMIME
     GUID = LibC::GUID.new(0x8c03411_u32, 0xf96b_u16, 0x11d0_u16, StaticArray[0xa4_u8, 0x75_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xcc_u8, 0x59_u8])
+    getter lpVtbl : IActiveIMMIMEVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveIMMIME*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2638,33 +2698,37 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IActiveIMEVtable,
-    query_interface : Proc(IActiveIME*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveIME*, UInt32),
-    release : Proc(IActiveIME*, UInt32),
-    inquire : Proc(IActiveIME*, UInt32, Win32cr::UI::Input::Ime::IMEINFO*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    conversion_list : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    configure : Proc(IActiveIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IActiveIME*, UInt32, Win32cr::Foundation::HRESULT),
-    escape : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    set_active_context : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    process_key : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    notify : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    select__ : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_composition_string : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    to_ascii_ex : Proc(IActiveIME*, UInt32, UInt32, UInt8*, UInt32, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    register_word : Proc(IActiveIME*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unregister_word : Proc(IActiveIME*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_register_word_style : Proc(IActiveIME*, UInt32, Win32cr::UI::Input::Ime::STYLEBUFW*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_register_word : Proc(IActiveIME*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_code_page_a : Proc(IActiveIME*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_lang_id : Proc(IActiveIME*, UInt16*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveIMEVtable
+    getter query_interface : Proc(IActiveIME*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveIME*, UInt32)
+    getter release : Proc(IActiveIME*, UInt32)
+    getter inquire : Proc(IActiveIME*, UInt32, Win32cr::UI::Input::Ime::IMEINFO*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter conversion_list : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter configure : Proc(IActiveIME*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IActiveIME*, UInt32, Win32cr::Foundation::HRESULT)
+    getter escape : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter set_active_context : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter process_key : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_composition_string : Proc(IActiveIME*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter to_ascii_ex : Proc(IActiveIME*, UInt32, UInt32, UInt8*, UInt32, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_word : Proc(IActiveIME*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_word : Proc(IActiveIME*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_register_word_style : Proc(IActiveIME*, UInt32, Win32cr::UI::Input::Ime::STYLEBUFW*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_register_word : Proc(IActiveIME*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_code_page_a : Proc(IActiveIME*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_lang_id : Proc(IActiveIME*, UInt16*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @inquire, @conversion_list, @configure, @destroy, @escape, @set_active_context, @process_key, @notify, @select__, @set_composition_string, @to_ascii_ex, @register_word, @unregister_word, @get_register_word_style, @enum_register_word, @get_code_page_a, @get_lang_id)
+    end
+  end
 
   @[Extern]
-  record IActiveIME, lpVtbl : IActiveIMEVtable* do
+  struct IActiveIME
     GUID = LibC::GUID.new(0x6fe20962_u32, 0xd077_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xe7_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xcc_u8, 0x59_u8])
+    getter lpVtbl : IActiveIMEVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveIME*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2729,35 +2793,39 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
-
-  record IActiveIME2Vtable,
-    query_interface : Proc(IActiveIME2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveIME2*, UInt32),
-    release : Proc(IActiveIME2*, UInt32),
-    inquire : Proc(IActiveIME2*, UInt32, Win32cr::UI::Input::Ime::IMEINFO*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    conversion_list : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT),
-    configure : Proc(IActiveIME2*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IActiveIME2*, UInt32, Win32cr::Foundation::HRESULT),
-    escape : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    set_active_context : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    process_key : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    notify : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    select__ : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_composition_string : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    to_ascii_ex : Proc(IActiveIME2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    register_word : Proc(IActiveIME2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unregister_word : Proc(IActiveIME2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_register_word_style : Proc(IActiveIME2*, UInt32, Win32cr::UI::Input::Ime::STYLEBUFW*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_register_word : Proc(IActiveIME2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_code_page_a : Proc(IActiveIME2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_lang_id : Proc(IActiveIME2*, UInt16*, Win32cr::Foundation::HRESULT),
-    sleep : Proc(IActiveIME2*, Win32cr::Foundation::HRESULT),
-    unsleep : Proc(IActiveIME2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IActiveIME2Vtable
+    getter query_interface : Proc(IActiveIME2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveIME2*, UInt32)
+    getter release : Proc(IActiveIME2*, UInt32)
+    getter inquire : Proc(IActiveIME2*, UInt32, Win32cr::UI::Input::Ime::IMEINFO*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter conversion_list : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::Ime::CANDIDATELIST*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter configure : Proc(IActiveIME2*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HWND, UInt32, Win32cr::UI::Input::Ime::REGISTERWORDW*, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IActiveIME2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter escape : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter set_active_context : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter process_key : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_composition_string : Proc(IActiveIME2*, Win32cr::UI::Input::Ime::HIMC, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter to_ascii_ex : Proc(IActiveIME2*, UInt32, UInt32, UInt8*, UInt32, Win32cr::UI::Input::Ime::HIMC, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_word : Proc(IActiveIME2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_word : Proc(IActiveIME2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_register_word_style : Proc(IActiveIME2*, UInt32, Win32cr::UI::Input::Ime::STYLEBUFW*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_register_word : Proc(IActiveIME2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_code_page_a : Proc(IActiveIME2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_lang_id : Proc(IActiveIME2*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter sleep : Proc(IActiveIME2*, Win32cr::Foundation::HRESULT)
+    getter unsleep : Proc(IActiveIME2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @inquire, @conversion_list, @configure, @destroy, @escape, @set_active_context, @process_key, @notify, @select__, @set_composition_string, @to_ascii_ex, @register_word, @unregister_word, @get_register_word_style, @enum_register_word, @get_code_page_a, @get_lang_id, @sleep, @unsleep)
+    end
+  end
 
   @[Extern]
-  record IActiveIME2, lpVtbl : IActiveIME2Vtable* do
+  struct IActiveIME2
     GUID = LibC::GUID.new(0xe1c4bf0e_u32, 0x2d53_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe1_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : IActiveIME2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveIME2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

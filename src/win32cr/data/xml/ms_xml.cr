@@ -873,21 +873,25 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMImplementationVtable,
-    query_interface : Proc(IXMLDOMImplementation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMImplementation*, UInt32),
-    release : Proc(IXMLDOMImplementation*, UInt32),
-    get_type_info_count : Proc(IXMLDOMImplementation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMImplementation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMImplementation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMImplementation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    hasFeature : Proc(IXMLDOMImplementation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMImplementationVtable
+    getter query_interface : Proc(IXMLDOMImplementation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMImplementation*, UInt32)
+    getter release : Proc(IXMLDOMImplementation*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMImplementation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMImplementation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMImplementation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMImplementation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter hasFeature : Proc(IXMLDOMImplementation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @hasFeature)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMImplementation, lpVtbl : IXMLDOMImplementationVtable* do
+  struct IXMLDOMImplementation
     GUID = LibC::GUID.new(0x2933bf8f_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMImplementationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMImplementation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -916,56 +920,60 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMNodeVtable,
-    query_interface : Proc(IXMLDOMNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMNode*, UInt32),
-    release : Proc(IXMLDOMNode*, UInt32),
-    get_type_info_count : Proc(IXMLDOMNode*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMNode*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMNode*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMNode*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMNode*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMNode*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMNode*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMNode*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMNode*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMNode*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMNode*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMNode*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMNode*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMNode*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMNode*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMNodeVtable
+    getter query_interface : Proc(IXMLDOMNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMNode*, UInt32)
+    getter release : Proc(IXMLDOMNode*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMNode*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMNode*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMNode*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMNode*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMNode*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMNode*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMNode*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMNode*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMNode*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMNode*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMNode*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMNode*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMNode*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMNode*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMNode*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMNode*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMNode, lpVtbl : IXMLDOMNodeVtable* do
+  struct IXMLDOMNode
     GUID = LibC::GUID.new(0x2933bf80_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMNodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMNode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1099,56 +1107,60 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMDocumentFragmentVtable,
-    query_interface : Proc(IXMLDOMDocumentFragment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMDocumentFragment*, UInt32),
-    release : Proc(IXMLDOMDocumentFragment*, UInt32),
-    get_type_info_count : Proc(IXMLDOMDocumentFragment*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMDocumentFragment*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMDocumentFragment*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMDocumentFragment*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMDocumentFragment*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMDocumentFragment*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMDocumentFragment*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMDocumentFragment*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMDocumentFragment*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMDocumentFragment*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMDocumentFragment*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMDocumentFragmentVtable
+    getter query_interface : Proc(IXMLDOMDocumentFragment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMDocumentFragment*, UInt32)
+    getter release : Proc(IXMLDOMDocumentFragment*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMDocumentFragment*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMDocumentFragment*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMDocumentFragment*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMDocumentFragment*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMDocumentFragment*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMDocumentFragment*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMDocumentFragment*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMDocumentFragment*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMDocumentFragment*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMDocumentFragment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMDocumentFragment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMDocumentFragment*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMDocumentFragment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMDocumentFragment*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMDocumentFragment, lpVtbl : IXMLDOMDocumentFragmentVtable* do
+  struct IXMLDOMDocumentFragment
     GUID = LibC::GUID.new(0x3efaa413_u32, 0x272f_u16, 0x11d2_u16, StaticArray[0x83_u8, 0x6f_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x7a_u8, 0x77_u8, 0x82_u8])
+    getter lpVtbl : IXMLDOMDocumentFragmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMDocumentFragment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1282,89 +1294,93 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMDocumentVtable,
-    query_interface : Proc(IXMLDOMDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMDocument*, UInt32),
-    release : Proc(IXMLDOMDocument*, UInt32),
-    get_type_info_count : Proc(IXMLDOMDocument*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMDocument*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMDocument*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMDocument*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMDocument*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMDocument*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMDocument*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMDocument*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMDocument*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMDocument*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMDocument*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_doctype : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_implementation : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_documentElement : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    putref_documentElement : Proc(IXMLDOMDocument*, Void*, Win32cr::Foundation::HRESULT),
-    createElement : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createDocumentFragment : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    createTextNode : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createComment : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createCDATASection : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createProcessingInstruction : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createAttribute : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createEntityReference : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getElementsByTagName : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createNode : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    nodeFromID : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    load : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IXMLDOMDocument*, Int32*, Win32cr::Foundation::HRESULT),
-    get_parseError : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_url : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_async : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_async : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    abort : Proc(IXMLDOMDocument*, Win32cr::Foundation::HRESULT),
-    loadXML : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    save : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_validateOnParse : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_validateOnParse : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_resolveExternals : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_resolveExternals : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_preserveWhiteSpace : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_preserveWhiteSpace : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_onreadystatechange : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_ondataavailable : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_ontransformnode : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMDocumentVtable
+    getter query_interface : Proc(IXMLDOMDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMDocument*, UInt32)
+    getter release : Proc(IXMLDOMDocument*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMDocument*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMDocument*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMDocument*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMDocument*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMDocument*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMDocument*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMDocument*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMDocument*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMDocument*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMDocument*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMDocument*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_doctype : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_implementation : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_documentElement : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_documentElement : Proc(IXMLDOMDocument*, Void*, Win32cr::Foundation::HRESULT)
+    getter createElement : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createDocumentFragment : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter createTextNode : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createComment : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createCDATASection : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createProcessingInstruction : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createAttribute : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createEntityReference : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getElementsByTagName : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createNode : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter nodeFromID : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IXMLDOMDocument*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_parseError : Proc(IXMLDOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_url : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_async : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_async : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IXMLDOMDocument*, Win32cr::Foundation::HRESULT)
+    getter loadXML : Proc(IXMLDOMDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_validateOnParse : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_validateOnParse : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_resolveExternals : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_resolveExternals : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_preserveWhiteSpace : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_preserveWhiteSpace : Proc(IXMLDOMDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_onreadystatechange : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_ondataavailable : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_ontransformnode : Proc(IXMLDOMDocument*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_doctype, @get_implementation, @get_documentElement, @putref_documentElement, @createElement, @createDocumentFragment, @createTextNode, @createComment, @createCDATASection, @createProcessingInstruction, @createAttribute, @createEntityReference, @getElementsByTagName, @createNode, @nodeFromID, @load, @get_readyState, @get_parseError, @get_url, @get_async, @put_async, @abort, @loadXML, @save, @get_validateOnParse, @put_validateOnParse, @get_resolveExternals, @put_resolveExternals, @get_preserveWhiteSpace, @put_preserveWhiteSpace, @put_onreadystatechange, @put_ondataavailable, @put_ontransformnode)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMDocument, lpVtbl : IXMLDOMDocumentVtable* do
+  struct IXMLDOMDocument
     GUID = LibC::GUID.new(0x2933bf81_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMDocumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMDocument*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1597,25 +1613,29 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMNodeListVtable,
-    query_interface : Proc(IXMLDOMNodeList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMNodeList*, UInt32),
-    release : Proc(IXMLDOMNodeList*, UInt32),
-    get_type_info_count : Proc(IXMLDOMNodeList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMNodeList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMNodeList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMNodeList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IXMLDOMNodeList*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMNodeList*, Int32*, Win32cr::Foundation::HRESULT),
-    nextNode : Proc(IXMLDOMNodeList*, Void**, Win32cr::Foundation::HRESULT),
-    reset : Proc(IXMLDOMNodeList*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(IXMLDOMNodeList*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMNodeListVtable
+    getter query_interface : Proc(IXMLDOMNodeList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMNodeList*, UInt32)
+    getter release : Proc(IXMLDOMNodeList*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMNodeList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMNodeList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMNodeList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMNodeList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IXMLDOMNodeList*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMNodeList*, Int32*, Win32cr::Foundation::HRESULT)
+    getter nextNode : Proc(IXMLDOMNodeList*, Void**, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IXMLDOMNodeList*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(IXMLDOMNodeList*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_item, @get_length, @nextNode, @reset, @get__newEnum)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMNodeList, lpVtbl : IXMLDOMNodeListVtable* do
+  struct IXMLDOMNodeList
     GUID = LibC::GUID.new(0x2933bf82_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMNodeListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMNodeList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1656,30 +1676,34 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMNamedNodeMapVtable,
-    query_interface : Proc(IXMLDOMNamedNodeMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMNamedNodeMap*, UInt32),
-    release : Proc(IXMLDOMNamedNodeMap*, UInt32),
-    get_type_info_count : Proc(IXMLDOMNamedNodeMap*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMNamedNodeMap*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMNamedNodeMap*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMNamedNodeMap*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    getNamedItem : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    setNamedItem : Proc(IXMLDOMNamedNodeMap*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeNamedItem : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IXMLDOMNamedNodeMap*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMNamedNodeMap*, Int32*, Win32cr::Foundation::HRESULT),
-    getQualifiedItem : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    removeQualifiedItem : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    nextNode : Proc(IXMLDOMNamedNodeMap*, Void**, Win32cr::Foundation::HRESULT),
-    reset : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(IXMLDOMNamedNodeMap*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMNamedNodeMapVtable
+    getter query_interface : Proc(IXMLDOMNamedNodeMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMNamedNodeMap*, UInt32)
+    getter release : Proc(IXMLDOMNamedNodeMap*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMNamedNodeMap*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMNamedNodeMap*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMNamedNodeMap*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMNamedNodeMap*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter getNamedItem : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter setNamedItem : Proc(IXMLDOMNamedNodeMap*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeNamedItem : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IXMLDOMNamedNodeMap*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMNamedNodeMap*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getQualifiedItem : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter removeQualifiedItem : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter nextNode : Proc(IXMLDOMNamedNodeMap*, Void**, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IXMLDOMNamedNodeMap*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(IXMLDOMNamedNodeMap*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @getNamedItem, @setNamedItem, @removeNamedItem, @get_item, @get_length, @getQualifiedItem, @removeQualifiedItem, @nextNode, @reset, @get__newEnum)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMNamedNodeMap, lpVtbl : IXMLDOMNamedNodeMapVtable* do
+  struct IXMLDOMNamedNodeMap
     GUID = LibC::GUID.new(0x2933bf83_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMNamedNodeMapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMNamedNodeMap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1735,64 +1759,68 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMCharacterDataVtable,
-    query_interface : Proc(IXMLDOMCharacterData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMCharacterData*, UInt32),
-    release : Proc(IXMLDOMCharacterData*, UInt32),
-    get_type_info_count : Proc(IXMLDOMCharacterData*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMCharacterData*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMCharacterData*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMCharacterData*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMCharacterData*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMCharacterData*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMCharacterData*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMCharacterData*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMCharacterData*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMCharacterData*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMCharacterData*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_data : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMCharacterData*, Int32*, Win32cr::Foundation::HRESULT),
-    substringData : Proc(IXMLDOMCharacterData*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    appendData : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    insertData : Proc(IXMLDOMCharacterData*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    deleteData : Proc(IXMLDOMCharacterData*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    replaceData : Proc(IXMLDOMCharacterData*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMCharacterDataVtable
+    getter query_interface : Proc(IXMLDOMCharacterData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMCharacterData*, UInt32)
+    getter release : Proc(IXMLDOMCharacterData*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMCharacterData*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMCharacterData*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMCharacterData*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMCharacterData*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMCharacterData*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMCharacterData*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMCharacterData*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMCharacterData*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMCharacterData*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMCharacterData*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMCharacterData*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMCharacterData*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMCharacterData*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_data : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMCharacterData*, Int32*, Win32cr::Foundation::HRESULT)
+    getter substringData : Proc(IXMLDOMCharacterData*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter appendData : Proc(IXMLDOMCharacterData*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter insertData : Proc(IXMLDOMCharacterData*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter deleteData : Proc(IXMLDOMCharacterData*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter replaceData : Proc(IXMLDOMCharacterData*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_data, @put_data, @get_length, @substringData, @appendData, @insertData, @deleteData, @replaceData)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMCharacterData, lpVtbl : IXMLDOMCharacterDataVtable* do
+  struct IXMLDOMCharacterData
     GUID = LibC::GUID.new(0x2933bf84_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMCharacterDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMCharacterData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1950,59 +1978,63 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMAttributeVtable,
-    query_interface : Proc(IXMLDOMAttribute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMAttribute*, UInt32),
-    release : Proc(IXMLDOMAttribute*, UInt32),
-    get_type_info_count : Proc(IXMLDOMAttribute*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMAttribute*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMAttribute*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMAttribute*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMAttribute*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMAttribute*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMAttribute*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMAttribute*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMAttribute*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMAttribute*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMAttribute*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMAttribute*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMAttribute*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMAttribute*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMAttribute*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_value : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMAttributeVtable
+    getter query_interface : Proc(IXMLDOMAttribute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMAttribute*, UInt32)
+    getter release : Proc(IXMLDOMAttribute*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMAttribute*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMAttribute*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMAttribute*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMAttribute*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMAttribute*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMAttribute*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMAttribute*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMAttribute*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMAttribute*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMAttribute*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMAttribute*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMAttribute*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMAttribute*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMAttribute*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMAttribute*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IXMLDOMAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_value : Proc(IXMLDOMAttribute*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_name, @get_value, @put_value)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMAttribute, lpVtbl : IXMLDOMAttributeVtable* do
+  struct IXMLDOMAttribute
     GUID = LibC::GUID.new(0x2933bf85_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMAttributeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMAttribute*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2145,65 +2177,69 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMElementVtable,
-    query_interface : Proc(IXMLDOMElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMElement*, UInt32),
-    release : Proc(IXMLDOMElement*, UInt32),
-    get_type_info_count : Proc(IXMLDOMElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMElement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMElement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMElement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMElement*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMElement*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMElement*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMElement*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMElement*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMElement*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMElement*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMElement*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_tagName : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getAttribute : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    setAttribute : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    removeAttribute : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getAttributeNode : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    setAttributeNode : Proc(IXMLDOMElement*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeAttributeNode : Proc(IXMLDOMElement*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    getElementsByTagName : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    normalize : Proc(IXMLDOMElement*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMElementVtable
+    getter query_interface : Proc(IXMLDOMElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMElement*, UInt32)
+    getter release : Proc(IXMLDOMElement*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMElement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMElement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMElement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMElement*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMElement*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMElement*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMElement*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMElement*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMElement*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMElement*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMElement*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_tagName : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getAttribute : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter setAttribute : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter removeAttribute : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getAttributeNode : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter setAttributeNode : Proc(IXMLDOMElement*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeAttributeNode : Proc(IXMLDOMElement*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter getElementsByTagName : Proc(IXMLDOMElement*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter normalize : Proc(IXMLDOMElement*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_tagName, @getAttribute, @setAttribute, @removeAttribute, @getAttributeNode, @setAttributeNode, @removeAttributeNode, @getElementsByTagName, @normalize)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMElement, lpVtbl : IXMLDOMElementVtable* do
+  struct IXMLDOMElement
     GUID = LibC::GUID.new(0x2933bf86_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2364,65 +2400,69 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMTextVtable,
-    query_interface : Proc(IXMLDOMText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMText*, UInt32),
-    release : Proc(IXMLDOMText*, UInt32),
-    get_type_info_count : Proc(IXMLDOMText*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMText*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMText*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMText*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMText*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMText*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMText*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMText*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMText*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMText*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMText*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMText*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMText*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMText*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMText*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_data : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMText*, Int32*, Win32cr::Foundation::HRESULT),
-    substringData : Proc(IXMLDOMText*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    appendData : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    insertData : Proc(IXMLDOMText*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    deleteData : Proc(IXMLDOMText*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    replaceData : Proc(IXMLDOMText*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    splitText : Proc(IXMLDOMText*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMTextVtable
+    getter query_interface : Proc(IXMLDOMText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMText*, UInt32)
+    getter release : Proc(IXMLDOMText*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMText*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMText*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMText*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMText*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMText*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMText*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMText*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMText*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMText*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMText*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMText*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMText*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMText*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMText*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMText*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMText*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMText*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_data : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMText*, Int32*, Win32cr::Foundation::HRESULT)
+    getter substringData : Proc(IXMLDOMText*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter appendData : Proc(IXMLDOMText*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter insertData : Proc(IXMLDOMText*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter deleteData : Proc(IXMLDOMText*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter replaceData : Proc(IXMLDOMText*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter splitText : Proc(IXMLDOMText*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_data, @put_data, @get_length, @substringData, @appendData, @insertData, @deleteData, @replaceData, @splitText)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMText, lpVtbl : IXMLDOMTextVtable* do
+  struct IXMLDOMText
     GUID = LibC::GUID.new(0x2933bf87_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMTextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMText*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2583,64 +2623,68 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMCommentVtable,
-    query_interface : Proc(IXMLDOMComment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMComment*, UInt32),
-    release : Proc(IXMLDOMComment*, UInt32),
-    get_type_info_count : Proc(IXMLDOMComment*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMComment*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMComment*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMComment*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMComment*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMComment*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMComment*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMComment*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMComment*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMComment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMComment*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMComment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMComment*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMComment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMComment*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_data : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMComment*, Int32*, Win32cr::Foundation::HRESULT),
-    substringData : Proc(IXMLDOMComment*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    appendData : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    insertData : Proc(IXMLDOMComment*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    deleteData : Proc(IXMLDOMComment*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    replaceData : Proc(IXMLDOMComment*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMCommentVtable
+    getter query_interface : Proc(IXMLDOMComment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMComment*, UInt32)
+    getter release : Proc(IXMLDOMComment*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMComment*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMComment*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMComment*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMComment*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMComment*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMComment*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMComment*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMComment*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMComment*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMComment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMComment*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMComment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMComment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMComment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMComment*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMComment*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMComment*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_data : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMComment*, Int32*, Win32cr::Foundation::HRESULT)
+    getter substringData : Proc(IXMLDOMComment*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter appendData : Proc(IXMLDOMComment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter insertData : Proc(IXMLDOMComment*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter deleteData : Proc(IXMLDOMComment*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter replaceData : Proc(IXMLDOMComment*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_data, @put_data, @get_length, @substringData, @appendData, @insertData, @deleteData, @replaceData)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMComment, lpVtbl : IXMLDOMCommentVtable* do
+  struct IXMLDOMComment
     GUID = LibC::GUID.new(0x2933bf88_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMCommentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMComment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2798,59 +2842,63 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMProcessingInstructionVtable,
-    query_interface : Proc(IXMLDOMProcessingInstruction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMProcessingInstruction*, UInt32),
-    release : Proc(IXMLDOMProcessingInstruction*, UInt32),
-    get_type_info_count : Proc(IXMLDOMProcessingInstruction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMProcessingInstruction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMProcessingInstruction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMProcessingInstruction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMProcessingInstruction*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMProcessingInstruction*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMProcessingInstruction*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMProcessingInstruction*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMProcessingInstruction*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMProcessingInstruction*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMProcessingInstruction*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_target : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_data : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMProcessingInstructionVtable
+    getter query_interface : Proc(IXMLDOMProcessingInstruction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMProcessingInstruction*, UInt32)
+    getter release : Proc(IXMLDOMProcessingInstruction*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMProcessingInstruction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMProcessingInstruction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMProcessingInstruction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMProcessingInstruction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMProcessingInstruction*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMProcessingInstruction*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMProcessingInstruction*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMProcessingInstruction*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMProcessingInstruction*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMProcessingInstruction*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMProcessingInstruction*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMProcessingInstruction*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMProcessingInstruction*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_target : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_data : Proc(IXMLDOMProcessingInstruction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_target, @get_data, @put_data)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMProcessingInstruction, lpVtbl : IXMLDOMProcessingInstructionVtable* do
+  struct IXMLDOMProcessingInstruction
     GUID = LibC::GUID.new(0x2933bf89_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMProcessingInstructionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMProcessingInstruction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2993,65 +3041,69 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMCDATASectionVtable,
-    query_interface : Proc(IXMLDOMCDATASection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMCDATASection*, UInt32),
-    release : Proc(IXMLDOMCDATASection*, UInt32),
-    get_type_info_count : Proc(IXMLDOMCDATASection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMCDATASection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMCDATASection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMCDATASection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMCDATASection*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMCDATASection*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMCDATASection*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMCDATASection*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMCDATASection*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMCDATASection*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMCDATASection*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_data : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMCDATASection*, Int32*, Win32cr::Foundation::HRESULT),
-    substringData : Proc(IXMLDOMCDATASection*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    appendData : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    insertData : Proc(IXMLDOMCDATASection*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    deleteData : Proc(IXMLDOMCDATASection*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    replaceData : Proc(IXMLDOMCDATASection*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    splitText : Proc(IXMLDOMCDATASection*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMCDATASectionVtable
+    getter query_interface : Proc(IXMLDOMCDATASection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMCDATASection*, UInt32)
+    getter release : Proc(IXMLDOMCDATASection*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMCDATASection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMCDATASection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMCDATASection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMCDATASection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMCDATASection*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMCDATASection*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMCDATASection*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMCDATASection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMCDATASection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMCDATASection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMCDATASection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMCDATASection*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMCDATASection*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_data : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMCDATASection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter substringData : Proc(IXMLDOMCDATASection*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter appendData : Proc(IXMLDOMCDATASection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter insertData : Proc(IXMLDOMCDATASection*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter deleteData : Proc(IXMLDOMCDATASection*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter replaceData : Proc(IXMLDOMCDATASection*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter splitText : Proc(IXMLDOMCDATASection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_data, @put_data, @get_length, @substringData, @appendData, @insertData, @deleteData, @replaceData, @splitText)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMCDATASection, lpVtbl : IXMLDOMCDATASectionVtable* do
+  struct IXMLDOMCDATASection
     GUID = LibC::GUID.new(0x2933bf8a_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMCDATASectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMCDATASection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3212,59 +3264,63 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMDocumentTypeVtable,
-    query_interface : Proc(IXMLDOMDocumentType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMDocumentType*, UInt32),
-    release : Proc(IXMLDOMDocumentType*, UInt32),
-    get_type_info_count : Proc(IXMLDOMDocumentType*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMDocumentType*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMDocumentType*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMDocumentType*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMDocumentType*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMDocumentType*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMDocumentType*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMDocumentType*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMDocumentType*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMDocumentType*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMDocumentType*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_entities : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT),
-    get_notations : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMDocumentTypeVtable
+    getter query_interface : Proc(IXMLDOMDocumentType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMDocumentType*, UInt32)
+    getter release : Proc(IXMLDOMDocumentType*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMDocumentType*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMDocumentType*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMDocumentType*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMDocumentType*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMDocumentType*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMDocumentType*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMDocumentType*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMDocumentType*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMDocumentType*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMDocumentType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMDocumentType*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMDocumentType*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IXMLDOMDocumentType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_entities : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_notations : Proc(IXMLDOMDocumentType*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_name, @get_entities, @get_notations)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMDocumentType, lpVtbl : IXMLDOMDocumentTypeVtable* do
+  struct IXMLDOMDocumentType
     GUID = LibC::GUID.new(0x2933bf8b_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMDocumentTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMDocumentType*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3407,58 +3463,62 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMNotationVtable,
-    query_interface : Proc(IXMLDOMNotation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMNotation*, UInt32),
-    release : Proc(IXMLDOMNotation*, UInt32),
-    get_type_info_count : Proc(IXMLDOMNotation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMNotation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMNotation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMNotation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMNotation*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMNotation*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMNotation*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMNotation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMNotation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMNotation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMNotation*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMNotation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMNotation*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMNotation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMNotation*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_publicId : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_systemId : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMNotationVtable
+    getter query_interface : Proc(IXMLDOMNotation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMNotation*, UInt32)
+    getter release : Proc(IXMLDOMNotation*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMNotation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMNotation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMNotation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMNotation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMNotation*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMNotation*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMNotation*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMNotation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMNotation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMNotation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMNotation*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMNotation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMNotation*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMNotation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMNotation*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_publicId : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_systemId : Proc(IXMLDOMNotation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_publicId, @get_systemId)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMNotation, lpVtbl : IXMLDOMNotationVtable* do
+  struct IXMLDOMNotation
     GUID = LibC::GUID.new(0x2933bf8c_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMNotationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMNotation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3598,59 +3658,63 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMEntityVtable,
-    query_interface : Proc(IXMLDOMEntity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMEntity*, UInt32),
-    release : Proc(IXMLDOMEntity*, UInt32),
-    get_type_info_count : Proc(IXMLDOMEntity*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMEntity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMEntity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMEntity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMEntity*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMEntity*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMEntity*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMEntity*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMEntity*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMEntity*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMEntity*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMEntity*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMEntity*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMEntity*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMEntity*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_publicId : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_systemId : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_notationName : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMEntityVtable
+    getter query_interface : Proc(IXMLDOMEntity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMEntity*, UInt32)
+    getter release : Proc(IXMLDOMEntity*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMEntity*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMEntity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMEntity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMEntity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMEntity*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMEntity*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMEntity*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMEntity*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMEntity*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMEntity*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMEntity*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMEntity*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMEntity*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMEntity*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMEntity*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMEntity*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_publicId : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_systemId : Proc(IXMLDOMEntity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_notationName : Proc(IXMLDOMEntity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_publicId, @get_systemId, @get_notationName)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMEntity, lpVtbl : IXMLDOMEntityVtable* do
+  struct IXMLDOMEntity
     GUID = LibC::GUID.new(0x2933bf8d_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMEntityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMEntity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3793,56 +3857,60 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMEntityReferenceVtable,
-    query_interface : Proc(IXMLDOMEntityReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMEntityReference*, UInt32),
-    release : Proc(IXMLDOMEntityReference*, UInt32),
-    get_type_info_count : Proc(IXMLDOMEntityReference*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMEntityReference*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMEntityReference*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMEntityReference*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMEntityReference*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMEntityReference*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMEntityReference*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMEntityReference*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMEntityReference*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMEntityReference*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMEntityReference*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMEntityReferenceVtable
+    getter query_interface : Proc(IXMLDOMEntityReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMEntityReference*, UInt32)
+    getter release : Proc(IXMLDOMEntityReference*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMEntityReference*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMEntityReference*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMEntityReference*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMEntityReference*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMEntityReference*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMEntityReference*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMEntityReference*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMEntityReference*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMEntityReference*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMEntityReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMEntityReference*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMEntityReference*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMEntityReference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMEntityReference*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMEntityReference, lpVtbl : IXMLDOMEntityReferenceVtable* do
+  struct IXMLDOMEntityReference
     GUID = LibC::GUID.new(0x2933bf8e_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMEntityReferenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMEntityReference*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3976,27 +4044,31 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMParseErrorVtable,
-    query_interface : Proc(IXMLDOMParseError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMParseError*, UInt32),
-    release : Proc(IXMLDOMParseError*, UInt32),
-    get_type_info_count : Proc(IXMLDOMParseError*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMParseError*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMParseError*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMParseError*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_errorCode : Proc(IXMLDOMParseError*, Int32*, Win32cr::Foundation::HRESULT),
-    get_url : Proc(IXMLDOMParseError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_reason : Proc(IXMLDOMParseError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_srcText : Proc(IXMLDOMParseError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_line : Proc(IXMLDOMParseError*, Int32*, Win32cr::Foundation::HRESULT),
-    get_linepos : Proc(IXMLDOMParseError*, Int32*, Win32cr::Foundation::HRESULT),
-    get_filepos : Proc(IXMLDOMParseError*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMParseErrorVtable
+    getter query_interface : Proc(IXMLDOMParseError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMParseError*, UInt32)
+    getter release : Proc(IXMLDOMParseError*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMParseError*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMParseError*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMParseError*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMParseError*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_errorCode : Proc(IXMLDOMParseError*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_url : Proc(IXMLDOMParseError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_reason : Proc(IXMLDOMParseError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_srcText : Proc(IXMLDOMParseError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_line : Proc(IXMLDOMParseError*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_linepos : Proc(IXMLDOMParseError*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_filepos : Proc(IXMLDOMParseError*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_errorCode, @get_url, @get_reason, @get_srcText, @get_line, @get_linepos, @get_filepos)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMParseError, lpVtbl : IXMLDOMParseErrorVtable* do
+  struct IXMLDOMParseError
     GUID = LibC::GUID.new(0x3efaa426_u32, 0x272f_u16, 0x11d2_u16, StaticArray[0x83_u8, 0x6f_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x7a_u8, 0x77_u8, 0x82_u8])
+    getter lpVtbl : IXMLDOMParseErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMParseError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4043,65 +4115,69 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXTLRuntimeVtable,
-    query_interface : Proc(IXTLRuntime*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXTLRuntime*, UInt32),
-    release : Proc(IXTLRuntime*, UInt32),
-    get_type_info_count : Proc(IXTLRuntime*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXTLRuntime*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXTLRuntime*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXTLRuntime*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXTLRuntime*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXTLRuntime*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXTLRuntime*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXTLRuntime*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXTLRuntime*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXTLRuntime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXTLRuntime*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXTLRuntime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXTLRuntime*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXTLRuntime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXTLRuntime*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    uniqueID : Proc(IXTLRuntime*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    depth : Proc(IXTLRuntime*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    childNumber : Proc(IXTLRuntime*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    ancestorChildNumber : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    absoluteChildNumber : Proc(IXTLRuntime*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    formatIndex : Proc(IXTLRuntime*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    formatNumber : Proc(IXTLRuntime*, Float64, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    formatDate : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    formatTime : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IXTLRuntimeVtable
+    getter query_interface : Proc(IXTLRuntime*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXTLRuntime*, UInt32)
+    getter release : Proc(IXTLRuntime*, UInt32)
+    getter get_type_info_count : Proc(IXTLRuntime*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXTLRuntime*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXTLRuntime*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXTLRuntime*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXTLRuntime*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXTLRuntime*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXTLRuntime*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXTLRuntime*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXTLRuntime*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXTLRuntime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXTLRuntime*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXTLRuntime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXTLRuntime*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXTLRuntime*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXTLRuntime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXTLRuntime*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter uniqueID : Proc(IXTLRuntime*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter depth : Proc(IXTLRuntime*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter childNumber : Proc(IXTLRuntime*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter ancestorChildNumber : Proc(IXTLRuntime*, Win32cr::Foundation::BSTR, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter absoluteChildNumber : Proc(IXTLRuntime*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter formatIndex : Proc(IXTLRuntime*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter formatNumber : Proc(IXTLRuntime*, Float64, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter formatDate : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter formatTime : Proc(IXTLRuntime*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @uniqueID, @depth, @childNumber, @ancestorChildNumber, @absoluteChildNumber, @formatIndex, @formatNumber, @formatDate, @formatTime)
+    end
+  end
 
   @[Extern]
-  record IXTLRuntime, lpVtbl : IXTLRuntimeVtable* do
+  struct IXTLRuntime
     GUID = LibC::GUID.new(0x3efaa425_u32, 0x272f_u16, 0x11d2_u16, StaticArray[0x83_u8, 0x6f_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x7a_u8, 0x77_u8, 0x82_u8])
+    getter lpVtbl : IXTLRuntimeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXTLRuntime*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4262,20 +4338,24 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record XMLDOMDocumentEventsVtable,
-    query_interface : Proc(XMLDOMDocumentEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(XMLDOMDocumentEvents*, UInt32),
-    release : Proc(XMLDOMDocumentEvents*, UInt32),
-    get_type_info_count : Proc(XMLDOMDocumentEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(XMLDOMDocumentEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(XMLDOMDocumentEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(XMLDOMDocumentEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct XMLDOMDocumentEventsVtable
+    getter query_interface : Proc(XMLDOMDocumentEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(XMLDOMDocumentEvents*, UInt32)
+    getter release : Proc(XMLDOMDocumentEvents*, UInt32)
+    getter get_type_info_count : Proc(XMLDOMDocumentEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(XMLDOMDocumentEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(XMLDOMDocumentEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(XMLDOMDocumentEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record XMLDOMDocumentEvents, lpVtbl : XMLDOMDocumentEventsVtable* do
+  struct XMLDOMDocumentEvents
     GUID = LibC::GUID.new(0x3efaa427_u32, 0x272f_u16, 0x11d2_u16, StaticArray[0x83_u8, 0x6f_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x7a_u8, 0x77_u8, 0x82_u8])
+    getter lpVtbl : XMLDOMDocumentEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : XMLDOMDocumentEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4301,25 +4381,29 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDSOControlVtable,
-    query_interface : Proc(IXMLDSOControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDSOControl*, UInt32),
-    release : Proc(IXMLDSOControl*, UInt32),
-    get_type_info_count : Proc(IXMLDSOControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDSOControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDSOControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDSOControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_XMLDocument : Proc(IXMLDSOControl*, Void**, Win32cr::Foundation::HRESULT),
-    put_XMLDocument : Proc(IXMLDSOControl*, Void*, Win32cr::Foundation::HRESULT),
-    get_JavaDSOCompatible : Proc(IXMLDSOControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_JavaDSOCompatible : Proc(IXMLDSOControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IXMLDSOControl*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDSOControlVtable
+    getter query_interface : Proc(IXMLDSOControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDSOControl*, UInt32)
+    getter release : Proc(IXMLDSOControl*, UInt32)
+    getter get_type_info_count : Proc(IXMLDSOControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDSOControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDSOControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDSOControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_XMLDocument : Proc(IXMLDSOControl*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_XMLDocument : Proc(IXMLDSOControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_JavaDSOCompatible : Proc(IXMLDSOControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_JavaDSOCompatible : Proc(IXMLDSOControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IXMLDSOControl*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_XMLDocument, @put_XMLDocument, @get_JavaDSOCompatible, @put_JavaDSOCompatible, @get_readyState)
+    end
+  end
 
   @[Extern]
-  record IXMLDSOControl, lpVtbl : IXMLDSOControlVtable* do
+  struct IXMLDSOControl
     GUID = LibC::GUID.new(0x310afa62_u32, 0x575_u16, 0x11d2_u16, StaticArray[0x9c_u8, 0xa9_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0xec_u8, 0x3d_u8, 0x39_u8])
+    getter lpVtbl : IXMLDSOControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDSOControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4360,24 +4444,28 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLElementCollectionVtable,
-    query_interface : Proc(IXMLElementCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLElementCollection*, UInt32),
-    release : Proc(IXMLElementCollection*, UInt32),
-    get_type_info_count : Proc(IXMLElementCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLElementCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLElementCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLElementCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_length : Proc(IXMLElementCollection*, Int32, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLElementCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(IXMLElementCollection*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IXMLElementCollection*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLElementCollectionVtable
+    getter query_interface : Proc(IXMLElementCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLElementCollection*, UInt32)
+    getter release : Proc(IXMLElementCollection*, UInt32)
+    getter get_type_info_count : Proc(IXMLElementCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLElementCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLElementCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLElementCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_length : Proc(IXMLElementCollection*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLElementCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(IXMLElementCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IXMLElementCollection*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_length, @get_length, @get__newEnum, @item)
+    end
+  end
 
   @[Extern]
-  record IXMLElementCollection, lpVtbl : IXMLElementCollectionVtable* do
+  struct IXMLElementCollection
     GUID = LibC::GUID.new(0x65725580_u32, 0x9b5d_u16, 0x11d0_u16, StaticArray[0x9b_u8, 0xfe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0x9c_u8, 0x8e_u8])
+    getter lpVtbl : IXMLElementCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLElementCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4415,34 +4503,38 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDocumentVtable,
-    query_interface : Proc(IXMLDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDocument*, UInt32),
-    release : Proc(IXMLDocument*, UInt32),
-    get_type_info_count : Proc(IXMLDocument*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDocument*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDocument*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDocument*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_root : Proc(IXMLDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_fileSize : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_fileModifiedDate : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_fileUpdatedDate : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IXMLDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_mimeType : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IXMLDocument*, Int32*, Win32cr::Foundation::HRESULT),
-    get_charset : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_charset : Proc(IXMLDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_doctype : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_dtdURL : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    createElement : Proc(IXMLDocument*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDocumentVtable
+    getter query_interface : Proc(IXMLDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDocument*, UInt32)
+    getter release : Proc(IXMLDocument*, UInt32)
+    getter get_type_info_count : Proc(IXMLDocument*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDocument*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDocument*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDocument*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_root : Proc(IXMLDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_fileSize : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fileModifiedDate : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fileUpdatedDate : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IXMLDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_mimeType : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IXMLDocument*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_charset : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_charset : Proc(IXMLDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_doctype : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_dtdURL : Proc(IXMLDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter createElement : Proc(IXMLDocument*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_root, @get_fileSize, @get_fileModifiedDate, @get_fileUpdatedDate, @get_URL, @put_URL, @get_mimeType, @get_readyState, @get_charset, @put_charset, @get_version, @get_doctype, @get_dtdURL, @createElement)
+    end
+  end
 
   @[Extern]
-  record IXMLDocument, lpVtbl : IXMLDocumentVtable* do
+  struct IXMLDocument
     GUID = LibC::GUID.new(0xf52e2b61_u32, 0x18a1_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0x5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x49_u8, 0x91_u8, 0x6b_u8])
+    getter lpVtbl : IXMLDocumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDocument*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4510,36 +4602,40 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDocument2Vtable,
-    query_interface : Proc(IXMLDocument2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDocument2*, UInt32),
-    release : Proc(IXMLDocument2*, UInt32),
-    get_type_info_count : Proc(IXMLDocument2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDocument2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDocument2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDocument2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_root : Proc(IXMLDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_fileSize : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_fileModifiedDate : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_fileUpdatedDate : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_mimeType : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IXMLDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_charset : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_charset : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_doctype : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_dtdURL : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    createElement : Proc(IXMLDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_async : Proc(IXMLDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_async : Proc(IXMLDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDocument2Vtable
+    getter query_interface : Proc(IXMLDocument2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDocument2*, UInt32)
+    getter release : Proc(IXMLDocument2*, UInt32)
+    getter get_type_info_count : Proc(IXMLDocument2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDocument2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDocument2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDocument2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_root : Proc(IXMLDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_fileSize : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fileModifiedDate : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fileUpdatedDate : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_mimeType : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IXMLDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_charset : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_charset : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_doctype : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_dtdURL : Proc(IXMLDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter createElement : Proc(IXMLDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_async : Proc(IXMLDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_async : Proc(IXMLDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_root, @get_fileSize, @get_fileModifiedDate, @get_fileUpdatedDate, @get_URL, @put_URL, @get_mimeType, @get_readyState, @get_charset, @put_charset, @get_version, @get_doctype, @get_dtdURL, @createElement, @get_async, @put_async)
+    end
+  end
 
   @[Extern]
-  record IXMLDocument2, lpVtbl : IXMLDocument2Vtable* do
+  struct IXMLDocument2
     GUID = LibC::GUID.new(0x2b8de2fe_u32, 0x8d2d_u16, 0x11d1_u16, StaticArray[0xb2_u8, 0xfc_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x15_u8, 0xa9_u8])
+    getter lpVtbl : IXMLDocument2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDocument2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4613,32 +4709,36 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLElementVtable,
-    query_interface : Proc(IXMLElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLElement*, UInt32),
-    release : Proc(IXMLElement*, UInt32),
-    get_type_info_count : Proc(IXMLElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLElement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLElement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLElement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_tagName : Proc(IXMLElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_tagName : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IXMLElement*, Void**, Win32cr::Foundation::HRESULT),
-    setAttribute : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    getAttribute : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    removeAttribute : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_children : Proc(IXMLElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXMLElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    addChild : Proc(IXMLElement*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLElement*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLElementVtable
+    getter query_interface : Proc(IXMLElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLElement*, UInt32)
+    getter release : Proc(IXMLElement*, UInt32)
+    getter get_type_info_count : Proc(IXMLElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLElement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLElement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLElement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_tagName : Proc(IXMLElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_tagName : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IXMLElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter setAttribute : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter getAttribute : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter removeAttribute : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(IXMLElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXMLElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLElement*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter addChild : Proc(IXMLElement*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLElement*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_tagName, @put_tagName, @get_parent, @setAttribute, @getAttribute, @removeAttribute, @get_children, @get_type, @get_text, @put_text, @addChild, @removeChild)
+    end
+  end
 
   @[Extern]
-  record IXMLElement, lpVtbl : IXMLElementVtable* do
+  struct IXMLElement
     GUID = LibC::GUID.new(0x3f7f31ac_u32, 0xe15f_u16, 0x11d0_u16, StaticArray[0x9c_u8, 0x25_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0x9c_u8, 0x8e_u8])
+    getter lpVtbl : IXMLElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4700,33 +4800,37 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLElement2Vtable,
-    query_interface : Proc(IXMLElement2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLElement2*, UInt32),
-    release : Proc(IXMLElement2*, UInt32),
-    get_type_info_count : Proc(IXMLElement2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLElement2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLElement2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLElement2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_tagName : Proc(IXMLElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_tagName : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IXMLElement2*, Void**, Win32cr::Foundation::HRESULT),
-    setAttribute : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    getAttribute : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    removeAttribute : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_children : Proc(IXMLElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXMLElement2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    addChild : Proc(IXMLElement2*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLElement2*, Void*, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLElement2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLElement2Vtable
+    getter query_interface : Proc(IXMLElement2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLElement2*, UInt32)
+    getter release : Proc(IXMLElement2*, UInt32)
+    getter get_type_info_count : Proc(IXMLElement2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLElement2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLElement2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLElement2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_tagName : Proc(IXMLElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_tagName : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IXMLElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter setAttribute : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter getAttribute : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter removeAttribute : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(IXMLElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXMLElement2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLElement2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter addChild : Proc(IXMLElement2*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLElement2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLElement2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_tagName, @put_tagName, @get_parent, @setAttribute, @getAttribute, @removeAttribute, @get_children, @get_type, @get_text, @put_text, @addChild, @removeChild, @get_attributes)
+    end
+  end
 
   @[Extern]
-  record IXMLElement2, lpVtbl : IXMLElement2Vtable* do
+  struct IXMLElement2
     GUID = LibC::GUID.new(0x2b8de2ff_u32, 0x8d2d_u16, 0x11d1_u16, StaticArray[0xb2_u8, 0xfc_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x15_u8, 0xa9_u8])
+    getter lpVtbl : IXMLElement2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLElement2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4791,22 +4895,26 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLAttributeVtable,
-    query_interface : Proc(IXMLAttribute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLAttribute*, UInt32),
-    release : Proc(IXMLAttribute*, UInt32),
-    get_type_info_count : Proc(IXMLAttribute*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLAttribute*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLAttribute*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLAttribute*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IXMLAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IXMLAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLAttributeVtable
+    getter query_interface : Proc(IXMLAttribute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLAttribute*, UInt32)
+    getter release : Proc(IXMLAttribute*, UInt32)
+    getter get_type_info_count : Proc(IXMLAttribute*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLAttribute*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLAttribute*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLAttribute*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IXMLAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IXMLAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_value)
+    end
+  end
 
   @[Extern]
-  record IXMLAttribute, lpVtbl : IXMLAttributeVtable* do
+  struct IXMLAttribute
     GUID = LibC::GUID.new(0xd4d4a0fc_u32, 0x3b73_u16, 0x11d1_u16, StaticArray[0xb2_u8, 0xb4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x25_u8, 0x96_u8])
+    getter lpVtbl : IXMLAttributeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLAttribute*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4838,17 +4946,21 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLErrorVtable,
-    query_interface : Proc(IXMLError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLError*, UInt32),
-    release : Proc(IXMLError*, UInt32),
-    get_error_info : Proc(IXMLError*, Win32cr::Data::Xml::MsXml::XML_ERROR*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLErrorVtable
+    getter query_interface : Proc(IXMLError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLError*, UInt32)
+    getter release : Proc(IXMLError*, UInt32)
+    getter get_error_info : Proc(IXMLError*, Win32cr::Data::Xml::MsXml::XML_ERROR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_error_info)
+    end
+  end
 
   @[Extern]
-  record IXMLError, lpVtbl : IXMLErrorVtable* do
+  struct IXMLError
     GUID = LibC::GUID.new(0x948c5ad3_u32, 0xc58d_u16, 0x11d0_u16, StaticArray[0x9c_u8, 0xb_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0x9c_u8, 0x8e_u8])
+    getter lpVtbl : IXMLErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4865,95 +4977,99 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMDocument2Vtable,
-    query_interface : Proc(IXMLDOMDocument2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMDocument2*, UInt32),
-    release : Proc(IXMLDOMDocument2*, UInt32),
-    get_type_info_count : Proc(IXMLDOMDocument2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMDocument2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMDocument2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMDocument2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMDocument2*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMDocument2*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMDocument2*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMDocument2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMDocument2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMDocument2*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMDocument2*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_doctype : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_implementation : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_documentElement : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    putref_documentElement : Proc(IXMLDOMDocument2*, Void*, Win32cr::Foundation::HRESULT),
-    createElement : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createDocumentFragment : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    createTextNode : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createComment : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createCDATASection : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createProcessingInstruction : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createAttribute : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createEntityReference : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getElementsByTagName : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createNode : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    nodeFromID : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    load : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IXMLDOMDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_parseError : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_url : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_async : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_async : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    abort : Proc(IXMLDOMDocument2*, Win32cr::Foundation::HRESULT),
-    loadXML : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    save : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_validateOnParse : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_validateOnParse : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_resolveExternals : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_resolveExternals : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_preserveWhiteSpace : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_preserveWhiteSpace : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_onreadystatechange : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_ondataavailable : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_ontransformnode : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_namespaces : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_schemas : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    putref_schemas : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    validate : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    setProperty : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    getProperty : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMDocument2Vtable
+    getter query_interface : Proc(IXMLDOMDocument2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMDocument2*, UInt32)
+    getter release : Proc(IXMLDOMDocument2*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMDocument2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMDocument2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMDocument2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMDocument2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMDocument2*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMDocument2*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMDocument2*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMDocument2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMDocument2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMDocument2*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMDocument2*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_doctype : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_implementation : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_documentElement : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_documentElement : Proc(IXMLDOMDocument2*, Void*, Win32cr::Foundation::HRESULT)
+    getter createElement : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createDocumentFragment : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter createTextNode : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createComment : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createCDATASection : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createProcessingInstruction : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createAttribute : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createEntityReference : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getElementsByTagName : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createNode : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter nodeFromID : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IXMLDOMDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_parseError : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_url : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_async : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_async : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IXMLDOMDocument2*, Win32cr::Foundation::HRESULT)
+    getter loadXML : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_validateOnParse : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_validateOnParse : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_resolveExternals : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_resolveExternals : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_preserveWhiteSpace : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_preserveWhiteSpace : Proc(IXMLDOMDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_onreadystatechange : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_ondataavailable : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_ontransformnode : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_namespaces : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_schemas : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter putref_schemas : Proc(IXMLDOMDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter validate : Proc(IXMLDOMDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter setProperty : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter getProperty : Proc(IXMLDOMDocument2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_doctype, @get_implementation, @get_documentElement, @putref_documentElement, @createElement, @createDocumentFragment, @createTextNode, @createComment, @createCDATASection, @createProcessingInstruction, @createAttribute, @createEntityReference, @getElementsByTagName, @createNode, @nodeFromID, @load, @get_readyState, @get_parseError, @get_url, @get_async, @put_async, @abort, @loadXML, @save, @get_validateOnParse, @put_validateOnParse, @get_resolveExternals, @put_resolveExternals, @get_preserveWhiteSpace, @put_preserveWhiteSpace, @put_onreadystatechange, @put_ondataavailable, @put_ontransformnode, @get_namespaces, @get_schemas, @putref_schemas, @validate, @setProperty, @getProperty)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMDocument2, lpVtbl : IXMLDOMDocument2Vtable* do
+  struct IXMLDOMDocument2
     GUID = LibC::GUID.new(0x2933bf95_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMDocument2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMDocument2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5204,97 +5320,101 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMDocument3Vtable,
-    query_interface : Proc(IXMLDOMDocument3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMDocument3*, UInt32),
-    release : Proc(IXMLDOMDocument3*, UInt32),
-    get_type_info_count : Proc(IXMLDOMDocument3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMDocument3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMDocument3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMDocument3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_nodeName : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_nodeValue : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeValue : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_nodeType : Proc(IXMLDOMDocument3*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT),
-    get_parentNode : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_childNodes : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_firstChild : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_lastChild : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_previousSibling : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_nextSibling : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    insertBefore : Proc(IXMLDOMDocument3*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    replaceChild : Proc(IXMLDOMDocument3*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeChild : Proc(IXMLDOMDocument3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    appendChild : Proc(IXMLDOMDocument3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    hasChildNodes : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ownerDocument : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    cloneNode : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypeString : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_text : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_specified : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_definition : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_nodeTypedValue : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_nodeTypedValue : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_dataType : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_dataType : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNode : Proc(IXMLDOMDocument3*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    selectNodes : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    selectSingleNode : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parsed : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_prefix : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_baseName : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    transformNodeToObject : Proc(IXMLDOMDocument3*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_doctype : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_implementation : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_documentElement : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    putref_documentElement : Proc(IXMLDOMDocument3*, Void*, Win32cr::Foundation::HRESULT),
-    createElement : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createDocumentFragment : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    createTextNode : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createComment : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createCDATASection : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createProcessingInstruction : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createAttribute : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createEntityReference : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getElementsByTagName : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    createNode : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    nodeFromID : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    load : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IXMLDOMDocument3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_parseError : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_url : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_async : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_async : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    abort : Proc(IXMLDOMDocument3*, Win32cr::Foundation::HRESULT),
-    loadXML : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    save : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_validateOnParse : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_validateOnParse : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_resolveExternals : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_resolveExternals : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_preserveWhiteSpace : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_preserveWhiteSpace : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_onreadystatechange : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_ondataavailable : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_ontransformnode : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_namespaces : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    get_schemas : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    putref_schemas : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    validate : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT),
-    setProperty : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    getProperty : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    validateNode : Proc(IXMLDOMDocument3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    importNode : Proc(IXMLDOMDocument3*, Void*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMDocument3Vtable
+    getter query_interface : Proc(IXMLDOMDocument3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMDocument3*, UInt32)
+    getter release : Proc(IXMLDOMDocument3*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMDocument3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMDocument3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMDocument3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMDocument3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_nodeName : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_nodeValue : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeValue : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_nodeType : Proc(IXMLDOMDocument3*, Win32cr::Data::Xml::MsXml::DOMNodeType*, Win32cr::Foundation::HRESULT)
+    getter get_parentNode : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_childNodes : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_firstChild : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lastChild : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previousSibling : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nextSibling : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter insertBefore : Proc(IXMLDOMDocument3*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter replaceChild : Proc(IXMLDOMDocument3*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeChild : Proc(IXMLDOMDocument3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter appendChild : Proc(IXMLDOMDocument3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter hasChildNodes : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ownerDocument : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter cloneNode : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypeString : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_text : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_specified : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_definition : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_nodeTypedValue : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_nodeTypedValue : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_dataType : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_dataType : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNode : Proc(IXMLDOMDocument3*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter selectNodes : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter selectSingleNode : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parsed : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_prefix : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_baseName : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter transformNodeToObject : Proc(IXMLDOMDocument3*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_doctype : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_implementation : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_documentElement : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_documentElement : Proc(IXMLDOMDocument3*, Void*, Win32cr::Foundation::HRESULT)
+    getter createElement : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createDocumentFragment : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter createTextNode : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createComment : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createCDATASection : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createProcessingInstruction : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createAttribute : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createEntityReference : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getElementsByTagName : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter createNode : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter nodeFromID : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IXMLDOMDocument3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_parseError : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_url : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_async : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_async : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IXMLDOMDocument3*, Win32cr::Foundation::HRESULT)
+    getter loadXML : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_validateOnParse : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_validateOnParse : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_resolveExternals : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_resolveExternals : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_preserveWhiteSpace : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_preserveWhiteSpace : Proc(IXMLDOMDocument3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_onreadystatechange : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_ondataavailable : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_ontransformnode : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_namespaces : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_schemas : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter putref_schemas : Proc(IXMLDOMDocument3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter validate : Proc(IXMLDOMDocument3*, Void**, Win32cr::Foundation::HRESULT)
+    getter setProperty : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter getProperty : Proc(IXMLDOMDocument3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter validateNode : Proc(IXMLDOMDocument3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter importNode : Proc(IXMLDOMDocument3*, Void*, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_nodeName, @get_nodeValue, @put_nodeValue, @get_nodeType, @get_parentNode, @get_childNodes, @get_firstChild, @get_lastChild, @get_previousSibling, @get_nextSibling, @get_attributes, @insertBefore, @replaceChild, @removeChild, @appendChild, @hasChildNodes, @get_ownerDocument, @cloneNode, @get_nodeTypeString, @get_text, @put_text, @get_specified, @get_definition, @get_nodeTypedValue, @put_nodeTypedValue, @get_dataType, @put_dataType, @get_xml, @transformNode, @selectNodes, @selectSingleNode, @get_parsed, @get_namespaceURI, @get_prefix, @get_baseName, @transformNodeToObject, @get_doctype, @get_implementation, @get_documentElement, @putref_documentElement, @createElement, @createDocumentFragment, @createTextNode, @createComment, @createCDATASection, @createProcessingInstruction, @createAttribute, @createEntityReference, @getElementsByTagName, @createNode, @nodeFromID, @load, @get_readyState, @get_parseError, @get_url, @get_async, @put_async, @abort, @loadXML, @save, @get_validateOnParse, @put_validateOnParse, @get_resolveExternals, @put_resolveExternals, @get_preserveWhiteSpace, @put_preserveWhiteSpace, @put_onreadystatechange, @put_ondataavailable, @put_ontransformnode, @get_namespaces, @get_schemas, @putref_schemas, @validate, @setProperty, @getProperty, @validateNode, @importNode)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMDocument3, lpVtbl : IXMLDOMDocument3Vtable* do
+  struct IXMLDOMDocument3
     GUID = LibC::GUID.new(0x2933bf96_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXMLDOMDocument3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMDocument3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5551,27 +5671,31 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMSchemaCollectionVtable,
-    query_interface : Proc(IXMLDOMSchemaCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMSchemaCollection*, UInt32),
-    release : Proc(IXMLDOMSchemaCollection*, UInt32),
-    get_type_info_count : Proc(IXMLDOMSchemaCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMSchemaCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMSchemaCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMSchemaCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add : Proc(IXMLDOMSchemaCollection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get : Proc(IXMLDOMSchemaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(IXMLDOMSchemaCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMSchemaCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMSchemaCollection*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    addCollection : Proc(IXMLDOMSchemaCollection*, Void*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(IXMLDOMSchemaCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMSchemaCollectionVtable
+    getter query_interface : Proc(IXMLDOMSchemaCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMSchemaCollection*, UInt32)
+    getter release : Proc(IXMLDOMSchemaCollection*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMSchemaCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMSchemaCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMSchemaCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMSchemaCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IXMLDOMSchemaCollection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IXMLDOMSchemaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IXMLDOMSchemaCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMSchemaCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMSchemaCollection*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter addCollection : Proc(IXMLDOMSchemaCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(IXMLDOMSchemaCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add, @get, @remove, @get_length, @get_namespaceURI, @addCollection, @get__newEnum)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMSchemaCollection, lpVtbl : IXMLDOMSchemaCollectionVtable* do
+  struct IXMLDOMSchemaCollection
     GUID = LibC::GUID.new(0x373984c8_u32, 0xb845_u16, 0x449b_u16, StaticArray[0x91_u8, 0xe7_u8, 0x45_u8, 0xac_u8, 0x83_u8, 0x3_u8, 0x6a_u8, 0xde_u8])
+    getter lpVtbl : IXMLDOMSchemaCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMSchemaCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5618,36 +5742,40 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMSelectionVtable,
-    query_interface : Proc(IXMLDOMSelection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMSelection*, UInt32),
-    release : Proc(IXMLDOMSelection*, UInt32),
-    get_type_info_count : Proc(IXMLDOMSelection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMSelection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMSelection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMSelection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IXMLDOMSelection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMSelection*, Int32*, Win32cr::Foundation::HRESULT),
-    nextNode : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT),
-    reset : Proc(IXMLDOMSelection*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT),
-    get_expr : Proc(IXMLDOMSelection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_expr : Proc(IXMLDOMSelection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_context : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT),
-    putref_context : Proc(IXMLDOMSelection*, Void*, Win32cr::Foundation::HRESULT),
-    peekNode : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT),
-    matches : Proc(IXMLDOMSelection*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    removeNext : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT),
-    removeAll : Proc(IXMLDOMSelection*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT),
-    getProperty : Proc(IXMLDOMSelection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    setProperty : Proc(IXMLDOMSelection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMSelectionVtable
+    getter query_interface : Proc(IXMLDOMSelection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMSelection*, UInt32)
+    getter release : Proc(IXMLDOMSelection*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMSelection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMSelection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMSelection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMSelection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IXMLDOMSelection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMSelection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter nextNode : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IXMLDOMSelection*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_expr : Proc(IXMLDOMSelection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_expr : Proc(IXMLDOMSelection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_context : Proc(IXMLDOMSelection*, Void*, Win32cr::Foundation::HRESULT)
+    getter peekNode : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter matches : Proc(IXMLDOMSelection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeNext : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter removeAll : Proc(IXMLDOMSelection*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXMLDOMSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter getProperty : Proc(IXMLDOMSelection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter setProperty : Proc(IXMLDOMSelection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_item, @get_length, @nextNode, @reset, @get__newEnum, @get_expr, @put_expr, @get_context, @putref_context, @peekNode, @matches, @removeNext, @removeAll, @clone, @getProperty, @setProperty)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMSelection, lpVtbl : IXMLDOMSelectionVtable* do
+  struct IXMLDOMSelection
     GUID = LibC::GUID.new(0xaa634fc7_u32, 0x5888_u16, 0x44a7_u16, StaticArray[0xa2_u8, 0x57_u8, 0x3a_u8, 0x47_u8, 0x15_u8, 0xd_u8, 0x3a_u8, 0xe_u8])
+    getter lpVtbl : IXMLDOMSelectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMSelection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5721,31 +5849,35 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMParseError2Vtable,
-    query_interface : Proc(IXMLDOMParseError2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMParseError2*, UInt32),
-    release : Proc(IXMLDOMParseError2*, UInt32),
-    get_type_info_count : Proc(IXMLDOMParseError2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMParseError2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMParseError2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMParseError2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_errorCode : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_url : Proc(IXMLDOMParseError2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_reason : Proc(IXMLDOMParseError2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_srcText : Proc(IXMLDOMParseError2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_line : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_linepos : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_filepos : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_errorXPath : Proc(IXMLDOMParseError2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_allErrors : Proc(IXMLDOMParseError2*, Void**, Win32cr::Foundation::HRESULT),
-    errorParameters : Proc(IXMLDOMParseError2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_errorParametersCount : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMParseError2Vtable
+    getter query_interface : Proc(IXMLDOMParseError2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMParseError2*, UInt32)
+    getter release : Proc(IXMLDOMParseError2*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMParseError2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMParseError2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMParseError2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMParseError2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_errorCode : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_url : Proc(IXMLDOMParseError2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_reason : Proc(IXMLDOMParseError2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_srcText : Proc(IXMLDOMParseError2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_line : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_linepos : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_filepos : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_errorXPath : Proc(IXMLDOMParseError2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_allErrors : Proc(IXMLDOMParseError2*, Void**, Win32cr::Foundation::HRESULT)
+    getter errorParameters : Proc(IXMLDOMParseError2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_errorParametersCount : Proc(IXMLDOMParseError2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_errorCode, @get_url, @get_reason, @get_srcText, @get_line, @get_linepos, @get_filepos, @get_errorXPath, @get_allErrors, @errorParameters, @get_errorParametersCount)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMParseError2, lpVtbl : IXMLDOMParseError2Vtable* do
+  struct IXMLDOMParseError2
     GUID = LibC::GUID.new(0x3efaa428_u32, 0x272f_u16, 0x11d2_u16, StaticArray[0x83_u8, 0x6f_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x7a_u8, 0x77_u8, 0x82_u8])
+    getter lpVtbl : IXMLDOMParseError2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMParseError2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5804,25 +5936,29 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMParseErrorCollectionVtable,
-    query_interface : Proc(IXMLDOMParseErrorCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMParseErrorCollection*, UInt32),
-    release : Proc(IXMLDOMParseErrorCollection*, UInt32),
-    get_type_info_count : Proc(IXMLDOMParseErrorCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMParseErrorCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMParseErrorCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMParseErrorCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IXMLDOMParseErrorCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMParseErrorCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_next : Proc(IXMLDOMParseErrorCollection*, Void**, Win32cr::Foundation::HRESULT),
-    reset : Proc(IXMLDOMParseErrorCollection*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(IXMLDOMParseErrorCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMParseErrorCollectionVtable
+    getter query_interface : Proc(IXMLDOMParseErrorCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMParseErrorCollection*, UInt32)
+    getter release : Proc(IXMLDOMParseErrorCollection*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMParseErrorCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMParseErrorCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMParseErrorCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMParseErrorCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IXMLDOMParseErrorCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMParseErrorCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_next : Proc(IXMLDOMParseErrorCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IXMLDOMParseErrorCollection*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(IXMLDOMParseErrorCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_item, @get_length, @get_next, @reset, @get__newEnum)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMParseErrorCollection, lpVtbl : IXMLDOMParseErrorCollectionVtable* do
+  struct IXMLDOMParseErrorCollection
     GUID = LibC::GUID.new(0x3efaa429_u32, 0x272f_u16, 0x11d2_u16, StaticArray[0x83_u8, 0x6f_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x7a_u8, 0x77_u8, 0x82_u8])
+    getter lpVtbl : IXMLDOMParseErrorCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMParseErrorCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5863,34 +5999,38 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXSLProcessorVtable,
-    query_interface : Proc(IXSLProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXSLProcessor*, UInt32),
-    release : Proc(IXSLProcessor*, UInt32),
-    get_type_info_count : Proc(IXSLProcessor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXSLProcessor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXSLProcessor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXSLProcessor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_input : Proc(IXSLProcessor*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_input : Proc(IXSLProcessor*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ownerTemplate : Proc(IXSLProcessor*, Void**, Win32cr::Foundation::HRESULT),
-    setStartMode : Proc(IXSLProcessor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_startMode : Proc(IXSLProcessor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_startModeURI : Proc(IXSLProcessor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_output : Proc(IXSLProcessor*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_output : Proc(IXSLProcessor*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    transform : Proc(IXSLProcessor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IXSLProcessor*, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IXSLProcessor*, Int32*, Win32cr::Foundation::HRESULT),
-    addParameter : Proc(IXSLProcessor*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    addObject : Proc(IXSLProcessor*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_stylesheet : Proc(IXSLProcessor*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXSLProcessorVtable
+    getter query_interface : Proc(IXSLProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXSLProcessor*, UInt32)
+    getter release : Proc(IXSLProcessor*, UInt32)
+    getter get_type_info_count : Proc(IXSLProcessor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXSLProcessor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXSLProcessor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXSLProcessor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_input : Proc(IXSLProcessor*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_input : Proc(IXSLProcessor*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ownerTemplate : Proc(IXSLProcessor*, Void**, Win32cr::Foundation::HRESULT)
+    getter setStartMode : Proc(IXSLProcessor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_startMode : Proc(IXSLProcessor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_startModeURI : Proc(IXSLProcessor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_output : Proc(IXSLProcessor*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_output : Proc(IXSLProcessor*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter transform : Proc(IXSLProcessor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IXSLProcessor*, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IXSLProcessor*, Int32*, Win32cr::Foundation::HRESULT)
+    getter addParameter : Proc(IXSLProcessor*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter addObject : Proc(IXSLProcessor*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_stylesheet : Proc(IXSLProcessor*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_input, @get_input, @get_ownerTemplate, @setStartMode, @get_startMode, @get_startModeURI, @put_output, @get_output, @transform, @reset, @get_readyState, @addParameter, @addObject, @get_stylesheet)
+    end
+  end
 
   @[Extern]
-  record IXSLProcessor, lpVtbl : IXSLProcessorVtable* do
+  struct IXSLProcessor
     GUID = LibC::GUID.new(0x2933bf92_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXSLProcessorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXSLProcessor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5958,23 +6098,27 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXSLTemplateVtable,
-    query_interface : Proc(IXSLTemplate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXSLTemplate*, UInt32),
-    release : Proc(IXSLTemplate*, UInt32),
-    get_type_info_count : Proc(IXSLTemplate*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXSLTemplate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXSLTemplate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXSLTemplate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    putref_stylesheet : Proc(IXSLTemplate*, Void*, Win32cr::Foundation::HRESULT),
-    get_stylesheet : Proc(IXSLTemplate*, Void**, Win32cr::Foundation::HRESULT),
-    createProcessor : Proc(IXSLTemplate*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXSLTemplateVtable
+    getter query_interface : Proc(IXSLTemplate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXSLTemplate*, UInt32)
+    getter release : Proc(IXSLTemplate*, UInt32)
+    getter get_type_info_count : Proc(IXSLTemplate*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXSLTemplate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXSLTemplate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXSLTemplate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter putref_stylesheet : Proc(IXSLTemplate*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_stylesheet : Proc(IXSLTemplate*, Void**, Win32cr::Foundation::HRESULT)
+    getter createProcessor : Proc(IXSLTemplate*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @putref_stylesheet, @get_stylesheet, @createProcessor)
+    end
+  end
 
   @[Extern]
-  record IXSLTemplate, lpVtbl : IXSLTemplateVtable* do
+  struct IXSLTemplate
     GUID = LibC::GUID.new(0x2933bf93_u32, 0x7b36_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x98_u8, 0x3e_u8, 0x60_u8])
+    getter lpVtbl : IXSLTemplateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXSLTemplate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6009,34 +6153,38 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLHTTPRequestVtable,
-    query_interface : Proc(IXMLHTTPRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLHTTPRequest*, UInt32),
-    release : Proc(IXMLHTTPRequest*, UInt32),
-    get_type_info_count : Proc(IXMLHTTPRequest*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLHTTPRequest*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLHTTPRequest*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLHTTPRequest*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    open : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    setRequestHeader : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getResponseHeader : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getAllResponseHeaders : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    send : Proc(IXMLHTTPRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    abort : Proc(IXMLHTTPRequest*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IXMLHTTPRequest*, Int32*, Win32cr::Foundation::HRESULT),
-    get_statusText : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_responseXML : Proc(IXMLHTTPRequest*, Void**, Win32cr::Foundation::HRESULT),
-    get_responseText : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_responseBody : Proc(IXMLHTTPRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_responseStream : Proc(IXMLHTTPRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IXMLHTTPRequest*, Int32*, Win32cr::Foundation::HRESULT),
-    put_onreadystatechange : Proc(IXMLHTTPRequest*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXMLHTTPRequestVtable
+    getter query_interface : Proc(IXMLHTTPRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLHTTPRequest*, UInt32)
+    getter release : Proc(IXMLHTTPRequest*, UInt32)
+    getter get_type_info_count : Proc(IXMLHTTPRequest*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLHTTPRequest*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLHTTPRequest*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLHTTPRequest*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter setRequestHeader : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getResponseHeader : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getAllResponseHeaders : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IXMLHTTPRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IXMLHTTPRequest*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IXMLHTTPRequest*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_statusText : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_responseXML : Proc(IXMLHTTPRequest*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_responseText : Proc(IXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_responseBody : Proc(IXMLHTTPRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_responseStream : Proc(IXMLHTTPRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IXMLHTTPRequest*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_onreadystatechange : Proc(IXMLHTTPRequest*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @open, @setRequestHeader, @getResponseHeader, @getAllResponseHeaders, @send, @abort, @get_status, @get_statusText, @get_responseXML, @get_responseText, @get_responseBody, @get_responseStream, @get_readyState, @put_onreadystatechange)
+    end
+  end
 
   @[Extern]
-  record IXMLHTTPRequest, lpVtbl : IXMLHTTPRequestVtable* do
+  struct IXMLHTTPRequest
     GUID = LibC::GUID.new(0xed8c108d_u32, 0x4349_u16, 0x11d2_u16, StaticArray[0x91_u8, 0xa4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x69_u8, 0xe8_u8])
+    getter lpVtbl : IXMLHTTPRequestVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLHTTPRequest*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6104,38 +6252,42 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IServerXMLHTTPRequestVtable,
-    query_interface : Proc(IServerXMLHTTPRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IServerXMLHTTPRequest*, UInt32),
-    release : Proc(IServerXMLHTTPRequest*, UInt32),
-    get_type_info_count : Proc(IServerXMLHTTPRequest*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IServerXMLHTTPRequest*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IServerXMLHTTPRequest*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IServerXMLHTTPRequest*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    open : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    setRequestHeader : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getResponseHeader : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getAllResponseHeaders : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    send : Proc(IServerXMLHTTPRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    abort : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IServerXMLHTTPRequest*, Int32*, Win32cr::Foundation::HRESULT),
-    get_statusText : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_responseXML : Proc(IServerXMLHTTPRequest*, Void**, Win32cr::Foundation::HRESULT),
-    get_responseText : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_responseBody : Proc(IServerXMLHTTPRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_responseStream : Proc(IServerXMLHTTPRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IServerXMLHTTPRequest*, Int32*, Win32cr::Foundation::HRESULT),
-    put_onreadystatechange : Proc(IServerXMLHTTPRequest*, Void*, Win32cr::Foundation::HRESULT),
-    setTimeouts : Proc(IServerXMLHTTPRequest*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    waitForResponse : Proc(IServerXMLHTTPRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    getOption : Proc(IServerXMLHTTPRequest*, Win32cr::Data::Xml::MsXml::SERVERXMLHTTP_OPTION, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    setOption : Proc(IServerXMLHTTPRequest*, Win32cr::Data::Xml::MsXml::SERVERXMLHTTP_OPTION, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IServerXMLHTTPRequestVtable
+    getter query_interface : Proc(IServerXMLHTTPRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IServerXMLHTTPRequest*, UInt32)
+    getter release : Proc(IServerXMLHTTPRequest*, UInt32)
+    getter get_type_info_count : Proc(IServerXMLHTTPRequest*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IServerXMLHTTPRequest*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IServerXMLHTTPRequest*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IServerXMLHTTPRequest*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter setRequestHeader : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getResponseHeader : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getAllResponseHeaders : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IServerXMLHTTPRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IServerXMLHTTPRequest*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_statusText : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_responseXML : Proc(IServerXMLHTTPRequest*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_responseText : Proc(IServerXMLHTTPRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_responseBody : Proc(IServerXMLHTTPRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_responseStream : Proc(IServerXMLHTTPRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IServerXMLHTTPRequest*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_onreadystatechange : Proc(IServerXMLHTTPRequest*, Void*, Win32cr::Foundation::HRESULT)
+    getter setTimeouts : Proc(IServerXMLHTTPRequest*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter waitForResponse : Proc(IServerXMLHTTPRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter getOption : Proc(IServerXMLHTTPRequest*, Win32cr::Data::Xml::MsXml::SERVERXMLHTTP_OPTION, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter setOption : Proc(IServerXMLHTTPRequest*, Win32cr::Data::Xml::MsXml::SERVERXMLHTTP_OPTION, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @open, @setRequestHeader, @getResponseHeader, @getAllResponseHeaders, @send, @abort, @get_status, @get_statusText, @get_responseXML, @get_responseText, @get_responseBody, @get_responseStream, @get_readyState, @put_onreadystatechange, @setTimeouts, @waitForResponse, @getOption, @setOption)
+    end
+  end
 
   @[Extern]
-  record IServerXMLHTTPRequest, lpVtbl : IServerXMLHTTPRequestVtable* do
+  struct IServerXMLHTTPRequest
     GUID = LibC::GUID.new(0x2e9196bf_u32, 0x13ba_u16, 0x4dd4_u16, StaticArray[0x91_u8, 0xca_u8, 0x6c_u8, 0x57_u8, 0x1f_u8, 0x28_u8, 0x14_u8, 0x95_u8])
+    getter lpVtbl : IServerXMLHTTPRequestVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IServerXMLHTTPRequest*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6215,40 +6367,44 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IServerXMLHTTPRequest2Vtable,
-    query_interface : Proc(IServerXMLHTTPRequest2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IServerXMLHTTPRequest2*, UInt32),
-    release : Proc(IServerXMLHTTPRequest2*, UInt32),
-    get_type_info_count : Proc(IServerXMLHTTPRequest2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IServerXMLHTTPRequest2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IServerXMLHTTPRequest2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IServerXMLHTTPRequest2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    open : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    setRequestHeader : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getResponseHeader : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getAllResponseHeaders : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    send : Proc(IServerXMLHTTPRequest2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    abort : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IServerXMLHTTPRequest2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_statusText : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_responseXML : Proc(IServerXMLHTTPRequest2*, Void**, Win32cr::Foundation::HRESULT),
-    get_responseText : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_responseBody : Proc(IServerXMLHTTPRequest2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_responseStream : Proc(IServerXMLHTTPRequest2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_readyState : Proc(IServerXMLHTTPRequest2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_onreadystatechange : Proc(IServerXMLHTTPRequest2*, Void*, Win32cr::Foundation::HRESULT),
-    setTimeouts : Proc(IServerXMLHTTPRequest2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    waitForResponse : Proc(IServerXMLHTTPRequest2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    getOption : Proc(IServerXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::SERVERXMLHTTP_OPTION, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    setOption : Proc(IServerXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::SERVERXMLHTTP_OPTION, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    setProxy : Proc(IServerXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::SXH_PROXY_SETTING, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    setProxyCredentials : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IServerXMLHTTPRequest2Vtable
+    getter query_interface : Proc(IServerXMLHTTPRequest2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IServerXMLHTTPRequest2*, UInt32)
+    getter release : Proc(IServerXMLHTTPRequest2*, UInt32)
+    getter get_type_info_count : Proc(IServerXMLHTTPRequest2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IServerXMLHTTPRequest2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IServerXMLHTTPRequest2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IServerXMLHTTPRequest2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter setRequestHeader : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getResponseHeader : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getAllResponseHeaders : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IServerXMLHTTPRequest2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IServerXMLHTTPRequest2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_statusText : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_responseXML : Proc(IServerXMLHTTPRequest2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_responseText : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_responseBody : Proc(IServerXMLHTTPRequest2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_responseStream : Proc(IServerXMLHTTPRequest2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_readyState : Proc(IServerXMLHTTPRequest2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_onreadystatechange : Proc(IServerXMLHTTPRequest2*, Void*, Win32cr::Foundation::HRESULT)
+    getter setTimeouts : Proc(IServerXMLHTTPRequest2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter waitForResponse : Proc(IServerXMLHTTPRequest2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter getOption : Proc(IServerXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::SERVERXMLHTTP_OPTION, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter setOption : Proc(IServerXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::SERVERXMLHTTP_OPTION, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter setProxy : Proc(IServerXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::SXH_PROXY_SETTING, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter setProxyCredentials : Proc(IServerXMLHTTPRequest2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @open, @setRequestHeader, @getResponseHeader, @getAllResponseHeaders, @send, @abort, @get_status, @get_statusText, @get_responseXML, @get_responseText, @get_responseBody, @get_responseStream, @get_readyState, @put_onreadystatechange, @setTimeouts, @waitForResponse, @getOption, @setOption, @setProxy, @setProxyCredentials)
+    end
+  end
 
   @[Extern]
-  record IServerXMLHTTPRequest2, lpVtbl : IServerXMLHTTPRequest2Vtable* do
+  struct IServerXMLHTTPRequest2
     GUID = LibC::GUID.new(0x2e01311b_u32, 0xc322_u16, 0x4b0a_u16, StaticArray[0xbd_u8, 0x77_u8, 0xb9_u8, 0xc_u8, 0xfd_u8, 0xc8_u8, 0xdc_u8, 0xe7_u8])
+    getter lpVtbl : IServerXMLHTTPRequest2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IServerXMLHTTPRequest2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6334,34 +6490,38 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXXMLReaderVtable,
-    query_interface : Proc(ISAXXMLReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXXMLReader*, UInt32),
-    release : Proc(ISAXXMLReader*, UInt32),
-    getFeature : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    putFeature : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    getProperty : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    putProperty : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    getEntityResolver : Proc(ISAXXMLReader*, Void**, Win32cr::Foundation::HRESULT),
-    putEntityResolver : Proc(ISAXXMLReader*, Void*, Win32cr::Foundation::HRESULT),
-    getContentHandler : Proc(ISAXXMLReader*, Void**, Win32cr::Foundation::HRESULT),
-    putContentHandler : Proc(ISAXXMLReader*, Void*, Win32cr::Foundation::HRESULT),
-    getDTDHandler : Proc(ISAXXMLReader*, Void**, Win32cr::Foundation::HRESULT),
-    putDTDHandler : Proc(ISAXXMLReader*, Void*, Win32cr::Foundation::HRESULT),
-    getErrorHandler : Proc(ISAXXMLReader*, Void**, Win32cr::Foundation::HRESULT),
-    putErrorHandler : Proc(ISAXXMLReader*, Void*, Win32cr::Foundation::HRESULT),
-    getBaseURL : Proc(ISAXXMLReader*, UInt16**, Win32cr::Foundation::HRESULT),
-    putBaseURL : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    getSecureBaseURL : Proc(ISAXXMLReader*, UInt16**, Win32cr::Foundation::HRESULT),
-    putSecureBaseURL : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    parse : Proc(ISAXXMLReader*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    parseURL : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISAXXMLReaderVtable
+    getter query_interface : Proc(ISAXXMLReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXXMLReader*, UInt32)
+    getter release : Proc(ISAXXMLReader*, UInt32)
+    getter getFeature : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter putFeature : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter getProperty : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter putProperty : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter getEntityResolver : Proc(ISAXXMLReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter putEntityResolver : Proc(ISAXXMLReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter getContentHandler : Proc(ISAXXMLReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter putContentHandler : Proc(ISAXXMLReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter getDTDHandler : Proc(ISAXXMLReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter putDTDHandler : Proc(ISAXXMLReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter getErrorHandler : Proc(ISAXXMLReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter putErrorHandler : Proc(ISAXXMLReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter getBaseURL : Proc(ISAXXMLReader*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter putBaseURL : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter getSecureBaseURL : Proc(ISAXXMLReader*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter putSecureBaseURL : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter parse : Proc(ISAXXMLReader*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter parseURL : Proc(ISAXXMLReader*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @getFeature, @putFeature, @getProperty, @putProperty, @getEntityResolver, @putEntityResolver, @getContentHandler, @putContentHandler, @getDTDHandler, @putDTDHandler, @getErrorHandler, @putErrorHandler, @getBaseURL, @putBaseURL, @getSecureBaseURL, @putSecureBaseURL, @parse, @parseURL)
+    end
+  end
 
   @[Extern]
-  record ISAXXMLReader, lpVtbl : ISAXXMLReaderVtable* do
+  struct ISAXXMLReader
     GUID = LibC::GUID.new(0xa4f96ed0_u32, 0xf829_u16, 0x476e_u16, StaticArray[0x81_u8, 0xc0_u8, 0xcd_u8, 0xc7_u8, 0xbd_u8, 0x2a_u8, 0x8_u8, 0x2_u8])
+    getter lpVtbl : ISAXXMLReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXXMLReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6429,36 +6589,40 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXXMLFilterVtable,
-    query_interface : Proc(ISAXXMLFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXXMLFilter*, UInt32),
-    release : Proc(ISAXXMLFilter*, UInt32),
-    getFeature : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    putFeature : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    getProperty : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    putProperty : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    getEntityResolver : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putEntityResolver : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT),
-    getContentHandler : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putContentHandler : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT),
-    getDTDHandler : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putDTDHandler : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT),
-    getErrorHandler : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putErrorHandler : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT),
-    getBaseURL : Proc(ISAXXMLFilter*, UInt16**, Win32cr::Foundation::HRESULT),
-    putBaseURL : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    getSecureBaseURL : Proc(ISAXXMLFilter*, UInt16**, Win32cr::Foundation::HRESULT),
-    putSecureBaseURL : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    parse : Proc(ISAXXMLFilter*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    parseURL : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    getParent : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putParent : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISAXXMLFilterVtable
+    getter query_interface : Proc(ISAXXMLFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXXMLFilter*, UInt32)
+    getter release : Proc(ISAXXMLFilter*, UInt32)
+    getter getFeature : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter putFeature : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter getProperty : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter putProperty : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter getEntityResolver : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putEntityResolver : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter getContentHandler : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putContentHandler : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter getDTDHandler : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putDTDHandler : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter getErrorHandler : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putErrorHandler : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter getBaseURL : Proc(ISAXXMLFilter*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter putBaseURL : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter getSecureBaseURL : Proc(ISAXXMLFilter*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter putSecureBaseURL : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter parse : Proc(ISAXXMLFilter*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter parseURL : Proc(ISAXXMLFilter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter getParent : Proc(ISAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putParent : Proc(ISAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @getFeature, @putFeature, @getProperty, @putProperty, @getEntityResolver, @putEntityResolver, @getContentHandler, @putContentHandler, @getDTDHandler, @putDTDHandler, @getErrorHandler, @putErrorHandler, @getBaseURL, @putBaseURL, @getSecureBaseURL, @putSecureBaseURL, @parse, @parseURL, @getParent, @putParent)
+    end
+  end
 
   @[Extern]
-  record ISAXXMLFilter, lpVtbl : ISAXXMLFilterVtable* do
+  struct ISAXXMLFilter
     GUID = LibC::GUID.new(0x70409222_u32, 0xca09_u16, 0x4475_u16, StaticArray[0xac_u8, 0xb8_u8, 0x40_u8, 0x31_u8, 0x2f_u8, 0xe8_u8, 0xd1_u8, 0x45_u8])
+    getter lpVtbl : ISAXXMLFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXXMLFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6532,20 +6696,24 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXLocatorVtable,
-    query_interface : Proc(ISAXLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXLocator*, UInt32),
-    release : Proc(ISAXLocator*, UInt32),
-    getColumnNumber : Proc(ISAXLocator*, Int32*, Win32cr::Foundation::HRESULT),
-    getLineNumber : Proc(ISAXLocator*, Int32*, Win32cr::Foundation::HRESULT),
-    getPublicId : Proc(ISAXLocator*, UInt16**, Win32cr::Foundation::HRESULT),
-    getSystemId : Proc(ISAXLocator*, UInt16**, Win32cr::Foundation::HRESULT)
-
+  struct ISAXLocatorVtable
+    getter query_interface : Proc(ISAXLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXLocator*, UInt32)
+    getter release : Proc(ISAXLocator*, UInt32)
+    getter getColumnNumber : Proc(ISAXLocator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getLineNumber : Proc(ISAXLocator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getPublicId : Proc(ISAXLocator*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter getSystemId : Proc(ISAXLocator*, UInt16**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @getColumnNumber, @getLineNumber, @getPublicId, @getSystemId)
+    end
+  end
 
   @[Extern]
-  record ISAXLocator, lpVtbl : ISAXLocatorVtable* do
+  struct ISAXLocator
     GUID = LibC::GUID.new(0x9b7e472a_u32, 0xde4_u16, 0x4640_u16, StaticArray[0xbf_u8, 0xf3_u8, 0x84_u8, 0xd3_u8, 0x8a_u8, 0x5_u8, 0x1c_u8, 0x31_u8])
+    getter lpVtbl : ISAXLocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXLocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6571,17 +6739,21 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXEntityResolverVtable,
-    query_interface : Proc(ISAXEntityResolver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXEntityResolver*, UInt32),
-    release : Proc(ISAXEntityResolver*, UInt32),
-    resolveEntity : Proc(ISAXEntityResolver*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISAXEntityResolverVtable
+    getter query_interface : Proc(ISAXEntityResolver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXEntityResolver*, UInt32)
+    getter release : Proc(ISAXEntityResolver*, UInt32)
+    getter resolveEntity : Proc(ISAXEntityResolver*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @resolveEntity)
+    end
+  end
 
   @[Extern]
-  record ISAXEntityResolver, lpVtbl : ISAXEntityResolverVtable* do
+  struct ISAXEntityResolver
     GUID = LibC::GUID.new(0x99bca7bd_u32, 0xe8c4_u16, 0x4d5f_u16, StaticArray[0xa0_u8, 0xcf_u8, 0x6d_u8, 0x90_u8, 0x79_u8, 0x1_u8, 0xff_u8, 0x7_u8])
+    getter lpVtbl : ISAXEntityResolverVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXEntityResolver*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6598,27 +6770,31 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXContentHandlerVtable,
-    query_interface : Proc(ISAXContentHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXContentHandler*, UInt32),
-    release : Proc(ISAXContentHandler*, UInt32),
-    putDocumentLocator : Proc(ISAXContentHandler*, Void*, Win32cr::Foundation::HRESULT),
-    startDocument : Proc(ISAXContentHandler*, Win32cr::Foundation::HRESULT),
-    endDocument : Proc(ISAXContentHandler*, Win32cr::Foundation::HRESULT),
-    startPrefixMapping : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    endPrefixMapping : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    startElement : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Void*, Win32cr::Foundation::HRESULT),
-    endElement : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    characters : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    ignorableWhitespace : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    processingInstruction : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    skippedEntity : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ISAXContentHandlerVtable
+    getter query_interface : Proc(ISAXContentHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXContentHandler*, UInt32)
+    getter release : Proc(ISAXContentHandler*, UInt32)
+    getter putDocumentLocator : Proc(ISAXContentHandler*, Void*, Win32cr::Foundation::HRESULT)
+    getter startDocument : Proc(ISAXContentHandler*, Win32cr::Foundation::HRESULT)
+    getter endDocument : Proc(ISAXContentHandler*, Win32cr::Foundation::HRESULT)
+    getter startPrefixMapping : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter endPrefixMapping : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter startElement : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter endElement : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter characters : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter ignorableWhitespace : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter processingInstruction : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter skippedEntity : Proc(ISAXContentHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @putDocumentLocator, @startDocument, @endDocument, @startPrefixMapping, @endPrefixMapping, @startElement, @endElement, @characters, @ignorableWhitespace, @processingInstruction, @skippedEntity)
+    end
+  end
 
   @[Extern]
-  record ISAXContentHandler, lpVtbl : ISAXContentHandlerVtable* do
+  struct ISAXContentHandler
     GUID = LibC::GUID.new(0x1545cdfa_u32, 0x9e4e_u16, 0x4497_u16, StaticArray[0xa8_u8, 0xa4_u8, 0x2b_u8, 0xf7_u8, 0xd0_u8, 0x11_u8, 0x2c_u8, 0x44_u8])
+    getter lpVtbl : ISAXContentHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXContentHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6665,18 +6841,22 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXDTDHandlerVtable,
-    query_interface : Proc(ISAXDTDHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXDTDHandler*, UInt32),
-    release : Proc(ISAXDTDHandler*, UInt32),
-    notationDecl : Proc(ISAXDTDHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    unparsedEntityDecl : Proc(ISAXDTDHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ISAXDTDHandlerVtable
+    getter query_interface : Proc(ISAXDTDHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXDTDHandler*, UInt32)
+    getter release : Proc(ISAXDTDHandler*, UInt32)
+    getter notationDecl : Proc(ISAXDTDHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter unparsedEntityDecl : Proc(ISAXDTDHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notationDecl, @unparsedEntityDecl)
+    end
+  end
 
   @[Extern]
-  record ISAXDTDHandler, lpVtbl : ISAXDTDHandlerVtable* do
+  struct ISAXDTDHandler
     GUID = LibC::GUID.new(0xe15c1baf_u32, 0xafb3_u16, 0x4d60_u16, StaticArray[0x8c_u8, 0x36_u8, 0x19_u8, 0xa8_u8, 0xc4_u8, 0x5d_u8, 0xef_u8, 0xed_u8])
+    getter lpVtbl : ISAXDTDHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXDTDHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6696,19 +6876,23 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXErrorHandlerVtable,
-    query_interface : Proc(ISAXErrorHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXErrorHandler*, UInt32),
-    release : Proc(ISAXErrorHandler*, UInt32),
-    error : Proc(ISAXErrorHandler*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    fatalError : Proc(ISAXErrorHandler*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    ignorableWarning : Proc(ISAXErrorHandler*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct ISAXErrorHandlerVtable
+    getter query_interface : Proc(ISAXErrorHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXErrorHandler*, UInt32)
+    getter release : Proc(ISAXErrorHandler*, UInt32)
+    getter error : Proc(ISAXErrorHandler*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter fatalError : Proc(ISAXErrorHandler*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter ignorableWarning : Proc(ISAXErrorHandler*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @error, @fatalError, @ignorableWarning)
+    end
+  end
 
   @[Extern]
-  record ISAXErrorHandler, lpVtbl : ISAXErrorHandlerVtable* do
+  struct ISAXErrorHandler
     GUID = LibC::GUID.new(0xa60511c4_u32, 0xccf5_u16, 0x479e_u16, StaticArray[0x98_u8, 0xa3_u8, 0xdc_u8, 0x8d_u8, 0xc5_u8, 0x45_u8, 0xb7_u8, 0xd0_u8])
+    getter lpVtbl : ISAXErrorHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXErrorHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6731,23 +6915,27 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXLexicalHandlerVtable,
-    query_interface : Proc(ISAXLexicalHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXLexicalHandler*, UInt32),
-    release : Proc(ISAXLexicalHandler*, UInt32),
-    startDTD : Proc(ISAXLexicalHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    endDTD : Proc(ISAXLexicalHandler*, Win32cr::Foundation::HRESULT),
-    startEntity : Proc(ISAXLexicalHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    endEntity : Proc(ISAXLexicalHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    startCDATA : Proc(ISAXLexicalHandler*, Win32cr::Foundation::HRESULT),
-    endCDATA : Proc(ISAXLexicalHandler*, Win32cr::Foundation::HRESULT),
-    comment : Proc(ISAXLexicalHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ISAXLexicalHandlerVtable
+    getter query_interface : Proc(ISAXLexicalHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXLexicalHandler*, UInt32)
+    getter release : Proc(ISAXLexicalHandler*, UInt32)
+    getter startDTD : Proc(ISAXLexicalHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter endDTD : Proc(ISAXLexicalHandler*, Win32cr::Foundation::HRESULT)
+    getter startEntity : Proc(ISAXLexicalHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter endEntity : Proc(ISAXLexicalHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter startCDATA : Proc(ISAXLexicalHandler*, Win32cr::Foundation::HRESULT)
+    getter endCDATA : Proc(ISAXLexicalHandler*, Win32cr::Foundation::HRESULT)
+    getter comment : Proc(ISAXLexicalHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @startDTD, @endDTD, @startEntity, @endEntity, @startCDATA, @endCDATA, @comment)
+    end
+  end
 
   @[Extern]
-  record ISAXLexicalHandler, lpVtbl : ISAXLexicalHandlerVtable* do
+  struct ISAXLexicalHandler
     GUID = LibC::GUID.new(0x7f85d5f5_u32, 0x47a8_u16, 0x4497_u16, StaticArray[0xbd_u8, 0xa5_u8, 0x84_u8, 0xba_u8, 0x4_u8, 0x81_u8, 0x9e_u8, 0xa6_u8])
+    getter lpVtbl : ISAXLexicalHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXLexicalHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6782,20 +6970,24 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXDeclHandlerVtable,
-    query_interface : Proc(ISAXDeclHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXDeclHandler*, UInt32),
-    release : Proc(ISAXDeclHandler*, UInt32),
-    elementDecl : Proc(ISAXDeclHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    attributeDecl : Proc(ISAXDeclHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    internalEntityDecl : Proc(ISAXDeclHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    externalEntityDecl : Proc(ISAXDeclHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ISAXDeclHandlerVtable
+    getter query_interface : Proc(ISAXDeclHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXDeclHandler*, UInt32)
+    getter release : Proc(ISAXDeclHandler*, UInt32)
+    getter elementDecl : Proc(ISAXDeclHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter attributeDecl : Proc(ISAXDeclHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter internalEntityDecl : Proc(ISAXDeclHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter externalEntityDecl : Proc(ISAXDeclHandler*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @elementDecl, @attributeDecl, @internalEntityDecl, @externalEntityDecl)
+    end
+  end
 
   @[Extern]
-  record ISAXDeclHandler, lpVtbl : ISAXDeclHandlerVtable* do
+  struct ISAXDeclHandler
     GUID = LibC::GUID.new(0x862629ac_u32, 0x771a_u16, 0x47b2_u16, StaticArray[0x83_u8, 0x37_u8, 0x4e_u8, 0x68_u8, 0x43_u8, 0xc1_u8, 0xbe_u8, 0x90_u8])
+    getter lpVtbl : ISAXDeclHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXDeclHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6821,29 +7013,33 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISAXAttributesVtable,
-    query_interface : Proc(ISAXAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISAXAttributes*, UInt32),
-    release : Proc(ISAXAttributes*, UInt32),
-    getLength : Proc(ISAXAttributes*, Int32*, Win32cr::Foundation::HRESULT),
-    getURI : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    getLocalName : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    getQName : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    getName : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, UInt16**, Int32*, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    getIndexFromName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    getIndexFromQName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    getType : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    getTypeFromName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    getTypeFromQName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    getValue : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    getValueFromName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    getValueFromQName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ISAXAttributesVtable
+    getter query_interface : Proc(ISAXAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISAXAttributes*, UInt32)
+    getter release : Proc(ISAXAttributes*, UInt32)
+    getter getLength : Proc(ISAXAttributes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getURI : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter getLocalName : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter getQName : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter getName : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, UInt16**, Int32*, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter getIndexFromName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter getIndexFromQName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter getType : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter getTypeFromName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter getTypeFromQName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter getValue : Proc(ISAXAttributes*, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter getValueFromName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter getValueFromQName : Proc(ISAXAttributes*, Win32cr::Foundation::PWSTR, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @getLength, @getURI, @getLocalName, @getQName, @getName, @getIndexFromName, @getIndexFromQName, @getType, @getTypeFromName, @getTypeFromQName, @getValue, @getValueFromName, @getValueFromQName)
+    end
+  end
 
   @[Extern]
-  record ISAXAttributes, lpVtbl : ISAXAttributesVtable* do
+  struct ISAXAttributes
     GUID = LibC::GUID.new(0xf078abe1_u32, 0x45d2_u16, 0x4832_u16, StaticArray[0x91_u8, 0xea_u8, 0x44_u8, 0x66_u8, 0xce_u8, 0x2f_u8, 0x25_u8, 0xc9_u8])
+    getter lpVtbl : ISAXAttributesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISAXAttributes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6896,38 +7092,42 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXXMLReaderVtable,
-    query_interface : Proc(IVBSAXXMLReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXXMLReader*, UInt32),
-    release : Proc(IVBSAXXMLReader*, UInt32),
-    get_type_info_count : Proc(IVBSAXXMLReader*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXXMLReader*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXXMLReader*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXXMLReader*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    getFeature : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    putFeature : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    getProperty : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    putProperty : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_entityResolver : Proc(IVBSAXXMLReader*, Void**, Win32cr::Foundation::HRESULT),
-    putref_entityResolver : Proc(IVBSAXXMLReader*, Void*, Win32cr::Foundation::HRESULT),
-    get_contentHandler : Proc(IVBSAXXMLReader*, Void**, Win32cr::Foundation::HRESULT),
-    putref_contentHandler : Proc(IVBSAXXMLReader*, Void*, Win32cr::Foundation::HRESULT),
-    get_dtdHandler : Proc(IVBSAXXMLReader*, Void**, Win32cr::Foundation::HRESULT),
-    putref_dtdHandler : Proc(IVBSAXXMLReader*, Void*, Win32cr::Foundation::HRESULT),
-    get_errorHandler : Proc(IVBSAXXMLReader*, Void**, Win32cr::Foundation::HRESULT),
-    putref_errorHandler : Proc(IVBSAXXMLReader*, Void*, Win32cr::Foundation::HRESULT),
-    get_baseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_baseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_secureBaseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_secureBaseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    parse : Proc(IVBSAXXMLReader*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    parseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXXMLReaderVtable
+    getter query_interface : Proc(IVBSAXXMLReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXXMLReader*, UInt32)
+    getter release : Proc(IVBSAXXMLReader*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXXMLReader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXXMLReader*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXXMLReader*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXXMLReader*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter getFeature : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter putFeature : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter getProperty : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter putProperty : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_entityResolver : Proc(IVBSAXXMLReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_entityResolver : Proc(IVBSAXXMLReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_contentHandler : Proc(IVBSAXXMLReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_contentHandler : Proc(IVBSAXXMLReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dtdHandler : Proc(IVBSAXXMLReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_dtdHandler : Proc(IVBSAXXMLReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_errorHandler : Proc(IVBSAXXMLReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_errorHandler : Proc(IVBSAXXMLReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_baseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_baseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_secureBaseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_secureBaseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter parse : Proc(IVBSAXXMLReader*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter parseURL : Proc(IVBSAXXMLReader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @getFeature, @putFeature, @getProperty, @putProperty, @get_entityResolver, @putref_entityResolver, @get_contentHandler, @putref_contentHandler, @get_dtdHandler, @putref_dtdHandler, @get_errorHandler, @putref_errorHandler, @get_baseURL, @put_baseURL, @get_secureBaseURL, @put_secureBaseURL, @parse, @parseURL)
+    end
+  end
 
   @[Extern]
-  record IVBSAXXMLReader, lpVtbl : IVBSAXXMLReaderVtable* do
+  struct IVBSAXXMLReader
     GUID = LibC::GUID.new(0x8c033caa_u32, 0x6cd6_u16, 0x4f73_u16, StaticArray[0xb7_u8, 0x28_u8, 0x45_u8, 0x31_u8, 0xaf_u8, 0x74_u8, 0x94_u8, 0x5f_u8])
+    getter lpVtbl : IVBSAXXMLReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXXMLReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7007,22 +7207,26 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXXMLFilterVtable,
-    query_interface : Proc(IVBSAXXMLFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXXMLFilter*, UInt32),
-    release : Proc(IVBSAXXMLFilter*, UInt32),
-    get_type_info_count : Proc(IVBSAXXMLFilter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXXMLFilter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXXMLFilter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXXMLFilter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IVBSAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putref_parent : Proc(IVBSAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXXMLFilterVtable
+    getter query_interface : Proc(IVBSAXXMLFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXXMLFilter*, UInt32)
+    getter release : Proc(IVBSAXXMLFilter*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXXMLFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXXMLFilter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXXMLFilter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXXMLFilter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IVBSAXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_parent : Proc(IVBSAXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_parent, @putref_parent)
+    end
+  end
 
   @[Extern]
-  record IVBSAXXMLFilter, lpVtbl : IVBSAXXMLFilterVtable* do
+  struct IVBSAXXMLFilter
     GUID = LibC::GUID.new(0x1299eb1b_u32, 0x5b88_u16, 0x433e_u16, StaticArray[0x82_u8, 0xde_u8, 0x82_u8, 0xca_u8, 0x75_u8, 0xad_u8, 0x4e_u8, 0x4_u8])
+    getter lpVtbl : IVBSAXXMLFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXXMLFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7054,24 +7258,28 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXLocatorVtable,
-    query_interface : Proc(IVBSAXLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXLocator*, UInt32),
-    release : Proc(IVBSAXLocator*, UInt32),
-    get_type_info_count : Proc(IVBSAXLocator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXLocator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXLocator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXLocator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_columnNumber : Proc(IVBSAXLocator*, Int32*, Win32cr::Foundation::HRESULT),
-    get_lineNumber : Proc(IVBSAXLocator*, Int32*, Win32cr::Foundation::HRESULT),
-    get_publicId : Proc(IVBSAXLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_systemId : Proc(IVBSAXLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXLocatorVtable
+    getter query_interface : Proc(IVBSAXLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXLocator*, UInt32)
+    getter release : Proc(IVBSAXLocator*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXLocator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXLocator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXLocator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXLocator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_columnNumber : Proc(IVBSAXLocator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_lineNumber : Proc(IVBSAXLocator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_publicId : Proc(IVBSAXLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_systemId : Proc(IVBSAXLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_columnNumber, @get_lineNumber, @get_publicId, @get_systemId)
+    end
+  end
 
   @[Extern]
-  record IVBSAXLocator, lpVtbl : IVBSAXLocatorVtable* do
+  struct IVBSAXLocator
     GUID = LibC::GUID.new(0x796e7ac5_u32, 0x5aa2_u16, 0x4eff_u16, StaticArray[0xac_u8, 0xad_u8, 0x3f_u8, 0xaa_u8, 0xf0_u8, 0x1a_u8, 0x32_u8, 0x88_u8])
+    getter lpVtbl : IVBSAXLocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXLocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7109,21 +7317,25 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXEntityResolverVtable,
-    query_interface : Proc(IVBSAXEntityResolver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXEntityResolver*, UInt32),
-    release : Proc(IVBSAXEntityResolver*, UInt32),
-    get_type_info_count : Proc(IVBSAXEntityResolver*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXEntityResolver*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXEntityResolver*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXEntityResolver*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    resolveEntity : Proc(IVBSAXEntityResolver*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXEntityResolverVtable
+    getter query_interface : Proc(IVBSAXEntityResolver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXEntityResolver*, UInt32)
+    getter release : Proc(IVBSAXEntityResolver*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXEntityResolver*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXEntityResolver*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXEntityResolver*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXEntityResolver*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter resolveEntity : Proc(IVBSAXEntityResolver*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @resolveEntity)
+    end
+  end
 
   @[Extern]
-  record IVBSAXEntityResolver, lpVtbl : IVBSAXEntityResolverVtable* do
+  struct IVBSAXEntityResolver
     GUID = LibC::GUID.new(0xc05d096_u32, 0xf45b_u16, 0x4aca_u16, StaticArray[0xad_u8, 0x1a_u8, 0xaa_u8, 0xb_u8, 0xc2_u8, 0x55_u8, 0x18_u8, 0xdc_u8])
+    getter lpVtbl : IVBSAXEntityResolverVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXEntityResolver*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7152,31 +7364,35 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXContentHandlerVtable,
-    query_interface : Proc(IVBSAXContentHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXContentHandler*, UInt32),
-    release : Proc(IVBSAXContentHandler*, UInt32),
-    get_type_info_count : Proc(IVBSAXContentHandler*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXContentHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXContentHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXContentHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    putref_documentLocator : Proc(IVBSAXContentHandler*, Void*, Win32cr::Foundation::HRESULT),
-    startDocument : Proc(IVBSAXContentHandler*, Win32cr::Foundation::HRESULT),
-    endDocument : Proc(IVBSAXContentHandler*, Win32cr::Foundation::HRESULT),
-    startPrefixMapping : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    endPrefixMapping : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    startElement : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Void*, Win32cr::Foundation::HRESULT),
-    endElement : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    characters : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    ignorableWhitespace : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    processingInstruction : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    skippedEntity : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXContentHandlerVtable
+    getter query_interface : Proc(IVBSAXContentHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXContentHandler*, UInt32)
+    getter release : Proc(IVBSAXContentHandler*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXContentHandler*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXContentHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXContentHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXContentHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter putref_documentLocator : Proc(IVBSAXContentHandler*, Void*, Win32cr::Foundation::HRESULT)
+    getter startDocument : Proc(IVBSAXContentHandler*, Win32cr::Foundation::HRESULT)
+    getter endDocument : Proc(IVBSAXContentHandler*, Win32cr::Foundation::HRESULT)
+    getter startPrefixMapping : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter endPrefixMapping : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter startElement : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Void*, Win32cr::Foundation::HRESULT)
+    getter endElement : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter characters : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter ignorableWhitespace : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter processingInstruction : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter skippedEntity : Proc(IVBSAXContentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @putref_documentLocator, @startDocument, @endDocument, @startPrefixMapping, @endPrefixMapping, @startElement, @endElement, @characters, @ignorableWhitespace, @processingInstruction, @skippedEntity)
+    end
+  end
 
   @[Extern]
-  record IVBSAXContentHandler, lpVtbl : IVBSAXContentHandlerVtable* do
+  struct IVBSAXContentHandler
     GUID = LibC::GUID.new(0x2ed7290a_u32, 0x4dd5_u16, 0x4b46_u16, StaticArray[0xbb_u8, 0x26_u8, 0x4e_u8, 0x41_u8, 0x55_u8, 0xe7_u8, 0x7f_u8, 0xaa_u8])
+    getter lpVtbl : IVBSAXContentHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXContentHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7235,22 +7451,26 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXDTDHandlerVtable,
-    query_interface : Proc(IVBSAXDTDHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXDTDHandler*, UInt32),
-    release : Proc(IVBSAXDTDHandler*, UInt32),
-    get_type_info_count : Proc(IVBSAXDTDHandler*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXDTDHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXDTDHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXDTDHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    notationDecl : Proc(IVBSAXDTDHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    unparsedEntityDecl : Proc(IVBSAXDTDHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXDTDHandlerVtable
+    getter query_interface : Proc(IVBSAXDTDHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXDTDHandler*, UInt32)
+    getter release : Proc(IVBSAXDTDHandler*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXDTDHandler*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXDTDHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXDTDHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXDTDHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter notationDecl : Proc(IVBSAXDTDHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter unparsedEntityDecl : Proc(IVBSAXDTDHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @notationDecl, @unparsedEntityDecl)
+    end
+  end
 
   @[Extern]
-  record IVBSAXDTDHandler, lpVtbl : IVBSAXDTDHandlerVtable* do
+  struct IVBSAXDTDHandler
     GUID = LibC::GUID.new(0x24fb3297_u32, 0x302d_u16, 0x4620_u16, StaticArray[0xba_u8, 0x39_u8, 0x3a_u8, 0x73_u8, 0x2d_u8, 0x85_u8, 0x5_u8, 0x58_u8])
+    getter lpVtbl : IVBSAXDTDHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXDTDHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7282,23 +7502,27 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXErrorHandlerVtable,
-    query_interface : Proc(IVBSAXErrorHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXErrorHandler*, UInt32),
-    release : Proc(IVBSAXErrorHandler*, UInt32),
-    get_type_info_count : Proc(IVBSAXErrorHandler*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXErrorHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXErrorHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXErrorHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    error : Proc(IVBSAXErrorHandler*, Void*, Win32cr::Foundation::BSTR*, Int32, Win32cr::Foundation::HRESULT),
-    fatalError : Proc(IVBSAXErrorHandler*, Void*, Win32cr::Foundation::BSTR*, Int32, Win32cr::Foundation::HRESULT),
-    ignorableWarning : Proc(IVBSAXErrorHandler*, Void*, Win32cr::Foundation::BSTR*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXErrorHandlerVtable
+    getter query_interface : Proc(IVBSAXErrorHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXErrorHandler*, UInt32)
+    getter release : Proc(IVBSAXErrorHandler*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXErrorHandler*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXErrorHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXErrorHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXErrorHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter error : Proc(IVBSAXErrorHandler*, Void*, Win32cr::Foundation::BSTR*, Int32, Win32cr::Foundation::HRESULT)
+    getter fatalError : Proc(IVBSAXErrorHandler*, Void*, Win32cr::Foundation::BSTR*, Int32, Win32cr::Foundation::HRESULT)
+    getter ignorableWarning : Proc(IVBSAXErrorHandler*, Void*, Win32cr::Foundation::BSTR*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @error, @fatalError, @ignorableWarning)
+    end
+  end
 
   @[Extern]
-  record IVBSAXErrorHandler, lpVtbl : IVBSAXErrorHandlerVtable* do
+  struct IVBSAXErrorHandler
     GUID = LibC::GUID.new(0xd963d3fe_u32, 0x173c_u16, 0x4862_u16, StaticArray[0x90_u8, 0x95_u8, 0xb9_u8, 0x2f_u8, 0x66_u8, 0x99_u8, 0x5f_u8, 0x52_u8])
+    getter lpVtbl : IVBSAXErrorHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXErrorHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7333,27 +7557,31 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXLexicalHandlerVtable,
-    query_interface : Proc(IVBSAXLexicalHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXLexicalHandler*, UInt32),
-    release : Proc(IVBSAXLexicalHandler*, UInt32),
-    get_type_info_count : Proc(IVBSAXLexicalHandler*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXLexicalHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXLexicalHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXLexicalHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    startDTD : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    endDTD : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::HRESULT),
-    startEntity : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    endEntity : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    startCDATA : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::HRESULT),
-    endCDATA : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::HRESULT),
-    comment : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXLexicalHandlerVtable
+    getter query_interface : Proc(IVBSAXLexicalHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXLexicalHandler*, UInt32)
+    getter release : Proc(IVBSAXLexicalHandler*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXLexicalHandler*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXLexicalHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXLexicalHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXLexicalHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter startDTD : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter endDTD : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::HRESULT)
+    getter startEntity : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter endEntity : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter startCDATA : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::HRESULT)
+    getter endCDATA : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::HRESULT)
+    getter comment : Proc(IVBSAXLexicalHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @startDTD, @endDTD, @startEntity, @endEntity, @startCDATA, @endCDATA, @comment)
+    end
+  end
 
   @[Extern]
-  record IVBSAXLexicalHandler, lpVtbl : IVBSAXLexicalHandlerVtable* do
+  struct IVBSAXLexicalHandler
     GUID = LibC::GUID.new(0x32aac35_u32, 0x8c0e_u16, 0x4d9d_u16, StaticArray[0x97_u8, 0x9f_u8, 0xe3_u8, 0xb7_u8, 0x2_u8, 0x93_u8, 0x55_u8, 0x76_u8])
+    getter lpVtbl : IVBSAXLexicalHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXLexicalHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7400,24 +7628,28 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXDeclHandlerVtable,
-    query_interface : Proc(IVBSAXDeclHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXDeclHandler*, UInt32),
-    release : Proc(IVBSAXDeclHandler*, UInt32),
-    get_type_info_count : Proc(IVBSAXDeclHandler*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXDeclHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXDeclHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXDeclHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    elementDecl : Proc(IVBSAXDeclHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    attributeDecl : Proc(IVBSAXDeclHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    internalEntityDecl : Proc(IVBSAXDeclHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    externalEntityDecl : Proc(IVBSAXDeclHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXDeclHandlerVtable
+    getter query_interface : Proc(IVBSAXDeclHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXDeclHandler*, UInt32)
+    getter release : Proc(IVBSAXDeclHandler*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXDeclHandler*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXDeclHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXDeclHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXDeclHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter elementDecl : Proc(IVBSAXDeclHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter attributeDecl : Proc(IVBSAXDeclHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter internalEntityDecl : Proc(IVBSAXDeclHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter externalEntityDecl : Proc(IVBSAXDeclHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @elementDecl, @attributeDecl, @internalEntityDecl, @externalEntityDecl)
+    end
+  end
 
   @[Extern]
-  record IVBSAXDeclHandler, lpVtbl : IVBSAXDeclHandlerVtable* do
+  struct IVBSAXDeclHandler
     GUID = LibC::GUID.new(0xe8917260_u32, 0x7579_u16, 0x4be1_u16, StaticArray[0xb5_u8, 0xdd_u8, 0x7a_u8, 0xfb_u8, 0xfa_u8, 0x6f_u8, 0x7_u8, 0x7b_u8])
+    getter lpVtbl : IVBSAXDeclHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXDeclHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7455,32 +7687,36 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBSAXAttributesVtable,
-    query_interface : Proc(IVBSAXAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBSAXAttributes*, UInt32),
-    release : Proc(IVBSAXAttributes*, UInt32),
-    get_type_info_count : Proc(IVBSAXAttributes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBSAXAttributes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBSAXAttributes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBSAXAttributes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IVBSAXAttributes*, Int32*, Win32cr::Foundation::HRESULT),
-    getURI : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getLocalName : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getQName : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getIndexFromName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    getIndexFromQName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    getType : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getTypeFromName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getTypeFromQName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getValue : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getValueFromName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getValueFromQName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVBSAXAttributesVtable
+    getter query_interface : Proc(IVBSAXAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBSAXAttributes*, UInt32)
+    getter release : Proc(IVBSAXAttributes*, UInt32)
+    getter get_type_info_count : Proc(IVBSAXAttributes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBSAXAttributes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBSAXAttributes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBSAXAttributes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IVBSAXAttributes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getURI : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getLocalName : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getQName : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getIndexFromName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter getIndexFromQName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter getType : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getTypeFromName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getTypeFromQName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getValue : Proc(IVBSAXAttributes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getValueFromName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getValueFromQName : Proc(IVBSAXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_length, @getURI, @getLocalName, @getQName, @getIndexFromName, @getIndexFromQName, @getType, @getTypeFromName, @getTypeFromQName, @getValue, @getValueFromName, @getValueFromQName)
+    end
+  end
 
   @[Extern]
-  record IVBSAXAttributes, lpVtbl : IVBSAXAttributesVtable* do
+  struct IVBSAXAttributes
     GUID = LibC::GUID.new(0x10dc0586_u32, 0x132b_u16, 0x4cac_u16, StaticArray[0x8b_u8, 0xb3_u8, 0xdb_u8, 0x0_u8, 0xac_u8, 0x8b_u8, 0x7e_u8, 0xe0_u8])
+    getter lpVtbl : IVBSAXAttributesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBSAXAttributes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7542,37 +7778,41 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IMXWriterVtable,
-    query_interface : Proc(IMXWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMXWriter*, UInt32),
-    release : Proc(IMXWriter*, UInt32),
-    get_type_info_count : Proc(IMXWriter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMXWriter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMXWriter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMXWriter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_output : Proc(IMXWriter*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_output : Proc(IMXWriter*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_encoding : Proc(IMXWriter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_encoding : Proc(IMXWriter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_byteOrderMark : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_byteOrderMark : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_indent : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_indent : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_standalone : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_standalone : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_omitXMLDeclaration : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_omitXMLDeclaration : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_version : Proc(IMXWriter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IMXWriter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_disableOutputEscaping : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_disableOutputEscaping : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    flush : Proc(IMXWriter*, Win32cr::Foundation::HRESULT)
-
+  struct IMXWriterVtable
+    getter query_interface : Proc(IMXWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMXWriter*, UInt32)
+    getter release : Proc(IMXWriter*, UInt32)
+    getter get_type_info_count : Proc(IMXWriter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMXWriter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMXWriter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMXWriter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_output : Proc(IMXWriter*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_output : Proc(IMXWriter*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_encoding : Proc(IMXWriter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_encoding : Proc(IMXWriter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_byteOrderMark : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_byteOrderMark : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_indent : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_indent : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_standalone : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_standalone : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_omitXMLDeclaration : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_omitXMLDeclaration : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_version : Proc(IMXWriter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IMXWriter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_disableOutputEscaping : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_disableOutputEscaping : Proc(IMXWriter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(IMXWriter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_output, @get_output, @put_encoding, @get_encoding, @put_byteOrderMark, @get_byteOrderMark, @put_indent, @get_indent, @put_standalone, @get_standalone, @put_omitXMLDeclaration, @get_omitXMLDeclaration, @put_version, @get_version, @put_disableOutputEscaping, @get_disableOutputEscaping, @flush)
+    end
+  end
 
   @[Extern]
-  record IMXWriter, lpVtbl : IMXWriterVtable* do
+  struct IMXWriter
     GUID = LibC::GUID.new(0x4d7ff4ba_u32, 0x1565_u16, 0x4ea8_u16, StaticArray[0x94_u8, 0xe1_u8, 0x6e_u8, 0x72_u8, 0x4a_u8, 0x46_u8, 0xf9_u8, 0x8d_u8])
+    getter lpVtbl : IMXWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMXWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7649,31 +7889,35 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IMXAttributesVtable,
-    query_interface : Proc(IMXAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMXAttributes*, UInt32),
-    release : Proc(IMXAttributes*, UInt32),
-    get_type_info_count : Proc(IMXAttributes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMXAttributes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMXAttributes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMXAttributes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    addAttribute : Proc(IMXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    addAttributeFromIndex : Proc(IMXAttributes*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    clear : Proc(IMXAttributes*, Win32cr::Foundation::HRESULT),
-    removeAttribute : Proc(IMXAttributes*, Int32, Win32cr::Foundation::HRESULT),
-    setAttribute : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setAttributes : Proc(IMXAttributes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    setLocalName : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setQName : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setType : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setURI : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setValue : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMXAttributesVtable
+    getter query_interface : Proc(IMXAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMXAttributes*, UInt32)
+    getter release : Proc(IMXAttributes*, UInt32)
+    getter get_type_info_count : Proc(IMXAttributes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMXAttributes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMXAttributes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMXAttributes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter addAttribute : Proc(IMXAttributes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter addAttributeFromIndex : Proc(IMXAttributes*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IMXAttributes*, Win32cr::Foundation::HRESULT)
+    getter removeAttribute : Proc(IMXAttributes*, Int32, Win32cr::Foundation::HRESULT)
+    getter setAttribute : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setAttributes : Proc(IMXAttributes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter setLocalName : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setQName : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setType : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setURI : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setValue : Proc(IMXAttributes*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @addAttribute, @addAttributeFromIndex, @clear, @removeAttribute, @setAttribute, @setAttributes, @setLocalName, @setQName, @setType, @setURI, @setValue)
+    end
+  end
 
   @[Extern]
-  record IMXAttributes, lpVtbl : IMXAttributesVtable* do
+  struct IMXAttributes
     GUID = LibC::GUID.new(0xf10d27cc_u32, 0x3ec0_u16, 0x415c_u16, StaticArray[0x8e_u8, 0xd8_u8, 0x77_u8, 0xab_u8, 0x1c_u8, 0x5e_u8, 0x72_u8, 0x62_u8])
+    getter lpVtbl : IMXAttributesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMXAttributes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7732,23 +7976,27 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IMXReaderControlVtable,
-    query_interface : Proc(IMXReaderControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMXReaderControl*, UInt32),
-    release : Proc(IMXReaderControl*, UInt32),
-    get_type_info_count : Proc(IMXReaderControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMXReaderControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMXReaderControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMXReaderControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IMXReaderControl*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IMXReaderControl*, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IMXReaderControl*, Win32cr::Foundation::HRESULT)
-
+  struct IMXReaderControlVtable
+    getter query_interface : Proc(IMXReaderControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMXReaderControl*, UInt32)
+    getter release : Proc(IMXReaderControl*, UInt32)
+    getter get_type_info_count : Proc(IMXReaderControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMXReaderControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMXReaderControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMXReaderControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IMXReaderControl*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IMXReaderControl*, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IMXReaderControl*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @abort, @resume, @suspend)
+    end
+  end
 
   @[Extern]
-  record IMXReaderControl, lpVtbl : IMXReaderControlVtable* do
+  struct IMXReaderControl
     GUID = LibC::GUID.new(0x808f4e35_u32, 0x8d5a_u16, 0x4fbe_u16, StaticArray[0x84_u8, 0x66_u8, 0x33_u8, 0xa4_u8, 0x12_u8, 0x79_u8, 0xed_u8, 0x30_u8])
+    getter lpVtbl : IMXReaderControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMXReaderControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7783,21 +8031,25 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IMXSchemaDeclHandlerVtable,
-    query_interface : Proc(IMXSchemaDeclHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMXSchemaDeclHandler*, UInt32),
-    release : Proc(IMXSchemaDeclHandler*, UInt32),
-    get_type_info_count : Proc(IMXSchemaDeclHandler*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMXSchemaDeclHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMXSchemaDeclHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMXSchemaDeclHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    schemaElementDecl : Proc(IMXSchemaDeclHandler*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMXSchemaDeclHandlerVtable
+    getter query_interface : Proc(IMXSchemaDeclHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMXSchemaDeclHandler*, UInt32)
+    getter release : Proc(IMXSchemaDeclHandler*, UInt32)
+    getter get_type_info_count : Proc(IMXSchemaDeclHandler*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMXSchemaDeclHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMXSchemaDeclHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMXSchemaDeclHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter schemaElementDecl : Proc(IMXSchemaDeclHandler*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @schemaElementDecl)
+    end
+  end
 
   @[Extern]
-  record IMXSchemaDeclHandler, lpVtbl : IMXSchemaDeclHandlerVtable* do
+  struct IMXSchemaDeclHandler
     GUID = LibC::GUID.new(0xfa4bb38c_u32, 0xfaf9_u16, 0x4cca_u16, StaticArray[0x93_u8, 0x2_u8, 0xd1_u8, 0xdd_u8, 0xf_u8, 0xe5_u8, 0x20_u8, 0xdb_u8])
+    getter lpVtbl : IMXSchemaDeclHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMXSchemaDeclHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7826,23 +8078,27 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IMXNamespacePrefixesVtable,
-    query_interface : Proc(IMXNamespacePrefixes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMXNamespacePrefixes*, UInt32),
-    release : Proc(IMXNamespacePrefixes*, UInt32),
-    get_type_info_count : Proc(IMXNamespacePrefixes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMXNamespacePrefixes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMXNamespacePrefixes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMXNamespacePrefixes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IMXNamespacePrefixes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IMXNamespacePrefixes*, Int32*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(IMXNamespacePrefixes*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMXNamespacePrefixesVtable
+    getter query_interface : Proc(IMXNamespacePrefixes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMXNamespacePrefixes*, UInt32)
+    getter release : Proc(IMXNamespacePrefixes*, UInt32)
+    getter get_type_info_count : Proc(IMXNamespacePrefixes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMXNamespacePrefixes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMXNamespacePrefixes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMXNamespacePrefixes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IMXNamespacePrefixes*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IMXNamespacePrefixes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(IMXNamespacePrefixes*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_item, @get_length, @get__newEnum)
+    end
+  end
 
   @[Extern]
-  record IMXNamespacePrefixes, lpVtbl : IMXNamespacePrefixesVtable* do
+  struct IMXNamespacePrefixes
     GUID = LibC::GUID.new(0xc90352f4_u32, 0x643c_u16, 0x4fbc_u16, StaticArray[0xbb_u8, 0x23_u8, 0xe9_u8, 0x96_u8, 0xeb_u8, 0x2d_u8, 0x51_u8, 0xfd_u8])
+    getter lpVtbl : IMXNamespacePrefixesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMXNamespacePrefixes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7877,31 +8133,35 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IVBMXNamespaceManagerVtable,
-    query_interface : Proc(IVBMXNamespaceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVBMXNamespaceManager*, UInt32),
-    release : Proc(IVBMXNamespaceManager*, UInt32),
-    get_type_info_count : Proc(IVBMXNamespaceManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVBMXNamespaceManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVBMXNamespaceManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVBMXNamespaceManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_allowOverride : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_allowOverride : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::HRESULT),
-    pushContext : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::HRESULT),
-    pushNodeContext : Proc(IVBMXNamespaceManager*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    popContext : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::HRESULT),
-    declarePrefix : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getDeclaredPrefixes : Proc(IVBMXNamespaceManager*, Void**, Win32cr::Foundation::HRESULT),
-    getPrefixes : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getURI : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    getURIFromNode : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::BSTR, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IVBMXNamespaceManagerVtable
+    getter query_interface : Proc(IVBMXNamespaceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVBMXNamespaceManager*, UInt32)
+    getter release : Proc(IVBMXNamespaceManager*, UInt32)
+    getter get_type_info_count : Proc(IVBMXNamespaceManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVBMXNamespaceManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVBMXNamespaceManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVBMXNamespaceManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_allowOverride : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_allowOverride : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::HRESULT)
+    getter pushContext : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::HRESULT)
+    getter pushNodeContext : Proc(IVBMXNamespaceManager*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter popContext : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::HRESULT)
+    getter declarePrefix : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getDeclaredPrefixes : Proc(IVBMXNamespaceManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter getPrefixes : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getURI : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter getURIFromNode : Proc(IVBMXNamespaceManager*, Win32cr::Foundation::BSTR, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_allowOverride, @get_allowOverride, @reset, @pushContext, @pushNodeContext, @popContext, @declarePrefix, @getDeclaredPrefixes, @getPrefixes, @getURI, @getURIFromNode)
+    end
+  end
 
   @[Extern]
-  record IVBMXNamespaceManager, lpVtbl : IVBMXNamespaceManagerVtable* do
+  struct IVBMXNamespaceManager
     GUID = LibC::GUID.new(0xc90352f5_u32, 0x643c_u16, 0x4fbc_u16, StaticArray[0xbb_u8, 0x23_u8, 0xe9_u8, 0x96_u8, 0xeb_u8, 0x2d_u8, 0x51_u8, 0xfd_u8])
+    getter lpVtbl : IVBMXNamespaceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVBMXNamespaceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7960,26 +8220,30 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IMXNamespaceManagerVtable,
-    query_interface : Proc(IMXNamespaceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMXNamespaceManager*, UInt32),
-    release : Proc(IMXNamespaceManager*, UInt32),
-    putAllowOverride : Proc(IMXNamespaceManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    getAllowOverride : Proc(IMXNamespaceManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMXNamespaceManager*, Win32cr::Foundation::HRESULT),
-    pushContext : Proc(IMXNamespaceManager*, Win32cr::Foundation::HRESULT),
-    pushNodeContext : Proc(IMXNamespaceManager*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    popContext : Proc(IMXNamespaceManager*, Win32cr::Foundation::HRESULT),
-    declarePrefix : Proc(IMXNamespaceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    getDeclaredPrefix : Proc(IMXNamespaceManager*, Int32, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT),
-    getPrefix : Proc(IMXNamespaceManager*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT),
-    getURI : Proc(IMXNamespaceManager*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMXNamespaceManagerVtable
+    getter query_interface : Proc(IMXNamespaceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMXNamespaceManager*, UInt32)
+    getter release : Proc(IMXNamespaceManager*, UInt32)
+    getter putAllowOverride : Proc(IMXNamespaceManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter getAllowOverride : Proc(IMXNamespaceManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMXNamespaceManager*, Win32cr::Foundation::HRESULT)
+    getter pushContext : Proc(IMXNamespaceManager*, Win32cr::Foundation::HRESULT)
+    getter pushNodeContext : Proc(IMXNamespaceManager*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter popContext : Proc(IMXNamespaceManager*, Win32cr::Foundation::HRESULT)
+    getter declarePrefix : Proc(IMXNamespaceManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter getDeclaredPrefix : Proc(IMXNamespaceManager*, Int32, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter getPrefix : Proc(IMXNamespaceManager*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter getURI : Proc(IMXNamespaceManager*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @putAllowOverride, @getAllowOverride, @reset, @pushContext, @pushNodeContext, @popContext, @declarePrefix, @getDeclaredPrefix, @getPrefix, @getURI)
+    end
+  end
 
   @[Extern]
-  record IMXNamespaceManager, lpVtbl : IMXNamespaceManagerVtable* do
+  struct IMXNamespaceManager
     GUID = LibC::GUID.new(0xc90352f6_u32, 0x643c_u16, 0x4fbc_u16, StaticArray[0xbb_u8, 0x23_u8, 0xe9_u8, 0x96_u8, 0xeb_u8, 0x2d_u8, 0x51_u8, 0xfd_u8])
+    getter lpVtbl : IMXNamespaceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMXNamespaceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8023,32 +8287,36 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IMXXMLFilterVtable,
-    query_interface : Proc(IMXXMLFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMXXMLFilter*, UInt32),
-    release : Proc(IMXXMLFilter*, UInt32),
-    get_type_info_count : Proc(IMXXMLFilter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMXXMLFilter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMXXMLFilter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMXXMLFilter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    getFeature : Proc(IMXXMLFilter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    putFeature : Proc(IMXXMLFilter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    getProperty : Proc(IMXXMLFilter*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    putProperty : Proc(IMXXMLFilter*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_entityResolver : Proc(IMXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putref_entityResolver : Proc(IMXXMLFilter*, Void*, Win32cr::Foundation::HRESULT),
-    get_contentHandler : Proc(IMXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putref_contentHandler : Proc(IMXXMLFilter*, Void*, Win32cr::Foundation::HRESULT),
-    get_dtdHandler : Proc(IMXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putref_dtdHandler : Proc(IMXXMLFilter*, Void*, Win32cr::Foundation::HRESULT),
-    get_errorHandler : Proc(IMXXMLFilter*, Void**, Win32cr::Foundation::HRESULT),
-    putref_errorHandler : Proc(IMXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMXXMLFilterVtable
+    getter query_interface : Proc(IMXXMLFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMXXMLFilter*, UInt32)
+    getter release : Proc(IMXXMLFilter*, UInt32)
+    getter get_type_info_count : Proc(IMXXMLFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMXXMLFilter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMXXMLFilter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMXXMLFilter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter getFeature : Proc(IMXXMLFilter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter putFeature : Proc(IMXXMLFilter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter getProperty : Proc(IMXXMLFilter*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter putProperty : Proc(IMXXMLFilter*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_entityResolver : Proc(IMXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_entityResolver : Proc(IMXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_contentHandler : Proc(IMXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_contentHandler : Proc(IMXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dtdHandler : Proc(IMXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_dtdHandler : Proc(IMXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_errorHandler : Proc(IMXXMLFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_errorHandler : Proc(IMXXMLFilter*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @getFeature, @putFeature, @getProperty, @putProperty, @get_entityResolver, @putref_entityResolver, @get_contentHandler, @putref_contentHandler, @get_dtdHandler, @putref_dtdHandler, @get_errorHandler, @putref_errorHandler)
+    end
+  end
 
   @[Extern]
-  record IMXXMLFilter, lpVtbl : IMXXMLFilterVtable* do
+  struct IMXXMLFilter
     GUID = LibC::GUID.new(0xc90352f7_u32, 0x643c_u16, 0x4fbc_u16, StaticArray[0xbb_u8, 0x23_u8, 0xe9_u8, 0x96_u8, 0xeb_u8, 0x2d_u8, 0x51_u8, 0xfd_u8])
+    getter lpVtbl : IMXXMLFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMXXMLFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8110,32 +8378,36 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLDOMSchemaCollection2Vtable,
-    query_interface : Proc(IXMLDOMSchemaCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLDOMSchemaCollection2*, UInt32),
-    release : Proc(IXMLDOMSchemaCollection2*, UInt32),
-    get_type_info_count : Proc(IXMLDOMSchemaCollection2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IXMLDOMSchemaCollection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IXMLDOMSchemaCollection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IXMLDOMSchemaCollection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IXMLDOMSchemaCollection2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(IXMLDOMSchemaCollection2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    addCollection : Proc(IXMLDOMSchemaCollection2*, Void*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(IXMLDOMSchemaCollection2*, Void**, Win32cr::Foundation::HRESULT),
-    validate : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::HRESULT),
-    put_validateOnLoad : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_validateOnLoad : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    getSchema : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getDeclaration : Proc(IXMLDOMSchemaCollection2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLDOMSchemaCollection2Vtable
+    getter query_interface : Proc(IXMLDOMSchemaCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLDOMSchemaCollection2*, UInt32)
+    getter release : Proc(IXMLDOMSchemaCollection2*, UInt32)
+    getter get_type_info_count : Proc(IXMLDOMSchemaCollection2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IXMLDOMSchemaCollection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IXMLDOMSchemaCollection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IXMLDOMSchemaCollection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IXMLDOMSchemaCollection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(IXMLDOMSchemaCollection2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter addCollection : Proc(IXMLDOMSchemaCollection2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(IXMLDOMSchemaCollection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter validate : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::HRESULT)
+    getter put_validateOnLoad : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_validateOnLoad : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter getSchema : Proc(IXMLDOMSchemaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getDeclaration : Proc(IXMLDOMSchemaCollection2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add, @get, @remove, @get_length, @get_namespaceURI, @addCollection, @get__newEnum, @validate, @put_validateOnLoad, @get_validateOnLoad, @getSchema, @getDeclaration)
+    end
+  end
 
   @[Extern]
-  record IXMLDOMSchemaCollection2, lpVtbl : IXMLDOMSchemaCollection2Vtable* do
+  struct IXMLDOMSchemaCollection2
     GUID = LibC::GUID.new(0x50ea08b0_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : IXMLDOMSchemaCollection2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLDOMSchemaCollection2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8197,23 +8469,27 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaStringCollectionVtable,
-    query_interface : Proc(ISchemaStringCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaStringCollection*, UInt32),
-    release : Proc(ISchemaStringCollection*, UInt32),
-    get_type_info_count : Proc(ISchemaStringCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaStringCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaStringCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaStringCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(ISchemaStringCollection*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_length : Proc(ISchemaStringCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(ISchemaStringCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaStringCollectionVtable
+    getter query_interface : Proc(ISchemaStringCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaStringCollection*, UInt32)
+    getter release : Proc(ISchemaStringCollection*, UInt32)
+    getter get_type_info_count : Proc(ISchemaStringCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaStringCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaStringCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaStringCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(ISchemaStringCollection*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(ISchemaStringCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(ISchemaStringCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_item, @get_length, @get__newEnum)
+    end
+  end
 
   @[Extern]
-  record ISchemaStringCollection, lpVtbl : ISchemaStringCollectionVtable* do
+  struct ISchemaStringCollection
     GUID = LibC::GUID.new(0x50ea08b1_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaStringCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaStringCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8248,25 +8524,29 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaItemCollectionVtable,
-    query_interface : Proc(ISchemaItemCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaItemCollection*, UInt32),
-    release : Proc(ISchemaItemCollection*, UInt32),
-    get_type_info_count : Proc(ISchemaItemCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaItemCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaItemCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaItemCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(ISchemaItemCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    itemByName : Proc(ISchemaItemCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    itemByQName : Proc(ISchemaItemCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_length : Proc(ISchemaItemCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get__newEnum : Proc(ISchemaItemCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaItemCollectionVtable
+    getter query_interface : Proc(ISchemaItemCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaItemCollection*, UInt32)
+    getter release : Proc(ISchemaItemCollection*, UInt32)
+    getter get_type_info_count : Proc(ISchemaItemCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaItemCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaItemCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaItemCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(ISchemaItemCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter itemByName : Proc(ISchemaItemCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter itemByQName : Proc(ISchemaItemCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(ISchemaItemCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__newEnum : Proc(ISchemaItemCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_item, @itemByName, @itemByQName, @get_length, @get__newEnum)
+    end
+  end
 
   @[Extern]
-  record ISchemaItemCollection, lpVtbl : ISchemaItemCollectionVtable* do
+  struct ISchemaItemCollection
     GUID = LibC::GUID.new(0x50ea08b2_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaItemCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaItemCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8307,27 +8587,31 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaItemVtable,
-    query_interface : Proc(ISchemaItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaItem*, UInt32),
-    release : Proc(ISchemaItem*, UInt32),
-    get_type_info_count : Proc(ISchemaItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaItem*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaItem*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaItem*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaItemVtable
+    getter query_interface : Proc(ISchemaItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaItem*, UInt32)
+    getter release : Proc(ISchemaItem*, UInt32)
+    getter get_type_info_count : Proc(ISchemaItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaItem*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaItem*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation)
+    end
+  end
 
   @[Extern]
-  record ISchemaItem, lpVtbl : ISchemaItemVtable* do
+  struct ISchemaItem
     GUID = LibC::GUID.new(0x50ea08b3_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8374,36 +8658,40 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaVtable,
-    query_interface : Proc(ISchema*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchema*, UInt32),
-    release : Proc(ISchema*, UInt32),
-    get_type_info_count : Proc(ISchema*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchema*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchema*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchema*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchema*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchema*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_targetNamespace : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_types : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT),
-    get_elements : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributeGroups : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT),
-    get_modelGroups : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT),
-    get_notations : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT),
-    get_schemaLocations : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaVtable
+    getter query_interface : Proc(ISchema*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchema*, UInt32)
+    getter release : Proc(ISchema*, UInt32)
+    getter get_type_info_count : Proc(ISchema*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchema*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchema*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchema*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchema*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchema*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_targetNamespace : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(ISchema*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_types : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_elements : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributeGroups : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_modelGroups : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_notations : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_schemaLocations : Proc(ISchema*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_targetNamespace, @get_version, @get_types, @get_elements, @get_attributes, @get_attributeGroups, @get_modelGroups, @get_notations, @get_schemaLocations)
+    end
+  end
 
   @[Extern]
-  record ISchema, lpVtbl : ISchemaVtable* do
+  struct ISchema
     GUID = LibC::GUID.new(0x50ea08b4_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchema*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8477,29 +8765,33 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaParticleVtable,
-    query_interface : Proc(ISchemaParticle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaParticle*, UInt32),
-    release : Proc(ISchemaParticle*, UInt32),
-    get_type_info_count : Proc(ISchemaParticle*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaParticle*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaParticle*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaParticle*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaParticle*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaParticle*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaParticle*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaParticle*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaParticle*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaParticle*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaParticle*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_minOccurs : Proc(ISchemaParticle*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_maxOccurs : Proc(ISchemaParticle*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaParticleVtable
+    getter query_interface : Proc(ISchemaParticle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaParticle*, UInt32)
+    getter release : Proc(ISchemaParticle*, UInt32)
+    getter get_type_info_count : Proc(ISchemaParticle*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaParticle*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaParticle*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaParticle*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaParticle*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaParticle*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaParticle*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaParticle*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaParticle*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaParticle*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaParticle*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_minOccurs : Proc(ISchemaParticle*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_maxOccurs : Proc(ISchemaParticle*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_minOccurs, @get_maxOccurs)
+    end
+  end
 
   @[Extern]
-  record ISchemaParticle, lpVtbl : ISchemaParticleVtable* do
+  struct ISchemaParticle
     GUID = LibC::GUID.new(0x50ea08b5_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaParticleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaParticle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8552,33 +8844,37 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaAttributeVtable,
-    query_interface : Proc(ISchemaAttribute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaAttribute*, UInt32),
-    release : Proc(ISchemaAttribute*, UInt32),
-    get_type_info_count : Proc(ISchemaAttribute*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaAttribute*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaAttribute*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaAttribute*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaAttribute*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaAttribute*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ISchemaAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_scope : Proc(ISchemaAttribute*, Void**, Win32cr::Foundation::HRESULT),
-    get_defaultValue : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_fixedValue : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_use : Proc(ISchemaAttribute*, Win32cr::Data::Xml::MsXml::SCHEMAUSE*, Win32cr::Foundation::HRESULT),
-    get_isReference : Proc(ISchemaAttribute*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaAttributeVtable
+    getter query_interface : Proc(ISchemaAttribute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaAttribute*, UInt32)
+    getter release : Proc(ISchemaAttribute*, UInt32)
+    getter get_type_info_count : Proc(ISchemaAttribute*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaAttribute*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaAttribute*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaAttribute*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaAttribute*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaAttribute*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ISchemaAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_scope : Proc(ISchemaAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_defaultValue : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fixedValue : Proc(ISchemaAttribute*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_use : Proc(ISchemaAttribute*, Win32cr::Data::Xml::MsXml::SCHEMAUSE*, Win32cr::Foundation::HRESULT)
+    getter get_isReference : Proc(ISchemaAttribute*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_type, @get_scope, @get_defaultValue, @get_fixedValue, @get_use, @get_isReference)
+    end
+  end
 
   @[Extern]
-  record ISchemaAttribute, lpVtbl : ISchemaAttributeVtable* do
+  struct ISchemaAttribute
     GUID = LibC::GUID.new(0x50ea08b6_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaAttributeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaAttribute*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8643,40 +8939,44 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaElementVtable,
-    query_interface : Proc(ISchemaElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaElement*, UInt32),
-    release : Proc(ISchemaElement*, UInt32),
-    get_type_info_count : Proc(ISchemaElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaElement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaElement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaElement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaElement*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaElement*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_minOccurs : Proc(ISchemaElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_maxOccurs : Proc(ISchemaElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_scope : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_defaultValue : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_fixedValue : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_isNillable : Proc(ISchemaElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_identityConstraints : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_substitutionGroup : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_substitutionGroupExclusions : Proc(ISchemaElement*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT),
-    get_disallowedSubstitutions : Proc(ISchemaElement*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT),
-    get_isAbstract : Proc(ISchemaElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_isReference : Proc(ISchemaElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaElementVtable
+    getter query_interface : Proc(ISchemaElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaElement*, UInt32)
+    getter release : Proc(ISchemaElement*, UInt32)
+    getter get_type_info_count : Proc(ISchemaElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaElement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaElement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaElement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaElement*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaElement*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_minOccurs : Proc(ISchemaElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_maxOccurs : Proc(ISchemaElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_scope : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_defaultValue : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fixedValue : Proc(ISchemaElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_isNillable : Proc(ISchemaElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_identityConstraints : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_substitutionGroup : Proc(ISchemaElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_substitutionGroupExclusions : Proc(ISchemaElement*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT)
+    getter get_disallowedSubstitutions : Proc(ISchemaElement*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT)
+    getter get_isAbstract : Proc(ISchemaElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_isReference : Proc(ISchemaElement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_minOccurs, @get_maxOccurs, @get_type, @get_scope, @get_defaultValue, @get_fixedValue, @get_isNillable, @get_identityConstraints, @get_substitutionGroup, @get_substitutionGroupExclusions, @get_disallowedSubstitutions, @get_isAbstract, @get_isReference)
+    end
+  end
 
   @[Extern]
-  record ISchemaElement, lpVtbl : ISchemaElementVtable* do
+  struct ISchemaElement
     GUID = LibC::GUID.new(0x50ea08b7_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8762,44 +9062,48 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaTypeVtable,
-    query_interface : Proc(ISchemaType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaType*, UInt32),
-    release : Proc(ISchemaType*, UInt32),
-    get_type_info_count : Proc(ISchemaType*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaType*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaType*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaType*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaType*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_baseTypes : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT),
-    get_final : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT),
-    get_variety : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SCHEMATYPEVARIETY*, Win32cr::Foundation::HRESULT),
-    get_derivedBy : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT),
-    isValid : Proc(ISchemaType*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_minExclusive : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_minInclusive : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_maxExclusive : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_maxInclusive : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_totalDigits : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_fractionDigits : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_length : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_minLength : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_maxLength : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_enumeration : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT),
-    get_whitespace : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SCHEMAWHITESPACE*, Win32cr::Foundation::HRESULT),
-    get_patterns : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaTypeVtable
+    getter query_interface : Proc(ISchemaType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaType*, UInt32)
+    getter release : Proc(ISchemaType*, UInt32)
+    getter get_type_info_count : Proc(ISchemaType*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaType*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaType*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaType*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaType*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_baseTypes : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_final : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT)
+    getter get_variety : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SCHEMATYPEVARIETY*, Win32cr::Foundation::HRESULT)
+    getter get_derivedBy : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT)
+    getter isValid : Proc(ISchemaType*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_minExclusive : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_minInclusive : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_maxExclusive : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_maxInclusive : Proc(ISchemaType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_totalDigits : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_fractionDigits : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_minLength : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_maxLength : Proc(ISchemaType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_enumeration : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_whitespace : Proc(ISchemaType*, Win32cr::Data::Xml::MsXml::SCHEMAWHITESPACE*, Win32cr::Foundation::HRESULT)
+    getter get_patterns : Proc(ISchemaType*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_baseTypes, @get_final, @get_variety, @get_derivedBy, @isValid, @get_minExclusive, @get_minInclusive, @get_maxExclusive, @get_maxInclusive, @get_totalDigits, @get_fractionDigits, @get_length, @get_minLength, @get_maxLength, @get_enumeration, @get_whitespace, @get_patterns)
+    end
+  end
 
   @[Extern]
-  record ISchemaType, lpVtbl : ISchemaTypeVtable* do
+  struct ISchemaType
     GUID = LibC::GUID.new(0x50ea08b8_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaType*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8897,50 +9201,54 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaComplexTypeVtable,
-    query_interface : Proc(ISchemaComplexType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaComplexType*, UInt32),
-    release : Proc(ISchemaComplexType*, UInt32),
-    get_type_info_count : Proc(ISchemaComplexType*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaComplexType*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaComplexType*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaComplexType*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaComplexType*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_baseTypes : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT),
-    get_final : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT),
-    get_variety : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMATYPEVARIETY*, Win32cr::Foundation::HRESULT),
-    get_derivedBy : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT),
-    isValid : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_minExclusive : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_minInclusive : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_maxExclusive : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_maxInclusive : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_totalDigits : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_fractionDigits : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_length : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_minLength : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_maxLength : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_enumeration : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT),
-    get_whitespace : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMAWHITESPACE*, Win32cr::Foundation::HRESULT),
-    get_patterns : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT),
-    get_isAbstract : Proc(ISchemaComplexType*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_anyAttribute : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT),
-    get_contentType : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMACONTENTTYPE*, Win32cr::Foundation::HRESULT),
-    get_contentModel : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT),
-    get_prohibitedSubstitutions : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaComplexTypeVtable
+    getter query_interface : Proc(ISchemaComplexType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaComplexType*, UInt32)
+    getter release : Proc(ISchemaComplexType*, UInt32)
+    getter get_type_info_count : Proc(ISchemaComplexType*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaComplexType*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaComplexType*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaComplexType*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaComplexType*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_baseTypes : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_final : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT)
+    getter get_variety : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMATYPEVARIETY*, Win32cr::Foundation::HRESULT)
+    getter get_derivedBy : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT)
+    getter isValid : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_minExclusive : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_minInclusive : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_maxExclusive : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_maxInclusive : Proc(ISchemaComplexType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_totalDigits : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_fractionDigits : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_minLength : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_maxLength : Proc(ISchemaComplexType*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_enumeration : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_whitespace : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMAWHITESPACE*, Win32cr::Foundation::HRESULT)
+    getter get_patterns : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_isAbstract : Proc(ISchemaComplexType*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_anyAttribute : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_contentType : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMACONTENTTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_contentModel : Proc(ISchemaComplexType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_prohibitedSubstitutions : Proc(ISchemaComplexType*, Win32cr::Data::Xml::MsXml::SCHEMADERIVATIONMETHOD*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_baseTypes, @get_final, @get_variety, @get_derivedBy, @isValid, @get_minExclusive, @get_minInclusive, @get_maxExclusive, @get_maxInclusive, @get_totalDigits, @get_fractionDigits, @get_length, @get_minLength, @get_maxLength, @get_enumeration, @get_whitespace, @get_patterns, @get_isAbstract, @get_anyAttribute, @get_attributes, @get_contentType, @get_contentModel, @get_prohibitedSubstitutions)
+    end
+  end
 
   @[Extern]
-  record ISchemaComplexType, lpVtbl : ISchemaComplexTypeVtable* do
+  struct ISchemaComplexType
     GUID = LibC::GUID.new(0x50ea08b9_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaComplexTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaComplexType*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9056,29 +9364,33 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaAttributeGroupVtable,
-    query_interface : Proc(ISchemaAttributeGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaAttributeGroup*, UInt32),
-    release : Proc(ISchemaAttributeGroup*, UInt32),
-    get_type_info_count : Proc(ISchemaAttributeGroup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaAttributeGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaAttributeGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaAttributeGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaAttributeGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaAttributeGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaAttributeGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaAttributeGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaAttributeGroup*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaAttributeGroup*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaAttributeGroup*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_anyAttribute : Proc(ISchemaAttributeGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(ISchemaAttributeGroup*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaAttributeGroupVtable
+    getter query_interface : Proc(ISchemaAttributeGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaAttributeGroup*, UInt32)
+    getter release : Proc(ISchemaAttributeGroup*, UInt32)
+    getter get_type_info_count : Proc(ISchemaAttributeGroup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaAttributeGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaAttributeGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaAttributeGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaAttributeGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaAttributeGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaAttributeGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaAttributeGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaAttributeGroup*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaAttributeGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaAttributeGroup*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_anyAttribute : Proc(ISchemaAttributeGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(ISchemaAttributeGroup*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_anyAttribute, @get_attributes)
+    end
+  end
 
   @[Extern]
-  record ISchemaAttributeGroup, lpVtbl : ISchemaAttributeGroupVtable* do
+  struct ISchemaAttributeGroup
     GUID = LibC::GUID.new(0x50ea08ba_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaAttributeGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaAttributeGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9131,30 +9443,34 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaModelGroupVtable,
-    query_interface : Proc(ISchemaModelGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaModelGroup*, UInt32),
-    release : Proc(ISchemaModelGroup*, UInt32),
-    get_type_info_count : Proc(ISchemaModelGroup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaModelGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaModelGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaModelGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaModelGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaModelGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaModelGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaModelGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaModelGroup*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaModelGroup*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaModelGroup*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_minOccurs : Proc(ISchemaModelGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_maxOccurs : Proc(ISchemaModelGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_particles : Proc(ISchemaModelGroup*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaModelGroupVtable
+    getter query_interface : Proc(ISchemaModelGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaModelGroup*, UInt32)
+    getter release : Proc(ISchemaModelGroup*, UInt32)
+    getter get_type_info_count : Proc(ISchemaModelGroup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaModelGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaModelGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaModelGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaModelGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaModelGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaModelGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaModelGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaModelGroup*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaModelGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaModelGroup*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_minOccurs : Proc(ISchemaModelGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_maxOccurs : Proc(ISchemaModelGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_particles : Proc(ISchemaModelGroup*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_minOccurs, @get_maxOccurs, @get_particles)
+    end
+  end
 
   @[Extern]
-  record ISchemaModelGroup, lpVtbl : ISchemaModelGroupVtable* do
+  struct ISchemaModelGroup
     GUID = LibC::GUID.new(0x50ea08bb_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaModelGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaModelGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9210,31 +9526,35 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaAnyVtable,
-    query_interface : Proc(ISchemaAny*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaAny*, UInt32),
-    release : Proc(ISchemaAny*, UInt32),
-    get_type_info_count : Proc(ISchemaAny*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaAny*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaAny*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaAny*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaAny*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaAny*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaAny*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaAny*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaAny*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaAny*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaAny*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_minOccurs : Proc(ISchemaAny*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_maxOccurs : Proc(ISchemaAny*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_namespaces : Proc(ISchemaAny*, Void**, Win32cr::Foundation::HRESULT),
-    get_processContents : Proc(ISchemaAny*, Win32cr::Data::Xml::MsXml::SCHEMAPROCESSCONTENTS*, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaAnyVtable
+    getter query_interface : Proc(ISchemaAny*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaAny*, UInt32)
+    getter release : Proc(ISchemaAny*, UInt32)
+    getter get_type_info_count : Proc(ISchemaAny*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaAny*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaAny*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaAny*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaAny*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaAny*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaAny*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaAny*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaAny*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaAny*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaAny*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_minOccurs : Proc(ISchemaAny*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_maxOccurs : Proc(ISchemaAny*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_namespaces : Proc(ISchemaAny*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_processContents : Proc(ISchemaAny*, Win32cr::Data::Xml::MsXml::SCHEMAPROCESSCONTENTS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_minOccurs, @get_maxOccurs, @get_namespaces, @get_processContents)
+    end
+  end
 
   @[Extern]
-  record ISchemaAny, lpVtbl : ISchemaAnyVtable* do
+  struct ISchemaAny
     GUID = LibC::GUID.new(0x50ea08bc_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaAnyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaAny*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9293,30 +9613,34 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaIdentityConstraintVtable,
-    query_interface : Proc(ISchemaIdentityConstraint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaIdentityConstraint*, UInt32),
-    release : Proc(ISchemaIdentityConstraint*, UInt32),
-    get_type_info_count : Proc(ISchemaIdentityConstraint*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaIdentityConstraint*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaIdentityConstraint*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaIdentityConstraint*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaIdentityConstraint*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaIdentityConstraint*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaIdentityConstraint*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaIdentityConstraint*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaIdentityConstraint*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaIdentityConstraint*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaIdentityConstraint*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_selector : Proc(ISchemaIdentityConstraint*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_fields : Proc(ISchemaIdentityConstraint*, Void**, Win32cr::Foundation::HRESULT),
-    get_referencedKey : Proc(ISchemaIdentityConstraint*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaIdentityConstraintVtable
+    getter query_interface : Proc(ISchemaIdentityConstraint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaIdentityConstraint*, UInt32)
+    getter release : Proc(ISchemaIdentityConstraint*, UInt32)
+    getter get_type_info_count : Proc(ISchemaIdentityConstraint*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaIdentityConstraint*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaIdentityConstraint*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaIdentityConstraint*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaIdentityConstraint*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaIdentityConstraint*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaIdentityConstraint*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaIdentityConstraint*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaIdentityConstraint*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaIdentityConstraint*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaIdentityConstraint*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_selector : Proc(ISchemaIdentityConstraint*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fields : Proc(ISchemaIdentityConstraint*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_referencedKey : Proc(ISchemaIdentityConstraint*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_selector, @get_fields, @get_referencedKey)
+    end
+  end
 
   @[Extern]
-  record ISchemaIdentityConstraint, lpVtbl : ISchemaIdentityConstraintVtable* do
+  struct ISchemaIdentityConstraint
     GUID = LibC::GUID.new(0x50ea08bd_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaIdentityConstraintVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaIdentityConstraint*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9372,29 +9696,33 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record ISchemaNotationVtable,
-    query_interface : Proc(ISchemaNotation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISchemaNotation*, UInt32),
-    release : Proc(ISchemaNotation*, UInt32),
-    get_type_info_count : Proc(ISchemaNotation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISchemaNotation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISchemaNotation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISchemaNotation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_namespaceURI : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_schema : Proc(ISchemaNotation*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_itemType : Proc(ISchemaNotation*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT),
-    get_unhandledAttributes : Proc(ISchemaNotation*, Void**, Win32cr::Foundation::HRESULT),
-    writeAnnotation : Proc(ISchemaNotation*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_systemIdentifier : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_publicIdentifier : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISchemaNotationVtable
+    getter query_interface : Proc(ISchemaNotation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISchemaNotation*, UInt32)
+    getter release : Proc(ISchemaNotation*, UInt32)
+    getter get_type_info_count : Proc(ISchemaNotation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISchemaNotation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISchemaNotation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISchemaNotation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_namespaceURI : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_schema : Proc(ISchemaNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_itemType : Proc(ISchemaNotation*, Win32cr::Data::Xml::MsXml::SOMITEMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_unhandledAttributes : Proc(ISchemaNotation*, Void**, Win32cr::Foundation::HRESULT)
+    getter writeAnnotation : Proc(ISchemaNotation*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_systemIdentifier : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_publicIdentifier : Proc(ISchemaNotation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_namespaceURI, @get_schema, @get_id, @get_itemType, @get_unhandledAttributes, @writeAnnotation, @get_systemIdentifier, @get_publicIdentifier)
+    end
+  end
 
   @[Extern]
-  record ISchemaNotation, lpVtbl : ISchemaNotationVtable* do
+  struct ISchemaNotation
     GUID = LibC::GUID.new(0x50ea08be_u32, 0xdd1b_u16, 0x4664_u16, StaticArray[0x9a_u8, 0x50_u8, 0xc2_u8, 0xf4_u8, 0xf_u8, 0x4b_u8, 0xd7_u8, 0x9a_u8])
+    getter lpVtbl : ISchemaNotationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISchemaNotation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9447,21 +9775,25 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLHTTPRequest2CallbackVtable,
-    query_interface : Proc(IXMLHTTPRequest2Callback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLHTTPRequest2Callback*, UInt32),
-    release : Proc(IXMLHTTPRequest2Callback*, UInt32),
-    on_redirect : Proc(IXMLHTTPRequest2Callback*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_headers_available : Proc(IXMLHTTPRequest2Callback*, Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_data_available : Proc(IXMLHTTPRequest2Callback*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_response_received : Proc(IXMLHTTPRequest2Callback*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_error : Proc(IXMLHTTPRequest2Callback*, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IXMLHTTPRequest2CallbackVtable
+    getter query_interface : Proc(IXMLHTTPRequest2Callback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLHTTPRequest2Callback*, UInt32)
+    getter release : Proc(IXMLHTTPRequest2Callback*, UInt32)
+    getter on_redirect : Proc(IXMLHTTPRequest2Callback*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_headers_available : Proc(IXMLHTTPRequest2Callback*, Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_data_available : Proc(IXMLHTTPRequest2Callback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_response_received : Proc(IXMLHTTPRequest2Callback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_error : Proc(IXMLHTTPRequest2Callback*, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_redirect, @on_headers_available, @on_data_available, @on_response_received, @on_error)
+    end
+  end
 
   @[Extern]
-  record IXMLHTTPRequest2Callback, lpVtbl : IXMLHTTPRequest2CallbackVtable* do
+  struct IXMLHTTPRequest2Callback
     GUID = LibC::GUID.new(0xa44a9299_u32, 0xe321_u16, 0x40de_u16, StaticArray[0x88_u8, 0x66_u8, 0x34_u8, 0x1b_u8, 0x41_u8, 0x66_u8, 0x91_u8, 0x62_u8])
+    getter lpVtbl : IXMLHTTPRequest2CallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLHTTPRequest2Callback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9490,26 +9822,30 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLHTTPRequest2Vtable,
-    query_interface : Proc(IXMLHTTPRequest2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLHTTPRequest2*, UInt32),
-    release : Proc(IXMLHTTPRequest2*, UInt32),
-    open : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    send : Proc(IXMLHTTPRequest2*, Void*, UInt64, Win32cr::Foundation::HRESULT),
-    abort : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::HRESULT),
-    set_cookie : Proc(IXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::XHR_COOKIE*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_custom_response_stream : Proc(IXMLHTTPRequest2*, Void*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::XHR_PROPERTY, UInt64, Win32cr::Foundation::HRESULT),
-    set_request_header : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_all_response_headers : Proc(IXMLHTTPRequest2*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_cookie : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Data::Xml::MsXml::XHR_COOKIE**, Win32cr::Foundation::HRESULT),
-    get_response_header : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::PWSTR, UInt16**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLHTTPRequest2Vtable
+    getter query_interface : Proc(IXMLHTTPRequest2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLHTTPRequest2*, UInt32)
+    getter release : Proc(IXMLHTTPRequest2*, UInt32)
+    getter open : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IXMLHTTPRequest2*, Void*, UInt64, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::HRESULT)
+    getter set_cookie : Proc(IXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::XHR_COOKIE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_custom_response_stream : Proc(IXMLHTTPRequest2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IXMLHTTPRequest2*, Win32cr::Data::Xml::MsXml::XHR_PROPERTY, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_request_header : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_all_response_headers : Proc(IXMLHTTPRequest2*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_cookie : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Data::Xml::MsXml::XHR_COOKIE**, Win32cr::Foundation::HRESULT)
+    getter get_response_header : Proc(IXMLHTTPRequest2*, Win32cr::Foundation::PWSTR, UInt16**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @send, @abort, @set_cookie, @set_custom_response_stream, @set_property, @set_request_header, @get_all_response_headers, @get_cookie, @get_response_header)
+    end
+  end
 
   @[Extern]
-  record IXMLHTTPRequest2, lpVtbl : IXMLHTTPRequest2Vtable* do
+  struct IXMLHTTPRequest2
     GUID = LibC::GUID.new(0xe5d37dc0_u32, 0x552a_u16, 0x4d52_u16, StaticArray[0x9c_u8, 0xc0_u8, 0xa1_u8, 0x4d_u8, 0x54_u8, 0x6f_u8, 0xbd_u8, 0x4_u8])
+    getter lpVtbl : IXMLHTTPRequest2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLHTTPRequest2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9553,23 +9889,27 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLHTTPRequest3CallbackVtable,
-    query_interface : Proc(IXMLHTTPRequest3Callback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLHTTPRequest3Callback*, UInt32),
-    release : Proc(IXMLHTTPRequest3Callback*, UInt32),
-    on_redirect : Proc(IXMLHTTPRequest3Callback*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_headers_available : Proc(IXMLHTTPRequest3Callback*, Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_data_available : Proc(IXMLHTTPRequest3Callback*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_response_received : Proc(IXMLHTTPRequest3Callback*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_error : Proc(IXMLHTTPRequest3Callback*, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_server_certificate_received : Proc(IXMLHTTPRequest3Callback*, Void*, UInt32, UInt32, Win32cr::Data::Xml::MsXml::XHR_CERT*, Win32cr::Foundation::HRESULT),
-    on_client_certificate_requested : Proc(IXMLHTTPRequest3Callback*, Void*, UInt32, UInt16**, Win32cr::Foundation::HRESULT)
-
+  struct IXMLHTTPRequest3CallbackVtable
+    getter query_interface : Proc(IXMLHTTPRequest3Callback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLHTTPRequest3Callback*, UInt32)
+    getter release : Proc(IXMLHTTPRequest3Callback*, UInt32)
+    getter on_redirect : Proc(IXMLHTTPRequest3Callback*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_headers_available : Proc(IXMLHTTPRequest3Callback*, Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_data_available : Proc(IXMLHTTPRequest3Callback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_response_received : Proc(IXMLHTTPRequest3Callback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_error : Proc(IXMLHTTPRequest3Callback*, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_server_certificate_received : Proc(IXMLHTTPRequest3Callback*, Void*, UInt32, UInt32, Win32cr::Data::Xml::MsXml::XHR_CERT*, Win32cr::Foundation::HRESULT)
+    getter on_client_certificate_requested : Proc(IXMLHTTPRequest3Callback*, Void*, UInt32, UInt16**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_redirect, @on_headers_available, @on_data_available, @on_response_received, @on_error, @on_server_certificate_received, @on_client_certificate_requested)
+    end
+  end
 
   @[Extern]
-  record IXMLHTTPRequest3Callback, lpVtbl : IXMLHTTPRequest3CallbackVtable* do
+  struct IXMLHTTPRequest3Callback
     GUID = LibC::GUID.new(0xb9e57830_u32, 0x8c6c_u16, 0x4a6f_u16, StaticArray[0x9c_u8, 0x13_u8, 0x47_u8, 0x77_u8, 0x2b_u8, 0xb0_u8, 0x47_u8, 0xbb_u8])
+    getter lpVtbl : IXMLHTTPRequest3CallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLHTTPRequest3Callback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9604,27 +9944,31 @@ module Win32cr::Data::Xml::MsXml
   end
 
   @[Extern]
-
-  record IXMLHTTPRequest3Vtable,
-    query_interface : Proc(IXMLHTTPRequest3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXMLHTTPRequest3*, UInt32),
-    release : Proc(IXMLHTTPRequest3*, UInt32),
-    open : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    send : Proc(IXMLHTTPRequest3*, Void*, UInt64, Win32cr::Foundation::HRESULT),
-    abort : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::HRESULT),
-    set_cookie : Proc(IXMLHTTPRequest3*, Win32cr::Data::Xml::MsXml::XHR_COOKIE*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_custom_response_stream : Proc(IXMLHTTPRequest3*, Void*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IXMLHTTPRequest3*, Win32cr::Data::Xml::MsXml::XHR_PROPERTY, UInt64, Win32cr::Foundation::HRESULT),
-    set_request_header : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_all_response_headers : Proc(IXMLHTTPRequest3*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_cookie : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Data::Xml::MsXml::XHR_COOKIE**, Win32cr::Foundation::HRESULT),
-    get_response_header : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::PWSTR, UInt16**, Win32cr::Foundation::HRESULT),
-    set_client_certificate : Proc(IXMLHTTPRequest3*, UInt32, UInt8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IXMLHTTPRequest3Vtable
+    getter query_interface : Proc(IXMLHTTPRequest3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXMLHTTPRequest3*, UInt32)
+    getter release : Proc(IXMLHTTPRequest3*, UInt32)
+    getter open : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IXMLHTTPRequest3*, Void*, UInt64, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::HRESULT)
+    getter set_cookie : Proc(IXMLHTTPRequest3*, Win32cr::Data::Xml::MsXml::XHR_COOKIE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_custom_response_stream : Proc(IXMLHTTPRequest3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IXMLHTTPRequest3*, Win32cr::Data::Xml::MsXml::XHR_PROPERTY, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_request_header : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_all_response_headers : Proc(IXMLHTTPRequest3*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_cookie : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Data::Xml::MsXml::XHR_COOKIE**, Win32cr::Foundation::HRESULT)
+    getter get_response_header : Proc(IXMLHTTPRequest3*, Win32cr::Foundation::PWSTR, UInt16**, Win32cr::Foundation::HRESULT)
+    getter set_client_certificate : Proc(IXMLHTTPRequest3*, UInt32, UInt8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @send, @abort, @set_cookie, @set_custom_response_stream, @set_property, @set_request_header, @get_all_response_headers, @get_cookie, @get_response_header, @set_client_certificate)
+    end
+  end
 
   @[Extern]
-  record IXMLHTTPRequest3, lpVtbl : IXMLHTTPRequest3Vtable* do
+  struct IXMLHTTPRequest3
     GUID = LibC::GUID.new(0xa1c9feee_u32, 0x617_u16, 0x4f23_u16, StaticArray[0x9d_u8, 0x58_u8, 0x89_u8, 0x61_u8, 0xea_u8, 0x43_u8, 0x56_u8, 0x7c_u8])
+    getter lpVtbl : IXMLHTTPRequest3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXMLHTTPRequest3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

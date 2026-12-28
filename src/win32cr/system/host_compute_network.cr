@@ -2,7 +2,7 @@ require "./../foundation.cr"
 
 module Win32cr::System::HostComputeNetwork
   extend self
-  alias HCN_NOTIFICATION_CALLBACK = Proc(UInt32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Void)
+  alias HCN_NOTIFICATION_CALLBACK = Proc(UInt32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Nil)
 
 
   enum HCN_NOTIFICATIONS

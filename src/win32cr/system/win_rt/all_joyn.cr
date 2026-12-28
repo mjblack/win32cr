@@ -6,20 +6,24 @@ module Win32cr::System::WinRT::AllJoyn
 
 
   @[Extern]
-
-  record IWindowsDevicesAllJoynBusAttachmentInteropVtable,
-    query_interface : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, UInt32),
-    release : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, UInt32),
-    get_iids : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    get_Win32Handle : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDevicesAllJoynBusAttachmentInteropVtable
+    getter query_interface : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, UInt32)
+    getter release : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, UInt32)
+    getter get_iids : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter get_Win32Handle : Proc(IWindowsDevicesAllJoynBusAttachmentInterop*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @get_Win32Handle)
+    end
+  end
 
   @[Extern]
-  record IWindowsDevicesAllJoynBusAttachmentInterop, lpVtbl : IWindowsDevicesAllJoynBusAttachmentInteropVtable* do
+  struct IWindowsDevicesAllJoynBusAttachmentInterop
     GUID = LibC::GUID.new(0xfd89c65b_u32, 0xb50e_u16, 0x4a19_u16, StaticArray[0x9d_u8, 0xc_u8, 0xb4_u8, 0x2b_u8, 0x78_u8, 0x32_u8, 0x81_u8, 0xcd_u8])
+    getter lpVtbl : IWindowsDevicesAllJoynBusAttachmentInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDevicesAllJoynBusAttachmentInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -45,20 +49,24 @@ module Win32cr::System::WinRT::AllJoyn
   end
 
   @[Extern]
-
-  record IWindowsDevicesAllJoynBusAttachmentFactoryInteropVtable,
-    query_interface : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, UInt32),
-    release : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, UInt32),
-    get_iids : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    create_from_win32_handle : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, UInt64, UInt8, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDevicesAllJoynBusAttachmentFactoryInteropVtable
+    getter query_interface : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, UInt32)
+    getter release : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, UInt32)
+    getter get_iids : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter create_from_win32_handle : Proc(IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, UInt64, UInt8, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @create_from_win32_handle)
+    end
+  end
 
   @[Extern]
-  record IWindowsDevicesAllJoynBusAttachmentFactoryInterop, lpVtbl : IWindowsDevicesAllJoynBusAttachmentFactoryInteropVtable* do
+  struct IWindowsDevicesAllJoynBusAttachmentFactoryInterop
     GUID = LibC::GUID.new(0x4b8f7505_u32, 0xb239_u16, 0x4e7b_u16, StaticArray[0x88_u8, 0xaf_u8, 0xf6_u8, 0x68_u8, 0x25_u8, 0x75_u8, 0xd8_u8, 0x61_u8])
+    getter lpVtbl : IWindowsDevicesAllJoynBusAttachmentFactoryInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDevicesAllJoynBusAttachmentFactoryInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -84,22 +92,26 @@ module Win32cr::System::WinRT::AllJoyn
   end
 
   @[Extern]
-
-  record IWindowsDevicesAllJoynBusObjectInteropVtable,
-    query_interface : Proc(IWindowsDevicesAllJoynBusObjectInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDevicesAllJoynBusObjectInterop*, UInt32),
-    release : Proc(IWindowsDevicesAllJoynBusObjectInterop*, UInt32),
-    get_iids : Proc(IWindowsDevicesAllJoynBusObjectInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IWindowsDevicesAllJoynBusObjectInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IWindowsDevicesAllJoynBusObjectInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    add_property_get_handler : Proc(IWindowsDevicesAllJoynBusObjectInterop*, Void*, Win32cr::System::WinRT::HSTRING, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    add_property_set_handler : Proc(IWindowsDevicesAllJoynBusObjectInterop*, Void*, Win32cr::System::WinRT::HSTRING, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_Win32Handle : Proc(IWindowsDevicesAllJoynBusObjectInterop*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDevicesAllJoynBusObjectInteropVtable
+    getter query_interface : Proc(IWindowsDevicesAllJoynBusObjectInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDevicesAllJoynBusObjectInterop*, UInt32)
+    getter release : Proc(IWindowsDevicesAllJoynBusObjectInterop*, UInt32)
+    getter get_iids : Proc(IWindowsDevicesAllJoynBusObjectInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IWindowsDevicesAllJoynBusObjectInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IWindowsDevicesAllJoynBusObjectInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter add_property_get_handler : Proc(IWindowsDevicesAllJoynBusObjectInterop*, Void*, Win32cr::System::WinRT::HSTRING, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter add_property_set_handler : Proc(IWindowsDevicesAllJoynBusObjectInterop*, Void*, Win32cr::System::WinRT::HSTRING, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_Win32Handle : Proc(IWindowsDevicesAllJoynBusObjectInterop*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @add_property_get_handler, @add_property_set_handler, @get_Win32Handle)
+    end
+  end
 
   @[Extern]
-  record IWindowsDevicesAllJoynBusObjectInterop, lpVtbl : IWindowsDevicesAllJoynBusObjectInteropVtable* do
+  struct IWindowsDevicesAllJoynBusObjectInterop
     GUID = LibC::GUID.new(0xd78aa3d5_u32, 0x5054_u16, 0x428f_u16, StaticArray[0x99_u8, 0xf2_u8, 0xec_u8, 0x3a_u8, 0x5d_u8, 0xe3_u8, 0xc3_u8, 0xbc_u8])
+    getter lpVtbl : IWindowsDevicesAllJoynBusObjectInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDevicesAllJoynBusObjectInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -131,20 +143,24 @@ module Win32cr::System::WinRT::AllJoyn
   end
 
   @[Extern]
-
-  record IWindowsDevicesAllJoynBusObjectFactoryInteropVtable,
-    query_interface : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, UInt32),
-    release : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, UInt32),
-    get_iids : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    create_from_win32_handle : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, UInt64, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDevicesAllJoynBusObjectFactoryInteropVtable
+    getter query_interface : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, UInt32)
+    getter release : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, UInt32)
+    getter get_iids : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter create_from_win32_handle : Proc(IWindowsDevicesAllJoynBusObjectFactoryInterop*, UInt64, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @create_from_win32_handle)
+    end
+  end
 
   @[Extern]
-  record IWindowsDevicesAllJoynBusObjectFactoryInterop, lpVtbl : IWindowsDevicesAllJoynBusObjectFactoryInteropVtable* do
+  struct IWindowsDevicesAllJoynBusObjectFactoryInterop
     GUID = LibC::GUID.new(0x6174e506_u32, 0x8b95_u16, 0x4e36_u16, StaticArray[0x95_u8, 0xc0_u8, 0xb8_u8, 0x8f_u8, 0xed_u8, 0x34_u8, 0x93_u8, 0x8c_u8])
+    getter lpVtbl : IWindowsDevicesAllJoynBusObjectFactoryInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDevicesAllJoynBusObjectFactoryInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

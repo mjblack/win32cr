@@ -14,17 +14,17 @@ module Win32cr::System::Diagnostics::Etw
 
   alias PEVENT_TRACE_BUFFER_CALLBACKA = Proc(Win32cr::System::Diagnostics::Etw::EVENT_TRACE_LOGFILEA*, UInt32)
 
-  alias PEVENT_CALLBACK = Proc(Win32cr::System::Diagnostics::Etw::EVENT_TRACE*, Void)
+  alias PEVENT_CALLBACK = Proc(Win32cr::System::Diagnostics::Etw::EVENT_TRACE*, Nil)
 
-  alias PEVENT_RECORD_CALLBACK = Proc(Win32cr::System::Diagnostics::Etw::EVENT_RECORD*, Void)
+  alias PEVENT_RECORD_CALLBACK = Proc(Win32cr::System::Diagnostics::Etw::EVENT_RECORD*, Nil)
 
   alias PETW_BUFFER_CALLBACK = Proc(Win32cr::System::Diagnostics::Etw::ETW_BUFFER_HEADER*, UInt32, Win32cr::System::Diagnostics::Etw::ETW_BUFFER_CALLBACK_INFORMATION*, Void*, Win32cr::Foundation::BOOL)
 
-  alias PETW_BUFFER_COMPLETION_CALLBACK = Proc(Win32cr::System::Diagnostics::Etw::ETW_BUFFER_HEADER*, Void*, Void)
+  alias PETW_BUFFER_COMPLETION_CALLBACK = Proc(Win32cr::System::Diagnostics::Etw::ETW_BUFFER_HEADER*, Void*, Nil)
 
   alias WMIDPREQUEST = Proc(Win32cr::System::Diagnostics::Etw::WMIDPREQUESTCODE, Void*, UInt32*, Void*, UInt32)
 
-  alias PENABLECALLBACK = Proc(LibC::GUID*, Win32cr::System::Diagnostics::Etw::ENABLECALLBACK_ENABLED_STATE, UInt8, UInt64, UInt64, Win32cr::System::Diagnostics::Etw::EVENT_FILTER_DESCRIPTOR*, Void*, Void)
+  alias PENABLECALLBACK = Proc(LibC::GUID*, Win32cr::System::Diagnostics::Etw::ENABLECALLBACK_ENABLED_STATE, UInt8, UInt64, UInt64, Win32cr::System::Diagnostics::Etw::EVENT_FILTER_DESCRIPTOR*, Void*, Nil)
 
   ALPCGuid = LibC::GUID.new(0x45d8cccd_u32, 0x539f_u16, 0x4b72_u16, StaticArray[0xa8_u8, 0xb7_u8, 0x5c_u8, 0x68_u8, 0x31_u8, 0x42_u8, 0x60_u8, 0x9a_u8])
   DiskIoGuid = LibC::GUID.new(0x3d6fa8d4_u32, 0xfe05_u16, 0x11d0_u16, StaticArray[0x9d_u8, 0xda_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd7_u8, 0xba_u8, 0x7c_u8])
@@ -2415,28 +2415,32 @@ module Win32cr::System::Diagnostics::Etw
   end
 
   @[Extern]
-
-  record ITraceEventVtable,
-    query_interface : Proc(ITraceEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITraceEvent*, UInt32),
-    release : Proc(ITraceEvent*, UInt32),
-    clone : Proc(ITraceEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_user_context : Proc(ITraceEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_event_record : Proc(ITraceEvent*, Win32cr::System::Diagnostics::Etw::EVENT_RECORD**, Win32cr::Foundation::HRESULT),
-    set_payload : Proc(ITraceEvent*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_event_descriptor : Proc(ITraceEvent*, Win32cr::System::Diagnostics::Etw::EVENT_DESCRIPTOR*, Win32cr::Foundation::HRESULT),
-    set_process_id : Proc(ITraceEvent*, UInt32, Win32cr::Foundation::HRESULT),
-    set_processor_index : Proc(ITraceEvent*, UInt32, Win32cr::Foundation::HRESULT),
-    set_thread_id : Proc(ITraceEvent*, UInt32, Win32cr::Foundation::HRESULT),
-    set_thread_times : Proc(ITraceEvent*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_activity_id : Proc(ITraceEvent*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_time_stamp : Proc(ITraceEvent*, Int64*, Win32cr::Foundation::HRESULT),
-    set_provider_id : Proc(ITraceEvent*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ITraceEventVtable
+    getter query_interface : Proc(ITraceEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITraceEvent*, UInt32)
+    getter release : Proc(ITraceEvent*, UInt32)
+    getter clone : Proc(ITraceEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_user_context : Proc(ITraceEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_event_record : Proc(ITraceEvent*, Win32cr::System::Diagnostics::Etw::EVENT_RECORD**, Win32cr::Foundation::HRESULT)
+    getter set_payload : Proc(ITraceEvent*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_event_descriptor : Proc(ITraceEvent*, Win32cr::System::Diagnostics::Etw::EVENT_DESCRIPTOR*, Win32cr::Foundation::HRESULT)
+    getter set_process_id : Proc(ITraceEvent*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_processor_index : Proc(ITraceEvent*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_thread_id : Proc(ITraceEvent*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_thread_times : Proc(ITraceEvent*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_activity_id : Proc(ITraceEvent*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_time_stamp : Proc(ITraceEvent*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_provider_id : Proc(ITraceEvent*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @get_user_context, @get_event_record, @set_payload, @set_event_descriptor, @set_process_id, @set_processor_index, @set_thread_id, @set_thread_times, @set_activity_id, @set_time_stamp, @set_provider_id)
+    end
+  end
 
   @[Extern]
-  record ITraceEvent, lpVtbl : ITraceEventVtable* do
+  struct ITraceEvent
     GUID = LibC::GUID.new(0x8cc97f40_u32, 0x9028_u16, 0x4ff3_u16, StaticArray[0x9b_u8, 0x62_u8, 0x7d_u8, 0x1f_u8, 0x79_u8, 0xca_u8, 0x7b_u8, 0xcb_u8])
+    getter lpVtbl : ITraceEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITraceEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2486,19 +2490,23 @@ module Win32cr::System::Diagnostics::Etw
   end
 
   @[Extern]
-
-  record ITraceEventCallbackVtable,
-    query_interface : Proc(ITraceEventCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITraceEventCallback*, UInt32),
-    release : Proc(ITraceEventCallback*, UInt32),
-    on_begin_process_trace : Proc(ITraceEventCallback*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_finalize_process_trace : Proc(ITraceEventCallback*, Void*, Win32cr::Foundation::HRESULT),
-    on_event : Proc(ITraceEventCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITraceEventCallbackVtable
+    getter query_interface : Proc(ITraceEventCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITraceEventCallback*, UInt32)
+    getter release : Proc(ITraceEventCallback*, UInt32)
+    getter on_begin_process_trace : Proc(ITraceEventCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_finalize_process_trace : Proc(ITraceEventCallback*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_event : Proc(ITraceEventCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_begin_process_trace, @on_finalize_process_trace, @on_event)
+    end
+  end
 
   @[Extern]
-  record ITraceEventCallback, lpVtbl : ITraceEventCallbackVtable* do
+  struct ITraceEventCallback
     GUID = LibC::GUID.new(0x3ed25501_u32, 0x593f_u16, 0x43e9_u16, StaticArray[0x8f_u8, 0x38_u8, 0x3a_u8, 0xb4_u8, 0x6f_u8, 0x5a_u8, 0x4a_u8, 0x52_u8])
+    getter lpVtbl : ITraceEventCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITraceEventCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2521,25 +2529,29 @@ module Win32cr::System::Diagnostics::Etw
   end
 
   @[Extern]
-
-  record ITraceReloggerVtable,
-    query_interface : Proc(ITraceRelogger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITraceRelogger*, UInt32),
-    release : Proc(ITraceRelogger*, UInt32),
-    add_logfile_trace_stream : Proc(ITraceRelogger*, Win32cr::Foundation::BSTR, Void*, UInt64*, Win32cr::Foundation::HRESULT),
-    add_realtime_trace_stream : Proc(ITraceRelogger*, Win32cr::Foundation::BSTR, Void*, UInt64*, Win32cr::Foundation::HRESULT),
-    register_callback : Proc(ITraceRelogger*, Void*, Win32cr::Foundation::HRESULT),
-    inject : Proc(ITraceRelogger*, Void*, Win32cr::Foundation::HRESULT),
-    create_event_instance : Proc(ITraceRelogger*, UInt64, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    process_trace : Proc(ITraceRelogger*, Win32cr::Foundation::HRESULT),
-    set_output_filename : Proc(ITraceRelogger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_compression_mode : Proc(ITraceRelogger*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT),
-    cancel : Proc(ITraceRelogger*, Win32cr::Foundation::HRESULT)
-
+  struct ITraceReloggerVtable
+    getter query_interface : Proc(ITraceRelogger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITraceRelogger*, UInt32)
+    getter release : Proc(ITraceRelogger*, UInt32)
+    getter add_logfile_trace_stream : Proc(ITraceRelogger*, Win32cr::Foundation::BSTR, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter add_realtime_trace_stream : Proc(ITraceRelogger*, Win32cr::Foundation::BSTR, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter register_callback : Proc(ITraceRelogger*, Void*, Win32cr::Foundation::HRESULT)
+    getter inject : Proc(ITraceRelogger*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_event_instance : Proc(ITraceRelogger*, UInt64, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter process_trace : Proc(ITraceRelogger*, Win32cr::Foundation::HRESULT)
+    getter set_output_filename : Proc(ITraceRelogger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_compression_mode : Proc(ITraceRelogger*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(ITraceRelogger*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_logfile_trace_stream, @add_realtime_trace_stream, @register_callback, @inject, @create_event_instance, @process_trace, @set_output_filename, @set_compression_mode, @cancel)
+    end
+  end
 
   @[Extern]
-  record ITraceRelogger, lpVtbl : ITraceReloggerVtable* do
+  struct ITraceRelogger
     GUID = LibC::GUID.new(0xf754ad43_u32, 0x3bcc_u16, 0x4286_u16, StaticArray[0x80_u8, 0x9_u8, 0x9c_u8, 0x5d_u8, 0xa2_u8, 0x14_u8, 0xe8_u8, 0x4e_u8])
+    getter lpVtbl : ITraceReloggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITraceRelogger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

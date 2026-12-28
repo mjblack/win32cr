@@ -53,6 +53,25 @@ module Win32cr::System
       imalloc.value.free(imalloc, ptr)
     end
 
+    describe "IStream#clone" do
+      it "should return a second stream on the same data" do
+        stream = UIShell.sHCreateMemStream(Bytes[7, 8, 9].to_unsafe, 3_u32).as(SysCom::IStream*)
+        ppstm = Pointer(Void).null
+        stream.value.clone(stream, pointerof(ppstm)).should eq(0)
+
+        copy = ppstm.as(SysCom::IStream*)
+        copy.should_not eq(stream)
+        data = Bytes.new(3)
+        count = 0_u32
+        copy.value.read(copy, data.to_unsafe.as(Void*), 3_u32, pointerof(count)).should eq(0)
+        count.should eq(3)
+        data.should eq(Bytes[7, 8, 9])
+
+        copy.value.release(copy)
+        stream.value.release(stream)
+      end
+    end
+
     describe "ComPtr creation" do
       it "should be a valid com pointer" do
         begin

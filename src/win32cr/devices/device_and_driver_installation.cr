@@ -1850,7 +1850,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
     CM_NOTIFY_ACTION_MAX = 10_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct INFCONTEXT
     property inf : Void*
@@ -1862,7 +1862,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_INF_INFORMATION
     property inf_style : Win32cr::Devices::DeviceAndDriverInstallation::INF_STYLE
@@ -1873,7 +1873,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_ALTPLATFORM_INFO_V3
     property cbSize : UInt32
@@ -1902,7 +1902,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_ALTPLATFORM_INFO_V2
     property cbSize : UInt32
@@ -1928,7 +1928,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_ALTPLATFORM_INFO_V1
     property cbSize : UInt32
@@ -1942,7 +1942,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_ORIGINAL_FILE_INFO_A
     property cbSize : UInt32
@@ -1953,7 +1953,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_ORIGINAL_FILE_INFO_W
     property cbSize : UInt32
@@ -1964,7 +1964,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FILEPATHS_A
     property target : Win32cr::Foundation::PSTR
@@ -1976,7 +1976,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FILEPATHS_W
     property target : Win32cr::Foundation::PWSTR
@@ -1988,7 +1988,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FILEPATHS_SIGNERINFO_A
     property target : Win32cr::Foundation::PSTR
@@ -2003,7 +2003,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FILEPATHS_SIGNERINFO_W
     property target : Win32cr::Foundation::PWSTR
@@ -2018,7 +2018,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SOURCE_MEDIA_A
     property reserved : Win32cr::Foundation::PSTR
@@ -2032,7 +2032,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SOURCE_MEDIA_W
     property reserved : Win32cr::Foundation::PWSTR
@@ -2046,7 +2046,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct CABINET_INFO_A
     property cabinet_path : Win32cr::Foundation::PSTR
@@ -2059,7 +2059,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct CABINET_INFO_W
     property cabinet_path : Win32cr::Foundation::PWSTR
@@ -2072,7 +2072,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FILE_IN_CABINET_INFO_A
     property name_in_cabinet : Win32cr::Foundation::PSTR
@@ -2087,7 +2087,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FILE_IN_CABINET_INFO_W
     property name_in_cabinet : Win32cr::Foundation::PWSTR
@@ -2102,7 +2102,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_REGISTER_CONTROL_STATUSA
     property cbSize : UInt32
@@ -2114,7 +2114,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_REGISTER_CONTROL_STATUSW
     property cbSize : UInt32
@@ -2126,7 +2126,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_FILE_COPY_PARAMS_A
     property cbSize : UInt32
@@ -2146,7 +2146,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_FILE_COPY_PARAMS_W
     property cbSize : UInt32
@@ -2166,7 +2166,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DEVINFO_DATA
     property cbSize : UInt32
@@ -2178,7 +2178,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DEVICE_INTERFACE_DATA
     property cbSize : UInt32
@@ -2190,7 +2190,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DEVICE_INTERFACE_DETAIL_DATA_A
     property cbSize : UInt32
@@ -2200,7 +2200,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DEVICE_INTERFACE_DETAIL_DATA_W
     property cbSize : UInt32
@@ -2210,7 +2210,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DEVINFO_LIST_DETAIL_DATA_A
     property cbSize : UInt32
@@ -2222,7 +2222,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DEVINFO_LIST_DETAIL_DATA_W
     property cbSize : UInt32
@@ -2234,7 +2234,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DEVINSTALL_PARAMS_A
     property cbSize : UInt32
@@ -2252,7 +2252,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DEVINSTALL_PARAMS_W
     property cbSize : UInt32
@@ -2270,7 +2270,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_CLASSINSTALL_HEADER
     property cbSize : UInt32
@@ -2280,7 +2280,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_ENABLECLASS_PARAMS
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2291,7 +2291,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_PROPCHANGE_PARAMS
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2303,7 +2303,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_REMOVEDEVICE_PARAMS
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2314,7 +2314,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_UNREMOVEDEVICE_PARAMS
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2325,7 +2325,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_SELECTDEVICE_PARAMS_W
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2338,7 +2338,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DETECTDEVICE_PARAMS
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2349,7 +2349,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_INSTALLWIZARD_DATA
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2365,7 +2365,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_NEWDEVICEWIZARD_DATA
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2378,7 +2378,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_TROUBLESHOOTER_PARAMS_W
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2389,7 +2389,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_POWERMESSAGEWAKE_PARAMS_W
     property class_install_header : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER
@@ -2399,7 +2399,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DRVINFO_DATA_V2_A
     property cbSize : UInt32
@@ -2415,7 +2415,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DRVINFO_DATA_V2_W
     property cbSize : UInt32
@@ -2431,7 +2431,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DRVINFO_DATA_V1_A
     property cbSize : UInt32
@@ -2445,7 +2445,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DRVINFO_DATA_V1_W
     property cbSize : UInt32
@@ -2459,7 +2459,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DRVINFO_DETAIL_DATA_A
     property cbSize : UInt32
@@ -2476,7 +2476,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DRVINFO_DETAIL_DATA_W
     property cbSize : UInt32
@@ -2493,7 +2493,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_DRVINSTALL_PARAMS
     property cbSize : UInt32
@@ -2506,7 +2506,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct COINSTALLER_CONTEXT_DATA
     property post_processing : Win32cr::Foundation::BOOL
@@ -2517,7 +2517,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_CLASSIMAGELIST_DATA
     property cbSize : UInt32
@@ -2528,7 +2528,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_PROPSHEETPAGE_REQUEST
     property cbSize : UInt32
@@ -2540,7 +2540,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_BACKUP_QUEUE_PARAMS_V2_A
     property cbSize : UInt32
@@ -2552,7 +2552,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_BACKUP_QUEUE_PARAMS_V2_W
     property cbSize : UInt32
@@ -2564,7 +2564,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_BACKUP_QUEUE_PARAMS_V1_A
     property cbSize : UInt32
@@ -2575,7 +2575,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_BACKUP_QUEUE_PARAMS_V1_W
     property cbSize : UInt32
@@ -2586,7 +2586,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_INF_SIGNER_INFO_V1_A
     property cbSize : UInt32
@@ -2598,7 +2598,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_INF_SIGNER_INFO_V1_W
     property cbSize : UInt32
@@ -2610,7 +2610,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_INF_SIGNER_INFO_V2_A
     property cbSize : UInt32
@@ -2623,7 +2623,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SP_INF_SIGNER_INFO_V2_W
     property cbSize : UInt32

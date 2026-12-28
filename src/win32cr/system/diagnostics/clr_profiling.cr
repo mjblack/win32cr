@@ -8,35 +8,35 @@ module Win32cr::System::Diagnostics::ClrProfiling
 
   alias FunctionIDMapper2 = Proc(LibC::UIntPtrT, Void*, Win32cr::Foundation::BOOL*, LibC::UIntPtrT)
 
-  alias FunctionEnter = Proc(LibC::UIntPtrT, Void)
+  alias FunctionEnter = Proc(LibC::UIntPtrT, Nil)
 
-  alias FunctionLeave = Proc(LibC::UIntPtrT, Void)
+  alias FunctionLeave = Proc(LibC::UIntPtrT, Nil)
 
-  alias FunctionTailcall = Proc(LibC::UIntPtrT, Void)
+  alias FunctionTailcall = Proc(LibC::UIntPtrT, Nil)
 
-  alias FunctionEnter2 = Proc(LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Void)
+  alias FunctionEnter2 = Proc(LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Nil)
 
-  alias FunctionLeave2 = Proc(LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Void)
+  alias FunctionLeave2 = Proc(LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Nil)
 
-  alias FunctionTailcall2 = Proc(LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias FunctionTailcall2 = Proc(LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
-  alias FunctionEnter3 = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, Void)
+  alias FunctionEnter3 = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, Nil)
 
-  alias FunctionLeave3 = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, Void)
+  alias FunctionLeave3 = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, Nil)
 
-  alias FunctionTailcall3 = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, Void)
+  alias FunctionTailcall3 = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, Nil)
 
-  alias FunctionEnter3WithInfo = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, LibC::UIntPtrT, Void)
+  alias FunctionEnter3WithInfo = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, LibC::UIntPtrT, Nil)
 
-  alias FunctionLeave3WithInfo = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, LibC::UIntPtrT, Void)
+  alias FunctionLeave3WithInfo = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, LibC::UIntPtrT, Nil)
 
-  alias FunctionTailcall3WithInfo = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, LibC::UIntPtrT, Void)
+  alias FunctionTailcall3WithInfo = Proc(Win32cr::System::Diagnostics::ClrProfiling::FunctionIDOrClientID, LibC::UIntPtrT, Nil)
 
   alias StackSnapshotCallback = Proc(LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt8*, Void*, Win32cr::Foundation::HRESULT)
 
   alias ObjectReferenceCallback = Proc(LibC::UIntPtrT, LibC::UIntPtrT*, Void*, Win32cr::Foundation::BOOL)
 
-  alias EventPipeProviderCallback = Proc(UInt8*, UInt32, UInt8, UInt64, UInt64, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FILTER_DATA*, Void*, Void)
+  alias EventPipeProviderCallback = Proc(UInt8*, UInt32, UInt8, UInt64, UInt64, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FILTER_DATA*, Void*, Nil)
 
 
   enum CorDebugIlToNativeMappingTypes
@@ -371,85 +371,89 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallbackVtable,
-    query_interface : Proc(ICorProfilerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback*, UInt32),
-    release : Proc(ICorProfilerCallback*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallbackVtable
+    getter query_interface : Proc(ICorProfilerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback*, UInt32)
+    getter release : Proc(ICorProfilerCallback*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback, lpVtbl : ICorProfilerCallbackVtable* do
+  struct ICorProfilerCallback
     GUID = LibC::GUID.new(0x176fbed1_u32, 0xa55c_u16, 0x4796_u16, StaticArray[0x98_u8, 0xca_u8, 0xa9_u8, 0xda_u8, 0xe_u8, 0xf8_u8, 0x83_u8, 0xe7_u8])
+    getter lpVtbl : ICorProfilerCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -670,93 +674,97 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback2Vtable,
-    query_interface : Proc(ICorProfilerCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback2*, UInt32),
-    release : Proc(ICorProfilerCallback2*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback2*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback2*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback2*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback2*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback2*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback2*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback2*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback2Vtable
+    getter query_interface : Proc(ICorProfilerCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback2*, UInt32)
+    getter release : Proc(ICorProfilerCallback2*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback2*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback2*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback2*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback2*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback2*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback2*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback2*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback2*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback2*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback2, lpVtbl : ICorProfilerCallback2Vtable* do
+  struct ICorProfilerCallback2
     GUID = LibC::GUID.new(0x8a8cc829_u32, 0xccf2_u16, 0x49fe_u16, StaticArray[0xbb_u8, 0xae_u8, 0xf_u8, 0x2_u8, 0x22_u8, 0x28_u8, 0x7_u8, 0x1a_u8])
+    getter lpVtbl : ICorProfilerCallback2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1001,96 +1009,100 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback3Vtable,
-    query_interface : Proc(ICorProfilerCallback3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback3*, UInt32),
-    release : Proc(ICorProfilerCallback3*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback3*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback3*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback3*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback3*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback3*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback3*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback3*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    initialize_for_attach : Proc(ICorProfilerCallback3*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    profiler_attach_complete : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT),
-    profiler_detach_succeeded : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback3Vtable
+    getter query_interface : Proc(ICorProfilerCallback3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback3*, UInt32)
+    getter release : Proc(ICorProfilerCallback3*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback3*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback3*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback3*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback3*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback3*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback3*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback3*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback3*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter initialize_for_attach : Proc(ICorProfilerCallback3*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter profiler_attach_complete : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    getter profiler_detach_succeeded : Proc(ICorProfilerCallback3*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed, @initialize_for_attach, @profiler_attach_complete, @profiler_detach_succeeded)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback3, lpVtbl : ICorProfilerCallback3Vtable* do
+  struct ICorProfilerCallback3
     GUID = LibC::GUID.new(0x4fd2ed52_u32, 0x7731_u16, 0x4b8d_u16, StaticArray[0x94_u8, 0x69_u8, 0x3_u8, 0xd2_u8, 0xcc_u8, 0x30_u8, 0x86_u8, 0xc5_u8])
+    getter lpVtbl : ICorProfilerCallback3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1344,102 +1356,106 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback4Vtable,
-    query_interface : Proc(ICorProfilerCallback4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback4*, UInt32),
-    release : Proc(ICorProfilerCallback4*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback4*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback4*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback4*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback4*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback4*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback4*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback4*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    initialize_for_attach : Proc(ICorProfilerCallback4*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    profiler_attach_complete : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    profiler_detach_succeeded : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_re_jit_parameters : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    re_jit_error : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    moved_references2 : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    surviving_references2 : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback4Vtable
+    getter query_interface : Proc(ICorProfilerCallback4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback4*, UInt32)
+    getter release : Proc(ICorProfilerCallback4*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback4*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback4*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback4*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback4*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback4*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback4*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback4*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter initialize_for_attach : Proc(ICorProfilerCallback4*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter profiler_attach_complete : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter profiler_detach_succeeded : Proc(ICorProfilerCallback4*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_started : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_re_jit_parameters : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_finished : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter re_jit_error : Proc(ICorProfilerCallback4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter moved_references2 : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter surviving_references2 : Proc(ICorProfilerCallback4*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed, @initialize_for_attach, @profiler_attach_complete, @profiler_detach_succeeded, @re_jit_compilation_started, @get_re_jit_parameters, @re_jit_compilation_finished, @re_jit_error, @moved_references2, @surviving_references2)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback4, lpVtbl : ICorProfilerCallback4Vtable* do
+  struct ICorProfilerCallback4
     GUID = LibC::GUID.new(0x7b63b2e3_u32, 0x107d_u16, 0x4d48_u16, StaticArray[0xb2_u8, 0xf6_u8, 0xf6_u8, 0x1e_u8, 0x22_u8, 0x94_u8, 0x70_u8, 0xd2_u8])
+    getter lpVtbl : ICorProfilerCallback4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1711,103 +1727,107 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback5Vtable,
-    query_interface : Proc(ICorProfilerCallback5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback5*, UInt32),
-    release : Proc(ICorProfilerCallback5*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback5*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback5*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback5*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback5*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback5*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback5*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback5*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    initialize_for_attach : Proc(ICorProfilerCallback5*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    profiler_attach_complete : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    profiler_detach_succeeded : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_re_jit_parameters : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    re_jit_error : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    moved_references2 : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    surviving_references2 : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    conditional_weak_table_element_references : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback5Vtable
+    getter query_interface : Proc(ICorProfilerCallback5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback5*, UInt32)
+    getter release : Proc(ICorProfilerCallback5*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback5*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback5*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback5*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback5*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback5*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback5*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback5*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter initialize_for_attach : Proc(ICorProfilerCallback5*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter profiler_attach_complete : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter profiler_detach_succeeded : Proc(ICorProfilerCallback5*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_started : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_re_jit_parameters : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_finished : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter re_jit_error : Proc(ICorProfilerCallback5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter moved_references2 : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter surviving_references2 : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter conditional_weak_table_element_references : Proc(ICorProfilerCallback5*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed, @initialize_for_attach, @profiler_attach_complete, @profiler_detach_succeeded, @re_jit_compilation_started, @get_re_jit_parameters, @re_jit_compilation_finished, @re_jit_error, @moved_references2, @surviving_references2, @conditional_weak_table_element_references)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback5, lpVtbl : ICorProfilerCallback5Vtable* do
+  struct ICorProfilerCallback5
     GUID = LibC::GUID.new(0x8dfba405_u32, 0x8c9f_u16, 0x45f8_u16, StaticArray[0xbf_u8, 0xfa_u8, 0x83_u8, 0xb1_u8, 0x4c_u8, 0xef_u8, 0x78_u8, 0xb5_u8])
+    getter lpVtbl : ICorProfilerCallback5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2082,104 +2102,108 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback6Vtable,
-    query_interface : Proc(ICorProfilerCallback6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback6*, UInt32),
-    release : Proc(ICorProfilerCallback6*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback6*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback6*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback6*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback6*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback6*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback6*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback6*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    initialize_for_attach : Proc(ICorProfilerCallback6*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    profiler_attach_complete : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    profiler_detach_succeeded : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_re_jit_parameters : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    re_jit_error : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    moved_references2 : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    surviving_references2 : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    conditional_weak_table_element_references : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_references : Proc(ICorProfilerCallback6*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback6Vtable
+    getter query_interface : Proc(ICorProfilerCallback6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback6*, UInt32)
+    getter release : Proc(ICorProfilerCallback6*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback6*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback6*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback6*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback6*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback6*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback6*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback6*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter initialize_for_attach : Proc(ICorProfilerCallback6*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter profiler_attach_complete : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter profiler_detach_succeeded : Proc(ICorProfilerCallback6*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_started : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_re_jit_parameters : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_finished : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter re_jit_error : Proc(ICorProfilerCallback6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter moved_references2 : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter surviving_references2 : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter conditional_weak_table_element_references : Proc(ICorProfilerCallback6*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_references : Proc(ICorProfilerCallback6*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed, @initialize_for_attach, @profiler_attach_complete, @profiler_detach_succeeded, @re_jit_compilation_started, @get_re_jit_parameters, @re_jit_compilation_finished, @re_jit_error, @moved_references2, @surviving_references2, @conditional_weak_table_element_references, @get_assembly_references)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback6, lpVtbl : ICorProfilerCallback6Vtable* do
+  struct ICorProfilerCallback6
     GUID = LibC::GUID.new(0xfc13df4b_u32, 0x4448_u16, 0x4f4f_u16, StaticArray[0x95_u8, 0xc_u8, 0xba_u8, 0x8d_u8, 0x19_u8, 0xd0_u8, 0xc_u8, 0x36_u8])
+    getter lpVtbl : ICorProfilerCallback6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2457,105 +2481,109 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback7Vtable,
-    query_interface : Proc(ICorProfilerCallback7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback7*, UInt32),
-    release : Proc(ICorProfilerCallback7*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback7*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback7*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback7*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback7*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback7*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback7*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback7*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    initialize_for_attach : Proc(ICorProfilerCallback7*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    profiler_attach_complete : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    profiler_detach_succeeded : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_re_jit_parameters : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    re_jit_error : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    moved_references2 : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    surviving_references2 : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    conditional_weak_table_element_references : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_references : Proc(ICorProfilerCallback7*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    module_in_memory_symbols_updated : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback7Vtable
+    getter query_interface : Proc(ICorProfilerCallback7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback7*, UInt32)
+    getter release : Proc(ICorProfilerCallback7*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback7*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback7*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback7*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback7*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback7*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback7*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback7*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter initialize_for_attach : Proc(ICorProfilerCallback7*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter profiler_attach_complete : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter profiler_detach_succeeded : Proc(ICorProfilerCallback7*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_started : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_re_jit_parameters : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_finished : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter re_jit_error : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter moved_references2 : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter surviving_references2 : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter conditional_weak_table_element_references : Proc(ICorProfilerCallback7*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_references : Proc(ICorProfilerCallback7*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter module_in_memory_symbols_updated : Proc(ICorProfilerCallback7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed, @initialize_for_attach, @profiler_attach_complete, @profiler_detach_succeeded, @re_jit_compilation_started, @get_re_jit_parameters, @re_jit_compilation_finished, @re_jit_error, @moved_references2, @surviving_references2, @conditional_weak_table_element_references, @get_assembly_references, @module_in_memory_symbols_updated)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback7, lpVtbl : ICorProfilerCallback7Vtable* do
+  struct ICorProfilerCallback7
     GUID = LibC::GUID.new(0xf76a2dba_u32, 0x1d52_u16, 0x4539_u16, StaticArray[0x86_u8, 0x6c_u8, 0x2a_u8, 0xa5_u8, 0x18_u8, 0xf9_u8, 0xef_u8, 0xc3_u8])
+    getter lpVtbl : ICorProfilerCallback7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2836,107 +2864,111 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback8Vtable,
-    query_interface : Proc(ICorProfilerCallback8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback8*, UInt32),
-    release : Proc(ICorProfilerCallback8*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback8*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback8*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback8*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback8*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback8*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback8*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback8*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    initialize_for_attach : Proc(ICorProfilerCallback8*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    profiler_attach_complete : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    profiler_detach_succeeded : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_re_jit_parameters : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    re_jit_error : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    moved_references2 : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    surviving_references2 : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    conditional_weak_table_element_references : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_references : Proc(ICorProfilerCallback8*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    module_in_memory_symbols_updated : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    dynamic_method_jit_compilation_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    dynamic_method_jit_compilation_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback8Vtable
+    getter query_interface : Proc(ICorProfilerCallback8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback8*, UInt32)
+    getter release : Proc(ICorProfilerCallback8*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback8*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback8*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback8*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback8*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback8*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback8*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback8*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter initialize_for_attach : Proc(ICorProfilerCallback8*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter profiler_attach_complete : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter profiler_detach_succeeded : Proc(ICorProfilerCallback8*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_re_jit_parameters : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter re_jit_error : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter moved_references2 : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter surviving_references2 : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter conditional_weak_table_element_references : Proc(ICorProfilerCallback8*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_references : Proc(ICorProfilerCallback8*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter module_in_memory_symbols_updated : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_jit_compilation_started : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_jit_compilation_finished : Proc(ICorProfilerCallback8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed, @initialize_for_attach, @profiler_attach_complete, @profiler_detach_succeeded, @re_jit_compilation_started, @get_re_jit_parameters, @re_jit_compilation_finished, @re_jit_error, @moved_references2, @surviving_references2, @conditional_weak_table_element_references, @get_assembly_references, @module_in_memory_symbols_updated, @dynamic_method_jit_compilation_started, @dynamic_method_jit_compilation_finished)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback8, lpVtbl : ICorProfilerCallback8Vtable* do
+  struct ICorProfilerCallback8
     GUID = LibC::GUID.new(0x5bed9b15_u32, 0xc079_u16, 0x4d47_u16, StaticArray[0xbf_u8, 0xe2_u8, 0x21_u8, 0x5a_u8, 0x14_u8, 0xc_u8, 0x7_u8, 0xe0_u8])
+    getter lpVtbl : ICorProfilerCallback8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3223,108 +3255,112 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback9Vtable,
-    query_interface : Proc(ICorProfilerCallback9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback9*, UInt32),
-    release : Proc(ICorProfilerCallback9*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback9*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback9*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback9*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback9*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback9*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback9*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback9*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    initialize_for_attach : Proc(ICorProfilerCallback9*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    profiler_attach_complete : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    profiler_detach_succeeded : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_re_jit_parameters : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    re_jit_error : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    moved_references2 : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    surviving_references2 : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    conditional_weak_table_element_references : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_references : Proc(ICorProfilerCallback9*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    module_in_memory_symbols_updated : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    dynamic_method_jit_compilation_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    dynamic_method_jit_compilation_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    dynamic_method_unloaded : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback9Vtable
+    getter query_interface : Proc(ICorProfilerCallback9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback9*, UInt32)
+    getter release : Proc(ICorProfilerCallback9*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback9*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback9*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback9*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback9*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback9*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback9*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback9*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter initialize_for_attach : Proc(ICorProfilerCallback9*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter profiler_attach_complete : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter profiler_detach_succeeded : Proc(ICorProfilerCallback9*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_re_jit_parameters : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter re_jit_error : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter moved_references2 : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter surviving_references2 : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter conditional_weak_table_element_references : Proc(ICorProfilerCallback9*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_references : Proc(ICorProfilerCallback9*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter module_in_memory_symbols_updated : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_jit_compilation_started : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_jit_compilation_finished : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_unloaded : Proc(ICorProfilerCallback9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed, @initialize_for_attach, @profiler_attach_complete, @profiler_detach_succeeded, @re_jit_compilation_started, @get_re_jit_parameters, @re_jit_compilation_finished, @re_jit_error, @moved_references2, @surviving_references2, @conditional_weak_table_element_references, @get_assembly_references, @module_in_memory_symbols_updated, @dynamic_method_jit_compilation_started, @dynamic_method_jit_compilation_finished, @dynamic_method_unloaded)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback9, lpVtbl : ICorProfilerCallback9Vtable* do
+  struct ICorProfilerCallback9
     GUID = LibC::GUID.new(0x27583ec3_u32, 0xc8f5_u16, 0x482f_u16, StaticArray[0x80_u8, 0x52_u8, 0x19_u8, 0x4b_u8, 0x8c_u8, 0xe4_u8, 0x70_u8, 0x5a_u8])
+    getter lpVtbl : ICorProfilerCallback9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3614,110 +3650,114 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback10Vtable,
-    query_interface : Proc(ICorProfilerCallback10*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback10*, UInt32),
-    release : Proc(ICorProfilerCallback10*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback10*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback10*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback10*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback10*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback10*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback10*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback10*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    initialize_for_attach : Proc(ICorProfilerCallback10*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    profiler_attach_complete : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    profiler_detach_succeeded : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_re_jit_parameters : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    re_jit_error : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    moved_references2 : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    surviving_references2 : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    conditional_weak_table_element_references : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_references : Proc(ICorProfilerCallback10*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    module_in_memory_symbols_updated : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    dynamic_method_jit_compilation_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    dynamic_method_jit_compilation_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    dynamic_method_unloaded : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    event_pipe_event_delivered : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, UInt32, UInt32, UInt8*, UInt32, UInt8*, LibC::GUID*, LibC::GUID*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    event_pipe_provider_created : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback10Vtable
+    getter query_interface : Proc(ICorProfilerCallback10*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback10*, UInt32)
+    getter release : Proc(ICorProfilerCallback10*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback10*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback10*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback10*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback10*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback10*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback10*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback10*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter initialize_for_attach : Proc(ICorProfilerCallback10*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter profiler_attach_complete : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter profiler_detach_succeeded : Proc(ICorProfilerCallback10*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_re_jit_parameters : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter re_jit_error : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter moved_references2 : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter surviving_references2 : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter conditional_weak_table_element_references : Proc(ICorProfilerCallback10*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_references : Proc(ICorProfilerCallback10*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter module_in_memory_symbols_updated : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_jit_compilation_started : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_jit_compilation_finished : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_unloaded : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter event_pipe_event_delivered : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, UInt32, UInt32, UInt32, UInt8*, UInt32, UInt8*, LibC::GUID*, LibC::GUID*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_provider_created : Proc(ICorProfilerCallback10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed, @initialize_for_attach, @profiler_attach_complete, @profiler_detach_succeeded, @re_jit_compilation_started, @get_re_jit_parameters, @re_jit_compilation_finished, @re_jit_error, @moved_references2, @surviving_references2, @conditional_weak_table_element_references, @get_assembly_references, @module_in_memory_symbols_updated, @dynamic_method_jit_compilation_started, @dynamic_method_jit_compilation_finished, @dynamic_method_unloaded, @event_pipe_event_delivered, @event_pipe_provider_created)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback10, lpVtbl : ICorProfilerCallback10Vtable* do
+  struct ICorProfilerCallback10
     GUID = LibC::GUID.new(0xcec5b60e_u32, 0xc69c_u16, 0x495f_u16, StaticArray[0x87_u8, 0xf6_u8, 0x84_u8, 0xd2_u8, 0x8e_u8, 0xe1_u8, 0x6f_u8, 0xfb_u8])
+    getter lpVtbl : ICorProfilerCallback10Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback10*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4013,111 +4053,115 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerCallback11Vtable,
-    query_interface : Proc(ICorProfilerCallback11*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerCallback11*, UInt32),
-    release : Proc(ICorProfilerCallback11*, UInt32),
-    initialize__ : Proc(ICorProfilerCallback11*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    app_domain_creation_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_creation_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    app_domain_shutdown_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_load_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_load_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    assembly_unload_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    assembly_unload_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_load_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_load_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_unload_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    module_unload_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    module_attached_to_assembly : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_load_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    class_unload_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    class_unload_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    function_unload_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_compilation_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_compilation_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    jit_cached_function_search_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT),
-    jit_function_pitched : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    jit_inlining : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    thread_created : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_destroyed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    thread_assigned_to_os_thread : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_started : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    remoting_client_sending_message : Proc(ICorProfilerCallback11*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_receiving_reply : Proc(ICorProfilerCallback11*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_client_invocation_finished : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    remoting_server_receiving_message : Proc(ICorProfilerCallback11*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_started : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    remoting_server_invocation_returned : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    remoting_server_sending_reply : Proc(ICorProfilerCallback11*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unmanaged_to_managed_transition : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    managed_to_unmanaged_transition : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_started : Proc(ICorProfilerCallback11*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT),
-    runtime_suspend_finished : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    runtime_suspend_aborted : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    runtime_resume_started : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    runtime_resume_finished : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    runtime_thread_suspended : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    runtime_thread_resumed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    moved_references : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_allocated : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    objects_allocated_by_class : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    object_references : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    root_references : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    exception_thrown : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_function_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    exception_search_filter_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_search_filter_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    exception_search_catcher_found : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_os_handler_leave : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_function_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_unwind_finally_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    exception_catcher_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    exception_catcher_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_created : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    com_classic_v_table_destroyed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_found : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    exception_clr_catcher_execute : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    thread_name_changed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    garbage_collection_started : Proc(ICorProfilerCallback11*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT),
-    surviving_references : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    garbage_collection_finished : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    finalizeable_object_queued : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    root_references2 : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    handle_created : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    handle_destroyed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    initialize_for_attach : Proc(ICorProfilerCallback11*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    profiler_attach_complete : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    profiler_detach_succeeded : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_re_jit_parameters : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    re_jit_compilation_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    re_jit_error : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    moved_references2 : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    surviving_references2 : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    conditional_weak_table_element_references : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_references : Proc(ICorProfilerCallback11*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    module_in_memory_symbols_updated : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    dynamic_method_jit_compilation_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    dynamic_method_jit_compilation_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    dynamic_method_unloaded : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    event_pipe_event_delivered : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, UInt32, UInt32, UInt8*, UInt32, UInt8*, LibC::GUID*, LibC::GUID*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    event_pipe_provider_created : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    load_as_notification_only : Proc(ICorProfilerCallback11*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerCallback11Vtable
+    getter query_interface : Proc(ICorProfilerCallback11*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerCallback11*, UInt32)
+    getter release : Proc(ICorProfilerCallback11*, UInt32)
+    getter initialize__ : Proc(ICorProfilerCallback11*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_creation_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter app_domain_shutdown_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_load_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter assembly_unload_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_load_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_load_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_unload_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter module_unload_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter module_attached_to_assembly : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_load_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter class_unload_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter class_unload_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter function_unload_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_compilation_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter jit_cached_function_search_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_JIT_CACHE, Win32cr::Foundation::HRESULT)
+    getter jit_function_pitched : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter jit_inlining : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter thread_created : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_destroyed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter thread_assigned_to_os_thread : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_started : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter remoting_client_sending_message : Proc(ICorProfilerCallback11*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_receiving_reply : Proc(ICorProfilerCallback11*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_client_invocation_finished : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_receiving_message : Proc(ICorProfilerCallback11*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_started : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_invocation_returned : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter remoting_server_sending_reply : Proc(ICorProfilerCallback11*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unmanaged_to_managed_transition : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter managed_to_unmanaged_transition : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_TRANSITION_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_started : Proc(ICorProfilerCallback11*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_SUSPEND_REASON, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_finished : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter runtime_suspend_aborted : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_started : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter runtime_resume_finished : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_suspended : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter runtime_thread_resumed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter moved_references : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_allocated : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter objects_allocated_by_class : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter object_references : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter root_references : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter exception_thrown : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_function_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_search_filter_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter exception_search_catcher_found : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_os_handler_leave : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_function_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_unwind_finally_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_enter : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter exception_catcher_leave : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_created : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter com_classic_v_table_destroyed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_found : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter exception_clr_catcher_execute : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter thread_name_changed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_started : Proc(ICorProfilerCallback11*, Int32, Win32cr::Foundation::BOOL*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_REASON, Win32cr::Foundation::HRESULT)
+    getter surviving_references : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter garbage_collection_finished : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter finalizeable_object_queued : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter root_references2 : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_KIND*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_ROOT_FLAGS*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter handle_created : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter handle_destroyed : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter initialize_for_attach : Proc(ICorProfilerCallback11*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter profiler_attach_complete : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter profiler_detach_succeeded : Proc(ICorProfilerCallback11*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_re_jit_parameters : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter re_jit_compilation_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter re_jit_error : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter moved_references2 : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter surviving_references2 : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter conditional_weak_table_element_references : Proc(ICorProfilerCallback11*, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_references : Proc(ICorProfilerCallback11*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter module_in_memory_symbols_updated : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_jit_compilation_started : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_jit_compilation_finished : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter dynamic_method_unloaded : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter event_pipe_event_delivered : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, UInt32, UInt32, UInt32, UInt8*, UInt32, UInt8*, LibC::GUID*, LibC::GUID*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_provider_created : Proc(ICorProfilerCallback11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter load_as_notification_only : Proc(ICorProfilerCallback11*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @app_domain_creation_started, @app_domain_creation_finished, @app_domain_shutdown_started, @app_domain_shutdown_finished, @assembly_load_started, @assembly_load_finished, @assembly_unload_started, @assembly_unload_finished, @module_load_started, @module_load_finished, @module_unload_started, @module_unload_finished, @module_attached_to_assembly, @class_load_started, @class_load_finished, @class_unload_started, @class_unload_finished, @function_unload_started, @jit_compilation_started, @jit_compilation_finished, @jit_cached_function_search_started, @jit_cached_function_search_finished, @jit_function_pitched, @jit_inlining, @thread_created, @thread_destroyed, @thread_assigned_to_os_thread, @remoting_client_invocation_started, @remoting_client_sending_message, @remoting_client_receiving_reply, @remoting_client_invocation_finished, @remoting_server_receiving_message, @remoting_server_invocation_started, @remoting_server_invocation_returned, @remoting_server_sending_reply, @unmanaged_to_managed_transition, @managed_to_unmanaged_transition, @runtime_suspend_started, @runtime_suspend_finished, @runtime_suspend_aborted, @runtime_resume_started, @runtime_resume_finished, @runtime_thread_suspended, @runtime_thread_resumed, @moved_references, @object_allocated, @objects_allocated_by_class, @object_references, @root_references, @exception_thrown, @exception_search_function_enter, @exception_search_function_leave, @exception_search_filter_enter, @exception_search_filter_leave, @exception_search_catcher_found, @exception_os_handler_enter, @exception_os_handler_leave, @exception_unwind_function_enter, @exception_unwind_function_leave, @exception_unwind_finally_enter, @exception_unwind_finally_leave, @exception_catcher_enter, @exception_catcher_leave, @com_classic_v_table_created, @com_classic_v_table_destroyed, @exception_clr_catcher_found, @exception_clr_catcher_execute, @thread_name_changed, @garbage_collection_started, @surviving_references, @garbage_collection_finished, @finalizeable_object_queued, @root_references2, @handle_created, @handle_destroyed, @initialize_for_attach, @profiler_attach_complete, @profiler_detach_succeeded, @re_jit_compilation_started, @get_re_jit_parameters, @re_jit_compilation_finished, @re_jit_error, @moved_references2, @surviving_references2, @conditional_weak_table_element_references, @get_assembly_references, @module_in_memory_symbols_updated, @dynamic_method_jit_compilation_started, @dynamic_method_jit_compilation_finished, @dynamic_method_unloaded, @event_pipe_event_delivered, @event_pipe_provider_created, @load_as_notification_only)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerCallback11, lpVtbl : ICorProfilerCallback11Vtable* do
+  struct ICorProfilerCallback11
     GUID = LibC::GUID.new(0x42350846_u32, 0xaaed_u16, 0x47f7_u16, StaticArray[0xb1_u8, 0x28_u8, 0xfd_u8, 0xc_u8, 0x98_u8, 0x88_u8, 0x1c_u8, 0xde_u8])
+    getter lpVtbl : ICorProfilerCallback11Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerCallback11*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4416,49 +4460,53 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfoVtable,
-    query_interface : Proc(ICorProfilerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo*, UInt32),
-    release : Proc(ICorProfilerInfo*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfoVtable
+    getter query_interface : Proc(ICorProfilerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo*, UInt32)
+    getter release : Proc(ICorProfilerInfo*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo, lpVtbl : ICorProfilerInfoVtable* do
+  struct ICorProfilerInfo
     GUID = LibC::GUID.new(0x28b5557d_u32, 0x3f3f_u16, 0x48b4_u16, StaticArray[0x90_u8, 0xb2_u8, 0x5f_u8, 0x9e_u8, 0xea_u8, 0x2f_u8, 0x6c_u8, 0x48_u8])
+    getter lpVtbl : ICorProfilerInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4571,70 +4619,74 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo2Vtable,
-    query_interface : Proc(ICorProfilerInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo2*, UInt32),
-    release : Proc(ICorProfilerInfo2*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo2*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo2*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo2*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo2*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo2*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo2*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo2*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo2*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo2Vtable
+    getter query_interface : Proc(ICorProfilerInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo2*, UInt32)
+    getter release : Proc(ICorProfilerInfo2*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo2*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo2*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo2*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo2*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo2*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo2*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo2, lpVtbl : ICorProfilerInfo2Vtable* do
+  struct ICorProfilerInfo2
     GUID = LibC::GUID.new(0xcc0935cd_u32, 0xa518_u16, 0x487d_u16, StaticArray[0xb0_u8, 0xbb_u8, 0xa9_u8, 0x32_u8, 0x14_u8, 0xe6_u8, 0x54_u8, 0x78_u8])
+    getter lpVtbl : ICorProfilerInfo2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4810,84 +4862,88 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo3Vtable,
-    query_interface : Proc(ICorProfilerInfo3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo3*, UInt32),
-    release : Proc(ICorProfilerInfo3*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo3*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo3*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo3*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo3*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo3*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo3*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo3*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo3*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo3*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo3*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo3*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo3*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo3*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo3Vtable
+    getter query_interface : Proc(ICorProfilerInfo3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo3*, UInt32)
+    getter release : Proc(ICorProfilerInfo3*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo3*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo3*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo3*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo3*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo3*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo3*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo3*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo3*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo3, lpVtbl : ICorProfilerInfo3Vtable* do
+  struct ICorProfilerInfo3
     GUID = LibC::GUID.new(0xb555ed4f_u32, 0x452a_u16, 0x4e54_u16, StaticArray[0x8b_u8, 0x39_u8, 0xb5_u8, 0x36_u8, 0xb_u8, 0xad_u8, 0x32_u8, 0xa0_u8])
+    getter lpVtbl : ICorProfilerInfo3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5105,21 +5161,25 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerObjectEnumVtable,
-    query_interface : Proc(ICorProfilerObjectEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerObjectEnum*, UInt32),
-    release : Proc(ICorProfilerObjectEnum*, UInt32),
-    skip : Proc(ICorProfilerObjectEnum*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(ICorProfilerObjectEnum*, Win32cr::Foundation::HRESULT),
-    clone : Proc(ICorProfilerObjectEnum*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ICorProfilerObjectEnum*, UInt32*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(ICorProfilerObjectEnum*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerObjectEnumVtable
+    getter query_interface : Proc(ICorProfilerObjectEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerObjectEnum*, UInt32)
+    getter release : Proc(ICorProfilerObjectEnum*, UInt32)
+    getter skip : Proc(ICorProfilerObjectEnum*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ICorProfilerObjectEnum*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ICorProfilerObjectEnum*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ICorProfilerObjectEnum*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(ICorProfilerObjectEnum*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @skip, @reset, @clone, @get_count, @next__)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerObjectEnum, lpVtbl : ICorProfilerObjectEnumVtable* do
+  struct ICorProfilerObjectEnum
     GUID = LibC::GUID.new(0x2c6269bd_u32, 0x2d13_u16, 0x4321_u16, StaticArray[0xae_u8, 0x12_u8, 0x66_u8, 0x86_u8, 0x36_u8, 0x5f_u8, 0xd6_u8, 0xaf_u8])
+    getter lpVtbl : ICorProfilerObjectEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerObjectEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5148,21 +5208,25 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerFunctionEnumVtable,
-    query_interface : Proc(ICorProfilerFunctionEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerFunctionEnum*, UInt32),
-    release : Proc(ICorProfilerFunctionEnum*, UInt32),
-    skip : Proc(ICorProfilerFunctionEnum*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(ICorProfilerFunctionEnum*, Win32cr::Foundation::HRESULT),
-    clone : Proc(ICorProfilerFunctionEnum*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ICorProfilerFunctionEnum*, UInt32*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(ICorProfilerFunctionEnum*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerFunctionEnumVtable
+    getter query_interface : Proc(ICorProfilerFunctionEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerFunctionEnum*, UInt32)
+    getter release : Proc(ICorProfilerFunctionEnum*, UInt32)
+    getter skip : Proc(ICorProfilerFunctionEnum*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ICorProfilerFunctionEnum*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ICorProfilerFunctionEnum*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ICorProfilerFunctionEnum*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(ICorProfilerFunctionEnum*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @skip, @reset, @clone, @get_count, @next__)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerFunctionEnum, lpVtbl : ICorProfilerFunctionEnumVtable* do
+  struct ICorProfilerFunctionEnum
     GUID = LibC::GUID.new(0xff71301a_u32, 0xb994_u16, 0x429d_u16, StaticArray[0xa1_u8, 0xb_u8, 0xb3_u8, 0x45_u8, 0xa6_u8, 0x52_u8, 0x80_u8, 0xef_u8])
+    getter lpVtbl : ICorProfilerFunctionEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerFunctionEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5191,21 +5255,25 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerModuleEnumVtable,
-    query_interface : Proc(ICorProfilerModuleEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerModuleEnum*, UInt32),
-    release : Proc(ICorProfilerModuleEnum*, UInt32),
-    skip : Proc(ICorProfilerModuleEnum*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(ICorProfilerModuleEnum*, Win32cr::Foundation::HRESULT),
-    clone : Proc(ICorProfilerModuleEnum*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ICorProfilerModuleEnum*, UInt32*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(ICorProfilerModuleEnum*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerModuleEnumVtable
+    getter query_interface : Proc(ICorProfilerModuleEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerModuleEnum*, UInt32)
+    getter release : Proc(ICorProfilerModuleEnum*, UInt32)
+    getter skip : Proc(ICorProfilerModuleEnum*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ICorProfilerModuleEnum*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ICorProfilerModuleEnum*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ICorProfilerModuleEnum*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(ICorProfilerModuleEnum*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @skip, @reset, @clone, @get_count, @next__)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerModuleEnum, lpVtbl : ICorProfilerModuleEnumVtable* do
+  struct ICorProfilerModuleEnum
     GUID = LibC::GUID.new(0xb0266d75_u32, 0x2081_u16, 0x4493_u16, StaticArray[0xaf_u8, 0x7f_u8, 0x2_u8, 0x8b_u8, 0xa3_u8, 0x4d_u8, 0xb8_u8, 0x91_u8])
+    getter lpVtbl : ICorProfilerModuleEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerModuleEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5234,17 +5302,21 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record IMethodMallocVtable,
-    query_interface : Proc(IMethodMalloc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMethodMalloc*, UInt32),
-    release : Proc(IMethodMalloc*, UInt32),
-    alloc : Proc(IMethodMalloc*, UInt32, Void*)
-
+  struct IMethodMallocVtable
+    getter query_interface : Proc(IMethodMalloc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMethodMalloc*, UInt32)
+    getter release : Proc(IMethodMalloc*, UInt32)
+    getter alloc : Proc(IMethodMalloc*, UInt32, Void*)
+    def initialize(@query_interface, @add_ref, @release, @alloc)
+    end
+  end
 
   @[Extern]
-  record IMethodMalloc, lpVtbl : IMethodMallocVtable* do
+  struct IMethodMalloc
     GUID = LibC::GUID.new(0xa0efb28b_u32, 0x6ee2_u16, 0x4d7b_u16, StaticArray[0xb9_u8, 0x83_u8, 0xa7_u8, 0x5e_u8, 0xf7_u8, 0xbe_u8, 0xed_u8, 0xb8_u8])
+    getter lpVtbl : IMethodMallocVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMethodMalloc*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5261,19 +5333,23 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerFunctionControlVtable,
-    query_interface : Proc(ICorProfilerFunctionControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerFunctionControl*, UInt32),
-    release : Proc(ICorProfilerFunctionControl*, UInt32),
-    set_codegen_flags : Proc(ICorProfilerFunctionControl*, UInt32, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerFunctionControl*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerFunctionControl*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerFunctionControlVtable
+    getter query_interface : Proc(ICorProfilerFunctionControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerFunctionControl*, UInt32)
+    getter release : Proc(ICorProfilerFunctionControl*, UInt32)
+    getter set_codegen_flags : Proc(ICorProfilerFunctionControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerFunctionControl*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerFunctionControl*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_codegen_flags, @set_il_function_body, @set_il_instrumented_code_map)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerFunctionControl, lpVtbl : ICorProfilerFunctionControlVtable* do
+  struct ICorProfilerFunctionControl
     GUID = LibC::GUID.new(0xf0963021_u32, 0xe1ea_u16, 0x4732_u16, StaticArray[0x85_u8, 0x81_u8, 0xe0_u8, 0x1b_u8, 0xb_u8, 0xd3_u8, 0xc0_u8, 0xc6_u8])
+    getter lpVtbl : ICorProfilerFunctionControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerFunctionControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5296,94 +5372,98 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo4Vtable,
-    query_interface : Proc(ICorProfilerInfo4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo4*, UInt32),
-    release : Proc(ICorProfilerInfo4*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo4*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo4*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo4*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo4*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo4*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo4*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo4*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo4*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo4*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo4*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo4*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo4*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo4*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo4Vtable
+    getter query_interface : Proc(ICorProfilerInfo4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo4*, UInt32)
+    getter release : Proc(ICorProfilerInfo4*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo4*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo4*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo4*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo4*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo4*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo4*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo4*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo4*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo4*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo4*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo4*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo4, lpVtbl : ICorProfilerInfo4Vtable* do
+  struct ICorProfilerInfo4
     GUID = LibC::GUID.new(0xd8fdcaa_u32, 0x6257_u16, 0x47bf_u16, StaticArray[0xb1_u8, 0xbf_u8, 0x94_u8, 0xda_u8, 0xc8_u8, 0x84_u8, 0x66_u8, 0xee_u8])
+    getter lpVtbl : ICorProfilerInfo4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5631,96 +5711,100 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo5Vtable,
-    query_interface : Proc(ICorProfilerInfo5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo5*, UInt32),
-    release : Proc(ICorProfilerInfo5*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo5*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo5*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo5*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo5*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo5*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo5*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo5*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo5*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo5*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo5*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo5*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo5*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo5*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo5*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo5*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo5*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo5*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo5Vtable
+    getter query_interface : Proc(ICorProfilerInfo5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo5*, UInt32)
+    getter release : Proc(ICorProfilerInfo5*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo5*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo5*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo5*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo5*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo5*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo5*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo5*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo5*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo5*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo5*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo5*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo5*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo5*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo5*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo5, lpVtbl : ICorProfilerInfo5Vtable* do
+  struct ICorProfilerInfo5
     GUID = LibC::GUID.new(0x7602928_u32, 0xce38_u16, 0x4b83_u16, StaticArray[0x81_u8, 0xe7_u8, 0x74_u8, 0xad_u8, 0xaf_u8, 0x78_u8, 0x12_u8, 0x14_u8])
+    getter lpVtbl : ICorProfilerInfo5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5974,97 +6058,101 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo6Vtable,
-    query_interface : Proc(ICorProfilerInfo6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo6*, UInt32),
-    release : Proc(ICorProfilerInfo6*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo6*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo6*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo6*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo6*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo6*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo6*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo6*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo6*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo6*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo6*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo6*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo6*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo6*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo6*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo6*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo6*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo6*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo6*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo6Vtable
+    getter query_interface : Proc(ICorProfilerInfo6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo6*, UInt32)
+    getter release : Proc(ICorProfilerInfo6*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo6*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo6*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo6*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo6*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo6*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo6*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo6*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo6*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo6*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo6*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo6*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo6*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo6*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo6*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo6*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo6*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo6*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo6*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2, @enum_ngen_module_methods_inlining_this_method)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo6, lpVtbl : ICorProfilerInfo6Vtable* do
+  struct ICorProfilerInfo6
     GUID = LibC::GUID.new(0xf30a070d_u32, 0xbffb_u16, 0x46a7_u16, StaticArray[0xb1_u8, 0xd8_u8, 0x87_u8, 0x81_u8, 0xef_u8, 0x7b_u8, 0x69_u8, 0x8a_u8])
+    getter lpVtbl : ICorProfilerInfo6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6321,100 +6409,104 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo7Vtable,
-    query_interface : Proc(ICorProfilerInfo7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo7*, UInt32),
-    release : Proc(ICorProfilerInfo7*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo7*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo7*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo7*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo7*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo7*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo7*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo7*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo7*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo7*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo7*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo7*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo7*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo7*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo7*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo7*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo7*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo7*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo7*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    apply_meta_data : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_in_memory_symbols_length : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    read_in_memory_symbols : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo7Vtable
+    getter query_interface : Proc(ICorProfilerInfo7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo7*, UInt32)
+    getter release : Proc(ICorProfilerInfo7*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo7*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo7*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo7*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo7*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo7*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo7*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo7*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo7*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo7*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo7*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo7*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo7*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo7*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo7*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo7*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter apply_meta_data : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_in_memory_symbols_length : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_in_memory_symbols : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2, @enum_ngen_module_methods_inlining_this_method, @apply_meta_data, @get_in_memory_symbols_length, @read_in_memory_symbols)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo7, lpVtbl : ICorProfilerInfo7Vtable* do
+  struct ICorProfilerInfo7
     GUID = LibC::GUID.new(0x9aeecc0d_u32, 0x63e0_u16, 0x4187_u16, StaticArray[0x8c_u8, 0x0_u8, 0xe3_u8, 0x12_u8, 0xf5_u8, 0x3_u8, 0xf6_u8, 0x63_u8])
+    getter lpVtbl : ICorProfilerInfo7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6680,103 +6772,107 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo8Vtable,
-    query_interface : Proc(ICorProfilerInfo8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo8*, UInt32),
-    release : Proc(ICorProfilerInfo8*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo8*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo8*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo8*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo8*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo8*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo8*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo8*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo8*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo8*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo8*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo8*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    apply_meta_data : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_in_memory_symbols_length : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    read_in_memory_symbols : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_function_dynamic : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip3 : Proc(ICorProfilerInfo8*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_dynamic_function_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo8Vtable
+    getter query_interface : Proc(ICorProfilerInfo8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo8*, UInt32)
+    getter release : Proc(ICorProfilerInfo8*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo8*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo8*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo8*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo8*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo8*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo8*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo8*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo8*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo8*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo8*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter apply_meta_data : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_in_memory_symbols_length : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_in_memory_symbols : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_function_dynamic : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip3 : Proc(ICorProfilerInfo8*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_dynamic_function_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2, @enum_ngen_module_methods_inlining_this_method, @apply_meta_data, @get_in_memory_symbols_length, @read_in_memory_symbols, @is_function_dynamic, @get_function_from_ip3, @get_dynamic_function_info)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo8, lpVtbl : ICorProfilerInfo8Vtable* do
+  struct ICorProfilerInfo8
     GUID = LibC::GUID.new(0xc5ac80a6_u32, 0x782e_u16, 0x4716_u16, StaticArray[0x80_u8, 0x44_u8, 0x39_u8, 0x59_u8, 0x8c_u8, 0x60_u8, 0xcf_u8, 0xbf_u8])
+    getter lpVtbl : ICorProfilerInfo8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7051,106 +7147,110 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo9Vtable,
-    query_interface : Proc(ICorProfilerInfo9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo9*, UInt32),
-    release : Proc(ICorProfilerInfo9*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo9*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo9*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo9*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo9*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo9*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo9*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo9*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo9*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo9*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo9*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo9*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo9*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo9*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo9*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo9*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo9*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo9*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    apply_meta_data : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_in_memory_symbols_length : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    read_in_memory_symbols : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_function_dynamic : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip3 : Proc(ICorProfilerInfo9*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_dynamic_function_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_native_code_start_addresses : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping3 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    get_code_info4 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo9Vtable
+    getter query_interface : Proc(ICorProfilerInfo9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo9*, UInt32)
+    getter release : Proc(ICorProfilerInfo9*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo9*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo9*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo9*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo9*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo9*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo9*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo9*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo9*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo9*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo9*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo9*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo9*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo9*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo9*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter apply_meta_data : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_in_memory_symbols_length : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_in_memory_symbols : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_function_dynamic : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip3 : Proc(ICorProfilerInfo9*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_dynamic_function_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_native_code_start_addresses : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping3 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_code_info4 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2, @enum_ngen_module_methods_inlining_this_method, @apply_meta_data, @get_in_memory_symbols_length, @read_in_memory_symbols, @is_function_dynamic, @get_function_from_ip3, @get_dynamic_function_info, @get_native_code_start_addresses, @get_il_to_native_mapping3, @get_code_info4)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo9, lpVtbl : ICorProfilerInfo9Vtable* do
+  struct ICorProfilerInfo9
     GUID = LibC::GUID.new(0x8170db_u32, 0xf8cc_u16, 0x4796_u16, StaticArray[0x9a_u8, 0x51_u8, 0xdc_u8, 0x8a_u8, 0xa0_u8, 0xb4_u8, 0x70_u8, 0x12_u8])
+    getter lpVtbl : ICorProfilerInfo9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7434,112 +7534,116 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo10Vtable,
-    query_interface : Proc(ICorProfilerInfo10*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo10*, UInt32),
-    release : Proc(ICorProfilerInfo10*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo10*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo10*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo10*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo10*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo10*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo10*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo10*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo10*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo10*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo10*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo10*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo10*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo10*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo10*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo10*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo10*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo10*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo10*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    apply_meta_data : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_in_memory_symbols_length : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    read_in_memory_symbols : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_function_dynamic : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip3 : Proc(ICorProfilerInfo10*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_dynamic_function_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_native_code_start_addresses : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping3 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    get_code_info4 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    enumerate_object_references : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT),
-    is_frozen_object : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_loh_object_size_threshold : Proc(ICorProfilerInfo10*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_re_jit_with_inliners : Proc(ICorProfilerInfo10*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend_runtime : Proc(ICorProfilerInfo10*, Win32cr::Foundation::HRESULT),
-    resume_runtime : Proc(ICorProfilerInfo10*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo10Vtable
+    getter query_interface : Proc(ICorProfilerInfo10*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo10*, UInt32)
+    getter release : Proc(ICorProfilerInfo10*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo10*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo10*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo10*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo10*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo10*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo10*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo10*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo10*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo10*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo10*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo10*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo10*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo10*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo10*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo10*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo10*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo10*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo10*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter apply_meta_data : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_in_memory_symbols_length : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_in_memory_symbols : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_function_dynamic : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip3 : Proc(ICorProfilerInfo10*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_dynamic_function_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_native_code_start_addresses : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping3 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_code_info4 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enumerate_object_references : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT)
+    getter is_frozen_object : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_loh_object_size_threshold : Proc(ICorProfilerInfo10*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit_with_inliners : Proc(ICorProfilerInfo10*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend_runtime : Proc(ICorProfilerInfo10*, Win32cr::Foundation::HRESULT)
+    getter resume_runtime : Proc(ICorProfilerInfo10*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2, @enum_ngen_module_methods_inlining_this_method, @apply_meta_data, @get_in_memory_symbols_length, @read_in_memory_symbols, @is_function_dynamic, @get_function_from_ip3, @get_dynamic_function_info, @get_native_code_start_addresses, @get_il_to_native_mapping3, @get_code_info4, @enumerate_object_references, @is_frozen_object, @get_loh_object_size_threshold, @request_re_jit_with_inliners, @suspend_runtime, @resume_runtime)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo10, lpVtbl : ICorProfilerInfo10Vtable* do
+  struct ICorProfilerInfo10
     GUID = LibC::GUID.new(0x2f1b5152_u32, 0xc869_u16, 0x40c9_u16, StaticArray[0xaa_u8, 0x5f_u8, 0x3a_u8, 0xbe_u8, 0x2_u8, 0x6b_u8, 0xd7_u8, 0x20_u8])
+    getter lpVtbl : ICorProfilerInfo10Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo10*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7841,114 +7945,118 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo11Vtable,
-    query_interface : Proc(ICorProfilerInfo11*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo11*, UInt32),
-    release : Proc(ICorProfilerInfo11*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo11*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo11*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo11*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo11*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo11*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo11*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo11*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo11*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo11*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo11*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo11*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo11*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo11*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo11*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo11*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo11*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo11*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo11*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    apply_meta_data : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_in_memory_symbols_length : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    read_in_memory_symbols : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_function_dynamic : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip3 : Proc(ICorProfilerInfo11*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_dynamic_function_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_native_code_start_addresses : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping3 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    get_code_info4 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    enumerate_object_references : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT),
-    is_frozen_object : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_loh_object_size_threshold : Proc(ICorProfilerInfo11*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_re_jit_with_inliners : Proc(ICorProfilerInfo11*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend_runtime : Proc(ICorProfilerInfo11*, Win32cr::Foundation::HRESULT),
-    resume_runtime : Proc(ICorProfilerInfo11*, Win32cr::Foundation::HRESULT),
-    get_environment_variable_a : Proc(ICorProfilerInfo11*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_environment_variable : Proc(ICorProfilerInfo11*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo11Vtable
+    getter query_interface : Proc(ICorProfilerInfo11*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo11*, UInt32)
+    getter release : Proc(ICorProfilerInfo11*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo11*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo11*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo11*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo11*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo11*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo11*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo11*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo11*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo11*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo11*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo11*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo11*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo11*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo11*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo11*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo11*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo11*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo11*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter apply_meta_data : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_in_memory_symbols_length : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_in_memory_symbols : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_function_dynamic : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip3 : Proc(ICorProfilerInfo11*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_dynamic_function_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_native_code_start_addresses : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping3 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_code_info4 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enumerate_object_references : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT)
+    getter is_frozen_object : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_loh_object_size_threshold : Proc(ICorProfilerInfo11*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit_with_inliners : Proc(ICorProfilerInfo11*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend_runtime : Proc(ICorProfilerInfo11*, Win32cr::Foundation::HRESULT)
+    getter resume_runtime : Proc(ICorProfilerInfo11*, Win32cr::Foundation::HRESULT)
+    getter get_environment_variable_a : Proc(ICorProfilerInfo11*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_environment_variable : Proc(ICorProfilerInfo11*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2, @enum_ngen_module_methods_inlining_this_method, @apply_meta_data, @get_in_memory_symbols_length, @read_in_memory_symbols, @is_function_dynamic, @get_function_from_ip3, @get_dynamic_function_info, @get_native_code_start_addresses, @get_il_to_native_mapping3, @get_code_info4, @enumerate_object_references, @is_frozen_object, @get_loh_object_size_threshold, @request_re_jit_with_inliners, @suspend_runtime, @resume_runtime, @get_environment_variable_a, @set_environment_variable)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo11, lpVtbl : ICorProfilerInfo11Vtable* do
+  struct ICorProfilerInfo11
     GUID = LibC::GUID.new(0x6398876_u32, 0x8987_u16, 0x4154_u16, StaticArray[0xb6_u8, 0x21_u8, 0x40_u8, 0xa0_u8, 0xd_u8, 0x6e_u8, 0x4d_u8, 0x4_u8])
+    getter lpVtbl : ICorProfilerInfo11Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo11*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8256,121 +8364,125 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo12Vtable,
-    query_interface : Proc(ICorProfilerInfo12*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo12*, UInt32),
-    release : Proc(ICorProfilerInfo12*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo12*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo12*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo12*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo12*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo12*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo12*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo12*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo12*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo12*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo12*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo12*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo12*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo12*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo12*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo12*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo12*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo12*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo12*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    apply_meta_data : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_in_memory_symbols_length : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    read_in_memory_symbols : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_function_dynamic : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip3 : Proc(ICorProfilerInfo12*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_dynamic_function_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_native_code_start_addresses : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping3 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    get_code_info4 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    enumerate_object_references : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT),
-    is_frozen_object : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_loh_object_size_threshold : Proc(ICorProfilerInfo12*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_re_jit_with_inliners : Proc(ICorProfilerInfo12*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend_runtime : Proc(ICorProfilerInfo12*, Win32cr::Foundation::HRESULT),
-    resume_runtime : Proc(ICorProfilerInfo12*, Win32cr::Foundation::HRESULT),
-    get_environment_variable_a : Proc(ICorProfilerInfo12*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_environment_variable : Proc(ICorProfilerInfo12*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    event_pipe_start_session : Proc(ICorProfilerInfo12*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT),
-    event_pipe_add_provider_to_session : Proc(ICorProfilerInfo12*, UInt64, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG, Win32cr::Foundation::HRESULT),
-    event_pipe_stop_session : Proc(ICorProfilerInfo12*, UInt64, Win32cr::Foundation::HRESULT),
-    event_pipe_create_provider : Proc(ICorProfilerInfo12*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    event_pipe_get_provider_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    event_pipe_define_event : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::PWSTR, UInt32, UInt64, UInt32, UInt32, UInt8, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PARAM_DESC*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    event_pipe_write_event : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENT_DATA*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo12Vtable
+    getter query_interface : Proc(ICorProfilerInfo12*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo12*, UInt32)
+    getter release : Proc(ICorProfilerInfo12*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo12*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo12*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo12*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo12*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo12*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo12*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo12*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo12*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo12*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo12*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo12*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo12*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo12*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo12*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo12*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo12*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo12*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo12*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter apply_meta_data : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_in_memory_symbols_length : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_in_memory_symbols : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_function_dynamic : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip3 : Proc(ICorProfilerInfo12*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_dynamic_function_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_native_code_start_addresses : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping3 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_code_info4 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enumerate_object_references : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT)
+    getter is_frozen_object : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_loh_object_size_threshold : Proc(ICorProfilerInfo12*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit_with_inliners : Proc(ICorProfilerInfo12*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend_runtime : Proc(ICorProfilerInfo12*, Win32cr::Foundation::HRESULT)
+    getter resume_runtime : Proc(ICorProfilerInfo12*, Win32cr::Foundation::HRESULT)
+    getter get_environment_variable_a : Proc(ICorProfilerInfo12*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_environment_variable : Proc(ICorProfilerInfo12*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter event_pipe_start_session : Proc(ICorProfilerInfo12*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_add_provider_to_session : Proc(ICorProfilerInfo12*, UInt64, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG, Win32cr::Foundation::HRESULT)
+    getter event_pipe_stop_session : Proc(ICorProfilerInfo12*, UInt64, Win32cr::Foundation::HRESULT)
+    getter event_pipe_create_provider : Proc(ICorProfilerInfo12*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_get_provider_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter event_pipe_define_event : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::Foundation::PWSTR, UInt32, UInt64, UInt32, UInt32, UInt8, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PARAM_DESC*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_write_event : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENT_DATA*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2, @enum_ngen_module_methods_inlining_this_method, @apply_meta_data, @get_in_memory_symbols_length, @read_in_memory_symbols, @is_function_dynamic, @get_function_from_ip3, @get_dynamic_function_info, @get_native_code_start_addresses, @get_il_to_native_mapping3, @get_code_info4, @enumerate_object_references, @is_frozen_object, @get_loh_object_size_threshold, @request_re_jit_with_inliners, @suspend_runtime, @resume_runtime, @get_environment_variable_a, @set_environment_variable, @event_pipe_start_session, @event_pipe_add_provider_to_session, @event_pipe_stop_session, @event_pipe_create_provider, @event_pipe_get_provider_info, @event_pipe_define_event, @event_pipe_write_event)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo12, lpVtbl : ICorProfilerInfo12Vtable* do
+  struct ICorProfilerInfo12
     GUID = LibC::GUID.new(0x27b24ccd_u32, 0x1cb1_u16, 0x47c5_u16, StaticArray[0x96_u8, 0xee_u8, 0x98_u8, 0x19_u8, 0xd_u8, 0xc3_u8, 0x9_u8, 0x59_u8])
+    getter lpVtbl : ICorProfilerInfo12Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo12*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8699,124 +8811,128 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo13Vtable,
-    query_interface : Proc(ICorProfilerInfo13*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo13*, UInt32),
-    release : Proc(ICorProfilerInfo13*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo13*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo13*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo13*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo13*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo13*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo13*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo13*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo13*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo13*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo13*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo13*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo13*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo13*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo13*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo13*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo13*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo13*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo13*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    apply_meta_data : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_in_memory_symbols_length : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    read_in_memory_symbols : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_function_dynamic : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip3 : Proc(ICorProfilerInfo13*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_dynamic_function_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_native_code_start_addresses : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping3 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    get_code_info4 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    enumerate_object_references : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT),
-    is_frozen_object : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_loh_object_size_threshold : Proc(ICorProfilerInfo13*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_re_jit_with_inliners : Proc(ICorProfilerInfo13*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend_runtime : Proc(ICorProfilerInfo13*, Win32cr::Foundation::HRESULT),
-    resume_runtime : Proc(ICorProfilerInfo13*, Win32cr::Foundation::HRESULT),
-    get_environment_variable_a : Proc(ICorProfilerInfo13*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_environment_variable : Proc(ICorProfilerInfo13*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    event_pipe_start_session : Proc(ICorProfilerInfo13*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT),
-    event_pipe_add_provider_to_session : Proc(ICorProfilerInfo13*, UInt64, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG, Win32cr::Foundation::HRESULT),
-    event_pipe_stop_session : Proc(ICorProfilerInfo13*, UInt64, Win32cr::Foundation::HRESULT),
-    event_pipe_create_provider : Proc(ICorProfilerInfo13*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    event_pipe_get_provider_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    event_pipe_define_event : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::PWSTR, UInt32, UInt64, UInt32, UInt32, UInt8, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PARAM_DESC*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    event_pipe_write_event : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENT_DATA*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    create_handle : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_HANDLE_TYPE, Void***, Win32cr::Foundation::HRESULT),
-    destroy_handle : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_id_from_handle : Proc(ICorProfilerInfo13*, Void**, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo13Vtable
+    getter query_interface : Proc(ICorProfilerInfo13*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo13*, UInt32)
+    getter release : Proc(ICorProfilerInfo13*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo13*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo13*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo13*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo13*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo13*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo13*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo13*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo13*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo13*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo13*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo13*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo13*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo13*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo13*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo13*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo13*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo13*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo13*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter apply_meta_data : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_in_memory_symbols_length : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_in_memory_symbols : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_function_dynamic : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip3 : Proc(ICorProfilerInfo13*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_dynamic_function_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_native_code_start_addresses : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping3 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_code_info4 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enumerate_object_references : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT)
+    getter is_frozen_object : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_loh_object_size_threshold : Proc(ICorProfilerInfo13*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit_with_inliners : Proc(ICorProfilerInfo13*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend_runtime : Proc(ICorProfilerInfo13*, Win32cr::Foundation::HRESULT)
+    getter resume_runtime : Proc(ICorProfilerInfo13*, Win32cr::Foundation::HRESULT)
+    getter get_environment_variable_a : Proc(ICorProfilerInfo13*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_environment_variable : Proc(ICorProfilerInfo13*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter event_pipe_start_session : Proc(ICorProfilerInfo13*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_add_provider_to_session : Proc(ICorProfilerInfo13*, UInt64, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG, Win32cr::Foundation::HRESULT)
+    getter event_pipe_stop_session : Proc(ICorProfilerInfo13*, UInt64, Win32cr::Foundation::HRESULT)
+    getter event_pipe_create_provider : Proc(ICorProfilerInfo13*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_get_provider_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter event_pipe_define_event : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::Foundation::PWSTR, UInt32, UInt64, UInt32, UInt32, UInt8, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PARAM_DESC*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_write_event : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENT_DATA*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter create_handle : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_HANDLE_TYPE, Void***, Win32cr::Foundation::HRESULT)
+    getter destroy_handle : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_id_from_handle : Proc(ICorProfilerInfo13*, Void**, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2, @enum_ngen_module_methods_inlining_this_method, @apply_meta_data, @get_in_memory_symbols_length, @read_in_memory_symbols, @is_function_dynamic, @get_function_from_ip3, @get_dynamic_function_info, @get_native_code_start_addresses, @get_il_to_native_mapping3, @get_code_info4, @enumerate_object_references, @is_frozen_object, @get_loh_object_size_threshold, @request_re_jit_with_inliners, @suspend_runtime, @resume_runtime, @get_environment_variable_a, @set_environment_variable, @event_pipe_start_session, @event_pipe_add_provider_to_session, @event_pipe_stop_session, @event_pipe_create_provider, @event_pipe_get_provider_info, @event_pipe_define_event, @event_pipe_write_event, @create_handle, @destroy_handle, @get_object_id_from_handle)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo13, lpVtbl : ICorProfilerInfo13Vtable* do
+  struct ICorProfilerInfo13
     GUID = LibC::GUID.new(0x6e6c7ee2_u32, 0x701_u16, 0x4ec2_u16, StaticArray[0x9d_u8, 0x29_u8, 0x2e_u8, 0x87_u8, 0x33_u8, 0xb6_u8, 0x69_u8, 0x34_u8])
+    getter lpVtbl : ICorProfilerInfo13Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo13*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9154,127 +9270,131 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerInfo14Vtable,
-    query_interface : Proc(ICorProfilerInfo14*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerInfo14*, UInt32),
-    release : Proc(ICorProfilerInfo14*, UInt32),
-    get_class_from_object : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_from_token : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_mask : Proc(ICorProfilerInfo14*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip : Proc(ICorProfilerInfo14*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_handle_from_thread : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_object_size : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    is_array_class : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_thread_id : Proc(ICorProfilerInfo14*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_class_id_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_function_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask : Proc(ICorProfilerInfo14*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
-    get_token_and_meta_data_from_function : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_meta_data : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_il_function_body : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_il_function_body_allocator : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    set_il_function_body : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_app_domain_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_assembly_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_function_re_jit : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    force_gc : Proc(ICorProfilerInfo14*, Win32cr::Foundation::HRESULT),
-    set_il_instrumented_code_map : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_interface : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
-    get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    begin_inproc_debugging : Proc(ICorProfilerInfo14*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    end_inproc_debugging : Proc(ICorProfilerInfo14*, UInt32, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
-    get_function_info2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_string_layout : Proc(ICorProfilerInfo14*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_id_info2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_code_info2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_class_from_token_and_type_args : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_function_from_token_and_type_args : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_module_frozen_objects : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_array_object_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_box_class_layout : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_thread_app_domain : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_rva_static_address : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domain_static_address : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_static_address : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_context_static_address : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_static_field_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT),
-    get_generation_bounds : Proc(ICorProfilerInfo14*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_object_generation : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT),
-    get_notified_exception_clause_info : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
-    request_profiler_detach : Proc(ICorProfilerInfo14*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
-    get_string_layout2 : Proc(ICorProfilerInfo14*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
-    get_function_enter3_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_leave3_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_function_tailcall3_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enum_modules : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_information : Proc(ICorProfilerInfo14*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_thread_static_address2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_app_domains_containing_module : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_module_info2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_current_thread : Proc(ICorProfilerInfo14*, Win32cr::Foundation::HRESULT),
-    request_re_jit : Proc(ICorProfilerInfo14*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_revert : Proc(ICorProfilerInfo14*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_code_info3 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip2 : Proc(ICorProfilerInfo14*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_re_jiti_ds : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    enum_ji_ted_functions2 : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_size2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event_mask2 : Proc(ICorProfilerInfo14*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_mask2 : Proc(ICorProfilerInfo14*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    apply_meta_data : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_in_memory_symbols_length : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    read_in_memory_symbols : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_function_dynamic : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_from_ip3 : Proc(ICorProfilerInfo14*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_dynamic_function_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_native_code_start_addresses : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_il_to_native_mapping3 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    get_code_info4 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT),
-    enumerate_object_references : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT),
-    is_frozen_object : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_loh_object_size_threshold : Proc(ICorProfilerInfo14*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_re_jit_with_inliners : Proc(ICorProfilerInfo14*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend_runtime : Proc(ICorProfilerInfo14*, Win32cr::Foundation::HRESULT),
-    resume_runtime : Proc(ICorProfilerInfo14*, Win32cr::Foundation::HRESULT),
-    get_environment_variable_a : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_environment_variable : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    event_pipe_start_session : Proc(ICorProfilerInfo14*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT),
-    event_pipe_add_provider_to_session : Proc(ICorProfilerInfo14*, UInt64, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG, Win32cr::Foundation::HRESULT),
-    event_pipe_stop_session : Proc(ICorProfilerInfo14*, UInt64, Win32cr::Foundation::HRESULT),
-    event_pipe_create_provider : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    event_pipe_get_provider_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    event_pipe_define_event : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::PWSTR, UInt32, UInt64, UInt32, UInt32, UInt8, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PARAM_DESC*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    event_pipe_write_event : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENT_DATA*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    create_handle : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_HANDLE_TYPE, Void***, Win32cr::Foundation::HRESULT),
-    destroy_handle : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_id_from_handle : Proc(ICorProfilerInfo14*, Void**, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    enumerate_non_gc_objects : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
-    get_non_gc_heap_bounds : Proc(ICorProfilerInfo14*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_NONGC_HEAP_RANGE*, Win32cr::Foundation::HRESULT),
-    event_pipe_create_provider2 : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::ClrProfiling::EventPipeProviderCallback, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerInfo14Vtable
+    getter query_interface : Proc(ICorProfilerInfo14*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerInfo14*, UInt32)
+    getter release : Proc(ICorProfilerInfo14*, UInt32)
+    getter get_class_from_object : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask : Proc(ICorProfilerInfo14*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip : Proc(ICorProfilerInfo14*, UInt8*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_handle_from_thread : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_object_size : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_array_class : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::CorElementType*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_thread_id : Proc(ICorProfilerInfo14*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_function_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask : Proc(ICorProfilerInfo14*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT)
+    getter get_token_and_meta_data_from_function : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_meta_data : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_il_function_body_allocator : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter set_il_function_body : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_function_re_jit : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter force_gc : Proc(ICorProfilerInfo14*, Win32cr::Foundation::HRESULT)
+    getter set_il_instrumented_code_map : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_IL_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_interface : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inproc_inspection_i_this_thread : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter begin_inproc_debugging : Proc(ICorProfilerInfo14*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_inproc_debugging : Proc(ICorProfilerInfo14*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter do_stack_snapshot : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT)
+    getter get_function_info2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout : Proc(ICorProfilerInfo14*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_id_info2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, LibC::UIntPtrT*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_class_from_token_and_type_args : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_token_and_type_args : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, UInt32, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_module_frozen_objects : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_array_object_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Int32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_box_class_layout : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_thread_app_domain : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_rva_static_address : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domain_static_address : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_static_address : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_static_field_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_STATIC_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_generation_bounds : Proc(ICorProfilerInfo14*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_object_generation : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_GC_GENERATION_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_notified_exception_clause_info : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_profiler_detach : Proc(ICorProfilerInfo14*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_function_id_mapper2 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_layout2 : Proc(ICorProfilerInfo14*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT)
+    getter set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT)
+    getter get_function_enter3_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_leave3_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_function_tailcall3_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enum_modules : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_information : Proc(ICorProfilerInfo14*, UInt16*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_RUNTIME_TYPE*, UInt16*, UInt16*, UInt16*, UInt16*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_thread_static_address2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_domains_containing_module : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_module_info2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_current_thread : Proc(ICorProfilerInfo14*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit : Proc(ICorProfilerInfo14*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_revert : Proc(ICorProfilerInfo14*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_code_info3 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip2 : Proc(ICorProfilerInfo14*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_re_jiti_ds : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter enum_ji_ted_functions2 : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_size2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event_mask2 : Proc(ICorProfilerInfo14*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_mask2 : Proc(ICorProfilerInfo14*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_ngen_module_methods_inlining_this_method : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter apply_meta_data : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_in_memory_symbols_length : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_in_memory_symbols : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_function_dynamic : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_from_ip3 : Proc(ICorProfilerInfo14*, UInt8*, LibC::UIntPtrT*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_dynamic_function_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt8**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_native_code_start_addresses : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_il_to_native_mapping3 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT)
+    getter get_code_info4 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_CODE_INFO*, Win32cr::Foundation::HRESULT)
+    getter enumerate_object_references : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::ObjectReferenceCallback, Void*, Win32cr::Foundation::HRESULT)
+    getter is_frozen_object : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_loh_object_size_threshold : Proc(ICorProfilerInfo14*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_re_jit_with_inliners : Proc(ICorProfilerInfo14*, UInt32, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend_runtime : Proc(ICorProfilerInfo14*, Win32cr::Foundation::HRESULT)
+    getter resume_runtime : Proc(ICorProfilerInfo14*, Win32cr::Foundation::HRESULT)
+    getter get_environment_variable_a : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_environment_variable : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter event_pipe_start_session : Proc(ICorProfilerInfo14*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_add_provider_to_session : Proc(ICorProfilerInfo14*, UInt64, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PROVIDER_CONFIG, Win32cr::Foundation::HRESULT)
+    getter event_pipe_stop_session : Proc(ICorProfilerInfo14*, UInt64, Win32cr::Foundation::HRESULT)
+    getter event_pipe_create_provider : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_get_provider_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter event_pipe_define_event : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::Foundation::PWSTR, UInt32, UInt64, UInt32, UInt32, UInt8, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENTPIPE_PARAM_DESC*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_write_event : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EVENT_DATA*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter create_handle : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_HANDLE_TYPE, Void***, Win32cr::Foundation::HRESULT)
+    getter destroy_handle : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_id_from_handle : Proc(ICorProfilerInfo14*, Void**, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_non_gc_objects : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_non_gc_heap_bounds : Proc(ICorProfilerInfo14*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_NONGC_HEAP_RANGE*, Win32cr::Foundation::HRESULT)
+    getter event_pipe_create_provider2 : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::ClrProfiling::EventPipeProviderCallback, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_from_object, @get_class_from_token, @get_code_info, @get_event_mask, @get_function_from_ip, @get_function_from_token, @get_handle_from_thread, @get_object_size, @is_array_class, @get_thread_info, @get_current_thread_id, @get_class_id_info, @get_function_info, @set_event_mask, @set_enter_leave_function_hooks, @set_function_id_mapper, @get_token_and_meta_data_from_function, @get_module_info, @get_module_meta_data, @get_il_function_body, @get_il_function_body_allocator, @set_il_function_body, @get_app_domain_info, @get_assembly_info, @set_function_re_jit, @force_gc, @set_il_instrumented_code_map, @get_inproc_inspection_interface, @get_inproc_inspection_i_this_thread, @get_thread_context, @begin_inproc_debugging, @end_inproc_debugging, @get_il_to_native_mapping, @do_stack_snapshot, @set_enter_leave_function_hooks2, @get_function_info2, @get_string_layout, @get_class_layout, @get_class_id_info2, @get_code_info2, @get_class_from_token_and_type_args, @get_function_from_token_and_type_args, @enum_module_frozen_objects, @get_array_object_info, @get_box_class_layout, @get_thread_app_domain, @get_rva_static_address, @get_app_domain_static_address, @get_thread_static_address, @get_context_static_address, @get_static_field_info, @get_generation_bounds, @get_object_generation, @get_notified_exception_clause_info, @enum_ji_ted_functions, @request_profiler_detach, @set_function_id_mapper2, @get_string_layout2, @set_enter_leave_function_hooks3, @set_enter_leave_function_hooks3_with_info, @get_function_enter3_info, @get_function_leave3_info, @get_function_tailcall3_info, @enum_modules, @get_runtime_information, @get_thread_static_address2, @get_app_domains_containing_module, @get_module_info2, @enum_threads, @initialize_current_thread, @request_re_jit, @request_revert, @get_code_info3, @get_function_from_ip2, @get_re_jiti_ds, @get_il_to_native_mapping2, @enum_ji_ted_functions2, @get_object_size2, @get_event_mask2, @set_event_mask2, @enum_ngen_module_methods_inlining_this_method, @apply_meta_data, @get_in_memory_symbols_length, @read_in_memory_symbols, @is_function_dynamic, @get_function_from_ip3, @get_dynamic_function_info, @get_native_code_start_addresses, @get_il_to_native_mapping3, @get_code_info4, @enumerate_object_references, @is_frozen_object, @get_loh_object_size_threshold, @request_re_jit_with_inliners, @suspend_runtime, @resume_runtime, @get_environment_variable_a, @set_environment_variable, @event_pipe_start_session, @event_pipe_add_provider_to_session, @event_pipe_stop_session, @event_pipe_create_provider, @event_pipe_get_provider_info, @event_pipe_define_event, @event_pipe_write_event, @create_handle, @destroy_handle, @get_object_id_from_handle, @enumerate_non_gc_objects, @get_non_gc_heap_bounds, @event_pipe_create_provider2)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerInfo14, lpVtbl : ICorProfilerInfo14Vtable* do
+  struct ICorProfilerInfo14
     GUID = LibC::GUID.new(0xf460e352_u32, 0xd76d_u16, 0x4fe9_u16, StaticArray[0x83_u8, 0x5f_u8, 0xf6_u8, 0xaf_u8, 0x9d_u8, 0x6e_u8, 0x86_u8, 0x2d_u8])
+    getter lpVtbl : ICorProfilerInfo14Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerInfo14*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9621,21 +9741,25 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerMethodEnumVtable,
-    query_interface : Proc(ICorProfilerMethodEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerMethodEnum*, UInt32),
-    release : Proc(ICorProfilerMethodEnum*, UInt32),
-    skip : Proc(ICorProfilerMethodEnum*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(ICorProfilerMethodEnum*, Win32cr::Foundation::HRESULT),
-    clone : Proc(ICorProfilerMethodEnum*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ICorProfilerMethodEnum*, UInt32*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(ICorProfilerMethodEnum*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_METHOD*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerMethodEnumVtable
+    getter query_interface : Proc(ICorProfilerMethodEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerMethodEnum*, UInt32)
+    getter release : Proc(ICorProfilerMethodEnum*, UInt32)
+    getter skip : Proc(ICorProfilerMethodEnum*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ICorProfilerMethodEnum*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ICorProfilerMethodEnum*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ICorProfilerMethodEnum*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(ICorProfilerMethodEnum*, UInt32, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_METHOD*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @skip, @reset, @clone, @get_count, @next__)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerMethodEnum, lpVtbl : ICorProfilerMethodEnumVtable* do
+  struct ICorProfilerMethodEnum
     GUID = LibC::GUID.new(0xfccee788_u32, 0x88_u16, 0x454b_u16, StaticArray[0xa8_u8, 0x11_u8, 0xc9_u8, 0x9f_u8, 0x29_u8, 0x8d_u8, 0x19_u8, 0x42_u8])
+    getter lpVtbl : ICorProfilerMethodEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerMethodEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9664,21 +9788,25 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerThreadEnumVtable,
-    query_interface : Proc(ICorProfilerThreadEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerThreadEnum*, UInt32),
-    release : Proc(ICorProfilerThreadEnum*, UInt32),
-    skip : Proc(ICorProfilerThreadEnum*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(ICorProfilerThreadEnum*, Win32cr::Foundation::HRESULT),
-    clone : Proc(ICorProfilerThreadEnum*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ICorProfilerThreadEnum*, UInt32*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(ICorProfilerThreadEnum*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerThreadEnumVtable
+    getter query_interface : Proc(ICorProfilerThreadEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerThreadEnum*, UInt32)
+    getter release : Proc(ICorProfilerThreadEnum*, UInt32)
+    getter skip : Proc(ICorProfilerThreadEnum*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ICorProfilerThreadEnum*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ICorProfilerThreadEnum*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ICorProfilerThreadEnum*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(ICorProfilerThreadEnum*, UInt32, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @skip, @reset, @clone, @get_count, @next__)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerThreadEnum, lpVtbl : ICorProfilerThreadEnumVtable* do
+  struct ICorProfilerThreadEnum
     GUID = LibC::GUID.new(0x571194f7_u32, 0x25ed_u16, 0x419f_u16, StaticArray[0xaa_u8, 0x8b_u8, 0x70_u8, 0x16_u8, 0xb3_u8, 0x15_u8, 0x97_u8, 0x1_u8])
+    getter lpVtbl : ICorProfilerThreadEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerThreadEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9707,17 +9835,21 @@ module Win32cr::System::Diagnostics::ClrProfiling
   end
 
   @[Extern]
-
-  record ICorProfilerAssemblyReferenceProviderVtable,
-    query_interface : Proc(ICorProfilerAssemblyReferenceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICorProfilerAssemblyReferenceProvider*, UInt32),
-    release : Proc(ICorProfilerAssemblyReferenceProvider*, UInt32),
-    add_assembly_reference : Proc(ICorProfilerAssemblyReferenceProvider*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_ASSEMBLY_REFERENCE_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct ICorProfilerAssemblyReferenceProviderVtable
+    getter query_interface : Proc(ICorProfilerAssemblyReferenceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICorProfilerAssemblyReferenceProvider*, UInt32)
+    getter release : Proc(ICorProfilerAssemblyReferenceProvider*, UInt32)
+    getter add_assembly_reference : Proc(ICorProfilerAssemblyReferenceProvider*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_ASSEMBLY_REFERENCE_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_assembly_reference)
+    end
+  end
 
   @[Extern]
-  record ICorProfilerAssemblyReferenceProvider, lpVtbl : ICorProfilerAssemblyReferenceProviderVtable* do
+  struct ICorProfilerAssemblyReferenceProvider
     GUID = LibC::GUID.new(0x66a78c24_u32, 0x2eef_u16, 0x4f65_u16, StaticArray[0xb4_u8, 0x5f_u8, 0xdd_u8, 0x1d_u8, 0x80_u8, 0x38_u8, 0xbf_u8, 0x3c_u8])
+    getter lpVtbl : ICorProfilerAssemblyReferenceProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICorProfilerAssemblyReferenceProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

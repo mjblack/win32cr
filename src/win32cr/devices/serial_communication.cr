@@ -5,7 +5,7 @@ module Win32cr::Devices::SerialCommunication
   alias HCOMDB = Void*
   alias PSERENUM_READPORT = Proc(Void*, UInt8)
 
-  alias PSERENUM_WRITEPORT = Proc(Void*, UInt8, Void)
+  alias PSERENUM_WRITEPORT = Proc(Void*, UInt8, Nil)
 
   DEVPKEY_DeviceInterface_Serial_UsbVendorId = Win32cr::Foundation::DEVPROPKEY.new(LibC::GUID.new(0x4c6bf15c_u32, 0x4c03_u16, 0x4aac_u16, StaticArray[0x91_u8, 0xf5_u8, 0x64_u8, 0xc0_u8, 0xf8_u8, 0x52_u8, 0xbc_u8, 0xf4_u8]), 2_u32)
   DEVPKEY_DeviceInterface_Serial_UsbProductId = Win32cr::Foundation::DEVPROPKEY.new(LibC::GUID.new(0x4c6bf15c_u32, 0x4c03_u16, 0x4aac_u16, StaticArray[0x91_u8, 0xf5_u8, 0x64_u8, 0xc0_u8, 0xf8_u8, 0x52_u8, 0xbc_u8, 0xf4_u8]), 3_u32)

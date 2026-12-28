@@ -537,20 +537,24 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IEnumSTATSTGVtable,
-    query_interface : Proc(IEnumSTATSTG*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumSTATSTG*, UInt32),
-    release : Proc(IEnumSTATSTG*, UInt32),
-    next__ : Proc(IEnumSTATSTG*, UInt32, Win32cr::System::Com::STATSTG*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumSTATSTG*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumSTATSTG*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumSTATSTG*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumSTATSTGVtable
+    getter query_interface : Proc(IEnumSTATSTG*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumSTATSTG*, UInt32)
+    getter release : Proc(IEnumSTATSTG*, UInt32)
+    getter next__ : Proc(IEnumSTATSTG*, UInt32, Win32cr::System::Com::STATSTG*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumSTATSTG*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumSTATSTG*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumSTATSTG*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumSTATSTG, lpVtbl : IEnumSTATSTGVtable* do
+  struct IEnumSTATSTG
     GUID = LibC::GUID.new(0xd_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IEnumSTATSTGVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumSTATSTG*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -576,31 +580,35 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IStorageVtable,
-    query_interface : Proc(IStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStorage*, UInt32),
-    release : Proc(IStorage*, UInt32),
-    create_stream : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::STGM, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_stream : Proc(IStorage*, Win32cr::Foundation::PWSTR, Void*, Win32cr::System::Com::STGM, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_storage : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::STGM, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_storage : Proc(IStorage*, Win32cr::Foundation::PWSTR, Void*, Win32cr::System::Com::STGM, UInt16**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IStorage*, UInt32, LibC::GUID*, UInt16**, Void*, Win32cr::Foundation::HRESULT),
-    move_element_to : Proc(IStorage*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::STGMOVE, Win32cr::Foundation::HRESULT),
-    commit : Proc(IStorage*, UInt32, Win32cr::Foundation::HRESULT),
-    revert : Proc(IStorage*, Win32cr::Foundation::HRESULT),
-    enum_elements : Proc(IStorage*, UInt32, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    destroy_element : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    rename_element : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_element_times : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    set_class : Proc(IStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_state_bits : Proc(IStorage*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(IStorage*, Win32cr::System::Com::STATSTG*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IStorageVtable
+    getter query_interface : Proc(IStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStorage*, UInt32)
+    getter release : Proc(IStorage*, UInt32)
+    getter create_stream : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::STGM, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_stream : Proc(IStorage*, Win32cr::Foundation::PWSTR, Void*, Win32cr::System::Com::STGM, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_storage : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::STGM, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_storage : Proc(IStorage*, Win32cr::Foundation::PWSTR, Void*, Win32cr::System::Com::STGM, UInt16**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IStorage*, UInt32, LibC::GUID*, UInt16**, Void*, Win32cr::Foundation::HRESULT)
+    getter move_element_to : Proc(IStorage*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::STGMOVE, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IStorage*, UInt32, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(IStorage*, Win32cr::Foundation::HRESULT)
+    getter enum_elements : Proc(IStorage*, UInt32, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter destroy_element : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter rename_element : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_element_times : Proc(IStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter set_class : Proc(IStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_state_bits : Proc(IStorage*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(IStorage*, Win32cr::System::Com::STATSTG*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_stream, @open_stream, @create_storage, @open_storage, @copy_to, @move_element_to, @commit, @revert, @enum_elements, @destroy_element, @rename_element, @set_element_times, @set_class, @set_state_bits, @stat)
+    end
+  end
 
   @[Extern]
-  record IStorage, lpVtbl : IStorageVtable* do
+  struct IStorage
     GUID = LibC::GUID.new(0xb_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -659,23 +667,27 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IPersistStorageVtable,
-    query_interface : Proc(IPersistStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPersistStorage*, UInt32),
-    release : Proc(IPersistStorage*, UInt32),
-    get_class_id : Proc(IPersistStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_dirty : Proc(IPersistStorage*, Win32cr::Foundation::HRESULT),
-    init_new : Proc(IPersistStorage*, Void*, Win32cr::Foundation::HRESULT),
-    load : Proc(IPersistStorage*, Void*, Win32cr::Foundation::HRESULT),
-    save : Proc(IPersistStorage*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    save_completed : Proc(IPersistStorage*, Void*, Win32cr::Foundation::HRESULT),
-    hands_off_storage : Proc(IPersistStorage*, Win32cr::Foundation::HRESULT)
-
+  struct IPersistStorageVtable
+    getter query_interface : Proc(IPersistStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPersistStorage*, UInt32)
+    getter release : Proc(IPersistStorage*, UInt32)
+    getter get_class_id : Proc(IPersistStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_dirty : Proc(IPersistStorage*, Win32cr::Foundation::HRESULT)
+    getter init_new : Proc(IPersistStorage*, Void*, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IPersistStorage*, Void*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IPersistStorage*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter save_completed : Proc(IPersistStorage*, Void*, Win32cr::Foundation::HRESULT)
+    getter hands_off_storage : Proc(IPersistStorage*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @is_dirty, @init_new, @load, @save, @save_completed, @hands_off_storage)
+    end
+  end
 
   @[Extern]
-  record IPersistStorage, lpVtbl : IPersistStorageVtable* do
+  struct IPersistStorage
     GUID = LibC::GUID.new(0x10a_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IPersistStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPersistStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -710,23 +722,27 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record ILockBytesVtable,
-    query_interface : Proc(ILockBytes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILockBytes*, UInt32),
-    release : Proc(ILockBytes*, UInt32),
-    read_at : Proc(ILockBytes*, UInt64, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write_at : Proc(ILockBytes*, UInt64, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    flush : Proc(ILockBytes*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(ILockBytes*, UInt64, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(ILockBytes*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(ILockBytes*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(ILockBytes*, Win32cr::System::Com::STATSTG*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ILockBytesVtable
+    getter query_interface : Proc(ILockBytes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILockBytes*, UInt32)
+    getter release : Proc(ILockBytes*, UInt32)
+    getter read_at : Proc(ILockBytes*, UInt64, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write_at : Proc(ILockBytes*, UInt64, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(ILockBytes*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(ILockBytes*, UInt64, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(ILockBytes*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(ILockBytes*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(ILockBytes*, Win32cr::System::Com::STATSTG*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read_at, @write_at, @flush, @set_size, @lock_region, @unlock_region, @stat)
+    end
+  end
 
   @[Extern]
-  record ILockBytes, lpVtbl : ILockBytesVtable* do
+  struct ILockBytes
     GUID = LibC::GUID.new(0xa_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : ILockBytesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILockBytes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -761,17 +777,21 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IRootStorageVtable,
-    query_interface : Proc(IRootStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRootStorage*, UInt32),
-    release : Proc(IRootStorage*, UInt32),
-    switch_to_file : Proc(IRootStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IRootStorageVtable
+    getter query_interface : Proc(IRootStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRootStorage*, UInt32)
+    getter release : Proc(IRootStorage*, UInt32)
+    getter switch_to_file : Proc(IRootStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @switch_to_file)
+    end
+  end
 
   @[Extern]
-  record IRootStorage, lpVtbl : IRootStorageVtable* do
+  struct IRootStorage
     GUID = LibC::GUID.new(0x12_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IRootStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRootStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -788,20 +808,24 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IFillLockBytesVtable,
-    query_interface : Proc(IFillLockBytes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFillLockBytes*, UInt32),
-    release : Proc(IFillLockBytes*, UInt32),
-    fill_append : Proc(IFillLockBytes*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    fill_at : Proc(IFillLockBytes*, UInt64, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_fill_size : Proc(IFillLockBytes*, UInt64, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IFillLockBytes*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFillLockBytesVtable
+    getter query_interface : Proc(IFillLockBytes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFillLockBytes*, UInt32)
+    getter release : Proc(IFillLockBytes*, UInt32)
+    getter fill_append : Proc(IFillLockBytes*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter fill_at : Proc(IFillLockBytes*, UInt64, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_fill_size : Proc(IFillLockBytes*, UInt64, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IFillLockBytes*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @fill_append, @fill_at, @set_fill_size, @terminate)
+    end
+  end
 
   @[Extern]
-  record IFillLockBytes, lpVtbl : IFillLockBytesVtable* do
+  struct IFillLockBytes
     GUID = LibC::GUID.new(0x99caf010_u32, 0x415e_u16, 0x11cf_u16, StaticArray[0x88_u8, 0x14_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xb5_u8, 0x69_u8, 0xf5_u8])
+    getter lpVtbl : IFillLockBytesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFillLockBytes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -827,21 +851,25 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record ILayoutStorageVtable,
-    query_interface : Proc(ILayoutStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILayoutStorage*, UInt32),
-    release : Proc(ILayoutStorage*, UInt32),
-    layout_script : Proc(ILayoutStorage*, Win32cr::System::Com::StorageLayout*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    begin_monitor : Proc(ILayoutStorage*, Win32cr::Foundation::HRESULT),
-    end_monitor : Proc(ILayoutStorage*, Win32cr::Foundation::HRESULT),
-    re_layout_docfile : Proc(ILayoutStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    re_layout_docfile_on_i_lock_bytes : Proc(ILayoutStorage*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ILayoutStorageVtable
+    getter query_interface : Proc(ILayoutStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILayoutStorage*, UInt32)
+    getter release : Proc(ILayoutStorage*, UInt32)
+    getter layout_script : Proc(ILayoutStorage*, Win32cr::System::Com::StorageLayout*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter begin_monitor : Proc(ILayoutStorage*, Win32cr::Foundation::HRESULT)
+    getter end_monitor : Proc(ILayoutStorage*, Win32cr::Foundation::HRESULT)
+    getter re_layout_docfile : Proc(ILayoutStorage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter re_layout_docfile_on_i_lock_bytes : Proc(ILayoutStorage*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @layout_script, @begin_monitor, @end_monitor, @re_layout_docfile, @re_layout_docfile_on_i_lock_bytes)
+    end
+  end
 
   @[Extern]
-  record ILayoutStorage, lpVtbl : ILayoutStorageVtable* do
+  struct ILayoutStorage
     GUID = LibC::GUID.new(0xe6d4d90_u32, 0x6738_u16, 0x11cf_u16, StaticArray[0x96_u8, 0x8_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x68_u8, 0xd_u8, 0xb4_u8])
+    getter lpVtbl : ILayoutStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILayoutStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -870,19 +898,23 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IDirectWriterLockVtable,
-    query_interface : Proc(IDirectWriterLock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectWriterLock*, UInt32),
-    release : Proc(IDirectWriterLock*, UInt32),
-    wait_for_write_access : Proc(IDirectWriterLock*, UInt32, Win32cr::Foundation::HRESULT),
-    release_write_access : Proc(IDirectWriterLock*, Win32cr::Foundation::HRESULT),
-    have_write_access : Proc(IDirectWriterLock*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectWriterLockVtable
+    getter query_interface : Proc(IDirectWriterLock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectWriterLock*, UInt32)
+    getter release : Proc(IDirectWriterLock*, UInt32)
+    getter wait_for_write_access : Proc(IDirectWriterLock*, UInt32, Win32cr::Foundation::HRESULT)
+    getter release_write_access : Proc(IDirectWriterLock*, Win32cr::Foundation::HRESULT)
+    getter have_write_access : Proc(IDirectWriterLock*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @wait_for_write_access, @release_write_access, @have_write_access)
+    end
+  end
 
   @[Extern]
-  record IDirectWriterLock, lpVtbl : IDirectWriterLockVtable* do
+  struct IDirectWriterLock
     GUID = LibC::GUID.new(0xe6d4d92_u32, 0x6738_u16, 0x11cf_u16, StaticArray[0x96_u8, 0x8_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x68_u8, 0xd_u8, 0xb4_u8])
+    getter lpVtbl : IDirectWriterLockVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectWriterLock*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -905,28 +937,32 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IPropertyStorageVtable,
-    query_interface : Proc(IPropertyStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyStorage*, UInt32),
-    release : Proc(IPropertyStorage*, UInt32),
-    read_multiple : Proc(IPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    write_multiple : Proc(IPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_multiple : Proc(IPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::Foundation::HRESULT),
-    read_property_names : Proc(IPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    write_property_names : Proc(IPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    delete_property_names : Proc(IPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IPropertyStorage*, UInt32, Win32cr::Foundation::HRESULT),
-    revert : Proc(IPropertyStorage*, Win32cr::Foundation::HRESULT),
-    enum__ : Proc(IPropertyStorage*, Void**, Win32cr::Foundation::HRESULT),
-    set_times : Proc(IPropertyStorage*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    set_class : Proc(IPropertyStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    stat : Proc(IPropertyStorage*, Win32cr::System::Com::StructuredStorage::STATPROPSETSTG*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyStorageVtable
+    getter query_interface : Proc(IPropertyStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyStorage*, UInt32)
+    getter release : Proc(IPropertyStorage*, UInt32)
+    getter read_multiple : Proc(IPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter write_multiple : Proc(IPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_multiple : Proc(IPropertyStorage*, UInt32, Win32cr::System::Com::StructuredStorage::PROPSPEC*, Win32cr::Foundation::HRESULT)
+    getter read_property_names : Proc(IPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter write_property_names : Proc(IPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter delete_property_names : Proc(IPropertyStorage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IPropertyStorage*, UInt32, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(IPropertyStorage*, Win32cr::Foundation::HRESULT)
+    getter enum__ : Proc(IPropertyStorage*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_times : Proc(IPropertyStorage*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter set_class : Proc(IPropertyStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(IPropertyStorage*, Win32cr::System::Com::StructuredStorage::STATPROPSETSTG*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read_multiple, @write_multiple, @delete_multiple, @read_property_names, @write_property_names, @delete_property_names, @commit, @revert, @enum__, @set_times, @set_class, @stat)
+    end
+  end
 
   @[Extern]
-  record IPropertyStorage, lpVtbl : IPropertyStorageVtable* do
+  struct IPropertyStorage
     GUID = LibC::GUID.new(0x138_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IPropertyStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -976,20 +1012,24 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IPropertySetStorageVtable,
-    query_interface : Proc(IPropertySetStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertySetStorage*, UInt32),
-    release : Proc(IPropertySetStorage*, UInt32),
-    create : Proc(IPropertySetStorage*, LibC::GUID*, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open : Proc(IPropertySetStorage*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IPropertySetStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    enum__ : Proc(IPropertySetStorage*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPropertySetStorageVtable
+    getter query_interface : Proc(IPropertySetStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertySetStorage*, UInt32)
+    getter release : Proc(IPropertySetStorage*, UInt32)
+    getter create : Proc(IPropertySetStorage*, LibC::GUID*, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IPropertySetStorage*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IPropertySetStorage*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter enum__ : Proc(IPropertySetStorage*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @open, @delete, @enum__)
+    end
+  end
 
   @[Extern]
-  record IPropertySetStorage, lpVtbl : IPropertySetStorageVtable* do
+  struct IPropertySetStorage
     GUID = LibC::GUID.new(0x13a_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IPropertySetStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertySetStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1015,20 +1055,24 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IEnumSTATPROPSTGVtable,
-    query_interface : Proc(IEnumSTATPROPSTG*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumSTATPROPSTG*, UInt32),
-    release : Proc(IEnumSTATPROPSTG*, UInt32),
-    next__ : Proc(IEnumSTATPROPSTG*, UInt32, Win32cr::System::Com::StructuredStorage::STATPROPSTG*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumSTATPROPSTG*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumSTATPROPSTG*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumSTATPROPSTG*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumSTATPROPSTGVtable
+    getter query_interface : Proc(IEnumSTATPROPSTG*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumSTATPROPSTG*, UInt32)
+    getter release : Proc(IEnumSTATPROPSTG*, UInt32)
+    getter next__ : Proc(IEnumSTATPROPSTG*, UInt32, Win32cr::System::Com::StructuredStorage::STATPROPSTG*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumSTATPROPSTG*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumSTATPROPSTG*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumSTATPROPSTG*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumSTATPROPSTG, lpVtbl : IEnumSTATPROPSTGVtable* do
+  struct IEnumSTATPROPSTG
     GUID = LibC::GUID.new(0x139_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IEnumSTATPROPSTGVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumSTATPROPSTG*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1054,20 +1098,24 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IEnumSTATPROPSETSTGVtable,
-    query_interface : Proc(IEnumSTATPROPSETSTG*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumSTATPROPSETSTG*, UInt32),
-    release : Proc(IEnumSTATPROPSETSTG*, UInt32),
-    next__ : Proc(IEnumSTATPROPSETSTG*, UInt32, Win32cr::System::Com::StructuredStorage::STATPROPSETSTG*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumSTATPROPSETSTG*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumSTATPROPSETSTG*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumSTATPROPSETSTG*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumSTATPROPSETSTGVtable
+    getter query_interface : Proc(IEnumSTATPROPSETSTG*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumSTATPROPSETSTG*, UInt32)
+    getter release : Proc(IEnumSTATPROPSETSTG*, UInt32)
+    getter next__ : Proc(IEnumSTATPROPSETSTG*, UInt32, Win32cr::System::Com::StructuredStorage::STATPROPSETSTG*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumSTATPROPSETSTG*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumSTATPROPSETSTG*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumSTATPROPSETSTG*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumSTATPROPSETSTG, lpVtbl : IEnumSTATPROPSETSTGVtable* do
+  struct IEnumSTATPROPSETSTG
     GUID = LibC::GUID.new(0x13b_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IEnumSTATPROPSETSTGVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumSTATPROPSETSTG*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1093,15 +1141,19 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IMemoryAllocatorVtable,
-    allocate : Proc(IMemoryAllocator*, UInt32, Void*),
-    free : Proc(IMemoryAllocator*, Void*, Void)
-
+  struct IMemoryAllocatorVtable
+    getter allocate : Proc(IMemoryAllocator*, UInt32, Void*)
+    getter free : Proc(IMemoryAllocator*, Void*, Void)
+    def initialize(@allocate, @free)
+    end
+  end
 
   @[Extern]
-  record IMemoryAllocator, lpVtbl : IMemoryAllocatorVtable* do
+  struct IMemoryAllocator
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMemoryAllocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def allocate(this : IMemoryAllocator*, cbSize : UInt32) : Void*
       @lpVtbl.try &.value.allocate.call(this, cbSize)
     end
@@ -1112,18 +1164,22 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IPropertyBagVtable,
-    query_interface : Proc(IPropertyBag*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyBag*, UInt32),
-    release : Proc(IPropertyBag*, UInt32),
-    read : Proc(IPropertyBag*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(IPropertyBag*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyBagVtable
+    getter query_interface : Proc(IPropertyBag*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyBag*, UInt32)
+    getter release : Proc(IPropertyBag*, UInt32)
+    getter read : Proc(IPropertyBag*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IPropertyBag*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write)
+    end
+  end
 
   @[Extern]
-  record IPropertyBag, lpVtbl : IPropertyBagVtable* do
+  struct IPropertyBag
     GUID = LibC::GUID.new(0x55272a00_u32, 0x42cb_u16, 0x11ce_u16, StaticArray[0x81_u8, 0x35_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0xb8_u8, 0x51_u8])
+    getter lpVtbl : IPropertyBagVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyBag*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1143,21 +1199,25 @@ module Win32cr::System::Com::StructuredStorage
   end
 
   @[Extern]
-
-  record IPropertyBag2Vtable,
-    query_interface : Proc(IPropertyBag2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyBag2*, UInt32),
-    release : Proc(IPropertyBag2*, UInt32),
-    read : Proc(IPropertyBag2*, UInt32, Win32cr::System::Com::StructuredStorage::PROPBAG2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    write : Proc(IPropertyBag2*, UInt32, Win32cr::System::Com::StructuredStorage::PROPBAG2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    count_properties : Proc(IPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_info : Proc(IPropertyBag2*, UInt32, UInt32, Win32cr::System::Com::StructuredStorage::PROPBAG2*, UInt32*, Win32cr::Foundation::HRESULT),
-    load_object : Proc(IPropertyBag2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyBag2Vtable
+    getter query_interface : Proc(IPropertyBag2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyBag2*, UInt32)
+    getter release : Proc(IPropertyBag2*, UInt32)
+    getter read : Proc(IPropertyBag2*, UInt32, Win32cr::System::Com::StructuredStorage::PROPBAG2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IPropertyBag2*, UInt32, Win32cr::System::Com::StructuredStorage::PROPBAG2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter count_properties : Proc(IPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_info : Proc(IPropertyBag2*, UInt32, UInt32, Win32cr::System::Com::StructuredStorage::PROPBAG2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter load_object : Proc(IPropertyBag2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @count_properties, @get_property_info, @load_object)
+    end
+  end
 
   @[Extern]
-  record IPropertyBag2, lpVtbl : IPropertyBag2Vtable* do
+  struct IPropertyBag2
     GUID = LibC::GUID.new(0x22f55882_u32, 0x280b_u16, 0x11d0_u16, StaticArray[0xa8_u8, 0xa9_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xc_u8, 0x20_u8, 0x4_u8])
+    getter lpVtbl : IPropertyBag2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyBag2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

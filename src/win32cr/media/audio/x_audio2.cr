@@ -587,26 +587,30 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAPOVtable,
-    query_interface : Proc(IXAPO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXAPO*, UInt32),
-    release : Proc(IXAPO*, UInt32),
-    get_registration_properties : Proc(IXAPO*, Win32cr::Media::Audio::XAudio2::XAPO_REGISTRATION_PROPERTIES**, Win32cr::Foundation::HRESULT),
-    is_input_format_supported : Proc(IXAPO*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    is_output_format_supported : Proc(IXAPO*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IXAPO*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IXAPO*, Void),
-    lock_for_process : Proc(IXAPO*, UInt32, Win32cr::Media::Audio::XAudio2::XAPO_LOCKFORPROCESS_PARAMETERS*, UInt32, Win32cr::Media::Audio::XAudio2::XAPO_LOCKFORPROCESS_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    unlock_for_process : Proc(IXAPO*, Void),
-    process : Proc(IXAPO*, UInt32, Win32cr::Media::Audio::XAudio2::XAPO_PROCESS_BUFFER_PARAMETERS*, UInt32, Win32cr::Media::Audio::XAudio2::XAPO_PROCESS_BUFFER_PARAMETERS*, Win32cr::Foundation::BOOL, Void),
-    calc_input_frames : Proc(IXAPO*, UInt32, UInt32),
-    calc_output_frames : Proc(IXAPO*, UInt32, UInt32)
-
+  struct IXAPOVtable
+    getter query_interface : Proc(IXAPO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXAPO*, UInt32)
+    getter release : Proc(IXAPO*, UInt32)
+    getter get_registration_properties : Proc(IXAPO*, Win32cr::Media::Audio::XAudio2::XAPO_REGISTRATION_PROPERTIES**, Win32cr::Foundation::HRESULT)
+    getter is_input_format_supported : Proc(IXAPO*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter is_output_format_supported : Proc(IXAPO*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IXAPO*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IXAPO*, Void)
+    getter lock_for_process : Proc(IXAPO*, UInt32, Win32cr::Media::Audio::XAudio2::XAPO_LOCKFORPROCESS_PARAMETERS*, UInt32, Win32cr::Media::Audio::XAudio2::XAPO_LOCKFORPROCESS_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter unlock_for_process : Proc(IXAPO*, Void)
+    getter process : Proc(IXAPO*, UInt32, Win32cr::Media::Audio::XAudio2::XAPO_PROCESS_BUFFER_PARAMETERS*, UInt32, Win32cr::Media::Audio::XAudio2::XAPO_PROCESS_BUFFER_PARAMETERS*, Win32cr::Foundation::BOOL, Void)
+    getter calc_input_frames : Proc(IXAPO*, UInt32, UInt32)
+    getter calc_output_frames : Proc(IXAPO*, UInt32, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_registration_properties, @is_input_format_supported, @is_output_format_supported, @initialize__, @reset, @lock_for_process, @unlock_for_process, @process, @calc_input_frames, @calc_output_frames)
+    end
+  end
 
   @[Extern]
-  record IXAPO, lpVtbl : IXAPOVtable* do
+  struct IXAPO
     GUID = LibC::GUID.new(0xa410b984_u32, 0x9839_u16, 0x4819_u16, StaticArray[0xa0_u8, 0xbe_u8, 0x28_u8, 0x56_u8, 0xae_u8, 0x6b_u8, 0x3a_u8, 0xdb_u8])
+    getter lpVtbl : IXAPOVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXAPO*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -650,18 +654,22 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAPOParametersVtable,
-    query_interface : Proc(IXAPOParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXAPOParameters*, UInt32),
-    release : Proc(IXAPOParameters*, UInt32),
-    set_parameters : Proc(IXAPOParameters*, Void*, UInt32, Void),
-    get_parameters : Proc(IXAPOParameters*, Void*, UInt32, Void)
-
+  struct IXAPOParametersVtable
+    getter query_interface : Proc(IXAPOParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXAPOParameters*, UInt32)
+    getter release : Proc(IXAPOParameters*, UInt32)
+    getter set_parameters : Proc(IXAPOParameters*, Void*, UInt32, Void)
+    getter get_parameters : Proc(IXAPOParameters*, Void*, UInt32, Void)
+    def initialize(@query_interface, @add_ref, @release, @set_parameters, @get_parameters)
+    end
+  end
 
   @[Extern]
-  record IXAPOParameters, lpVtbl : IXAPOParametersVtable* do
+  struct IXAPOParameters
     GUID = LibC::GUID.new(0x26d95c66_u32, 0x80f2_u16, 0x499a_u16, StaticArray[0xad_u8, 0x54_u8, 0x5a_u8, 0xe7_u8, 0xf0_u8, 0x1c_u8, 0x6d_u8, 0x98_u8])
+    getter lpVtbl : IXAPOParametersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXAPOParameters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -681,26 +689,30 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAudio2Vtable,
-    query_interface : Proc(IXAudio2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXAudio2*, UInt32),
-    release : Proc(IXAudio2*, UInt32),
-    register_for_callbacks : Proc(IXAudio2*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_for_callbacks : Proc(IXAudio2*, Void*, Void),
-    create_source_voice : Proc(IXAudio2*, Void**, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, Float32, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT),
-    create_submix_voice : Proc(IXAudio2*, Void**, UInt32, UInt32, UInt32, UInt32, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT),
-    create_mastering_voice : Proc(IXAudio2*, Void**, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::HRESULT),
-    start_engine : Proc(IXAudio2*, Win32cr::Foundation::HRESULT),
-    stop_engine : Proc(IXAudio2*, Void),
-    commit_changes : Proc(IXAudio2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_performance_data : Proc(IXAudio2*, Win32cr::Media::Audio::XAudio2::XAUDIO2_PERFORMANCE_DATA*, Void),
-    set_debug_configuration : Proc(IXAudio2*, Win32cr::Media::Audio::XAudio2::XAUDIO2_DEBUG_CONFIGURATION*, Void*, Void)
-
+  struct IXAudio2Vtable
+    getter query_interface : Proc(IXAudio2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXAudio2*, UInt32)
+    getter release : Proc(IXAudio2*, UInt32)
+    getter register_for_callbacks : Proc(IXAudio2*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_for_callbacks : Proc(IXAudio2*, Void*, Void)
+    getter create_source_voice : Proc(IXAudio2*, Void**, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, Float32, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT)
+    getter create_submix_voice : Proc(IXAudio2*, Void**, UInt32, UInt32, UInt32, UInt32, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT)
+    getter create_mastering_voice : Proc(IXAudio2*, Void**, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, Win32cr::Foundation::HRESULT)
+    getter start_engine : Proc(IXAudio2*, Win32cr::Foundation::HRESULT)
+    getter stop_engine : Proc(IXAudio2*, Void)
+    getter commit_changes : Proc(IXAudio2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_performance_data : Proc(IXAudio2*, Win32cr::Media::Audio::XAudio2::XAUDIO2_PERFORMANCE_DATA*, Void)
+    getter set_debug_configuration : Proc(IXAudio2*, Win32cr::Media::Audio::XAudio2::XAUDIO2_DEBUG_CONFIGURATION*, Void*, Void)
+    def initialize(@query_interface, @add_ref, @release, @register_for_callbacks, @unregister_for_callbacks, @create_source_voice, @create_submix_voice, @create_mastering_voice, @start_engine, @stop_engine, @commit_changes, @get_performance_data, @set_debug_configuration)
+    end
+  end
 
   @[Extern]
-  record IXAudio2, lpVtbl : IXAudio2Vtable* do
+  struct IXAudio2
     GUID = LibC::GUID.new(0x2b02e3cf_u32, 0x2e0b_u16, 0x4ec3_u16, StaticArray[0xbe_u8, 0x45_u8, 0x1b_u8, 0x2a_u8, 0x3f_u8, 0xe7_u8, 0x21_u8, 0xd_u8])
+    getter lpVtbl : IXAudio2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXAudio2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -744,18 +756,22 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAudio2ExtensionVtable,
-    query_interface : Proc(IXAudio2Extension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXAudio2Extension*, UInt32),
-    release : Proc(IXAudio2Extension*, UInt32),
-    get_processing_quantum : Proc(IXAudio2Extension*, UInt32*, UInt32*, Void),
-    get_processor : Proc(IXAudio2Extension*, UInt32*, Void)
-
+  struct IXAudio2ExtensionVtable
+    getter query_interface : Proc(IXAudio2Extension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXAudio2Extension*, UInt32)
+    getter release : Proc(IXAudio2Extension*, UInt32)
+    getter get_processing_quantum : Proc(IXAudio2Extension*, UInt32*, UInt32*, Void)
+    getter get_processor : Proc(IXAudio2Extension*, UInt32*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_processing_quantum, @get_processor)
+    end
+  end
 
   @[Extern]
-  record IXAudio2Extension, lpVtbl : IXAudio2ExtensionVtable* do
+  struct IXAudio2Extension
     GUID = LibC::GUID.new(0x84ac29bb_u32, 0xd619_u16, 0x44d2_u16, StaticArray[0xb1_u8, 0x97_u8, 0xe4_u8, 0xac_u8, 0xf7_u8, 0xdf_u8, 0x3e_u8, 0xd6_u8])
+    getter lpVtbl : IXAudio2ExtensionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXAudio2Extension*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -775,32 +791,36 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAudio2VoiceVtable,
-    get_voice_details : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*, Void),
-    set_output_voices : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Foundation::HRESULT),
-    set_effect_chain : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT),
-    enable_effect : Proc(IXAudio2Voice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    disable_effect : Proc(IXAudio2Voice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_state : Proc(IXAudio2Voice*, UInt32, Win32cr::Foundation::BOOL*, Void),
-    set_effect_parameters : Proc(IXAudio2Voice*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_parameters : Proc(IXAudio2Voice*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_filter_parameters : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT),
-    get_filter_parameters : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void),
-    set_output_filter_parameters : Proc(IXAudio2Voice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_filter_parameters : Proc(IXAudio2Voice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void),
-    set_volume : Proc(IXAudio2Voice*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(IXAudio2Voice*, Float32*, Void),
-    set_channel_volumes : Proc(IXAudio2Voice*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_channel_volumes : Proc(IXAudio2Voice*, UInt32, Float32*, Void),
-    set_output_matrix : Proc(IXAudio2Voice*, Void*, UInt32, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_matrix : Proc(IXAudio2Voice*, Void*, UInt32, UInt32, Float32*, Void),
-    destroy_voice : Proc(IXAudio2Voice*, Void)
-
+  struct IXAudio2VoiceVtable
+    getter get_voice_details : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*, Void)
+    getter set_output_voices : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Foundation::HRESULT)
+    getter set_effect_chain : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT)
+    getter enable_effect : Proc(IXAudio2Voice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_effect : Proc(IXAudio2Voice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_state : Proc(IXAudio2Voice*, UInt32, Win32cr::Foundation::BOOL*, Void)
+    getter set_effect_parameters : Proc(IXAudio2Voice*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_parameters : Proc(IXAudio2Voice*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_filter_parameters : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_filter_parameters : Proc(IXAudio2Voice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void)
+    getter set_output_filter_parameters : Proc(IXAudio2Voice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_filter_parameters : Proc(IXAudio2Voice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void)
+    getter set_volume : Proc(IXAudio2Voice*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(IXAudio2Voice*, Float32*, Void)
+    getter set_channel_volumes : Proc(IXAudio2Voice*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_channel_volumes : Proc(IXAudio2Voice*, UInt32, Float32*, Void)
+    getter set_output_matrix : Proc(IXAudio2Voice*, Void*, UInt32, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_matrix : Proc(IXAudio2Voice*, Void*, UInt32, UInt32, Float32*, Void)
+    getter destroy_voice : Proc(IXAudio2Voice*, Void)
+    def initialize(@get_voice_details, @set_output_voices, @set_effect_chain, @enable_effect, @disable_effect, @get_effect_state, @set_effect_parameters, @get_effect_parameters, @set_filter_parameters, @get_filter_parameters, @set_output_filter_parameters, @get_output_filter_parameters, @set_volume, @get_volume, @set_channel_volumes, @get_channel_volumes, @set_output_matrix, @get_output_matrix, @destroy_voice)
+    end
+  end
 
   @[Extern]
-  record IXAudio2Voice, lpVtbl : IXAudio2VoiceVtable* do
+  struct IXAudio2Voice
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IXAudio2VoiceVtable*
+    def initialize(@lpVtbl)
+    end
     def get_voice_details(this : IXAudio2Voice*, pVoiceDetails : Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*) : Void
       @lpVtbl.try &.value.get_voice_details.call(this, pVoiceDetails)
     end
@@ -862,42 +882,46 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAudio2SourceVoiceVtable,
-    get_voice_details : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*, Void),
-    set_output_voices : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Foundation::HRESULT),
-    set_effect_chain : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT),
-    enable_effect : Proc(IXAudio2SourceVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    disable_effect : Proc(IXAudio2SourceVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_state : Proc(IXAudio2SourceVoice*, UInt32, Win32cr::Foundation::BOOL*, Void),
-    set_effect_parameters : Proc(IXAudio2SourceVoice*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_parameters : Proc(IXAudio2SourceVoice*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_filter_parameters : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT),
-    get_filter_parameters : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void),
-    set_output_filter_parameters : Proc(IXAudio2SourceVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_filter_parameters : Proc(IXAudio2SourceVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void),
-    set_volume : Proc(IXAudio2SourceVoice*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(IXAudio2SourceVoice*, Float32*, Void),
-    set_channel_volumes : Proc(IXAudio2SourceVoice*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_channel_volumes : Proc(IXAudio2SourceVoice*, UInt32, Float32*, Void),
-    set_output_matrix : Proc(IXAudio2SourceVoice*, Void*, UInt32, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_matrix : Proc(IXAudio2SourceVoice*, Void*, UInt32, UInt32, Float32*, Void),
-    destroy_voice : Proc(IXAudio2SourceVoice*, Void),
-    start : Proc(IXAudio2SourceVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stop : Proc(IXAudio2SourceVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    submit_source_buffer : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_BUFFER*, Win32cr::Media::Audio::XAudio2::XAUDIO2_BUFFER_WMA*, Win32cr::Foundation::HRESULT),
-    flush_source_buffers : Proc(IXAudio2SourceVoice*, Win32cr::Foundation::HRESULT),
-    discontinuity : Proc(IXAudio2SourceVoice*, Win32cr::Foundation::HRESULT),
-    exit_loop : Proc(IXAudio2SourceVoice*, UInt32, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_STATE*, UInt32, Void),
-    set_frequency_ratio : Proc(IXAudio2SourceVoice*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    get_frequency_ratio : Proc(IXAudio2SourceVoice*, Float32*, Void),
-    set_source_sample_rate : Proc(IXAudio2SourceVoice*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IXAudio2SourceVoiceVtable
+    getter get_voice_details : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*, Void)
+    getter set_output_voices : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Foundation::HRESULT)
+    getter set_effect_chain : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT)
+    getter enable_effect : Proc(IXAudio2SourceVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_effect : Proc(IXAudio2SourceVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_state : Proc(IXAudio2SourceVoice*, UInt32, Win32cr::Foundation::BOOL*, Void)
+    getter set_effect_parameters : Proc(IXAudio2SourceVoice*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_parameters : Proc(IXAudio2SourceVoice*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_filter_parameters : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_filter_parameters : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void)
+    getter set_output_filter_parameters : Proc(IXAudio2SourceVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_filter_parameters : Proc(IXAudio2SourceVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void)
+    getter set_volume : Proc(IXAudio2SourceVoice*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(IXAudio2SourceVoice*, Float32*, Void)
+    getter set_channel_volumes : Proc(IXAudio2SourceVoice*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_channel_volumes : Proc(IXAudio2SourceVoice*, UInt32, Float32*, Void)
+    getter set_output_matrix : Proc(IXAudio2SourceVoice*, Void*, UInt32, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_matrix : Proc(IXAudio2SourceVoice*, Void*, UInt32, UInt32, Float32*, Void)
+    getter destroy_voice : Proc(IXAudio2SourceVoice*, Void)
+    getter start : Proc(IXAudio2SourceVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IXAudio2SourceVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter submit_source_buffer : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_BUFFER*, Win32cr::Media::Audio::XAudio2::XAUDIO2_BUFFER_WMA*, Win32cr::Foundation::HRESULT)
+    getter flush_source_buffers : Proc(IXAudio2SourceVoice*, Win32cr::Foundation::HRESULT)
+    getter discontinuity : Proc(IXAudio2SourceVoice*, Win32cr::Foundation::HRESULT)
+    getter exit_loop : Proc(IXAudio2SourceVoice*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IXAudio2SourceVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_STATE*, UInt32, Void)
+    getter set_frequency_ratio : Proc(IXAudio2SourceVoice*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_frequency_ratio : Proc(IXAudio2SourceVoice*, Float32*, Void)
+    getter set_source_sample_rate : Proc(IXAudio2SourceVoice*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@get_voice_details, @set_output_voices, @set_effect_chain, @enable_effect, @disable_effect, @get_effect_state, @set_effect_parameters, @get_effect_parameters, @set_filter_parameters, @get_filter_parameters, @set_output_filter_parameters, @get_output_filter_parameters, @set_volume, @get_volume, @set_channel_volumes, @get_channel_volumes, @set_output_matrix, @get_output_matrix, @destroy_voice, @start, @stop, @submit_source_buffer, @flush_source_buffers, @discontinuity, @exit_loop, @get_state, @set_frequency_ratio, @get_frequency_ratio, @set_source_sample_rate)
+    end
+  end
 
   @[Extern]
-  record IXAudio2SourceVoice, lpVtbl : IXAudio2SourceVoiceVtable* do
+  struct IXAudio2SourceVoice
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IXAudio2SourceVoiceVtable*
+    def initialize(@lpVtbl)
+    end
     def get_voice_details(this : IXAudio2SourceVoice*, pVoiceDetails : Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*) : Void
       @lpVtbl.try &.value.get_voice_details.call(this, pVoiceDetails)
     end
@@ -989,32 +1013,36 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAudio2SubmixVoiceVtable,
-    get_voice_details : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*, Void),
-    set_output_voices : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Foundation::HRESULT),
-    set_effect_chain : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT),
-    enable_effect : Proc(IXAudio2SubmixVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    disable_effect : Proc(IXAudio2SubmixVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_state : Proc(IXAudio2SubmixVoice*, UInt32, Win32cr::Foundation::BOOL*, Void),
-    set_effect_parameters : Proc(IXAudio2SubmixVoice*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_parameters : Proc(IXAudio2SubmixVoice*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_filter_parameters : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT),
-    get_filter_parameters : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void),
-    set_output_filter_parameters : Proc(IXAudio2SubmixVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_filter_parameters : Proc(IXAudio2SubmixVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void),
-    set_volume : Proc(IXAudio2SubmixVoice*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(IXAudio2SubmixVoice*, Float32*, Void),
-    set_channel_volumes : Proc(IXAudio2SubmixVoice*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_channel_volumes : Proc(IXAudio2SubmixVoice*, UInt32, Float32*, Void),
-    set_output_matrix : Proc(IXAudio2SubmixVoice*, Void*, UInt32, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_matrix : Proc(IXAudio2SubmixVoice*, Void*, UInt32, UInt32, Float32*, Void),
-    destroy_voice : Proc(IXAudio2SubmixVoice*, Void)
-
+  struct IXAudio2SubmixVoiceVtable
+    getter get_voice_details : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*, Void)
+    getter set_output_voices : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Foundation::HRESULT)
+    getter set_effect_chain : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT)
+    getter enable_effect : Proc(IXAudio2SubmixVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_effect : Proc(IXAudio2SubmixVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_state : Proc(IXAudio2SubmixVoice*, UInt32, Win32cr::Foundation::BOOL*, Void)
+    getter set_effect_parameters : Proc(IXAudio2SubmixVoice*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_parameters : Proc(IXAudio2SubmixVoice*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_filter_parameters : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_filter_parameters : Proc(IXAudio2SubmixVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void)
+    getter set_output_filter_parameters : Proc(IXAudio2SubmixVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_filter_parameters : Proc(IXAudio2SubmixVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void)
+    getter set_volume : Proc(IXAudio2SubmixVoice*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(IXAudio2SubmixVoice*, Float32*, Void)
+    getter set_channel_volumes : Proc(IXAudio2SubmixVoice*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_channel_volumes : Proc(IXAudio2SubmixVoice*, UInt32, Float32*, Void)
+    getter set_output_matrix : Proc(IXAudio2SubmixVoice*, Void*, UInt32, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_matrix : Proc(IXAudio2SubmixVoice*, Void*, UInt32, UInt32, Float32*, Void)
+    getter destroy_voice : Proc(IXAudio2SubmixVoice*, Void)
+    def initialize(@get_voice_details, @set_output_voices, @set_effect_chain, @enable_effect, @disable_effect, @get_effect_state, @set_effect_parameters, @get_effect_parameters, @set_filter_parameters, @get_filter_parameters, @set_output_filter_parameters, @get_output_filter_parameters, @set_volume, @get_volume, @set_channel_volumes, @get_channel_volumes, @set_output_matrix, @get_output_matrix, @destroy_voice)
+    end
+  end
 
   @[Extern]
-  record IXAudio2SubmixVoice, lpVtbl : IXAudio2SubmixVoiceVtable* do
+  struct IXAudio2SubmixVoice
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IXAudio2SubmixVoiceVtable*
+    def initialize(@lpVtbl)
+    end
     def get_voice_details(this : IXAudio2SubmixVoice*, pVoiceDetails : Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*) : Void
       @lpVtbl.try &.value.get_voice_details.call(this, pVoiceDetails)
     end
@@ -1076,33 +1104,37 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAudio2MasteringVoiceVtable,
-    get_voice_details : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*, Void),
-    set_output_voices : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Foundation::HRESULT),
-    set_effect_chain : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT),
-    enable_effect : Proc(IXAudio2MasteringVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    disable_effect : Proc(IXAudio2MasteringVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_state : Proc(IXAudio2MasteringVoice*, UInt32, Win32cr::Foundation::BOOL*, Void),
-    set_effect_parameters : Proc(IXAudio2MasteringVoice*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_parameters : Proc(IXAudio2MasteringVoice*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_filter_parameters : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT),
-    get_filter_parameters : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void),
-    set_output_filter_parameters : Proc(IXAudio2MasteringVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_filter_parameters : Proc(IXAudio2MasteringVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void),
-    set_volume : Proc(IXAudio2MasteringVoice*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(IXAudio2MasteringVoice*, Float32*, Void),
-    set_channel_volumes : Proc(IXAudio2MasteringVoice*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_channel_volumes : Proc(IXAudio2MasteringVoice*, UInt32, Float32*, Void),
-    set_output_matrix : Proc(IXAudio2MasteringVoice*, Void*, UInt32, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_matrix : Proc(IXAudio2MasteringVoice*, Void*, UInt32, UInt32, Float32*, Void),
-    destroy_voice : Proc(IXAudio2MasteringVoice*, Void),
-    get_channel_mask : Proc(IXAudio2MasteringVoice*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IXAudio2MasteringVoiceVtable
+    getter get_voice_details : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*, Void)
+    getter set_output_voices : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_SENDS*, Win32cr::Foundation::HRESULT)
+    getter set_effect_chain : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_CHAIN*, Win32cr::Foundation::HRESULT)
+    getter enable_effect : Proc(IXAudio2MasteringVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_effect : Proc(IXAudio2MasteringVoice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_state : Proc(IXAudio2MasteringVoice*, UInt32, Win32cr::Foundation::BOOL*, Void)
+    getter set_effect_parameters : Proc(IXAudio2MasteringVoice*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_parameters : Proc(IXAudio2MasteringVoice*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_filter_parameters : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_filter_parameters : Proc(IXAudio2MasteringVoice*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void)
+    getter set_output_filter_parameters : Proc(IXAudio2MasteringVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_filter_parameters : Proc(IXAudio2MasteringVoice*, Void*, Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_PARAMETERS*, Void)
+    getter set_volume : Proc(IXAudio2MasteringVoice*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(IXAudio2MasteringVoice*, Float32*, Void)
+    getter set_channel_volumes : Proc(IXAudio2MasteringVoice*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_channel_volumes : Proc(IXAudio2MasteringVoice*, UInt32, Float32*, Void)
+    getter set_output_matrix : Proc(IXAudio2MasteringVoice*, Void*, UInt32, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_matrix : Proc(IXAudio2MasteringVoice*, Void*, UInt32, UInt32, Float32*, Void)
+    getter destroy_voice : Proc(IXAudio2MasteringVoice*, Void)
+    getter get_channel_mask : Proc(IXAudio2MasteringVoice*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@get_voice_details, @set_output_voices, @set_effect_chain, @enable_effect, @disable_effect, @get_effect_state, @set_effect_parameters, @get_effect_parameters, @set_filter_parameters, @get_filter_parameters, @set_output_filter_parameters, @get_output_filter_parameters, @set_volume, @get_volume, @set_channel_volumes, @get_channel_volumes, @set_output_matrix, @get_output_matrix, @destroy_voice, @get_channel_mask)
+    end
+  end
 
   @[Extern]
-  record IXAudio2MasteringVoice, lpVtbl : IXAudio2MasteringVoiceVtable* do
+  struct IXAudio2MasteringVoice
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IXAudio2MasteringVoiceVtable*
+    def initialize(@lpVtbl)
+    end
     def get_voice_details(this : IXAudio2MasteringVoice*, pVoiceDetails : Win32cr::Media::Audio::XAudio2::XAUDIO2_VOICE_DETAILS*) : Void
       @lpVtbl.try &.value.get_voice_details.call(this, pVoiceDetails)
     end
@@ -1167,16 +1199,20 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAudio2EngineCallbackVtable,
-    on_processing_pass_start : Proc(IXAudio2EngineCallback*, Void),
-    on_processing_pass_end : Proc(IXAudio2EngineCallback*, Void),
-    on_critical_error : Proc(IXAudio2EngineCallback*, Win32cr::Foundation::HRESULT, Void)
-
+  struct IXAudio2EngineCallbackVtable
+    getter on_processing_pass_start : Proc(IXAudio2EngineCallback*, Void)
+    getter on_processing_pass_end : Proc(IXAudio2EngineCallback*, Void)
+    getter on_critical_error : Proc(IXAudio2EngineCallback*, Win32cr::Foundation::HRESULT, Void)
+    def initialize(@on_processing_pass_start, @on_processing_pass_end, @on_critical_error)
+    end
+  end
 
   @[Extern]
-  record IXAudio2EngineCallback, lpVtbl : IXAudio2EngineCallbackVtable* do
+  struct IXAudio2EngineCallback
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IXAudio2EngineCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def on_processing_pass_start(this : IXAudio2EngineCallback*) : Void
       @lpVtbl.try &.value.on_processing_pass_start.call(this)
     end
@@ -1190,20 +1226,24 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAudio2VoiceCallbackVtable,
-    on_voice_processing_pass_start : Proc(IXAudio2VoiceCallback*, UInt32, Void),
-    on_voice_processing_pass_end : Proc(IXAudio2VoiceCallback*, Void),
-    on_stream_end : Proc(IXAudio2VoiceCallback*, Void),
-    on_buffer_start : Proc(IXAudio2VoiceCallback*, Void*, Void),
-    on_buffer_end : Proc(IXAudio2VoiceCallback*, Void*, Void),
-    on_loop_end : Proc(IXAudio2VoiceCallback*, Void*, Void),
-    on_voice_error : Proc(IXAudio2VoiceCallback*, Void*, Win32cr::Foundation::HRESULT, Void)
-
+  struct IXAudio2VoiceCallbackVtable
+    getter on_voice_processing_pass_start : Proc(IXAudio2VoiceCallback*, UInt32, Void)
+    getter on_voice_processing_pass_end : Proc(IXAudio2VoiceCallback*, Void)
+    getter on_stream_end : Proc(IXAudio2VoiceCallback*, Void)
+    getter on_buffer_start : Proc(IXAudio2VoiceCallback*, Void*, Void)
+    getter on_buffer_end : Proc(IXAudio2VoiceCallback*, Void*, Void)
+    getter on_loop_end : Proc(IXAudio2VoiceCallback*, Void*, Void)
+    getter on_voice_error : Proc(IXAudio2VoiceCallback*, Void*, Win32cr::Foundation::HRESULT, Void)
+    def initialize(@on_voice_processing_pass_start, @on_voice_processing_pass_end, @on_stream_end, @on_buffer_start, @on_buffer_end, @on_loop_end, @on_voice_error)
+    end
+  end
 
   @[Extern]
-  record IXAudio2VoiceCallback, lpVtbl : IXAudio2VoiceCallbackVtable* do
+  struct IXAudio2VoiceCallback
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IXAudio2VoiceCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def on_voice_processing_pass_start(this : IXAudio2VoiceCallback*, bytes_required : UInt32) : Void
       @lpVtbl.try &.value.on_voice_processing_pass_start.call(this, bytes_required)
     end
@@ -1229,20 +1269,24 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
-
-  record IXAPOHrtfParametersVtable,
-    query_interface : Proc(IXAPOHrtfParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXAPOHrtfParameters*, UInt32),
-    release : Proc(IXAPOHrtfParameters*, UInt32),
-    set_source_position : Proc(IXAPOHrtfParameters*, Win32cr::Media::Audio::XAudio2::HrtfPosition*, Win32cr::Foundation::HRESULT),
-    set_source_orientation : Proc(IXAPOHrtfParameters*, Win32cr::Media::Audio::XAudio2::HrtfOrientation*, Win32cr::Foundation::HRESULT),
-    set_source_gain : Proc(IXAPOHrtfParameters*, Float32, Win32cr::Foundation::HRESULT),
-    set_environment : Proc(IXAPOHrtfParameters*, Win32cr::Media::Audio::XAudio2::HrtfEnvironment, Win32cr::Foundation::HRESULT)
-
+  struct IXAPOHrtfParametersVtable
+    getter query_interface : Proc(IXAPOHrtfParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXAPOHrtfParameters*, UInt32)
+    getter release : Proc(IXAPOHrtfParameters*, UInt32)
+    getter set_source_position : Proc(IXAPOHrtfParameters*, Win32cr::Media::Audio::XAudio2::HrtfPosition*, Win32cr::Foundation::HRESULT)
+    getter set_source_orientation : Proc(IXAPOHrtfParameters*, Win32cr::Media::Audio::XAudio2::HrtfOrientation*, Win32cr::Foundation::HRESULT)
+    getter set_source_gain : Proc(IXAPOHrtfParameters*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_environment : Proc(IXAPOHrtfParameters*, Win32cr::Media::Audio::XAudio2::HrtfEnvironment, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_source_position, @set_source_orientation, @set_source_gain, @set_environment)
+    end
+  end
 
   @[Extern]
-  record IXAPOHrtfParameters, lpVtbl : IXAPOHrtfParametersVtable* do
+  struct IXAPOHrtfParameters
     GUID = LibC::GUID.new(0x15b3cd66_u32, 0xe9de_u16, 0x4464_u16, StaticArray[0xb6_u8, 0xe6_u8, 0x2b_u8, 0xc3_u8, 0xcf_u8, 0x63_u8, 0xd4_u8, 0x55_u8])
+    getter lpVtbl : IXAPOHrtfParametersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXAPOHrtfParameters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

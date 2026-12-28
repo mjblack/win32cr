@@ -482,32 +482,36 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMVtable,
-    query_interface : Proc(IGPM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPM*, UInt32),
-    release : Proc(IGPM*, UInt32),
-    get_type_info_count : Proc(IGPM*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPM*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPM*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPM*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_domain : Proc(IGPM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_backup_dir : Proc(IGPM*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_sites_container : Proc(IGPM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_rsop : Proc(IGPM*, Win32cr::System::GroupPolicy::GPMRSOPMode, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_permission : Proc(IGPM*, Win32cr::Foundation::BSTR, Win32cr::System::GroupPolicy::GPMPermissionType, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_search_criteria : Proc(IGPM*, Void**, Win32cr::Foundation::HRESULT),
-    create_trustee : Proc(IGPM*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_client_side_extensions : Proc(IGPM*, Void**, Win32cr::Foundation::HRESULT),
-    get_constants : Proc(IGPM*, Void**, Win32cr::Foundation::HRESULT),
-    get_migration_table : Proc(IGPM*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_migration_table : Proc(IGPM*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_reporting : Proc(IGPM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IGPMVtable
+    getter query_interface : Proc(IGPM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPM*, UInt32)
+    getter release : Proc(IGPM*, UInt32)
+    getter get_type_info_count : Proc(IGPM*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPM*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPM*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPM*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_domain : Proc(IGPM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_backup_dir : Proc(IGPM*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_sites_container : Proc(IGPM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_rsop : Proc(IGPM*, Win32cr::System::GroupPolicy::GPMRSOPMode, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_permission : Proc(IGPM*, Win32cr::Foundation::BSTR, Win32cr::System::GroupPolicy::GPMPermissionType, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_search_criteria : Proc(IGPM*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_trustee : Proc(IGPM*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_client_side_extensions : Proc(IGPM*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_constants : Proc(IGPM*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_migration_table : Proc(IGPM*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_migration_table : Proc(IGPM*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_reporting : Proc(IGPM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_domain, @get_backup_dir, @get_sites_container, @get_rsop, @create_permission, @create_search_criteria, @create_trustee, @get_client_side_extensions, @get_constants, @get_migration_table, @create_migration_table, @initialize_reporting)
+    end
+  end
 
   @[Extern]
-  record IGPM, lpVtbl : IGPMVtable* do
+  struct IGPM
     GUID = LibC::GUID.new(0xf5fae809_u32, 0x3bd6_u16, 0x4da9_u16, StaticArray[0xa6_u8, 0x5e_u8, 0x17_u8, 0x66_u8, 0x5b_u8, 0x41_u8, 0xd7_u8, 0x63_u8])
+    getter lpVtbl : IGPMVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPM*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -569,30 +573,34 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMDomainVtable,
-    query_interface : Proc(IGPMDomain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMDomain*, UInt32),
-    release : Proc(IGPMDomain*, UInt32),
-    get_type_info_count : Proc(IGPMDomain*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMDomain*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMDomain*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMDomain*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DomainController : Proc(IGPMDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Domain : Proc(IGPMDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_gpo : Proc(IGPMDomain*, Void**, Win32cr::Foundation::HRESULT),
-    get_gpo : Proc(IGPMDomain*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_gp_os : Proc(IGPMDomain*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    restore_gpo : Proc(IGPMDomain*, Void*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_som : Proc(IGPMDomain*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_so_ms : Proc(IGPMDomain*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_wmi_filter : Proc(IGPMDomain*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_wmi_filters : Proc(IGPMDomain*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMDomainVtable
+    getter query_interface : Proc(IGPMDomain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMDomain*, UInt32)
+    getter release : Proc(IGPMDomain*, UInt32)
+    getter get_type_info_count : Proc(IGPMDomain*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMDomain*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMDomain*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMDomain*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DomainController : Proc(IGPMDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Domain : Proc(IGPMDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_gpo : Proc(IGPMDomain*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gpo : Proc(IGPMDomain*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_gp_os : Proc(IGPMDomain*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter restore_gpo : Proc(IGPMDomain*, Void*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_som : Proc(IGPMDomain*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_so_ms : Proc(IGPMDomain*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_wmi_filter : Proc(IGPMDomain*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_wmi_filters : Proc(IGPMDomain*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DomainController, @get_Domain, @create_gpo, @get_gpo, @search_gp_os, @restore_gpo, @get_som, @search_so_ms, @get_wmi_filter, @search_wmi_filters)
+    end
+  end
 
   @[Extern]
-  record IGPMDomain, lpVtbl : IGPMDomainVtable* do
+  struct IGPMDomain
     GUID = LibC::GUID.new(0x6b21cc14_u32, 0x5a00_u16, 0x4f44_u16, StaticArray[0xa7_u8, 0x38_u8, 0xfe_u8, 0xec_u8, 0x8a_u8, 0x94_u8, 0xc7_u8, 0xe3_u8])
+    getter lpVtbl : IGPMDomainVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMDomain*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -648,23 +656,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMBackupDirVtable,
-    query_interface : Proc(IGPMBackupDir*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMBackupDir*, UInt32),
-    release : Proc(IGPMBackupDir*, UInt32),
-    get_type_info_count : Proc(IGPMBackupDir*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMBackupDir*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMBackupDir*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMBackupDir*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BackupDirectory : Proc(IGPMBackupDir*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_backup : Proc(IGPMBackupDir*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_backups : Proc(IGPMBackupDir*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMBackupDirVtable
+    getter query_interface : Proc(IGPMBackupDir*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMBackupDir*, UInt32)
+    getter release : Proc(IGPMBackupDir*, UInt32)
+    getter get_type_info_count : Proc(IGPMBackupDir*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMBackupDir*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMBackupDir*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMBackupDir*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BackupDirectory : Proc(IGPMBackupDir*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_backup : Proc(IGPMBackupDir*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_backups : Proc(IGPMBackupDir*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_BackupDirectory, @get_backup, @search_backups)
+    end
+  end
 
   @[Extern]
-  record IGPMBackupDir, lpVtbl : IGPMBackupDirVtable* do
+  struct IGPMBackupDir
     GUID = LibC::GUID.new(0xb1568bed_u32, 0xa93_u16, 0x4acc_u16, StaticArray[0x81_u8, 0xf_u8, 0xaf_u8, 0xe7_u8, 0x8_u8, 0x10_u8, 0x19_u8, 0xb9_u8])
+    getter lpVtbl : IGPMBackupDirVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMBackupDir*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -699,25 +711,29 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMSitesContainerVtable,
-    query_interface : Proc(IGPMSitesContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMSitesContainer*, UInt32),
-    release : Proc(IGPMSitesContainer*, UInt32),
-    get_type_info_count : Proc(IGPMSitesContainer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMSitesContainer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMSitesContainer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMSitesContainer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DomainController : Proc(IGPMSitesContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Domain : Proc(IGPMSitesContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Forest : Proc(IGPMSitesContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_site : Proc(IGPMSitesContainer*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_sites : Proc(IGPMSitesContainer*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMSitesContainerVtable
+    getter query_interface : Proc(IGPMSitesContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMSitesContainer*, UInt32)
+    getter release : Proc(IGPMSitesContainer*, UInt32)
+    getter get_type_info_count : Proc(IGPMSitesContainer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMSitesContainer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMSitesContainer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMSitesContainer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DomainController : Proc(IGPMSitesContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Domain : Proc(IGPMSitesContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Forest : Proc(IGPMSitesContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_site : Proc(IGPMSitesContainer*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_sites : Proc(IGPMSitesContainer*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DomainController, @get_Domain, @get_Forest, @get_site, @search_sites)
+    end
+  end
 
   @[Extern]
-  record IGPMSitesContainer, lpVtbl : IGPMSitesContainerVtable* do
+  struct IGPMSitesContainer
     GUID = LibC::GUID.new(0x4725a899_u32, 0x2782_u16, 0x4d27_u16, StaticArray[0xa6_u8, 0xbb_u8, 0xd4_u8, 0x99_u8, 0x24_u8, 0x6f_u8, 0xfd_u8, 0x72_u8])
+    getter lpVtbl : IGPMSitesContainerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMSitesContainer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -758,21 +774,25 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMSearchCriteriaVtable,
-    query_interface : Proc(IGPMSearchCriteria*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMSearchCriteria*, UInt32),
-    release : Proc(IGPMSearchCriteria*, UInt32),
-    get_type_info_count : Proc(IGPMSearchCriteria*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMSearchCriteria*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMSearchCriteria*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMSearchCriteria*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add : Proc(IGPMSearchCriteria*, Win32cr::System::GroupPolicy::GPMSearchProperty, Win32cr::System::GroupPolicy::GPMSearchOperation, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IGPMSearchCriteriaVtable
+    getter query_interface : Proc(IGPMSearchCriteria*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMSearchCriteria*, UInt32)
+    getter release : Proc(IGPMSearchCriteria*, UInt32)
+    getter get_type_info_count : Proc(IGPMSearchCriteria*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMSearchCriteria*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMSearchCriteria*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMSearchCriteria*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IGPMSearchCriteria*, Win32cr::System::GroupPolicy::GPMSearchProperty, Win32cr::System::GroupPolicy::GPMSearchOperation, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add)
+    end
+  end
 
   @[Extern]
-  record IGPMSearchCriteria, lpVtbl : IGPMSearchCriteriaVtable* do
+  struct IGPMSearchCriteria
     GUID = LibC::GUID.new(0xd6f11c42_u32, 0x829b_u16, 0x48d4_u16, StaticArray[0x83_u8, 0xf5_u8, 0x36_u8, 0x15_u8, 0xb6_u8, 0x7d_u8, 0xfc_u8, 0x22_u8])
+    getter lpVtbl : IGPMSearchCriteriaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMSearchCriteria*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -801,25 +821,29 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMTrusteeVtable,
-    query_interface : Proc(IGPMTrustee*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMTrustee*, UInt32),
-    release : Proc(IGPMTrustee*, UInt32),
-    get_type_info_count : Proc(IGPMTrustee*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMTrustee*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMTrustee*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMTrustee*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_TrusteeSid : Proc(IGPMTrustee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TrusteeName : Proc(IGPMTrustee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TrusteeDomain : Proc(IGPMTrustee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TrusteeDSPath : Proc(IGPMTrustee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TrusteeType : Proc(IGPMTrustee*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMTrusteeVtable
+    getter query_interface : Proc(IGPMTrustee*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMTrustee*, UInt32)
+    getter release : Proc(IGPMTrustee*, UInt32)
+    getter get_type_info_count : Proc(IGPMTrustee*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMTrustee*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMTrustee*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMTrustee*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_TrusteeSid : Proc(IGPMTrustee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TrusteeName : Proc(IGPMTrustee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TrusteeDomain : Proc(IGPMTrustee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TrusteeDSPath : Proc(IGPMTrustee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TrusteeType : Proc(IGPMTrustee*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_TrusteeSid, @get_TrusteeName, @get_TrusteeDomain, @get_TrusteeDSPath, @get_TrusteeType)
+    end
+  end
 
   @[Extern]
-  record IGPMTrustee, lpVtbl : IGPMTrusteeVtable* do
+  struct IGPMTrustee
     GUID = LibC::GUID.new(0x3b466da8_u32, 0xc1a4_u16, 0x4b2a_u16, StaticArray[0x99_u8, 0x9a_u8, 0xbe_u8, 0xfc_u8, 0xdd_u8, 0x56_u8, 0xce_u8, 0xfb_u8])
+    getter lpVtbl : IGPMTrusteeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMTrustee*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -860,25 +884,29 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMPermissionVtable,
-    query_interface : Proc(IGPMPermission*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMPermission*, UInt32),
-    release : Proc(IGPMPermission*, UInt32),
-    get_type_info_count : Proc(IGPMPermission*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMPermission*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMPermission*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMPermission*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Inherited : Proc(IGPMPermission*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Inheritable : Proc(IGPMPermission*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Denied : Proc(IGPMPermission*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Permission : Proc(IGPMPermission*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_Trustee : Proc(IGPMPermission*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMPermissionVtable
+    getter query_interface : Proc(IGPMPermission*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMPermission*, UInt32)
+    getter release : Proc(IGPMPermission*, UInt32)
+    getter get_type_info_count : Proc(IGPMPermission*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMPermission*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMPermission*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMPermission*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Inherited : Proc(IGPMPermission*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Inheritable : Proc(IGPMPermission*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Denied : Proc(IGPMPermission*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Permission : Proc(IGPMPermission*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_Trustee : Proc(IGPMPermission*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Inherited, @get_Inheritable, @get_Denied, @get_Permission, @get_Trustee)
+    end
+  end
 
   @[Extern]
-  record IGPMPermission, lpVtbl : IGPMPermissionVtable* do
+  struct IGPMPermission
     GUID = LibC::GUID.new(0x35ebca40_u32, 0xe1a1_u16, 0x4a02_u16, StaticArray[0x89_u8, 0x5_u8, 0xd7_u8, 0x94_u8, 0x16_u8, 0xfb_u8, 0x46_u8, 0x4a_u8])
+    getter lpVtbl : IGPMPermissionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMPermission*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -919,26 +947,30 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMSecurityInfoVtable,
-    query_interface : Proc(IGPMSecurityInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMSecurityInfo*, UInt32),
-    release : Proc(IGPMSecurityInfo*, UInt32),
-    get_type_info_count : Proc(IGPMSecurityInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMSecurityInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMSecurityInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMSecurityInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMSecurityInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMSecurityInfo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMSecurityInfo*, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IGPMSecurityInfo*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IGPMSecurityInfo*, Void*, Win32cr::Foundation::HRESULT),
-    remove_trustee : Proc(IGPMSecurityInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IGPMSecurityInfoVtable
+    getter query_interface : Proc(IGPMSecurityInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMSecurityInfo*, UInt32)
+    getter release : Proc(IGPMSecurityInfo*, UInt32)
+    getter get_type_info_count : Proc(IGPMSecurityInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMSecurityInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMSecurityInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMSecurityInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMSecurityInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMSecurityInfo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMSecurityInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IGPMSecurityInfo*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IGPMSecurityInfo*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_trustee : Proc(IGPMSecurityInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @add, @remove, @remove_trustee)
+    end
+  end
 
   @[Extern]
-  record IGPMSecurityInfo, lpVtbl : IGPMSecurityInfoVtable* do
+  struct IGPMSecurityInfo
     GUID = LibC::GUID.new(0xb6c31ed4_u32, 0x1c93_u16, 0x4d3e_u16, StaticArray[0xae_u8, 0x84_u8, 0xeb_u8, 0x6d_u8, 0x61_u8, 0x16_u8, 0x1b_u8, 0x60_u8])
+    getter lpVtbl : IGPMSecurityInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMSecurityInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -982,30 +1014,34 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMBackupVtable,
-    query_interface : Proc(IGPMBackup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMBackup*, UInt32),
-    release : Proc(IGPMBackup*, UInt32),
-    get_type_info_count : Proc(IGPMBackup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMBackup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMBackup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMBackup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ID : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GPOID : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GPODomain : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GPODisplayName : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Timestamp : Proc(IGPMBackup*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Comment : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BackupDir : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IGPMBackup*, Win32cr::Foundation::HRESULT),
-    generate_report : Proc(IGPMBackup*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report_to_file : Proc(IGPMBackup*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMBackupVtable
+    getter query_interface : Proc(IGPMBackup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMBackup*, UInt32)
+    getter release : Proc(IGPMBackup*, UInt32)
+    getter get_type_info_count : Proc(IGPMBackup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMBackup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMBackup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMBackup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ID : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GPOID : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GPODomain : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GPODisplayName : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Timestamp : Proc(IGPMBackup*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Comment : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BackupDir : Proc(IGPMBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IGPMBackup*, Win32cr::Foundation::HRESULT)
+    getter generate_report : Proc(IGPMBackup*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report_to_file : Proc(IGPMBackup*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ID, @get_GPOID, @get_GPODomain, @get_GPODisplayName, @get_Timestamp, @get_Comment, @get_BackupDir, @delete, @generate_report, @generate_report_to_file)
+    end
+  end
 
   @[Extern]
-  record IGPMBackup, lpVtbl : IGPMBackupVtable* do
+  struct IGPMBackup
     GUID = LibC::GUID.new(0xd8a16a35_u32, 0x3b0d_u16, 0x416b_u16, StaticArray[0x8d_u8, 0x2_u8, 0x4d_u8, 0xf6_u8, 0xf9_u8, 0x5a_u8, 0x71_u8, 0x19_u8])
+    getter lpVtbl : IGPMBackupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMBackup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1061,23 +1097,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMBackupCollectionVtable,
-    query_interface : Proc(IGPMBackupCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMBackupCollection*, UInt32),
-    release : Proc(IGPMBackupCollection*, UInt32),
-    get_type_info_count : Proc(IGPMBackupCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMBackupCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMBackupCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMBackupCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMBackupCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMBackupCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMBackupCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMBackupCollectionVtable
+    getter query_interface : Proc(IGPMBackupCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMBackupCollection*, UInt32)
+    getter release : Proc(IGPMBackupCollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMBackupCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMBackupCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMBackupCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMBackupCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMBackupCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMBackupCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMBackupCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMBackupCollection, lpVtbl : IGPMBackupCollectionVtable* do
+  struct IGPMBackupCollection
     GUID = LibC::GUID.new(0xc786fc0f_u32, 0x26d8_u16, 0x4bab_u16, StaticArray[0xa7_u8, 0x45_u8, 0x39_u8, 0xca_u8, 0x7e_u8, 0x80_u8, 0xc_u8, 0xac_u8])
+    getter lpVtbl : IGPMBackupCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMBackupCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1112,30 +1152,34 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMSOMVtable,
-    query_interface : Proc(IGPMSOM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMSOM*, UInt32),
-    release : Proc(IGPMSOM*, UInt32),
-    get_type_info_count : Proc(IGPMSOM*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMSOM*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMSOM*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMSOM*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_GPOInheritanceBlocked : Proc(IGPMSOM*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_GPOInheritanceBlocked : Proc(IGPMSOM*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IGPMSOM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IGPMSOM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_gpo_link : Proc(IGPMSOM*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IGPMSOM*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT),
-    get_gpo_links : Proc(IGPMSOM*, Void**, Win32cr::Foundation::HRESULT),
-    get_inherited_gpo_links : Proc(IGPMSOM*, Void**, Win32cr::Foundation::HRESULT),
-    get_security_info : Proc(IGPMSOM*, Void**, Win32cr::Foundation::HRESULT),
-    set_security_info : Proc(IGPMSOM*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMSOMVtable
+    getter query_interface : Proc(IGPMSOM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMSOM*, UInt32)
+    getter release : Proc(IGPMSOM*, UInt32)
+    getter get_type_info_count : Proc(IGPMSOM*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMSOM*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMSOM*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMSOM*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_GPOInheritanceBlocked : Proc(IGPMSOM*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GPOInheritanceBlocked : Proc(IGPMSOM*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IGPMSOM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IGPMSOM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_gpo_link : Proc(IGPMSOM*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IGPMSOM*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT)
+    getter get_gpo_links : Proc(IGPMSOM*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_inherited_gpo_links : Proc(IGPMSOM*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_security_info : Proc(IGPMSOM*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_security_info : Proc(IGPMSOM*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_GPOInheritanceBlocked, @put_GPOInheritanceBlocked, @get_Name, @get_Path, @create_gpo_link, @get_Type, @get_gpo_links, @get_inherited_gpo_links, @get_security_info, @set_security_info)
+    end
+  end
 
   @[Extern]
-  record IGPMSOM, lpVtbl : IGPMSOMVtable* do
+  struct IGPMSOM
     GUID = LibC::GUID.new(0xc0a7f09e_u32, 0x5a1_u16, 0x4f0c_u16, StaticArray[0x81_u8, 0x58_u8, 0x9e_u8, 0x5c_u8, 0x33_u8, 0x68_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IGPMSOMVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMSOM*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1191,23 +1235,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMSOMCollectionVtable,
-    query_interface : Proc(IGPMSOMCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMSOMCollection*, UInt32),
-    release : Proc(IGPMSOMCollection*, UInt32),
-    get_type_info_count : Proc(IGPMSOMCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMSOMCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMSOMCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMSOMCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMSOMCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMSOMCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMSOMCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMSOMCollectionVtable
+    getter query_interface : Proc(IGPMSOMCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMSOMCollection*, UInt32)
+    getter release : Proc(IGPMSOMCollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMSOMCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMSOMCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMSOMCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMSOMCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMSOMCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMSOMCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMSOMCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMSOMCollection, lpVtbl : IGPMSOMCollectionVtable* do
+  struct IGPMSOMCollection
     GUID = LibC::GUID.new(0xadc1688e_u32, 0xe4_u16, 0x4495_u16, StaticArray[0xab_u8, 0xba_u8, 0xbe_u8, 0xd2_u8, 0x0_u8, 0xdf_u8, 0xc_u8, 0xab_u8])
+    getter lpVtbl : IGPMSOMCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMSOMCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1242,28 +1290,32 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMWMIFilterVtable,
-    query_interface : Proc(IGPMWMIFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMWMIFilter*, UInt32),
-    release : Proc(IGPMWMIFilter*, UInt32),
-    get_type_info_count : Proc(IGPMWMIFilter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMWMIFilter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMWMIFilter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMWMIFilter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_query_list : Proc(IGPMWMIFilter*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_security_info : Proc(IGPMWMIFilter*, Void**, Win32cr::Foundation::HRESULT),
-    set_security_info : Proc(IGPMWMIFilter*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMWMIFilterVtable
+    getter query_interface : Proc(IGPMWMIFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMWMIFilter*, UInt32)
+    getter release : Proc(IGPMWMIFilter*, UInt32)
+    getter get_type_info_count : Proc(IGPMWMIFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMWMIFilter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMWMIFilter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMWMIFilter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IGPMWMIFilter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_query_list : Proc(IGPMWMIFilter*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_security_info : Proc(IGPMWMIFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_security_info : Proc(IGPMWMIFilter*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Path, @put_Name, @get_Name, @put_Description, @get_Description, @get_query_list, @get_security_info, @set_security_info)
+    end
+  end
 
   @[Extern]
-  record IGPMWMIFilter, lpVtbl : IGPMWMIFilterVtable* do
+  struct IGPMWMIFilter
     GUID = LibC::GUID.new(0xef2ff9b4_u32, 0x3c27_u16, 0x459a_u16, StaticArray[0xb9_u8, 0x79_u8, 0x3_u8, 0x83_u8, 0x5_u8, 0xce_u8, 0xc7_u8, 0x5d_u8])
+    getter lpVtbl : IGPMWMIFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMWMIFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1313,23 +1365,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMWMIFilterCollectionVtable,
-    query_interface : Proc(IGPMWMIFilterCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMWMIFilterCollection*, UInt32),
-    release : Proc(IGPMWMIFilterCollection*, UInt32),
-    get_type_info_count : Proc(IGPMWMIFilterCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMWMIFilterCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMWMIFilterCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMWMIFilterCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMWMIFilterCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMWMIFilterCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMWMIFilterCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMWMIFilterCollectionVtable
+    getter query_interface : Proc(IGPMWMIFilterCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMWMIFilterCollection*, UInt32)
+    getter release : Proc(IGPMWMIFilterCollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMWMIFilterCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMWMIFilterCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMWMIFilterCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMWMIFilterCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMWMIFilterCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMWMIFilterCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMWMIFilterCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMWMIFilterCollection, lpVtbl : IGPMWMIFilterCollectionVtable* do
+  struct IGPMWMIFilterCollection
     GUID = LibC::GUID.new(0x5782d582_u32, 0x1a36_u16, 0x4661_u16, StaticArray[0x8a_u8, 0x94_u8, 0xc3_u8, 0xc3_u8, 0x25_u8, 0x51_u8, 0x94_u8, 0x5b_u8])
+    getter lpVtbl : IGPMWMIFilterCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMWMIFilterCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1364,55 +1420,59 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMRSOPVtable,
-    query_interface : Proc(IGPMRSOP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMRSOP*, UInt32),
-    release : Proc(IGPMRSOP*, UInt32),
-    get_type_info_count : Proc(IGPMRSOP*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMRSOP*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMRSOP*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMRSOP*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Mode : Proc(IGPMRSOP*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT),
-    get_Namespace : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LoggingComputer : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LoggingComputer : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LoggingUser : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LoggingUser : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LoggingFlags : Proc(IGPMRSOP*, Int32, Win32cr::Foundation::HRESULT),
-    get_LoggingFlags : Proc(IGPMRSOP*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PlanningFlags : Proc(IGPMRSOP*, Int32, Win32cr::Foundation::HRESULT),
-    get_PlanningFlags : Proc(IGPMRSOP*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PlanningDomainController : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PlanningDomainController : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PlanningSiteName : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PlanningSiteName : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PlanningUser : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PlanningUser : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PlanningUserSOM : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PlanningUserSOM : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PlanningUserWMIFilters : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PlanningUserWMIFilters : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_PlanningUserSecurityGroups : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PlanningUserSecurityGroups : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_PlanningComputer : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PlanningComputer : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PlanningComputerSOM : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PlanningComputerSOM : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PlanningComputerWMIFilters : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PlanningComputerWMIFilters : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_PlanningComputerSecurityGroups : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PlanningComputerSecurityGroups : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    logging_enumerate_users : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    create_query_results : Proc(IGPMRSOP*, Win32cr::Foundation::HRESULT),
-    release_query_results : Proc(IGPMRSOP*, Win32cr::Foundation::HRESULT),
-    generate_report : Proc(IGPMRSOP*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report_to_file : Proc(IGPMRSOP*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMRSOPVtable
+    getter query_interface : Proc(IGPMRSOP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMRSOP*, UInt32)
+    getter release : Proc(IGPMRSOP*, UInt32)
+    getter get_type_info_count : Proc(IGPMRSOP*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMRSOP*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMRSOP*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMRSOP*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Mode : Proc(IGPMRSOP*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT)
+    getter get_Namespace : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LoggingComputer : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LoggingComputer : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LoggingUser : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LoggingUser : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LoggingFlags : Proc(IGPMRSOP*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LoggingFlags : Proc(IGPMRSOP*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningFlags : Proc(IGPMRSOP*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PlanningFlags : Proc(IGPMRSOP*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningDomainController : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PlanningDomainController : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningSiteName : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PlanningSiteName : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningUser : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PlanningUser : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningUserSOM : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PlanningUserSOM : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningUserWMIFilters : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PlanningUserWMIFilters : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningUserSecurityGroups : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PlanningUserSecurityGroups : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningComputer : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PlanningComputer : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningComputerSOM : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PlanningComputerSOM : Proc(IGPMRSOP*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningComputerWMIFilters : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PlanningComputerWMIFilters : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_PlanningComputerSecurityGroups : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PlanningComputerSecurityGroups : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter logging_enumerate_users : Proc(IGPMRSOP*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter create_query_results : Proc(IGPMRSOP*, Win32cr::Foundation::HRESULT)
+    getter release_query_results : Proc(IGPMRSOP*, Win32cr::Foundation::HRESULT)
+    getter generate_report : Proc(IGPMRSOP*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report_to_file : Proc(IGPMRSOP*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Mode, @get_Namespace, @put_LoggingComputer, @get_LoggingComputer, @put_LoggingUser, @get_LoggingUser, @put_LoggingFlags, @get_LoggingFlags, @put_PlanningFlags, @get_PlanningFlags, @put_PlanningDomainController, @get_PlanningDomainController, @put_PlanningSiteName, @get_PlanningSiteName, @put_PlanningUser, @get_PlanningUser, @put_PlanningUserSOM, @get_PlanningUserSOM, @put_PlanningUserWMIFilters, @get_PlanningUserWMIFilters, @put_PlanningUserSecurityGroups, @get_PlanningUserSecurityGroups, @put_PlanningComputer, @get_PlanningComputer, @put_PlanningComputerSOM, @get_PlanningComputerSOM, @put_PlanningComputerWMIFilters, @get_PlanningComputerWMIFilters, @put_PlanningComputerSecurityGroups, @get_PlanningComputerSecurityGroups, @logging_enumerate_users, @create_query_results, @release_query_results, @generate_report, @generate_report_to_file)
+    end
+  end
 
   @[Extern]
-  record IGPMRSOP, lpVtbl : IGPMRSOPVtable* do
+  struct IGPMRSOP
     GUID = LibC::GUID.new(0x49ed785a_u32, 0x3237_u16, 0x4ff2_u16, StaticArray[0xb1_u8, 0xf0_u8, 0xfd_u8, 0xf5_u8, 0xa8_u8, 0xd5_u8, 0xa1_u8, 0xee_u8])
+    getter lpVtbl : IGPMRSOPVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMRSOP*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1543,49 +1603,53 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMGPOVtable,
-    query_interface : Proc(IGPMGPO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMGPO*, UInt32),
-    release : Proc(IGPMGPO*, UInt32),
-    get_type_info_count : Proc(IGPMGPO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMGPO*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMGPO*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMGPO*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IGPMGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(IGPMGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IGPMGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ID : Proc(IGPMGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DomainName : Proc(IGPMGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IGPMGPO*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ModificationTime : Proc(IGPMGPO*, Float64*, Win32cr::Foundation::HRESULT),
-    get_UserDSVersionNumber : Proc(IGPMGPO*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ComputerDSVersionNumber : Proc(IGPMGPO*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UserSysvolVersionNumber : Proc(IGPMGPO*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ComputerSysvolVersionNumber : Proc(IGPMGPO*, Int32*, Win32cr::Foundation::HRESULT),
-    get_wmi_filter : Proc(IGPMGPO*, Void**, Win32cr::Foundation::HRESULT),
-    set_wmi_filter : Proc(IGPMGPO*, Void*, Win32cr::Foundation::HRESULT),
-    set_user_enabled : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_computer_enabled : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    is_user_enabled : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_computer_enabled : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_security_info : Proc(IGPMGPO*, Void**, Win32cr::Foundation::HRESULT),
-    set_security_info : Proc(IGPMGPO*, Void*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IGPMGPO*, Win32cr::Foundation::HRESULT),
-    backup : Proc(IGPMGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    import : Proc(IGPMGPO*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report : Proc(IGPMGPO*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report_to_file : Proc(IGPMGPO*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IGPMGPO*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    set_security_descriptor : Proc(IGPMGPO*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    get_security_descriptor : Proc(IGPMGPO*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    is_acl_consistent : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    make_acl_consistent : Proc(IGPMGPO*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMGPOVtable
+    getter query_interface : Proc(IGPMGPO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMGPO*, UInt32)
+    getter release : Proc(IGPMGPO*, UInt32)
+    getter get_type_info_count : Proc(IGPMGPO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMGPO*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMGPO*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMGPO*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IGPMGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(IGPMGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IGPMGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ID : Proc(IGPMGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DomainName : Proc(IGPMGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IGPMGPO*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ModificationTime : Proc(IGPMGPO*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_UserDSVersionNumber : Proc(IGPMGPO*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerDSVersionNumber : Proc(IGPMGPO*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UserSysvolVersionNumber : Proc(IGPMGPO*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerSysvolVersionNumber : Proc(IGPMGPO*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_wmi_filter : Proc(IGPMGPO*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_wmi_filter : Proc(IGPMGPO*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_user_enabled : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_computer_enabled : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter is_user_enabled : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_computer_enabled : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_security_info : Proc(IGPMGPO*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_security_info : Proc(IGPMGPO*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IGPMGPO*, Win32cr::Foundation::HRESULT)
+    getter backup : Proc(IGPMGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter import : Proc(IGPMGPO*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report : Proc(IGPMGPO*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report_to_file : Proc(IGPMGPO*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IGPMGPO*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_security_descriptor : Proc(IGPMGPO*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_security_descriptor : Proc(IGPMGPO*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_acl_consistent : Proc(IGPMGPO*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter make_acl_consistent : Proc(IGPMGPO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DisplayName, @put_DisplayName, @get_Path, @get_ID, @get_DomainName, @get_CreationTime, @get_ModificationTime, @get_UserDSVersionNumber, @get_ComputerDSVersionNumber, @get_UserSysvolVersionNumber, @get_ComputerSysvolVersionNumber, @get_wmi_filter, @set_wmi_filter, @set_user_enabled, @set_computer_enabled, @is_user_enabled, @is_computer_enabled, @get_security_info, @set_security_info, @delete, @backup, @import, @generate_report, @generate_report_to_file, @copy_to, @set_security_descriptor, @get_security_descriptor, @is_acl_consistent, @make_acl_consistent)
+    end
+  end
 
   @[Extern]
-  record IGPMGPO, lpVtbl : IGPMGPOVtable* do
+  struct IGPMGPO
     GUID = LibC::GUID.new(0x58cc4352_u32, 0x1ca3_u16, 0x48e5_u16, StaticArray[0x98_u8, 0x64_u8, 0x1d_u8, 0xa4_u8, 0xd6_u8, 0xe0_u8, 0xd6_u8, 0xf_u8])
+    getter lpVtbl : IGPMGPOVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMGPO*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1698,23 +1762,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMGPOCollectionVtable,
-    query_interface : Proc(IGPMGPOCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMGPOCollection*, UInt32),
-    release : Proc(IGPMGPOCollection*, UInt32),
-    get_type_info_count : Proc(IGPMGPOCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMGPOCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMGPOCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMGPOCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMGPOCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMGPOCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMGPOCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMGPOCollectionVtable
+    getter query_interface : Proc(IGPMGPOCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMGPOCollection*, UInt32)
+    getter release : Proc(IGPMGPOCollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMGPOCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMGPOCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMGPOCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMGPOCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMGPOCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMGPOCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMGPOCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMGPOCollection, lpVtbl : IGPMGPOCollectionVtable* do
+  struct IGPMGPOCollection
     GUID = LibC::GUID.new(0xf0f0d5cf_u32, 0x70ca_u16, 0x4c39_u16, StaticArray[0x9e_u8, 0x29_u8, 0xb6_u8, 0x42_u8, 0xf8_u8, 0x72_u8, 0x6c_u8, 0x1_u8])
+    getter lpVtbl : IGPMGPOCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMGPOCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1749,29 +1817,33 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMGPOLinkVtable,
-    query_interface : Proc(IGPMGPOLink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMGPOLink*, UInt32),
-    release : Proc(IGPMGPOLink*, UInt32),
-    get_type_info_count : Proc(IGPMGPOLink*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMGPOLink*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMGPOLink*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMGPOLink*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_GPOID : Proc(IGPMGPOLink*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GPODomain : Proc(IGPMGPOLink*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IGPMGPOLink*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IGPMGPOLink*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Enforced : Proc(IGPMGPOLink*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enforced : Proc(IGPMGPOLink*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SOMLinkOrder : Proc(IGPMGPOLink*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SOM : Proc(IGPMGPOLink*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IGPMGPOLink*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMGPOLinkVtable
+    getter query_interface : Proc(IGPMGPOLink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMGPOLink*, UInt32)
+    getter release : Proc(IGPMGPOLink*, UInt32)
+    getter get_type_info_count : Proc(IGPMGPOLink*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMGPOLink*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMGPOLink*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMGPOLink*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_GPOID : Proc(IGPMGPOLink*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GPODomain : Proc(IGPMGPOLink*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IGPMGPOLink*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IGPMGPOLink*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Enforced : Proc(IGPMGPOLink*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enforced : Proc(IGPMGPOLink*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SOMLinkOrder : Proc(IGPMGPOLink*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SOM : Proc(IGPMGPOLink*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IGPMGPOLink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_GPOID, @get_GPODomain, @get_Enabled, @put_Enabled, @get_Enforced, @put_Enforced, @get_SOMLinkOrder, @get_SOM, @delete)
+    end
+  end
 
   @[Extern]
-  record IGPMGPOLink, lpVtbl : IGPMGPOLinkVtable* do
+  struct IGPMGPOLink
     GUID = LibC::GUID.new(0x434b99bd_u32, 0x5de7_u16, 0x478a_u16, StaticArray[0x80_u8, 0x9c_u8, 0xc2_u8, 0x51_u8, 0x72_u8, 0x1d_u8, 0xf7_u8, 0xc_u8])
+    getter lpVtbl : IGPMGPOLinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMGPOLink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1824,23 +1896,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMGPOLinksCollectionVtable,
-    query_interface : Proc(IGPMGPOLinksCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMGPOLinksCollection*, UInt32),
-    release : Proc(IGPMGPOLinksCollection*, UInt32),
-    get_type_info_count : Proc(IGPMGPOLinksCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMGPOLinksCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMGPOLinksCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMGPOLinksCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMGPOLinksCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMGPOLinksCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMGPOLinksCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMGPOLinksCollectionVtable
+    getter query_interface : Proc(IGPMGPOLinksCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMGPOLinksCollection*, UInt32)
+    getter release : Proc(IGPMGPOLinksCollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMGPOLinksCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMGPOLinksCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMGPOLinksCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMGPOLinksCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMGPOLinksCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMGPOLinksCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMGPOLinksCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMGPOLinksCollection, lpVtbl : IGPMGPOLinksCollectionVtable* do
+  struct IGPMGPOLinksCollection
     GUID = LibC::GUID.new(0x189d7b68_u32, 0x16bd_u16, 0x4d0d_u16, StaticArray[0xa2_u8, 0xec_u8, 0x2e_u8, 0x6a_u8, 0xa2_u8, 0x28_u8, 0x8c_u8, 0x7f_u8])
+    getter lpVtbl : IGPMGPOLinksCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMGPOLinksCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1875,23 +1951,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMCSECollectionVtable,
-    query_interface : Proc(IGPMCSECollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMCSECollection*, UInt32),
-    release : Proc(IGPMCSECollection*, UInt32),
-    get_type_info_count : Proc(IGPMCSECollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMCSECollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMCSECollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMCSECollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMCSECollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMCSECollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMCSECollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMCSECollectionVtable
+    getter query_interface : Proc(IGPMCSECollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMCSECollection*, UInt32)
+    getter release : Proc(IGPMCSECollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMCSECollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMCSECollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMCSECollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMCSECollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMCSECollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMCSECollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMCSECollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMCSECollection, lpVtbl : IGPMCSECollectionVtable* do
+  struct IGPMCSECollection
     GUID = LibC::GUID.new(0x2e52a97d_u32, 0xa4a_u16, 0x4a6f_u16, StaticArray[0x85_u8, 0xdb_u8, 0x20_u8, 0x16_u8, 0x22_u8, 0x45_u8, 0x5d_u8, 0xa0_u8])
+    getter lpVtbl : IGPMCSECollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMCSECollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1926,24 +2006,28 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMClientSideExtensionVtable,
-    query_interface : Proc(IGPMClientSideExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMClientSideExtension*, UInt32),
-    release : Proc(IGPMClientSideExtension*, UInt32),
-    get_type_info_count : Proc(IGPMClientSideExtension*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMClientSideExtension*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMClientSideExtension*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMClientSideExtension*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ID : Proc(IGPMClientSideExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IGPMClientSideExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    is_user_enabled : Proc(IGPMClientSideExtension*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_computer_enabled : Proc(IGPMClientSideExtension*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMClientSideExtensionVtable
+    getter query_interface : Proc(IGPMClientSideExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMClientSideExtension*, UInt32)
+    getter release : Proc(IGPMClientSideExtension*, UInt32)
+    getter get_type_info_count : Proc(IGPMClientSideExtension*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMClientSideExtension*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMClientSideExtension*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMClientSideExtension*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ID : Proc(IGPMClientSideExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IGPMClientSideExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter is_user_enabled : Proc(IGPMClientSideExtension*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_computer_enabled : Proc(IGPMClientSideExtension*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ID, @get_DisplayName, @is_user_enabled, @is_computer_enabled)
+    end
+  end
 
   @[Extern]
-  record IGPMClientSideExtension, lpVtbl : IGPMClientSideExtensionVtable* do
+  struct IGPMClientSideExtension
     GUID = LibC::GUID.new(0x69da7488_u32, 0xb8db_u16, 0x415e_u16, StaticArray[0x92_u8, 0x66_u8, 0x90_u8, 0x1b_u8, 0xe4_u8, 0xd4_u8, 0x99_u8, 0x28_u8])
+    getter lpVtbl : IGPMClientSideExtensionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMClientSideExtension*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1981,21 +2065,25 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMAsyncCancelVtable,
-    query_interface : Proc(IGPMAsyncCancel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMAsyncCancel*, UInt32),
-    release : Proc(IGPMAsyncCancel*, UInt32),
-    get_type_info_count : Proc(IGPMAsyncCancel*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMAsyncCancel*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMAsyncCancel*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMAsyncCancel*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IGPMAsyncCancel*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMAsyncCancelVtable
+    getter query_interface : Proc(IGPMAsyncCancel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMAsyncCancel*, UInt32)
+    getter release : Proc(IGPMAsyncCancel*, UInt32)
+    getter get_type_info_count : Proc(IGPMAsyncCancel*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMAsyncCancel*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMAsyncCancel*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMAsyncCancel*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IGPMAsyncCancel*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @cancel)
+    end
+  end
 
   @[Extern]
-  record IGPMAsyncCancel, lpVtbl : IGPMAsyncCancelVtable* do
+  struct IGPMAsyncCancel
     GUID = LibC::GUID.new(0xddc67754_u32, 0xbe67_u16, 0x4541_u16, StaticArray[0x81_u8, 0x66_u8, 0xf4_u8, 0x81_u8, 0x66_u8, 0x86_u8, 0x8c_u8, 0x9c_u8])
+    getter lpVtbl : IGPMAsyncCancelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMAsyncCancel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2024,21 +2112,25 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMAsyncProgressVtable,
-    query_interface : Proc(IGPMAsyncProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMAsyncProgress*, UInt32),
-    release : Proc(IGPMAsyncProgress*, UInt32),
-    get_type_info_count : Proc(IGPMAsyncProgress*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMAsyncProgress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMAsyncProgress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMAsyncProgress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    status : Proc(IGPMAsyncProgress*, Int32, Int32, Win32cr::Foundation::HRESULT, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMAsyncProgressVtable
+    getter query_interface : Proc(IGPMAsyncProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMAsyncProgress*, UInt32)
+    getter release : Proc(IGPMAsyncProgress*, UInt32)
+    getter get_type_info_count : Proc(IGPMAsyncProgress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMAsyncProgress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMAsyncProgress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMAsyncProgress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter status : Proc(IGPMAsyncProgress*, Int32, Int32, Win32cr::Foundation::HRESULT, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @status)
+    end
+  end
 
   @[Extern]
-  record IGPMAsyncProgress, lpVtbl : IGPMAsyncProgressVtable* do
+  struct IGPMAsyncProgress
     GUID = LibC::GUID.new(0x6aac29f8_u32, 0x5948_u16, 0x4324_u16, StaticArray[0xbf_u8, 0x70_u8, 0x42_u8, 0x38_u8, 0x18_u8, 0x94_u8, 0x2d_u8, 0xbc_u8])
+    getter lpVtbl : IGPMAsyncProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMAsyncProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2067,23 +2159,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMStatusMsgCollectionVtable,
-    query_interface : Proc(IGPMStatusMsgCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMStatusMsgCollection*, UInt32),
-    release : Proc(IGPMStatusMsgCollection*, UInt32),
-    get_type_info_count : Proc(IGPMStatusMsgCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMStatusMsgCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMStatusMsgCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMStatusMsgCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMStatusMsgCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMStatusMsgCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMStatusMsgCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMStatusMsgCollectionVtable
+    getter query_interface : Proc(IGPMStatusMsgCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMStatusMsgCollection*, UInt32)
+    getter release : Proc(IGPMStatusMsgCollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMStatusMsgCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMStatusMsgCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMStatusMsgCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMStatusMsgCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMStatusMsgCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMStatusMsgCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMStatusMsgCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMStatusMsgCollection, lpVtbl : IGPMStatusMsgCollectionVtable* do
+  struct IGPMStatusMsgCollection
     GUID = LibC::GUID.new(0x9b6e1af0_u32, 0x1a92_u16, 0x40f3_u16, StaticArray[0xa5_u8, 0x9d_u8, 0xf3_u8, 0x6a_u8, 0xc1_u8, 0xf7_u8, 0x28_u8, 0xb7_u8])
+    getter lpVtbl : IGPMStatusMsgCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMStatusMsgCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2118,26 +2214,30 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMStatusMessageVtable,
-    query_interface : Proc(IGPMStatusMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMStatusMessage*, UInt32),
-    release : Proc(IGPMStatusMessage*, UInt32),
-    get_type_info_count : Proc(IGPMStatusMessage*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMStatusMessage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMStatusMessage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMStatusMessage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ObjectPath : Proc(IGPMStatusMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    error_code : Proc(IGPMStatusMessage*, Win32cr::Foundation::HRESULT),
-    get_ExtensionName : Proc(IGPMStatusMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SettingsName : Proc(IGPMStatusMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    operation_code : Proc(IGPMStatusMessage*, Win32cr::Foundation::HRESULT),
-    get_Message : Proc(IGPMStatusMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMStatusMessageVtable
+    getter query_interface : Proc(IGPMStatusMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMStatusMessage*, UInt32)
+    getter release : Proc(IGPMStatusMessage*, UInt32)
+    getter get_type_info_count : Proc(IGPMStatusMessage*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMStatusMessage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMStatusMessage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMStatusMessage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ObjectPath : Proc(IGPMStatusMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter error_code : Proc(IGPMStatusMessage*, Win32cr::Foundation::HRESULT)
+    getter get_ExtensionName : Proc(IGPMStatusMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SettingsName : Proc(IGPMStatusMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter operation_code : Proc(IGPMStatusMessage*, Win32cr::Foundation::HRESULT)
+    getter get_Message : Proc(IGPMStatusMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ObjectPath, @error_code, @get_ExtensionName, @get_SettingsName, @operation_code, @get_Message)
+    end
+  end
 
   @[Extern]
-  record IGPMStatusMessage, lpVtbl : IGPMStatusMessageVtable* do
+  struct IGPMStatusMessage
     GUID = LibC::GUID.new(0x8496c22f_u32, 0xf3de_u16, 0x4a1f_u16, StaticArray[0x8f_u8, 0x58_u8, 0x60_u8, 0x3c_u8, 0xaa_u8, 0xa9_u8, 0x3d_u8, 0x7b_u8])
+    getter lpVtbl : IGPMStatusMessageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMStatusMessage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2181,80 +2281,84 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMConstantsVtable,
-    query_interface : Proc(IGPMConstants*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMConstants*, UInt32),
-    release : Proc(IGPMConstants*, UInt32),
-    get_type_info_count : Proc(IGPMConstants*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMConstants*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMConstants*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMConstants*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PermGPOApply : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermGPORead : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermGPOEdit : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermGPOEditSecurityAndDelete : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermGPOCustom : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermWMIFilterEdit : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermWMIFilterFullControl : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermWMIFilterCustom : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMLink : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMLogging : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMPlanning : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMGPOCreate : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMWMICreate : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMWMIFullControl : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOPermissions : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOEffectivePermissions : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPODisplayName : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOWMIFilter : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOID : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOComputerExtensions : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOUserExtensions : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertySOMLinks : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPODomain : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyBackupMostRecent : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchOpEquals : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT),
-    get_SearchOpContains : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT),
-    get_SearchOpNotContains : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT),
-    get_SearchOpNotEquals : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT),
-    get_UsePDC : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UseAnyDC : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DoNotUseW2KDC : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SOMSite : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT),
-    get_SOMDomain : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT),
-    get_SOMOU : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT),
-    get_SecurityFlags : Proc(IGPMConstants*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32*, Win32cr::Foundation::HRESULT),
-    get_DoNotValidateDC : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReportHTML : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMReportType*, Win32cr::Foundation::HRESULT),
-    get_ReportXML : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMReportType*, Win32cr::Foundation::HRESULT),
-    get_RSOPModeUnknown : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT),
-    get_RSOPModePlanning : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT),
-    get_RSOPModeLogging : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeUser : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeComputer : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeLocalGroup : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeGlobalGroup : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeUniversalGroup : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeUNCPath : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeUnknown : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_DestinationOptionSameAsSource : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT),
-    get_DestinationOptionNone : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT),
-    get_DestinationOptionByRelativeName : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT),
-    get_DestinationOptionSet : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT),
-    get_MigrationTableOnly : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ProcessSecurity : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopLoggingNoComputer : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopLoggingNoUser : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopPlanningAssumeSlowLink : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopPlanningLoopbackOption : Proc(IGPMConstants*, Win32cr::Foundation::VARIANT_BOOL, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopPlanningAssumeUserWQLFilterTrue : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopPlanningAssumeCompWQLFilterTrue : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMConstantsVtable
+    getter query_interface : Proc(IGPMConstants*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMConstants*, UInt32)
+    getter release : Proc(IGPMConstants*, UInt32)
+    getter get_type_info_count : Proc(IGPMConstants*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMConstants*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMConstants*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMConstants*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPOApply : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPORead : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPOEdit : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPOEditSecurityAndDelete : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPOCustom : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermWMIFilterEdit : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermWMIFilterFullControl : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermWMIFilterCustom : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMLink : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMLogging : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMPlanning : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMGPOCreate : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMWMICreate : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMWMIFullControl : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOPermissions : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOEffectivePermissions : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPODisplayName : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOWMIFilter : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOID : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOComputerExtensions : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOUserExtensions : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertySOMLinks : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPODomain : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyBackupMostRecent : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchOpEquals : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT)
+    getter get_SearchOpContains : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT)
+    getter get_SearchOpNotContains : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT)
+    getter get_SearchOpNotEquals : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT)
+    getter get_UsePDC : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UseAnyDC : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DoNotUseW2KDC : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SOMSite : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT)
+    getter get_SOMDomain : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT)
+    getter get_SOMOU : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityFlags : Proc(IGPMConstants*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DoNotValidateDC : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReportHTML : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMReportType*, Win32cr::Foundation::HRESULT)
+    getter get_ReportXML : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMReportType*, Win32cr::Foundation::HRESULT)
+    getter get_RSOPModeUnknown : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT)
+    getter get_RSOPModePlanning : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT)
+    getter get_RSOPModeLogging : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeUser : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeComputer : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeLocalGroup : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeGlobalGroup : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeUniversalGroup : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeUNCPath : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeUnknown : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationOptionSameAsSource : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationOptionNone : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationOptionByRelativeName : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationOptionSet : Proc(IGPMConstants*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT)
+    getter get_MigrationTableOnly : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ProcessSecurity : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopLoggingNoComputer : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopLoggingNoUser : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopPlanningAssumeSlowLink : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopPlanningLoopbackOption : Proc(IGPMConstants*, Win32cr::Foundation::VARIANT_BOOL, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopPlanningAssumeUserWQLFilterTrue : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopPlanningAssumeCompWQLFilterTrue : Proc(IGPMConstants*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_PermGPOApply, @get_PermGPORead, @get_PermGPOEdit, @get_PermGPOEditSecurityAndDelete, @get_PermGPOCustom, @get_PermWMIFilterEdit, @get_PermWMIFilterFullControl, @get_PermWMIFilterCustom, @get_PermSOMLink, @get_PermSOMLogging, @get_PermSOMPlanning, @get_PermSOMGPOCreate, @get_PermSOMWMICreate, @get_PermSOMWMIFullControl, @get_SearchPropertyGPOPermissions, @get_SearchPropertyGPOEffectivePermissions, @get_SearchPropertyGPODisplayName, @get_SearchPropertyGPOWMIFilter, @get_SearchPropertyGPOID, @get_SearchPropertyGPOComputerExtensions, @get_SearchPropertyGPOUserExtensions, @get_SearchPropertySOMLinks, @get_SearchPropertyGPODomain, @get_SearchPropertyBackupMostRecent, @get_SearchOpEquals, @get_SearchOpContains, @get_SearchOpNotContains, @get_SearchOpNotEquals, @get_UsePDC, @get_UseAnyDC, @get_DoNotUseW2KDC, @get_SOMSite, @get_SOMDomain, @get_SOMOU, @get_SecurityFlags, @get_DoNotValidateDC, @get_ReportHTML, @get_ReportXML, @get_RSOPModeUnknown, @get_RSOPModePlanning, @get_RSOPModeLogging, @get_EntryTypeUser, @get_EntryTypeComputer, @get_EntryTypeLocalGroup, @get_EntryTypeGlobalGroup, @get_EntryTypeUniversalGroup, @get_EntryTypeUNCPath, @get_EntryTypeUnknown, @get_DestinationOptionSameAsSource, @get_DestinationOptionNone, @get_DestinationOptionByRelativeName, @get_DestinationOptionSet, @get_MigrationTableOnly, @get_ProcessSecurity, @get_RsopLoggingNoComputer, @get_RsopLoggingNoUser, @get_RsopPlanningAssumeSlowLink, @get_RsopPlanningLoopbackOption, @get_RsopPlanningAssumeUserWQLFilterTrue, @get_RsopPlanningAssumeCompWQLFilterTrue)
+    end
+  end
 
   @[Extern]
-  record IGPMConstants, lpVtbl : IGPMConstantsVtable* do
+  struct IGPMConstants
     GUID = LibC::GUID.new(0x50ef73e6_u32, 0xd35c_u16, 0x4c8d_u16, StaticArray[0xbe_u8, 0x63_u8, 0x7e_u8, 0xa5_u8, 0xd2_u8, 0xaa_u8, 0xc5_u8, 0xc4_u8])
+    getter lpVtbl : IGPMConstantsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMConstants*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2460,23 +2564,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMResultVtable,
-    query_interface : Proc(IGPMResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMResult*, UInt32),
-    release : Proc(IGPMResult*, UInt32),
-    get_type_info_count : Proc(IGPMResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IGPMResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_Result : Proc(IGPMResult*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    overall_status : Proc(IGPMResult*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMResultVtable
+    getter query_interface : Proc(IGPMResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMResult*, UInt32)
+    getter release : Proc(IGPMResult*, UInt32)
+    getter get_type_info_count : Proc(IGPMResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IGPMResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Result : Proc(IGPMResult*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter overall_status : Proc(IGPMResult*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Status, @get_Result, @overall_status)
+    end
+  end
 
   @[Extern]
-  record IGPMResult, lpVtbl : IGPMResultVtable* do
+  struct IGPMResult
     GUID = LibC::GUID.new(0x86dff7e9_u32, 0xf76f_u16, 0x42ab_u16, StaticArray[0x95_u8, 0x70_u8, 0xce_u8, 0xbc_u8, 0x6b_u8, 0xe8_u8, 0xa5_u8, 0x2d_u8])
+    getter lpVtbl : IGPMResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2511,23 +2619,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMMapEntryCollectionVtable,
-    query_interface : Proc(IGPMMapEntryCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMMapEntryCollection*, UInt32),
-    release : Proc(IGPMMapEntryCollection*, UInt32),
-    get_type_info_count : Proc(IGPMMapEntryCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMMapEntryCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMMapEntryCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMMapEntryCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMMapEntryCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMMapEntryCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMMapEntryCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMMapEntryCollectionVtable
+    getter query_interface : Proc(IGPMMapEntryCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMMapEntryCollection*, UInt32)
+    getter release : Proc(IGPMMapEntryCollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMMapEntryCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMMapEntryCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMMapEntryCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMMapEntryCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMMapEntryCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMMapEntryCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMMapEntryCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMMapEntryCollection, lpVtbl : IGPMMapEntryCollectionVtable* do
+  struct IGPMMapEntryCollection
     GUID = LibC::GUID.new(0xbb0bf49b_u32, 0xe53f_u16, 0x443f_u16, StaticArray[0xb8_u8, 0x7_u8, 0x8b_u8, 0xe2_u8, 0x2b_u8, 0xfb_u8, 0x6d_u8, 0x42_u8])
+    getter lpVtbl : IGPMMapEntryCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMMapEntryCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2562,24 +2674,28 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMMapEntryVtable,
-    query_interface : Proc(IGPMMapEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMMapEntry*, UInt32),
-    release : Proc(IGPMMapEntry*, UInt32),
-    get_type_info_count : Proc(IGPMMapEntry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMMapEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMMapEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMMapEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Source : Proc(IGPMMapEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Destination : Proc(IGPMMapEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DestinationOption : Proc(IGPMMapEntry*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT),
-    get_EntryType : Proc(IGPMMapEntry*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMMapEntryVtable
+    getter query_interface : Proc(IGPMMapEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMMapEntry*, UInt32)
+    getter release : Proc(IGPMMapEntry*, UInt32)
+    getter get_type_info_count : Proc(IGPMMapEntry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMMapEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMMapEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMMapEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Source : Proc(IGPMMapEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Destination : Proc(IGPMMapEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationOption : Proc(IGPMMapEntry*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT)
+    getter get_EntryType : Proc(IGPMMapEntry*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Source, @get_Destination, @get_DestinationOption, @get_EntryType)
+    end
+  end
 
   @[Extern]
-  record IGPMMapEntry, lpVtbl : IGPMMapEntryVtable* do
+  struct IGPMMapEntry
     GUID = LibC::GUID.new(0x8e79ad06_u32, 0x2381_u16, 0x4444_u16, StaticArray[0xbe_u8, 0x4c_u8, 0xff_u8, 0x69_u8, 0x3e_u8, 0x6e_u8, 0x6f_u8, 0x2b_u8])
+    getter lpVtbl : IGPMMapEntryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMMapEntry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2617,28 +2733,32 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMMigrationTableVtable,
-    query_interface : Proc(IGPMMigrationTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMMigrationTable*, UInt32),
-    release : Proc(IGPMMigrationTable*, UInt32),
-    get_type_info_count : Proc(IGPMMigrationTable*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMMigrationTable*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMMigrationTable*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMMigrationTable*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    save : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add : Proc(IGPMMigrationTable*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_entry : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Win32cr::System::GroupPolicy::GPMEntryType, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_entry : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_entry : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    update_destination : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    validate : Proc(IGPMMigrationTable*, Void**, Win32cr::Foundation::HRESULT),
-    get_entries : Proc(IGPMMigrationTable*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMMigrationTableVtable
+    getter query_interface : Proc(IGPMMigrationTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMMigrationTable*, UInt32)
+    getter release : Proc(IGPMMigrationTable*, UInt32)
+    getter get_type_info_count : Proc(IGPMMigrationTable*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMMigrationTable*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMMigrationTable*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMMigrationTable*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IGPMMigrationTable*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_entry : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Win32cr::System::GroupPolicy::GPMEntryType, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_entry : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_entry : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter update_destination : Proc(IGPMMigrationTable*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter validate : Proc(IGPMMigrationTable*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_entries : Proc(IGPMMigrationTable*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @save, @add, @add_entry, @get_entry, @delete_entry, @update_destination, @validate, @get_entries)
+    end
+  end
 
   @[Extern]
-  record IGPMMigrationTable, lpVtbl : IGPMMigrationTableVtable* do
+  struct IGPMMigrationTable
     GUID = LibC::GUID.new(0x48f823b1_u32, 0xefaf_u16, 0x470b_u16, StaticArray[0xb6_u8, 0xed_u8, 0x40_u8, 0xd1_u8, 0x4e_u8, 0xe1_u8, 0xa4_u8, 0xec_u8])
+    getter lpVtbl : IGPMMigrationTableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMMigrationTable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2688,24 +2808,28 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMBackupDirExVtable,
-    query_interface : Proc(IGPMBackupDirEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMBackupDirEx*, UInt32),
-    release : Proc(IGPMBackupDirEx*, UInt32),
-    get_type_info_count : Proc(IGPMBackupDirEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMBackupDirEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMBackupDirEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMBackupDirEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BackupDir : Proc(IGPMBackupDirEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BackupType : Proc(IGPMBackupDirEx*, Win32cr::System::GroupPolicy::GPMBackupType*, Win32cr::Foundation::HRESULT),
-    get_backup : Proc(IGPMBackupDirEx*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    search_backups : Proc(IGPMBackupDirEx*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMBackupDirExVtable
+    getter query_interface : Proc(IGPMBackupDirEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMBackupDirEx*, UInt32)
+    getter release : Proc(IGPMBackupDirEx*, UInt32)
+    getter get_type_info_count : Proc(IGPMBackupDirEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMBackupDirEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMBackupDirEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMBackupDirEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BackupDir : Proc(IGPMBackupDirEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BackupType : Proc(IGPMBackupDirEx*, Win32cr::System::GroupPolicy::GPMBackupType*, Win32cr::Foundation::HRESULT)
+    getter get_backup : Proc(IGPMBackupDirEx*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter search_backups : Proc(IGPMBackupDirEx*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_BackupDir, @get_BackupType, @get_backup, @search_backups)
+    end
+  end
 
   @[Extern]
-  record IGPMBackupDirEx, lpVtbl : IGPMBackupDirExVtable* do
+  struct IGPMBackupDirEx
     GUID = LibC::GUID.new(0xf8dc55ed_u32, 0x3ba0_u16, 0x4864_u16, StaticArray[0xaa_u8, 0xd4_u8, 0xd3_u8, 0x65_u8, 0x18_u8, 0x9e_u8, 0xe1_u8, 0xd5_u8])
+    getter lpVtbl : IGPMBackupDirExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMBackupDirEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2743,23 +2867,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMStarterGPOBackupCollectionVtable,
-    query_interface : Proc(IGPMStarterGPOBackupCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMStarterGPOBackupCollection*, UInt32),
-    release : Proc(IGPMStarterGPOBackupCollection*, UInt32),
-    get_type_info_count : Proc(IGPMStarterGPOBackupCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMStarterGPOBackupCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMStarterGPOBackupCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMStarterGPOBackupCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMStarterGPOBackupCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMStarterGPOBackupCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMStarterGPOBackupCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMStarterGPOBackupCollectionVtable
+    getter query_interface : Proc(IGPMStarterGPOBackupCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMStarterGPOBackupCollection*, UInt32)
+    getter release : Proc(IGPMStarterGPOBackupCollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMStarterGPOBackupCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMStarterGPOBackupCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMStarterGPOBackupCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMStarterGPOBackupCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMStarterGPOBackupCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMStarterGPOBackupCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMStarterGPOBackupCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMStarterGPOBackupCollection, lpVtbl : IGPMStarterGPOBackupCollectionVtable* do
+  struct IGPMStarterGPOBackupCollection
     GUID = LibC::GUID.new(0xc998031d_u32, 0xadd0_u16, 0x4bb5_u16, StaticArray[0x8d_u8, 0xea_u8, 0x29_u8, 0x85_u8, 0x5_u8, 0xd8_u8, 0x42_u8, 0x3b_u8])
+    getter lpVtbl : IGPMStarterGPOBackupCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMStarterGPOBackupCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2794,31 +2922,35 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMStarterGPOBackupVtable,
-    query_interface : Proc(IGPMStarterGPOBackup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMStarterGPOBackup*, UInt32),
-    release : Proc(IGPMStarterGPOBackup*, UInt32),
-    get_type_info_count : Proc(IGPMStarterGPOBackup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMStarterGPOBackup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMStarterGPOBackup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMStarterGPOBackup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BackupDir : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Comment : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Domain : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_StarterGPOID : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ID : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Timestamp : Proc(IGPMStarterGPOBackup*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IGPMStarterGPOBackup*, Win32cr::System::GroupPolicy::GPMStarterGPOType*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::HRESULT),
-    generate_report : Proc(IGPMStarterGPOBackup*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report_to_file : Proc(IGPMStarterGPOBackup*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMStarterGPOBackupVtable
+    getter query_interface : Proc(IGPMStarterGPOBackup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMStarterGPOBackup*, UInt32)
+    getter release : Proc(IGPMStarterGPOBackup*, UInt32)
+    getter get_type_info_count : Proc(IGPMStarterGPOBackup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMStarterGPOBackup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMStarterGPOBackup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMStarterGPOBackup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BackupDir : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Comment : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Domain : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_StarterGPOID : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ID : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Timestamp : Proc(IGPMStarterGPOBackup*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IGPMStarterGPOBackup*, Win32cr::System::GroupPolicy::GPMStarterGPOType*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IGPMStarterGPOBackup*, Win32cr::Foundation::HRESULT)
+    getter generate_report : Proc(IGPMStarterGPOBackup*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report_to_file : Proc(IGPMStarterGPOBackup*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_BackupDir, @get_Comment, @get_DisplayName, @get_Domain, @get_StarterGPOID, @get_ID, @get_Timestamp, @get_Type, @delete, @generate_report, @generate_report_to_file)
+    end
+  end
 
   @[Extern]
-  record IGPMStarterGPOBackup, lpVtbl : IGPMStarterGPOBackupVtable* do
+  struct IGPMStarterGPOBackup
     GUID = LibC::GUID.new(0x51d98eda_u32, 0xa87e_u16, 0x43dd_u16, StaticArray[0xb8_u8, 0xa_u8, 0xb_u8, 0x66_u8, 0xef_u8, 0x19_u8, 0x38_u8, 0xd6_u8])
+    getter lpVtbl : IGPMStarterGPOBackupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMStarterGPOBackup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2877,34 +3009,38 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPM2Vtable,
-    query_interface : Proc(IGPM2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPM2*, UInt32),
-    release : Proc(IGPM2*, UInt32),
-    get_type_info_count : Proc(IGPM2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPM2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPM2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPM2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_domain : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_backup_dir : Proc(IGPM2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_sites_container : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_rsop : Proc(IGPM2*, Win32cr::System::GroupPolicy::GPMRSOPMode, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_permission : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::System::GroupPolicy::GPMPermissionType, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_search_criteria : Proc(IGPM2*, Void**, Win32cr::Foundation::HRESULT),
-    create_trustee : Proc(IGPM2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_client_side_extensions : Proc(IGPM2*, Void**, Win32cr::Foundation::HRESULT),
-    get_constants : Proc(IGPM2*, Void**, Win32cr::Foundation::HRESULT),
-    get_migration_table : Proc(IGPM2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_migration_table : Proc(IGPM2*, Void**, Win32cr::Foundation::HRESULT),
-    initialize_reporting : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_backup_dir_ex : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::System::GroupPolicy::GPMBackupType, Void**, Win32cr::Foundation::HRESULT),
-    initialize_reporting_ex : Proc(IGPM2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IGPM2Vtable
+    getter query_interface : Proc(IGPM2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPM2*, UInt32)
+    getter release : Proc(IGPM2*, UInt32)
+    getter get_type_info_count : Proc(IGPM2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPM2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPM2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPM2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_domain : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_backup_dir : Proc(IGPM2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_sites_container : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_rsop : Proc(IGPM2*, Win32cr::System::GroupPolicy::GPMRSOPMode, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_permission : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::System::GroupPolicy::GPMPermissionType, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_search_criteria : Proc(IGPM2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_trustee : Proc(IGPM2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_client_side_extensions : Proc(IGPM2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_constants : Proc(IGPM2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_migration_table : Proc(IGPM2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_migration_table : Proc(IGPM2*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_reporting : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_backup_dir_ex : Proc(IGPM2*, Win32cr::Foundation::BSTR, Win32cr::System::GroupPolicy::GPMBackupType, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_reporting_ex : Proc(IGPM2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_domain, @get_backup_dir, @get_sites_container, @get_rsop, @create_permission, @create_search_criteria, @create_trustee, @get_client_side_extensions, @get_constants, @get_migration_table, @create_migration_table, @initialize_reporting, @get_backup_dir_ex, @initialize_reporting_ex)
+    end
+  end
 
   @[Extern]
-  record IGPM2, lpVtbl : IGPM2Vtable* do
+  struct IGPM2
     GUID = LibC::GUID.new(0x238f8a_u32, 0x3d86_u16, 0x41ac_u16, StaticArray[0x8f_u8, 0x5e_u8, 0x6_u8, 0xa6_u8, 0x63_u8, 0x8a_u8, 0x63_u8, 0x4a_u8])
+    getter lpVtbl : IGPM2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPM2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2972,41 +3108,45 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMStarterGPOVtable,
-    query_interface : Proc(IGPMStarterGPO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMStarterGPO*, UInt32),
-    release : Proc(IGPMStarterGPO*, UInt32),
-    get_type_info_count : Proc(IGPMStarterGPO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMStarterGPO*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMStarterGPO*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMStarterGPO*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Author : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Product : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IGPMStarterGPO*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ID : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ModifiedTime : Proc(IGPMStarterGPO*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IGPMStarterGPO*, Win32cr::System::GroupPolicy::GPMStarterGPOType*, Win32cr::Foundation::HRESULT),
-    get_ComputerVersion : Proc(IGPMStarterGPO*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_UserVersion : Proc(IGPMStarterGPO*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_StarterGPOVersion : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IGPMStarterGPO*, Win32cr::Foundation::HRESULT),
-    save : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    backup : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IGPMStarterGPO*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report : Proc(IGPMStarterGPO*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report_to_file : Proc(IGPMStarterGPO*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_security_info : Proc(IGPMStarterGPO*, Void**, Win32cr::Foundation::HRESULT),
-    set_security_info : Proc(IGPMStarterGPO*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMStarterGPOVtable
+    getter query_interface : Proc(IGPMStarterGPO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMStarterGPO*, UInt32)
+    getter release : Proc(IGPMStarterGPO*, UInt32)
+    getter get_type_info_count : Proc(IGPMStarterGPO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMStarterGPO*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMStarterGPO*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMStarterGPO*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Author : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Product : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IGPMStarterGPO*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ID : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ModifiedTime : Proc(IGPMStarterGPO*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IGPMStarterGPO*, Win32cr::System::GroupPolicy::GPMStarterGPOType*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerVersion : Proc(IGPMStarterGPO*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_UserVersion : Proc(IGPMStarterGPO*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_StarterGPOVersion : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IGPMStarterGPO*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter backup : Proc(IGPMStarterGPO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IGPMStarterGPO*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report : Proc(IGPMStarterGPO*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report_to_file : Proc(IGPMStarterGPO*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_security_info : Proc(IGPMStarterGPO*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_security_info : Proc(IGPMStarterGPO*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DisplayName, @put_DisplayName, @get_Description, @put_Description, @get_Author, @get_Product, @get_CreationTime, @get_ID, @get_ModifiedTime, @get_Type, @get_ComputerVersion, @get_UserVersion, @get_StarterGPOVersion, @delete, @save, @backup, @copy_to, @generate_report, @generate_report_to_file, @get_security_info, @set_security_info)
+    end
+  end
 
   @[Extern]
-  record IGPMStarterGPO, lpVtbl : IGPMStarterGPOVtable* do
+  struct IGPMStarterGPO
     GUID = LibC::GUID.new(0xdfc3f61b_u32, 0x8880_u16, 0x4490_u16, StaticArray[0x93_u8, 0x37_u8, 0xd2_u8, 0x9c_u8, 0x7b_u8, 0xa8_u8, 0xc2_u8, 0xf0_u8])
+    getter lpVtbl : IGPMStarterGPOVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMStarterGPO*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3095,23 +3235,27 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMStarterGPOCollectionVtable,
-    query_interface : Proc(IGPMStarterGPOCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMStarterGPOCollection*, UInt32),
-    release : Proc(IGPMStarterGPOCollection*, UInt32),
-    get_type_info_count : Proc(IGPMStarterGPOCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMStarterGPOCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMStarterGPOCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMStarterGPOCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IGPMStarterGPOCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IGPMStarterGPOCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IGPMStarterGPOCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMStarterGPOCollectionVtable
+    getter query_interface : Proc(IGPMStarterGPOCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMStarterGPOCollection*, UInt32)
+    getter release : Proc(IGPMStarterGPOCollection*, UInt32)
+    getter get_type_info_count : Proc(IGPMStarterGPOCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMStarterGPOCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMStarterGPOCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMStarterGPOCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IGPMStarterGPOCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IGPMStarterGPOCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IGPMStarterGPOCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IGPMStarterGPOCollection, lpVtbl : IGPMStarterGPOCollectionVtable* do
+  struct IGPMStarterGPOCollection
     GUID = LibC::GUID.new(0x2e522729_u32, 0x2219_u16, 0x44ad_u16, StaticArray[0x93_u8, 0x3a_u8, 0x64_u8, 0xdf_u8, 0xd6_u8, 0x50_u8, 0xc4_u8, 0x23_u8])
+    getter lpVtbl : IGPMStarterGPOCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMStarterGPOCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3146,36 +3290,40 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMDomain2Vtable,
-    query_interface : Proc(IGPMDomain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMDomain2*, UInt32),
-    release : Proc(IGPMDomain2*, UInt32),
-    get_type_info_count : Proc(IGPMDomain2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMDomain2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMDomain2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMDomain2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DomainController : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Domain : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_gpo : Proc(IGPMDomain2*, Void**, Win32cr::Foundation::HRESULT),
-    get_gpo : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_gp_os : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    restore_gpo : Proc(IGPMDomain2*, Void*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_som : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_so_ms : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_wmi_filter : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_wmi_filters : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_starter_gpo : Proc(IGPMDomain2*, Void**, Win32cr::Foundation::HRESULT),
-    create_gpo_from_starter_gpo : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_starter_gpo : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_starter_gp_os : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    load_starter_gpo : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    restore_starter_gpo : Proc(IGPMDomain2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGPMDomain2Vtable
+    getter query_interface : Proc(IGPMDomain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMDomain2*, UInt32)
+    getter release : Proc(IGPMDomain2*, UInt32)
+    getter get_type_info_count : Proc(IGPMDomain2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMDomain2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMDomain2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMDomain2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DomainController : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Domain : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_gpo : Proc(IGPMDomain2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gpo : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_gp_os : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter restore_gpo : Proc(IGPMDomain2*, Void*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_som : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_so_ms : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_wmi_filter : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_wmi_filters : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_starter_gpo : Proc(IGPMDomain2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gpo_from_starter_gpo : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_starter_gpo : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_starter_gp_os : Proc(IGPMDomain2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter load_starter_gpo : Proc(IGPMDomain2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter restore_starter_gpo : Proc(IGPMDomain2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DomainController, @get_Domain, @create_gpo, @get_gpo, @search_gp_os, @restore_gpo, @get_som, @search_so_ms, @get_wmi_filter, @search_wmi_filters, @create_starter_gpo, @create_gpo_from_starter_gpo, @get_starter_gpo, @search_starter_gp_os, @load_starter_gpo, @restore_starter_gpo)
+    end
+  end
 
   @[Extern]
-  record IGPMDomain2, lpVtbl : IGPMDomain2Vtable* do
+  struct IGPMDomain2
     GUID = LibC::GUID.new(0x7ca6bb8b_u32, 0xf1eb_u16, 0x490a_u16, StaticArray[0x93_u8, 0x8d_u8, 0x3c_u8, 0x4e_u8, 0x51_u8, 0xc7_u8, 0x68_u8, 0xe6_u8])
+    getter lpVtbl : IGPMDomain2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMDomain2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3249,95 +3397,99 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMConstants2Vtable,
-    query_interface : Proc(IGPMConstants2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMConstants2*, UInt32),
-    release : Proc(IGPMConstants2*, UInt32),
-    get_type_info_count : Proc(IGPMConstants2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMConstants2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMConstants2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMConstants2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PermGPOApply : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermGPORead : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermGPOEdit : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermGPOEditSecurityAndDelete : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermGPOCustom : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermWMIFilterEdit : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermWMIFilterFullControl : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermWMIFilterCustom : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMLink : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMLogging : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMPlanning : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMGPOCreate : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMWMICreate : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermSOMWMIFullControl : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOPermissions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOEffectivePermissions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPODisplayName : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOWMIFilter : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOID : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOComputerExtensions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPOUserExtensions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertySOMLinks : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyGPODomain : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyBackupMostRecent : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchOpEquals : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT),
-    get_SearchOpContains : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT),
-    get_SearchOpNotContains : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT),
-    get_SearchOpNotEquals : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT),
-    get_UsePDC : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UseAnyDC : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DoNotUseW2KDC : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SOMSite : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT),
-    get_SOMDomain : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT),
-    get_SOMOU : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT),
-    get_SecurityFlags : Proc(IGPMConstants2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32*, Win32cr::Foundation::HRESULT),
-    get_DoNotValidateDC : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReportHTML : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMReportType*, Win32cr::Foundation::HRESULT),
-    get_ReportXML : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMReportType*, Win32cr::Foundation::HRESULT),
-    get_RSOPModeUnknown : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT),
-    get_RSOPModePlanning : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT),
-    get_RSOPModeLogging : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeUser : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeComputer : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeLocalGroup : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeGlobalGroup : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeUniversalGroup : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeUNCPath : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_EntryTypeUnknown : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT),
-    get_DestinationOptionSameAsSource : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT),
-    get_DestinationOptionNone : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT),
-    get_DestinationOptionByRelativeName : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT),
-    get_DestinationOptionSet : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT),
-    get_MigrationTableOnly : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ProcessSecurity : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopLoggingNoComputer : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopLoggingNoUser : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopPlanningAssumeSlowLink : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopPlanningLoopbackOption : Proc(IGPMConstants2*, Win32cr::Foundation::VARIANT_BOOL, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopPlanningAssumeUserWQLFilterTrue : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RsopPlanningAssumeCompWQLFilterTrue : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BackupTypeGPO : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMBackupType*, Win32cr::Foundation::HRESULT),
-    get_BackupTypeStarterGPO : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMBackupType*, Win32cr::Foundation::HRESULT),
-    get_StarterGPOTypeSystem : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMStarterGPOType*, Win32cr::Foundation::HRESULT),
-    get_StarterGPOTypeCustom : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMStarterGPOType*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyStarterGPOPermissions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyStarterGPOEffectivePermissions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyStarterGPODisplayName : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyStarterGPOID : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_SearchPropertyStarterGPODomain : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT),
-    get_PermStarterGPORead : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermStarterGPOEdit : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermStarterGPOFullControl : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_PermStarterGPOCustom : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT),
-    get_ReportLegacy : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMReportingOptions*, Win32cr::Foundation::HRESULT),
-    get_ReportComments : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMReportingOptions*, Win32cr::Foundation::HRESULT)
-
+  struct IGPMConstants2Vtable
+    getter query_interface : Proc(IGPMConstants2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMConstants2*, UInt32)
+    getter release : Proc(IGPMConstants2*, UInt32)
+    getter get_type_info_count : Proc(IGPMConstants2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMConstants2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMConstants2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMConstants2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPOApply : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPORead : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPOEdit : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPOEditSecurityAndDelete : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermGPOCustom : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermWMIFilterEdit : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermWMIFilterFullControl : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermWMIFilterCustom : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMLink : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMLogging : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMPlanning : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMGPOCreate : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMWMICreate : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermSOMWMIFullControl : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOPermissions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOEffectivePermissions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPODisplayName : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOWMIFilter : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOID : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOComputerExtensions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPOUserExtensions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertySOMLinks : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyGPODomain : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyBackupMostRecent : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchOpEquals : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT)
+    getter get_SearchOpContains : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT)
+    getter get_SearchOpNotContains : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT)
+    getter get_SearchOpNotEquals : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchOperation*, Win32cr::Foundation::HRESULT)
+    getter get_UsePDC : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UseAnyDC : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DoNotUseW2KDC : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SOMSite : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT)
+    getter get_SOMDomain : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT)
+    getter get_SOMOU : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSOMType*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityFlags : Proc(IGPMConstants2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DoNotValidateDC : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReportHTML : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMReportType*, Win32cr::Foundation::HRESULT)
+    getter get_ReportXML : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMReportType*, Win32cr::Foundation::HRESULT)
+    getter get_RSOPModeUnknown : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT)
+    getter get_RSOPModePlanning : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT)
+    getter get_RSOPModeLogging : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMRSOPMode*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeUser : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeComputer : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeLocalGroup : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeGlobalGroup : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeUniversalGroup : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeUNCPath : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_EntryTypeUnknown : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMEntryType*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationOptionSameAsSource : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationOptionNone : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationOptionByRelativeName : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationOptionSet : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMDestinationOption*, Win32cr::Foundation::HRESULT)
+    getter get_MigrationTableOnly : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ProcessSecurity : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopLoggingNoComputer : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopLoggingNoUser : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopPlanningAssumeSlowLink : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopPlanningLoopbackOption : Proc(IGPMConstants2*, Win32cr::Foundation::VARIANT_BOOL, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopPlanningAssumeUserWQLFilterTrue : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RsopPlanningAssumeCompWQLFilterTrue : Proc(IGPMConstants2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BackupTypeGPO : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMBackupType*, Win32cr::Foundation::HRESULT)
+    getter get_BackupTypeStarterGPO : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMBackupType*, Win32cr::Foundation::HRESULT)
+    getter get_StarterGPOTypeSystem : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMStarterGPOType*, Win32cr::Foundation::HRESULT)
+    getter get_StarterGPOTypeCustom : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMStarterGPOType*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyStarterGPOPermissions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyStarterGPOEffectivePermissions : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyStarterGPODisplayName : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyStarterGPOID : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_SearchPropertyStarterGPODomain : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMSearchProperty*, Win32cr::Foundation::HRESULT)
+    getter get_PermStarterGPORead : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermStarterGPOEdit : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermStarterGPOFullControl : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_PermStarterGPOCustom : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMPermissionType*, Win32cr::Foundation::HRESULT)
+    getter get_ReportLegacy : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMReportingOptions*, Win32cr::Foundation::HRESULT)
+    getter get_ReportComments : Proc(IGPMConstants2*, Win32cr::System::GroupPolicy::GPMReportingOptions*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_PermGPOApply, @get_PermGPORead, @get_PermGPOEdit, @get_PermGPOEditSecurityAndDelete, @get_PermGPOCustom, @get_PermWMIFilterEdit, @get_PermWMIFilterFullControl, @get_PermWMIFilterCustom, @get_PermSOMLink, @get_PermSOMLogging, @get_PermSOMPlanning, @get_PermSOMGPOCreate, @get_PermSOMWMICreate, @get_PermSOMWMIFullControl, @get_SearchPropertyGPOPermissions, @get_SearchPropertyGPOEffectivePermissions, @get_SearchPropertyGPODisplayName, @get_SearchPropertyGPOWMIFilter, @get_SearchPropertyGPOID, @get_SearchPropertyGPOComputerExtensions, @get_SearchPropertyGPOUserExtensions, @get_SearchPropertySOMLinks, @get_SearchPropertyGPODomain, @get_SearchPropertyBackupMostRecent, @get_SearchOpEquals, @get_SearchOpContains, @get_SearchOpNotContains, @get_SearchOpNotEquals, @get_UsePDC, @get_UseAnyDC, @get_DoNotUseW2KDC, @get_SOMSite, @get_SOMDomain, @get_SOMOU, @get_SecurityFlags, @get_DoNotValidateDC, @get_ReportHTML, @get_ReportXML, @get_RSOPModeUnknown, @get_RSOPModePlanning, @get_RSOPModeLogging, @get_EntryTypeUser, @get_EntryTypeComputer, @get_EntryTypeLocalGroup, @get_EntryTypeGlobalGroup, @get_EntryTypeUniversalGroup, @get_EntryTypeUNCPath, @get_EntryTypeUnknown, @get_DestinationOptionSameAsSource, @get_DestinationOptionNone, @get_DestinationOptionByRelativeName, @get_DestinationOptionSet, @get_MigrationTableOnly, @get_ProcessSecurity, @get_RsopLoggingNoComputer, @get_RsopLoggingNoUser, @get_RsopPlanningAssumeSlowLink, @get_RsopPlanningLoopbackOption, @get_RsopPlanningAssumeUserWQLFilterTrue, @get_RsopPlanningAssumeCompWQLFilterTrue, @get_BackupTypeGPO, @get_BackupTypeStarterGPO, @get_StarterGPOTypeSystem, @get_StarterGPOTypeCustom, @get_SearchPropertyStarterGPOPermissions, @get_SearchPropertyStarterGPOEffectivePermissions, @get_SearchPropertyStarterGPODisplayName, @get_SearchPropertyStarterGPOID, @get_SearchPropertyStarterGPODomain, @get_PermStarterGPORead, @get_PermStarterGPOEdit, @get_PermStarterGPOFullControl, @get_PermStarterGPOCustom, @get_ReportLegacy, @get_ReportComments)
+    end
+  end
 
   @[Extern]
-  record IGPMConstants2, lpVtbl : IGPMConstants2Vtable* do
+  struct IGPMConstants2
     GUID = LibC::GUID.new(0x5ae21b0_u32, 0xac09_u16, 0x4032_u16, StaticArray[0xa2_u8, 0x6f_u8, 0x9e_u8, 0x7d_u8, 0xa7_u8, 0x86_u8, 0xdc_u8, 0x19_u8])
+    getter lpVtbl : IGPMConstants2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMConstants2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3588,51 +3740,55 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMGPO2Vtable,
-    query_interface : Proc(IGPMGPO2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMGPO2*, UInt32),
-    release : Proc(IGPMGPO2*, UInt32),
-    get_type_info_count : Proc(IGPMGPO2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMGPO2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMGPO2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMGPO2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ID : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DomainName : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IGPMGPO2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ModificationTime : Proc(IGPMGPO2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_UserDSVersionNumber : Proc(IGPMGPO2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ComputerDSVersionNumber : Proc(IGPMGPO2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UserSysvolVersionNumber : Proc(IGPMGPO2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ComputerSysvolVersionNumber : Proc(IGPMGPO2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_wmi_filter : Proc(IGPMGPO2*, Void**, Win32cr::Foundation::HRESULT),
-    set_wmi_filter : Proc(IGPMGPO2*, Void*, Win32cr::Foundation::HRESULT),
-    set_user_enabled : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_computer_enabled : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    is_user_enabled : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_computer_enabled : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_security_info : Proc(IGPMGPO2*, Void**, Win32cr::Foundation::HRESULT),
-    set_security_info : Proc(IGPMGPO2*, Void*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IGPMGPO2*, Win32cr::Foundation::HRESULT),
-    backup : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    import : Proc(IGPMGPO2*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report : Proc(IGPMGPO2*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report_to_file : Proc(IGPMGPO2*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IGPMGPO2*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    set_security_descriptor : Proc(IGPMGPO2*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    get_security_descriptor : Proc(IGPMGPO2*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    is_acl_consistent : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    make_acl_consistent : Proc(IGPMGPO2*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IGPMGPO2Vtable
+    getter query_interface : Proc(IGPMGPO2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMGPO2*, UInt32)
+    getter release : Proc(IGPMGPO2*, UInt32)
+    getter get_type_info_count : Proc(IGPMGPO2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMGPO2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMGPO2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMGPO2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ID : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DomainName : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IGPMGPO2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ModificationTime : Proc(IGPMGPO2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_UserDSVersionNumber : Proc(IGPMGPO2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerDSVersionNumber : Proc(IGPMGPO2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UserSysvolVersionNumber : Proc(IGPMGPO2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerSysvolVersionNumber : Proc(IGPMGPO2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_wmi_filter : Proc(IGPMGPO2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_wmi_filter : Proc(IGPMGPO2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_user_enabled : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_computer_enabled : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter is_user_enabled : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_computer_enabled : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_security_info : Proc(IGPMGPO2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_security_info : Proc(IGPMGPO2*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IGPMGPO2*, Win32cr::Foundation::HRESULT)
+    getter backup : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter import : Proc(IGPMGPO2*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report : Proc(IGPMGPO2*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report_to_file : Proc(IGPMGPO2*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IGPMGPO2*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_security_descriptor : Proc(IGPMGPO2*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_security_descriptor : Proc(IGPMGPO2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_acl_consistent : Proc(IGPMGPO2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter make_acl_consistent : Proc(IGPMGPO2*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IGPMGPO2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DisplayName, @put_DisplayName, @get_Path, @get_ID, @get_DomainName, @get_CreationTime, @get_ModificationTime, @get_UserDSVersionNumber, @get_ComputerDSVersionNumber, @get_UserSysvolVersionNumber, @get_ComputerSysvolVersionNumber, @get_wmi_filter, @set_wmi_filter, @set_user_enabled, @set_computer_enabled, @is_user_enabled, @is_computer_enabled, @get_security_info, @set_security_info, @delete, @backup, @import, @generate_report, @generate_report_to_file, @copy_to, @set_security_descriptor, @get_security_descriptor, @is_acl_consistent, @make_acl_consistent, @get_Description, @put_Description)
+    end
+  end
 
   @[Extern]
-  record IGPMGPO2, lpVtbl : IGPMGPO2Vtable* do
+  struct IGPMGPO2
     GUID = LibC::GUID.new(0x8a66a210_u32, 0xb78b_u16, 0x4d99_u16, StaticArray[0x88_u8, 0xe2_u8, 0xc3_u8, 0x6_u8, 0xa8_u8, 0x17_u8, 0xc9_u8, 0x25_u8])
+    getter lpVtbl : IGPMGPO2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMGPO2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3751,40 +3907,44 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMDomain3Vtable,
-    query_interface : Proc(IGPMDomain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMDomain3*, UInt32),
-    release : Proc(IGPMDomain3*, UInt32),
-    get_type_info_count : Proc(IGPMDomain3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMDomain3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMDomain3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMDomain3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DomainController : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Domain : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_gpo : Proc(IGPMDomain3*, Void**, Win32cr::Foundation::HRESULT),
-    get_gpo : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_gp_os : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    restore_gpo : Proc(IGPMDomain3*, Void*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_som : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_so_ms : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_wmi_filter : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_wmi_filters : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_starter_gpo : Proc(IGPMDomain3*, Void**, Win32cr::Foundation::HRESULT),
-    create_gpo_from_starter_gpo : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_starter_gpo : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    search_starter_gp_os : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    load_starter_gpo : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    restore_starter_gpo : Proc(IGPMDomain3*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report : Proc(IGPMDomain3*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_InfrastructureDC : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_InfrastructureDC : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_InfrastructureFlags : Proc(IGPMDomain3*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IGPMDomain3Vtable
+    getter query_interface : Proc(IGPMDomain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMDomain3*, UInt32)
+    getter release : Proc(IGPMDomain3*, UInt32)
+    getter get_type_info_count : Proc(IGPMDomain3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMDomain3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMDomain3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMDomain3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DomainController : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Domain : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_gpo : Proc(IGPMDomain3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gpo : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_gp_os : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter restore_gpo : Proc(IGPMDomain3*, Void*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_som : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_so_ms : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_wmi_filter : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_wmi_filters : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_starter_gpo : Proc(IGPMDomain3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gpo_from_starter_gpo : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_starter_gpo : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter search_starter_gp_os : Proc(IGPMDomain3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter load_starter_gpo : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter restore_starter_gpo : Proc(IGPMDomain3*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report : Proc(IGPMDomain3*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InfrastructureDC : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_InfrastructureDC : Proc(IGPMDomain3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_InfrastructureFlags : Proc(IGPMDomain3*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DomainController, @get_Domain, @create_gpo, @get_gpo, @search_gp_os, @restore_gpo, @get_som, @search_so_ms, @get_wmi_filter, @search_wmi_filters, @create_starter_gpo, @create_gpo_from_starter_gpo, @get_starter_gpo, @search_starter_gp_os, @load_starter_gpo, @restore_starter_gpo, @generate_report, @get_InfrastructureDC, @put_InfrastructureDC, @put_InfrastructureFlags)
+    end
+  end
 
   @[Extern]
-  record IGPMDomain3, lpVtbl : IGPMDomain3Vtable* do
+  struct IGPMDomain3
     GUID = LibC::GUID.new(0x77fdfe_u32, 0x88c7_u16, 0x4acf_u16, StaticArray[0xa1_u8, 0x1d_u8, 0xd1_u8, 0xa_u8, 0x7c_u8, 0x31_u8, 0xa_u8, 0x3_u8])
+    getter lpVtbl : IGPMDomain3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMDomain3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3870,54 +4030,58 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPMGPO3Vtable,
-    query_interface : Proc(IGPMGPO3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPMGPO3*, UInt32),
-    release : Proc(IGPMGPO3*, UInt32),
-    get_type_info_count : Proc(IGPMGPO3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IGPMGPO3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IGPMGPO3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IGPMGPO3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ID : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DomainName : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IGPMGPO3*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ModificationTime : Proc(IGPMGPO3*, Float64*, Win32cr::Foundation::HRESULT),
-    get_UserDSVersionNumber : Proc(IGPMGPO3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ComputerDSVersionNumber : Proc(IGPMGPO3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UserSysvolVersionNumber : Proc(IGPMGPO3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ComputerSysvolVersionNumber : Proc(IGPMGPO3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_wmi_filter : Proc(IGPMGPO3*, Void**, Win32cr::Foundation::HRESULT),
-    set_wmi_filter : Proc(IGPMGPO3*, Void*, Win32cr::Foundation::HRESULT),
-    set_user_enabled : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_computer_enabled : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    is_user_enabled : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_computer_enabled : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_security_info : Proc(IGPMGPO3*, Void**, Win32cr::Foundation::HRESULT),
-    set_security_info : Proc(IGPMGPO3*, Void*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IGPMGPO3*, Win32cr::Foundation::HRESULT),
-    backup : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    import : Proc(IGPMGPO3*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report : Proc(IGPMGPO3*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    generate_report_to_file : Proc(IGPMGPO3*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IGPMGPO3*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    set_security_descriptor : Proc(IGPMGPO3*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    get_security_descriptor : Proc(IGPMGPO3*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    is_acl_consistent : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    make_acl_consistent : Proc(IGPMGPO3*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_InfrastructureDC : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_InfrastructureDC : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_InfrastructureFlags : Proc(IGPMGPO3*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IGPMGPO3Vtable
+    getter query_interface : Proc(IGPMGPO3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPMGPO3*, UInt32)
+    getter release : Proc(IGPMGPO3*, UInt32)
+    getter get_type_info_count : Proc(IGPMGPO3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IGPMGPO3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IGPMGPO3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IGPMGPO3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ID : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DomainName : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IGPMGPO3*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ModificationTime : Proc(IGPMGPO3*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_UserDSVersionNumber : Proc(IGPMGPO3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerDSVersionNumber : Proc(IGPMGPO3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UserSysvolVersionNumber : Proc(IGPMGPO3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerSysvolVersionNumber : Proc(IGPMGPO3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_wmi_filter : Proc(IGPMGPO3*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_wmi_filter : Proc(IGPMGPO3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_user_enabled : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_computer_enabled : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter is_user_enabled : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_computer_enabled : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_security_info : Proc(IGPMGPO3*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_security_info : Proc(IGPMGPO3*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IGPMGPO3*, Win32cr::Foundation::HRESULT)
+    getter backup : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter import : Proc(IGPMGPO3*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report : Proc(IGPMGPO3*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_report_to_file : Proc(IGPMGPO3*, Win32cr::System::GroupPolicy::GPMReportType, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IGPMGPO3*, Int32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_security_descriptor : Proc(IGPMGPO3*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_security_descriptor : Proc(IGPMGPO3*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_acl_consistent : Proc(IGPMGPO3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter make_acl_consistent : Proc(IGPMGPO3*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_InfrastructureDC : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_InfrastructureDC : Proc(IGPMGPO3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_InfrastructureFlags : Proc(IGPMGPO3*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DisplayName, @put_DisplayName, @get_Path, @get_ID, @get_DomainName, @get_CreationTime, @get_ModificationTime, @get_UserDSVersionNumber, @get_ComputerDSVersionNumber, @get_UserSysvolVersionNumber, @get_ComputerSysvolVersionNumber, @get_wmi_filter, @set_wmi_filter, @set_user_enabled, @set_computer_enabled, @is_user_enabled, @is_computer_enabled, @get_security_info, @set_security_info, @delete, @backup, @import, @generate_report, @generate_report_to_file, @copy_to, @set_security_descriptor, @get_security_descriptor, @is_acl_consistent, @make_acl_consistent, @get_Description, @put_Description, @get_InfrastructureDC, @put_InfrastructureDC, @put_InfrastructureFlags)
+    end
+  end
 
   @[Extern]
-  record IGPMGPO3, lpVtbl : IGPMGPO3Vtable* do
+  struct IGPMGPO3
     GUID = LibC::GUID.new(0x7cf123a1_u32, 0xf94a_u16, 0x4112_u16, StaticArray[0xbf_u8, 0xae_u8, 0x6a_u8, 0xa1_u8, 0xdb_u8, 0x9c_u8, 0xb2_u8, 0x48_u8])
+    getter lpVtbl : IGPMGPO3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPMGPO3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4045,25 +4209,29 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGPEInformationVtable,
-    query_interface : Proc(IGPEInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGPEInformation*, UInt32),
-    release : Proc(IGPEInformation*, UInt32),
-    get_name : Proc(IGPEInformation*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IGPEInformation*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_registry_key : Proc(IGPEInformation*, UInt32, Win32cr::System::Registry::HKEY*, Win32cr::Foundation::HRESULT),
-    get_ds_path : Proc(IGPEInformation*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_file_sys_path : Proc(IGPEInformation*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_options : Proc(IGPEInformation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IGPEInformation*, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_hint : Proc(IGPEInformation*, Win32cr::System::GroupPolicy::GROUP_POLICY_HINT_TYPE*, Win32cr::Foundation::HRESULT),
-    policy_changed : Proc(IGPEInformation*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IGPEInformationVtable
+    getter query_interface : Proc(IGPEInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGPEInformation*, UInt32)
+    getter release : Proc(IGPEInformation*, UInt32)
+    getter get_name : Proc(IGPEInformation*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IGPEInformation*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_registry_key : Proc(IGPEInformation*, UInt32, Win32cr::System::Registry::HKEY*, Win32cr::Foundation::HRESULT)
+    getter get_ds_path : Proc(IGPEInformation*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_file_sys_path : Proc(IGPEInformation*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_options : Proc(IGPEInformation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IGPEInformation*, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_hint : Proc(IGPEInformation*, Win32cr::System::GroupPolicy::GROUP_POLICY_HINT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter policy_changed : Proc(IGPEInformation*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_display_name, @get_registry_key, @get_ds_path, @get_file_sys_path, @get_options, @get_type, @get_hint, @policy_changed)
+    end
+  end
 
   @[Extern]
-  record IGPEInformation, lpVtbl : IGPEInformationVtable* do
+  struct IGPEInformation
     GUID = LibC::GUID.new(0x8fc0b735_u32, 0xa0e1_u16, 0x11d1_u16, StaticArray[0xa7_u8, 0xd3_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0x71_u8, 0xe3_u8])
+    getter lpVtbl : IGPEInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGPEInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4104,34 +4272,38 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IGroupPolicyObjectVtable,
-    query_interface : Proc(IGroupPolicyObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGroupPolicyObject*, UInt32),
-    release : Proc(IGroupPolicyObject*, UInt32),
-    new : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    open_dsgpo : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Win32cr::System::GroupPolicy::GPO_OPEN_FLAGS, Win32cr::Foundation::HRESULT),
-    open_local_machine_gpo : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GPO_OPEN_FLAGS, Win32cr::Foundation::HRESULT),
-    open_remote_machine_gpo : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Win32cr::System::GroupPolicy::GPO_OPEN_FLAGS, Win32cr::Foundation::HRESULT),
-    save : Proc(IGroupPolicyObject*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IGroupPolicyObject*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    set_display_name : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_ds_path : Proc(IGroupPolicyObject*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_file_sys_path : Proc(IGroupPolicyObject*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_registry_key : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GPO_SECTION, Win32cr::System::Registry::HKEY*, Win32cr::Foundation::HRESULT),
-    get_options : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GPO_OPTIONS*, Win32cr::Foundation::HRESULT),
-    set_options : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GPO_OPTIONS, UInt32, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_machine_name : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_property_sheet_pages : Proc(IGroupPolicyObject*, Win32cr::UI::Controls::HPROPSHEETPAGE**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IGroupPolicyObjectVtable
+    getter query_interface : Proc(IGroupPolicyObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGroupPolicyObject*, UInt32)
+    getter release : Proc(IGroupPolicyObject*, UInt32)
+    getter new : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter open_dsgpo : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Win32cr::System::GroupPolicy::GPO_OPEN_FLAGS, Win32cr::Foundation::HRESULT)
+    getter open_local_machine_gpo : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GPO_OPEN_FLAGS, Win32cr::Foundation::HRESULT)
+    getter open_remote_machine_gpo : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Win32cr::System::GroupPolicy::GPO_OPEN_FLAGS, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IGroupPolicyObject*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IGroupPolicyObject*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter set_display_name : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ds_path : Proc(IGroupPolicyObject*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_file_sys_path : Proc(IGroupPolicyObject*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_registry_key : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GPO_SECTION, Win32cr::System::Registry::HKEY*, Win32cr::Foundation::HRESULT)
+    getter get_options : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GPO_OPTIONS*, Win32cr::Foundation::HRESULT)
+    getter set_options : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GPO_OPTIONS, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IGroupPolicyObject*, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_machine_name : Proc(IGroupPolicyObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_property_sheet_pages : Proc(IGroupPolicyObject*, Win32cr::UI::Controls::HPROPSHEETPAGE**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @new, @open_dsgpo, @open_local_machine_gpo, @open_remote_machine_gpo, @save, @delete, @get_name, @get_display_name, @set_display_name, @get_path, @get_ds_path, @get_file_sys_path, @get_registry_key, @get_options, @set_options, @get_type, @get_machine_name, @get_property_sheet_pages)
+    end
+  end
 
   @[Extern]
-  record IGroupPolicyObject, lpVtbl : IGroupPolicyObjectVtable* do
+  struct IGroupPolicyObject
     GUID = LibC::GUID.new(0xea502723_u32, 0xa23d_u16, 0x11d1_u16, StaticArray[0xa7_u8, 0xd3_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0x71_u8, 0xe3_u8])
+    getter lpVtbl : IGroupPolicyObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGroupPolicyObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4199,19 +4371,23 @@ module Win32cr::System::GroupPolicy
   end
 
   @[Extern]
-
-  record IRSOPInformationVtable,
-    query_interface : Proc(IRSOPInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRSOPInformation*, UInt32),
-    release : Proc(IRSOPInformation*, UInt32),
-    get_namespace : Proc(IRSOPInformation*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(IRSOPInformation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_log_entry_text : Proc(IRSOPInformation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRSOPInformationVtable
+    getter query_interface : Proc(IRSOPInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRSOPInformation*, UInt32)
+    getter release : Proc(IRSOPInformation*, UInt32)
+    getter get_namespace : Proc(IRSOPInformation*, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(IRSOPInformation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_log_entry_text : Proc(IRSOPInformation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_namespace, @get_flags, @get_event_log_entry_text)
+    end
+  end
 
   @[Extern]
-  record IRSOPInformation, lpVtbl : IRSOPInformationVtable* do
+  struct IRSOPInformation
     GUID = LibC::GUID.new(0x9a5a81b5_u32, 0xd9c7_u16, 0x49ef_u16, StaticArray[0x9d_u8, 0x11_u8, 0xdd_u8, 0xf5_u8, 0x9_u8, 0x68_u8, 0xc4_u8, 0x8d_u8])
+    getter lpVtbl : IRSOPInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRSOPInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -1419,17 +1419,21 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFileLoaderVtable,
-    query_interface : Proc(IDWriteFontFileLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFileLoader*, UInt32),
-    release : Proc(IDWriteFontFileLoader*, UInt32),
-    create_stream_from_key : Proc(IDWriteFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFileLoaderVtable
+    getter query_interface : Proc(IDWriteFontFileLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFileLoader*, UInt32)
+    getter release : Proc(IDWriteFontFileLoader*, UInt32)
+    getter create_stream_from_key : Proc(IDWriteFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_stream_from_key)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFileLoader, lpVtbl : IDWriteFontFileLoaderVtable* do
+  struct IDWriteFontFileLoader
     GUID = LibC::GUID.new(0x727cad4e_u32, 0xd6af_u16, 0x4c9e_u16, StaticArray[0x8a_u8, 0x8_u8, 0xd6_u8, 0x95_u8, 0xb1_u8, 0x1c_u8, 0xaa_u8, 0x49_u8])
+    getter lpVtbl : IDWriteFontFileLoaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFileLoader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1446,20 +1450,24 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteLocalFontFileLoaderVtable,
-    query_interface : Proc(IDWriteLocalFontFileLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteLocalFontFileLoader*, UInt32),
-    release : Proc(IDWriteLocalFontFileLoader*, UInt32),
-    create_stream_from_key : Proc(IDWriteLocalFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_file_path_length_from_key : Proc(IDWriteLocalFontFileLoader*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_file_path_from_key : Proc(IDWriteLocalFontFileLoader*, Void*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_last_write_time_from_key : Proc(IDWriteLocalFontFileLoader*, Void*, UInt32, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteLocalFontFileLoaderVtable
+    getter query_interface : Proc(IDWriteLocalFontFileLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteLocalFontFileLoader*, UInt32)
+    getter release : Proc(IDWriteLocalFontFileLoader*, UInt32)
+    getter create_stream_from_key : Proc(IDWriteLocalFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_path_length_from_key : Proc(IDWriteLocalFontFileLoader*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_file_path_from_key : Proc(IDWriteLocalFontFileLoader*, Void*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_last_write_time_from_key : Proc(IDWriteLocalFontFileLoader*, Void*, UInt32, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_stream_from_key, @get_file_path_length_from_key, @get_file_path_from_key, @get_last_write_time_from_key)
+    end
+  end
 
   @[Extern]
-  record IDWriteLocalFontFileLoader, lpVtbl : IDWriteLocalFontFileLoaderVtable* do
+  struct IDWriteLocalFontFileLoader
     GUID = LibC::GUID.new(0xb2d9f3ec_u32, 0xc9fe_u16, 0x4a11_u16, StaticArray[0xa2_u8, 0xec_u8, 0xd8_u8, 0x62_u8, 0x8_u8, 0xf7_u8, 0xc0_u8, 0xa2_u8])
+    getter lpVtbl : IDWriteLocalFontFileLoaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteLocalFontFileLoader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1485,20 +1493,24 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFileStreamVtable,
-    query_interface : Proc(IDWriteFontFileStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFileStream*, UInt32),
-    release : Proc(IDWriteFontFileStream*, UInt32),
-    read_file_fragment : Proc(IDWriteFontFileStream*, Void**, UInt64, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    release_file_fragment : Proc(IDWriteFontFileStream*, Void*, Void),
-    get_file_size : Proc(IDWriteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_last_write_time : Proc(IDWriteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFileStreamVtable
+    getter query_interface : Proc(IDWriteFontFileStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFileStream*, UInt32)
+    getter release : Proc(IDWriteFontFileStream*, UInt32)
+    getter read_file_fragment : Proc(IDWriteFontFileStream*, Void**, UInt64, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter release_file_fragment : Proc(IDWriteFontFileStream*, Void*, Void)
+    getter get_file_size : Proc(IDWriteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_last_write_time : Proc(IDWriteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read_file_fragment, @release_file_fragment, @get_file_size, @get_last_write_time)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFileStream, lpVtbl : IDWriteFontFileStreamVtable* do
+  struct IDWriteFontFileStream
     GUID = LibC::GUID.new(0x6d4865fe_u32, 0xab8_u16, 0x4d91_u16, StaticArray[0x8f_u8, 0x62_u8, 0x5d_u8, 0xd6_u8, 0xbe_u8, 0x34_u8, 0xa3_u8, 0xe0_u8])
+    getter lpVtbl : IDWriteFontFileStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFileStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1524,19 +1536,23 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFileVtable,
-    query_interface : Proc(IDWriteFontFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFile*, UInt32),
-    release : Proc(IDWriteFontFile*, UInt32),
-    get_reference_key : Proc(IDWriteFontFile*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_loader : Proc(IDWriteFontFile*, Void**, Win32cr::Foundation::HRESULT),
-    analyze : Proc(IDWriteFontFile*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FILE_TYPE*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFileVtable
+    getter query_interface : Proc(IDWriteFontFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFile*, UInt32)
+    getter release : Proc(IDWriteFontFile*, UInt32)
+    getter get_reference_key : Proc(IDWriteFontFile*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_loader : Proc(IDWriteFontFile*, Void**, Win32cr::Foundation::HRESULT)
+    getter analyze : Proc(IDWriteFontFile*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FILE_TYPE*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_reference_key, @get_loader, @analyze)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFile, lpVtbl : IDWriteFontFileVtable* do
+  struct IDWriteFontFile
     GUID = LibC::GUID.new(0x739d886a_u32, 0xcef5_u16, 0x47dc_u16, StaticArray[0x87_u8, 0x69_u8, 0x1a_u8, 0x8b_u8, 0x41_u8, 0xbe_u8, 0xbb_u8, 0xb0_u8])
+    getter lpVtbl : IDWriteFontFileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1559,21 +1575,25 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteRenderingParamsVtable,
-    query_interface : Proc(IDWriteRenderingParams*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteRenderingParams*, UInt32),
-    release : Proc(IDWriteRenderingParams*, UInt32),
-    get_gamma : Proc(IDWriteRenderingParams*, Float32),
-    get_enhanced_contrast : Proc(IDWriteRenderingParams*, Float32),
-    get_clear_type_level : Proc(IDWriteRenderingParams*, Float32),
-    get_pixel_geometry : Proc(IDWriteRenderingParams*, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY),
-    get_rendering_mode : Proc(IDWriteRenderingParams*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE)
-
+  struct IDWriteRenderingParamsVtable
+    getter query_interface : Proc(IDWriteRenderingParams*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteRenderingParams*, UInt32)
+    getter release : Proc(IDWriteRenderingParams*, UInt32)
+    getter get_gamma : Proc(IDWriteRenderingParams*, Float32)
+    getter get_enhanced_contrast : Proc(IDWriteRenderingParams*, Float32)
+    getter get_clear_type_level : Proc(IDWriteRenderingParams*, Float32)
+    getter get_pixel_geometry : Proc(IDWriteRenderingParams*, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY)
+    getter get_rendering_mode : Proc(IDWriteRenderingParams*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE)
+    def initialize(@query_interface, @add_ref, @release, @get_gamma, @get_enhanced_contrast, @get_clear_type_level, @get_pixel_geometry, @get_rendering_mode)
+    end
+  end
 
   @[Extern]
-  record IDWriteRenderingParams, lpVtbl : IDWriteRenderingParamsVtable* do
+  struct IDWriteRenderingParams
     GUID = LibC::GUID.new(0x2f0da53a_u32, 0x2add_u16, 0x47cd_u16, StaticArray[0x82_u8, 0xee_u8, 0xd9_u8, 0xec_u8, 0x34_u8, 0x68_u8, 0x8e_u8, 0x75_u8])
+    getter lpVtbl : IDWriteRenderingParamsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteRenderingParams*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1602,31 +1622,35 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFaceVtable,
-    query_interface : Proc(IDWriteFontFace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFace*, UInt32),
-    release : Proc(IDWriteFontFace*, UInt32),
-    get_type : Proc(IDWriteFontFace*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE),
-    get_files : Proc(IDWriteFontFace*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IDWriteFontFace*, UInt32),
-    get_simulations : Proc(IDWriteFontFace*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    is_symbol_font : Proc(IDWriteFontFace*, Win32cr::Foundation::BOOL),
-    get_metrics : Proc(IDWriteFontFace*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    get_glyph_count : Proc(IDWriteFontFace*, UInt16),
-    get_design_glyph_metrics : Proc(IDWriteFontFace*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IDWriteFontFace*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    try_get_font_table : Proc(IDWriteFontFace*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    release_font_table : Proc(IDWriteFontFace*, Void*, Void),
-    get_glyph_run_outline : Proc(IDWriteFontFace*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode : Proc(IDWriteFontFace*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_metrics : Proc(IDWriteFontFace*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFaceVtable
+    getter query_interface : Proc(IDWriteFontFace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFace*, UInt32)
+    getter release : Proc(IDWriteFontFace*, UInt32)
+    getter get_type : Proc(IDWriteFontFace*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE)
+    getter get_files : Proc(IDWriteFontFace*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IDWriteFontFace*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFace*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter is_symbol_font : Proc(IDWriteFontFace*, Win32cr::Foundation::BOOL)
+    getter get_metrics : Proc(IDWriteFontFace*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter get_glyph_count : Proc(IDWriteFontFace*, UInt16)
+    getter get_design_glyph_metrics : Proc(IDWriteFontFace*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IDWriteFontFace*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter try_get_font_table : Proc(IDWriteFontFace*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter release_font_table : Proc(IDWriteFontFace*, Void*, Void)
+    getter get_glyph_run_outline : Proc(IDWriteFontFace*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode : Proc(IDWriteFontFace*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_metrics : Proc(IDWriteFontFace*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_files, @get_index, @get_simulations, @is_symbol_font, @get_metrics, @get_glyph_count, @get_design_glyph_metrics, @get_glyph_indices, @try_get_font_table, @release_font_table, @get_glyph_run_outline, @get_recommended_rendering_mode, @get_gdi_compatible_metrics, @get_gdi_compatible_glyph_metrics)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFace, lpVtbl : IDWriteFontFaceVtable* do
+  struct IDWriteFontFace
     GUID = LibC::GUID.new(0x5f49804d_u32, 0x7024_u16, 0x4d43_u16, StaticArray[0xbf_u8, 0xa9_u8, 0xd2_u8, 0x59_u8, 0x84_u8, 0xf5_u8, 0x38_u8, 0x49_u8])
+    getter lpVtbl : IDWriteFontFaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFace*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1685,17 +1709,21 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontCollectionLoaderVtable,
-    query_interface : Proc(IDWriteFontCollectionLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontCollectionLoader*, UInt32),
-    release : Proc(IDWriteFontCollectionLoader*, UInt32),
-    create_enumerator_from_key : Proc(IDWriteFontCollectionLoader*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontCollectionLoaderVtable
+    getter query_interface : Proc(IDWriteFontCollectionLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontCollectionLoader*, UInt32)
+    getter release : Proc(IDWriteFontCollectionLoader*, UInt32)
+    getter create_enumerator_from_key : Proc(IDWriteFontCollectionLoader*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_enumerator_from_key)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontCollectionLoader, lpVtbl : IDWriteFontCollectionLoaderVtable* do
+  struct IDWriteFontCollectionLoader
     GUID = LibC::GUID.new(0xcca920e4_u32, 0x52f0_u16, 0x492b_u16, StaticArray[0xbf_u8, 0xa8_u8, 0x29_u8, 0xc7_u8, 0x2e_u8, 0xe0_u8, 0xa4_u8, 0x68_u8])
+    getter lpVtbl : IDWriteFontCollectionLoaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontCollectionLoader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1712,18 +1740,22 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFileEnumeratorVtable,
-    query_interface : Proc(IDWriteFontFileEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFileEnumerator*, UInt32),
-    release : Proc(IDWriteFontFileEnumerator*, UInt32),
-    move_next : Proc(IDWriteFontFileEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current_font_file : Proc(IDWriteFontFileEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFileEnumeratorVtable
+    getter query_interface : Proc(IDWriteFontFileEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFileEnumerator*, UInt32)
+    getter release : Proc(IDWriteFontFileEnumerator*, UInt32)
+    getter move_next : Proc(IDWriteFontFileEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current_font_file : Proc(IDWriteFontFileEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @get_current_font_file)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFileEnumerator, lpVtbl : IDWriteFontFileEnumeratorVtable* do
+  struct IDWriteFontFileEnumerator
     GUID = LibC::GUID.new(0x72755049_u32, 0x5ff7_u16, 0x435d_u16, StaticArray[0x83_u8, 0x48_u8, 0x4b_u8, 0xe9_u8, 0x7c_u8, 0xfa_u8, 0x6c_u8, 0x7c_u8])
+    getter lpVtbl : IDWriteFontFileEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFileEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1743,22 +1775,26 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteLocalizedStringsVtable,
-    query_interface : Proc(IDWriteLocalizedStrings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteLocalizedStrings*, UInt32),
-    release : Proc(IDWriteLocalizedStrings*, UInt32),
-    get_count : Proc(IDWriteLocalizedStrings*, UInt32),
-    find_locale_name : Proc(IDWriteLocalizedStrings*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_locale_name_length : Proc(IDWriteLocalizedStrings*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_locale_name : Proc(IDWriteLocalizedStrings*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_string_length : Proc(IDWriteLocalizedStrings*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(IDWriteLocalizedStrings*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteLocalizedStringsVtable
+    getter query_interface : Proc(IDWriteLocalizedStrings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteLocalizedStrings*, UInt32)
+    getter release : Proc(IDWriteLocalizedStrings*, UInt32)
+    getter get_count : Proc(IDWriteLocalizedStrings*, UInt32)
+    getter find_locale_name : Proc(IDWriteLocalizedStrings*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_length : Proc(IDWriteLocalizedStrings*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name : Proc(IDWriteLocalizedStrings*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_string_length : Proc(IDWriteLocalizedStrings*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(IDWriteLocalizedStrings*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @find_locale_name, @get_locale_name_length, @get_locale_name, @get_string_length, @get_string)
+    end
+  end
 
   @[Extern]
-  record IDWriteLocalizedStrings, lpVtbl : IDWriteLocalizedStringsVtable* do
+  struct IDWriteLocalizedStrings
     GUID = LibC::GUID.new(0x8256209_u32, 0x99a_u16, 0x4b34_u16, StaticArray[0xb8_u8, 0x6d_u8, 0xc2_u8, 0x2b_u8, 0x11_u8, 0xe_u8, 0x77_u8, 0x71_u8])
+    getter lpVtbl : IDWriteLocalizedStringsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteLocalizedStrings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1790,20 +1826,24 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontCollectionVtable,
-    query_interface : Proc(IDWriteFontCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontCollection*, UInt32),
-    release : Proc(IDWriteFontCollection*, UInt32),
-    get_font_family_count : Proc(IDWriteFontCollection*, UInt32),
-    get_font_family : Proc(IDWriteFontCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_family_name : Proc(IDWriteFontCollection*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_font_from_font_face : Proc(IDWriteFontCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontCollectionVtable
+    getter query_interface : Proc(IDWriteFontCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontCollection*, UInt32)
+    getter release : Proc(IDWriteFontCollection*, UInt32)
+    getter get_font_family_count : Proc(IDWriteFontCollection*, UInt32)
+    getter get_font_family : Proc(IDWriteFontCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_family_name : Proc(IDWriteFontCollection*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_font_from_font_face : Proc(IDWriteFontCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_family_count, @get_font_family, @find_family_name, @get_font_from_font_face)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontCollection, lpVtbl : IDWriteFontCollectionVtable* do
+  struct IDWriteFontCollection
     GUID = LibC::GUID.new(0xa84cee02_u32, 0x3eea_u16, 0x4eee_u16, StaticArray[0xa8_u8, 0x27_u8, 0x87_u8, 0xc1_u8, 0xa0_u8, 0x2a_u8, 0xf_u8, 0xcc_u8])
+    getter lpVtbl : IDWriteFontCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1829,19 +1869,23 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontListVtable,
-    query_interface : Proc(IDWriteFontList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontList*, UInt32),
-    release : Proc(IDWriteFontList*, UInt32),
-    get_font_collection : Proc(IDWriteFontList*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_count : Proc(IDWriteFontList*, UInt32),
-    get_font : Proc(IDWriteFontList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontListVtable
+    getter query_interface : Proc(IDWriteFontList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontList*, UInt32)
+    getter release : Proc(IDWriteFontList*, UInt32)
+    getter get_font_collection : Proc(IDWriteFontList*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_count : Proc(IDWriteFontList*, UInt32)
+    getter get_font : Proc(IDWriteFontList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_collection, @get_font_count, @get_font)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontList, lpVtbl : IDWriteFontListVtable* do
+  struct IDWriteFontList
     GUID = LibC::GUID.new(0x1a0d8438_u32, 0x1d97_u16, 0x4ec1_u16, StaticArray[0xae_u8, 0xf9_u8, 0xa2_u8, 0xfb_u8, 0x86_u8, 0xed_u8, 0x6a_u8, 0xcb_u8])
+    getter lpVtbl : IDWriteFontListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1864,22 +1908,26 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFamilyVtable,
-    query_interface : Proc(IDWriteFontFamily*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFamily*, UInt32),
-    release : Proc(IDWriteFontFamily*, UInt32),
-    get_font_collection : Proc(IDWriteFontFamily*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_count : Proc(IDWriteFontFamily*, UInt32),
-    get_font : Proc(IDWriteFontFamily*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_family_names : Proc(IDWriteFontFamily*, Void**, Win32cr::Foundation::HRESULT),
-    get_first_matching_font : Proc(IDWriteFontFamily*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts : Proc(IDWriteFontFamily*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFamilyVtable
+    getter query_interface : Proc(IDWriteFontFamily*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFamily*, UInt32)
+    getter release : Proc(IDWriteFontFamily*, UInt32)
+    getter get_font_collection : Proc(IDWriteFontFamily*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_count : Proc(IDWriteFontFamily*, UInt32)
+    getter get_font : Proc(IDWriteFontFamily*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_family_names : Proc(IDWriteFontFamily*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_matching_font : Proc(IDWriteFontFamily*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts : Proc(IDWriteFontFamily*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_collection, @get_font_count, @get_font, @get_family_names, @get_first_matching_font, @get_matching_fonts)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFamily, lpVtbl : IDWriteFontFamilyVtable* do
+  struct IDWriteFontFamily
     GUID = LibC::GUID.new(0xda20d8ef_u32, 0x812a_u16, 0x4c43_u16, StaticArray[0x98_u8, 0x2_u8, 0x62_u8, 0xec_u8, 0x4a_u8, 0xbd_u8, 0x7a_u8, 0xdd_u8])
+    getter lpVtbl : IDWriteFontFamilyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFamily*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1911,27 +1959,31 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontVtable,
-    query_interface : Proc(IDWriteFont*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFont*, UInt32),
-    release : Proc(IDWriteFont*, UInt32),
-    get_font_family : Proc(IDWriteFont*, Void**, Win32cr::Foundation::HRESULT),
-    get_weight : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_stretch : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_style : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    is_symbol_font : Proc(IDWriteFont*, Win32cr::Foundation::BOOL),
-    get_face_names : Proc(IDWriteFont*, Void**, Win32cr::Foundation::HRESULT),
-    get_informational_strings : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_simulations : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    get_metrics : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    has_character : Proc(IDWriteFont*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFont*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontVtable
+    getter query_interface : Proc(IDWriteFont*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFont*, UInt32)
+    getter release : Proc(IDWriteFont*, UInt32)
+    getter get_font_family : Proc(IDWriteFont*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_weight : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_stretch : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_style : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter is_symbol_font : Proc(IDWriteFont*, Win32cr::Foundation::BOOL)
+    getter get_face_names : Proc(IDWriteFont*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_informational_strings : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_simulations : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter get_metrics : Proc(IDWriteFont*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter has_character : Proc(IDWriteFont*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFont*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_family, @get_weight, @get_stretch, @get_style, @is_symbol_font, @get_face_names, @get_informational_strings, @get_simulations, @get_metrics, @has_character, @create_font_face)
+    end
+  end
 
   @[Extern]
-  record IDWriteFont, lpVtbl : IDWriteFontVtable* do
+  struct IDWriteFont
     GUID = LibC::GUID.new(0xacd16696_u32, 0x8c14_u16, 0x4f5d_u16, StaticArray[0x87_u8, 0x7e_u8, 0xfe_u8, 0x3f_u8, 0xc1_u8, 0xd3_u8, 0x27_u8, 0x37_u8])
+    getter lpVtbl : IDWriteFontVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFont*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1978,41 +2030,45 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextFormatVtable,
-    query_interface : Proc(IDWriteTextFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextFormat*, UInt32),
-    release : Proc(IDWriteTextFormat*, UInt32),
-    set_text_alignment : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_paragraph_alignment : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_word_wrapping : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT),
-    set_reading_direction : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_flow_direction : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_incremental_tab_stop : Proc(IDWriteTextFormat*, Float32, Win32cr::Foundation::HRESULT),
-    set_trimming : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT),
-    set_line_spacing : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_text_alignment : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT),
-    get_paragraph_alignment : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT),
-    get_word_wrapping : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING),
-    get_reading_direction : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_flow_direction : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION),
-    get_incremental_tab_stop : Proc(IDWriteTextFormat*, Float32),
-    get_trimming : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_spacing : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_font_collection : Proc(IDWriteTextFormat*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length : Proc(IDWriteTextFormat*, UInt32),
-    get_font_family_name : Proc(IDWriteTextFormat*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_weight : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_font_style : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_font_stretch : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_font_size : Proc(IDWriteTextFormat*, Float32),
-    get_locale_name_length : Proc(IDWriteTextFormat*, UInt32),
-    get_locale_name : Proc(IDWriteTextFormat*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextFormatVtable
+    getter query_interface : Proc(IDWriteTextFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextFormat*, UInt32)
+    getter release : Proc(IDWriteTextFormat*, UInt32)
+    getter set_text_alignment : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_paragraph_alignment : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_word_wrapping : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT)
+    getter set_reading_direction : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_flow_direction : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_incremental_tab_stop : Proc(IDWriteTextFormat*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_trimming : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_text_alignment : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT)
+    getter get_paragraph_alignment : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT)
+    getter get_word_wrapping : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING)
+    getter get_reading_direction : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_flow_direction : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION)
+    getter get_incremental_tab_stop : Proc(IDWriteTextFormat*, Float32)
+    getter get_trimming : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_font_collection : Proc(IDWriteTextFormat*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length : Proc(IDWriteTextFormat*, UInt32)
+    getter get_font_family_name : Proc(IDWriteTextFormat*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_weight : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_font_style : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_font_stretch : Proc(IDWriteTextFormat*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_font_size : Proc(IDWriteTextFormat*, Float32)
+    getter get_locale_name_length : Proc(IDWriteTextFormat*, UInt32)
+    getter get_locale_name : Proc(IDWriteTextFormat*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_text_alignment, @set_paragraph_alignment, @set_word_wrapping, @set_reading_direction, @set_flow_direction, @set_incremental_tab_stop, @set_trimming, @set_line_spacing, @get_text_alignment, @get_paragraph_alignment, @get_word_wrapping, @get_reading_direction, @get_flow_direction, @get_incremental_tab_stop, @get_trimming, @get_line_spacing, @get_font_collection, @get_font_family_name_length, @get_font_family_name, @get_font_weight, @get_font_style, @get_font_stretch, @get_font_size, @get_locale_name_length, @get_locale_name)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextFormat, lpVtbl : IDWriteTextFormatVtable* do
+  struct IDWriteTextFormat
     GUID = LibC::GUID.new(0x9c906818_u32, 0x31d7_u16, 0x4fd3_u16, StaticArray[0xa1_u8, 0x51_u8, 0x7c_u8, 0x5e_u8, 0x22_u8, 0x5d_u8, 0xb5_u8, 0x5a_u8])
+    getter lpVtbl : IDWriteTextFormatVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextFormat*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2101,19 +2157,23 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTypographyVtable,
-    query_interface : Proc(IDWriteTypography*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTypography*, UInt32),
-    release : Proc(IDWriteTypography*, UInt32),
-    add_font_feature : Proc(IDWriteTypography*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FEATURE, Win32cr::Foundation::HRESULT),
-    get_font_feature_count : Proc(IDWriteTypography*, UInt32),
-    get_font_feature : Proc(IDWriteTypography*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FEATURE*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTypographyVtable
+    getter query_interface : Proc(IDWriteTypography*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTypography*, UInt32)
+    getter release : Proc(IDWriteTypography*, UInt32)
+    getter add_font_feature : Proc(IDWriteTypography*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FEATURE, Win32cr::Foundation::HRESULT)
+    getter get_font_feature_count : Proc(IDWriteTypography*, UInt32)
+    getter get_font_feature : Proc(IDWriteTypography*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FEATURE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_font_feature, @get_font_feature_count, @get_font_feature)
+    end
+  end
 
   @[Extern]
-  record IDWriteTypography, lpVtbl : IDWriteTypographyVtable* do
+  struct IDWriteTypography
     GUID = LibC::GUID.new(0x55f1112b_u32, 0x1dc2_u16, 0x4b3c_u16, StaticArray[0x95_u8, 0x41_u8, 0xf4_u8, 0x68_u8, 0x94_u8, 0xed_u8, 0x85_u8, 0xb6_u8])
+    getter lpVtbl : IDWriteTypographyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTypography*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2136,16 +2196,20 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteNumberSubstitutionVtable,
-    query_interface : Proc(IDWriteNumberSubstitution*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteNumberSubstitution*, UInt32),
-    release : Proc(IDWriteNumberSubstitution*, UInt32)
-
+  struct IDWriteNumberSubstitutionVtable
+    getter query_interface : Proc(IDWriteNumberSubstitution*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteNumberSubstitution*, UInt32)
+    getter release : Proc(IDWriteNumberSubstitution*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IDWriteNumberSubstitution, lpVtbl : IDWriteNumberSubstitutionVtable* do
+  struct IDWriteNumberSubstitution
     GUID = LibC::GUID.new(0x14885cc9_u32, 0xbab0_u16, 0x4f90_u16, StaticArray[0xb6_u8, 0xed_u8, 0x5c_u8, 0x36_u8, 0x6a_u8, 0x2c_u8, 0xd0_u8, 0x3d_u8])
+    getter lpVtbl : IDWriteNumberSubstitutionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteNumberSubstitution*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2159,21 +2223,25 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextAnalysisSourceVtable,
-    query_interface : Proc(IDWriteTextAnalysisSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextAnalysisSource*, UInt32),
-    release : Proc(IDWriteTextAnalysisSource*, UInt32),
-    get_text_at_position : Proc(IDWriteTextAnalysisSource*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_text_before_position : Proc(IDWriteTextAnalysisSource*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_paragraph_reading_direction : Proc(IDWriteTextAnalysisSource*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_locale_name : Proc(IDWriteTextAnalysisSource*, UInt32, UInt32*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_number_substitution : Proc(IDWriteTextAnalysisSource*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextAnalysisSourceVtable
+    getter query_interface : Proc(IDWriteTextAnalysisSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextAnalysisSource*, UInt32)
+    getter release : Proc(IDWriteTextAnalysisSource*, UInt32)
+    getter get_text_at_position : Proc(IDWriteTextAnalysisSource*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_text_before_position : Proc(IDWriteTextAnalysisSource*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_paragraph_reading_direction : Proc(IDWriteTextAnalysisSource*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_locale_name : Proc(IDWriteTextAnalysisSource*, UInt32, UInt32*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_number_substitution : Proc(IDWriteTextAnalysisSource*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_text_at_position, @get_text_before_position, @get_paragraph_reading_direction, @get_locale_name, @get_number_substitution)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextAnalysisSource, lpVtbl : IDWriteTextAnalysisSourceVtable* do
+  struct IDWriteTextAnalysisSource
     GUID = LibC::GUID.new(0x688e1a58_u32, 0x5094_u16, 0x47c8_u16, StaticArray[0xad_u8, 0xc8_u8, 0xfb_u8, 0xce_u8, 0xa6_u8, 0xa_u8, 0xe9_u8, 0x2b_u8])
+    getter lpVtbl : IDWriteTextAnalysisSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextAnalysisSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2202,20 +2270,24 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextAnalysisSinkVtable,
-    query_interface : Proc(IDWriteTextAnalysisSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextAnalysisSink*, UInt32),
-    release : Proc(IDWriteTextAnalysisSink*, UInt32),
-    set_script_analysis : Proc(IDWriteTextAnalysisSink*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::HRESULT),
-    set_line_breakpoints : Proc(IDWriteTextAnalysisSink*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LINE_BREAKPOINT*, Win32cr::Foundation::HRESULT),
-    set_bidi_level : Proc(IDWriteTextAnalysisSink*, UInt32, UInt32, UInt8, UInt8, Win32cr::Foundation::HRESULT),
-    set_number_substitution : Proc(IDWriteTextAnalysisSink*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextAnalysisSinkVtable
+    getter query_interface : Proc(IDWriteTextAnalysisSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextAnalysisSink*, UInt32)
+    getter release : Proc(IDWriteTextAnalysisSink*, UInt32)
+    getter set_script_analysis : Proc(IDWriteTextAnalysisSink*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::HRESULT)
+    getter set_line_breakpoints : Proc(IDWriteTextAnalysisSink*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LINE_BREAKPOINT*, Win32cr::Foundation::HRESULT)
+    getter set_bidi_level : Proc(IDWriteTextAnalysisSink*, UInt32, UInt32, UInt8, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_number_substitution : Proc(IDWriteTextAnalysisSink*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_script_analysis, @set_line_breakpoints, @set_bidi_level, @set_number_substitution)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextAnalysisSink, lpVtbl : IDWriteTextAnalysisSinkVtable* do
+  struct IDWriteTextAnalysisSink
     GUID = LibC::GUID.new(0x5810cd44_u32, 0xca0_u16, 0x4701_u16, StaticArray[0xb3_u8, 0xfa_u8, 0xbe_u8, 0xc5_u8, 0x18_u8, 0x2a_u8, 0xe4_u8, 0xf6_u8])
+    getter lpVtbl : IDWriteTextAnalysisSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextAnalysisSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2241,23 +2313,27 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextAnalyzerVtable,
-    query_interface : Proc(IDWriteTextAnalyzer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextAnalyzer*, UInt32),
-    release : Proc(IDWriteTextAnalyzer*, UInt32),
-    analyze_script : Proc(IDWriteTextAnalyzer*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    analyze_bidi : Proc(IDWriteTextAnalyzer*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    analyze_number_substitution : Proc(IDWriteTextAnalyzer*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    analyze_line_breakpoints : Proc(IDWriteTextAnalyzer*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_glyphs : Proc(IDWriteTextAnalyzer*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_glyph_placements : Proc(IDWriteTextAnalyzer*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_placements : Proc(IDWriteTextAnalyzer*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextAnalyzerVtable
+    getter query_interface : Proc(IDWriteTextAnalyzer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextAnalyzer*, UInt32)
+    getter release : Proc(IDWriteTextAnalyzer*, UInt32)
+    getter analyze_script : Proc(IDWriteTextAnalyzer*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter analyze_bidi : Proc(IDWriteTextAnalyzer*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter analyze_number_substitution : Proc(IDWriteTextAnalyzer*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter analyze_line_breakpoints : Proc(IDWriteTextAnalyzer*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_glyphs : Proc(IDWriteTextAnalyzer*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_placements : Proc(IDWriteTextAnalyzer*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_placements : Proc(IDWriteTextAnalyzer*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @analyze_script, @analyze_bidi, @analyze_number_substitution, @analyze_line_breakpoints, @get_glyphs, @get_glyph_placements, @get_gdi_compatible_glyph_placements)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextAnalyzer, lpVtbl : IDWriteTextAnalyzerVtable* do
+  struct IDWriteTextAnalyzer
     GUID = LibC::GUID.new(0xb7e6163e_u32, 0x7f46_u16, 0x43b4_u16, StaticArray[0x84_u8, 0xb3_u8, 0xe4_u8, 0xe6_u8, 0x24_u8, 0x9c_u8, 0x36_u8, 0x5d_u8])
+    getter lpVtbl : IDWriteTextAnalyzerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextAnalyzer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2292,20 +2368,24 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteInlineObjectVtable,
-    query_interface : Proc(IDWriteInlineObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteInlineObject*, UInt32),
-    release : Proc(IDWriteInlineObject*, UInt32),
-    draw : Proc(IDWriteInlineObject*, Void*, Void*, Float32, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_metrics : Proc(IDWriteInlineObject*, Win32cr::Graphics::DirectWrite::DWRITE_INLINE_OBJECT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_overhang_metrics : Proc(IDWriteInlineObject*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT),
-    get_break_conditions : Proc(IDWriteInlineObject*, Win32cr::Graphics::DirectWrite::DWRITE_BREAK_CONDITION*, Win32cr::Graphics::DirectWrite::DWRITE_BREAK_CONDITION*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteInlineObjectVtable
+    getter query_interface : Proc(IDWriteInlineObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteInlineObject*, UInt32)
+    getter release : Proc(IDWriteInlineObject*, UInt32)
+    getter draw : Proc(IDWriteInlineObject*, Void*, Void*, Float32, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_metrics : Proc(IDWriteInlineObject*, Win32cr::Graphics::DirectWrite::DWRITE_INLINE_OBJECT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_overhang_metrics : Proc(IDWriteInlineObject*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_break_conditions : Proc(IDWriteInlineObject*, Win32cr::Graphics::DirectWrite::DWRITE_BREAK_CONDITION*, Win32cr::Graphics::DirectWrite::DWRITE_BREAK_CONDITION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @draw, @get_metrics, @get_overhang_metrics, @get_break_conditions)
+    end
+  end
 
   @[Extern]
-  record IDWriteInlineObject, lpVtbl : IDWriteInlineObjectVtable* do
+  struct IDWriteInlineObject
     GUID = LibC::GUID.new(0x8339fde3_u32, 0x106f_u16, 0x47ab_u16, StaticArray[0x83_u8, 0x73_u8, 0x1c_u8, 0x62_u8, 0x95_u8, 0xeb_u8, 0x10_u8, 0xb3_u8])
+    getter lpVtbl : IDWriteInlineObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteInlineObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2331,19 +2411,23 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWritePixelSnappingVtable,
-    query_interface : Proc(IDWritePixelSnapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWritePixelSnapping*, UInt32),
-    release : Proc(IDWritePixelSnapping*, UInt32),
-    is_pixel_snapping_disabled : Proc(IDWritePixelSnapping*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current_transform : Proc(IDWritePixelSnapping*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_pixels_per_dip : Proc(IDWritePixelSnapping*, Void*, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct IDWritePixelSnappingVtable
+    getter query_interface : Proc(IDWritePixelSnapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWritePixelSnapping*, UInt32)
+    getter release : Proc(IDWritePixelSnapping*, UInt32)
+    getter is_pixel_snapping_disabled : Proc(IDWritePixelSnapping*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current_transform : Proc(IDWritePixelSnapping*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_pixels_per_dip : Proc(IDWritePixelSnapping*, Void*, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_pixel_snapping_disabled, @get_current_transform, @get_pixels_per_dip)
+    end
+  end
 
   @[Extern]
-  record IDWritePixelSnapping, lpVtbl : IDWritePixelSnappingVtable* do
+  struct IDWritePixelSnapping
     GUID = LibC::GUID.new(0xeaf3a2da_u32, 0xecf4_u16, 0x4d24_u16, StaticArray[0xb6_u8, 0x44_u8, 0xb3_u8, 0x4f_u8, 0x68_u8, 0x42_u8, 0x2_u8, 0x4b_u8])
+    getter lpVtbl : IDWritePixelSnappingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWritePixelSnapping*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2366,23 +2450,27 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextRendererVtable,
-    query_interface : Proc(IDWriteTextRenderer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextRenderer*, UInt32),
-    release : Proc(IDWriteTextRenderer*, UInt32),
-    is_pixel_snapping_disabled : Proc(IDWriteTextRenderer*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current_transform : Proc(IDWriteTextRenderer*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_pixels_per_dip : Proc(IDWriteTextRenderer*, Void*, Float32*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run : Proc(IDWriteTextRenderer*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Foundation::HRESULT),
-    draw_underline : Proc(IDWriteTextRenderer*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_UNDERLINE*, Void*, Win32cr::Foundation::HRESULT),
-    draw_strikethrough : Proc(IDWriteTextRenderer*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_STRIKETHROUGH*, Void*, Win32cr::Foundation::HRESULT),
-    draw_inline_object : Proc(IDWriteTextRenderer*, Void*, Float32, Float32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextRendererVtable
+    getter query_interface : Proc(IDWriteTextRenderer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextRenderer*, UInt32)
+    getter release : Proc(IDWriteTextRenderer*, UInt32)
+    getter is_pixel_snapping_disabled : Proc(IDWriteTextRenderer*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current_transform : Proc(IDWriteTextRenderer*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_pixels_per_dip : Proc(IDWriteTextRenderer*, Void*, Float32*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run : Proc(IDWriteTextRenderer*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_underline : Proc(IDWriteTextRenderer*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_UNDERLINE*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_strikethrough : Proc(IDWriteTextRenderer*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_STRIKETHROUGH*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_inline_object : Proc(IDWriteTextRenderer*, Void*, Float32, Float32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_pixel_snapping_disabled, @get_current_transform, @get_pixels_per_dip, @draw_glyph_run, @draw_underline, @draw_strikethrough, @draw_inline_object)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextRenderer, lpVtbl : IDWriteTextRendererVtable* do
+  struct IDWriteTextRenderer
     GUID = LibC::GUID.new(0xef8a8135_u32, 0x5cc6_u16, 0x45fe_u16, StaticArray[0x88_u8, 0x25_u8, 0xc5_u8, 0xa0_u8, 0x72_u8, 0x4e_u8, 0xb8_u8, 0x19_u8])
+    getter lpVtbl : IDWriteTextRendererVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextRenderer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2417,80 +2505,84 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextLayoutVtable,
-    query_interface : Proc(IDWriteTextLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextLayout*, UInt32),
-    release : Proc(IDWriteTextLayout*, UInt32),
-    set_text_alignment : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_paragraph_alignment : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_word_wrapping : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT),
-    set_reading_direction : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_flow_direction : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_incremental_tab_stop : Proc(IDWriteTextLayout*, Float32, Win32cr::Foundation::HRESULT),
-    set_trimming : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT),
-    set_line_spacing : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_text_alignment : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT),
-    get_paragraph_alignment : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT),
-    get_word_wrapping : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING),
-    get_reading_direction : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_flow_direction : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION),
-    get_incremental_tab_stop : Proc(IDWriteTextLayout*, Float32),
-    get_trimming : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_spacing : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_font_collection_1 : Proc(IDWriteTextLayout*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_1 : Proc(IDWriteTextLayout*, UInt32),
-    get_font_family_name_1 : Proc(IDWriteTextLayout*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_weight_1 : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_font_style_1 : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_font_stretch_1 : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_font_size_1 : Proc(IDWriteTextLayout*, Float32),
-    get_locale_name_length_1 : Proc(IDWriteTextLayout*, UInt32),
-    get_locale_name_1 : Proc(IDWriteTextLayout*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_max_width : Proc(IDWriteTextLayout*, Float32, Win32cr::Foundation::HRESULT),
-    set_max_height : Proc(IDWriteTextLayout*, Float32, Win32cr::Foundation::HRESULT),
-    set_font_collection : Proc(IDWriteTextLayout*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_family_name : Proc(IDWriteTextLayout*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_weight : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_style : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_stretch : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_size : Proc(IDWriteTextLayout*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_underline : Proc(IDWriteTextLayout*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_strikethrough : Proc(IDWriteTextLayout*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_drawing_effect : Proc(IDWriteTextLayout*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_inline_object : Proc(IDWriteTextLayout*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_typography : Proc(IDWriteTextLayout*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_locale_name : Proc(IDWriteTextLayout*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_max_width : Proc(IDWriteTextLayout*, Float32),
-    get_max_height : Proc(IDWriteTextLayout*, Float32),
-    get_font_collection_2 : Proc(IDWriteTextLayout*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_2 : Proc(IDWriteTextLayout*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_weight_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_style_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_stretch_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_size_2 : Proc(IDWriteTextLayout*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_underline : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_strikethrough : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_drawing_effect : Proc(IDWriteTextLayout*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_inline_object : Proc(IDWriteTextLayout*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_typography : Proc(IDWriteTextLayout*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_length_2 : Proc(IDWriteTextLayout*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IDWriteTextLayout*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_line_metrics : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metrics : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_overhang_metrics : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT),
-    get_cluster_metrics : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    determine_min_width : Proc(IDWriteTextLayout*, Float32*, Win32cr::Foundation::HRESULT),
-    hit_test_point : Proc(IDWriteTextLayout*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_position : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_range : Proc(IDWriteTextLayout*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextLayoutVtable
+    getter query_interface : Proc(IDWriteTextLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextLayout*, UInt32)
+    getter release : Proc(IDWriteTextLayout*, UInt32)
+    getter set_text_alignment : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_paragraph_alignment : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_word_wrapping : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT)
+    getter set_reading_direction : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_flow_direction : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_incremental_tab_stop : Proc(IDWriteTextLayout*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_trimming : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_text_alignment : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT)
+    getter get_paragraph_alignment : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT)
+    getter get_word_wrapping : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING)
+    getter get_reading_direction : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_flow_direction : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION)
+    getter get_incremental_tab_stop : Proc(IDWriteTextLayout*, Float32)
+    getter get_trimming : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_font_collection_1 : Proc(IDWriteTextLayout*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_1 : Proc(IDWriteTextLayout*, UInt32)
+    getter get_font_family_name_1 : Proc(IDWriteTextLayout*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_1 : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_font_style_1 : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_font_stretch_1 : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_font_size_1 : Proc(IDWriteTextLayout*, Float32)
+    getter get_locale_name_length_1 : Proc(IDWriteTextLayout*, UInt32)
+    getter get_locale_name_1 : Proc(IDWriteTextLayout*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_max_width : Proc(IDWriteTextLayout*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_max_height : Proc(IDWriteTextLayout*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_font_collection : Proc(IDWriteTextLayout*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_family_name : Proc(IDWriteTextLayout*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_weight : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_style : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_stretch : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_size : Proc(IDWriteTextLayout*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_underline : Proc(IDWriteTextLayout*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_strikethrough : Proc(IDWriteTextLayout*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_drawing_effect : Proc(IDWriteTextLayout*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_inline_object : Proc(IDWriteTextLayout*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_typography : Proc(IDWriteTextLayout*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_locale_name : Proc(IDWriteTextLayout*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_max_width : Proc(IDWriteTextLayout*, Float32)
+    getter get_max_height : Proc(IDWriteTextLayout*, Float32)
+    getter get_font_collection_2 : Proc(IDWriteTextLayout*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_2 : Proc(IDWriteTextLayout*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_style_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_stretch_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_size_2 : Proc(IDWriteTextLayout*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_underline : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_strikethrough : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_drawing_effect : Proc(IDWriteTextLayout*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_inline_object : Proc(IDWriteTextLayout*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_typography : Proc(IDWriteTextLayout*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_length_2 : Proc(IDWriteTextLayout*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_2 : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IDWriteTextLayout*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_line_metrics : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metrics : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_overhang_metrics : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_cluster_metrics : Proc(IDWriteTextLayout*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter determine_min_width : Proc(IDWriteTextLayout*, Float32*, Win32cr::Foundation::HRESULT)
+    getter hit_test_point : Proc(IDWriteTextLayout*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_position : Proc(IDWriteTextLayout*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_range : Proc(IDWriteTextLayout*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_text_alignment, @set_paragraph_alignment, @set_word_wrapping, @set_reading_direction, @set_flow_direction, @set_incremental_tab_stop, @set_trimming, @set_line_spacing, @get_text_alignment, @get_paragraph_alignment, @get_word_wrapping, @get_reading_direction, @get_flow_direction, @get_incremental_tab_stop, @get_trimming, @get_line_spacing, @get_font_collection_1, @get_font_family_name_length_1, @get_font_family_name_1, @get_font_weight_1, @get_font_style_1, @get_font_stretch_1, @get_font_size_1, @get_locale_name_length_1, @get_locale_name_1, @set_max_width, @set_max_height, @set_font_collection, @set_font_family_name, @set_font_weight, @set_font_style, @set_font_stretch, @set_font_size, @set_underline, @set_strikethrough, @set_drawing_effect, @set_inline_object, @set_typography, @set_locale_name, @get_max_width, @get_max_height, @get_font_collection_2, @get_font_family_name_length_2, @get_font_family_name_2, @get_font_weight_2, @get_font_style_2, @get_font_stretch_2, @get_font_size_2, @get_underline, @get_strikethrough, @get_drawing_effect, @get_inline_object, @get_typography, @get_locale_name_length_2, @get_locale_name_2, @draw, @get_line_metrics, @get_metrics, @get_overhang_metrics, @get_cluster_metrics, @determine_min_width, @hit_test_point, @hit_test_text_position, @hit_test_text_range)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextLayout, lpVtbl : IDWriteTextLayoutVtable* do
+  struct IDWriteTextLayout
     GUID = LibC::GUID.new(0x53737037_u32, 0x6d14_u16, 0x410b_u16, StaticArray[0x9b_u8, 0xfe_u8, 0xb_u8, 0x18_u8, 0x2b_u8, 0xb7_u8, 0x9_u8, 0x61_u8])
+    getter lpVtbl : IDWriteTextLayoutVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextLayout*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2696,24 +2788,28 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteBitmapRenderTargetVtable,
-    query_interface : Proc(IDWriteBitmapRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteBitmapRenderTarget*, UInt32),
-    release : Proc(IDWriteBitmapRenderTarget*, UInt32),
-    draw_glyph_run : Proc(IDWriteBitmapRenderTarget*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_memory_dc : Proc(IDWriteBitmapRenderTarget*, Win32cr::Graphics::Gdi::HDC),
-    get_pixels_per_dip : Proc(IDWriteBitmapRenderTarget*, Float32),
-    set_pixels_per_dip : Proc(IDWriteBitmapRenderTarget*, Float32, Win32cr::Foundation::HRESULT),
-    get_current_transform : Proc(IDWriteBitmapRenderTarget*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    set_current_transform : Proc(IDWriteBitmapRenderTarget*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IDWriteBitmapRenderTarget*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    resize : Proc(IDWriteBitmapRenderTarget*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteBitmapRenderTargetVtable
+    getter query_interface : Proc(IDWriteBitmapRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteBitmapRenderTarget*, UInt32)
+    getter release : Proc(IDWriteBitmapRenderTarget*, UInt32)
+    getter draw_glyph_run : Proc(IDWriteBitmapRenderTarget*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_memory_dc : Proc(IDWriteBitmapRenderTarget*, Win32cr::Graphics::Gdi::HDC)
+    getter get_pixels_per_dip : Proc(IDWriteBitmapRenderTarget*, Float32)
+    getter set_pixels_per_dip : Proc(IDWriteBitmapRenderTarget*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_current_transform : Proc(IDWriteBitmapRenderTarget*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter set_current_transform : Proc(IDWriteBitmapRenderTarget*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IDWriteBitmapRenderTarget*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(IDWriteBitmapRenderTarget*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @draw_glyph_run, @get_memory_dc, @get_pixels_per_dip, @set_pixels_per_dip, @get_current_transform, @set_current_transform, @get_size, @resize)
+    end
+  end
 
   @[Extern]
-  record IDWriteBitmapRenderTarget, lpVtbl : IDWriteBitmapRenderTargetVtable* do
+  struct IDWriteBitmapRenderTarget
     GUID = LibC::GUID.new(0x5e5a32a3_u32, 0x8dff_u16, 0x4773_u16, StaticArray[0x9f_u8, 0xf6_u8, 0x6_u8, 0x96_u8, 0xea_u8, 0xb7_u8, 0x72_u8, 0x67_u8])
+    getter lpVtbl : IDWriteBitmapRenderTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteBitmapRenderTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2751,21 +2847,25 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteGdiInteropVtable,
-    query_interface : Proc(IDWriteGdiInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteGdiInterop*, UInt32),
-    release : Proc(IDWriteGdiInterop*, UInt32),
-    create_font_from_logfont : Proc(IDWriteGdiInterop*, Win32cr::Graphics::Gdi::LOGFONTW*, Void**, Win32cr::Foundation::HRESULT),
-    convert_font_to_logfont : Proc(IDWriteGdiInterop*, Void*, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    convert_font_face_to_logfont : Proc(IDWriteGdiInterop*, Void*, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT),
-    create_font_face_from_hdc : Proc(IDWriteGdiInterop*, Win32cr::Graphics::Gdi::HDC, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_render_target : Proc(IDWriteGdiInterop*, Win32cr::Graphics::Gdi::HDC, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteGdiInteropVtable
+    getter query_interface : Proc(IDWriteGdiInterop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteGdiInterop*, UInt32)
+    getter release : Proc(IDWriteGdiInterop*, UInt32)
+    getter create_font_from_logfont : Proc(IDWriteGdiInterop*, Win32cr::Graphics::Gdi::LOGFONTW*, Void**, Win32cr::Foundation::HRESULT)
+    getter convert_font_to_logfont : Proc(IDWriteGdiInterop*, Void*, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter convert_font_face_to_logfont : Proc(IDWriteGdiInterop*, Void*, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT)
+    getter create_font_face_from_hdc : Proc(IDWriteGdiInterop*, Win32cr::Graphics::Gdi::HDC, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_render_target : Proc(IDWriteGdiInterop*, Win32cr::Graphics::Gdi::HDC, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_font_from_logfont, @convert_font_to_logfont, @convert_font_face_to_logfont, @create_font_face_from_hdc, @create_bitmap_render_target)
+    end
+  end
 
   @[Extern]
-  record IDWriteGdiInterop, lpVtbl : IDWriteGdiInteropVtable* do
+  struct IDWriteGdiInterop
     GUID = LibC::GUID.new(0x1edd9491_u32, 0x9853_u16, 0x4299_u16, StaticArray[0x89_u8, 0x8f_u8, 0x64_u8, 0x32_u8, 0x98_u8, 0x3b_u8, 0x6f_u8, 0x3a_u8])
+    getter lpVtbl : IDWriteGdiInteropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteGdiInterop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2794,19 +2894,23 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteGlyphRunAnalysisVtable,
-    query_interface : Proc(IDWriteGlyphRunAnalysis*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteGlyphRunAnalysis*, UInt32),
-    release : Proc(IDWriteGlyphRunAnalysis*, UInt32),
-    get_alpha_texture_bounds : Proc(IDWriteGlyphRunAnalysis*, Win32cr::Graphics::DirectWrite::DWRITE_TEXTURE_TYPE, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    create_alpha_texture : Proc(IDWriteGlyphRunAnalysis*, Win32cr::Graphics::DirectWrite::DWRITE_TEXTURE_TYPE, Win32cr::Foundation::RECT*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_alpha_blend_params : Proc(IDWriteGlyphRunAnalysis*, Void*, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteGlyphRunAnalysisVtable
+    getter query_interface : Proc(IDWriteGlyphRunAnalysis*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteGlyphRunAnalysis*, UInt32)
+    getter release : Proc(IDWriteGlyphRunAnalysis*, UInt32)
+    getter get_alpha_texture_bounds : Proc(IDWriteGlyphRunAnalysis*, Win32cr::Graphics::DirectWrite::DWRITE_TEXTURE_TYPE, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter create_alpha_texture : Proc(IDWriteGlyphRunAnalysis*, Win32cr::Graphics::DirectWrite::DWRITE_TEXTURE_TYPE, Win32cr::Foundation::RECT*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_alpha_blend_params : Proc(IDWriteGlyphRunAnalysis*, Void*, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_alpha_texture_bounds, @create_alpha_texture, @get_alpha_blend_params)
+    end
+  end
 
   @[Extern]
-  record IDWriteGlyphRunAnalysis, lpVtbl : IDWriteGlyphRunAnalysisVtable* do
+  struct IDWriteGlyphRunAnalysis
     GUID = LibC::GUID.new(0x7d97dbf7_u32, 0xe085_u16, 0x42d4_u16, StaticArray[0x81_u8, 0xe3_u8, 0x6a_u8, 0x88_u8, 0x3b_u8, 0xde_u8, 0xd1_u8, 0x18_u8])
+    getter lpVtbl : IDWriteGlyphRunAnalysisVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteGlyphRunAnalysis*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2829,37 +2933,41 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFactoryVtable,
-    query_interface : Proc(IDWriteFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFactory*, UInt32),
-    release : Proc(IDWriteFactory*, UInt32),
-    get_system_font_collection : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_font_collection : Proc(IDWriteFactory*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    register_font_collection_loader : Proc(IDWriteFactory*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_collection_loader : Proc(IDWriteFactory*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference : Proc(IDWriteFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_font_file_reference : Proc(IDWriteFactory*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFactory*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_rendering_params : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_monitor_rendering_params : Proc(IDWriteFactory*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params : Proc(IDWriteFactory*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    register_font_file_loader : Proc(IDWriteFactory*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_file_loader : Proc(IDWriteFactory*, Void*, Win32cr::Foundation::HRESULT),
-    create_text_format : Proc(IDWriteFactory*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_typography : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::HRESULT),
-    get_gdi_interop : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_layout : Proc(IDWriteFactory*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_compatible_text_layout : Proc(IDWriteFactory*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipsis_trimming_sign : Proc(IDWriteFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_analyzer : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_number_substitution : Proc(IDWriteFactory*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis : Proc(IDWriteFactory*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFactoryVtable
+    getter query_interface : Proc(IDWriteFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFactory*, UInt32)
+    getter release : Proc(IDWriteFactory*, UInt32)
+    getter get_system_font_collection : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_collection : Proc(IDWriteFactory*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_collection_loader : Proc(IDWriteFactory*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_collection_loader : Proc(IDWriteFactory*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference : Proc(IDWriteFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_file_reference : Proc(IDWriteFactory*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFactory*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rendering_params : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_monitor_rendering_params : Proc(IDWriteFactory*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params : Proc(IDWriteFactory*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_file_loader : Proc(IDWriteFactory*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_file_loader : Proc(IDWriteFactory*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_text_format : Proc(IDWriteFactory*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_typography : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gdi_interop : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_layout : Proc(IDWriteFactory*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_compatible_text_layout : Proc(IDWriteFactory*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipsis_trimming_sign : Proc(IDWriteFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_analyzer : Proc(IDWriteFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_number_substitution : Proc(IDWriteFactory*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis : Proc(IDWriteFactory*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_font_collection, @create_custom_font_collection, @register_font_collection_loader, @unregister_font_collection_loader, @create_font_file_reference, @create_custom_font_file_reference, @create_font_face, @create_rendering_params, @create_monitor_rendering_params, @create_custom_rendering_params, @register_font_file_loader, @unregister_font_file_loader, @create_text_format, @create_typography, @get_gdi_interop, @create_text_layout, @create_gdi_compatible_text_layout, @create_ellipsis_trimming_sign, @create_text_analyzer, @create_number_substitution, @create_glyph_run_analysis)
+    end
+  end
 
   @[Extern]
-  record IDWriteFactory, lpVtbl : IDWriteFactoryVtable* do
+  struct IDWriteFactory
     GUID = LibC::GUID.new(0xb859ee5a_u32, 0xd838_u16, 0x4b5b_u16, StaticArray[0xa2_u8, 0xe8_u8, 0x1a_u8, 0xdc_u8, 0x7d_u8, 0x93_u8, 0xdb_u8, 0x48_u8])
+    getter lpVtbl : IDWriteFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2936,39 +3044,43 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFactory1Vtable,
-    query_interface : Proc(IDWriteFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFactory1*, UInt32),
-    release : Proc(IDWriteFactory1*, UInt32),
-    get_system_font_collection : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_font_collection : Proc(IDWriteFactory1*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    register_font_collection_loader : Proc(IDWriteFactory1*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_collection_loader : Proc(IDWriteFactory1*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference : Proc(IDWriteFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_font_file_reference : Proc(IDWriteFactory1*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFactory1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_rendering_params : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_monitor_rendering_params : Proc(IDWriteFactory1*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_1 : Proc(IDWriteFactory1*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    register_font_file_loader : Proc(IDWriteFactory1*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_file_loader : Proc(IDWriteFactory1*, Void*, Win32cr::Foundation::HRESULT),
-    create_text_format : Proc(IDWriteFactory1*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_typography : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    get_gdi_interop : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_layout : Proc(IDWriteFactory1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_compatible_text_layout : Proc(IDWriteFactory1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipsis_trimming_sign : Proc(IDWriteFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_analyzer : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_number_substitution : Proc(IDWriteFactory1*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis : Proc(IDWriteFactory1*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    get_eudc_font_collection : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_2 : Proc(IDWriteFactory1*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFactory1Vtable
+    getter query_interface : Proc(IDWriteFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFactory1*, UInt32)
+    getter release : Proc(IDWriteFactory1*, UInt32)
+    getter get_system_font_collection : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_collection : Proc(IDWriteFactory1*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_collection_loader : Proc(IDWriteFactory1*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_collection_loader : Proc(IDWriteFactory1*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference : Proc(IDWriteFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_file_reference : Proc(IDWriteFactory1*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFactory1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rendering_params : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_monitor_rendering_params : Proc(IDWriteFactory1*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_1 : Proc(IDWriteFactory1*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_file_loader : Proc(IDWriteFactory1*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_file_loader : Proc(IDWriteFactory1*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_text_format : Proc(IDWriteFactory1*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_typography : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gdi_interop : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_layout : Proc(IDWriteFactory1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_compatible_text_layout : Proc(IDWriteFactory1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipsis_trimming_sign : Proc(IDWriteFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_analyzer : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_number_substitution : Proc(IDWriteFactory1*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis : Proc(IDWriteFactory1*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_eudc_font_collection : Proc(IDWriteFactory1*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_2 : Proc(IDWriteFactory1*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_font_collection, @create_custom_font_collection, @register_font_collection_loader, @unregister_font_collection_loader, @create_font_file_reference, @create_custom_font_file_reference, @create_font_face, @create_rendering_params, @create_monitor_rendering_params, @create_custom_rendering_params_1, @register_font_file_loader, @unregister_font_file_loader, @create_text_format, @create_typography, @get_gdi_interop, @create_text_layout, @create_gdi_compatible_text_layout, @create_ellipsis_trimming_sign, @create_text_analyzer, @create_number_substitution, @create_glyph_run_analysis, @get_eudc_font_collection, @create_custom_rendering_params_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFactory1, lpVtbl : IDWriteFactory1Vtable* do
+  struct IDWriteFactory1
     GUID = LibC::GUID.new(0x30572f99_u32, 0xdac6_u16, 0x41db_u16, StaticArray[0xa1_u8, 0x6e_u8, 0x4_u8, 0x86_u8, 0x30_u8, 0x7e_u8, 0x60_u8, 0x6a_u8])
+    getter lpVtbl : IDWriteFactory1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFactory1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3051,43 +3163,47 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFace1Vtable,
-    query_interface : Proc(IDWriteFontFace1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFace1*, UInt32),
-    release : Proc(IDWriteFontFace1*, UInt32),
-    get_type : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE),
-    get_files : Proc(IDWriteFontFace1*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IDWriteFontFace1*, UInt32),
-    get_simulations : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    is_symbol_font : Proc(IDWriteFontFace1*, Win32cr::Foundation::BOOL),
-    get_metrics_1 : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    get_glyph_count : Proc(IDWriteFontFace1*, UInt16),
-    get_design_glyph_metrics : Proc(IDWriteFontFace1*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IDWriteFontFace1*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    try_get_font_table : Proc(IDWriteFontFace1*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    release_font_table : Proc(IDWriteFontFace1*, Void*, Void),
-    get_glyph_run_outline : Proc(IDWriteFontFace1*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_1 : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT),
-    get_caret_metrics : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void),
-    get_unicode_ranges : Proc(IDWriteFontFace1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFontFace1*, Win32cr::Foundation::BOOL),
-    get_design_glyph_advances : Proc(IDWriteFontFace1*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    get_kerning_pair_adjustments : Proc(IDWriteFontFace1*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    has_kerning_pairs : Proc(IDWriteFontFace1*, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_2 : Proc(IDWriteFontFace1*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_variants : Proc(IDWriteFontFace1*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    has_vertical_glyph_variants : Proc(IDWriteFontFace1*, Win32cr::Foundation::BOOL)
-
+  struct IDWriteFontFace1Vtable
+    getter query_interface : Proc(IDWriteFontFace1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFace1*, UInt32)
+    getter release : Proc(IDWriteFontFace1*, UInt32)
+    getter get_type : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE)
+    getter get_files : Proc(IDWriteFontFace1*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IDWriteFontFace1*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter is_symbol_font : Proc(IDWriteFontFace1*, Win32cr::Foundation::BOOL)
+    getter get_metrics_1 : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter get_glyph_count : Proc(IDWriteFontFace1*, UInt16)
+    getter get_design_glyph_metrics : Proc(IDWriteFontFace1*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IDWriteFontFace1*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter try_get_font_table : Proc(IDWriteFontFace1*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter release_font_table : Proc(IDWriteFontFace1*, Void*, Void)
+    getter get_glyph_run_outline : Proc(IDWriteFontFace1*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_1 : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter get_caret_metrics : Proc(IDWriteFontFace1*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFontFace1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFontFace1*, Win32cr::Foundation::BOOL)
+    getter get_design_glyph_advances : Proc(IDWriteFontFace1*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_kerning_pair_adjustments : Proc(IDWriteFontFace1*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter has_kerning_pairs : Proc(IDWriteFontFace1*, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_2 : Proc(IDWriteFontFace1*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_variants : Proc(IDWriteFontFace1*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter has_vertical_glyph_variants : Proc(IDWriteFontFace1*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_files, @get_index, @get_simulations, @is_symbol_font, @get_metrics_1, @get_glyph_count, @get_design_glyph_metrics, @get_glyph_indices, @try_get_font_table, @release_font_table, @get_glyph_run_outline, @get_recommended_rendering_mode_1, @get_gdi_compatible_metrics_1, @get_gdi_compatible_glyph_metrics, @get_metrics_2, @get_gdi_compatible_metrics_2, @get_caret_metrics, @get_unicode_ranges, @is_monospaced_font, @get_design_glyph_advances, @get_gdi_compatible_glyph_advances, @get_kerning_pair_adjustments, @has_kerning_pairs, @get_recommended_rendering_mode_2, @get_vertical_glyph_variants, @has_vertical_glyph_variants)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFace1, lpVtbl : IDWriteFontFace1Vtable* do
+  struct IDWriteFontFace1
     GUID = LibC::GUID.new(0xa71efdb4_u32, 0x9fdb_u16, 0x4838_u16, StaticArray[0xad_u8, 0x90_u8, 0xcf_u8, 0xc3_u8, 0xbe_u8, 0x8c_u8, 0x3d_u8, 0xaf_u8])
+    getter lpVtbl : IDWriteFontFace1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFace1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3182,31 +3298,35 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFont1Vtable,
-    query_interface : Proc(IDWriteFont1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFont1*, UInt32),
-    release : Proc(IDWriteFont1*, UInt32),
-    get_font_family : Proc(IDWriteFont1*, Void**, Win32cr::Foundation::HRESULT),
-    get_weight : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_stretch : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_style : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    is_symbol_font : Proc(IDWriteFont1*, Win32cr::Foundation::BOOL),
-    get_face_names : Proc(IDWriteFont1*, Void**, Win32cr::Foundation::HRESULT),
-    get_informational_strings : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_simulations : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    get_metrics_1 : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    has_character : Proc(IDWriteFont1*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFont1*, Void**, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_panose : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void),
-    get_unicode_ranges : Proc(IDWriteFont1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFont1*, Win32cr::Foundation::BOOL)
-
+  struct IDWriteFont1Vtable
+    getter query_interface : Proc(IDWriteFont1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFont1*, UInt32)
+    getter release : Proc(IDWriteFont1*, UInt32)
+    getter get_font_family : Proc(IDWriteFont1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_weight : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_stretch : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_style : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter is_symbol_font : Proc(IDWriteFont1*, Win32cr::Foundation::BOOL)
+    getter get_face_names : Proc(IDWriteFont1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_informational_strings : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_simulations : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter get_metrics_1 : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter has_character : Proc(IDWriteFont1*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFont1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_panose : Proc(IDWriteFont1*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFont1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFont1*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @get_font_family, @get_weight, @get_stretch, @get_style, @is_symbol_font, @get_face_names, @get_informational_strings, @get_simulations, @get_metrics_1, @has_character, @create_font_face, @get_metrics_2, @get_panose, @get_unicode_ranges, @is_monospaced_font)
+    end
+  end
 
   @[Extern]
-  record IDWriteFont1, lpVtbl : IDWriteFont1Vtable* do
+  struct IDWriteFont1
     GUID = LibC::GUID.new(0xacd16696_u32, 0x8c14_u16, 0x4f5d_u16, StaticArray[0x87_u8, 0x7e_u8, 0xfe_u8, 0x3f_u8, 0xc1_u8, 0xd3_u8, 0x27_u8, 0x38_u8])
+    getter lpVtbl : IDWriteFont1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFont1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3265,22 +3385,26 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteRenderingParams1Vtable,
-    query_interface : Proc(IDWriteRenderingParams1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteRenderingParams1*, UInt32),
-    release : Proc(IDWriteRenderingParams1*, UInt32),
-    get_gamma : Proc(IDWriteRenderingParams1*, Float32),
-    get_enhanced_contrast : Proc(IDWriteRenderingParams1*, Float32),
-    get_clear_type_level : Proc(IDWriteRenderingParams1*, Float32),
-    get_pixel_geometry : Proc(IDWriteRenderingParams1*, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY),
-    get_rendering_mode : Proc(IDWriteRenderingParams1*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE),
-    get_grayscale_enhanced_contrast : Proc(IDWriteRenderingParams1*, Float32)
-
+  struct IDWriteRenderingParams1Vtable
+    getter query_interface : Proc(IDWriteRenderingParams1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteRenderingParams1*, UInt32)
+    getter release : Proc(IDWriteRenderingParams1*, UInt32)
+    getter get_gamma : Proc(IDWriteRenderingParams1*, Float32)
+    getter get_enhanced_contrast : Proc(IDWriteRenderingParams1*, Float32)
+    getter get_clear_type_level : Proc(IDWriteRenderingParams1*, Float32)
+    getter get_pixel_geometry : Proc(IDWriteRenderingParams1*, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY)
+    getter get_rendering_mode : Proc(IDWriteRenderingParams1*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE)
+    getter get_grayscale_enhanced_contrast : Proc(IDWriteRenderingParams1*, Float32)
+    def initialize(@query_interface, @add_ref, @release, @get_gamma, @get_enhanced_contrast, @get_clear_type_level, @get_pixel_geometry, @get_rendering_mode, @get_grayscale_enhanced_contrast)
+    end
+  end
 
   @[Extern]
-  record IDWriteRenderingParams1, lpVtbl : IDWriteRenderingParams1Vtable* do
+  struct IDWriteRenderingParams1
     GUID = LibC::GUID.new(0x94413cf4_u32, 0xa6fc_u16, 0x4248_u16, StaticArray[0x8b_u8, 0x50_u8, 0x66_u8, 0x74_u8, 0x34_u8, 0x8f_u8, 0xca_u8, 0xd3_u8])
+    getter lpVtbl : IDWriteRenderingParams1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteRenderingParams1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3312,32 +3436,36 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextAnalyzer1Vtable,
-    query_interface : Proc(IDWriteTextAnalyzer1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextAnalyzer1*, UInt32),
-    release : Proc(IDWriteTextAnalyzer1*, UInt32),
-    analyze_script : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    analyze_bidi : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    analyze_number_substitution : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    analyze_line_breakpoints : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_glyphs : Proc(IDWriteTextAnalyzer1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_glyph_placements : Proc(IDWriteTextAnalyzer1*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_placements : Proc(IDWriteTextAnalyzer1*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    apply_character_spacing : Proc(IDWriteTextAnalyzer1*, Float32, Float32, Float32, UInt32, UInt32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    get_baseline : Proc(IDWriteTextAnalyzer1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_BASELINE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    analyze_vertical_glyph_orientation : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_glyph_orientation_transform : Proc(IDWriteTextAnalyzer1*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_script_properties : Proc(IDWriteTextAnalyzer1*, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    get_text_complexity : Proc(IDWriteTextAnalyzer1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL*, UInt32*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_justification_opportunities : Proc(IDWriteTextAnalyzer1*, Void*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, Win32cr::Graphics::DirectWrite::DWRITE_JUSTIFICATION_OPPORTUNITY*, Win32cr::Foundation::HRESULT),
-    justify_glyph_advances : Proc(IDWriteTextAnalyzer1*, Float32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_JUSTIFICATION_OPPORTUNITY*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    get_justified_glyphs : Proc(IDWriteTextAnalyzer1*, Void*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, UInt32, UInt32, UInt32, UInt16*, UInt16*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, UInt16*, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextAnalyzer1Vtable
+    getter query_interface : Proc(IDWriteTextAnalyzer1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextAnalyzer1*, UInt32)
+    getter release : Proc(IDWriteTextAnalyzer1*, UInt32)
+    getter analyze_script : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter analyze_bidi : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter analyze_number_substitution : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter analyze_line_breakpoints : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_glyphs : Proc(IDWriteTextAnalyzer1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_placements : Proc(IDWriteTextAnalyzer1*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_placements : Proc(IDWriteTextAnalyzer1*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter apply_character_spacing : Proc(IDWriteTextAnalyzer1*, Float32, Float32, Float32, UInt32, UInt32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter get_baseline : Proc(IDWriteTextAnalyzer1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_BASELINE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter analyze_vertical_glyph_orientation : Proc(IDWriteTextAnalyzer1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_orientation_transform : Proc(IDWriteTextAnalyzer1*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_script_properties : Proc(IDWriteTextAnalyzer1*, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter get_text_complexity : Proc(IDWriteTextAnalyzer1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL*, UInt32*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_justification_opportunities : Proc(IDWriteTextAnalyzer1*, Void*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, Win32cr::Graphics::DirectWrite::DWRITE_JUSTIFICATION_OPPORTUNITY*, Win32cr::Foundation::HRESULT)
+    getter justify_glyph_advances : Proc(IDWriteTextAnalyzer1*, Float32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_JUSTIFICATION_OPPORTUNITY*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter get_justified_glyphs : Proc(IDWriteTextAnalyzer1*, Void*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, UInt32, UInt32, UInt32, UInt16*, UInt16*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, UInt16*, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @analyze_script, @analyze_bidi, @analyze_number_substitution, @analyze_line_breakpoints, @get_glyphs, @get_glyph_placements, @get_gdi_compatible_glyph_placements, @apply_character_spacing, @get_baseline, @analyze_vertical_glyph_orientation, @get_glyph_orientation_transform, @get_script_properties, @get_text_complexity, @get_justification_opportunities, @justify_glyph_advances, @get_justified_glyphs)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextAnalyzer1, lpVtbl : IDWriteTextAnalyzer1Vtable* do
+  struct IDWriteTextAnalyzer1
     GUID = LibC::GUID.new(0x80dad800_u32, 0xe21f_u16, 0x4e83_u16, StaticArray[0x96_u8, 0xce_u8, 0xbf_u8, 0xcc_u8, 0xe5_u8, 0x0_u8, 0xdb_u8, 0x7c_u8])
+    getter lpVtbl : IDWriteTextAnalyzer1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextAnalyzer1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3399,22 +3527,26 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextAnalysisSource1Vtable,
-    query_interface : Proc(IDWriteTextAnalysisSource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextAnalysisSource1*, UInt32),
-    release : Proc(IDWriteTextAnalysisSource1*, UInt32),
-    get_text_at_position : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_text_before_position : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_paragraph_reading_direction : Proc(IDWriteTextAnalysisSource1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_locale_name : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt32*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_number_substitution : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_orientation : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextAnalysisSource1Vtable
+    getter query_interface : Proc(IDWriteTextAnalysisSource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextAnalysisSource1*, UInt32)
+    getter release : Proc(IDWriteTextAnalysisSource1*, UInt32)
+    getter get_text_at_position : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_text_before_position : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_paragraph_reading_direction : Proc(IDWriteTextAnalysisSource1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_locale_name : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt32*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_number_substitution : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_orientation : Proc(IDWriteTextAnalysisSource1*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_text_at_position, @get_text_before_position, @get_paragraph_reading_direction, @get_locale_name, @get_number_substitution, @get_vertical_glyph_orientation)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextAnalysisSource1, lpVtbl : IDWriteTextAnalysisSource1Vtable* do
+  struct IDWriteTextAnalysisSource1
     GUID = LibC::GUID.new(0x639cfad8_u32, 0xfb4_u16, 0x4b21_u16, StaticArray[0xa5_u8, 0x8a_u8, 0x6_u8, 0x79_u8, 0x20_u8, 0x12_u8, 0x0_u8, 0x9_u8])
+    getter lpVtbl : IDWriteTextAnalysisSource1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextAnalysisSource1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3446,21 +3578,25 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextAnalysisSink1Vtable,
-    query_interface : Proc(IDWriteTextAnalysisSink1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextAnalysisSink1*, UInt32),
-    release : Proc(IDWriteTextAnalysisSink1*, UInt32),
-    set_script_analysis : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::HRESULT),
-    set_line_breakpoints : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LINE_BREAKPOINT*, Win32cr::Foundation::HRESULT),
-    set_bidi_level : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, UInt8, UInt8, Win32cr::Foundation::HRESULT),
-    set_number_substitution : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_glyph_orientation : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, UInt8, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextAnalysisSink1Vtable
+    getter query_interface : Proc(IDWriteTextAnalysisSink1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextAnalysisSink1*, UInt32)
+    getter release : Proc(IDWriteTextAnalysisSink1*, UInt32)
+    getter set_script_analysis : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::HRESULT)
+    getter set_line_breakpoints : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LINE_BREAKPOINT*, Win32cr::Foundation::HRESULT)
+    getter set_bidi_level : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, UInt8, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_number_substitution : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_glyph_orientation : Proc(IDWriteTextAnalysisSink1*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, UInt8, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_script_analysis, @set_line_breakpoints, @set_bidi_level, @set_number_substitution, @set_glyph_orientation)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextAnalysisSink1, lpVtbl : IDWriteTextAnalysisSink1Vtable* do
+  struct IDWriteTextAnalysisSink1
     GUID = LibC::GUID.new(0xb0d941a0_u32, 0x85e7_u16, 0x4d8b_u16, StaticArray[0x9f_u8, 0xd3_u8, 0x5c_u8, 0xed_u8, 0x99_u8, 0x34_u8, 0x48_u8, 0x2a_u8])
+    getter lpVtbl : IDWriteTextAnalysisSink1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextAnalysisSink1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3489,84 +3625,88 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextLayout1Vtable,
-    query_interface : Proc(IDWriteTextLayout1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextLayout1*, UInt32),
-    release : Proc(IDWriteTextLayout1*, UInt32),
-    set_text_alignment : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_paragraph_alignment : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_word_wrapping : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT),
-    set_reading_direction : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_flow_direction : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_incremental_tab_stop : Proc(IDWriteTextLayout1*, Float32, Win32cr::Foundation::HRESULT),
-    set_trimming : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT),
-    set_line_spacing : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_text_alignment : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT),
-    get_paragraph_alignment : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT),
-    get_word_wrapping : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING),
-    get_reading_direction : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_flow_direction : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION),
-    get_incremental_tab_stop : Proc(IDWriteTextLayout1*, Float32),
-    get_trimming : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_spacing : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_font_collection_1 : Proc(IDWriteTextLayout1*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_1 : Proc(IDWriteTextLayout1*, UInt32),
-    get_font_family_name_1 : Proc(IDWriteTextLayout1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_weight_1 : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_font_style_1 : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_font_stretch_1 : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_font_size_1 : Proc(IDWriteTextLayout1*, Float32),
-    get_locale_name_length_1 : Proc(IDWriteTextLayout1*, UInt32),
-    get_locale_name_1 : Proc(IDWriteTextLayout1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_max_width : Proc(IDWriteTextLayout1*, Float32, Win32cr::Foundation::HRESULT),
-    set_max_height : Proc(IDWriteTextLayout1*, Float32, Win32cr::Foundation::HRESULT),
-    set_font_collection : Proc(IDWriteTextLayout1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_family_name : Proc(IDWriteTextLayout1*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_weight : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_style : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_stretch : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_size : Proc(IDWriteTextLayout1*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_underline : Proc(IDWriteTextLayout1*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_strikethrough : Proc(IDWriteTextLayout1*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_drawing_effect : Proc(IDWriteTextLayout1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_inline_object : Proc(IDWriteTextLayout1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_typography : Proc(IDWriteTextLayout1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_locale_name : Proc(IDWriteTextLayout1*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_max_width : Proc(IDWriteTextLayout1*, Float32),
-    get_max_height : Proc(IDWriteTextLayout1*, Float32),
-    get_font_collection_2 : Proc(IDWriteTextLayout1*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_2 : Proc(IDWriteTextLayout1*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_weight_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_style_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_stretch_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_size_2 : Proc(IDWriteTextLayout1*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_underline : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_strikethrough : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_drawing_effect : Proc(IDWriteTextLayout1*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_inline_object : Proc(IDWriteTextLayout1*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_typography : Proc(IDWriteTextLayout1*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_length_2 : Proc(IDWriteTextLayout1*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IDWriteTextLayout1*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_line_metrics : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metrics : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_overhang_metrics : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT),
-    get_cluster_metrics : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    determine_min_width : Proc(IDWriteTextLayout1*, Float32*, Win32cr::Foundation::HRESULT),
-    hit_test_point : Proc(IDWriteTextLayout1*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_position : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_range : Proc(IDWriteTextLayout1*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_pair_kerning : Proc(IDWriteTextLayout1*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_pair_kerning : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    set_character_spacing : Proc(IDWriteTextLayout1*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_character_spacing : Proc(IDWriteTextLayout1*, UInt32, Float32*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextLayout1Vtable
+    getter query_interface : Proc(IDWriteTextLayout1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextLayout1*, UInt32)
+    getter release : Proc(IDWriteTextLayout1*, UInt32)
+    getter set_text_alignment : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_paragraph_alignment : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_word_wrapping : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT)
+    getter set_reading_direction : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_flow_direction : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_incremental_tab_stop : Proc(IDWriteTextLayout1*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_trimming : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_text_alignment : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT)
+    getter get_paragraph_alignment : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT)
+    getter get_word_wrapping : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING)
+    getter get_reading_direction : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_flow_direction : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION)
+    getter get_incremental_tab_stop : Proc(IDWriteTextLayout1*, Float32)
+    getter get_trimming : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_font_collection_1 : Proc(IDWriteTextLayout1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_1 : Proc(IDWriteTextLayout1*, UInt32)
+    getter get_font_family_name_1 : Proc(IDWriteTextLayout1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_1 : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_font_style_1 : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_font_stretch_1 : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_font_size_1 : Proc(IDWriteTextLayout1*, Float32)
+    getter get_locale_name_length_1 : Proc(IDWriteTextLayout1*, UInt32)
+    getter get_locale_name_1 : Proc(IDWriteTextLayout1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_max_width : Proc(IDWriteTextLayout1*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_max_height : Proc(IDWriteTextLayout1*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_font_collection : Proc(IDWriteTextLayout1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_family_name : Proc(IDWriteTextLayout1*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_weight : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_style : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_stretch : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_size : Proc(IDWriteTextLayout1*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_underline : Proc(IDWriteTextLayout1*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_strikethrough : Proc(IDWriteTextLayout1*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_drawing_effect : Proc(IDWriteTextLayout1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_inline_object : Proc(IDWriteTextLayout1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_typography : Proc(IDWriteTextLayout1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_locale_name : Proc(IDWriteTextLayout1*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_max_width : Proc(IDWriteTextLayout1*, Float32)
+    getter get_max_height : Proc(IDWriteTextLayout1*, Float32)
+    getter get_font_collection_2 : Proc(IDWriteTextLayout1*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_2 : Proc(IDWriteTextLayout1*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_style_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_stretch_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_size_2 : Proc(IDWriteTextLayout1*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_underline : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_strikethrough : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_drawing_effect : Proc(IDWriteTextLayout1*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_inline_object : Proc(IDWriteTextLayout1*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_typography : Proc(IDWriteTextLayout1*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_length_2 : Proc(IDWriteTextLayout1*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_2 : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IDWriteTextLayout1*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_line_metrics : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metrics : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_overhang_metrics : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_cluster_metrics : Proc(IDWriteTextLayout1*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter determine_min_width : Proc(IDWriteTextLayout1*, Float32*, Win32cr::Foundation::HRESULT)
+    getter hit_test_point : Proc(IDWriteTextLayout1*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_position : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_range : Proc(IDWriteTextLayout1*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_pair_kerning : Proc(IDWriteTextLayout1*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_pair_kerning : Proc(IDWriteTextLayout1*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter set_character_spacing : Proc(IDWriteTextLayout1*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_character_spacing : Proc(IDWriteTextLayout1*, UInt32, Float32*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_text_alignment, @set_paragraph_alignment, @set_word_wrapping, @set_reading_direction, @set_flow_direction, @set_incremental_tab_stop, @set_trimming, @set_line_spacing, @get_text_alignment, @get_paragraph_alignment, @get_word_wrapping, @get_reading_direction, @get_flow_direction, @get_incremental_tab_stop, @get_trimming, @get_line_spacing, @get_font_collection_1, @get_font_family_name_length_1, @get_font_family_name_1, @get_font_weight_1, @get_font_style_1, @get_font_stretch_1, @get_font_size_1, @get_locale_name_length_1, @get_locale_name_1, @set_max_width, @set_max_height, @set_font_collection, @set_font_family_name, @set_font_weight, @set_font_style, @set_font_stretch, @set_font_size, @set_underline, @set_strikethrough, @set_drawing_effect, @set_inline_object, @set_typography, @set_locale_name, @get_max_width, @get_max_height, @get_font_collection_2, @get_font_family_name_length_2, @get_font_family_name_2, @get_font_weight_2, @get_font_style_2, @get_font_stretch_2, @get_font_size_2, @get_underline, @get_strikethrough, @get_drawing_effect, @get_inline_object, @get_typography, @get_locale_name_length_2, @get_locale_name_2, @draw, @get_line_metrics, @get_metrics, @get_overhang_metrics, @get_cluster_metrics, @determine_min_width, @hit_test_point, @hit_test_text_position, @hit_test_text_range, @set_pair_kerning, @get_pair_kerning, @set_character_spacing, @get_character_spacing)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextLayout1, lpVtbl : IDWriteTextLayout1Vtable* do
+  struct IDWriteTextLayout1
     GUID = LibC::GUID.new(0x9064d822_u32, 0x80a7_u16, 0x465c_u16, StaticArray[0xa9_u8, 0x86_u8, 0xdf_u8, 0x65_u8, 0xf7_u8, 0x8b_u8, 0x8f_u8, 0xeb_u8])
+    getter lpVtbl : IDWriteTextLayout1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextLayout1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3784,26 +3924,30 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteBitmapRenderTarget1Vtable,
-    query_interface : Proc(IDWriteBitmapRenderTarget1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteBitmapRenderTarget1*, UInt32),
-    release : Proc(IDWriteBitmapRenderTarget1*, UInt32),
-    draw_glyph_run : Proc(IDWriteBitmapRenderTarget1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_memory_dc : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::Gdi::HDC),
-    get_pixels_per_dip : Proc(IDWriteBitmapRenderTarget1*, Float32),
-    set_pixels_per_dip : Proc(IDWriteBitmapRenderTarget1*, Float32, Win32cr::Foundation::HRESULT),
-    get_current_transform : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    set_current_transform : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    resize : Proc(IDWriteBitmapRenderTarget1*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_text_antialias_mode : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteBitmapRenderTarget1Vtable
+    getter query_interface : Proc(IDWriteBitmapRenderTarget1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteBitmapRenderTarget1*, UInt32)
+    getter release : Proc(IDWriteBitmapRenderTarget1*, UInt32)
+    getter draw_glyph_run : Proc(IDWriteBitmapRenderTarget1*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_memory_dc : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::Gdi::HDC)
+    getter get_pixels_per_dip : Proc(IDWriteBitmapRenderTarget1*, Float32)
+    getter set_pixels_per_dip : Proc(IDWriteBitmapRenderTarget1*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_current_transform : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter set_current_transform : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(IDWriteBitmapRenderTarget1*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_text_antialias_mode : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(IDWriteBitmapRenderTarget1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @draw_glyph_run, @get_memory_dc, @get_pixels_per_dip, @set_pixels_per_dip, @get_current_transform, @set_current_transform, @get_size, @resize, @get_text_antialias_mode, @set_text_antialias_mode)
+    end
+  end
 
   @[Extern]
-  record IDWriteBitmapRenderTarget1, lpVtbl : IDWriteBitmapRenderTarget1Vtable* do
+  struct IDWriteBitmapRenderTarget1
     GUID = LibC::GUID.new(0x791e8298_u32, 0x3ef3_u16, 0x4230_u16, StaticArray[0x98_u8, 0x80_u8, 0xc9_u8, 0xbd_u8, 0xec_u8, 0xc4_u8, 0x20_u8, 0x64_u8])
+    getter lpVtbl : IDWriteBitmapRenderTarget1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteBitmapRenderTarget1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3847,27 +3991,31 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextRenderer1Vtable,
-    query_interface : Proc(IDWriteTextRenderer1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextRenderer1*, UInt32),
-    release : Proc(IDWriteTextRenderer1*, UInt32),
-    is_pixel_snapping_disabled : Proc(IDWriteTextRenderer1*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current_transform : Proc(IDWriteTextRenderer1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_pixels_per_dip : Proc(IDWriteTextRenderer1*, Void*, Float32*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run_1 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Foundation::HRESULT),
-    draw_underline_1 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_UNDERLINE*, Void*, Win32cr::Foundation::HRESULT),
-    draw_strikethrough_1 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_STRIKETHROUGH*, Void*, Win32cr::Foundation::HRESULT),
-    draw_inline_object_1 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run_2 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Foundation::HRESULT),
-    draw_underline_2 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Graphics::DirectWrite::DWRITE_UNDERLINE*, Void*, Win32cr::Foundation::HRESULT),
-    draw_strikethrough_2 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Graphics::DirectWrite::DWRITE_STRIKETHROUGH*, Void*, Win32cr::Foundation::HRESULT),
-    draw_inline_object_2 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextRenderer1Vtable
+    getter query_interface : Proc(IDWriteTextRenderer1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextRenderer1*, UInt32)
+    getter release : Proc(IDWriteTextRenderer1*, UInt32)
+    getter is_pixel_snapping_disabled : Proc(IDWriteTextRenderer1*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current_transform : Proc(IDWriteTextRenderer1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_pixels_per_dip : Proc(IDWriteTextRenderer1*, Void*, Float32*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run_1 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_underline_1 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_UNDERLINE*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_strikethrough_1 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_STRIKETHROUGH*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_inline_object_1 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run_2 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_underline_2 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Graphics::DirectWrite::DWRITE_UNDERLINE*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_strikethrough_2 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Graphics::DirectWrite::DWRITE_STRIKETHROUGH*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_inline_object_2 : Proc(IDWriteTextRenderer1*, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_pixel_snapping_disabled, @get_current_transform, @get_pixels_per_dip, @draw_glyph_run_1, @draw_underline_1, @draw_strikethrough_1, @draw_inline_object_1, @draw_glyph_run_2, @draw_underline_2, @draw_strikethrough_2, @draw_inline_object_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextRenderer1, lpVtbl : IDWriteTextRenderer1Vtable* do
+  struct IDWriteTextRenderer1
     GUID = LibC::GUID.new(0xd3e0e934_u32, 0x22a0_u16, 0x427e_u16, StaticArray[0xaa_u8, 0xe4_u8, 0x7d_u8, 0x95_u8, 0x74_u8, 0xb5_u8, 0x9d_u8, 0xb1_u8])
+    getter lpVtbl : IDWriteTextRenderer1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextRenderer1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3914,49 +4062,53 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextFormat1Vtable,
-    query_interface : Proc(IDWriteTextFormat1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextFormat1*, UInt32),
-    release : Proc(IDWriteTextFormat1*, UInt32),
-    set_text_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_paragraph_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_word_wrapping : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT),
-    set_reading_direction : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_flow_direction : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_incremental_tab_stop : Proc(IDWriteTextFormat1*, Float32, Win32cr::Foundation::HRESULT),
-    set_trimming : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT),
-    set_line_spacing : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_text_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT),
-    get_paragraph_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT),
-    get_word_wrapping : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING),
-    get_reading_direction : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_flow_direction : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION),
-    get_incremental_tab_stop : Proc(IDWriteTextFormat1*, Float32),
-    get_trimming : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_spacing : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_font_collection : Proc(IDWriteTextFormat1*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length : Proc(IDWriteTextFormat1*, UInt32),
-    get_font_family_name : Proc(IDWriteTextFormat1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_weight : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_font_style : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_font_stretch : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_font_size : Proc(IDWriteTextFormat1*, Float32),
-    get_locale_name_length : Proc(IDWriteTextFormat1*, UInt32),
-    get_locale_name : Proc(IDWriteTextFormat1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_vertical_glyph_orientation : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_orientation : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION),
-    set_last_line_wrapping : Proc(IDWriteTextFormat1*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_last_line_wrapping : Proc(IDWriteTextFormat1*, Win32cr::Foundation::BOOL),
-    set_optical_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    get_optical_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT),
-    set_font_fallback : Proc(IDWriteTextFormat1*, Void*, Win32cr::Foundation::HRESULT),
-    get_font_fallback : Proc(IDWriteTextFormat1*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextFormat1Vtable
+    getter query_interface : Proc(IDWriteTextFormat1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextFormat1*, UInt32)
+    getter release : Proc(IDWriteTextFormat1*, UInt32)
+    getter set_text_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_paragraph_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_word_wrapping : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT)
+    getter set_reading_direction : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_flow_direction : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_incremental_tab_stop : Proc(IDWriteTextFormat1*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_trimming : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_text_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT)
+    getter get_paragraph_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT)
+    getter get_word_wrapping : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING)
+    getter get_reading_direction : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_flow_direction : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION)
+    getter get_incremental_tab_stop : Proc(IDWriteTextFormat1*, Float32)
+    getter get_trimming : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_font_collection : Proc(IDWriteTextFormat1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length : Proc(IDWriteTextFormat1*, UInt32)
+    getter get_font_family_name : Proc(IDWriteTextFormat1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_weight : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_font_style : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_font_stretch : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_font_size : Proc(IDWriteTextFormat1*, Float32)
+    getter get_locale_name_length : Proc(IDWriteTextFormat1*, UInt32)
+    getter get_locale_name : Proc(IDWriteTextFormat1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_vertical_glyph_orientation : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_orientation : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION)
+    getter set_last_line_wrapping : Proc(IDWriteTextFormat1*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_last_line_wrapping : Proc(IDWriteTextFormat1*, Win32cr::Foundation::BOOL)
+    getter set_optical_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter get_optical_alignment : Proc(IDWriteTextFormat1*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT)
+    getter set_font_fallback : Proc(IDWriteTextFormat1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_font_fallback : Proc(IDWriteTextFormat1*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_text_alignment, @set_paragraph_alignment, @set_word_wrapping, @set_reading_direction, @set_flow_direction, @set_incremental_tab_stop, @set_trimming, @set_line_spacing, @get_text_alignment, @get_paragraph_alignment, @get_word_wrapping, @get_reading_direction, @get_flow_direction, @get_incremental_tab_stop, @get_trimming, @get_line_spacing, @get_font_collection, @get_font_family_name_length, @get_font_family_name, @get_font_weight, @get_font_style, @get_font_stretch, @get_font_size, @get_locale_name_length, @get_locale_name, @set_vertical_glyph_orientation, @get_vertical_glyph_orientation, @set_last_line_wrapping, @get_last_line_wrapping, @set_optical_alignment, @get_optical_alignment, @set_font_fallback, @get_font_fallback)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextFormat1, lpVtbl : IDWriteTextFormat1Vtable* do
+  struct IDWriteTextFormat1
     GUID = LibC::GUID.new(0x5f174b49_u32, 0xd8b_u16, 0x4cfb_u16, StaticArray[0x8b_u8, 0xca_u8, 0xf1_u8, 0xcc_u8, 0xe9_u8, 0xd0_u8, 0x6c_u8, 0x67_u8])
+    getter lpVtbl : IDWriteTextFormat1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextFormat1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4069,93 +4221,97 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextLayout2Vtable,
-    query_interface : Proc(IDWriteTextLayout2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextLayout2*, UInt32),
-    release : Proc(IDWriteTextLayout2*, UInt32),
-    set_text_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_paragraph_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_word_wrapping : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT),
-    set_reading_direction : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_flow_direction : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_incremental_tab_stop : Proc(IDWriteTextLayout2*, Float32, Win32cr::Foundation::HRESULT),
-    set_trimming : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT),
-    set_line_spacing : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_text_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT),
-    get_paragraph_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT),
-    get_word_wrapping : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING),
-    get_reading_direction : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_flow_direction : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION),
-    get_incremental_tab_stop : Proc(IDWriteTextLayout2*, Float32),
-    get_trimming : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_spacing : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_font_collection_1 : Proc(IDWriteTextLayout2*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_1 : Proc(IDWriteTextLayout2*, UInt32),
-    get_font_family_name_1 : Proc(IDWriteTextLayout2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_weight_1 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_font_style_1 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_font_stretch_1 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_font_size_1 : Proc(IDWriteTextLayout2*, Float32),
-    get_locale_name_length_1 : Proc(IDWriteTextLayout2*, UInt32),
-    get_locale_name_1 : Proc(IDWriteTextLayout2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_max_width : Proc(IDWriteTextLayout2*, Float32, Win32cr::Foundation::HRESULT),
-    set_max_height : Proc(IDWriteTextLayout2*, Float32, Win32cr::Foundation::HRESULT),
-    set_font_collection : Proc(IDWriteTextLayout2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_family_name : Proc(IDWriteTextLayout2*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_weight : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_style : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_stretch : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_size : Proc(IDWriteTextLayout2*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_underline : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_strikethrough : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_drawing_effect : Proc(IDWriteTextLayout2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_inline_object : Proc(IDWriteTextLayout2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_typography : Proc(IDWriteTextLayout2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_locale_name : Proc(IDWriteTextLayout2*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_max_width : Proc(IDWriteTextLayout2*, Float32),
-    get_max_height : Proc(IDWriteTextLayout2*, Float32),
-    get_font_collection_2 : Proc(IDWriteTextLayout2*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_2 : Proc(IDWriteTextLayout2*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_weight_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_style_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_stretch_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_size_2 : Proc(IDWriteTextLayout2*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_underline : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_strikethrough : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_drawing_effect : Proc(IDWriteTextLayout2*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_inline_object : Proc(IDWriteTextLayout2*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_typography : Proc(IDWriteTextLayout2*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_length_2 : Proc(IDWriteTextLayout2*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IDWriteTextLayout2*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_line_metrics : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metrics_1 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_overhang_metrics : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT),
-    get_cluster_metrics : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    determine_min_width : Proc(IDWriteTextLayout2*, Float32*, Win32cr::Foundation::HRESULT),
-    hit_test_point : Proc(IDWriteTextLayout2*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_position : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_range : Proc(IDWriteTextLayout2*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_pair_kerning : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_pair_kerning : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    set_character_spacing : Proc(IDWriteTextLayout2*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_character_spacing : Proc(IDWriteTextLayout2*, UInt32, Float32*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS1*, Win32cr::Foundation::HRESULT),
-    set_vertical_glyph_orientation : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_orientation : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION),
-    set_last_line_wrapping : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_last_line_wrapping : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL),
-    set_optical_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    get_optical_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT),
-    set_font_fallback : Proc(IDWriteTextLayout2*, Void*, Win32cr::Foundation::HRESULT),
-    get_font_fallback : Proc(IDWriteTextLayout2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextLayout2Vtable
+    getter query_interface : Proc(IDWriteTextLayout2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextLayout2*, UInt32)
+    getter release : Proc(IDWriteTextLayout2*, UInt32)
+    getter set_text_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_paragraph_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_word_wrapping : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT)
+    getter set_reading_direction : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_flow_direction : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_incremental_tab_stop : Proc(IDWriteTextLayout2*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_trimming : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_text_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT)
+    getter get_paragraph_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT)
+    getter get_word_wrapping : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING)
+    getter get_reading_direction : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_flow_direction : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION)
+    getter get_incremental_tab_stop : Proc(IDWriteTextLayout2*, Float32)
+    getter get_trimming : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_font_collection_1 : Proc(IDWriteTextLayout2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_1 : Proc(IDWriteTextLayout2*, UInt32)
+    getter get_font_family_name_1 : Proc(IDWriteTextLayout2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_1 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_font_style_1 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_font_stretch_1 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_font_size_1 : Proc(IDWriteTextLayout2*, Float32)
+    getter get_locale_name_length_1 : Proc(IDWriteTextLayout2*, UInt32)
+    getter get_locale_name_1 : Proc(IDWriteTextLayout2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_max_width : Proc(IDWriteTextLayout2*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_max_height : Proc(IDWriteTextLayout2*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_font_collection : Proc(IDWriteTextLayout2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_family_name : Proc(IDWriteTextLayout2*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_weight : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_style : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_stretch : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_size : Proc(IDWriteTextLayout2*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_underline : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_strikethrough : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_drawing_effect : Proc(IDWriteTextLayout2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_inline_object : Proc(IDWriteTextLayout2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_typography : Proc(IDWriteTextLayout2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_locale_name : Proc(IDWriteTextLayout2*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_max_width : Proc(IDWriteTextLayout2*, Float32)
+    getter get_max_height : Proc(IDWriteTextLayout2*, Float32)
+    getter get_font_collection_2 : Proc(IDWriteTextLayout2*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_2 : Proc(IDWriteTextLayout2*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_style_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_stretch_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_size_2 : Proc(IDWriteTextLayout2*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_underline : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_strikethrough : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_drawing_effect : Proc(IDWriteTextLayout2*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_inline_object : Proc(IDWriteTextLayout2*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_typography : Proc(IDWriteTextLayout2*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_length_2 : Proc(IDWriteTextLayout2*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_2 : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IDWriteTextLayout2*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_line_metrics : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metrics_1 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_overhang_metrics : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_cluster_metrics : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter determine_min_width : Proc(IDWriteTextLayout2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter hit_test_point : Proc(IDWriteTextLayout2*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_position : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_range : Proc(IDWriteTextLayout2*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_pair_kerning : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_pair_kerning : Proc(IDWriteTextLayout2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter set_character_spacing : Proc(IDWriteTextLayout2*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_character_spacing : Proc(IDWriteTextLayout2*, UInt32, Float32*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter set_vertical_glyph_orientation : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_orientation : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION)
+    getter set_last_line_wrapping : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_last_line_wrapping : Proc(IDWriteTextLayout2*, Win32cr::Foundation::BOOL)
+    getter set_optical_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter get_optical_alignment : Proc(IDWriteTextLayout2*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT)
+    getter set_font_fallback : Proc(IDWriteTextLayout2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_font_fallback : Proc(IDWriteTextLayout2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_text_alignment, @set_paragraph_alignment, @set_word_wrapping, @set_reading_direction, @set_flow_direction, @set_incremental_tab_stop, @set_trimming, @set_line_spacing, @get_text_alignment, @get_paragraph_alignment, @get_word_wrapping, @get_reading_direction, @get_flow_direction, @get_incremental_tab_stop, @get_trimming, @get_line_spacing, @get_font_collection_1, @get_font_family_name_length_1, @get_font_family_name_1, @get_font_weight_1, @get_font_style_1, @get_font_stretch_1, @get_font_size_1, @get_locale_name_length_1, @get_locale_name_1, @set_max_width, @set_max_height, @set_font_collection, @set_font_family_name, @set_font_weight, @set_font_style, @set_font_stretch, @set_font_size, @set_underline, @set_strikethrough, @set_drawing_effect, @set_inline_object, @set_typography, @set_locale_name, @get_max_width, @get_max_height, @get_font_collection_2, @get_font_family_name_length_2, @get_font_family_name_2, @get_font_weight_2, @get_font_style_2, @get_font_stretch_2, @get_font_size_2, @get_underline, @get_strikethrough, @get_drawing_effect, @get_inline_object, @get_typography, @get_locale_name_length_2, @get_locale_name_2, @draw, @get_line_metrics, @get_metrics_1, @get_overhang_metrics, @get_cluster_metrics, @determine_min_width, @hit_test_point, @hit_test_text_position, @hit_test_text_range, @set_pair_kerning, @get_pair_kerning, @set_character_spacing, @get_character_spacing, @get_metrics_2, @set_vertical_glyph_orientation, @get_vertical_glyph_orientation, @set_last_line_wrapping, @get_last_line_wrapping, @set_optical_alignment, @get_optical_alignment, @set_font_fallback, @get_font_fallback)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextLayout2, lpVtbl : IDWriteTextLayout2Vtable* do
+  struct IDWriteTextLayout2
     GUID = LibC::GUID.new(0x1093c18f_u32, 0x8d5e_u16, 0x43f0_u16, StaticArray[0xb0_u8, 0x64_u8, 0x9_u8, 0x17_u8, 0x31_u8, 0x1b_u8, 0x52_u8, 0x5e_u8])
+    getter lpVtbl : IDWriteTextLayout2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextLayout2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4400,35 +4556,39 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextAnalyzer2Vtable,
-    query_interface : Proc(IDWriteTextAnalyzer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextAnalyzer2*, UInt32),
-    release : Proc(IDWriteTextAnalyzer2*, UInt32),
-    analyze_script : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    analyze_bidi : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    analyze_number_substitution : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    analyze_line_breakpoints : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_glyphs : Proc(IDWriteTextAnalyzer2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_glyph_placements : Proc(IDWriteTextAnalyzer2*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_placements : Proc(IDWriteTextAnalyzer2*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    apply_character_spacing : Proc(IDWriteTextAnalyzer2*, Float32, Float32, Float32, UInt32, UInt32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    get_baseline : Proc(IDWriteTextAnalyzer2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_BASELINE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    analyze_vertical_glyph_orientation : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_glyph_orientation_transform_1 : Proc(IDWriteTextAnalyzer2*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_script_properties : Proc(IDWriteTextAnalyzer2*, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    get_text_complexity : Proc(IDWriteTextAnalyzer2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL*, UInt32*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_justification_opportunities : Proc(IDWriteTextAnalyzer2*, Void*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, Win32cr::Graphics::DirectWrite::DWRITE_JUSTIFICATION_OPPORTUNITY*, Win32cr::Foundation::HRESULT),
-    justify_glyph_advances : Proc(IDWriteTextAnalyzer2*, Float32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_JUSTIFICATION_OPPORTUNITY*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    get_justified_glyphs : Proc(IDWriteTextAnalyzer2*, Void*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, UInt32, UInt32, UInt32, UInt16*, UInt16*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, UInt16*, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT),
-    get_glyph_orientation_transform_2 : Proc(IDWriteTextAnalyzer2*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Foundation::BOOL, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_typographic_features : Proc(IDWriteTextAnalyzer2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FEATURE_TAG*, Win32cr::Foundation::HRESULT),
-    check_typographic_feature : Proc(IDWriteTextAnalyzer2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FEATURE_TAG, UInt32, UInt16*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextAnalyzer2Vtable
+    getter query_interface : Proc(IDWriteTextAnalyzer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextAnalyzer2*, UInt32)
+    getter release : Proc(IDWriteTextAnalyzer2*, UInt32)
+    getter analyze_script : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter analyze_bidi : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter analyze_number_substitution : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter analyze_line_breakpoints : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_glyphs : Proc(IDWriteTextAnalyzer2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_placements : Proc(IDWriteTextAnalyzer2*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_placements : Proc(IDWriteTextAnalyzer2*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_TEXT_PROPERTIES*, UInt32, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32, Void*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TYPOGRAPHIC_FEATURES**, UInt32*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter apply_character_spacing : Proc(IDWriteTextAnalyzer2*, Float32, Float32, Float32, UInt32, UInt32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter get_baseline : Proc(IDWriteTextAnalyzer2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_BASELINE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter analyze_vertical_glyph_orientation : Proc(IDWriteTextAnalyzer2*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_orientation_transform_1 : Proc(IDWriteTextAnalyzer2*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_script_properties : Proc(IDWriteTextAnalyzer2*, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter get_text_complexity : Proc(IDWriteTextAnalyzer2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::BOOL*, UInt32*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_justification_opportunities : Proc(IDWriteTextAnalyzer2*, Void*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, Win32cr::Graphics::DirectWrite::DWRITE_JUSTIFICATION_OPPORTUNITY*, Win32cr::Foundation::HRESULT)
+    getter justify_glyph_advances : Proc(IDWriteTextAnalyzer2*, Float32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_JUSTIFICATION_OPPORTUNITY*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter get_justified_glyphs : Proc(IDWriteTextAnalyzer2*, Void*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, UInt32, UInt32, UInt32, UInt16*, UInt16*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Graphics::DirectWrite::DWRITE_SHAPING_GLYPH_PROPERTIES*, UInt32*, UInt16*, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_orientation_transform_2 : Proc(IDWriteTextAnalyzer2*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_ORIENTATION_ANGLE, Win32cr::Foundation::BOOL, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_typographic_features : Proc(IDWriteTextAnalyzer2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FEATURE_TAG*, Win32cr::Foundation::HRESULT)
+    getter check_typographic_feature : Proc(IDWriteTextAnalyzer2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_SCRIPT_ANALYSIS, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FEATURE_TAG, UInt32, UInt16*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @analyze_script, @analyze_bidi, @analyze_number_substitution, @analyze_line_breakpoints, @get_glyphs, @get_glyph_placements, @get_gdi_compatible_glyph_placements, @apply_character_spacing, @get_baseline, @analyze_vertical_glyph_orientation, @get_glyph_orientation_transform_1, @get_script_properties, @get_text_complexity, @get_justification_opportunities, @justify_glyph_advances, @get_justified_glyphs, @get_glyph_orientation_transform_2, @get_typographic_features, @check_typographic_feature)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextAnalyzer2, lpVtbl : IDWriteTextAnalyzer2Vtable* do
+  struct IDWriteTextAnalyzer2
     GUID = LibC::GUID.new(0x553a9ff3_u32, 0x5693_u16, 0x4df7_u16, StaticArray[0xb5_u8, 0x2b_u8, 0x74_u8, 0x80_u8, 0x6f_u8, 0x7f_u8, 0x2e_u8, 0xb9_u8])
+    getter lpVtbl : IDWriteTextAnalyzer2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextAnalyzer2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4499,17 +4659,21 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFallbackVtable,
-    query_interface : Proc(IDWriteFontFallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFallback*, UInt32),
-    release : Proc(IDWriteFontFallback*, UInt32),
-    map_characters : Proc(IDWriteFontFallback*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, UInt32*, Void**, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFallbackVtable
+    getter query_interface : Proc(IDWriteFontFallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFallback*, UInt32)
+    getter release : Proc(IDWriteFontFallback*, UInt32)
+    getter map_characters : Proc(IDWriteFontFallback*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, UInt32*, Void**, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @map_characters)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFallback, lpVtbl : IDWriteFontFallbackVtable* do
+  struct IDWriteFontFallback
     GUID = LibC::GUID.new(0xefa008f9_u32, 0xf7a1_u16, 0x48bf_u16, StaticArray[0xb0_u8, 0x5c_u8, 0xf2_u8, 0x24_u8, 0x71_u8, 0x3c_u8, 0xc0_u8, 0xff_u8])
+    getter lpVtbl : IDWriteFontFallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4526,19 +4690,23 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFallbackBuilderVtable,
-    query_interface : Proc(IDWriteFontFallbackBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFallbackBuilder*, UInt32),
-    release : Proc(IDWriteFontFallbackBuilder*, UInt32),
-    add_mapping : Proc(IDWriteFontFallbackBuilder*, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32, UInt16**, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Float32, Win32cr::Foundation::HRESULT),
-    add_mappings : Proc(IDWriteFontFallbackBuilder*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_fallback : Proc(IDWriteFontFallbackBuilder*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFallbackBuilderVtable
+    getter query_interface : Proc(IDWriteFontFallbackBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFallbackBuilder*, UInt32)
+    getter release : Proc(IDWriteFontFallbackBuilder*, UInt32)
+    getter add_mapping : Proc(IDWriteFontFallbackBuilder*, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32, UInt16**, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Float32, Win32cr::Foundation::HRESULT)
+    getter add_mappings : Proc(IDWriteFontFallbackBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_fallback : Proc(IDWriteFontFallbackBuilder*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_mapping, @add_mappings, @create_font_fallback)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFallbackBuilder, lpVtbl : IDWriteFontFallbackBuilderVtable* do
+  struct IDWriteFontFallbackBuilder
     GUID = LibC::GUID.new(0xfd882d06_u32, 0x8aba_u16, 0x4fb8_u16, StaticArray[0xb8_u8, 0x49_u8, 0x8b_u8, 0xe8_u8, 0xb7_u8, 0x3e_u8, 0x14_u8, 0xde_u8])
+    getter lpVtbl : IDWriteFontFallbackBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFallbackBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4561,32 +4729,36 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFont2Vtable,
-    query_interface : Proc(IDWriteFont2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFont2*, UInt32),
-    release : Proc(IDWriteFont2*, UInt32),
-    get_font_family : Proc(IDWriteFont2*, Void**, Win32cr::Foundation::HRESULT),
-    get_weight : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_stretch : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_style : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    is_symbol_font : Proc(IDWriteFont2*, Win32cr::Foundation::BOOL),
-    get_face_names : Proc(IDWriteFont2*, Void**, Win32cr::Foundation::HRESULT),
-    get_informational_strings : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_simulations : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    get_metrics_1 : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    has_character : Proc(IDWriteFont2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFont2*, Void**, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_panose : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void),
-    get_unicode_ranges : Proc(IDWriteFont2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFont2*, Win32cr::Foundation::BOOL),
-    is_color_font : Proc(IDWriteFont2*, Win32cr::Foundation::BOOL)
-
+  struct IDWriteFont2Vtable
+    getter query_interface : Proc(IDWriteFont2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFont2*, UInt32)
+    getter release : Proc(IDWriteFont2*, UInt32)
+    getter get_font_family : Proc(IDWriteFont2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_weight : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_stretch : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_style : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter is_symbol_font : Proc(IDWriteFont2*, Win32cr::Foundation::BOOL)
+    getter get_face_names : Proc(IDWriteFont2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_informational_strings : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_simulations : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter get_metrics_1 : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter has_character : Proc(IDWriteFont2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFont2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_panose : Proc(IDWriteFont2*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFont2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFont2*, Win32cr::Foundation::BOOL)
+    getter is_color_font : Proc(IDWriteFont2*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @get_font_family, @get_weight, @get_stretch, @get_style, @is_symbol_font, @get_face_names, @get_informational_strings, @get_simulations, @get_metrics_1, @has_character, @create_font_face, @get_metrics_2, @get_panose, @get_unicode_ranges, @is_monospaced_font, @is_color_font)
+    end
+  end
 
   @[Extern]
-  record IDWriteFont2, lpVtbl : IDWriteFont2Vtable* do
+  struct IDWriteFont2
     GUID = LibC::GUID.new(0x29748ed6_u32, 0x8c9c_u16, 0x4a6a_u16, StaticArray[0xbe_u8, 0xb_u8, 0xd9_u8, 0x12_u8, 0xe8_u8, 0x53_u8, 0x89_u8, 0x44_u8])
+    getter lpVtbl : IDWriteFont2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFont2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4648,48 +4820,52 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFace2Vtable,
-    query_interface : Proc(IDWriteFontFace2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFace2*, UInt32),
-    release : Proc(IDWriteFontFace2*, UInt32),
-    get_type : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE),
-    get_files : Proc(IDWriteFontFace2*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IDWriteFontFace2*, UInt32),
-    get_simulations : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    is_symbol_font : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL),
-    get_metrics_1 : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    get_glyph_count : Proc(IDWriteFontFace2*, UInt16),
-    get_design_glyph_metrics : Proc(IDWriteFontFace2*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IDWriteFontFace2*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    try_get_font_table : Proc(IDWriteFontFace2*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    release_font_table : Proc(IDWriteFontFace2*, Void*, Void),
-    get_glyph_run_outline : Proc(IDWriteFontFace2*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_1 : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT),
-    get_caret_metrics : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void),
-    get_unicode_ranges : Proc(IDWriteFontFace2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL),
-    get_design_glyph_advances : Proc(IDWriteFontFace2*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    get_kerning_pair_adjustments : Proc(IDWriteFontFace2*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    has_kerning_pairs : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_2 : Proc(IDWriteFontFace2*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_variants : Proc(IDWriteFontFace2*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    has_vertical_glyph_variants : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL),
-    is_color_font : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL),
-    get_color_palette_count : Proc(IDWriteFontFace2*, UInt32),
-    get_palette_entry_count : Proc(IDWriteFontFace2*, UInt32),
-    get_palette_entries : Proc(IDWriteFontFace2*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_3 : Proc(IDWriteFontFace2*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFace2Vtable
+    getter query_interface : Proc(IDWriteFontFace2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFace2*, UInt32)
+    getter release : Proc(IDWriteFontFace2*, UInt32)
+    getter get_type : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE)
+    getter get_files : Proc(IDWriteFontFace2*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IDWriteFontFace2*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter is_symbol_font : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL)
+    getter get_metrics_1 : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter get_glyph_count : Proc(IDWriteFontFace2*, UInt16)
+    getter get_design_glyph_metrics : Proc(IDWriteFontFace2*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IDWriteFontFace2*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter try_get_font_table : Proc(IDWriteFontFace2*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter release_font_table : Proc(IDWriteFontFace2*, Void*, Void)
+    getter get_glyph_run_outline : Proc(IDWriteFontFace2*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_1 : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter get_caret_metrics : Proc(IDWriteFontFace2*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFontFace2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL)
+    getter get_design_glyph_advances : Proc(IDWriteFontFace2*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_kerning_pair_adjustments : Proc(IDWriteFontFace2*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter has_kerning_pairs : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_2 : Proc(IDWriteFontFace2*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_variants : Proc(IDWriteFontFace2*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter has_vertical_glyph_variants : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL)
+    getter is_color_font : Proc(IDWriteFontFace2*, Win32cr::Foundation::BOOL)
+    getter get_color_palette_count : Proc(IDWriteFontFace2*, UInt32)
+    getter get_palette_entry_count : Proc(IDWriteFontFace2*, UInt32)
+    getter get_palette_entries : Proc(IDWriteFontFace2*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_3 : Proc(IDWriteFontFace2*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_files, @get_index, @get_simulations, @is_symbol_font, @get_metrics_1, @get_glyph_count, @get_design_glyph_metrics, @get_glyph_indices, @try_get_font_table, @release_font_table, @get_glyph_run_outline, @get_recommended_rendering_mode_1, @get_gdi_compatible_metrics_1, @get_gdi_compatible_glyph_metrics, @get_metrics_2, @get_gdi_compatible_metrics_2, @get_caret_metrics, @get_unicode_ranges, @is_monospaced_font, @get_design_glyph_advances, @get_gdi_compatible_glyph_advances, @get_kerning_pair_adjustments, @has_kerning_pairs, @get_recommended_rendering_mode_2, @get_vertical_glyph_variants, @has_vertical_glyph_variants, @is_color_font, @get_color_palette_count, @get_palette_entry_count, @get_palette_entries, @get_recommended_rendering_mode_3)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFace2, lpVtbl : IDWriteFontFace2Vtable* do
+  struct IDWriteFontFace2
     GUID = LibC::GUID.new(0xd8b768ff_u32, 0x64bc_u16, 0x4e66_u16, StaticArray[0x98_u8, 0x2b_u8, 0xec_u8, 0x8e_u8, 0x87_u8, 0xf6_u8, 0x93_u8, 0xf7_u8])
+    getter lpVtbl : IDWriteFontFace2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFace2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4799,18 +4975,22 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteColorGlyphRunEnumeratorVtable,
-    query_interface : Proc(IDWriteColorGlyphRunEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteColorGlyphRunEnumerator*, UInt32),
-    release : Proc(IDWriteColorGlyphRunEnumerator*, UInt32),
-    move_next : Proc(IDWriteColorGlyphRunEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current_run : Proc(IDWriteColorGlyphRunEnumerator*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_GLYPH_RUN**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteColorGlyphRunEnumeratorVtable
+    getter query_interface : Proc(IDWriteColorGlyphRunEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteColorGlyphRunEnumerator*, UInt32)
+    getter release : Proc(IDWriteColorGlyphRunEnumerator*, UInt32)
+    getter move_next : Proc(IDWriteColorGlyphRunEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current_run : Proc(IDWriteColorGlyphRunEnumerator*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_GLYPH_RUN**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @get_current_run)
+    end
+  end
 
   @[Extern]
-  record IDWriteColorGlyphRunEnumerator, lpVtbl : IDWriteColorGlyphRunEnumeratorVtable* do
+  struct IDWriteColorGlyphRunEnumerator
     GUID = LibC::GUID.new(0xd31fbe17_u32, 0xf157_u16, 0x41a2_u16, StaticArray[0x8d_u8, 0x24_u8, 0xcb_u8, 0x77_u8, 0x9e_u8, 0x5_u8, 0x60_u8, 0xe8_u8])
+    getter lpVtbl : IDWriteColorGlyphRunEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteColorGlyphRunEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4830,23 +5010,27 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteRenderingParams2Vtable,
-    query_interface : Proc(IDWriteRenderingParams2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteRenderingParams2*, UInt32),
-    release : Proc(IDWriteRenderingParams2*, UInt32),
-    get_gamma : Proc(IDWriteRenderingParams2*, Float32),
-    get_enhanced_contrast : Proc(IDWriteRenderingParams2*, Float32),
-    get_clear_type_level : Proc(IDWriteRenderingParams2*, Float32),
-    get_pixel_geometry : Proc(IDWriteRenderingParams2*, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY),
-    get_rendering_mode : Proc(IDWriteRenderingParams2*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE),
-    get_grayscale_enhanced_contrast : Proc(IDWriteRenderingParams2*, Float32),
-    get_grid_fit_mode : Proc(IDWriteRenderingParams2*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE)
-
+  struct IDWriteRenderingParams2Vtable
+    getter query_interface : Proc(IDWriteRenderingParams2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteRenderingParams2*, UInt32)
+    getter release : Proc(IDWriteRenderingParams2*, UInt32)
+    getter get_gamma : Proc(IDWriteRenderingParams2*, Float32)
+    getter get_enhanced_contrast : Proc(IDWriteRenderingParams2*, Float32)
+    getter get_clear_type_level : Proc(IDWriteRenderingParams2*, Float32)
+    getter get_pixel_geometry : Proc(IDWriteRenderingParams2*, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY)
+    getter get_rendering_mode : Proc(IDWriteRenderingParams2*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE)
+    getter get_grayscale_enhanced_contrast : Proc(IDWriteRenderingParams2*, Float32)
+    getter get_grid_fit_mode : Proc(IDWriteRenderingParams2*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE)
+    def initialize(@query_interface, @add_ref, @release, @get_gamma, @get_enhanced_contrast, @get_clear_type_level, @get_pixel_geometry, @get_rendering_mode, @get_grayscale_enhanced_contrast, @get_grid_fit_mode)
+    end
+  end
 
   @[Extern]
-  record IDWriteRenderingParams2, lpVtbl : IDWriteRenderingParams2Vtable* do
+  struct IDWriteRenderingParams2
     GUID = LibC::GUID.new(0xf9d711c3_u32, 0x9777_u16, 0x40ae_u16, StaticArray[0x87_u8, 0xe8_u8, 0x3e_u8, 0x5a_u8, 0xf9_u8, 0xbf_u8, 0x9_u8, 0x48_u8])
+    getter lpVtbl : IDWriteRenderingParams2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteRenderingParams2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4881,44 +5065,48 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFactory2Vtable,
-    query_interface : Proc(IDWriteFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFactory2*, UInt32),
-    release : Proc(IDWriteFactory2*, UInt32),
-    get_system_font_collection : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_font_collection : Proc(IDWriteFactory2*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    register_font_collection_loader : Proc(IDWriteFactory2*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_collection_loader : Proc(IDWriteFactory2*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference : Proc(IDWriteFactory2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_font_file_reference : Proc(IDWriteFactory2*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFactory2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_rendering_params : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_monitor_rendering_params : Proc(IDWriteFactory2*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_1 : Proc(IDWriteFactory2*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    register_font_file_loader : Proc(IDWriteFactory2*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_file_loader : Proc(IDWriteFactory2*, Void*, Win32cr::Foundation::HRESULT),
-    create_text_format : Proc(IDWriteFactory2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_typography : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    get_gdi_interop : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_layout : Proc(IDWriteFactory2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_compatible_text_layout : Proc(IDWriteFactory2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipsis_trimming_sign : Proc(IDWriteFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_analyzer : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_number_substitution : Proc(IDWriteFactory2*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_1 : Proc(IDWriteFactory2*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    get_eudc_font_collection : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_2 : Proc(IDWriteFactory2*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_fallback : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_fallback_builder : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run : Proc(IDWriteFactory2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_3 : Proc(IDWriteFactory2*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_2 : Proc(IDWriteFactory2*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFactory2Vtable
+    getter query_interface : Proc(IDWriteFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFactory2*, UInt32)
+    getter release : Proc(IDWriteFactory2*, UInt32)
+    getter get_system_font_collection : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_collection : Proc(IDWriteFactory2*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_collection_loader : Proc(IDWriteFactory2*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_collection_loader : Proc(IDWriteFactory2*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference : Proc(IDWriteFactory2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_file_reference : Proc(IDWriteFactory2*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFactory2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rendering_params : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_monitor_rendering_params : Proc(IDWriteFactory2*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_1 : Proc(IDWriteFactory2*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_file_loader : Proc(IDWriteFactory2*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_file_loader : Proc(IDWriteFactory2*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_text_format : Proc(IDWriteFactory2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_typography : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gdi_interop : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_layout : Proc(IDWriteFactory2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_compatible_text_layout : Proc(IDWriteFactory2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipsis_trimming_sign : Proc(IDWriteFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_analyzer : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_number_substitution : Proc(IDWriteFactory2*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_1 : Proc(IDWriteFactory2*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_eudc_font_collection : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_2 : Proc(IDWriteFactory2*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_fallback : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_fallback_builder : Proc(IDWriteFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run : Proc(IDWriteFactory2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_3 : Proc(IDWriteFactory2*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_2 : Proc(IDWriteFactory2*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_font_collection, @create_custom_font_collection, @register_font_collection_loader, @unregister_font_collection_loader, @create_font_file_reference, @create_custom_font_file_reference, @create_font_face, @create_rendering_params, @create_monitor_rendering_params, @create_custom_rendering_params_1, @register_font_file_loader, @unregister_font_file_loader, @create_text_format, @create_typography, @get_gdi_interop, @create_text_layout, @create_gdi_compatible_text_layout, @create_ellipsis_trimming_sign, @create_text_analyzer, @create_number_substitution, @create_glyph_run_analysis_1, @get_eudc_font_collection, @create_custom_rendering_params_2, @get_system_font_fallback, @create_font_fallback_builder, @translate_color_glyph_run, @create_custom_rendering_params_3, @create_glyph_run_analysis_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFactory2, lpVtbl : IDWriteFactory2Vtable* do
+  struct IDWriteFactory2
     GUID = LibC::GUID.new(0x439fc60_u32, 0xca44_u16, 0x4994_u16, StaticArray[0x8d_u8, 0xee_u8, 0x3a_u8, 0x9a_u8, 0xf7_u8, 0xb7_u8, 0x32_u8, 0xec_u8])
+    getter lpVtbl : IDWriteFactory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFactory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5016,24 +5204,28 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteRenderingParams3Vtable,
-    query_interface : Proc(IDWriteRenderingParams3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteRenderingParams3*, UInt32),
-    release : Proc(IDWriteRenderingParams3*, UInt32),
-    get_gamma : Proc(IDWriteRenderingParams3*, Float32),
-    get_enhanced_contrast : Proc(IDWriteRenderingParams3*, Float32),
-    get_clear_type_level : Proc(IDWriteRenderingParams3*, Float32),
-    get_pixel_geometry : Proc(IDWriteRenderingParams3*, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY),
-    get_rendering_mode : Proc(IDWriteRenderingParams3*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE),
-    get_grayscale_enhanced_contrast : Proc(IDWriteRenderingParams3*, Float32),
-    get_grid_fit_mode : Proc(IDWriteRenderingParams3*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE),
-    get_rendering_mode1 : Proc(IDWriteRenderingParams3*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1)
-
+  struct IDWriteRenderingParams3Vtable
+    getter query_interface : Proc(IDWriteRenderingParams3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteRenderingParams3*, UInt32)
+    getter release : Proc(IDWriteRenderingParams3*, UInt32)
+    getter get_gamma : Proc(IDWriteRenderingParams3*, Float32)
+    getter get_enhanced_contrast : Proc(IDWriteRenderingParams3*, Float32)
+    getter get_clear_type_level : Proc(IDWriteRenderingParams3*, Float32)
+    getter get_pixel_geometry : Proc(IDWriteRenderingParams3*, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY)
+    getter get_rendering_mode : Proc(IDWriteRenderingParams3*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE)
+    getter get_grayscale_enhanced_contrast : Proc(IDWriteRenderingParams3*, Float32)
+    getter get_grid_fit_mode : Proc(IDWriteRenderingParams3*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE)
+    getter get_rendering_mode1 : Proc(IDWriteRenderingParams3*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1)
+    def initialize(@query_interface, @add_ref, @release, @get_gamma, @get_enhanced_contrast, @get_clear_type_level, @get_pixel_geometry, @get_rendering_mode, @get_grayscale_enhanced_contrast, @get_grid_fit_mode, @get_rendering_mode1)
+    end
+  end
 
   @[Extern]
-  record IDWriteRenderingParams3, lpVtbl : IDWriteRenderingParams3Vtable* do
+  struct IDWriteRenderingParams3
     GUID = LibC::GUID.new(0xb7924baa_u32, 0x391b_u16, 0x412a_u16, StaticArray[0x8c_u8, 0x5c_u8, 0xe4_u8, 0x4c_u8, 0xc2_u8, 0xd8_u8, 0x67_u8, 0xdc_u8])
+    getter lpVtbl : IDWriteRenderingParams3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteRenderingParams3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5071,53 +5263,57 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFactory3Vtable,
-    query_interface : Proc(IDWriteFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFactory3*, UInt32),
-    release : Proc(IDWriteFactory3*, UInt32),
-    get_system_font_collection_1 : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_font_collection : Proc(IDWriteFactory3*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    register_font_collection_loader : Proc(IDWriteFactory3*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_collection_loader : Proc(IDWriteFactory3*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_font_file_reference : Proc(IDWriteFactory3*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_rendering_params : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_monitor_rendering_params : Proc(IDWriteFactory3*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_1 : Proc(IDWriteFactory3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    register_font_file_loader : Proc(IDWriteFactory3*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_file_loader : Proc(IDWriteFactory3*, Void*, Win32cr::Foundation::HRESULT),
-    create_text_format : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_typography : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    get_gdi_interop : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_layout : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_compatible_text_layout : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipsis_trimming_sign : Proc(IDWriteFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_analyzer : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_number_substitution : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_1 : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    get_eudc_font_collection : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_2 : Proc(IDWriteFactory3*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_fallback : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_fallback_builder : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run : Proc(IDWriteFactory3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_3 : Proc(IDWriteFactory3*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_2 : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_3 : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_4 : Proc(IDWriteFactory3*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_1 : Proc(IDWriteFactory3*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_2 : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_set_builder : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_collection_from_font_set : Proc(IDWriteFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_2 : Proc(IDWriteFactory3*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_font_download_queue : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFactory3Vtable
+    getter query_interface : Proc(IDWriteFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFactory3*, UInt32)
+    getter release : Proc(IDWriteFactory3*, UInt32)
+    getter get_system_font_collection_1 : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_collection : Proc(IDWriteFactory3*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_collection_loader : Proc(IDWriteFactory3*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_collection_loader : Proc(IDWriteFactory3*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_file_reference : Proc(IDWriteFactory3*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rendering_params : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_monitor_rendering_params : Proc(IDWriteFactory3*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_1 : Proc(IDWriteFactory3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_file_loader : Proc(IDWriteFactory3*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_file_loader : Proc(IDWriteFactory3*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_text_format : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_typography : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gdi_interop : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_layout : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_compatible_text_layout : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipsis_trimming_sign : Proc(IDWriteFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_analyzer : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_number_substitution : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_1 : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_eudc_font_collection : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_2 : Proc(IDWriteFactory3*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_fallback : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_fallback_builder : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run : Proc(IDWriteFactory3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_3 : Proc(IDWriteFactory3*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_2 : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_3 : Proc(IDWriteFactory3*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_4 : Proc(IDWriteFactory3*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_1 : Proc(IDWriteFactory3*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_2 : Proc(IDWriteFactory3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_collection_from_font_set : Proc(IDWriteFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_2 : Proc(IDWriteFactory3*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_font_download_queue : Proc(IDWriteFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_font_collection_1, @create_custom_font_collection, @register_font_collection_loader, @unregister_font_collection_loader, @create_font_file_reference, @create_custom_font_file_reference, @create_font_face, @create_rendering_params, @create_monitor_rendering_params, @create_custom_rendering_params_1, @register_font_file_loader, @unregister_font_file_loader, @create_text_format, @create_typography, @get_gdi_interop, @create_text_layout, @create_gdi_compatible_text_layout, @create_ellipsis_trimming_sign, @create_text_analyzer, @create_number_substitution, @create_glyph_run_analysis_1, @get_eudc_font_collection, @create_custom_rendering_params_2, @get_system_font_fallback, @create_font_fallback_builder, @translate_color_glyph_run, @create_custom_rendering_params_3, @create_glyph_run_analysis_2, @create_glyph_run_analysis_3, @create_custom_rendering_params_4, @create_font_face_reference_1, @create_font_face_reference_2, @get_system_font_set, @create_font_set_builder, @create_font_collection_from_font_set, @get_system_font_collection_2, @get_font_download_queue)
+    end
+  end
 
   @[Extern]
-  record IDWriteFactory3, lpVtbl : IDWriteFactory3Vtable* do
+  struct IDWriteFactory3
     GUID = LibC::GUID.new(0x9a1b41c3_u32, 0xd3bb_u16, 0x466a_u16, StaticArray[0x87_u8, 0xfc_u8, 0xfe_u8, 0x67_u8, 0x55_u8, 0x6a_u8, 0x3b_u8, 0x65_u8])
+    getter lpVtbl : IDWriteFactory3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFactory3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5242,26 +5438,30 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontSetVtable,
-    query_interface : Proc(IDWriteFontSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontSet*, UInt32),
-    release : Proc(IDWriteFontSet*, UInt32),
-    get_font_count : Proc(IDWriteFontSet*, UInt32),
-    get_font_face_reference : Proc(IDWriteFontSet*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_font_face_reference : Proc(IDWriteFontSet*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    find_font_face : Proc(IDWriteFontSet*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property_values_1 : Proc(IDWriteFontSet*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_2 : Proc(IDWriteFontSet*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_3 : Proc(IDWriteFontSet*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_occurrence_count : Proc(IDWriteFontSet*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_1 : Proc(IDWriteFontSet*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_2 : Proc(IDWriteFontSet*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontSetVtable
+    getter query_interface : Proc(IDWriteFontSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontSet*, UInt32)
+    getter release : Proc(IDWriteFontSet*, UInt32)
+    getter get_font_count : Proc(IDWriteFontSet*, UInt32)
+    getter get_font_face_reference : Proc(IDWriteFontSet*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_font_face_reference : Proc(IDWriteFontSet*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter find_font_face : Proc(IDWriteFontSet*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property_values_1 : Proc(IDWriteFontSet*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_2 : Proc(IDWriteFontSet*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_3 : Proc(IDWriteFontSet*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_occurrence_count : Proc(IDWriteFontSet*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_1 : Proc(IDWriteFontSet*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_2 : Proc(IDWriteFontSet*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_count, @get_font_face_reference, @find_font_face_reference, @find_font_face, @get_property_values_1, @get_property_values_2, @get_property_values_3, @get_property_occurrence_count, @get_matching_fonts_1, @get_matching_fonts_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontSet, lpVtbl : IDWriteFontSetVtable* do
+  struct IDWriteFontSet
     GUID = LibC::GUID.new(0x53585141_u32, 0xd9f8_u16, 0x4095_u16, StaticArray[0x83_u8, 0x21_u8, 0xd7_u8, 0x3c_u8, 0xf6_u8, 0xbd_u8, 0x11_u8, 0x6b_u8])
+    getter lpVtbl : IDWriteFontSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5305,20 +5505,24 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontSetBuilderVtable,
-    query_interface : Proc(IDWriteFontSetBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontSetBuilder*, UInt32),
-    release : Proc(IDWriteFontSetBuilder*, UInt32),
-    add_font_face_reference_1 : Proc(IDWriteFontSetBuilder*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::HRESULT),
-    add_font_face_reference_2 : Proc(IDWriteFontSetBuilder*, Void*, Win32cr::Foundation::HRESULT),
-    add_font_set : Proc(IDWriteFontSetBuilder*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_set : Proc(IDWriteFontSetBuilder*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontSetBuilderVtable
+    getter query_interface : Proc(IDWriteFontSetBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontSetBuilder*, UInt32)
+    getter release : Proc(IDWriteFontSetBuilder*, UInt32)
+    getter add_font_face_reference_1 : Proc(IDWriteFontSetBuilder*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_font_face_reference_2 : Proc(IDWriteFontSetBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_font_set : Proc(IDWriteFontSetBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_set : Proc(IDWriteFontSetBuilder*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_font_face_reference_1, @add_font_face_reference_2, @add_font_set, @create_font_set)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontSetBuilder, lpVtbl : IDWriteFontSetBuilderVtable* do
+  struct IDWriteFontSetBuilder
     GUID = LibC::GUID.new(0x2f642afe_u32, 0x9c68_u16, 0x4f40_u16, StaticArray[0xb8_u8, 0xbe_u8, 0x45_u8, 0x74_u8, 0x1_u8, 0xaf_u8, 0xcb_u8, 0x3d_u8])
+    getter lpVtbl : IDWriteFontSetBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontSetBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5344,22 +5548,26 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontCollection1Vtable,
-    query_interface : Proc(IDWriteFontCollection1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontCollection1*, UInt32),
-    release : Proc(IDWriteFontCollection1*, UInt32),
-    get_font_family_count : Proc(IDWriteFontCollection1*, UInt32),
-    get_font_family_1 : Proc(IDWriteFontCollection1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_family_name : Proc(IDWriteFontCollection1*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_font_from_font_face : Proc(IDWriteFontCollection1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_set : Proc(IDWriteFontCollection1*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_2 : Proc(IDWriteFontCollection1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontCollection1Vtable
+    getter query_interface : Proc(IDWriteFontCollection1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontCollection1*, UInt32)
+    getter release : Proc(IDWriteFontCollection1*, UInt32)
+    getter get_font_family_count : Proc(IDWriteFontCollection1*, UInt32)
+    getter get_font_family_1 : Proc(IDWriteFontCollection1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_family_name : Proc(IDWriteFontCollection1*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_font_from_font_face : Proc(IDWriteFontCollection1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_set : Proc(IDWriteFontCollection1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_2 : Proc(IDWriteFontCollection1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_family_count, @get_font_family_1, @find_family_name, @get_font_from_font_face, @get_font_set, @get_font_family_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontCollection1, lpVtbl : IDWriteFontCollection1Vtable* do
+  struct IDWriteFontCollection1
     GUID = LibC::GUID.new(0x53585141_u32, 0xd9f8_u16, 0x4095_u16, StaticArray[0x83_u8, 0x21_u8, 0xd7_u8, 0x3c_u8, 0xf6_u8, 0xbd_u8, 0x11_u8, 0x6c_u8])
+    getter lpVtbl : IDWriteFontCollection1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontCollection1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5391,25 +5599,29 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFamily1Vtable,
-    query_interface : Proc(IDWriteFontFamily1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFamily1*, UInt32),
-    release : Proc(IDWriteFontFamily1*, UInt32),
-    get_font_collection : Proc(IDWriteFontFamily1*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_count : Proc(IDWriteFontFamily1*, UInt32),
-    get_font_1 : Proc(IDWriteFontFamily1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_family_names : Proc(IDWriteFontFamily1*, Void**, Win32cr::Foundation::HRESULT),
-    get_first_matching_font : Proc(IDWriteFontFamily1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts : Proc(IDWriteFontFamily1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_font_locality : Proc(IDWriteFontFamily1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    get_font_2 : Proc(IDWriteFontFamily1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_face_reference : Proc(IDWriteFontFamily1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFamily1Vtable
+    getter query_interface : Proc(IDWriteFontFamily1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFamily1*, UInt32)
+    getter release : Proc(IDWriteFontFamily1*, UInt32)
+    getter get_font_collection : Proc(IDWriteFontFamily1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_count : Proc(IDWriteFontFamily1*, UInt32)
+    getter get_font_1 : Proc(IDWriteFontFamily1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_family_names : Proc(IDWriteFontFamily1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_matching_font : Proc(IDWriteFontFamily1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts : Proc(IDWriteFontFamily1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_locality : Proc(IDWriteFontFamily1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter get_font_2 : Proc(IDWriteFontFamily1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference : Proc(IDWriteFontFamily1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_collection, @get_font_count, @get_font_1, @get_family_names, @get_first_matching_font, @get_matching_fonts, @get_font_locality, @get_font_2, @get_font_face_reference)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFamily1, lpVtbl : IDWriteFontFamily1Vtable* do
+  struct IDWriteFontFamily1
     GUID = LibC::GUID.new(0xda20d8ef_u32, 0x812a_u16, 0x4c43_u16, StaticArray[0x98_u8, 0x2_u8, 0x62_u8, 0xec_u8, 0x4a_u8, 0xbd_u8, 0x7a_u8, 0xdf_u8])
+    getter lpVtbl : IDWriteFontFamily1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFamily1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5450,22 +5662,26 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontList1Vtable,
-    query_interface : Proc(IDWriteFontList1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontList1*, UInt32),
-    release : Proc(IDWriteFontList1*, UInt32),
-    get_font_collection : Proc(IDWriteFontList1*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_count : Proc(IDWriteFontList1*, UInt32),
-    get_font_1 : Proc(IDWriteFontList1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_locality : Proc(IDWriteFontList1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    get_font_2 : Proc(IDWriteFontList1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_face_reference : Proc(IDWriteFontList1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontList1Vtable
+    getter query_interface : Proc(IDWriteFontList1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontList1*, UInt32)
+    getter release : Proc(IDWriteFontList1*, UInt32)
+    getter get_font_collection : Proc(IDWriteFontList1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_count : Proc(IDWriteFontList1*, UInt32)
+    getter get_font_1 : Proc(IDWriteFontList1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_locality : Proc(IDWriteFontList1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter get_font_2 : Proc(IDWriteFontList1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference : Proc(IDWriteFontList1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_collection, @get_font_count, @get_font_1, @get_font_locality, @get_font_2, @get_font_face_reference)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontList1, lpVtbl : IDWriteFontList1Vtable* do
+  struct IDWriteFontList1
     GUID = LibC::GUID.new(0xda20d8ef_u32, 0x812a_u16, 0x4c43_u16, StaticArray[0x98_u8, 0x2_u8, 0x62_u8, 0xec_u8, 0x4a_u8, 0xbd_u8, 0x7a_u8, 0xde_u8])
+    getter lpVtbl : IDWriteFontList1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontList1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5497,30 +5713,34 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFaceReferenceVtable,
-    query_interface : Proc(IDWriteFontFaceReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFaceReference*, UInt32),
-    release : Proc(IDWriteFontFaceReference*, UInt32),
-    create_font_face : Proc(IDWriteFontFaceReference*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_with_simulations : Proc(IDWriteFontFaceReference*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    equals : Proc(IDWriteFontFaceReference*, Void*, Win32cr::Foundation::BOOL),
-    get_font_face_index : Proc(IDWriteFontFaceReference*, UInt32),
-    get_simulations : Proc(IDWriteFontFaceReference*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    get_font_file : Proc(IDWriteFontFaceReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_local_file_size : Proc(IDWriteFontFaceReference*, UInt64),
-    get_file_size : Proc(IDWriteFontFaceReference*, UInt64),
-    get_file_time : Proc(IDWriteFontFaceReference*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_locality : Proc(IDWriteFontFaceReference*, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    enqueue_font_download_request : Proc(IDWriteFontFaceReference*, Win32cr::Foundation::HRESULT),
-    enqueue_character_download_request : Proc(IDWriteFontFaceReference*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    enqueue_glyph_download_request : Proc(IDWriteFontFaceReference*, UInt16*, UInt32, Win32cr::Foundation::HRESULT),
-    enqueue_file_fragment_download_request : Proc(IDWriteFontFaceReference*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFaceReferenceVtable
+    getter query_interface : Proc(IDWriteFontFaceReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFaceReference*, UInt32)
+    getter release : Proc(IDWriteFontFaceReference*, UInt32)
+    getter create_font_face : Proc(IDWriteFontFaceReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_with_simulations : Proc(IDWriteFontFaceReference*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter equals : Proc(IDWriteFontFaceReference*, Void*, Win32cr::Foundation::BOOL)
+    getter get_font_face_index : Proc(IDWriteFontFaceReference*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFaceReference*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter get_font_file : Proc(IDWriteFontFaceReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_local_file_size : Proc(IDWriteFontFaceReference*, UInt64)
+    getter get_file_size : Proc(IDWriteFontFaceReference*, UInt64)
+    getter get_file_time : Proc(IDWriteFontFaceReference*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_locality : Proc(IDWriteFontFaceReference*, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter enqueue_font_download_request : Proc(IDWriteFontFaceReference*, Win32cr::Foundation::HRESULT)
+    getter enqueue_character_download_request : Proc(IDWriteFontFaceReference*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter enqueue_glyph_download_request : Proc(IDWriteFontFaceReference*, UInt16*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enqueue_file_fragment_download_request : Proc(IDWriteFontFaceReference*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_font_face, @create_font_face_with_simulations, @equals, @get_font_face_index, @get_simulations, @get_font_file, @get_local_file_size, @get_file_size, @get_file_time, @get_locality, @enqueue_font_download_request, @enqueue_character_download_request, @enqueue_glyph_download_request, @enqueue_file_fragment_download_request)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFaceReference, lpVtbl : IDWriteFontFaceReferenceVtable* do
+  struct IDWriteFontFaceReference
     GUID = LibC::GUID.new(0x5e7fa7ca_u32, 0xdde3_u16, 0x424c_u16, StaticArray[0x89_u8, 0xf0_u8, 0x9f_u8, 0xcd_u8, 0x6f_u8, 0xed_u8, 0x58_u8, 0xcd_u8])
+    getter lpVtbl : IDWriteFontFaceReferenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFaceReference*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5576,37 +5796,41 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFont3Vtable,
-    query_interface : Proc(IDWriteFont3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFont3*, UInt32),
-    release : Proc(IDWriteFont3*, UInt32),
-    get_font_family : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT),
-    get_weight : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_stretch : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_style : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    is_symbol_font : Proc(IDWriteFont3*, Win32cr::Foundation::BOOL),
-    get_face_names : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT),
-    get_informational_strings : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_simulations : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    get_metrics_1 : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    has_character_1 : Proc(IDWriteFont3*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_font_face_1 : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_panose : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void),
-    get_unicode_ranges : Proc(IDWriteFont3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFont3*, Win32cr::Foundation::BOOL),
-    is_color_font : Proc(IDWriteFont3*, Win32cr::Foundation::BOOL),
-    create_font_face_2 : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT),
-    equals : Proc(IDWriteFont3*, Void*, Win32cr::Foundation::BOOL),
-    get_font_face_reference : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT),
-    has_character_2 : Proc(IDWriteFont3*, UInt32, Win32cr::Foundation::BOOL),
-    get_locality : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
-
+  struct IDWriteFont3Vtable
+    getter query_interface : Proc(IDWriteFont3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFont3*, UInt32)
+    getter release : Proc(IDWriteFont3*, UInt32)
+    getter get_font_family : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_weight : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_stretch : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_style : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter is_symbol_font : Proc(IDWriteFont3*, Win32cr::Foundation::BOOL)
+    getter get_face_names : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_informational_strings : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_simulations : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter get_metrics_1 : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter has_character_1 : Proc(IDWriteFont3*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_font_face_1 : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_panose : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFont3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFont3*, Win32cr::Foundation::BOOL)
+    getter is_color_font : Proc(IDWriteFont3*, Win32cr::Foundation::BOOL)
+    getter create_font_face_2 : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT)
+    getter equals : Proc(IDWriteFont3*, Void*, Win32cr::Foundation::BOOL)
+    getter get_font_face_reference : Proc(IDWriteFont3*, Void**, Win32cr::Foundation::HRESULT)
+    getter has_character_2 : Proc(IDWriteFont3*, UInt32, Win32cr::Foundation::BOOL)
+    getter get_locality : Proc(IDWriteFont3*, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    def initialize(@query_interface, @add_ref, @release, @get_font_family, @get_weight, @get_stretch, @get_style, @is_symbol_font, @get_face_names, @get_informational_strings, @get_simulations, @get_metrics_1, @has_character_1, @create_font_face_1, @get_metrics_2, @get_panose, @get_unicode_ranges, @is_monospaced_font, @is_color_font, @create_font_face_2, @equals, @get_font_face_reference, @has_character_2, @get_locality)
+    end
+  end
 
   @[Extern]
-  record IDWriteFont3, lpVtbl : IDWriteFont3Vtable* do
+  struct IDWriteFont3
     GUID = LibC::GUID.new(0x29748ed6_u32, 0x8c9c_u16, 0x4a6a_u16, StaticArray[0xbe_u8, 0xb_u8, 0xd9_u8, 0x12_u8, 0xe8_u8, 0x53_u8, 0x89_u8, 0x44_u8])
+    getter lpVtbl : IDWriteFont3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFont3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5683,62 +5907,66 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFace3Vtable,
-    query_interface : Proc(IDWriteFontFace3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFace3*, UInt32),
-    release : Proc(IDWriteFontFace3*, UInt32),
-    get_type : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE),
-    get_files : Proc(IDWriteFontFace3*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IDWriteFontFace3*, UInt32),
-    get_simulations : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    is_symbol_font : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL),
-    get_metrics_1 : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    get_glyph_count : Proc(IDWriteFontFace3*, UInt16),
-    get_design_glyph_metrics : Proc(IDWriteFontFace3*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IDWriteFontFace3*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    try_get_font_table : Proc(IDWriteFontFace3*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    release_font_table : Proc(IDWriteFontFace3*, Void*, Void),
-    get_glyph_run_outline : Proc(IDWriteFontFace3*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_1 : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT),
-    get_caret_metrics : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void),
-    get_unicode_ranges : Proc(IDWriteFontFace3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL),
-    get_design_glyph_advances : Proc(IDWriteFontFace3*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    get_kerning_pair_adjustments : Proc(IDWriteFontFace3*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    has_kerning_pairs : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_2 : Proc(IDWriteFontFace3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_variants : Proc(IDWriteFontFace3*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    has_vertical_glyph_variants : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL),
-    is_color_font : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL),
-    get_color_palette_count : Proc(IDWriteFontFace3*, UInt32),
-    get_palette_entry_count : Proc(IDWriteFontFace3*, UInt32),
-    get_palette_entries : Proc(IDWriteFontFace3*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_3 : Proc(IDWriteFontFace3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    get_font_face_reference : Proc(IDWriteFontFace3*, Void**, Win32cr::Foundation::HRESULT),
-    get_panose : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void),
-    get_weight : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_stretch : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_style : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_family_names : Proc(IDWriteFontFace3*, Void**, Win32cr::Foundation::HRESULT),
-    get_face_names : Proc(IDWriteFontFace3*, Void**, Win32cr::Foundation::HRESULT),
-    get_informational_strings : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    has_character : Proc(IDWriteFontFace3*, UInt32, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_4 : Proc(IDWriteFontFace3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    is_character_local : Proc(IDWriteFontFace3*, UInt32, Win32cr::Foundation::BOOL),
-    is_glyph_local : Proc(IDWriteFontFace3*, UInt16, Win32cr::Foundation::BOOL),
-    are_characters_local : Proc(IDWriteFontFace3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    are_glyphs_local : Proc(IDWriteFontFace3*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFace3Vtable
+    getter query_interface : Proc(IDWriteFontFace3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFace3*, UInt32)
+    getter release : Proc(IDWriteFontFace3*, UInt32)
+    getter get_type : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE)
+    getter get_files : Proc(IDWriteFontFace3*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IDWriteFontFace3*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter is_symbol_font : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL)
+    getter get_metrics_1 : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter get_glyph_count : Proc(IDWriteFontFace3*, UInt16)
+    getter get_design_glyph_metrics : Proc(IDWriteFontFace3*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IDWriteFontFace3*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter try_get_font_table : Proc(IDWriteFontFace3*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter release_font_table : Proc(IDWriteFontFace3*, Void*, Void)
+    getter get_glyph_run_outline : Proc(IDWriteFontFace3*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_1 : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter get_caret_metrics : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFontFace3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL)
+    getter get_design_glyph_advances : Proc(IDWriteFontFace3*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_kerning_pair_adjustments : Proc(IDWriteFontFace3*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter has_kerning_pairs : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_2 : Proc(IDWriteFontFace3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_variants : Proc(IDWriteFontFace3*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter has_vertical_glyph_variants : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL)
+    getter is_color_font : Proc(IDWriteFontFace3*, Win32cr::Foundation::BOOL)
+    getter get_color_palette_count : Proc(IDWriteFontFace3*, UInt32)
+    getter get_palette_entry_count : Proc(IDWriteFontFace3*, UInt32)
+    getter get_palette_entries : Proc(IDWriteFontFace3*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_3 : Proc(IDWriteFontFace3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference : Proc(IDWriteFontFace3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_panose : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void)
+    getter get_weight : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_stretch : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_style : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_family_names : Proc(IDWriteFontFace3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_face_names : Proc(IDWriteFontFace3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_informational_strings : Proc(IDWriteFontFace3*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter has_character : Proc(IDWriteFontFace3*, UInt32, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_4 : Proc(IDWriteFontFace3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter is_character_local : Proc(IDWriteFontFace3*, UInt32, Win32cr::Foundation::BOOL)
+    getter is_glyph_local : Proc(IDWriteFontFace3*, UInt16, Win32cr::Foundation::BOOL)
+    getter are_characters_local : Proc(IDWriteFontFace3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter are_glyphs_local : Proc(IDWriteFontFace3*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_files, @get_index, @get_simulations, @is_symbol_font, @get_metrics_1, @get_glyph_count, @get_design_glyph_metrics, @get_glyph_indices, @try_get_font_table, @release_font_table, @get_glyph_run_outline, @get_recommended_rendering_mode_1, @get_gdi_compatible_metrics_1, @get_gdi_compatible_glyph_metrics, @get_metrics_2, @get_gdi_compatible_metrics_2, @get_caret_metrics, @get_unicode_ranges, @is_monospaced_font, @get_design_glyph_advances, @get_gdi_compatible_glyph_advances, @get_kerning_pair_adjustments, @has_kerning_pairs, @get_recommended_rendering_mode_2, @get_vertical_glyph_variants, @has_vertical_glyph_variants, @is_color_font, @get_color_palette_count, @get_palette_entry_count, @get_palette_entries, @get_recommended_rendering_mode_3, @get_font_face_reference, @get_panose, @get_weight, @get_stretch, @get_style, @get_family_names, @get_face_names, @get_informational_strings, @has_character, @get_recommended_rendering_mode_4, @is_character_local, @is_glyph_local, @are_characters_local, @are_glyphs_local)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFace3, lpVtbl : IDWriteFontFace3Vtable* do
+  struct IDWriteFontFace3
     GUID = LibC::GUID.new(0xd37d7598_u32, 0x9be_u16, 0x4222_u16, StaticArray[0xa2_u8, 0x36_u8, 0x20_u8, 0x81_u8, 0x34_u8, 0x1c_u8, 0xc1_u8, 0xf2_u8])
+    getter lpVtbl : IDWriteFontFace3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFace3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5890,21 +6118,25 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteStringListVtable,
-    query_interface : Proc(IDWriteStringList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteStringList*, UInt32),
-    release : Proc(IDWriteStringList*, UInt32),
-    get_count : Proc(IDWriteStringList*, UInt32),
-    get_locale_name_length : Proc(IDWriteStringList*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_locale_name : Proc(IDWriteStringList*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_string_length : Proc(IDWriteStringList*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(IDWriteStringList*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteStringListVtable
+    getter query_interface : Proc(IDWriteStringList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteStringList*, UInt32)
+    getter release : Proc(IDWriteStringList*, UInt32)
+    getter get_count : Proc(IDWriteStringList*, UInt32)
+    getter get_locale_name_length : Proc(IDWriteStringList*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name : Proc(IDWriteStringList*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_string_length : Proc(IDWriteStringList*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(IDWriteStringList*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_locale_name_length, @get_locale_name, @get_string_length, @get_string)
+    end
+  end
 
   @[Extern]
-  record IDWriteStringList, lpVtbl : IDWriteStringListVtable* do
+  struct IDWriteStringList
     GUID = LibC::GUID.new(0xcfee3140_u32, 0x1157_u16, 0x47ca_u16, StaticArray[0x8b_u8, 0x85_u8, 0x31_u8, 0xbf_u8, 0xcf_u8, 0x3f_u8, 0x2d_u8, 0xe_u8])
+    getter lpVtbl : IDWriteStringListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteStringList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5933,17 +6165,21 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontDownloadListenerVtable,
-    query_interface : Proc(IDWriteFontDownloadListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontDownloadListener*, UInt32),
-    release : Proc(IDWriteFontDownloadListener*, UInt32),
-    download_completed : Proc(IDWriteFontDownloadListener*, Void*, Void*, Win32cr::Foundation::HRESULT, Void)
-
+  struct IDWriteFontDownloadListenerVtable
+    getter query_interface : Proc(IDWriteFontDownloadListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontDownloadListener*, UInt32)
+    getter release : Proc(IDWriteFontDownloadListener*, UInt32)
+    getter download_completed : Proc(IDWriteFontDownloadListener*, Void*, Void*, Win32cr::Foundation::HRESULT, Void)
+    def initialize(@query_interface, @add_ref, @release, @download_completed)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontDownloadListener, lpVtbl : IDWriteFontDownloadListenerVtable* do
+  struct IDWriteFontDownloadListener
     GUID = LibC::GUID.new(0xb06fe5b9_u32, 0x43ec_u16, 0x4393_u16, StaticArray[0x88_u8, 0x1b_u8, 0xdb_u8, 0xe4_u8, 0xdc_u8, 0x72_u8, 0xfd_u8, 0xa7_u8])
+    getter lpVtbl : IDWriteFontDownloadListenerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontDownloadListener*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5960,22 +6196,26 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontDownloadQueueVtable,
-    query_interface : Proc(IDWriteFontDownloadQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontDownloadQueue*, UInt32),
-    release : Proc(IDWriteFontDownloadQueue*, UInt32),
-    add_listener : Proc(IDWriteFontDownloadQueue*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_listener : Proc(IDWriteFontDownloadQueue*, UInt32, Win32cr::Foundation::HRESULT),
-    is_empty : Proc(IDWriteFontDownloadQueue*, Win32cr::Foundation::BOOL),
-    begin_download : Proc(IDWriteFontDownloadQueue*, Void*, Win32cr::Foundation::HRESULT),
-    cancel_download : Proc(IDWriteFontDownloadQueue*, Win32cr::Foundation::HRESULT),
-    get_generation_count : Proc(IDWriteFontDownloadQueue*, UInt64)
-
+  struct IDWriteFontDownloadQueueVtable
+    getter query_interface : Proc(IDWriteFontDownloadQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontDownloadQueue*, UInt32)
+    getter release : Proc(IDWriteFontDownloadQueue*, UInt32)
+    getter add_listener : Proc(IDWriteFontDownloadQueue*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_listener : Proc(IDWriteFontDownloadQueue*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_empty : Proc(IDWriteFontDownloadQueue*, Win32cr::Foundation::BOOL)
+    getter begin_download : Proc(IDWriteFontDownloadQueue*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel_download : Proc(IDWriteFontDownloadQueue*, Win32cr::Foundation::HRESULT)
+    getter get_generation_count : Proc(IDWriteFontDownloadQueue*, UInt64)
+    def initialize(@query_interface, @add_ref, @release, @add_listener, @remove_listener, @is_empty, @begin_download, @cancel_download, @get_generation_count)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontDownloadQueue, lpVtbl : IDWriteFontDownloadQueueVtable* do
+  struct IDWriteFontDownloadQueue
     GUID = LibC::GUID.new(0xb71e6052_u32, 0x5aea_u16, 0x4fa3_u16, StaticArray[0x83_u8, 0x2e_u8, 0xf6_u8, 0xd_u8, 0x43_u8, 0x1f_u8, 0x7e_u8, 0x91_u8])
+    getter lpVtbl : IDWriteFontDownloadQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontDownloadQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6007,25 +6247,29 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteGdiInterop1Vtable,
-    query_interface : Proc(IDWriteGdiInterop1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteGdiInterop1*, UInt32),
-    release : Proc(IDWriteGdiInterop1*, UInt32),
-    create_font_from_logfont_1 : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::LOGFONTW*, Void**, Win32cr::Foundation::HRESULT),
-    convert_font_to_logfont : Proc(IDWriteGdiInterop1*, Void*, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    convert_font_face_to_logfont : Proc(IDWriteGdiInterop1*, Void*, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT),
-    create_font_face_from_hdc : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::HDC, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_render_target : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::HDC, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_from_logfont_2 : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::LOGFONTW*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_signature_1 : Proc(IDWriteGdiInterop1*, Void*, Win32cr::Globalization::FONTSIGNATURE*, Win32cr::Foundation::HRESULT),
-    get_font_signature_2 : Proc(IDWriteGdiInterop1*, Void*, Win32cr::Globalization::FONTSIGNATURE*, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_by_logfont : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::LOGFONTA*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteGdiInterop1Vtable
+    getter query_interface : Proc(IDWriteGdiInterop1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteGdiInterop1*, UInt32)
+    getter release : Proc(IDWriteGdiInterop1*, UInt32)
+    getter create_font_from_logfont_1 : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::LOGFONTW*, Void**, Win32cr::Foundation::HRESULT)
+    getter convert_font_to_logfont : Proc(IDWriteGdiInterop1*, Void*, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter convert_font_face_to_logfont : Proc(IDWriteGdiInterop1*, Void*, Win32cr::Graphics::Gdi::LOGFONTW*, Win32cr::Foundation::HRESULT)
+    getter create_font_face_from_hdc : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::HDC, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_render_target : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::HDC, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_from_logfont_2 : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::LOGFONTW*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_signature_1 : Proc(IDWriteGdiInterop1*, Void*, Win32cr::Globalization::FONTSIGNATURE*, Win32cr::Foundation::HRESULT)
+    getter get_font_signature_2 : Proc(IDWriteGdiInterop1*, Void*, Win32cr::Globalization::FONTSIGNATURE*, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_by_logfont : Proc(IDWriteGdiInterop1*, Win32cr::Graphics::Gdi::LOGFONTA*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_font_from_logfont_1, @convert_font_to_logfont, @convert_font_face_to_logfont, @create_font_face_from_hdc, @create_bitmap_render_target, @create_font_from_logfont_2, @get_font_signature_1, @get_font_signature_2, @get_matching_fonts_by_logfont)
+    end
+  end
 
   @[Extern]
-  record IDWriteGdiInterop1, lpVtbl : IDWriteGdiInterop1Vtable* do
+  struct IDWriteGdiInterop1
     GUID = LibC::GUID.new(0x4556be70_u32, 0x3abd_u16, 0x4f70_u16, StaticArray[0x90_u8, 0xbe_u8, 0x42_u8, 0x17_u8, 0x80_u8, 0xa6_u8, 0xf5_u8, 0x15_u8])
+    getter lpVtbl : IDWriteGdiInterop1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteGdiInterop1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6066,51 +6310,55 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextFormat2Vtable,
-    query_interface : Proc(IDWriteTextFormat2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextFormat2*, UInt32),
-    release : Proc(IDWriteTextFormat2*, UInt32),
-    set_text_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_paragraph_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_word_wrapping : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT),
-    set_reading_direction : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_flow_direction : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_incremental_tab_stop : Proc(IDWriteTextFormat2*, Float32, Win32cr::Foundation::HRESULT),
-    set_trimming : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT),
-    set_line_spacing_1 : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_text_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT),
-    get_paragraph_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT),
-    get_word_wrapping : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING),
-    get_reading_direction : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_flow_direction : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION),
-    get_incremental_tab_stop : Proc(IDWriteTextFormat2*, Float32),
-    get_trimming : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_spacing_1 : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_font_collection : Proc(IDWriteTextFormat2*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length : Proc(IDWriteTextFormat2*, UInt32),
-    get_font_family_name : Proc(IDWriteTextFormat2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_weight : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_font_style : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_font_stretch : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_font_size : Proc(IDWriteTextFormat2*, Float32),
-    get_locale_name_length : Proc(IDWriteTextFormat2*, UInt32),
-    get_locale_name : Proc(IDWriteTextFormat2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_vertical_glyph_orientation : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_orientation : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION),
-    set_last_line_wrapping : Proc(IDWriteTextFormat2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_last_line_wrapping : Proc(IDWriteTextFormat2*, Win32cr::Foundation::BOOL),
-    set_optical_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    get_optical_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT),
-    set_font_fallback : Proc(IDWriteTextFormat2*, Void*, Win32cr::Foundation::HRESULT),
-    get_font_fallback : Proc(IDWriteTextFormat2*, Void**, Win32cr::Foundation::HRESULT),
-    set_line_spacing_2 : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT),
-    get_line_spacing_2 : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextFormat2Vtable
+    getter query_interface : Proc(IDWriteTextFormat2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextFormat2*, UInt32)
+    getter release : Proc(IDWriteTextFormat2*, UInt32)
+    getter set_text_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_paragraph_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_word_wrapping : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT)
+    getter set_reading_direction : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_flow_direction : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_incremental_tab_stop : Proc(IDWriteTextFormat2*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_trimming : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing_1 : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_text_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT)
+    getter get_paragraph_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT)
+    getter get_word_wrapping : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING)
+    getter get_reading_direction : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_flow_direction : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION)
+    getter get_incremental_tab_stop : Proc(IDWriteTextFormat2*, Float32)
+    getter get_trimming : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_1 : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_font_collection : Proc(IDWriteTextFormat2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length : Proc(IDWriteTextFormat2*, UInt32)
+    getter get_font_family_name : Proc(IDWriteTextFormat2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_weight : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_font_style : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_font_stretch : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_font_size : Proc(IDWriteTextFormat2*, Float32)
+    getter get_locale_name_length : Proc(IDWriteTextFormat2*, UInt32)
+    getter get_locale_name : Proc(IDWriteTextFormat2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_vertical_glyph_orientation : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_orientation : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION)
+    getter set_last_line_wrapping : Proc(IDWriteTextFormat2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_last_line_wrapping : Proc(IDWriteTextFormat2*, Win32cr::Foundation::BOOL)
+    getter set_optical_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter get_optical_alignment : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT)
+    getter set_font_fallback : Proc(IDWriteTextFormat2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_font_fallback : Proc(IDWriteTextFormat2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing_2 : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_2 : Proc(IDWriteTextFormat2*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_text_alignment, @set_paragraph_alignment, @set_word_wrapping, @set_reading_direction, @set_flow_direction, @set_incremental_tab_stop, @set_trimming, @set_line_spacing_1, @get_text_alignment, @get_paragraph_alignment, @get_word_wrapping, @get_reading_direction, @get_flow_direction, @get_incremental_tab_stop, @get_trimming, @get_line_spacing_1, @get_font_collection, @get_font_family_name_length, @get_font_family_name, @get_font_weight, @get_font_style, @get_font_stretch, @get_font_size, @get_locale_name_length, @get_locale_name, @set_vertical_glyph_orientation, @get_vertical_glyph_orientation, @set_last_line_wrapping, @get_last_line_wrapping, @set_optical_alignment, @get_optical_alignment, @set_font_fallback, @get_font_fallback, @set_line_spacing_2, @get_line_spacing_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextFormat2, lpVtbl : IDWriteTextFormat2Vtable* do
+  struct IDWriteTextFormat2
     GUID = LibC::GUID.new(0xf67e0edd_u32, 0x9e3d_u16, 0x4ecc_u16, StaticArray[0x8c_u8, 0x32_u8, 0x41_u8, 0x83_u8, 0x25_u8, 0x3d_u8, 0xfe_u8, 0x70_u8])
+    getter lpVtbl : IDWriteTextFormat2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextFormat2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6229,97 +6477,101 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextLayout3Vtable,
-    query_interface : Proc(IDWriteTextLayout3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextLayout3*, UInt32),
-    release : Proc(IDWriteTextLayout3*, UInt32),
-    set_text_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_paragraph_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_word_wrapping : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT),
-    set_reading_direction : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_flow_direction : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_incremental_tab_stop : Proc(IDWriteTextLayout3*, Float32, Win32cr::Foundation::HRESULT),
-    set_trimming : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT),
-    set_line_spacing_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_text_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT),
-    get_paragraph_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT),
-    get_word_wrapping : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING),
-    get_reading_direction : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_flow_direction : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION),
-    get_incremental_tab_stop : Proc(IDWriteTextLayout3*, Float32),
-    get_trimming : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_spacing_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_font_collection_1 : Proc(IDWriteTextLayout3*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_1 : Proc(IDWriteTextLayout3*, UInt32),
-    get_font_family_name_1 : Proc(IDWriteTextLayout3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_weight_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_font_style_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_font_stretch_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_font_size_1 : Proc(IDWriteTextLayout3*, Float32),
-    get_locale_name_length_1 : Proc(IDWriteTextLayout3*, UInt32),
-    get_locale_name_1 : Proc(IDWriteTextLayout3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_max_width : Proc(IDWriteTextLayout3*, Float32, Win32cr::Foundation::HRESULT),
-    set_max_height : Proc(IDWriteTextLayout3*, Float32, Win32cr::Foundation::HRESULT),
-    set_font_collection : Proc(IDWriteTextLayout3*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_family_name : Proc(IDWriteTextLayout3*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_weight : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_style : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_stretch : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_size : Proc(IDWriteTextLayout3*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_underline : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_strikethrough : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_drawing_effect : Proc(IDWriteTextLayout3*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_inline_object : Proc(IDWriteTextLayout3*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_typography : Proc(IDWriteTextLayout3*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_locale_name : Proc(IDWriteTextLayout3*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_max_width : Proc(IDWriteTextLayout3*, Float32),
-    get_max_height : Proc(IDWriteTextLayout3*, Float32),
-    get_font_collection_2 : Proc(IDWriteTextLayout3*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_2 : Proc(IDWriteTextLayout3*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_weight_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_style_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_stretch_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_size_2 : Proc(IDWriteTextLayout3*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_underline : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_strikethrough : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_drawing_effect : Proc(IDWriteTextLayout3*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_inline_object : Proc(IDWriteTextLayout3*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_typography : Proc(IDWriteTextLayout3*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_length_2 : Proc(IDWriteTextLayout3*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IDWriteTextLayout3*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_line_metrics_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metrics_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_overhang_metrics : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT),
-    get_cluster_metrics : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    determine_min_width : Proc(IDWriteTextLayout3*, Float32*, Win32cr::Foundation::HRESULT),
-    hit_test_point : Proc(IDWriteTextLayout3*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_position : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_range : Proc(IDWriteTextLayout3*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_pair_kerning : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_pair_kerning : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    set_character_spacing : Proc(IDWriteTextLayout3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_character_spacing : Proc(IDWriteTextLayout3*, UInt32, Float32*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS1*, Win32cr::Foundation::HRESULT),
-    set_vertical_glyph_orientation : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_orientation : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION),
-    set_last_line_wrapping : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_last_line_wrapping : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL),
-    set_optical_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    get_optical_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT),
-    set_font_fallback : Proc(IDWriteTextLayout3*, Void*, Win32cr::Foundation::HRESULT),
-    get_font_fallback : Proc(IDWriteTextLayout3*, Void**, Win32cr::Foundation::HRESULT),
-    invalidate_layout : Proc(IDWriteTextLayout3*, Win32cr::Foundation::HRESULT),
-    set_line_spacing_2 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT),
-    get_line_spacing_2 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT),
-    get_line_metrics_2 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS1*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextLayout3Vtable
+    getter query_interface : Proc(IDWriteTextLayout3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextLayout3*, UInt32)
+    getter release : Proc(IDWriteTextLayout3*, UInt32)
+    getter set_text_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_paragraph_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_word_wrapping : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT)
+    getter set_reading_direction : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_flow_direction : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_incremental_tab_stop : Proc(IDWriteTextLayout3*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_trimming : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_text_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT)
+    getter get_paragraph_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT)
+    getter get_word_wrapping : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING)
+    getter get_reading_direction : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_flow_direction : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION)
+    getter get_incremental_tab_stop : Proc(IDWriteTextLayout3*, Float32)
+    getter get_trimming : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_font_collection_1 : Proc(IDWriteTextLayout3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_1 : Proc(IDWriteTextLayout3*, UInt32)
+    getter get_font_family_name_1 : Proc(IDWriteTextLayout3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_font_style_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_font_stretch_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_font_size_1 : Proc(IDWriteTextLayout3*, Float32)
+    getter get_locale_name_length_1 : Proc(IDWriteTextLayout3*, UInt32)
+    getter get_locale_name_1 : Proc(IDWriteTextLayout3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_max_width : Proc(IDWriteTextLayout3*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_max_height : Proc(IDWriteTextLayout3*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_font_collection : Proc(IDWriteTextLayout3*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_family_name : Proc(IDWriteTextLayout3*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_weight : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_style : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_stretch : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_size : Proc(IDWriteTextLayout3*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_underline : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_strikethrough : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_drawing_effect : Proc(IDWriteTextLayout3*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_inline_object : Proc(IDWriteTextLayout3*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_typography : Proc(IDWriteTextLayout3*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_locale_name : Proc(IDWriteTextLayout3*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_max_width : Proc(IDWriteTextLayout3*, Float32)
+    getter get_max_height : Proc(IDWriteTextLayout3*, Float32)
+    getter get_font_collection_2 : Proc(IDWriteTextLayout3*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_2 : Proc(IDWriteTextLayout3*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_style_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_stretch_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_size_2 : Proc(IDWriteTextLayout3*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_underline : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_strikethrough : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_drawing_effect : Proc(IDWriteTextLayout3*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_inline_object : Proc(IDWriteTextLayout3*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_typography : Proc(IDWriteTextLayout3*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_length_2 : Proc(IDWriteTextLayout3*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_2 : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IDWriteTextLayout3*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_line_metrics_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metrics_1 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_overhang_metrics : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_cluster_metrics : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter determine_min_width : Proc(IDWriteTextLayout3*, Float32*, Win32cr::Foundation::HRESULT)
+    getter hit_test_point : Proc(IDWriteTextLayout3*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_position : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_range : Proc(IDWriteTextLayout3*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_pair_kerning : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_pair_kerning : Proc(IDWriteTextLayout3*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter set_character_spacing : Proc(IDWriteTextLayout3*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_character_spacing : Proc(IDWriteTextLayout3*, UInt32, Float32*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter set_vertical_glyph_orientation : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_orientation : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION)
+    getter set_last_line_wrapping : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_last_line_wrapping : Proc(IDWriteTextLayout3*, Win32cr::Foundation::BOOL)
+    getter set_optical_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter get_optical_alignment : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT)
+    getter set_font_fallback : Proc(IDWriteTextLayout3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_font_fallback : Proc(IDWriteTextLayout3*, Void**, Win32cr::Foundation::HRESULT)
+    getter invalidate_layout : Proc(IDWriteTextLayout3*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing_2 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_2 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT)
+    getter get_line_metrics_2 : Proc(IDWriteTextLayout3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS1*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_text_alignment, @set_paragraph_alignment, @set_word_wrapping, @set_reading_direction, @set_flow_direction, @set_incremental_tab_stop, @set_trimming, @set_line_spacing_1, @get_text_alignment, @get_paragraph_alignment, @get_word_wrapping, @get_reading_direction, @get_flow_direction, @get_incremental_tab_stop, @get_trimming, @get_line_spacing_1, @get_font_collection_1, @get_font_family_name_length_1, @get_font_family_name_1, @get_font_weight_1, @get_font_style_1, @get_font_stretch_1, @get_font_size_1, @get_locale_name_length_1, @get_locale_name_1, @set_max_width, @set_max_height, @set_font_collection, @set_font_family_name, @set_font_weight, @set_font_style, @set_font_stretch, @set_font_size, @set_underline, @set_strikethrough, @set_drawing_effect, @set_inline_object, @set_typography, @set_locale_name, @get_max_width, @get_max_height, @get_font_collection_2, @get_font_family_name_length_2, @get_font_family_name_2, @get_font_weight_2, @get_font_style_2, @get_font_stretch_2, @get_font_size_2, @get_underline, @get_strikethrough, @get_drawing_effect, @get_inline_object, @get_typography, @get_locale_name_length_2, @get_locale_name_2, @draw, @get_line_metrics_1, @get_metrics_1, @get_overhang_metrics, @get_cluster_metrics, @determine_min_width, @hit_test_point, @hit_test_text_position, @hit_test_text_range, @set_pair_kerning, @get_pair_kerning, @set_character_spacing, @get_character_spacing, @get_metrics_2, @set_vertical_glyph_orientation, @get_vertical_glyph_orientation, @set_last_line_wrapping, @get_last_line_wrapping, @set_optical_alignment, @get_optical_alignment, @set_font_fallback, @get_font_fallback, @invalidate_layout, @set_line_spacing_2, @get_line_spacing_2, @get_line_metrics_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextLayout3, lpVtbl : IDWriteTextLayout3Vtable* do
+  struct IDWriteTextLayout3
     GUID = LibC::GUID.new(0x7ddcd52_u32, 0x20e_u16, 0x4de8_u16, StaticArray[0xac_u8, 0x33_u8, 0x6c_u8, 0x95_u8, 0x3d_u8, 0x83_u8, 0xf9_u8, 0x2d_u8])
+    getter lpVtbl : IDWriteTextLayout3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextLayout3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6576,19 +6828,23 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteColorGlyphRunEnumerator1Vtable,
-    query_interface : Proc(IDWriteColorGlyphRunEnumerator1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteColorGlyphRunEnumerator1*, UInt32),
-    release : Proc(IDWriteColorGlyphRunEnumerator1*, UInt32),
-    move_next : Proc(IDWriteColorGlyphRunEnumerator1*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current_run_1 : Proc(IDWriteColorGlyphRunEnumerator1*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_GLYPH_RUN**, Win32cr::Foundation::HRESULT),
-    get_current_run_2 : Proc(IDWriteColorGlyphRunEnumerator1*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_GLYPH_RUN1**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteColorGlyphRunEnumerator1Vtable
+    getter query_interface : Proc(IDWriteColorGlyphRunEnumerator1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteColorGlyphRunEnumerator1*, UInt32)
+    getter release : Proc(IDWriteColorGlyphRunEnumerator1*, UInt32)
+    getter move_next : Proc(IDWriteColorGlyphRunEnumerator1*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current_run_1 : Proc(IDWriteColorGlyphRunEnumerator1*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_GLYPH_RUN**, Win32cr::Foundation::HRESULT)
+    getter get_current_run_2 : Proc(IDWriteColorGlyphRunEnumerator1*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_GLYPH_RUN1**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @get_current_run_1, @get_current_run_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteColorGlyphRunEnumerator1, lpVtbl : IDWriteColorGlyphRunEnumerator1Vtable* do
+  struct IDWriteColorGlyphRunEnumerator1
     GUID = LibC::GUID.new(0x7c5f86da_u32, 0xc7a1_u16, 0x4f05_u16, StaticArray[0xb8_u8, 0xe1_u8, 0x55_u8, 0xa1_u8, 0x79_u8, 0xfe_u8, 0x5a_u8, 0x35_u8])
+    getter lpVtbl : IDWriteColorGlyphRunEnumerator1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteColorGlyphRunEnumerator1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6611,66 +6867,70 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFace4Vtable,
-    query_interface : Proc(IDWriteFontFace4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFace4*, UInt32),
-    release : Proc(IDWriteFontFace4*, UInt32),
-    get_type : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE),
-    get_files : Proc(IDWriteFontFace4*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IDWriteFontFace4*, UInt32),
-    get_simulations : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    is_symbol_font : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL),
-    get_metrics_1 : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    get_glyph_count : Proc(IDWriteFontFace4*, UInt16),
-    get_design_glyph_metrics : Proc(IDWriteFontFace4*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IDWriteFontFace4*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    try_get_font_table : Proc(IDWriteFontFace4*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    release_font_table : Proc(IDWriteFontFace4*, Void*, Void),
-    get_glyph_run_outline : Proc(IDWriteFontFace4*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_1 : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT),
-    get_caret_metrics : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void),
-    get_unicode_ranges : Proc(IDWriteFontFace4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL),
-    get_design_glyph_advances : Proc(IDWriteFontFace4*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    get_kerning_pair_adjustments : Proc(IDWriteFontFace4*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    has_kerning_pairs : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_2 : Proc(IDWriteFontFace4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_variants : Proc(IDWriteFontFace4*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    has_vertical_glyph_variants : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL),
-    is_color_font : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL),
-    get_color_palette_count : Proc(IDWriteFontFace4*, UInt32),
-    get_palette_entry_count : Proc(IDWriteFontFace4*, UInt32),
-    get_palette_entries : Proc(IDWriteFontFace4*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_3 : Proc(IDWriteFontFace4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    get_font_face_reference : Proc(IDWriteFontFace4*, Void**, Win32cr::Foundation::HRESULT),
-    get_panose : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void),
-    get_weight : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_stretch : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_style : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_family_names : Proc(IDWriteFontFace4*, Void**, Win32cr::Foundation::HRESULT),
-    get_face_names : Proc(IDWriteFontFace4*, Void**, Win32cr::Foundation::HRESULT),
-    get_informational_strings : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    has_character : Proc(IDWriteFontFace4*, UInt32, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_4 : Proc(IDWriteFontFace4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    is_character_local : Proc(IDWriteFontFace4*, UInt32, Win32cr::Foundation::BOOL),
-    is_glyph_local : Proc(IDWriteFontFace4*, UInt16, Win32cr::Foundation::BOOL),
-    are_characters_local : Proc(IDWriteFontFace4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    are_glyphs_local : Proc(IDWriteFontFace4*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_glyph_image_formats_1 : Proc(IDWriteFontFace4*, UInt16, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS*, Win32cr::Foundation::HRESULT),
-    get_glyph_image_formats_2 : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS),
-    get_glyph_image_data : Proc(IDWriteFontFace4*, UInt16, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    release_glyph_image_data : Proc(IDWriteFontFace4*, Void*, Void)
-
+  struct IDWriteFontFace4Vtable
+    getter query_interface : Proc(IDWriteFontFace4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFace4*, UInt32)
+    getter release : Proc(IDWriteFontFace4*, UInt32)
+    getter get_type : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE)
+    getter get_files : Proc(IDWriteFontFace4*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IDWriteFontFace4*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter is_symbol_font : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL)
+    getter get_metrics_1 : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter get_glyph_count : Proc(IDWriteFontFace4*, UInt16)
+    getter get_design_glyph_metrics : Proc(IDWriteFontFace4*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IDWriteFontFace4*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter try_get_font_table : Proc(IDWriteFontFace4*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter release_font_table : Proc(IDWriteFontFace4*, Void*, Void)
+    getter get_glyph_run_outline : Proc(IDWriteFontFace4*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_1 : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter get_caret_metrics : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFontFace4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL)
+    getter get_design_glyph_advances : Proc(IDWriteFontFace4*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_kerning_pair_adjustments : Proc(IDWriteFontFace4*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter has_kerning_pairs : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_2 : Proc(IDWriteFontFace4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_variants : Proc(IDWriteFontFace4*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter has_vertical_glyph_variants : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL)
+    getter is_color_font : Proc(IDWriteFontFace4*, Win32cr::Foundation::BOOL)
+    getter get_color_palette_count : Proc(IDWriteFontFace4*, UInt32)
+    getter get_palette_entry_count : Proc(IDWriteFontFace4*, UInt32)
+    getter get_palette_entries : Proc(IDWriteFontFace4*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_3 : Proc(IDWriteFontFace4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference : Proc(IDWriteFontFace4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_panose : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void)
+    getter get_weight : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_stretch : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_style : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_family_names : Proc(IDWriteFontFace4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_face_names : Proc(IDWriteFontFace4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_informational_strings : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter has_character : Proc(IDWriteFontFace4*, UInt32, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_4 : Proc(IDWriteFontFace4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter is_character_local : Proc(IDWriteFontFace4*, UInt32, Win32cr::Foundation::BOOL)
+    getter is_glyph_local : Proc(IDWriteFontFace4*, UInt16, Win32cr::Foundation::BOOL)
+    getter are_characters_local : Proc(IDWriteFontFace4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter are_glyphs_local : Proc(IDWriteFontFace4*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_image_formats_1 : Proc(IDWriteFontFace4*, UInt16, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_image_formats_2 : Proc(IDWriteFontFace4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS)
+    getter get_glyph_image_data : Proc(IDWriteFontFace4*, UInt16, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_glyph_image_data : Proc(IDWriteFontFace4*, Void*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_files, @get_index, @get_simulations, @is_symbol_font, @get_metrics_1, @get_glyph_count, @get_design_glyph_metrics, @get_glyph_indices, @try_get_font_table, @release_font_table, @get_glyph_run_outline, @get_recommended_rendering_mode_1, @get_gdi_compatible_metrics_1, @get_gdi_compatible_glyph_metrics, @get_metrics_2, @get_gdi_compatible_metrics_2, @get_caret_metrics, @get_unicode_ranges, @is_monospaced_font, @get_design_glyph_advances, @get_gdi_compatible_glyph_advances, @get_kerning_pair_adjustments, @has_kerning_pairs, @get_recommended_rendering_mode_2, @get_vertical_glyph_variants, @has_vertical_glyph_variants, @is_color_font, @get_color_palette_count, @get_palette_entry_count, @get_palette_entries, @get_recommended_rendering_mode_3, @get_font_face_reference, @get_panose, @get_weight, @get_stretch, @get_style, @get_family_names, @get_face_names, @get_informational_strings, @has_character, @get_recommended_rendering_mode_4, @is_character_local, @is_glyph_local, @are_characters_local, @are_glyphs_local, @get_glyph_image_formats_1, @get_glyph_image_formats_2, @get_glyph_image_data, @release_glyph_image_data)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFace4, lpVtbl : IDWriteFontFace4Vtable* do
+  struct IDWriteFontFace4
     GUID = LibC::GUID.new(0x27f2a904_u32, 0x4eb8_u16, 0x441d_u16, StaticArray[0x96_u8, 0x78_u8, 0x5_u8, 0x63_u8, 0xf5_u8, 0x3e_u8, 0x3e_u8, 0x2f_u8])
+    getter lpVtbl : IDWriteFontFace4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFace4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6834,56 +7094,60 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFactory4Vtable,
-    query_interface : Proc(IDWriteFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFactory4*, UInt32),
-    release : Proc(IDWriteFactory4*, UInt32),
-    get_system_font_collection_1 : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_font_collection : Proc(IDWriteFactory4*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    register_font_collection_loader : Proc(IDWriteFactory4*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_collection_loader : Proc(IDWriteFactory4*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_font_file_reference : Proc(IDWriteFactory4*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_rendering_params : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT),
-    create_monitor_rendering_params : Proc(IDWriteFactory4*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_1 : Proc(IDWriteFactory4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    register_font_file_loader : Proc(IDWriteFactory4*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_file_loader : Proc(IDWriteFactory4*, Void*, Win32cr::Foundation::HRESULT),
-    create_text_format : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_typography : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT),
-    get_gdi_interop : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_layout : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_compatible_text_layout : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipsis_trimming_sign : Proc(IDWriteFactory4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_analyzer : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT),
-    create_number_substitution : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_1 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    get_eudc_font_collection : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_2 : Proc(IDWriteFactory4*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_fallback : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_fallback_builder : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_1 : Proc(IDWriteFactory4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_3 : Proc(IDWriteFactory4*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_2 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_3 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_4 : Proc(IDWriteFactory4*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_1 : Proc(IDWriteFactory4*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_2 : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_set_builder : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_collection_from_font_set : Proc(IDWriteFactory4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_2 : Proc(IDWriteFactory4*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_font_download_queue : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_2 : Proc(IDWriteFactory4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_1 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_2 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFactory4Vtable
+    getter query_interface : Proc(IDWriteFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFactory4*, UInt32)
+    getter release : Proc(IDWriteFactory4*, UInt32)
+    getter get_system_font_collection_1 : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_collection : Proc(IDWriteFactory4*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_collection_loader : Proc(IDWriteFactory4*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_collection_loader : Proc(IDWriteFactory4*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_file_reference : Proc(IDWriteFactory4*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rendering_params : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_monitor_rendering_params : Proc(IDWriteFactory4*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_1 : Proc(IDWriteFactory4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_file_loader : Proc(IDWriteFactory4*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_file_loader : Proc(IDWriteFactory4*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_text_format : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_typography : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gdi_interop : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_layout : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_compatible_text_layout : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipsis_trimming_sign : Proc(IDWriteFactory4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_analyzer : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_number_substitution : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_1 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_eudc_font_collection : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_2 : Proc(IDWriteFactory4*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_fallback : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_fallback_builder : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_1 : Proc(IDWriteFactory4*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_3 : Proc(IDWriteFactory4*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_2 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_3 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_4 : Proc(IDWriteFactory4*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_1 : Proc(IDWriteFactory4*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_2 : Proc(IDWriteFactory4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_collection_from_font_set : Proc(IDWriteFactory4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_2 : Proc(IDWriteFactory4*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_font_download_queue : Proc(IDWriteFactory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_2 : Proc(IDWriteFactory4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_1 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_2 : Proc(IDWriteFactory4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_font_collection_1, @create_custom_font_collection, @register_font_collection_loader, @unregister_font_collection_loader, @create_font_file_reference, @create_custom_font_file_reference, @create_font_face, @create_rendering_params, @create_monitor_rendering_params, @create_custom_rendering_params_1, @register_font_file_loader, @unregister_font_file_loader, @create_text_format, @create_typography, @get_gdi_interop, @create_text_layout, @create_gdi_compatible_text_layout, @create_ellipsis_trimming_sign, @create_text_analyzer, @create_number_substitution, @create_glyph_run_analysis_1, @get_eudc_font_collection, @create_custom_rendering_params_2, @get_system_font_fallback, @create_font_fallback_builder, @translate_color_glyph_run_1, @create_custom_rendering_params_3, @create_glyph_run_analysis_2, @create_glyph_run_analysis_3, @create_custom_rendering_params_4, @create_font_face_reference_1, @create_font_face_reference_2, @get_system_font_set, @create_font_set_builder, @create_font_collection_from_font_set, @get_system_font_collection_2, @get_font_download_queue, @translate_color_glyph_run_2, @compute_glyph_origins_1, @compute_glyph_origins_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFactory4, lpVtbl : IDWriteFactory4Vtable* do
+  struct IDWriteFactory4
     GUID = LibC::GUID.new(0x4b0b5bd3_u32, 0x797_u16, 0x4549_u16, StaticArray[0x8a_u8, 0xc5_u8, 0xfe_u8, 0x91_u8, 0x5c_u8, 0xc5_u8, 0x38_u8, 0x56_u8])
+    getter lpVtbl : IDWriteFactory4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFactory4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7017,21 +7281,25 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontSetBuilder1Vtable,
-    query_interface : Proc(IDWriteFontSetBuilder1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontSetBuilder1*, UInt32),
-    release : Proc(IDWriteFontSetBuilder1*, UInt32),
-    add_font_face_reference_1 : Proc(IDWriteFontSetBuilder1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::HRESULT),
-    add_font_face_reference_2 : Proc(IDWriteFontSetBuilder1*, Void*, Win32cr::Foundation::HRESULT),
-    add_font_set : Proc(IDWriteFontSetBuilder1*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_set : Proc(IDWriteFontSetBuilder1*, Void**, Win32cr::Foundation::HRESULT),
-    add_font_file : Proc(IDWriteFontSetBuilder1*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontSetBuilder1Vtable
+    getter query_interface : Proc(IDWriteFontSetBuilder1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontSetBuilder1*, UInt32)
+    getter release : Proc(IDWriteFontSetBuilder1*, UInt32)
+    getter add_font_face_reference_1 : Proc(IDWriteFontSetBuilder1*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_font_face_reference_2 : Proc(IDWriteFontSetBuilder1*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_font_set : Proc(IDWriteFontSetBuilder1*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_set : Proc(IDWriteFontSetBuilder1*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_font_file : Proc(IDWriteFontSetBuilder1*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_font_face_reference_1, @add_font_face_reference_2, @add_font_set, @create_font_set, @add_font_file)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontSetBuilder1, lpVtbl : IDWriteFontSetBuilder1Vtable* do
+  struct IDWriteFontSetBuilder1
     GUID = LibC::GUID.new(0x3ff7715f_u32, 0x3cdc_u16, 0x4dc6_u16, StaticArray[0x9b_u8, 0x72_u8, 0xec_u8, 0x56_u8, 0x21_u8, 0xdc_u8, 0xca_u8, 0xfd_u8])
+    getter lpVtbl : IDWriteFontSetBuilder1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontSetBuilder1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7060,18 +7328,22 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteAsyncResultVtable,
-    query_interface : Proc(IDWriteAsyncResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteAsyncResult*, UInt32),
-    release : Proc(IDWriteAsyncResult*, UInt32),
-    get_wait_handle : Proc(IDWriteAsyncResult*, Win32cr::Foundation::HANDLE),
-    get_result : Proc(IDWriteAsyncResult*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteAsyncResultVtable
+    getter query_interface : Proc(IDWriteAsyncResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteAsyncResult*, UInt32)
+    getter release : Proc(IDWriteAsyncResult*, UInt32)
+    getter get_wait_handle : Proc(IDWriteAsyncResult*, Win32cr::Foundation::HANDLE)
+    getter get_result : Proc(IDWriteAsyncResult*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_wait_handle, @get_result)
+    end
+  end
 
   @[Extern]
-  record IDWriteAsyncResult, lpVtbl : IDWriteAsyncResultVtable* do
+  struct IDWriteAsyncResult
     GUID = LibC::GUID.new(0xce25f8fd_u32, 0x863b_u16, 0x4d13_u16, StaticArray[0x96_u8, 0x51_u8, 0xc1_u8, 0xf8_u8, 0x8d_u8, 0xc7_u8, 0x3f_u8, 0xe2_u8])
+    getter lpVtbl : IDWriteAsyncResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteAsyncResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7091,24 +7363,28 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteRemoteFontFileStreamVtable,
-    query_interface : Proc(IDWriteRemoteFontFileStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteRemoteFontFileStream*, UInt32),
-    release : Proc(IDWriteRemoteFontFileStream*, UInt32),
-    read_file_fragment : Proc(IDWriteRemoteFontFileStream*, Void**, UInt64, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    release_file_fragment : Proc(IDWriteRemoteFontFileStream*, Void*, Void),
-    get_file_size : Proc(IDWriteRemoteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_last_write_time : Proc(IDWriteRemoteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_local_file_size : Proc(IDWriteRemoteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_file_fragment_locality : Proc(IDWriteRemoteFontFileStream*, UInt64, UInt64, Win32cr::Foundation::BOOL*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_locality : Proc(IDWriteRemoteFontFileStream*, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    begin_download : Proc(IDWriteRemoteFontFileStream*, LibC::GUID*, Win32cr::Graphics::DirectWrite::DWRITE_FILE_FRAGMENT*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteRemoteFontFileStreamVtable
+    getter query_interface : Proc(IDWriteRemoteFontFileStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteRemoteFontFileStream*, UInt32)
+    getter release : Proc(IDWriteRemoteFontFileStream*, UInt32)
+    getter read_file_fragment : Proc(IDWriteRemoteFontFileStream*, Void**, UInt64, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter release_file_fragment : Proc(IDWriteRemoteFontFileStream*, Void*, Void)
+    getter get_file_size : Proc(IDWriteRemoteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_last_write_time : Proc(IDWriteRemoteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_local_file_size : Proc(IDWriteRemoteFontFileStream*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_file_fragment_locality : Proc(IDWriteRemoteFontFileStream*, UInt64, UInt64, Win32cr::Foundation::BOOL*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_locality : Proc(IDWriteRemoteFontFileStream*, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter begin_download : Proc(IDWriteRemoteFontFileStream*, LibC::GUID*, Win32cr::Graphics::DirectWrite::DWRITE_FILE_FRAGMENT*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read_file_fragment, @release_file_fragment, @get_file_size, @get_last_write_time, @get_local_file_size, @get_file_fragment_locality, @get_locality, @begin_download)
+    end
+  end
 
   @[Extern]
-  record IDWriteRemoteFontFileStream, lpVtbl : IDWriteRemoteFontFileStreamVtable* do
+  struct IDWriteRemoteFontFileStream
     GUID = LibC::GUID.new(0x4db3757a_u32, 0x2c72_u16, 0x4ed9_u16, StaticArray[0xb2_u8, 0xb6_u8, 0x1a_u8, 0xba_u8, 0xbe_u8, 0x1a_u8, 0xff_u8, 0x9c_u8])
+    getter lpVtbl : IDWriteRemoteFontFileStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteRemoteFontFileStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7146,20 +7422,24 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteRemoteFontFileLoaderVtable,
-    query_interface : Proc(IDWriteRemoteFontFileLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteRemoteFontFileLoader*, UInt32),
-    release : Proc(IDWriteRemoteFontFileLoader*, UInt32),
-    create_stream_from_key : Proc(IDWriteRemoteFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_remote_stream_from_key : Proc(IDWriteRemoteFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_locality_from_key : Proc(IDWriteRemoteFontFileLoader*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference_from_url : Proc(IDWriteRemoteFontFileLoader*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteRemoteFontFileLoaderVtable
+    getter query_interface : Proc(IDWriteRemoteFontFileLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteRemoteFontFileLoader*, UInt32)
+    getter release : Proc(IDWriteRemoteFontFileLoader*, UInt32)
+    getter create_stream_from_key : Proc(IDWriteRemoteFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_remote_stream_from_key : Proc(IDWriteRemoteFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_locality_from_key : Proc(IDWriteRemoteFontFileLoader*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference_from_url : Proc(IDWriteRemoteFontFileLoader*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_stream_from_key, @create_remote_stream_from_key, @get_locality_from_key, @create_font_file_reference_from_url)
+    end
+  end
 
   @[Extern]
-  record IDWriteRemoteFontFileLoader, lpVtbl : IDWriteRemoteFontFileLoaderVtable* do
+  struct IDWriteRemoteFontFileLoader
     GUID = LibC::GUID.new(0x68648c83_u32, 0x6ede_u16, 0x46c0_u16, StaticArray[0xab_u8, 0x46_u8, 0x20_u8, 0x8_u8, 0x3a_u8, 0x88_u8, 0x7f_u8, 0xde_u8])
+    getter lpVtbl : IDWriteRemoteFontFileLoaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteRemoteFontFileLoader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7185,19 +7465,23 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteInMemoryFontFileLoaderVtable,
-    query_interface : Proc(IDWriteInMemoryFontFileLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteInMemoryFontFileLoader*, UInt32),
-    release : Proc(IDWriteInMemoryFontFileLoader*, UInt32),
-    create_stream_from_key : Proc(IDWriteInMemoryFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_in_memory_font_file_reference : Proc(IDWriteInMemoryFontFileLoader*, Void*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_file_count : Proc(IDWriteInMemoryFontFileLoader*, UInt32)
-
+  struct IDWriteInMemoryFontFileLoaderVtable
+    getter query_interface : Proc(IDWriteInMemoryFontFileLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteInMemoryFontFileLoader*, UInt32)
+    getter release : Proc(IDWriteInMemoryFontFileLoader*, UInt32)
+    getter create_stream_from_key : Proc(IDWriteInMemoryFontFileLoader*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_in_memory_font_file_reference : Proc(IDWriteInMemoryFontFileLoader*, Void*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_count : Proc(IDWriteInMemoryFontFileLoader*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @create_stream_from_key, @create_in_memory_font_file_reference, @get_file_count)
+    end
+  end
 
   @[Extern]
-  record IDWriteInMemoryFontFileLoader, lpVtbl : IDWriteInMemoryFontFileLoaderVtable* do
+  struct IDWriteInMemoryFontFileLoader
     GUID = LibC::GUID.new(0xdc102f47_u32, 0xa12d_u16, 0x4b1c_u16, StaticArray[0x82_u8, 0x2d_u8, 0x9e_u8, 0x11_u8, 0x7e_u8, 0x33_u8, 0x4_u8, 0x3f_u8])
+    getter lpVtbl : IDWriteInMemoryFontFileLoaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteInMemoryFontFileLoader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7220,61 +7504,65 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFactory5Vtable,
-    query_interface : Proc(IDWriteFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFactory5*, UInt32),
-    release : Proc(IDWriteFactory5*, UInt32),
-    get_system_font_collection_1 : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_font_collection : Proc(IDWriteFactory5*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    register_font_collection_loader : Proc(IDWriteFactory5*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_collection_loader : Proc(IDWriteFactory5*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_font_file_reference : Proc(IDWriteFactory5*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_rendering_params : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_monitor_rendering_params : Proc(IDWriteFactory5*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_1 : Proc(IDWriteFactory5*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    register_font_file_loader : Proc(IDWriteFactory5*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_file_loader : Proc(IDWriteFactory5*, Void*, Win32cr::Foundation::HRESULT),
-    create_text_format : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_typography : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    get_gdi_interop : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_layout : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_compatible_text_layout : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipsis_trimming_sign : Proc(IDWriteFactory5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_analyzer : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_number_substitution : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_1 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    get_eudc_font_collection : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_2 : Proc(IDWriteFactory5*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_fallback : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_fallback_builder : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_1 : Proc(IDWriteFactory5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_3 : Proc(IDWriteFactory5*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_2 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_3 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_4 : Proc(IDWriteFactory5*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_1 : Proc(IDWriteFactory5*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_2 : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_1 : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_collection_from_font_set : Proc(IDWriteFactory5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_2 : Proc(IDWriteFactory5*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_font_download_queue : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_2 : Proc(IDWriteFactory5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_1 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_2 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_2 : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_in_memory_font_file_loader : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_http_font_file_loader : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    analyze_container_type : Proc(IDWriteFactory5*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE),
-    unpack_font_file : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFactory5Vtable
+    getter query_interface : Proc(IDWriteFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFactory5*, UInt32)
+    getter release : Proc(IDWriteFactory5*, UInt32)
+    getter get_system_font_collection_1 : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_collection : Proc(IDWriteFactory5*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_collection_loader : Proc(IDWriteFactory5*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_collection_loader : Proc(IDWriteFactory5*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_file_reference : Proc(IDWriteFactory5*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rendering_params : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_monitor_rendering_params : Proc(IDWriteFactory5*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_1 : Proc(IDWriteFactory5*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_file_loader : Proc(IDWriteFactory5*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_file_loader : Proc(IDWriteFactory5*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_text_format : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_typography : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gdi_interop : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_layout : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_compatible_text_layout : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipsis_trimming_sign : Proc(IDWriteFactory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_analyzer : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_number_substitution : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_1 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_eudc_font_collection : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_2 : Proc(IDWriteFactory5*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_fallback : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_fallback_builder : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_1 : Proc(IDWriteFactory5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_3 : Proc(IDWriteFactory5*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_2 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_3 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_4 : Proc(IDWriteFactory5*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_1 : Proc(IDWriteFactory5*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_2 : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_1 : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_collection_from_font_set : Proc(IDWriteFactory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_2 : Proc(IDWriteFactory5*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_font_download_queue : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_2 : Proc(IDWriteFactory5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_1 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_2 : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_2 : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_in_memory_font_file_loader : Proc(IDWriteFactory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_http_font_file_loader : Proc(IDWriteFactory5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter analyze_container_type : Proc(IDWriteFactory5*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE)
+    getter unpack_font_file : Proc(IDWriteFactory5*, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_font_collection_1, @create_custom_font_collection, @register_font_collection_loader, @unregister_font_collection_loader, @create_font_file_reference, @create_custom_font_file_reference, @create_font_face, @create_rendering_params, @create_monitor_rendering_params, @create_custom_rendering_params_1, @register_font_file_loader, @unregister_font_file_loader, @create_text_format, @create_typography, @get_gdi_interop, @create_text_layout, @create_gdi_compatible_text_layout, @create_ellipsis_trimming_sign, @create_text_analyzer, @create_number_substitution, @create_glyph_run_analysis_1, @get_eudc_font_collection, @create_custom_rendering_params_2, @get_system_font_fallback, @create_font_fallback_builder, @translate_color_glyph_run_1, @create_custom_rendering_params_3, @create_glyph_run_analysis_2, @create_glyph_run_analysis_3, @create_custom_rendering_params_4, @create_font_face_reference_1, @create_font_face_reference_2, @get_system_font_set, @create_font_set_builder_1, @create_font_collection_from_font_set, @get_system_font_collection_2, @get_font_download_queue, @translate_color_glyph_run_2, @compute_glyph_origins_1, @compute_glyph_origins_2, @create_font_set_builder_2, @create_in_memory_font_file_loader, @create_http_font_file_loader, @analyze_container_type, @unpack_font_file)
+    end
+  end
 
   @[Extern]
-  record IDWriteFactory5, lpVtbl : IDWriteFactory5Vtable* do
+  struct IDWriteFactory5
     GUID = LibC::GUID.new(0x958db99a_u32, 0xbe2a_u16, 0x4f09_u16, StaticArray[0xaf_u8, 0x7d_u8, 0x65_u8, 0x18_u8, 0x98_u8, 0x3_u8, 0xd1_u8, 0xd3_u8])
+    getter lpVtbl : IDWriteFactory5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFactory5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7423,68 +7711,72 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFactory6Vtable,
-    query_interface : Proc(IDWriteFactory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFactory6*, UInt32),
-    release : Proc(IDWriteFactory6*, UInt32),
-    get_system_font_collection_1 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_font_collection : Proc(IDWriteFactory6*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    register_font_collection_loader : Proc(IDWriteFactory6*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_collection_loader : Proc(IDWriteFactory6*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_font_file_reference : Proc(IDWriteFactory6*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_rendering_params : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_monitor_rendering_params : Proc(IDWriteFactory6*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_1 : Proc(IDWriteFactory6*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    register_font_file_loader : Proc(IDWriteFactory6*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_file_loader : Proc(IDWriteFactory6*, Void*, Win32cr::Foundation::HRESULT),
-    create_text_format_1 : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_typography : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    get_gdi_interop : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_layout : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_compatible_text_layout : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipsis_trimming_sign : Proc(IDWriteFactory6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_analyzer : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_number_substitution : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_1 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    get_eudc_font_collection : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_2 : Proc(IDWriteFactory6*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_fallback : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_fallback_builder : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_1 : Proc(IDWriteFactory6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_3 : Proc(IDWriteFactory6*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_2 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_3 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_4 : Proc(IDWriteFactory6*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_1 : Proc(IDWriteFactory6*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_2 : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set_1 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_1 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_collection_from_font_set_1 : Proc(IDWriteFactory6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_2 : Proc(IDWriteFactory6*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_font_download_queue : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_2 : Proc(IDWriteFactory6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_1 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_2 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_2 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_in_memory_font_file_loader : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_http_font_file_loader : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    analyze_container_type : Proc(IDWriteFactory6*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE),
-    unpack_font_file : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_3 : Proc(IDWriteFactory6*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_resource : Proc(IDWriteFactory6*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set_2 : Proc(IDWriteFactory6*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_3 : Proc(IDWriteFactory6*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    create_font_collection_from_font_set_2 : Proc(IDWriteFactory6*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_3 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_format_2 : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFactory6Vtable
+    getter query_interface : Proc(IDWriteFactory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFactory6*, UInt32)
+    getter release : Proc(IDWriteFactory6*, UInt32)
+    getter get_system_font_collection_1 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_collection : Proc(IDWriteFactory6*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_collection_loader : Proc(IDWriteFactory6*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_collection_loader : Proc(IDWriteFactory6*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_file_reference : Proc(IDWriteFactory6*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rendering_params : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_monitor_rendering_params : Proc(IDWriteFactory6*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_1 : Proc(IDWriteFactory6*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_file_loader : Proc(IDWriteFactory6*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_file_loader : Proc(IDWriteFactory6*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_text_format_1 : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_typography : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gdi_interop : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_layout : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_compatible_text_layout : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipsis_trimming_sign : Proc(IDWriteFactory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_analyzer : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_number_substitution : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_1 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_eudc_font_collection : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_2 : Proc(IDWriteFactory6*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_fallback : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_fallback_builder : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_1 : Proc(IDWriteFactory6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_3 : Proc(IDWriteFactory6*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_2 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_3 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_4 : Proc(IDWriteFactory6*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_1 : Proc(IDWriteFactory6*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_2 : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set_1 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_1 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_collection_from_font_set_1 : Proc(IDWriteFactory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_2 : Proc(IDWriteFactory6*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_font_download_queue : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_2 : Proc(IDWriteFactory6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_1 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_2 : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_2 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_in_memory_font_file_loader : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_http_font_file_loader : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter analyze_container_type : Proc(IDWriteFactory6*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE)
+    getter unpack_font_file : Proc(IDWriteFactory6*, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_3 : Proc(IDWriteFactory6*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_resource : Proc(IDWriteFactory6*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set_2 : Proc(IDWriteFactory6*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_3 : Proc(IDWriteFactory6*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_collection_from_font_set_2 : Proc(IDWriteFactory6*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_3 : Proc(IDWriteFactory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_format_2 : Proc(IDWriteFactory6*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_font_collection_1, @create_custom_font_collection, @register_font_collection_loader, @unregister_font_collection_loader, @create_font_file_reference, @create_custom_font_file_reference, @create_font_face, @create_rendering_params, @create_monitor_rendering_params, @create_custom_rendering_params_1, @register_font_file_loader, @unregister_font_file_loader, @create_text_format_1, @create_typography, @get_gdi_interop, @create_text_layout, @create_gdi_compatible_text_layout, @create_ellipsis_trimming_sign, @create_text_analyzer, @create_number_substitution, @create_glyph_run_analysis_1, @get_eudc_font_collection, @create_custom_rendering_params_2, @get_system_font_fallback, @create_font_fallback_builder, @translate_color_glyph_run_1, @create_custom_rendering_params_3, @create_glyph_run_analysis_2, @create_glyph_run_analysis_3, @create_custom_rendering_params_4, @create_font_face_reference_1, @create_font_face_reference_2, @get_system_font_set_1, @create_font_set_builder_1, @create_font_collection_from_font_set_1, @get_system_font_collection_2, @get_font_download_queue, @translate_color_glyph_run_2, @compute_glyph_origins_1, @compute_glyph_origins_2, @create_font_set_builder_2, @create_in_memory_font_file_loader, @create_http_font_file_loader, @analyze_container_type, @unpack_font_file, @create_font_face_reference_3, @create_font_resource, @get_system_font_set_2, @get_system_font_collection_3, @create_font_collection_from_font_set_2, @create_font_set_builder_3, @create_text_format_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFactory6, lpVtbl : IDWriteFactory6Vtable* do
+  struct IDWriteFactory6
     GUID = LibC::GUID.new(0xf3744d80_u32, 0x21f7_u16, 0x42eb_u16, StaticArray[0xb3_u8, 0x5d_u8, 0x99_u8, 0x5b_u8, 0xc7_u8, 0x2f_u8, 0xc2_u8, 0x23_u8])
+    getter lpVtbl : IDWriteFactory6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFactory6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7654,71 +7946,75 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFace5Vtable,
-    query_interface : Proc(IDWriteFontFace5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFace5*, UInt32),
-    release : Proc(IDWriteFontFace5*, UInt32),
-    get_type : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE),
-    get_files : Proc(IDWriteFontFace5*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IDWriteFontFace5*, UInt32),
-    get_simulations : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    is_symbol_font : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL),
-    get_metrics_1 : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    get_glyph_count : Proc(IDWriteFontFace5*, UInt16),
-    get_design_glyph_metrics : Proc(IDWriteFontFace5*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IDWriteFontFace5*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    try_get_font_table : Proc(IDWriteFontFace5*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    release_font_table : Proc(IDWriteFontFace5*, Void*, Void),
-    get_glyph_run_outline : Proc(IDWriteFontFace5*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_1 : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT),
-    get_caret_metrics : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void),
-    get_unicode_ranges : Proc(IDWriteFontFace5*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL),
-    get_design_glyph_advances : Proc(IDWriteFontFace5*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    get_kerning_pair_adjustments : Proc(IDWriteFontFace5*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    has_kerning_pairs : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_2 : Proc(IDWriteFontFace5*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_variants : Proc(IDWriteFontFace5*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    has_vertical_glyph_variants : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL),
-    is_color_font : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL),
-    get_color_palette_count : Proc(IDWriteFontFace5*, UInt32),
-    get_palette_entry_count : Proc(IDWriteFontFace5*, UInt32),
-    get_palette_entries : Proc(IDWriteFontFace5*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_3 : Proc(IDWriteFontFace5*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    get_font_face_reference : Proc(IDWriteFontFace5*, Void**, Win32cr::Foundation::HRESULT),
-    get_panose : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void),
-    get_weight : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_stretch : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_style : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_family_names : Proc(IDWriteFontFace5*, Void**, Win32cr::Foundation::HRESULT),
-    get_face_names : Proc(IDWriteFontFace5*, Void**, Win32cr::Foundation::HRESULT),
-    get_informational_strings : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    has_character : Proc(IDWriteFontFace5*, UInt32, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_4 : Proc(IDWriteFontFace5*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    is_character_local : Proc(IDWriteFontFace5*, UInt32, Win32cr::Foundation::BOOL),
-    is_glyph_local : Proc(IDWriteFontFace5*, UInt16, Win32cr::Foundation::BOOL),
-    are_characters_local : Proc(IDWriteFontFace5*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    are_glyphs_local : Proc(IDWriteFontFace5*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_glyph_image_formats_1 : Proc(IDWriteFontFace5*, UInt16, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS*, Win32cr::Foundation::HRESULT),
-    get_glyph_image_formats_2 : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS),
-    get_glyph_image_data : Proc(IDWriteFontFace5*, UInt16, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    release_glyph_image_data : Proc(IDWriteFontFace5*, Void*, Void),
-    get_font_axis_value_count : Proc(IDWriteFontFace5*, UInt32),
-    get_font_axis_values : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT),
-    has_variations : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL),
-    get_font_resource : Proc(IDWriteFontFace5*, Void**, Win32cr::Foundation::HRESULT),
-    equals : Proc(IDWriteFontFace5*, Void*, Win32cr::Foundation::BOOL)
-
+  struct IDWriteFontFace5Vtable
+    getter query_interface : Proc(IDWriteFontFace5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFace5*, UInt32)
+    getter release : Proc(IDWriteFontFace5*, UInt32)
+    getter get_type : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE)
+    getter get_files : Proc(IDWriteFontFace5*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IDWriteFontFace5*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter is_symbol_font : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL)
+    getter get_metrics_1 : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter get_glyph_count : Proc(IDWriteFontFace5*, UInt16)
+    getter get_design_glyph_metrics : Proc(IDWriteFontFace5*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IDWriteFontFace5*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter try_get_font_table : Proc(IDWriteFontFace5*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter release_font_table : Proc(IDWriteFontFace5*, Void*, Void)
+    getter get_glyph_run_outline : Proc(IDWriteFontFace5*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_1 : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter get_caret_metrics : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFontFace5*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL)
+    getter get_design_glyph_advances : Proc(IDWriteFontFace5*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace5*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_kerning_pair_adjustments : Proc(IDWriteFontFace5*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter has_kerning_pairs : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_2 : Proc(IDWriteFontFace5*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_variants : Proc(IDWriteFontFace5*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter has_vertical_glyph_variants : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL)
+    getter is_color_font : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL)
+    getter get_color_palette_count : Proc(IDWriteFontFace5*, UInt32)
+    getter get_palette_entry_count : Proc(IDWriteFontFace5*, UInt32)
+    getter get_palette_entries : Proc(IDWriteFontFace5*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_3 : Proc(IDWriteFontFace5*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference : Proc(IDWriteFontFace5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_panose : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void)
+    getter get_weight : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_stretch : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_style : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_family_names : Proc(IDWriteFontFace5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_face_names : Proc(IDWriteFontFace5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_informational_strings : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter has_character : Proc(IDWriteFontFace5*, UInt32, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_4 : Proc(IDWriteFontFace5*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter is_character_local : Proc(IDWriteFontFace5*, UInt32, Win32cr::Foundation::BOOL)
+    getter is_glyph_local : Proc(IDWriteFontFace5*, UInt16, Win32cr::Foundation::BOOL)
+    getter are_characters_local : Proc(IDWriteFontFace5*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter are_glyphs_local : Proc(IDWriteFontFace5*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_image_formats_1 : Proc(IDWriteFontFace5*, UInt16, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_image_formats_2 : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS)
+    getter get_glyph_image_data : Proc(IDWriteFontFace5*, UInt16, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_glyph_image_data : Proc(IDWriteFontFace5*, Void*, Void)
+    getter get_font_axis_value_count : Proc(IDWriteFontFace5*, UInt32)
+    getter get_font_axis_values : Proc(IDWriteFontFace5*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter has_variations : Proc(IDWriteFontFace5*, Win32cr::Foundation::BOOL)
+    getter get_font_resource : Proc(IDWriteFontFace5*, Void**, Win32cr::Foundation::HRESULT)
+    getter equals : Proc(IDWriteFontFace5*, Void*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_files, @get_index, @get_simulations, @is_symbol_font, @get_metrics_1, @get_glyph_count, @get_design_glyph_metrics, @get_glyph_indices, @try_get_font_table, @release_font_table, @get_glyph_run_outline, @get_recommended_rendering_mode_1, @get_gdi_compatible_metrics_1, @get_gdi_compatible_glyph_metrics, @get_metrics_2, @get_gdi_compatible_metrics_2, @get_caret_metrics, @get_unicode_ranges, @is_monospaced_font, @get_design_glyph_advances, @get_gdi_compatible_glyph_advances, @get_kerning_pair_adjustments, @has_kerning_pairs, @get_recommended_rendering_mode_2, @get_vertical_glyph_variants, @has_vertical_glyph_variants, @is_color_font, @get_color_palette_count, @get_palette_entry_count, @get_palette_entries, @get_recommended_rendering_mode_3, @get_font_face_reference, @get_panose, @get_weight, @get_stretch, @get_style, @get_family_names, @get_face_names, @get_informational_strings, @has_character, @get_recommended_rendering_mode_4, @is_character_local, @is_glyph_local, @are_characters_local, @are_glyphs_local, @get_glyph_image_formats_1, @get_glyph_image_formats_2, @get_glyph_image_data, @release_glyph_image_data, @get_font_axis_value_count, @get_font_axis_values, @has_variations, @get_font_resource, @equals)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFace5, lpVtbl : IDWriteFontFace5Vtable* do
+  struct IDWriteFontFace5
     GUID = LibC::GUID.new(0x98eff3a5_u32, 0xb667_u16, 0x479a_u16, StaticArray[0xb1_u8, 0x45_u8, 0xe2_u8, 0xfa_u8, 0x5b_u8, 0x9f_u8, 0xdc_u8, 0x29_u8])
+    getter lpVtbl : IDWriteFontFace5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFace5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7897,28 +8193,32 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontResourceVtable,
-    query_interface : Proc(IDWriteFontResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontResource*, UInt32),
-    release : Proc(IDWriteFontResource*, UInt32),
-    get_font_file : Proc(IDWriteFontResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_face_index : Proc(IDWriteFontResource*, UInt32),
-    get_font_axis_count : Proc(IDWriteFontResource*, UInt32),
-    get_default_font_axis_values : Proc(IDWriteFontResource*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_axis_ranges : Proc(IDWriteFontResource*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_axis_attributes : Proc(IDWriteFontResource*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_ATTRIBUTES),
-    get_axis_names : Proc(IDWriteFontResource*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_axis_value_name_count : Proc(IDWriteFontResource*, UInt32, UInt32),
-    get_axis_value_names : Proc(IDWriteFontResource*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, Void**, Win32cr::Foundation::HRESULT),
-    has_variations : Proc(IDWriteFontResource*, Win32cr::Foundation::BOOL),
-    create_font_face : Proc(IDWriteFontResource*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference : Proc(IDWriteFontResource*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontResourceVtable
+    getter query_interface : Proc(IDWriteFontResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontResource*, UInt32)
+    getter release : Proc(IDWriteFontResource*, UInt32)
+    getter get_font_file : Proc(IDWriteFontResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_face_index : Proc(IDWriteFontResource*, UInt32)
+    getter get_font_axis_count : Proc(IDWriteFontResource*, UInt32)
+    getter get_default_font_axis_values : Proc(IDWriteFontResource*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_ranges : Proc(IDWriteFontResource*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_attributes : Proc(IDWriteFontResource*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_ATTRIBUTES)
+    getter get_axis_names : Proc(IDWriteFontResource*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_axis_value_name_count : Proc(IDWriteFontResource*, UInt32, UInt32)
+    getter get_axis_value_names : Proc(IDWriteFontResource*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, Void**, Win32cr::Foundation::HRESULT)
+    getter has_variations : Proc(IDWriteFontResource*, Win32cr::Foundation::BOOL)
+    getter create_font_face : Proc(IDWriteFontResource*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference : Proc(IDWriteFontResource*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_file, @get_font_face_index, @get_font_axis_count, @get_default_font_axis_values, @get_font_axis_ranges, @get_font_axis_attributes, @get_axis_names, @get_axis_value_name_count, @get_axis_value_names, @has_variations, @create_font_face, @create_font_face_reference)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontResource, lpVtbl : IDWriteFontResourceVtable* do
+  struct IDWriteFontResource
     GUID = LibC::GUID.new(0x1f803a76_u32, 0x6871_u16, 0x48e8_u16, StaticArray[0x98_u8, 0x7f_u8, 0xb9_u8, 0x75_u8, 0x55_u8, 0x1c_u8, 0x50_u8, 0xf2_u8])
+    getter lpVtbl : IDWriteFontResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7968,33 +8268,37 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFaceReference1Vtable,
-    query_interface : Proc(IDWriteFontFaceReference1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFaceReference1*, UInt32),
-    release : Proc(IDWriteFontFaceReference1*, UInt32),
-    create_font_face_1 : Proc(IDWriteFontFaceReference1*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_with_simulations : Proc(IDWriteFontFaceReference1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    equals : Proc(IDWriteFontFaceReference1*, Void*, Win32cr::Foundation::BOOL),
-    get_font_face_index : Proc(IDWriteFontFaceReference1*, UInt32),
-    get_simulations : Proc(IDWriteFontFaceReference1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    get_font_file : Proc(IDWriteFontFaceReference1*, Void**, Win32cr::Foundation::HRESULT),
-    get_local_file_size : Proc(IDWriteFontFaceReference1*, UInt64),
-    get_file_size : Proc(IDWriteFontFaceReference1*, UInt64),
-    get_file_time : Proc(IDWriteFontFaceReference1*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_locality : Proc(IDWriteFontFaceReference1*, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    enqueue_font_download_request : Proc(IDWriteFontFaceReference1*, Win32cr::Foundation::HRESULT),
-    enqueue_character_download_request : Proc(IDWriteFontFaceReference1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    enqueue_glyph_download_request : Proc(IDWriteFontFaceReference1*, UInt16*, UInt32, Win32cr::Foundation::HRESULT),
-    enqueue_file_fragment_download_request : Proc(IDWriteFontFaceReference1*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    create_font_face_2 : Proc(IDWriteFontFaceReference1*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_axis_value_count : Proc(IDWriteFontFaceReference1*, UInt32),
-    get_font_axis_values : Proc(IDWriteFontFaceReference1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFaceReference1Vtable
+    getter query_interface : Proc(IDWriteFontFaceReference1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFaceReference1*, UInt32)
+    getter release : Proc(IDWriteFontFaceReference1*, UInt32)
+    getter create_font_face_1 : Proc(IDWriteFontFaceReference1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_with_simulations : Proc(IDWriteFontFaceReference1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter equals : Proc(IDWriteFontFaceReference1*, Void*, Win32cr::Foundation::BOOL)
+    getter get_font_face_index : Proc(IDWriteFontFaceReference1*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFaceReference1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter get_font_file : Proc(IDWriteFontFaceReference1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_local_file_size : Proc(IDWriteFontFaceReference1*, UInt64)
+    getter get_file_size : Proc(IDWriteFontFaceReference1*, UInt64)
+    getter get_file_time : Proc(IDWriteFontFaceReference1*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_locality : Proc(IDWriteFontFaceReference1*, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter enqueue_font_download_request : Proc(IDWriteFontFaceReference1*, Win32cr::Foundation::HRESULT)
+    getter enqueue_character_download_request : Proc(IDWriteFontFaceReference1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter enqueue_glyph_download_request : Proc(IDWriteFontFaceReference1*, UInt16*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enqueue_file_fragment_download_request : Proc(IDWriteFontFaceReference1*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter create_font_face_2 : Proc(IDWriteFontFaceReference1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_value_count : Proc(IDWriteFontFaceReference1*, UInt32)
+    getter get_font_axis_values : Proc(IDWriteFontFaceReference1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_font_face_1, @create_font_face_with_simulations, @equals, @get_font_face_index, @get_simulations, @get_font_file, @get_local_file_size, @get_file_size, @get_file_time, @get_locality, @enqueue_font_download_request, @enqueue_character_download_request, @enqueue_glyph_download_request, @enqueue_file_fragment_download_request, @create_font_face_2, @get_font_axis_value_count, @get_font_axis_values)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFaceReference1, lpVtbl : IDWriteFontFaceReference1Vtable* do
+  struct IDWriteFontFaceReference1
     GUID = LibC::GUID.new(0xc081fe77_u32, 0x2fd1_u16, 0x41ac_u16, StaticArray[0xa5_u8, 0xa3_u8, 0x34_u8, 0x98_u8, 0x3c_u8, 0x4b_u8, 0xa6_u8, 0x1a_u8])
+    getter lpVtbl : IDWriteFontFaceReference1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFaceReference1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8059,23 +8363,27 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontSetBuilder2Vtable,
-    query_interface : Proc(IDWriteFontSetBuilder2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontSetBuilder2*, UInt32),
-    release : Proc(IDWriteFontSetBuilder2*, UInt32),
-    add_font_face_reference_1 : Proc(IDWriteFontSetBuilder2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::HRESULT),
-    add_font_face_reference_2 : Proc(IDWriteFontSetBuilder2*, Void*, Win32cr::Foundation::HRESULT),
-    add_font_set : Proc(IDWriteFontSetBuilder2*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_set : Proc(IDWriteFontSetBuilder2*, Void**, Win32cr::Foundation::HRESULT),
-    add_font_file_1 : Proc(IDWriteFontSetBuilder2*, Void*, Win32cr::Foundation::HRESULT),
-    add_font : Proc(IDWriteFontSetBuilder2*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::HRESULT),
-    add_font_file_2 : Proc(IDWriteFontSetBuilder2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontSetBuilder2Vtable
+    getter query_interface : Proc(IDWriteFontSetBuilder2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontSetBuilder2*, UInt32)
+    getter release : Proc(IDWriteFontSetBuilder2*, UInt32)
+    getter add_font_face_reference_1 : Proc(IDWriteFontSetBuilder2*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_font_face_reference_2 : Proc(IDWriteFontSetBuilder2*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_font_set : Proc(IDWriteFontSetBuilder2*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_set : Proc(IDWriteFontSetBuilder2*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_font_file_1 : Proc(IDWriteFontSetBuilder2*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_font : Proc(IDWriteFontSetBuilder2*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_font_file_2 : Proc(IDWriteFontSetBuilder2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_font_face_reference_1, @add_font_face_reference_2, @add_font_set, @create_font_set, @add_font_file_1, @add_font, @add_font_file_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontSetBuilder2, lpVtbl : IDWriteFontSetBuilder2Vtable* do
+  struct IDWriteFontSetBuilder2
     GUID = LibC::GUID.new(0xee5ba612_u32, 0xb131_u16, 0x463c_u16, StaticArray[0x8f_u8, 0x4f_u8, 0x31_u8, 0x89_u8, 0xb9_u8, 0x40_u8, 0x1e_u8, 0x45_u8])
+    getter lpVtbl : IDWriteFontSetBuilder2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontSetBuilder2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8110,39 +8418,43 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontSet1Vtable,
-    query_interface : Proc(IDWriteFontSet1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontSet1*, UInt32),
-    release : Proc(IDWriteFontSet1*, UInt32),
-    get_font_count : Proc(IDWriteFontSet1*, UInt32),
-    get_font_face_reference_1 : Proc(IDWriteFontSet1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_font_face_reference : Proc(IDWriteFontSet1*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    find_font_face : Proc(IDWriteFontSet1*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property_values_1 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_3 : Proc(IDWriteFontSet1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_occurrence_count : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_1 : Proc(IDWriteFontSet1*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_3 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_first_font_resources : Proc(IDWriteFontSet1*, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_1 : Proc(IDWriteFontSet1*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_3 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_font_indices_1 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_filtered_font_indices_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_axis_ranges_1 : Proc(IDWriteFontSet1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_axis_ranges_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_face_reference_2 : Proc(IDWriteFontSet1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_resource : Proc(IDWriteFontSet1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFontSet1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_locality : Proc(IDWriteFontSet1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
-
+  struct IDWriteFontSet1Vtable
+    getter query_interface : Proc(IDWriteFontSet1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontSet1*, UInt32)
+    getter release : Proc(IDWriteFontSet1*, UInt32)
+    getter get_font_count : Proc(IDWriteFontSet1*, UInt32)
+    getter get_font_face_reference_1 : Proc(IDWriteFontSet1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_font_face_reference : Proc(IDWriteFontSet1*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter find_font_face : Proc(IDWriteFontSet1*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property_values_1 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_3 : Proc(IDWriteFontSet1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_occurrence_count : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_1 : Proc(IDWriteFontSet1*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_3 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_font_resources : Proc(IDWriteFontSet1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_1 : Proc(IDWriteFontSet1*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_3 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_font_indices_1 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_filtered_font_indices_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_ranges_1 : Proc(IDWriteFontSet1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_ranges_2 : Proc(IDWriteFontSet1*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference_2 : Proc(IDWriteFontSet1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_resource : Proc(IDWriteFontSet1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFontSet1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_locality : Proc(IDWriteFontSet1*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    def initialize(@query_interface, @add_ref, @release, @get_font_count, @get_font_face_reference_1, @find_font_face_reference, @find_font_face, @get_property_values_1, @get_property_values_2, @get_property_values_3, @get_property_occurrence_count, @get_matching_fonts_1, @get_matching_fonts_2, @get_matching_fonts_3, @get_first_font_resources, @get_filtered_fonts_1, @get_filtered_fonts_2, @get_filtered_fonts_3, @get_filtered_font_indices_1, @get_filtered_font_indices_2, @get_font_axis_ranges_1, @get_font_axis_ranges_2, @get_font_face_reference_2, @create_font_resource, @create_font_face, @get_font_locality)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontSet1, lpVtbl : IDWriteFontSet1Vtable* do
+  struct IDWriteFontSet1
     GUID = LibC::GUID.new(0x7e9fda85_u32, 0x6c92_u16, 0x4053_u16, StaticArray[0xbc_u8, 0x47_u8, 0x7a_u8, 0xe3_u8, 0x53_u8, 0xd_u8, 0xb4_u8, 0xd3_u8])
+    getter lpVtbl : IDWriteFontSet1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontSet1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8225,23 +8537,27 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontList2Vtable,
-    query_interface : Proc(IDWriteFontList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontList2*, UInt32),
-    release : Proc(IDWriteFontList2*, UInt32),
-    get_font_collection : Proc(IDWriteFontList2*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_count : Proc(IDWriteFontList2*, UInt32),
-    get_font_1 : Proc(IDWriteFontList2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_locality : Proc(IDWriteFontList2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    get_font_2 : Proc(IDWriteFontList2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_face_reference : Proc(IDWriteFontList2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_set : Proc(IDWriteFontList2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontList2Vtable
+    getter query_interface : Proc(IDWriteFontList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontList2*, UInt32)
+    getter release : Proc(IDWriteFontList2*, UInt32)
+    getter get_font_collection : Proc(IDWriteFontList2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_count : Proc(IDWriteFontList2*, UInt32)
+    getter get_font_1 : Proc(IDWriteFontList2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_locality : Proc(IDWriteFontList2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter get_font_2 : Proc(IDWriteFontList2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference : Proc(IDWriteFontList2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_set : Proc(IDWriteFontList2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_collection, @get_font_count, @get_font_1, @get_font_locality, @get_font_2, @get_font_face_reference, @get_font_set)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontList2, lpVtbl : IDWriteFontList2Vtable* do
+  struct IDWriteFontList2
     GUID = LibC::GUID.new(0xc0763a34_u32, 0x77af_u16, 0x445a_u16, StaticArray[0xb7_u8, 0x35_u8, 0x8_u8, 0xc3_u8, 0x7b_u8, 0xa_u8, 0x5b_u8, 0xf5_u8])
+    getter lpVtbl : IDWriteFontList2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontList2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8276,27 +8592,31 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFamily2Vtable,
-    query_interface : Proc(IDWriteFontFamily2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFamily2*, UInt32),
-    release : Proc(IDWriteFontFamily2*, UInt32),
-    get_font_collection : Proc(IDWriteFontFamily2*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_count : Proc(IDWriteFontFamily2*, UInt32),
-    get_font_1 : Proc(IDWriteFontFamily2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_family_names : Proc(IDWriteFontFamily2*, Void**, Win32cr::Foundation::HRESULT),
-    get_first_matching_font : Proc(IDWriteFontFamily2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_1 : Proc(IDWriteFontFamily2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_font_locality : Proc(IDWriteFontFamily2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    get_font_2 : Proc(IDWriteFontFamily2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_face_reference : Proc(IDWriteFontFamily2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_2 : Proc(IDWriteFontFamily2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_set : Proc(IDWriteFontFamily2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFamily2Vtable
+    getter query_interface : Proc(IDWriteFontFamily2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFamily2*, UInt32)
+    getter release : Proc(IDWriteFontFamily2*, UInt32)
+    getter get_font_collection : Proc(IDWriteFontFamily2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_count : Proc(IDWriteFontFamily2*, UInt32)
+    getter get_font_1 : Proc(IDWriteFontFamily2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_family_names : Proc(IDWriteFontFamily2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_matching_font : Proc(IDWriteFontFamily2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_1 : Proc(IDWriteFontFamily2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_locality : Proc(IDWriteFontFamily2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter get_font_2 : Proc(IDWriteFontFamily2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference : Proc(IDWriteFontFamily2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_2 : Proc(IDWriteFontFamily2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_set : Proc(IDWriteFontFamily2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_collection, @get_font_count, @get_font_1, @get_family_names, @get_first_matching_font, @get_matching_fonts_1, @get_font_locality, @get_font_2, @get_font_face_reference, @get_matching_fonts_2, @get_font_set)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFamily2, lpVtbl : IDWriteFontFamily2Vtable* do
+  struct IDWriteFontFamily2
     GUID = LibC::GUID.new(0x3ed49e77_u32, 0xa398_u16, 0x4261_u16, StaticArray[0xb9_u8, 0xcf_u8, 0xc1_u8, 0x26_u8, 0xc2_u8, 0x13_u8, 0x1e_u8, 0xf3_u8])
+    getter lpVtbl : IDWriteFontFamily2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFamily2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8343,26 +8663,30 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontCollection2Vtable,
-    query_interface : Proc(IDWriteFontCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontCollection2*, UInt32),
-    release : Proc(IDWriteFontCollection2*, UInt32),
-    get_font_family_count : Proc(IDWriteFontCollection2*, UInt32),
-    get_font_family_1 : Proc(IDWriteFontCollection2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_family_name : Proc(IDWriteFontCollection2*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_font_from_font_face : Proc(IDWriteFontCollection2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_set_1 : Proc(IDWriteFontCollection2*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_2 : Proc(IDWriteFontCollection2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_3 : Proc(IDWriteFontCollection2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts : Proc(IDWriteFontCollection2*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_model : Proc(IDWriteFontCollection2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL),
-    get_font_set_2 : Proc(IDWriteFontCollection2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontCollection2Vtable
+    getter query_interface : Proc(IDWriteFontCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontCollection2*, UInt32)
+    getter release : Proc(IDWriteFontCollection2*, UInt32)
+    getter get_font_family_count : Proc(IDWriteFontCollection2*, UInt32)
+    getter get_font_family_1 : Proc(IDWriteFontCollection2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_family_name : Proc(IDWriteFontCollection2*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_font_from_font_face : Proc(IDWriteFontCollection2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_set_1 : Proc(IDWriteFontCollection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_2 : Proc(IDWriteFontCollection2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_3 : Proc(IDWriteFontCollection2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts : Proc(IDWriteFontCollection2*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_model : Proc(IDWriteFontCollection2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL)
+    getter get_font_set_2 : Proc(IDWriteFontCollection2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_family_count, @get_font_family_1, @find_family_name, @get_font_from_font_face, @get_font_set_1, @get_font_family_2, @get_font_family_3, @get_matching_fonts, @get_font_family_model, @get_font_set_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontCollection2, lpVtbl : IDWriteFontCollection2Vtable* do
+  struct IDWriteFontCollection2
     GUID = LibC::GUID.new(0x514039c6_u32, 0x4617_u16, 0x4064_u16, StaticArray[0xbf_u8, 0x8b_u8, 0x92_u8, 0xea_u8, 0x83_u8, 0xe5_u8, 0x6_u8, 0xe0_u8])
+    getter lpVtbl : IDWriteFontCollection2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontCollection2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8406,102 +8730,106 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextLayout4Vtable,
-    query_interface : Proc(IDWriteTextLayout4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextLayout4*, UInt32),
-    release : Proc(IDWriteTextLayout4*, UInt32),
-    set_text_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_paragraph_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_word_wrapping : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT),
-    set_reading_direction : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_flow_direction : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_incremental_tab_stop : Proc(IDWriteTextLayout4*, Float32, Win32cr::Foundation::HRESULT),
-    set_trimming : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT),
-    set_line_spacing_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_text_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT),
-    get_paragraph_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT),
-    get_word_wrapping : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING),
-    get_reading_direction : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_flow_direction : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION),
-    get_incremental_tab_stop : Proc(IDWriteTextLayout4*, Float32),
-    get_trimming : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_spacing_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_font_collection_1 : Proc(IDWriteTextLayout4*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_1 : Proc(IDWriteTextLayout4*, UInt32),
-    get_font_family_name_1 : Proc(IDWriteTextLayout4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_weight_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_font_style_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_font_stretch_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_font_size_1 : Proc(IDWriteTextLayout4*, Float32),
-    get_locale_name_length_1 : Proc(IDWriteTextLayout4*, UInt32),
-    get_locale_name_1 : Proc(IDWriteTextLayout4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_max_width : Proc(IDWriteTextLayout4*, Float32, Win32cr::Foundation::HRESULT),
-    set_max_height : Proc(IDWriteTextLayout4*, Float32, Win32cr::Foundation::HRESULT),
-    set_font_collection : Proc(IDWriteTextLayout4*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_family_name : Proc(IDWriteTextLayout4*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_weight : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_style : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_stretch : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_font_size : Proc(IDWriteTextLayout4*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_underline : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_strikethrough : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_drawing_effect : Proc(IDWriteTextLayout4*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_inline_object : Proc(IDWriteTextLayout4*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_typography : Proc(IDWriteTextLayout4*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    set_locale_name : Proc(IDWriteTextLayout4*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_max_width : Proc(IDWriteTextLayout4*, Float32),
-    get_max_height : Proc(IDWriteTextLayout4*, Float32),
-    get_font_collection_2 : Proc(IDWriteTextLayout4*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length_2 : Proc(IDWriteTextLayout4*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_family_name_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_weight_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_style_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_stretch_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_font_size_2 : Proc(IDWriteTextLayout4*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_underline : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_strikethrough : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_drawing_effect : Proc(IDWriteTextLayout4*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_inline_object : Proc(IDWriteTextLayout4*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_typography : Proc(IDWriteTextLayout4*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_length_2 : Proc(IDWriteTextLayout4*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_locale_name_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IDWriteTextLayout4*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_line_metrics_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_metrics_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_overhang_metrics : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT),
-    get_cluster_metrics : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    determine_min_width : Proc(IDWriteTextLayout4*, Float32*, Win32cr::Foundation::HRESULT),
-    hit_test_point : Proc(IDWriteTextLayout4*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_position : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT),
-    hit_test_text_range : Proc(IDWriteTextLayout4*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_pair_kerning : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_pair_kerning : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    set_character_spacing : Proc(IDWriteTextLayout4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_character_spacing : Proc(IDWriteTextLayout4*, UInt32, Float32*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS1*, Win32cr::Foundation::HRESULT),
-    set_vertical_glyph_orientation : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_orientation : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION),
-    set_last_line_wrapping : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_last_line_wrapping : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL),
-    set_optical_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    get_optical_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT),
-    set_font_fallback : Proc(IDWriteTextLayout4*, Void*, Win32cr::Foundation::HRESULT),
-    get_font_fallback : Proc(IDWriteTextLayout4*, Void**, Win32cr::Foundation::HRESULT),
-    invalidate_layout : Proc(IDWriteTextLayout4*, Win32cr::Foundation::HRESULT),
-    set_line_spacing_2 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT),
-    get_line_spacing_2 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT),
-    get_line_metrics_2 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS1*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_font_axis_values : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT),
-    get_font_axis_value_count : Proc(IDWriteTextLayout4*, UInt32, UInt32),
-    get_font_axis_values : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT),
-    get_automatic_font_axes : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_AUTOMATIC_FONT_AXES),
-    set_automatic_font_axes : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_AUTOMATIC_FONT_AXES, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextLayout4Vtable
+    getter query_interface : Proc(IDWriteTextLayout4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextLayout4*, UInt32)
+    getter release : Proc(IDWriteTextLayout4*, UInt32)
+    getter set_text_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_paragraph_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_word_wrapping : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT)
+    getter set_reading_direction : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_flow_direction : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_incremental_tab_stop : Proc(IDWriteTextLayout4*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_trimming : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_text_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT)
+    getter get_paragraph_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT)
+    getter get_word_wrapping : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING)
+    getter get_reading_direction : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_flow_direction : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION)
+    getter get_incremental_tab_stop : Proc(IDWriteTextLayout4*, Float32)
+    getter get_trimming : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_font_collection_1 : Proc(IDWriteTextLayout4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_1 : Proc(IDWriteTextLayout4*, UInt32)
+    getter get_font_family_name_1 : Proc(IDWriteTextLayout4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_font_style_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_font_stretch_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_font_size_1 : Proc(IDWriteTextLayout4*, Float32)
+    getter get_locale_name_length_1 : Proc(IDWriteTextLayout4*, UInt32)
+    getter get_locale_name_1 : Proc(IDWriteTextLayout4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_max_width : Proc(IDWriteTextLayout4*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_max_height : Proc(IDWriteTextLayout4*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_font_collection : Proc(IDWriteTextLayout4*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_family_name : Proc(IDWriteTextLayout4*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_weight : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_style : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_stretch : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_font_size : Proc(IDWriteTextLayout4*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_underline : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_strikethrough : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_drawing_effect : Proc(IDWriteTextLayout4*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_inline_object : Proc(IDWriteTextLayout4*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_typography : Proc(IDWriteTextLayout4*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter set_locale_name : Proc(IDWriteTextLayout4*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_max_width : Proc(IDWriteTextLayout4*, Float32)
+    getter get_max_height : Proc(IDWriteTextLayout4*, Float32)
+    getter get_font_collection_2 : Proc(IDWriteTextLayout4*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length_2 : Proc(IDWriteTextLayout4*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_weight_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_style_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_stretch_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_font_size_2 : Proc(IDWriteTextLayout4*, UInt32, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_underline : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_strikethrough : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_drawing_effect : Proc(IDWriteTextLayout4*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_inline_object : Proc(IDWriteTextLayout4*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_typography : Proc(IDWriteTextLayout4*, UInt32, Void**, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_length_2 : Proc(IDWriteTextLayout4*, UInt32, UInt32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_locale_name_2 : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IDWriteTextLayout4*, Void*, Void*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_line_metrics_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_metrics_1 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_overhang_metrics : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_OVERHANG_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_cluster_metrics : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_CLUSTER_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter determine_min_width : Proc(IDWriteTextLayout4*, Float32*, Win32cr::Foundation::HRESULT)
+    getter hit_test_point : Proc(IDWriteTextLayout4*, Float32, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_position : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::BOOL, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, Win32cr::Foundation::HRESULT)
+    getter hit_test_text_range : Proc(IDWriteTextLayout4*, UInt32, UInt32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_pair_kerning : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_pair_kerning : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter set_character_spacing : Proc(IDWriteTextLayout4*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_character_spacing : Proc(IDWriteTextLayout4*, UInt32, Float32*, Float32*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter set_vertical_glyph_orientation : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_orientation : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION)
+    getter set_last_line_wrapping : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_last_line_wrapping : Proc(IDWriteTextLayout4*, Win32cr::Foundation::BOOL)
+    getter set_optical_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter get_optical_alignment : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT)
+    getter set_font_fallback : Proc(IDWriteTextLayout4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_font_fallback : Proc(IDWriteTextLayout4*, Void**, Win32cr::Foundation::HRESULT)
+    getter invalidate_layout : Proc(IDWriteTextLayout4*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing_2 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_2 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT)
+    getter get_line_metrics_2 : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_METRICS1*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_font_axis_values : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_value_count : Proc(IDWriteTextLayout4*, UInt32, UInt32)
+    getter get_font_axis_values : Proc(IDWriteTextLayout4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_automatic_font_axes : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_AUTOMATIC_FONT_AXES)
+    getter set_automatic_font_axes : Proc(IDWriteTextLayout4*, Win32cr::Graphics::DirectWrite::DWRITE_AUTOMATIC_FONT_AXES, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_text_alignment, @set_paragraph_alignment, @set_word_wrapping, @set_reading_direction, @set_flow_direction, @set_incremental_tab_stop, @set_trimming, @set_line_spacing_1, @get_text_alignment, @get_paragraph_alignment, @get_word_wrapping, @get_reading_direction, @get_flow_direction, @get_incremental_tab_stop, @get_trimming, @get_line_spacing_1, @get_font_collection_1, @get_font_family_name_length_1, @get_font_family_name_1, @get_font_weight_1, @get_font_style_1, @get_font_stretch_1, @get_font_size_1, @get_locale_name_length_1, @get_locale_name_1, @set_max_width, @set_max_height, @set_font_collection, @set_font_family_name, @set_font_weight, @set_font_style, @set_font_stretch, @set_font_size, @set_underline, @set_strikethrough, @set_drawing_effect, @set_inline_object, @set_typography, @set_locale_name, @get_max_width, @get_max_height, @get_font_collection_2, @get_font_family_name_length_2, @get_font_family_name_2, @get_font_weight_2, @get_font_style_2, @get_font_stretch_2, @get_font_size_2, @get_underline, @get_strikethrough, @get_drawing_effect, @get_inline_object, @get_typography, @get_locale_name_length_2, @get_locale_name_2, @draw, @get_line_metrics_1, @get_metrics_1, @get_overhang_metrics, @get_cluster_metrics, @determine_min_width, @hit_test_point, @hit_test_text_position, @hit_test_text_range, @set_pair_kerning, @get_pair_kerning, @set_character_spacing, @get_character_spacing, @get_metrics_2, @set_vertical_glyph_orientation, @get_vertical_glyph_orientation, @set_last_line_wrapping, @get_last_line_wrapping, @set_optical_alignment, @get_optical_alignment, @set_font_fallback, @get_font_fallback, @invalidate_layout, @set_line_spacing_2, @get_line_spacing_2, @get_line_metrics_2, @set_font_axis_values, @get_font_axis_value_count, @get_font_axis_values, @get_automatic_font_axes, @set_automatic_font_axes)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextLayout4, lpVtbl : IDWriteTextLayout4Vtable* do
+  struct IDWriteTextLayout4
     GUID = LibC::GUID.new(0x5a9bf42_u32, 0x223f_u16, 0x4441_u16, StaticArray[0xb5_u8, 0xfb_u8, 0x82_u8, 0x63_u8, 0x68_u8, 0x5f_u8, 0x55_u8, 0xe9_u8])
+    getter lpVtbl : IDWriteTextLayout4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextLayout4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8773,56 +9101,60 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteTextFormat3Vtable,
-    query_interface : Proc(IDWriteTextFormat3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteTextFormat3*, UInt32),
-    release : Proc(IDWriteTextFormat3*, UInt32),
-    set_text_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_paragraph_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    set_word_wrapping : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT),
-    set_reading_direction : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_flow_direction : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT),
-    set_incremental_tab_stop : Proc(IDWriteTextFormat3*, Float32, Win32cr::Foundation::HRESULT),
-    set_trimming : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT),
-    set_line_spacing_1 : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_text_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT),
-    get_paragraph_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT),
-    get_word_wrapping : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING),
-    get_reading_direction : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION),
-    get_flow_direction : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION),
-    get_incremental_tab_stop : Proc(IDWriteTextFormat3*, Float32),
-    get_trimming : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_spacing_1 : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_font_collection : Proc(IDWriteTextFormat3*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_name_length : Proc(IDWriteTextFormat3*, UInt32),
-    get_font_family_name : Proc(IDWriteTextFormat3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_weight : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_font_style : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_font_stretch : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_font_size : Proc(IDWriteTextFormat3*, Float32),
-    get_locale_name_length : Proc(IDWriteTextFormat3*, UInt32),
-    get_locale_name : Proc(IDWriteTextFormat3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_vertical_glyph_orientation : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_orientation : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION),
-    set_last_line_wrapping : Proc(IDWriteTextFormat3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_last_line_wrapping : Proc(IDWriteTextFormat3*, Win32cr::Foundation::BOOL),
-    set_optical_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT),
-    get_optical_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT),
-    set_font_fallback : Proc(IDWriteTextFormat3*, Void*, Win32cr::Foundation::HRESULT),
-    get_font_fallback : Proc(IDWriteTextFormat3*, Void**, Win32cr::Foundation::HRESULT),
-    set_line_spacing_2 : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT),
-    get_line_spacing_2 : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT),
-    set_font_axis_values : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT),
-    get_font_axis_value_count : Proc(IDWriteTextFormat3*, UInt32),
-    get_font_axis_values : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT),
-    get_automatic_font_axes : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_AUTOMATIC_FONT_AXES),
-    set_automatic_font_axes : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_AUTOMATIC_FONT_AXES, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteTextFormat3Vtable
+    getter query_interface : Proc(IDWriteTextFormat3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteTextFormat3*, UInt32)
+    getter release : Proc(IDWriteTextFormat3*, UInt32)
+    getter set_text_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_paragraph_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter set_word_wrapping : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING, Win32cr::Foundation::HRESULT)
+    getter set_reading_direction : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_flow_direction : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter set_incremental_tab_stop : Proc(IDWriteTextFormat3*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_trimming : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing_1 : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_text_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT)
+    getter get_paragraph_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_PARAGRAPH_ALIGNMENT)
+    getter get_word_wrapping : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_WORD_WRAPPING)
+    getter get_reading_direction : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_READING_DIRECTION)
+    getter get_flow_direction : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FLOW_DIRECTION)
+    getter get_incremental_tab_stop : Proc(IDWriteTextFormat3*, Float32)
+    getter get_trimming : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_TRIMMING*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_1 : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING_METHOD*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_font_collection : Proc(IDWriteTextFormat3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_name_length : Proc(IDWriteTextFormat3*, UInt32)
+    getter get_font_family_name : Proc(IDWriteTextFormat3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_weight : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_font_style : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_font_stretch : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_font_size : Proc(IDWriteTextFormat3*, Float32)
+    getter get_locale_name_length : Proc(IDWriteTextFormat3*, UInt32)
+    getter get_locale_name : Proc(IDWriteTextFormat3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_vertical_glyph_orientation : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_orientation : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_VERTICAL_GLYPH_ORIENTATION)
+    getter set_last_line_wrapping : Proc(IDWriteTextFormat3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_last_line_wrapping : Proc(IDWriteTextFormat3*, Win32cr::Foundation::BOOL)
+    getter set_optical_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT, Win32cr::Foundation::HRESULT)
+    getter get_optical_alignment : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_OPTICAL_ALIGNMENT)
+    getter set_font_fallback : Proc(IDWriteTextFormat3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_font_fallback : Proc(IDWriteTextFormat3*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing_2 : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_2 : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_LINE_SPACING*, Win32cr::Foundation::HRESULT)
+    getter set_font_axis_values : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_value_count : Proc(IDWriteTextFormat3*, UInt32)
+    getter get_font_axis_values : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_automatic_font_axes : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_AUTOMATIC_FONT_AXES)
+    getter set_automatic_font_axes : Proc(IDWriteTextFormat3*, Win32cr::Graphics::DirectWrite::DWRITE_AUTOMATIC_FONT_AXES, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_text_alignment, @set_paragraph_alignment, @set_word_wrapping, @set_reading_direction, @set_flow_direction, @set_incremental_tab_stop, @set_trimming, @set_line_spacing_1, @get_text_alignment, @get_paragraph_alignment, @get_word_wrapping, @get_reading_direction, @get_flow_direction, @get_incremental_tab_stop, @get_trimming, @get_line_spacing_1, @get_font_collection, @get_font_family_name_length, @get_font_family_name, @get_font_weight, @get_font_style, @get_font_stretch, @get_font_size, @get_locale_name_length, @get_locale_name, @set_vertical_glyph_orientation, @get_vertical_glyph_orientation, @set_last_line_wrapping, @get_last_line_wrapping, @set_optical_alignment, @get_optical_alignment, @set_font_fallback, @get_font_fallback, @set_line_spacing_2, @get_line_spacing_2, @set_font_axis_values, @get_font_axis_value_count, @get_font_axis_values, @get_automatic_font_axes, @set_automatic_font_axes)
+    end
+  end
 
   @[Extern]
-  record IDWriteTextFormat3, lpVtbl : IDWriteTextFormat3Vtable* do
+  struct IDWriteTextFormat3
     GUID = LibC::GUID.new(0x6d3b5641_u32, 0xe550_u16, 0x430d_u16, StaticArray[0xa8_u8, 0x5b_u8, 0xb7_u8, 0xbf_u8, 0x48_u8, 0xa9_u8, 0x34_u8, 0x27_u8])
+    getter lpVtbl : IDWriteTextFormat3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteTextFormat3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8956,18 +9288,22 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFallback1Vtable,
-    query_interface : Proc(IDWriteFontFallback1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFallback1*, UInt32),
-    release : Proc(IDWriteFontFallback1*, UInt32),
-    map_characters_1 : Proc(IDWriteFontFallback1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, UInt32*, Void**, Float32*, Win32cr::Foundation::HRESULT),
-    map_characters_2 : Proc(IDWriteFontFallback1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, UInt32*, Float32*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFallback1Vtable
+    getter query_interface : Proc(IDWriteFontFallback1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFallback1*, UInt32)
+    getter release : Proc(IDWriteFontFallback1*, UInt32)
+    getter map_characters_1 : Proc(IDWriteFontFallback1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, UInt32*, Void**, Float32*, Win32cr::Foundation::HRESULT)
+    getter map_characters_2 : Proc(IDWriteFontFallback1*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, UInt32*, Float32*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @map_characters_1, @map_characters_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFallback1, lpVtbl : IDWriteFontFallback1Vtable* do
+  struct IDWriteFontFallback1
     GUID = LibC::GUID.new(0x2397599d_u32, 0xdd0d_u16, 0x4681_u16, StaticArray[0xbd_u8, 0x6a_u8, 0xf4_u8, 0xf3_u8, 0x1e_u8, 0xaa_u8, 0xde_u8, 0x77_u8])
+    getter lpVtbl : IDWriteFontFallback1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFallback1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8987,40 +9323,44 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontSet2Vtable,
-    query_interface : Proc(IDWriteFontSet2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontSet2*, UInt32),
-    release : Proc(IDWriteFontSet2*, UInt32),
-    get_font_count : Proc(IDWriteFontSet2*, UInt32),
-    get_font_face_reference_1 : Proc(IDWriteFontSet2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_font_face_reference : Proc(IDWriteFontSet2*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    find_font_face : Proc(IDWriteFontSet2*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property_values_1 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_3 : Proc(IDWriteFontSet2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_occurrence_count : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_1 : Proc(IDWriteFontSet2*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_3 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_first_font_resources : Proc(IDWriteFontSet2*, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_1 : Proc(IDWriteFontSet2*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_3 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_font_indices_1 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_filtered_font_indices_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_axis_ranges_1 : Proc(IDWriteFontSet2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_axis_ranges_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_face_reference_2 : Proc(IDWriteFontSet2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_resource : Proc(IDWriteFontSet2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFontSet2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_locality : Proc(IDWriteFontSet2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    get_expiration_event : Proc(IDWriteFontSet2*, Win32cr::Foundation::HANDLE)
-
+  struct IDWriteFontSet2Vtable
+    getter query_interface : Proc(IDWriteFontSet2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontSet2*, UInt32)
+    getter release : Proc(IDWriteFontSet2*, UInt32)
+    getter get_font_count : Proc(IDWriteFontSet2*, UInt32)
+    getter get_font_face_reference_1 : Proc(IDWriteFontSet2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_font_face_reference : Proc(IDWriteFontSet2*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter find_font_face : Proc(IDWriteFontSet2*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property_values_1 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_3 : Proc(IDWriteFontSet2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_occurrence_count : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_1 : Proc(IDWriteFontSet2*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_3 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_font_resources : Proc(IDWriteFontSet2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_1 : Proc(IDWriteFontSet2*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_3 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_font_indices_1 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_filtered_font_indices_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_ranges_1 : Proc(IDWriteFontSet2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_ranges_2 : Proc(IDWriteFontSet2*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference_2 : Proc(IDWriteFontSet2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_resource : Proc(IDWriteFontSet2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFontSet2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_locality : Proc(IDWriteFontSet2*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter get_expiration_event : Proc(IDWriteFontSet2*, Win32cr::Foundation::HANDLE)
+    def initialize(@query_interface, @add_ref, @release, @get_font_count, @get_font_face_reference_1, @find_font_face_reference, @find_font_face, @get_property_values_1, @get_property_values_2, @get_property_values_3, @get_property_occurrence_count, @get_matching_fonts_1, @get_matching_fonts_2, @get_matching_fonts_3, @get_first_font_resources, @get_filtered_fonts_1, @get_filtered_fonts_2, @get_filtered_fonts_3, @get_filtered_font_indices_1, @get_filtered_font_indices_2, @get_font_axis_ranges_1, @get_font_axis_ranges_2, @get_font_face_reference_2, @create_font_resource, @create_font_face, @get_font_locality, @get_expiration_event)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontSet2, lpVtbl : IDWriteFontSet2Vtable* do
+  struct IDWriteFontSet2
     GUID = LibC::GUID.new(0xdc7ead19_u32, 0xe54c_u16, 0x43af_u16, StaticArray[0xb2_u8, 0xda_u8, 0x4e_u8, 0x2b_u8, 0x79_u8, 0xba_u8, 0x3f_u8, 0x7f_u8])
+    getter lpVtbl : IDWriteFontSet2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontSet2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9106,27 +9446,31 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontCollection3Vtable,
-    query_interface : Proc(IDWriteFontCollection3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontCollection3*, UInt32),
-    release : Proc(IDWriteFontCollection3*, UInt32),
-    get_font_family_count : Proc(IDWriteFontCollection3*, UInt32),
-    get_font_family_1 : Proc(IDWriteFontCollection3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_family_name : Proc(IDWriteFontCollection3*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_font_from_font_face : Proc(IDWriteFontCollection3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_set_1 : Proc(IDWriteFontCollection3*, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_2 : Proc(IDWriteFontCollection3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_3 : Proc(IDWriteFontCollection3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts : Proc(IDWriteFontCollection3*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_family_model : Proc(IDWriteFontCollection3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL),
-    get_font_set_2 : Proc(IDWriteFontCollection3*, Void**, Win32cr::Foundation::HRESULT),
-    get_expiration_event : Proc(IDWriteFontCollection3*, Win32cr::Foundation::HANDLE)
-
+  struct IDWriteFontCollection3Vtable
+    getter query_interface : Proc(IDWriteFontCollection3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontCollection3*, UInt32)
+    getter release : Proc(IDWriteFontCollection3*, UInt32)
+    getter get_font_family_count : Proc(IDWriteFontCollection3*, UInt32)
+    getter get_font_family_1 : Proc(IDWriteFontCollection3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_family_name : Proc(IDWriteFontCollection3*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_font_from_font_face : Proc(IDWriteFontCollection3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_set_1 : Proc(IDWriteFontCollection3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_2 : Proc(IDWriteFontCollection3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_3 : Proc(IDWriteFontCollection3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts : Proc(IDWriteFontCollection3*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_family_model : Proc(IDWriteFontCollection3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL)
+    getter get_font_set_2 : Proc(IDWriteFontCollection3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_expiration_event : Proc(IDWriteFontCollection3*, Win32cr::Foundation::HANDLE)
+    def initialize(@query_interface, @add_ref, @release, @get_font_family_count, @get_font_family_1, @find_family_name, @get_font_from_font_face, @get_font_set_1, @get_font_family_2, @get_font_family_3, @get_matching_fonts, @get_font_family_model, @get_font_set_2, @get_expiration_event)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontCollection3, lpVtbl : IDWriteFontCollection3Vtable* do
+  struct IDWriteFontCollection3
     GUID = LibC::GUID.new(0xa4d055a6_u32, 0xf9e3_u16, 0x4e25_u16, StaticArray[0x93_u8, 0xb7_u8, 0x9e_u8, 0x30_u8, 0x9f_u8, 0x3a_u8, 0xf8_u8, 0xe9_u8])
+    getter lpVtbl : IDWriteFontCollection3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontCollection3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9173,70 +9517,74 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFactory7Vtable,
-    query_interface : Proc(IDWriteFactory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFactory7*, UInt32),
-    release : Proc(IDWriteFactory7*, UInt32),
-    get_system_font_collection_1 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_font_collection : Proc(IDWriteFactory7*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    register_font_collection_loader : Proc(IDWriteFactory7*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_collection_loader : Proc(IDWriteFactory7*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_font_file_reference : Proc(IDWriteFactory7*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_rendering_params : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_monitor_rendering_params : Proc(IDWriteFactory7*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_1 : Proc(IDWriteFactory7*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    register_font_file_loader : Proc(IDWriteFactory7*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_file_loader : Proc(IDWriteFactory7*, Void*, Win32cr::Foundation::HRESULT),
-    create_text_format_1 : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_typography : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    get_gdi_interop : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_layout : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_compatible_text_layout : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipsis_trimming_sign : Proc(IDWriteFactory7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_analyzer : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_number_substitution : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_1 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    get_eudc_font_collection : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_2 : Proc(IDWriteFactory7*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_fallback : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_fallback_builder : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_1 : Proc(IDWriteFactory7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_3 : Proc(IDWriteFactory7*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_2 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_3 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_4 : Proc(IDWriteFactory7*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_1 : Proc(IDWriteFactory7*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_2 : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set_1 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_1 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_collection_from_font_set_1 : Proc(IDWriteFactory7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_2 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_font_download_queue : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_2 : Proc(IDWriteFactory7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_1 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_2 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_2 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_in_memory_font_file_loader : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_http_font_file_loader : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    analyze_container_type : Proc(IDWriteFactory7*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE),
-    unpack_font_file : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_3 : Proc(IDWriteFactory7*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_resource : Proc(IDWriteFactory7*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set_2 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_3 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    create_font_collection_from_font_set_2 : Proc(IDWriteFactory7*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_3 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_format_2 : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set_3 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_4 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFactory7Vtable
+    getter query_interface : Proc(IDWriteFactory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFactory7*, UInt32)
+    getter release : Proc(IDWriteFactory7*, UInt32)
+    getter get_system_font_collection_1 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_collection : Proc(IDWriteFactory7*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_collection_loader : Proc(IDWriteFactory7*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_collection_loader : Proc(IDWriteFactory7*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_file_reference : Proc(IDWriteFactory7*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rendering_params : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_monitor_rendering_params : Proc(IDWriteFactory7*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_1 : Proc(IDWriteFactory7*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_file_loader : Proc(IDWriteFactory7*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_file_loader : Proc(IDWriteFactory7*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_text_format_1 : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_typography : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gdi_interop : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_layout : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_compatible_text_layout : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipsis_trimming_sign : Proc(IDWriteFactory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_analyzer : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_number_substitution : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_1 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_eudc_font_collection : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_2 : Proc(IDWriteFactory7*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_fallback : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_fallback_builder : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_1 : Proc(IDWriteFactory7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_3 : Proc(IDWriteFactory7*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_2 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_3 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_4 : Proc(IDWriteFactory7*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_1 : Proc(IDWriteFactory7*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_2 : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set_1 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_1 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_collection_from_font_set_1 : Proc(IDWriteFactory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_2 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_font_download_queue : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_2 : Proc(IDWriteFactory7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_1 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_2 : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_2 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_in_memory_font_file_loader : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_http_font_file_loader : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter analyze_container_type : Proc(IDWriteFactory7*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE)
+    getter unpack_font_file : Proc(IDWriteFactory7*, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_3 : Proc(IDWriteFactory7*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_resource : Proc(IDWriteFactory7*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set_2 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_3 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_collection_from_font_set_2 : Proc(IDWriteFactory7*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_3 : Proc(IDWriteFactory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_format_2 : Proc(IDWriteFactory7*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set_3 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_4 : Proc(IDWriteFactory7*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_font_collection_1, @create_custom_font_collection, @register_font_collection_loader, @unregister_font_collection_loader, @create_font_file_reference, @create_custom_font_file_reference, @create_font_face, @create_rendering_params, @create_monitor_rendering_params, @create_custom_rendering_params_1, @register_font_file_loader, @unregister_font_file_loader, @create_text_format_1, @create_typography, @get_gdi_interop, @create_text_layout, @create_gdi_compatible_text_layout, @create_ellipsis_trimming_sign, @create_text_analyzer, @create_number_substitution, @create_glyph_run_analysis_1, @get_eudc_font_collection, @create_custom_rendering_params_2, @get_system_font_fallback, @create_font_fallback_builder, @translate_color_glyph_run_1, @create_custom_rendering_params_3, @create_glyph_run_analysis_2, @create_glyph_run_analysis_3, @create_custom_rendering_params_4, @create_font_face_reference_1, @create_font_face_reference_2, @get_system_font_set_1, @create_font_set_builder_1, @create_font_collection_from_font_set_1, @get_system_font_collection_2, @get_font_download_queue, @translate_color_glyph_run_2, @compute_glyph_origins_1, @compute_glyph_origins_2, @create_font_set_builder_2, @create_in_memory_font_file_loader, @create_http_font_file_loader, @analyze_container_type, @unpack_font_file, @create_font_face_reference_3, @create_font_resource, @get_system_font_set_2, @get_system_font_collection_3, @create_font_collection_from_font_set_2, @create_font_set_builder_3, @create_text_format_2, @get_system_font_set_3, @get_system_font_collection_4)
+    end
+  end
 
   @[Extern]
-  record IDWriteFactory7, lpVtbl : IDWriteFactory7Vtable* do
+  struct IDWriteFactory7
     GUID = LibC::GUID.new(0x35d0e0b3_u32, 0x9076_u16, 0x4d2e_u16, StaticArray[0xa0_u8, 0x16_u8, 0xa9_u8, 0x1b_u8, 0x56_u8, 0x8a_u8, 0x6_u8, 0xb4_u8])
+    getter lpVtbl : IDWriteFactory7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFactory7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9412,43 +9760,47 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontSet3Vtable,
-    query_interface : Proc(IDWriteFontSet3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontSet3*, UInt32),
-    release : Proc(IDWriteFontSet3*, UInt32),
-    get_font_count : Proc(IDWriteFontSet3*, UInt32),
-    get_font_face_reference_1 : Proc(IDWriteFontSet3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_font_face_reference : Proc(IDWriteFontSet3*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    find_font_face : Proc(IDWriteFontSet3*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property_values_1 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_3 : Proc(IDWriteFontSet3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_occurrence_count : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_1 : Proc(IDWriteFontSet3*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_3 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_first_font_resources : Proc(IDWriteFontSet3*, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_1 : Proc(IDWriteFontSet3*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_3 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_font_indices_1 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_filtered_font_indices_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_axis_ranges_1 : Proc(IDWriteFontSet3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_axis_ranges_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_face_reference_2 : Proc(IDWriteFontSet3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_resource : Proc(IDWriteFontSet3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFontSet3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_locality : Proc(IDWriteFontSet3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    get_expiration_event : Proc(IDWriteFontSet3*, Win32cr::Foundation::HANDLE),
-    get_font_source_type : Proc(IDWriteFontSet3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SOURCE_TYPE),
-    get_font_source_name_length : Proc(IDWriteFontSet3*, UInt32, UInt32),
-    get_font_source_name : Proc(IDWriteFontSet3*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontSet3Vtable
+    getter query_interface : Proc(IDWriteFontSet3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontSet3*, UInt32)
+    getter release : Proc(IDWriteFontSet3*, UInt32)
+    getter get_font_count : Proc(IDWriteFontSet3*, UInt32)
+    getter get_font_face_reference_1 : Proc(IDWriteFontSet3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_font_face_reference : Proc(IDWriteFontSet3*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter find_font_face : Proc(IDWriteFontSet3*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property_values_1 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_3 : Proc(IDWriteFontSet3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_occurrence_count : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_1 : Proc(IDWriteFontSet3*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_3 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_font_resources : Proc(IDWriteFontSet3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_1 : Proc(IDWriteFontSet3*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_3 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_font_indices_1 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_filtered_font_indices_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_ranges_1 : Proc(IDWriteFontSet3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_ranges_2 : Proc(IDWriteFontSet3*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference_2 : Proc(IDWriteFontSet3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_resource : Proc(IDWriteFontSet3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFontSet3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_locality : Proc(IDWriteFontSet3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter get_expiration_event : Proc(IDWriteFontSet3*, Win32cr::Foundation::HANDLE)
+    getter get_font_source_type : Proc(IDWriteFontSet3*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SOURCE_TYPE)
+    getter get_font_source_name_length : Proc(IDWriteFontSet3*, UInt32, UInt32)
+    getter get_font_source_name : Proc(IDWriteFontSet3*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_count, @get_font_face_reference_1, @find_font_face_reference, @find_font_face, @get_property_values_1, @get_property_values_2, @get_property_values_3, @get_property_occurrence_count, @get_matching_fonts_1, @get_matching_fonts_2, @get_matching_fonts_3, @get_first_font_resources, @get_filtered_fonts_1, @get_filtered_fonts_2, @get_filtered_fonts_3, @get_filtered_font_indices_1, @get_filtered_font_indices_2, @get_font_axis_ranges_1, @get_font_axis_ranges_2, @get_font_face_reference_2, @create_font_resource, @create_font_face, @get_font_locality, @get_expiration_event, @get_font_source_type, @get_font_source_name_length, @get_font_source_name)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontSet3, lpVtbl : IDWriteFontSet3Vtable* do
+  struct IDWriteFontSet3
     GUID = LibC::GUID.new(0x7c073ef2_u32, 0xa7f4_u16, 0x4045_u16, StaticArray[0x8c_u8, 0x32_u8, 0x8a_u8, 0xb8_u8, 0xae_u8, 0x64_u8, 0xf_u8, 0x90_u8])
+    getter lpVtbl : IDWriteFontSet3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontSet3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9543,73 +9895,77 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFace6Vtable,
-    query_interface : Proc(IDWriteFontFace6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFace6*, UInt32),
-    release : Proc(IDWriteFontFace6*, UInt32),
-    get_type : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE),
-    get_files : Proc(IDWriteFontFace6*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IDWriteFontFace6*, UInt32),
-    get_simulations : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    is_symbol_font : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL),
-    get_metrics_1 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    get_glyph_count : Proc(IDWriteFontFace6*, UInt16),
-    get_design_glyph_metrics : Proc(IDWriteFontFace6*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IDWriteFontFace6*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    try_get_font_table : Proc(IDWriteFontFace6*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    release_font_table : Proc(IDWriteFontFace6*, Void*, Void),
-    get_glyph_run_outline : Proc(IDWriteFontFace6*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_1 : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT),
-    get_caret_metrics : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void),
-    get_unicode_ranges : Proc(IDWriteFontFace6*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL),
-    get_design_glyph_advances : Proc(IDWriteFontFace6*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    get_kerning_pair_adjustments : Proc(IDWriteFontFace6*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    has_kerning_pairs : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_2 : Proc(IDWriteFontFace6*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_variants : Proc(IDWriteFontFace6*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    has_vertical_glyph_variants : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL),
-    is_color_font : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL),
-    get_color_palette_count : Proc(IDWriteFontFace6*, UInt32),
-    get_palette_entry_count : Proc(IDWriteFontFace6*, UInt32),
-    get_palette_entries : Proc(IDWriteFontFace6*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_3 : Proc(IDWriteFontFace6*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    get_font_face_reference : Proc(IDWriteFontFace6*, Void**, Win32cr::Foundation::HRESULT),
-    get_panose : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void),
-    get_weight : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_stretch : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_style : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_family_names_1 : Proc(IDWriteFontFace6*, Void**, Win32cr::Foundation::HRESULT),
-    get_face_names_1 : Proc(IDWriteFontFace6*, Void**, Win32cr::Foundation::HRESULT),
-    get_informational_strings : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    has_character : Proc(IDWriteFontFace6*, UInt32, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_4 : Proc(IDWriteFontFace6*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    is_character_local : Proc(IDWriteFontFace6*, UInt32, Win32cr::Foundation::BOOL),
-    is_glyph_local : Proc(IDWriteFontFace6*, UInt16, Win32cr::Foundation::BOOL),
-    are_characters_local : Proc(IDWriteFontFace6*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    are_glyphs_local : Proc(IDWriteFontFace6*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_glyph_image_formats_1 : Proc(IDWriteFontFace6*, UInt16, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS*, Win32cr::Foundation::HRESULT),
-    get_glyph_image_formats_2 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS),
-    get_glyph_image_data : Proc(IDWriteFontFace6*, UInt16, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    release_glyph_image_data : Proc(IDWriteFontFace6*, Void*, Void),
-    get_font_axis_value_count : Proc(IDWriteFontFace6*, UInt32),
-    get_font_axis_values : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT),
-    has_variations : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL),
-    get_font_resource : Proc(IDWriteFontFace6*, Void**, Win32cr::Foundation::HRESULT),
-    equals : Proc(IDWriteFontFace6*, Void*, Win32cr::Foundation::BOOL),
-    get_family_names_2 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    get_face_names_2 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFace6Vtable
+    getter query_interface : Proc(IDWriteFontFace6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFace6*, UInt32)
+    getter release : Proc(IDWriteFontFace6*, UInt32)
+    getter get_type : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE)
+    getter get_files : Proc(IDWriteFontFace6*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IDWriteFontFace6*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter is_symbol_font : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL)
+    getter get_metrics_1 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter get_glyph_count : Proc(IDWriteFontFace6*, UInt16)
+    getter get_design_glyph_metrics : Proc(IDWriteFontFace6*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IDWriteFontFace6*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter try_get_font_table : Proc(IDWriteFontFace6*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter release_font_table : Proc(IDWriteFontFace6*, Void*, Void)
+    getter get_glyph_run_outline : Proc(IDWriteFontFace6*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_1 : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter get_caret_metrics : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFontFace6*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL)
+    getter get_design_glyph_advances : Proc(IDWriteFontFace6*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace6*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_kerning_pair_adjustments : Proc(IDWriteFontFace6*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter has_kerning_pairs : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_2 : Proc(IDWriteFontFace6*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_variants : Proc(IDWriteFontFace6*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter has_vertical_glyph_variants : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL)
+    getter is_color_font : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL)
+    getter get_color_palette_count : Proc(IDWriteFontFace6*, UInt32)
+    getter get_palette_entry_count : Proc(IDWriteFontFace6*, UInt32)
+    getter get_palette_entries : Proc(IDWriteFontFace6*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_3 : Proc(IDWriteFontFace6*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference : Proc(IDWriteFontFace6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_panose : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void)
+    getter get_weight : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_stretch : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_style : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_family_names_1 : Proc(IDWriteFontFace6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_face_names_1 : Proc(IDWriteFontFace6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_informational_strings : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter has_character : Proc(IDWriteFontFace6*, UInt32, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_4 : Proc(IDWriteFontFace6*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter is_character_local : Proc(IDWriteFontFace6*, UInt32, Win32cr::Foundation::BOOL)
+    getter is_glyph_local : Proc(IDWriteFontFace6*, UInt16, Win32cr::Foundation::BOOL)
+    getter are_characters_local : Proc(IDWriteFontFace6*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter are_glyphs_local : Proc(IDWriteFontFace6*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_image_formats_1 : Proc(IDWriteFontFace6*, UInt16, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_image_formats_2 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS)
+    getter get_glyph_image_data : Proc(IDWriteFontFace6*, UInt16, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_glyph_image_data : Proc(IDWriteFontFace6*, Void*, Void)
+    getter get_font_axis_value_count : Proc(IDWriteFontFace6*, UInt32)
+    getter get_font_axis_values : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter has_variations : Proc(IDWriteFontFace6*, Win32cr::Foundation::BOOL)
+    getter get_font_resource : Proc(IDWriteFontFace6*, Void**, Win32cr::Foundation::HRESULT)
+    getter equals : Proc(IDWriteFontFace6*, Void*, Win32cr::Foundation::BOOL)
+    getter get_family_names_2 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_face_names_2 : Proc(IDWriteFontFace6*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_files, @get_index, @get_simulations, @is_symbol_font, @get_metrics_1, @get_glyph_count, @get_design_glyph_metrics, @get_glyph_indices, @try_get_font_table, @release_font_table, @get_glyph_run_outline, @get_recommended_rendering_mode_1, @get_gdi_compatible_metrics_1, @get_gdi_compatible_glyph_metrics, @get_metrics_2, @get_gdi_compatible_metrics_2, @get_caret_metrics, @get_unicode_ranges, @is_monospaced_font, @get_design_glyph_advances, @get_gdi_compatible_glyph_advances, @get_kerning_pair_adjustments, @has_kerning_pairs, @get_recommended_rendering_mode_2, @get_vertical_glyph_variants, @has_vertical_glyph_variants, @is_color_font, @get_color_palette_count, @get_palette_entry_count, @get_palette_entries, @get_recommended_rendering_mode_3, @get_font_face_reference, @get_panose, @get_weight, @get_stretch, @get_style, @get_family_names_1, @get_face_names_1, @get_informational_strings, @has_character, @get_recommended_rendering_mode_4, @is_character_local, @is_glyph_local, @are_characters_local, @are_glyphs_local, @get_glyph_image_formats_1, @get_glyph_image_formats_2, @get_glyph_image_data, @release_glyph_image_data, @get_font_axis_value_count, @get_font_axis_values, @has_variations, @get_font_resource, @equals, @get_family_names_2, @get_face_names_2)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFace6, lpVtbl : IDWriteFontFace6Vtable* do
+  struct IDWriteFontFace6
     GUID = LibC::GUID.new(0xc4b1fe1b_u32, 0x6e84_u16, 0x47d5_u16, StaticArray[0xb5_u8, 0x4c_u8, 0xa5_u8, 0x97_u8, 0x98_u8, 0x1b_u8, 0x6_u8, 0xad_u8])
+    getter lpVtbl : IDWriteFontFace6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFace6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9794,45 +10150,49 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontSet4Vtable,
-    query_interface : Proc(IDWriteFontSet4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontSet4*, UInt32),
-    release : Proc(IDWriteFontSet4*, UInt32),
-    get_font_count : Proc(IDWriteFontSet4*, UInt32),
-    get_font_face_reference_1 : Proc(IDWriteFontSet4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_font_face_reference : Proc(IDWriteFontSet4*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    find_font_face : Proc(IDWriteFontSet4*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property_values_1 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_property_values_3 : Proc(IDWriteFontSet4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_occurrence_count : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_1 : Proc(IDWriteFontSet4*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_matching_fonts_3 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_first_font_resources : Proc(IDWriteFontSet4*, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_1 : Proc(IDWriteFontSet4*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_fonts_3 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_filtered_font_indices_1 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_filtered_font_indices_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_axis_ranges_1 : Proc(IDWriteFontSet4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_axis_ranges_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_face_reference_2 : Proc(IDWriteFontSet4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_resource : Proc(IDWriteFontSet4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFontSet4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_font_locality : Proc(IDWriteFontSet4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY),
-    get_expiration_event : Proc(IDWriteFontSet4*, Win32cr::Foundation::HANDLE),
-    get_font_source_type : Proc(IDWriteFontSet4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SOURCE_TYPE),
-    get_font_source_name_length : Proc(IDWriteFontSet4*, UInt32, UInt32),
-    get_font_source_name : Proc(IDWriteFontSet4*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    convert_weight_stretch_style_to_font_axis_values : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Float32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32),
-    get_matching_fonts_4 : Proc(IDWriteFontSet4*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontSet4Vtable
+    getter query_interface : Proc(IDWriteFontSet4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontSet4*, UInt32)
+    getter release : Proc(IDWriteFontSet4*, UInt32)
+    getter get_font_count : Proc(IDWriteFontSet4*, UInt32)
+    getter get_font_face_reference_1 : Proc(IDWriteFontSet4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_font_face_reference : Proc(IDWriteFontSet4*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter find_font_face : Proc(IDWriteFontSet4*, Void*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property_values_1 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_values_3 : Proc(IDWriteFontSet4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY_ID, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_occurrence_count : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_1 : Proc(IDWriteFontSet4*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_matching_fonts_3 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_font_resources : Proc(IDWriteFontSet4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_1 : Proc(IDWriteFontSet4*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_fonts_3 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filtered_font_indices_1 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_filtered_font_indices_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_PROPERTY*, UInt32, Win32cr::Foundation::BOOL, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_ranges_1 : Proc(IDWriteFontSet4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_axis_ranges_2 : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_RANGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference_2 : Proc(IDWriteFontSet4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_resource : Proc(IDWriteFontSet4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFontSet4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font_locality : Proc(IDWriteFontSet4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_LOCALITY)
+    getter get_expiration_event : Proc(IDWriteFontSet4*, Win32cr::Foundation::HANDLE)
+    getter get_font_source_type : Proc(IDWriteFontSet4*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SOURCE_TYPE)
+    getter get_font_source_name_length : Proc(IDWriteFontSet4*, UInt32, UInt32)
+    getter get_font_source_name : Proc(IDWriteFontSet4*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter convert_weight_stretch_style_to_font_axis_values : Proc(IDWriteFontSet4*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Float32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32)
+    getter get_matching_fonts_4 : Proc(IDWriteFontSet4*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_count, @get_font_face_reference_1, @find_font_face_reference, @find_font_face, @get_property_values_1, @get_property_values_2, @get_property_values_3, @get_property_occurrence_count, @get_matching_fonts_1, @get_matching_fonts_2, @get_matching_fonts_3, @get_first_font_resources, @get_filtered_fonts_1, @get_filtered_fonts_2, @get_filtered_fonts_3, @get_filtered_font_indices_1, @get_filtered_font_indices_2, @get_font_axis_ranges_1, @get_font_axis_ranges_2, @get_font_face_reference_2, @create_font_resource, @create_font_face, @get_font_locality, @get_expiration_event, @get_font_source_type, @get_font_source_name_length, @get_font_source_name, @convert_weight_stretch_style_to_font_axis_values, @get_matching_fonts_4)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontSet4, lpVtbl : IDWriteFontSet4Vtable* do
+  struct IDWriteFontSet4
     GUID = LibC::GUID.new(0xeec175fc_u32, 0xbea9_u16, 0x4c86_u16, StaticArray[0x8b_u8, 0x53_u8, 0xcc_u8, 0xbd_u8, 0xd7_u8, 0xdf_u8, 0xc_u8, 0x82_u8])
+    getter lpVtbl : IDWriteFontSet4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontSet4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9933,27 +10293,31 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteBitmapRenderTarget2Vtable,
-    query_interface : Proc(IDWriteBitmapRenderTarget2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteBitmapRenderTarget2*, UInt32),
-    release : Proc(IDWriteBitmapRenderTarget2*, UInt32),
-    draw_glyph_run : Proc(IDWriteBitmapRenderTarget2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_memory_dc : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::Gdi::HDC),
-    get_pixels_per_dip : Proc(IDWriteBitmapRenderTarget2*, Float32),
-    set_pixels_per_dip : Proc(IDWriteBitmapRenderTarget2*, Float32, Win32cr::Foundation::HRESULT),
-    get_current_transform : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    set_current_transform : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    resize : Proc(IDWriteBitmapRenderTarget2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_text_antialias_mode : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    get_bitmap_data : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_BITMAP_DATA_BGRA32*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteBitmapRenderTarget2Vtable
+    getter query_interface : Proc(IDWriteBitmapRenderTarget2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteBitmapRenderTarget2*, UInt32)
+    getter release : Proc(IDWriteBitmapRenderTarget2*, UInt32)
+    getter draw_glyph_run : Proc(IDWriteBitmapRenderTarget2*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_memory_dc : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::Gdi::HDC)
+    getter get_pixels_per_dip : Proc(IDWriteBitmapRenderTarget2*, Float32)
+    getter set_pixels_per_dip : Proc(IDWriteBitmapRenderTarget2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_current_transform : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter set_current_transform : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(IDWriteBitmapRenderTarget2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_text_antialias_mode : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter get_bitmap_data : Proc(IDWriteBitmapRenderTarget2*, Win32cr::Graphics::DirectWrite::DWRITE_BITMAP_DATA_BGRA32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @draw_glyph_run, @get_memory_dc, @get_pixels_per_dip, @set_pixels_per_dip, @get_current_transform, @set_current_transform, @get_size, @resize, @get_text_antialias_mode, @set_text_antialias_mode, @get_bitmap_data)
+    end
+  end
 
   @[Extern]
-  record IDWriteBitmapRenderTarget2, lpVtbl : IDWriteBitmapRenderTarget2Vtable* do
+  struct IDWriteBitmapRenderTarget2
     GUID = LibC::GUID.new(0xc553a742_u32, 0xfc01_u16, 0x44da_u16, StaticArray[0xa6_u8, 0x6e_u8, 0xb8_u8, 0xb9_u8, 0xed_u8, 0x6c_u8, 0x39_u8, 0x95_u8])
+    getter lpVtbl : IDWriteBitmapRenderTarget2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteBitmapRenderTarget2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10000,25 +10364,29 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWritePaintReaderVtable,
-    query_interface : Proc(IDWritePaintReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWritePaintReader*, UInt32),
-    release : Proc(IDWritePaintReader*, UInt32),
-    set_current_glyph : Proc(IDWritePaintReader*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_ELEMENT*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_ATTRIBUTES*, Win32cr::Foundation::HRESULT),
-    set_text_color : Proc(IDWritePaintReader*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT),
-    set_color_palette_index : Proc(IDWritePaintReader*, UInt32, Win32cr::Foundation::HRESULT),
-    set_custom_color_palette : Proc(IDWritePaintReader*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, UInt32, Win32cr::Foundation::HRESULT),
-    move_to_first_child : Proc(IDWritePaintReader*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_ELEMENT*, UInt32, Win32cr::Foundation::HRESULT),
-    move_to_next_sibling : Proc(IDWritePaintReader*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_ELEMENT*, UInt32, Win32cr::Foundation::HRESULT),
-    move_to_parent : Proc(IDWritePaintReader*, Win32cr::Foundation::HRESULT),
-    get_gradient_stops : Proc(IDWritePaintReader*, UInt32, UInt32, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, Win32cr::Foundation::HRESULT),
-    get_gradient_stop_colors : Proc(IDWritePaintReader*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_COLOR*, Win32cr::Foundation::HRESULT)
-
+  struct IDWritePaintReaderVtable
+    getter query_interface : Proc(IDWritePaintReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWritePaintReader*, UInt32)
+    getter release : Proc(IDWritePaintReader*, UInt32)
+    getter set_current_glyph : Proc(IDWritePaintReader*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_ELEMENT*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_ATTRIBUTES*, Win32cr::Foundation::HRESULT)
+    getter set_text_color : Proc(IDWritePaintReader*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter set_color_palette_index : Proc(IDWritePaintReader*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_custom_color_palette : Proc(IDWritePaintReader*, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter move_to_first_child : Proc(IDWritePaintReader*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_ELEMENT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter move_to_next_sibling : Proc(IDWritePaintReader*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_ELEMENT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter move_to_parent : Proc(IDWritePaintReader*, Win32cr::Foundation::HRESULT)
+    getter get_gradient_stops : Proc(IDWritePaintReader*, UInt32, UInt32, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, Win32cr::Foundation::HRESULT)
+    getter get_gradient_stop_colors : Proc(IDWritePaintReader*, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_COLOR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_current_glyph, @set_text_color, @set_color_palette_index, @set_custom_color_palette, @move_to_first_child, @move_to_next_sibling, @move_to_parent, @get_gradient_stops, @get_gradient_stop_colors)
+    end
+  end
 
   @[Extern]
-  record IDWritePaintReader, lpVtbl : IDWritePaintReaderVtable* do
+  struct IDWritePaintReader
     GUID = LibC::GUID.new(0x8128e912_u32, 0x3b97_u16, 0x42a5_u16, StaticArray[0xab_u8, 0x6c_u8, 0x24_u8, 0xaa_u8, 0xd3_u8, 0xa8_u8, 0x6e_u8, 0x54_u8])
+    getter lpVtbl : IDWritePaintReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWritePaintReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10059,75 +10427,79 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFontFace7Vtable,
-    query_interface : Proc(IDWriteFontFace7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFontFace7*, UInt32),
-    release : Proc(IDWriteFontFace7*, UInt32),
-    get_type : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE),
-    get_files : Proc(IDWriteFontFace7*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IDWriteFontFace7*, UInt32),
-    get_simulations : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS),
-    is_symbol_font : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL),
-    get_metrics_1 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void),
-    get_glyph_count : Proc(IDWriteFontFace7*, UInt16),
-    get_design_glyph_metrics : Proc(IDWriteFontFace7*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IDWriteFontFace7*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    try_get_font_table : Proc(IDWriteFontFace7*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    release_font_table : Proc(IDWriteFontFace7*, Void*, Void),
-    get_glyph_run_outline : Proc(IDWriteFontFace7*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_1 : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_metrics_2 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void),
-    get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT),
-    get_caret_metrics : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void),
-    get_unicode_ranges : Proc(IDWriteFontFace7*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_monospaced_font : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL),
-    get_design_glyph_advances : Proc(IDWriteFontFace7*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    get_kerning_pair_adjustments : Proc(IDWriteFontFace7*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT),
-    has_kerning_pairs : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_2 : Proc(IDWriteFontFace7*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT),
-    get_vertical_glyph_variants : Proc(IDWriteFontFace7*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    has_vertical_glyph_variants : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL),
-    is_color_font : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL),
-    get_color_palette_count : Proc(IDWriteFontFace7*, UInt32),
-    get_palette_entry_count : Proc(IDWriteFontFace7*, UInt32),
-    get_palette_entries : Proc(IDWriteFontFace7*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT),
-    get_recommended_rendering_mode_3 : Proc(IDWriteFontFace7*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    get_font_face_reference : Proc(IDWriteFontFace7*, Void**, Win32cr::Foundation::HRESULT),
-    get_panose : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void),
-    get_weight : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT),
-    get_stretch : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH),
-    get_style : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE),
-    get_family_names_1 : Proc(IDWriteFontFace7*, Void**, Win32cr::Foundation::HRESULT),
-    get_face_names_1 : Proc(IDWriteFontFace7*, Void**, Win32cr::Foundation::HRESULT),
-    get_informational_strings : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    has_character : Proc(IDWriteFontFace7*, UInt32, Win32cr::Foundation::BOOL),
-    get_recommended_rendering_mode_4 : Proc(IDWriteFontFace7*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT),
-    is_character_local : Proc(IDWriteFontFace7*, UInt32, Win32cr::Foundation::BOOL),
-    is_glyph_local : Proc(IDWriteFontFace7*, UInt16, Win32cr::Foundation::BOOL),
-    are_characters_local : Proc(IDWriteFontFace7*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    are_glyphs_local : Proc(IDWriteFontFace7*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_glyph_image_formats_1 : Proc(IDWriteFontFace7*, UInt16, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS*, Win32cr::Foundation::HRESULT),
-    get_glyph_image_formats_2 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS),
-    get_glyph_image_data : Proc(IDWriteFontFace7*, UInt16, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    release_glyph_image_data : Proc(IDWriteFontFace7*, Void*, Void),
-    get_font_axis_value_count : Proc(IDWriteFontFace7*, UInt32),
-    get_font_axis_values : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT),
-    has_variations : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL),
-    get_font_resource : Proc(IDWriteFontFace7*, Void**, Win32cr::Foundation::HRESULT),
-    equals : Proc(IDWriteFontFace7*, Void*, Win32cr::Foundation::BOOL),
-    get_family_names_2 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    get_face_names_2 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    get_paint_feature_level : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL),
-    create_paint_reader : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFontFace7Vtable
+    getter query_interface : Proc(IDWriteFontFace7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFontFace7*, UInt32)
+    getter release : Proc(IDWriteFontFace7*, UInt32)
+    getter get_type : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE)
+    getter get_files : Proc(IDWriteFontFace7*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IDWriteFontFace7*, UInt32)
+    getter get_simulations : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS)
+    getter is_symbol_font : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL)
+    getter get_metrics_1 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Void)
+    getter get_glyph_count : Proc(IDWriteFontFace7*, UInt16)
+    getter get_design_glyph_metrics : Proc(IDWriteFontFace7*, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IDWriteFontFace7*, UInt32*, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter try_get_font_table : Proc(IDWriteFontFace7*, UInt32, Void**, UInt32*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter release_font_table : Proc(IDWriteFontFace7*, Void*, Void)
+    getter get_glyph_run_outline : Proc(IDWriteFontFace7*, Float32, UInt16*, Float32*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_OFFSET*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_1 : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_metrics_1 : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_metrics : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, UInt16*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_METRICS*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_metrics_2 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Void)
+    getter get_gdi_compatible_metrics_2 : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_METRICS1*, Win32cr::Foundation::HRESULT)
+    getter get_caret_metrics : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_CARET_METRICS*, Void)
+    getter get_unicode_ranges : Proc(IDWriteFontFace7*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_UNICODE_RANGE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_monospaced_font : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL)
+    getter get_design_glyph_advances : Proc(IDWriteFontFace7*, UInt32, UInt16*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gdi_compatible_glyph_advances : Proc(IDWriteFontFace7*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_kerning_pair_adjustments : Proc(IDWriteFontFace7*, UInt32, UInt16*, Int32*, Win32cr::Foundation::HRESULT)
+    getter has_kerning_pairs : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_2 : Proc(IDWriteFontFace7*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_glyph_variants : Proc(IDWriteFontFace7*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter has_vertical_glyph_variants : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL)
+    getter is_color_font : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL)
+    getter get_color_palette_count : Proc(IDWriteFontFace7*, UInt32)
+    getter get_palette_entry_count : Proc(IDWriteFontFace7*, UInt32)
+    getter get_palette_entries : Proc(IDWriteFontFace7*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter get_recommended_rendering_mode_3 : Proc(IDWriteFontFace7*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_reference : Proc(IDWriteFontFace7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_panose : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_PANOSE*, Void)
+    getter get_weight : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT)
+    getter get_stretch : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH)
+    getter get_style : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE)
+    getter get_family_names_1 : Proc(IDWriteFontFace7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_face_names_1 : Proc(IDWriteFontFace7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_informational_strings : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_INFORMATIONAL_STRING_ID, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter has_character : Proc(IDWriteFontFace7*, UInt32, Win32cr::Foundation::BOOL)
+    getter get_recommended_rendering_mode_4 : Proc(IDWriteFontFace7*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_OUTLINE_THRESHOLD, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1*, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE*, Win32cr::Foundation::HRESULT)
+    getter is_character_local : Proc(IDWriteFontFace7*, UInt32, Win32cr::Foundation::BOOL)
+    getter is_glyph_local : Proc(IDWriteFontFace7*, UInt16, Win32cr::Foundation::BOOL)
+    getter are_characters_local : Proc(IDWriteFontFace7*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter are_glyphs_local : Proc(IDWriteFontFace7*, UInt16*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_image_formats_1 : Proc(IDWriteFontFace7*, UInt16, UInt32, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_image_formats_2 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS)
+    getter get_glyph_image_data : Proc(IDWriteFontFace7*, UInt16, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_glyph_image_data : Proc(IDWriteFontFace7*, Void*, Void)
+    getter get_font_axis_value_count : Proc(IDWriteFontFace7*, UInt32)
+    getter get_font_axis_values : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter has_variations : Proc(IDWriteFontFace7*, Win32cr::Foundation::BOOL)
+    getter get_font_resource : Proc(IDWriteFontFace7*, Void**, Win32cr::Foundation::HRESULT)
+    getter equals : Proc(IDWriteFontFace7*, Void*, Win32cr::Foundation::BOOL)
+    getter get_family_names_2 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_face_names_2 : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_paint_feature_level : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL)
+    getter create_paint_reader : Proc(IDWriteFontFace7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_files, @get_index, @get_simulations, @is_symbol_font, @get_metrics_1, @get_glyph_count, @get_design_glyph_metrics, @get_glyph_indices, @try_get_font_table, @release_font_table, @get_glyph_run_outline, @get_recommended_rendering_mode_1, @get_gdi_compatible_metrics_1, @get_gdi_compatible_glyph_metrics, @get_metrics_2, @get_gdi_compatible_metrics_2, @get_caret_metrics, @get_unicode_ranges, @is_monospaced_font, @get_design_glyph_advances, @get_gdi_compatible_glyph_advances, @get_kerning_pair_adjustments, @has_kerning_pairs, @get_recommended_rendering_mode_2, @get_vertical_glyph_variants, @has_vertical_glyph_variants, @is_color_font, @get_color_palette_count, @get_palette_entry_count, @get_palette_entries, @get_recommended_rendering_mode_3, @get_font_face_reference, @get_panose, @get_weight, @get_stretch, @get_style, @get_family_names_1, @get_face_names_1, @get_informational_strings, @has_character, @get_recommended_rendering_mode_4, @is_character_local, @is_glyph_local, @are_characters_local, @are_glyphs_local, @get_glyph_image_formats_1, @get_glyph_image_formats_2, @get_glyph_image_data, @release_glyph_image_data, @get_font_axis_value_count, @get_font_axis_values, @has_variations, @get_font_resource, @equals, @get_family_names_2, @get_face_names_2, @get_paint_feature_level, @create_paint_reader)
+    end
+  end
 
   @[Extern]
-  record IDWriteFontFace7, lpVtbl : IDWriteFontFace7Vtable* do
+  struct IDWriteFontFace7
     GUID = LibC::GUID.new(0x3945b85b_u32, 0xbc95_u16, 0x40f7_u16, StaticArray[0xb7_u8, 0x2c_u8, 0x8b_u8, 0x73_u8, 0xbf_u8, 0xc7_u8, 0xe1_u8, 0x3b_u8])
+    getter lpVtbl : IDWriteFontFace7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFontFace7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10318,71 +10690,75 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteFactory8Vtable,
-    query_interface : Proc(IDWriteFactory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteFactory8*, UInt32),
-    release : Proc(IDWriteFactory8*, UInt32),
-    get_system_font_collection_1 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_font_collection : Proc(IDWriteFactory8*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    register_font_collection_loader : Proc(IDWriteFactory8*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_collection_loader : Proc(IDWriteFactory8*, Void*, Win32cr::Foundation::HRESULT),
-    create_font_file_reference : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_font_file_reference : Proc(IDWriteFactory8*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_rendering_params : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_monitor_rendering_params : Proc(IDWriteFactory8*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_1 : Proc(IDWriteFactory8*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    register_font_file_loader : Proc(IDWriteFactory8*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_font_file_loader : Proc(IDWriteFactory8*, Void*, Win32cr::Foundation::HRESULT),
-    create_text_format_1 : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_typography : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    get_gdi_interop : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_layout : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_compatible_text_layout : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipsis_trimming_sign : Proc(IDWriteFactory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_analyzer : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_number_substitution : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_1 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    get_eudc_font_collection : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_2 : Proc(IDWriteFactory8*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_fallback : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_fallback_builder : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_1 : Proc(IDWriteFactory8*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_3 : Proc(IDWriteFactory8*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_2 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_glyph_run_analysis_3 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_rendering_params_4 : Proc(IDWriteFactory8*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_1 : Proc(IDWriteFactory8*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_2 : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set_1 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_1 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_collection_from_font_set_1 : Proc(IDWriteFactory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_2 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_font_download_queue : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_2 : Proc(IDWriteFactory8*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_1 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    compute_glyph_origins_2 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_2 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_in_memory_font_file_loader : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_http_font_file_loader : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    analyze_container_type : Proc(IDWriteFactory8*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE),
-    unpack_font_file : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_face_reference_3 : Proc(IDWriteFactory8*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_font_resource : Proc(IDWriteFactory8*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set_2 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_3 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    create_font_collection_from_font_set_2 : Proc(IDWriteFactory8*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    create_font_set_builder_3 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_text_format_2 : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_set_3 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_system_font_collection_4 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT),
-    translate_color_glyph_run_3 : Proc(IDWriteFactory8*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteFactory8Vtable
+    getter query_interface : Proc(IDWriteFactory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteFactory8*, UInt32)
+    getter release : Proc(IDWriteFactory8*, UInt32)
+    getter get_system_font_collection_1 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_collection : Proc(IDWriteFactory8*, Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_collection_loader : Proc(IDWriteFactory8*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_collection_loader : Proc(IDWriteFactory8*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_font_file_reference : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_font_file_reference : Proc(IDWriteFactory8*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FACE_TYPE, UInt32, Void**, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rendering_params : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_monitor_rendering_params : Proc(IDWriteFactory8*, Win32cr::Graphics::Gdi::HMONITOR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_1 : Proc(IDWriteFactory8*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter register_font_file_loader : Proc(IDWriteFactory8*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_font_file_loader : Proc(IDWriteFactory8*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_text_format_1 : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_WEIGHT, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STYLE, Win32cr::Graphics::DirectWrite::DWRITE_FONT_STRETCH, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_typography : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gdi_interop : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_layout : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_compatible_text_layout : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, UInt32, Void*, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipsis_trimming_sign : Proc(IDWriteFactory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_analyzer : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_number_substitution : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_NUMBER_SUBSTITUTION_METHOD, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_1 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_eudc_font_collection : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_2 : Proc(IDWriteFactory8*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_fallback : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_fallback_builder : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_1 : Proc(IDWriteFactory8*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_3 : Proc(IDWriteFactory8*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_2 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyph_run_analysis_3 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_rendering_params_4 : Proc(IDWriteFactory8*, Float32, Float32, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_PIXEL_GEOMETRY, Win32cr::Graphics::DirectWrite::DWRITE_RENDERING_MODE1, Win32cr::Graphics::DirectWrite::DWRITE_GRID_FIT_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_1 : Proc(IDWriteFactory8*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_2 : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set_1 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_1 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_collection_from_font_set_1 : Proc(IDWriteFactory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_2 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_font_download_queue : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_2 : Proc(IDWriteFactory8*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_1 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter compute_glyph_origins_2 : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_2 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_in_memory_font_file_loader : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_http_font_file_loader : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter analyze_container_type : Proc(IDWriteFactory8*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE)
+    getter unpack_font_file : Proc(IDWriteFactory8*, Win32cr::Graphics::DirectWrite::DWRITE_CONTAINER_TYPE, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_face_reference_3 : Proc(IDWriteFactory8*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_FONT_SIMULATIONS, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_resource : Proc(IDWriteFactory8*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set_2 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_3 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_collection_from_font_set_2 : Proc(IDWriteFactory8*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_set_builder_3 : Proc(IDWriteFactory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_text_format_2 : Proc(IDWriteFactory8*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::DirectWrite::DWRITE_FONT_AXIS_VALUE*, UInt32, Float32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_set_3 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_system_font_collection_4 : Proc(IDWriteFactory8*, Win32cr::Foundation::BOOL, Win32cr::Graphics::DirectWrite::DWRITE_FONT_FAMILY_MODEL, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_color_glyph_run_3 : Proc(IDWriteFactory8*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_font_collection_1, @create_custom_font_collection, @register_font_collection_loader, @unregister_font_collection_loader, @create_font_file_reference, @create_custom_font_file_reference, @create_font_face, @create_rendering_params, @create_monitor_rendering_params, @create_custom_rendering_params_1, @register_font_file_loader, @unregister_font_file_loader, @create_text_format_1, @create_typography, @get_gdi_interop, @create_text_layout, @create_gdi_compatible_text_layout, @create_ellipsis_trimming_sign, @create_text_analyzer, @create_number_substitution, @create_glyph_run_analysis_1, @get_eudc_font_collection, @create_custom_rendering_params_2, @get_system_font_fallback, @create_font_fallback_builder, @translate_color_glyph_run_1, @create_custom_rendering_params_3, @create_glyph_run_analysis_2, @create_glyph_run_analysis_3, @create_custom_rendering_params_4, @create_font_face_reference_1, @create_font_face_reference_2, @get_system_font_set_1, @create_font_set_builder_1, @create_font_collection_from_font_set_1, @get_system_font_collection_2, @get_font_download_queue, @translate_color_glyph_run_2, @compute_glyph_origins_1, @compute_glyph_origins_2, @create_font_set_builder_2, @create_in_memory_font_file_loader, @create_http_font_file_loader, @analyze_container_type, @unpack_font_file, @create_font_face_reference_3, @create_font_resource, @get_system_font_set_2, @get_system_font_collection_3, @create_font_collection_from_font_set_2, @create_font_set_builder_3, @create_text_format_2, @get_system_font_set_3, @get_system_font_collection_4, @translate_color_glyph_run_3)
+    end
+  end
 
   @[Extern]
-  record IDWriteFactory8, lpVtbl : IDWriteFactory8Vtable* do
+  struct IDWriteFactory8
     GUID = LibC::GUID.new(0xee0a7fb5_u32, 0xdef4_u16, 0x4c23_u16, StaticArray[0xa4_u8, 0x54_u8, 0xc9_u8, 0xc7_u8, 0xdc_u8, 0x87_u8, 0x83_u8, 0x98_u8])
+    getter lpVtbl : IDWriteFactory8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteFactory8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10561,30 +10937,34 @@ module Win32cr::Graphics::DirectWrite
   end
 
   @[Extern]
-
-  record IDWriteBitmapRenderTarget3Vtable,
-    query_interface : Proc(IDWriteBitmapRenderTarget3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDWriteBitmapRenderTarget3*, UInt32),
-    release : Proc(IDWriteBitmapRenderTarget3*, UInt32),
-    draw_glyph_run : Proc(IDWriteBitmapRenderTarget3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_memory_dc : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::Gdi::HDC),
-    get_pixels_per_dip : Proc(IDWriteBitmapRenderTarget3*, Float32),
-    set_pixels_per_dip : Proc(IDWriteBitmapRenderTarget3*, Float32, Win32cr::Foundation::HRESULT),
-    get_current_transform : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    set_current_transform : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    resize : Proc(IDWriteBitmapRenderTarget3*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_text_antialias_mode : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    get_bitmap_data : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_BITMAP_DATA_BGRA32*, Win32cr::Foundation::HRESULT),
-    get_paint_feature_level : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL),
-    draw_paint_glyph_run : Proc(IDWriteBitmapRenderTarget3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Foundation::COLORREF, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run_with_color_support : Proc(IDWriteBitmapRenderTarget3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct IDWriteBitmapRenderTarget3Vtable
+    getter query_interface : Proc(IDWriteBitmapRenderTarget3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDWriteBitmapRenderTarget3*, UInt32)
+    getter release : Proc(IDWriteBitmapRenderTarget3*, UInt32)
+    getter draw_glyph_run : Proc(IDWriteBitmapRenderTarget3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_memory_dc : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::Gdi::HDC)
+    getter get_pixels_per_dip : Proc(IDWriteBitmapRenderTarget3*, Float32)
+    getter set_pixels_per_dip : Proc(IDWriteBitmapRenderTarget3*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_current_transform : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter set_current_transform : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(IDWriteBitmapRenderTarget3*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_text_antialias_mode : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter get_bitmap_data : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_BITMAP_DATA_BGRA32*, Win32cr::Foundation::HRESULT)
+    getter get_paint_feature_level : Proc(IDWriteBitmapRenderTarget3*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL)
+    getter draw_paint_glyph_run : Proc(IDWriteBitmapRenderTarget3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Foundation::COLORREF, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run_with_color_support : Proc(IDWriteBitmapRenderTarget3*, Float32, Float32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Foundation::COLORREF, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @draw_glyph_run, @get_memory_dc, @get_pixels_per_dip, @set_pixels_per_dip, @get_current_transform, @set_current_transform, @get_size, @resize, @get_text_antialias_mode, @set_text_antialias_mode, @get_bitmap_data, @get_paint_feature_level, @draw_paint_glyph_run, @draw_glyph_run_with_color_support)
+    end
+  end
 
   @[Extern]
-  record IDWriteBitmapRenderTarget3, lpVtbl : IDWriteBitmapRenderTarget3Vtable* do
+  struct IDWriteBitmapRenderTarget3
     GUID = LibC::GUID.new(0xaeec37db_u32, 0xc337_u16, 0x40f1_u16, StaticArray[0x8e_u8, 0x2a_u8, 0x9a_u8, 0x41_u8, 0xb1_u8, 0x67_u8, 0xb2_u8, 0x38_u8])
+    getter lpVtbl : IDWriteBitmapRenderTarget3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDWriteBitmapRenderTarget3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

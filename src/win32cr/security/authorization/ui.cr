@@ -150,23 +150,27 @@ module Win32cr::Security::Authorization::UI
   end
 
   @[Extern]
-
-  record ISecurityInformationVtable,
-    query_interface : Proc(ISecurityInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISecurityInformation*, UInt32),
-    release : Proc(ISecurityInformation*, UInt32),
-    get_object_information : Proc(ISecurityInformation*, Win32cr::Security::Authorization::UI::SI_OBJECT_INFO*, Win32cr::Foundation::HRESULT),
-    get_security : Proc(ISecurityInformation*, Win32cr::Security::OBJECT_SECURITY_INFORMATION, Win32cr::Security::PSECURITY_DESCRIPTOR*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_security : Proc(ISecurityInformation*, Win32cr::Security::OBJECT_SECURITY_INFORMATION, Win32cr::Security::PSECURITY_DESCRIPTOR, Win32cr::Foundation::HRESULT),
-    get_access_rights : Proc(ISecurityInformation*, LibC::GUID*, Win32cr::Security::Authorization::UI::SECURITY_INFO_PAGE_FLAGS, Win32cr::Security::Authorization::UI::SI_ACCESS**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    map_generic : Proc(ISecurityInformation*, LibC::GUID*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_inherit_types : Proc(ISecurityInformation*, Win32cr::Security::Authorization::UI::SI_INHERIT_TYPE**, UInt32*, Win32cr::Foundation::HRESULT),
-    property_sheet_page_callback : Proc(ISecurityInformation*, Win32cr::Foundation::HWND, Win32cr::UI::Controls::PSPCB_MESSAGE, Win32cr::Security::Authorization::UI::SI_PAGE_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct ISecurityInformationVtable
+    getter query_interface : Proc(ISecurityInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISecurityInformation*, UInt32)
+    getter release : Proc(ISecurityInformation*, UInt32)
+    getter get_object_information : Proc(ISecurityInformation*, Win32cr::Security::Authorization::UI::SI_OBJECT_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_security : Proc(ISecurityInformation*, Win32cr::Security::OBJECT_SECURITY_INFORMATION, Win32cr::Security::PSECURITY_DESCRIPTOR*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_security : Proc(ISecurityInformation*, Win32cr::Security::OBJECT_SECURITY_INFORMATION, Win32cr::Security::PSECURITY_DESCRIPTOR, Win32cr::Foundation::HRESULT)
+    getter get_access_rights : Proc(ISecurityInformation*, LibC::GUID*, Win32cr::Security::Authorization::UI::SECURITY_INFO_PAGE_FLAGS, Win32cr::Security::Authorization::UI::SI_ACCESS**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter map_generic : Proc(ISecurityInformation*, LibC::GUID*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_inherit_types : Proc(ISecurityInformation*, Win32cr::Security::Authorization::UI::SI_INHERIT_TYPE**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter property_sheet_page_callback : Proc(ISecurityInformation*, Win32cr::Foundation::HWND, Win32cr::UI::Controls::PSPCB_MESSAGE, Win32cr::Security::Authorization::UI::SI_PAGE_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_object_information, @get_security, @set_security, @get_access_rights, @map_generic, @get_inherit_types, @property_sheet_page_callback)
+    end
+  end
 
   @[Extern]
-  record ISecurityInformation, lpVtbl : ISecurityInformationVtable* do
+  struct ISecurityInformation
     GUID = LibC::GUID.new(0x965fc360_u32, 0x16ff_u16, 0x11d0_u16, StaticArray[0x91_u8, 0xcb_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbb_u8, 0xb7_u8, 0x23_u8])
+    getter lpVtbl : ISecurityInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISecurityInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -201,18 +205,22 @@ module Win32cr::Security::Authorization::UI
   end
 
   @[Extern]
-
-  record ISecurityInformation2Vtable,
-    query_interface : Proc(ISecurityInformation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISecurityInformation2*, UInt32),
-    release : Proc(ISecurityInformation2*, UInt32),
-    is_dacl_canonical : Proc(ISecurityInformation2*, Win32cr::Security::ACL*, Win32cr::Foundation::BOOL),
-    lookup_sids : Proc(ISecurityInformation2*, UInt32, Win32cr::Security::PSID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISecurityInformation2Vtable
+    getter query_interface : Proc(ISecurityInformation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISecurityInformation2*, UInt32)
+    getter release : Proc(ISecurityInformation2*, UInt32)
+    getter is_dacl_canonical : Proc(ISecurityInformation2*, Win32cr::Security::ACL*, Win32cr::Foundation::BOOL)
+    getter lookup_sids : Proc(ISecurityInformation2*, UInt32, Win32cr::Security::PSID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_dacl_canonical, @lookup_sids)
+    end
+  end
 
   @[Extern]
-  record ISecurityInformation2, lpVtbl : ISecurityInformation2Vtable* do
+  struct ISecurityInformation2
     GUID = LibC::GUID.new(0xc3ccfdb4_u32, 0x6f88_u16, 0x11d2_u16, StaticArray[0xa3_u8, 0xce_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb1_u8, 0x78_u8, 0x2a_u8])
+    getter lpVtbl : ISecurityInformation2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISecurityInformation2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -232,17 +240,21 @@ module Win32cr::Security::Authorization::UI
   end
 
   @[Extern]
-
-  record IEffectivePermissionVtable,
-    query_interface : Proc(IEffectivePermission*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEffectivePermission*, UInt32),
-    release : Proc(IEffectivePermission*, UInt32),
-    get_effective_permission : Proc(IEffectivePermission*, LibC::GUID*, Win32cr::Security::PSID, Win32cr::Foundation::PWSTR, Win32cr::Security::PSECURITY_DESCRIPTOR, Win32cr::Security::OBJECT_TYPE_LIST**, UInt32*, UInt32**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEffectivePermissionVtable
+    getter query_interface : Proc(IEffectivePermission*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEffectivePermission*, UInt32)
+    getter release : Proc(IEffectivePermission*, UInt32)
+    getter get_effective_permission : Proc(IEffectivePermission*, LibC::GUID*, Win32cr::Security::PSID, Win32cr::Foundation::PWSTR, Win32cr::Security::PSECURITY_DESCRIPTOR, Win32cr::Security::OBJECT_TYPE_LIST**, UInt32*, UInt32**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_effective_permission)
+    end
+  end
 
   @[Extern]
-  record IEffectivePermission, lpVtbl : IEffectivePermissionVtable* do
+  struct IEffectivePermission
     GUID = LibC::GUID.new(0x3853dc76_u32, 0x9f35_u16, 0x407c_u16, StaticArray[0x88_u8, 0xa1_u8, 0xd1_u8, 0x93_u8, 0x44_u8, 0x36_u8, 0x5f_u8, 0xbc_u8])
+    getter lpVtbl : IEffectivePermissionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEffectivePermission*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -259,17 +271,21 @@ module Win32cr::Security::Authorization::UI
   end
 
   @[Extern]
-
-  record ISecurityObjectTypeInfoVtable,
-    query_interface : Proc(ISecurityObjectTypeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISecurityObjectTypeInfo*, UInt32),
-    release : Proc(ISecurityObjectTypeInfo*, UInt32),
-    get_inherit_source : Proc(ISecurityObjectTypeInfo*, UInt32, Win32cr::Security::ACL*, Win32cr::Security::Authorization::INHERITED_FROMA**, Win32cr::Foundation::HRESULT)
-
+  struct ISecurityObjectTypeInfoVtable
+    getter query_interface : Proc(ISecurityObjectTypeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISecurityObjectTypeInfo*, UInt32)
+    getter release : Proc(ISecurityObjectTypeInfo*, UInt32)
+    getter get_inherit_source : Proc(ISecurityObjectTypeInfo*, UInt32, Win32cr::Security::ACL*, Win32cr::Security::Authorization::INHERITED_FROMA**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_inherit_source)
+    end
+  end
 
   @[Extern]
-  record ISecurityObjectTypeInfo, lpVtbl : ISecurityObjectTypeInfoVtable* do
+  struct ISecurityObjectTypeInfo
     GUID = LibC::GUID.new(0xfc3066eb_u32, 0x79ef_u16, 0x444b_u16, StaticArray[0x91_u8, 0x11_u8, 0xd1_u8, 0x8a_u8, 0x75_u8, 0xeb_u8, 0xf2_u8, 0xfa_u8])
+    getter lpVtbl : ISecurityObjectTypeInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISecurityObjectTypeInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -286,18 +302,22 @@ module Win32cr::Security::Authorization::UI
   end
 
   @[Extern]
-
-  record ISecurityInformation3Vtable,
-    query_interface : Proc(ISecurityInformation3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISecurityInformation3*, UInt32),
-    release : Proc(ISecurityInformation3*, UInt32),
-    get_full_resource_name : Proc(ISecurityInformation3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    open_elevated_editor : Proc(ISecurityInformation3*, Win32cr::Foundation::HWND, Win32cr::Security::Authorization::UI::SI_PAGE_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct ISecurityInformation3Vtable
+    getter query_interface : Proc(ISecurityInformation3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISecurityInformation3*, UInt32)
+    getter release : Proc(ISecurityInformation3*, UInt32)
+    getter get_full_resource_name : Proc(ISecurityInformation3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter open_elevated_editor : Proc(ISecurityInformation3*, Win32cr::Foundation::HWND, Win32cr::Security::Authorization::UI::SI_PAGE_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_full_resource_name, @open_elevated_editor)
+    end
+  end
 
   @[Extern]
-  record ISecurityInformation3, lpVtbl : ISecurityInformation3Vtable* do
+  struct ISecurityInformation3
     GUID = LibC::GUID.new(0xe2cdc9cc_u32, 0x31bd_u16, 0x4f8f_u16, StaticArray[0x8c_u8, 0x8b_u8, 0xb6_u8, 0x41_u8, 0xaf_u8, 0x51_u8, 0x6a_u8, 0x1a_u8])
+    getter lpVtbl : ISecurityInformation3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISecurityInformation3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -317,17 +337,21 @@ module Win32cr::Security::Authorization::UI
   end
 
   @[Extern]
-
-  record ISecurityInformation4Vtable,
-    query_interface : Proc(ISecurityInformation4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISecurityInformation4*, UInt32),
-    release : Proc(ISecurityInformation4*, UInt32),
-    get_secondary_security : Proc(ISecurityInformation4*, Win32cr::Security::Authorization::UI::SECURITY_OBJECT**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISecurityInformation4Vtable
+    getter query_interface : Proc(ISecurityInformation4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISecurityInformation4*, UInt32)
+    getter release : Proc(ISecurityInformation4*, UInt32)
+    getter get_secondary_security : Proc(ISecurityInformation4*, Win32cr::Security::Authorization::UI::SECURITY_OBJECT**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_secondary_security)
+    end
+  end
 
   @[Extern]
-  record ISecurityInformation4, lpVtbl : ISecurityInformation4Vtable* do
+  struct ISecurityInformation4
     GUID = LibC::GUID.new(0xea961070_u32, 0xcd14_u16, 0x4621_u16, StaticArray[0xac_u8, 0xe4_u8, 0xf6_u8, 0x3c_u8, 0x3_u8, 0xe5_u8, 0x83_u8, 0xe4_u8])
+    getter lpVtbl : ISecurityInformation4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISecurityInformation4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -344,17 +368,21 @@ module Win32cr::Security::Authorization::UI
   end
 
   @[Extern]
-
-  record IEffectivePermission2Vtable,
-    query_interface : Proc(IEffectivePermission2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEffectivePermission2*, UInt32),
-    release : Proc(IEffectivePermission2*, UInt32),
-    compute_effective_permission_with_secondary_security : Proc(IEffectivePermission2*, Win32cr::Security::PSID, Win32cr::Security::PSID, Win32cr::Foundation::PWSTR, Win32cr::Security::Authorization::UI::SECURITY_OBJECT*, UInt32, Win32cr::Security::TOKEN_GROUPS*, Win32cr::Security::Authorization::AUTHZ_SID_OPERATION*, Win32cr::Security::TOKEN_GROUPS*, Win32cr::Security::Authorization::AUTHZ_SID_OPERATION*, Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTES_INFORMATION*, Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTE_OPERATION*, Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTES_INFORMATION*, Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTE_OPERATION*, Win32cr::Security::Authorization::UI::EFFPERM_RESULT_LIST*, Win32cr::Foundation::HRESULT)
-
+  struct IEffectivePermission2Vtable
+    getter query_interface : Proc(IEffectivePermission2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEffectivePermission2*, UInt32)
+    getter release : Proc(IEffectivePermission2*, UInt32)
+    getter compute_effective_permission_with_secondary_security : Proc(IEffectivePermission2*, Win32cr::Security::PSID, Win32cr::Security::PSID, Win32cr::Foundation::PWSTR, Win32cr::Security::Authorization::UI::SECURITY_OBJECT*, UInt32, Win32cr::Security::TOKEN_GROUPS*, Win32cr::Security::Authorization::AUTHZ_SID_OPERATION*, Win32cr::Security::TOKEN_GROUPS*, Win32cr::Security::Authorization::AUTHZ_SID_OPERATION*, Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTES_INFORMATION*, Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTE_OPERATION*, Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTES_INFORMATION*, Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTE_OPERATION*, Win32cr::Security::Authorization::UI::EFFPERM_RESULT_LIST*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compute_effective_permission_with_secondary_security)
+    end
+  end
 
   @[Extern]
-  record IEffectivePermission2, lpVtbl : IEffectivePermission2Vtable* do
+  struct IEffectivePermission2
     GUID = LibC::GUID.new(0x941fabca_u32, 0xdd47_u16, 0x4fca_u16, StaticArray[0x90_u8, 0xbb_u8, 0xb0_u8, 0xe1_u8, 0x2_u8, 0x55_u8, 0xf2_u8, 0xd_u8])
+    getter lpVtbl : IEffectivePermission2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEffectivePermission2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

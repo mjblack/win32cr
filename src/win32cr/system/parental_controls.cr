@@ -475,18 +475,22 @@ module Win32cr::System::ParentalControls
   end
 
   @[Extern]
-
-  record IWPCProviderStateVtable,
-    query_interface : Proc(IWPCProviderState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWPCProviderState*, UInt32),
-    release : Proc(IWPCProviderState*, UInt32),
-    enable : Proc(IWPCProviderState*, Win32cr::Foundation::HRESULT),
-    disable : Proc(IWPCProviderState*, Win32cr::Foundation::HRESULT)
-
+  struct IWPCProviderStateVtable
+    getter query_interface : Proc(IWPCProviderState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWPCProviderState*, UInt32)
+    getter release : Proc(IWPCProviderState*, UInt32)
+    getter enable : Proc(IWPCProviderState*, Win32cr::Foundation::HRESULT)
+    getter disable : Proc(IWPCProviderState*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable, @disable)
+    end
+  end
 
   @[Extern]
-  record IWPCProviderState, lpVtbl : IWPCProviderStateVtable* do
+  struct IWPCProviderState
     GUID = LibC::GUID.new(0x50b6a267_u32, 0xc4bd_u16, 0x450b_u16, StaticArray[0xad_u8, 0xb5_u8, 0x75_u8, 0x90_u8, 0x73_u8, 0x83_u8, 0x7c_u8, 0x9e_u8])
+    getter lpVtbl : IWPCProviderStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWPCProviderState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -506,19 +510,23 @@ module Win32cr::System::ParentalControls
   end
 
   @[Extern]
-
-  record IWPCProviderConfigVtable,
-    query_interface : Proc(IWPCProviderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWPCProviderConfig*, UInt32),
-    release : Proc(IWPCProviderConfig*, UInt32),
-    get_user_summary : Proc(IWPCProviderConfig*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    configure : Proc(IWPCProviderConfig*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    request_override : Proc(IWPCProviderConfig*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::System::ParentalControls::WPCFLAG_RESTRICTION, Win32cr::Foundation::HRESULT)
-
+  struct IWPCProviderConfigVtable
+    getter query_interface : Proc(IWPCProviderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWPCProviderConfig*, UInt32)
+    getter release : Proc(IWPCProviderConfig*, UInt32)
+    getter get_user_summary : Proc(IWPCProviderConfig*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter configure : Proc(IWPCProviderConfig*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter request_override : Proc(IWPCProviderConfig*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::System::ParentalControls::WPCFLAG_RESTRICTION, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_user_summary, @configure, @request_override)
+    end
+  end
 
   @[Extern]
-  record IWPCProviderConfig, lpVtbl : IWPCProviderConfigVtable* do
+  struct IWPCProviderConfig
     GUID = LibC::GUID.new(0xbef54196_u32, 0x2d02_u16, 0x4a26_u16, StaticArray[0xb6_u8, 0xe5_u8, 0xd6_u8, 0x5a_u8, 0xf2_u8, 0x95_u8, 0xd0_u8, 0xf1_u8])
+    getter lpVtbl : IWPCProviderConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWPCProviderConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -541,19 +549,23 @@ module Win32cr::System::ParentalControls
   end
 
   @[Extern]
-
-  record IWPCSettingsVtable,
-    query_interface : Proc(IWPCSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWPCSettings*, UInt32),
-    release : Proc(IWPCSettings*, UInt32),
-    is_logging_required : Proc(IWPCSettings*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_last_settings_change_time : Proc(IWPCSettings*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_restrictions : Proc(IWPCSettings*, Win32cr::System::ParentalControls::WPCFLAG_RESTRICTION*, Win32cr::Foundation::HRESULT)
-
+  struct IWPCSettingsVtable
+    getter query_interface : Proc(IWPCSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWPCSettings*, UInt32)
+    getter release : Proc(IWPCSettings*, UInt32)
+    getter is_logging_required : Proc(IWPCSettings*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_last_settings_change_time : Proc(IWPCSettings*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_restrictions : Proc(IWPCSettings*, Win32cr::System::ParentalControls::WPCFLAG_RESTRICTION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_logging_required, @get_last_settings_change_time, @get_restrictions)
+    end
+  end
 
   @[Extern]
-  record IWPCSettings, lpVtbl : IWPCSettingsVtable* do
+  struct IWPCSettings
     GUID = LibC::GUID.new(0x8fdf6ca1_u32, 0x189_u16, 0x47e4_u16, StaticArray[0xb6_u8, 0x70_u8, 0x1a_u8, 0x8a_u8, 0x46_u8, 0x36_u8, 0xe3_u8, 0x40_u8])
+    getter lpVtbl : IWPCSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWPCSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -576,20 +588,24 @@ module Win32cr::System::ParentalControls
   end
 
   @[Extern]
-
-  record IWPCGamesSettingsVtable,
-    query_interface : Proc(IWPCGamesSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWPCGamesSettings*, UInt32),
-    release : Proc(IWPCGamesSettings*, UInt32),
-    is_logging_required : Proc(IWPCGamesSettings*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_last_settings_change_time : Proc(IWPCGamesSettings*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_restrictions : Proc(IWPCGamesSettings*, Win32cr::System::ParentalControls::WPCFLAG_RESTRICTION*, Win32cr::Foundation::HRESULT),
-    is_blocked : Proc(IWPCGamesSettings*, LibC::GUID, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWPCGamesSettingsVtable
+    getter query_interface : Proc(IWPCGamesSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWPCGamesSettings*, UInt32)
+    getter release : Proc(IWPCGamesSettings*, UInt32)
+    getter is_logging_required : Proc(IWPCGamesSettings*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_last_settings_change_time : Proc(IWPCGamesSettings*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_restrictions : Proc(IWPCGamesSettings*, Win32cr::System::ParentalControls::WPCFLAG_RESTRICTION*, Win32cr::Foundation::HRESULT)
+    getter is_blocked : Proc(IWPCGamesSettings*, LibC::GUID, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_logging_required, @get_last_settings_change_time, @get_restrictions, @is_blocked)
+    end
+  end
 
   @[Extern]
-  record IWPCGamesSettings, lpVtbl : IWPCGamesSettingsVtable* do
+  struct IWPCGamesSettings
     GUID = LibC::GUID.new(0x95e87780_u32, 0xe158_u16, 0x489e_u16, StaticArray[0xb4_u8, 0x52_u8, 0xbb_u8, 0xb8_u8, 0x50_u8, 0x79_u8, 0x7_u8, 0x15_u8])
+    getter lpVtbl : IWPCGamesSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWPCGamesSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -615,21 +631,25 @@ module Win32cr::System::ParentalControls
   end
 
   @[Extern]
-
-  record IWPCWebSettingsVtable,
-    query_interface : Proc(IWPCWebSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWPCWebSettings*, UInt32),
-    release : Proc(IWPCWebSettings*, UInt32),
-    is_logging_required : Proc(IWPCWebSettings*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_last_settings_change_time : Proc(IWPCWebSettings*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_restrictions : Proc(IWPCWebSettings*, Win32cr::System::ParentalControls::WPCFLAG_RESTRICTION*, Win32cr::Foundation::HRESULT),
-    get_settings : Proc(IWPCWebSettings*, Win32cr::System::ParentalControls::WPCFLAG_WEB_SETTING*, Win32cr::Foundation::HRESULT),
-    request_url_override : Proc(IWPCWebSettings*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWPCWebSettingsVtable
+    getter query_interface : Proc(IWPCWebSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWPCWebSettings*, UInt32)
+    getter release : Proc(IWPCWebSettings*, UInt32)
+    getter is_logging_required : Proc(IWPCWebSettings*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_last_settings_change_time : Proc(IWPCWebSettings*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_restrictions : Proc(IWPCWebSettings*, Win32cr::System::ParentalControls::WPCFLAG_RESTRICTION*, Win32cr::Foundation::HRESULT)
+    getter get_settings : Proc(IWPCWebSettings*, Win32cr::System::ParentalControls::WPCFLAG_WEB_SETTING*, Win32cr::Foundation::HRESULT)
+    getter request_url_override : Proc(IWPCWebSettings*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_logging_required, @get_last_settings_change_time, @get_restrictions, @get_settings, @request_url_override)
+    end
+  end
 
   @[Extern]
-  record IWPCWebSettings, lpVtbl : IWPCWebSettingsVtable* do
+  struct IWPCWebSettings
     GUID = LibC::GUID.new(0xffccbdb8_u32, 0x992_u16, 0x4c30_u16, StaticArray[0xb0_u8, 0xf1_u8, 0x1c_u8, 0xbb_u8, 0x9_u8, 0xc2_u8, 0x40_u8, 0xaa_u8])
+    getter lpVtbl : IWPCWebSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWPCWebSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -658,20 +678,24 @@ module Win32cr::System::ParentalControls
   end
 
   @[Extern]
-
-  record IWindowsParentalControlsCoreVtable,
-    query_interface : Proc(IWindowsParentalControlsCore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsParentalControlsCore*, UInt32),
-    release : Proc(IWindowsParentalControlsCore*, UInt32),
-    get_visibility : Proc(IWindowsParentalControlsCore*, Win32cr::System::ParentalControls::WPCFLAG_VISIBILITY*, Win32cr::Foundation::HRESULT),
-    get_user_settings : Proc(IWindowsParentalControlsCore*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_web_settings : Proc(IWindowsParentalControlsCore*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_web_filter_info : Proc(IWindowsParentalControlsCore*, LibC::GUID*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsParentalControlsCoreVtable
+    getter query_interface : Proc(IWindowsParentalControlsCore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsParentalControlsCore*, UInt32)
+    getter release : Proc(IWindowsParentalControlsCore*, UInt32)
+    getter get_visibility : Proc(IWindowsParentalControlsCore*, Win32cr::System::ParentalControls::WPCFLAG_VISIBILITY*, Win32cr::Foundation::HRESULT)
+    getter get_user_settings : Proc(IWindowsParentalControlsCore*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_web_settings : Proc(IWindowsParentalControlsCore*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_web_filter_info : Proc(IWindowsParentalControlsCore*, LibC::GUID*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_visibility, @get_user_settings, @get_web_settings, @get_web_filter_info)
+    end
+  end
 
   @[Extern]
-  record IWindowsParentalControlsCore, lpVtbl : IWindowsParentalControlsCoreVtable* do
+  struct IWindowsParentalControlsCore
     GUID = LibC::GUID.new(0x4ff40a0f_u32, 0x3f3b_u16, 0x4d7c_u16, StaticArray[0xa4_u8, 0x1b_u8, 0x4f_u8, 0x39_u8, 0xd7_u8, 0xb4_u8, 0x4d_u8, 0x5_u8])
+    getter lpVtbl : IWindowsParentalControlsCoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsParentalControlsCore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -697,21 +721,25 @@ module Win32cr::System::ParentalControls
   end
 
   @[Extern]
-
-  record IWindowsParentalControlsVtable,
-    query_interface : Proc(IWindowsParentalControls*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsParentalControls*, UInt32),
-    release : Proc(IWindowsParentalControls*, UInt32),
-    get_visibility : Proc(IWindowsParentalControls*, Win32cr::System::ParentalControls::WPCFLAG_VISIBILITY*, Win32cr::Foundation::HRESULT),
-    get_user_settings : Proc(IWindowsParentalControls*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_web_settings : Proc(IWindowsParentalControls*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_web_filter_info : Proc(IWindowsParentalControls*, LibC::GUID*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_games_settings : Proc(IWindowsParentalControls*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsParentalControlsVtable
+    getter query_interface : Proc(IWindowsParentalControls*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsParentalControls*, UInt32)
+    getter release : Proc(IWindowsParentalControls*, UInt32)
+    getter get_visibility : Proc(IWindowsParentalControls*, Win32cr::System::ParentalControls::WPCFLAG_VISIBILITY*, Win32cr::Foundation::HRESULT)
+    getter get_user_settings : Proc(IWindowsParentalControls*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_web_settings : Proc(IWindowsParentalControls*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_web_filter_info : Proc(IWindowsParentalControls*, LibC::GUID*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_games_settings : Proc(IWindowsParentalControls*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_visibility, @get_user_settings, @get_web_settings, @get_web_filter_info, @get_games_settings)
+    end
+  end
 
   @[Extern]
-  record IWindowsParentalControls, lpVtbl : IWindowsParentalControlsVtable* do
+  struct IWindowsParentalControls
     GUID = LibC::GUID.new(0x28b4d88b_u32, 0xe072_u16, 0x49e6_u16, StaticArray[0x80_u8, 0x4d_u8, 0x26_u8, 0xed_u8, 0xbe_u8, 0x21_u8, 0xa7_u8, 0xb9_u8])
+    getter lpVtbl : IWindowsParentalControlsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsParentalControls*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -740,17 +768,21 @@ module Win32cr::System::ParentalControls
   end
 
   @[Extern]
-
-  record IWPCProviderSupportVtable,
-    query_interface : Proc(IWPCProviderSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWPCProviderSupport*, UInt32),
-    release : Proc(IWPCProviderSupport*, UInt32),
-    get_current : Proc(IWPCProviderSupport*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IWPCProviderSupportVtable
+    getter query_interface : Proc(IWPCProviderSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWPCProviderSupport*, UInt32)
+    getter release : Proc(IWPCProviderSupport*, UInt32)
+    getter get_current : Proc(IWPCProviderSupport*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current)
+    end
+  end
 
   @[Extern]
-  record IWPCProviderSupport, lpVtbl : IWPCProviderSupportVtable* do
+  struct IWPCProviderSupport
     GUID = LibC::GUID.new(0x41eba572_u32, 0x23ed_u16, 0x4779_u16, StaticArray[0xbe_u8, 0xc1_u8, 0x8d_u8, 0xf9_u8, 0x62_u8, 0x6_u8, 0xc4_u8, 0x4c_u8])
+    getter lpVtbl : IWPCProviderSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWPCProviderSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -4,7 +4,7 @@ require "./../cryptography.cr"
 
 module Win32cr::Security::Cryptography::Catalog
   extend self
-  alias PFN_CDF_PARSE_ERROR_CALLBACK = Proc(UInt32, UInt32, Win32cr::Foundation::PWSTR, Void)
+  alias PFN_CDF_PARSE_ERROR_CALLBACK = Proc(UInt32, UInt32, Win32cr::Foundation::PWSTR, Nil)
 
   Szoid_catalog_list = "1.3.6.1.4.1.311.12.1.1"
   Szoid_catalog_list_member = "1.3.6.1.4.1.311.12.1.2"

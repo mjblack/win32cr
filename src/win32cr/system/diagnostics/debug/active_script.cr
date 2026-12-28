@@ -509,24 +509,28 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptSiteVtable,
-    query_interface : Proc(IActiveScriptSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptSite*, UInt32),
-    release : Proc(IActiveScriptSite*, UInt32),
-    get_lcid : Proc(IActiveScriptSite*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item_info : Proc(IActiveScriptSite*, Win32cr::Foundation::PWSTR, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT),
-    get_doc_version_string : Proc(IActiveScriptSite*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    on_script_terminate : Proc(IActiveScriptSite*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT),
-    on_state_change : Proc(IActiveScriptSite*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTSTATE, Win32cr::Foundation::HRESULT),
-    on_script_error : Proc(IActiveScriptSite*, Void*, Win32cr::Foundation::HRESULT),
-    on_enter_script : Proc(IActiveScriptSite*, Win32cr::Foundation::HRESULT),
-    on_leave_script : Proc(IActiveScriptSite*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptSiteVtable
+    getter query_interface : Proc(IActiveScriptSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptSite*, UInt32)
+    getter release : Proc(IActiveScriptSite*, UInt32)
+    getter get_lcid : Proc(IActiveScriptSite*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item_info : Proc(IActiveScriptSite*, Win32cr::Foundation::PWSTR, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter get_doc_version_string : Proc(IActiveScriptSite*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter on_script_terminate : Proc(IActiveScriptSite*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    getter on_state_change : Proc(IActiveScriptSite*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTSTATE, Win32cr::Foundation::HRESULT)
+    getter on_script_error : Proc(IActiveScriptSite*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_enter_script : Proc(IActiveScriptSite*, Win32cr::Foundation::HRESULT)
+    getter on_leave_script : Proc(IActiveScriptSite*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_lcid, @get_item_info, @get_doc_version_string, @on_script_terminate, @on_state_change, @on_script_error, @on_enter_script, @on_leave_script)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptSite, lpVtbl : IActiveScriptSiteVtable* do
+  struct IActiveScriptSite
     GUID = LibC::GUID.new(0xdb01a1e3_u32, 0xa42b_u16, 0x11cf_u16, StaticArray[0x8f_u8, 0x20_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x2c_u8, 0xd0_u8, 0x64_u8])
+    getter lpVtbl : IActiveScriptSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -564,19 +568,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptErrorVtable,
-    query_interface : Proc(IActiveScriptError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptError*, UInt32),
-    release : Proc(IActiveScriptError*, UInt32),
-    get_exception_info : Proc(IActiveScriptError*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT),
-    get_source_position : Proc(IActiveScriptError*, UInt32*, UInt32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_source_line_text : Proc(IActiveScriptError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptErrorVtable
+    getter query_interface : Proc(IActiveScriptError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptError*, UInt32)
+    getter release : Proc(IActiveScriptError*, UInt32)
+    getter get_exception_info : Proc(IActiveScriptError*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    getter get_source_position : Proc(IActiveScriptError*, UInt32*, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_source_line_text : Proc(IActiveScriptError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_exception_info, @get_source_position, @get_source_line_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptError, lpVtbl : IActiveScriptErrorVtable* do
+  struct IActiveScriptError
     GUID = LibC::GUID.new(0xeae1ba61_u32, 0xa4ed_u16, 0x11cf_u16, StaticArray[0x8f_u8, 0x20_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x2c_u8, 0xd0_u8, 0x64_u8])
+    getter lpVtbl : IActiveScriptErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -599,20 +607,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptError64Vtable,
-    query_interface : Proc(IActiveScriptError64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptError64*, UInt32),
-    release : Proc(IActiveScriptError64*, UInt32),
-    get_exception_info : Proc(IActiveScriptError64*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT),
-    get_source_position : Proc(IActiveScriptError64*, UInt32*, UInt32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_source_line_text : Proc(IActiveScriptError64*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_source_position64 : Proc(IActiveScriptError64*, UInt64*, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptError64Vtable
+    getter query_interface : Proc(IActiveScriptError64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptError64*, UInt32)
+    getter release : Proc(IActiveScriptError64*, UInt32)
+    getter get_exception_info : Proc(IActiveScriptError64*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    getter get_source_position : Proc(IActiveScriptError64*, UInt32*, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_source_line_text : Proc(IActiveScriptError64*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_source_position64 : Proc(IActiveScriptError64*, UInt64*, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_exception_info, @get_source_position, @get_source_line_text, @get_source_position64)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptError64, lpVtbl : IActiveScriptError64Vtable* do
+  struct IActiveScriptError64
     GUID = LibC::GUID.new(0xb21fb2a1_u32, 0x5b8f_u16, 0x4963_u16, StaticArray[0x8c_u8, 0x21_u8, 0x21_u8, 0x45_u8, 0xf_u8, 0x84_u8, 0xed_u8, 0x7f_u8])
+    getter lpVtbl : IActiveScriptError64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptError64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -638,18 +650,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptSiteWindowVtable,
-    query_interface : Proc(IActiveScriptSiteWindow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptSiteWindow*, UInt32),
-    release : Proc(IActiveScriptSiteWindow*, UInt32),
-    get_window : Proc(IActiveScriptSiteWindow*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    enable_modeless : Proc(IActiveScriptSiteWindow*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptSiteWindowVtable
+    getter query_interface : Proc(IActiveScriptSiteWindow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptSiteWindow*, UInt32)
+    getter release : Proc(IActiveScriptSiteWindow*, UInt32)
+    getter get_window : Proc(IActiveScriptSiteWindow*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter enable_modeless : Proc(IActiveScriptSiteWindow*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_window, @enable_modeless)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptSiteWindow, lpVtbl : IActiveScriptSiteWindowVtable* do
+  struct IActiveScriptSiteWindow
     GUID = LibC::GUID.new(0xd10f6761_u32, 0x83e9_u16, 0x11cf_u16, StaticArray[0x8f_u8, 0x20_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x2c_u8, 0xd0_u8, 0x64_u8])
+    getter lpVtbl : IActiveScriptSiteWindowVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptSiteWindow*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -669,17 +685,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptSiteUIControlVtable,
-    query_interface : Proc(IActiveScriptSiteUIControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptSiteUIControl*, UInt32),
-    release : Proc(IActiveScriptSiteUIControl*, UInt32),
-    get_ui_behavior : Proc(IActiveScriptSiteUIControl*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTUICITEM, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTUICHANDLING*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptSiteUIControlVtable
+    getter query_interface : Proc(IActiveScriptSiteUIControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptSiteUIControl*, UInt32)
+    getter release : Proc(IActiveScriptSiteUIControl*, UInt32)
+    getter get_ui_behavior : Proc(IActiveScriptSiteUIControl*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTUICITEM, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTUICHANDLING*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ui_behavior)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptSiteUIControl, lpVtbl : IActiveScriptSiteUIControlVtable* do
+  struct IActiveScriptSiteUIControl
     GUID = LibC::GUID.new(0xaedae97e_u32, 0xd7ee_u16, 0x4796_u16, StaticArray[0xb9_u8, 0x60_u8, 0x7f_u8, 0x9_u8, 0x2a_u8, 0xe8_u8, 0x44_u8, 0xab_u8])
+    getter lpVtbl : IActiveScriptSiteUIControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptSiteUIControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -696,17 +716,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptSiteInterruptPollVtable,
-    query_interface : Proc(IActiveScriptSiteInterruptPoll*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptSiteInterruptPoll*, UInt32),
-    release : Proc(IActiveScriptSiteInterruptPoll*, UInt32),
-    query_continue : Proc(IActiveScriptSiteInterruptPoll*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptSiteInterruptPollVtable
+    getter query_interface : Proc(IActiveScriptSiteInterruptPoll*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptSiteInterruptPoll*, UInt32)
+    getter release : Proc(IActiveScriptSiteInterruptPoll*, UInt32)
+    getter query_continue : Proc(IActiveScriptSiteInterruptPoll*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_continue)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptSiteInterruptPoll, lpVtbl : IActiveScriptSiteInterruptPollVtable* do
+  struct IActiveScriptSiteInterruptPoll
     GUID = LibC::GUID.new(0x539698a0_u32, 0xcdca_u16, 0x11cf_u16, StaticArray[0xa5_u8, 0xeb_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x47_u8, 0xa0_u8, 0x63_u8])
+    getter lpVtbl : IActiveScriptSiteInterruptPollVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptSiteInterruptPoll*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -723,29 +747,33 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptVtable,
-    query_interface : Proc(IActiveScript*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScript*, UInt32),
-    release : Proc(IActiveScript*, UInt32),
-    set_script_site : Proc(IActiveScript*, Void*, Win32cr::Foundation::HRESULT),
-    get_script_site : Proc(IActiveScript*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_script_state : Proc(IActiveScript*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTSTATE, Win32cr::Foundation::HRESULT),
-    get_script_state : Proc(IActiveScript*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTSTATE*, Win32cr::Foundation::HRESULT),
-    close : Proc(IActiveScript*, Win32cr::Foundation::HRESULT),
-    add_named_item : Proc(IActiveScript*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    add_type_lib : Proc(IActiveScript*, LibC::GUID*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_script_dispatch : Proc(IActiveScript*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_current_script_thread_id : Proc(IActiveScript*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_script_thread_id : Proc(IActiveScript*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_script_thread_state : Proc(IActiveScript*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTTHREADSTATE*, Win32cr::Foundation::HRESULT),
-    interrupt_script_thread : Proc(IActiveScript*, UInt32, Win32cr::System::Com::EXCEPINFO*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IActiveScript*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptVtable
+    getter query_interface : Proc(IActiveScript*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScript*, UInt32)
+    getter release : Proc(IActiveScript*, UInt32)
+    getter set_script_site : Proc(IActiveScript*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_script_site : Proc(IActiveScript*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_script_state : Proc(IActiveScript*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTSTATE, Win32cr::Foundation::HRESULT)
+    getter get_script_state : Proc(IActiveScript*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTSTATE*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IActiveScript*, Win32cr::Foundation::HRESULT)
+    getter add_named_item : Proc(IActiveScript*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_type_lib : Proc(IActiveScript*, LibC::GUID*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_script_dispatch : Proc(IActiveScript*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_script_thread_id : Proc(IActiveScript*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_script_thread_id : Proc(IActiveScript*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_script_thread_state : Proc(IActiveScript*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTTHREADSTATE*, Win32cr::Foundation::HRESULT)
+    getter interrupt_script_thread : Proc(IActiveScript*, UInt32, Win32cr::System::Com::EXCEPINFO*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IActiveScript*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_script_site, @get_script_site, @set_script_state, @get_script_state, @close, @add_named_item, @add_type_lib, @get_script_dispatch, @get_current_script_thread_id, @get_script_thread_id, @get_script_thread_state, @interrupt_script_thread, @clone)
+    end
+  end
 
   @[Extern]
-  record IActiveScript, lpVtbl : IActiveScriptVtable* do
+  struct IActiveScript
     GUID = LibC::GUID.new(0xbb1a2ae1_u32, 0xa4f9_u16, 0x11cf_u16, StaticArray[0x8f_u8, 0x20_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x2c_u8, 0xd0_u8, 0x64_u8])
+    getter lpVtbl : IActiveScriptVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScript*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -798,19 +826,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptParse32Vtable,
-    query_interface : Proc(IActiveScriptParse32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptParse32*, UInt32),
-    release : Proc(IActiveScriptParse32*, UInt32),
-    init_new : Proc(IActiveScriptParse32*, Win32cr::Foundation::HRESULT),
-    add_scriptlet : Proc(IActiveScriptParse32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BSTR*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT),
-    parse_script_text : Proc(IActiveScriptParse32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptParse32Vtable
+    getter query_interface : Proc(IActiveScriptParse32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptParse32*, UInt32)
+    getter release : Proc(IActiveScriptParse32*, UInt32)
+    getter init_new : Proc(IActiveScriptParse32*, Win32cr::Foundation::HRESULT)
+    getter add_scriptlet : Proc(IActiveScriptParse32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BSTR*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    getter parse_script_text : Proc(IActiveScriptParse32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init_new, @add_scriptlet, @parse_script_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptParse32, lpVtbl : IActiveScriptParse32Vtable* do
+  struct IActiveScriptParse32
     GUID = LibC::GUID.new(0xbb1a2ae2_u32, 0xa4f9_u16, 0x11cf_u16, StaticArray[0x8f_u8, 0x20_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x2c_u8, 0xd0_u8, 0x64_u8])
+    getter lpVtbl : IActiveScriptParse32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptParse32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -833,19 +865,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptParse64Vtable,
-    query_interface : Proc(IActiveScriptParse64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptParse64*, UInt32),
-    release : Proc(IActiveScriptParse64*, UInt32),
-    init_new : Proc(IActiveScriptParse64*, Win32cr::Foundation::HRESULT),
-    add_scriptlet : Proc(IActiveScriptParse64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Win32cr::Foundation::BSTR*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT),
-    parse_script_text : Proc(IActiveScriptParse64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptParse64Vtable
+    getter query_interface : Proc(IActiveScriptParse64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptParse64*, UInt32)
+    getter release : Proc(IActiveScriptParse64*, UInt32)
+    getter init_new : Proc(IActiveScriptParse64*, Win32cr::Foundation::HRESULT)
+    getter add_scriptlet : Proc(IActiveScriptParse64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Win32cr::Foundation::BSTR*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    getter parse_script_text : Proc(IActiveScriptParse64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init_new, @add_scriptlet, @parse_script_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptParse64, lpVtbl : IActiveScriptParse64Vtable* do
+  struct IActiveScriptParse64
     GUID = LibC::GUID.new(0xc7ef7658_u32, 0xe1ee_u16, 0x480e_u16, StaticArray[0x97_u8, 0xea_u8, 0xd5_u8, 0x2c_u8, 0xb4_u8, 0xd7_u8, 0x6d_u8, 0x17_u8])
+    getter lpVtbl : IActiveScriptParse64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptParse64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -868,17 +904,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptParseProcedureOld32Vtable,
-    query_interface : Proc(IActiveScriptParseProcedureOld32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptParseProcedureOld32*, UInt32),
-    release : Proc(IActiveScriptParseProcedureOld32*, UInt32),
-    parse_procedure_text : Proc(IActiveScriptParseProcedureOld32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptParseProcedureOld32Vtable
+    getter query_interface : Proc(IActiveScriptParseProcedureOld32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptParseProcedureOld32*, UInt32)
+    getter release : Proc(IActiveScriptParseProcedureOld32*, UInt32)
+    getter parse_procedure_text : Proc(IActiveScriptParseProcedureOld32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_procedure_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptParseProcedureOld32, lpVtbl : IActiveScriptParseProcedureOld32Vtable* do
+  struct IActiveScriptParseProcedureOld32
     GUID = LibC::GUID.new(0x1cff0050_u32, 0x6fdd_u16, 0x11d0_u16, StaticArray[0x93_u8, 0x28_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0xca_u8, 0xa9_u8])
+    getter lpVtbl : IActiveScriptParseProcedureOld32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptParseProcedureOld32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -895,17 +935,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptParseProcedureOld64Vtable,
-    query_interface : Proc(IActiveScriptParseProcedureOld64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptParseProcedureOld64*, UInt32),
-    release : Proc(IActiveScriptParseProcedureOld64*, UInt32),
-    parse_procedure_text : Proc(IActiveScriptParseProcedureOld64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptParseProcedureOld64Vtable
+    getter query_interface : Proc(IActiveScriptParseProcedureOld64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptParseProcedureOld64*, UInt32)
+    getter release : Proc(IActiveScriptParseProcedureOld64*, UInt32)
+    getter parse_procedure_text : Proc(IActiveScriptParseProcedureOld64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_procedure_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptParseProcedureOld64, lpVtbl : IActiveScriptParseProcedureOld64Vtable* do
+  struct IActiveScriptParseProcedureOld64
     GUID = LibC::GUID.new(0x21f57128_u32, 0x8c9_u16, 0x4638_u16, StaticArray[0xba_u8, 0x12_u8, 0x22_u8, 0xd1_u8, 0x5d_u8, 0x88_u8, 0xdc_u8, 0x5c_u8])
+    getter lpVtbl : IActiveScriptParseProcedureOld64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptParseProcedureOld64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -922,17 +966,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptParseProcedure32Vtable,
-    query_interface : Proc(IActiveScriptParseProcedure32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptParseProcedure32*, UInt32),
-    release : Proc(IActiveScriptParseProcedure32*, UInt32),
-    parse_procedure_text : Proc(IActiveScriptParseProcedure32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptParseProcedure32Vtable
+    getter query_interface : Proc(IActiveScriptParseProcedure32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptParseProcedure32*, UInt32)
+    getter release : Proc(IActiveScriptParseProcedure32*, UInt32)
+    getter parse_procedure_text : Proc(IActiveScriptParseProcedure32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_procedure_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptParseProcedure32, lpVtbl : IActiveScriptParseProcedure32Vtable* do
+  struct IActiveScriptParseProcedure32
     GUID = LibC::GUID.new(0xaa5b6a80_u32, 0xb834_u16, 0x11d0_u16, StaticArray[0x93_u8, 0x2f_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0xca_u8, 0xa9_u8])
+    getter lpVtbl : IActiveScriptParseProcedure32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptParseProcedure32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -949,17 +997,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptParseProcedure64Vtable,
-    query_interface : Proc(IActiveScriptParseProcedure64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptParseProcedure64*, UInt32),
-    release : Proc(IActiveScriptParseProcedure64*, UInt32),
-    parse_procedure_text : Proc(IActiveScriptParseProcedure64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptParseProcedure64Vtable
+    getter query_interface : Proc(IActiveScriptParseProcedure64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptParseProcedure64*, UInt32)
+    getter release : Proc(IActiveScriptParseProcedure64*, UInt32)
+    getter parse_procedure_text : Proc(IActiveScriptParseProcedure64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_procedure_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptParseProcedure64, lpVtbl : IActiveScriptParseProcedure64Vtable* do
+  struct IActiveScriptParseProcedure64
     GUID = LibC::GUID.new(0xc64713b6_u32, 0xe029_u16, 0x4cc5_u16, StaticArray[0x92_u8, 0x0_u8, 0x43_u8, 0x8b_u8, 0x72_u8, 0x89_u8, 0xb_u8, 0x6a_u8])
+    getter lpVtbl : IActiveScriptParseProcedure64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptParseProcedure64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -976,17 +1028,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptParseProcedure2_32Vtable,
-    query_interface : Proc(IActiveScriptParseProcedure2_32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptParseProcedure2_32*, UInt32),
-    release : Proc(IActiveScriptParseProcedure2_32*, UInt32),
-    parse_procedure_text : Proc(IActiveScriptParseProcedure2_32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptParseProcedure2_32Vtable
+    getter query_interface : Proc(IActiveScriptParseProcedure2_32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptParseProcedure2_32*, UInt32)
+    getter release : Proc(IActiveScriptParseProcedure2_32*, UInt32)
+    getter parse_procedure_text : Proc(IActiveScriptParseProcedure2_32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_procedure_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptParseProcedure2_32, lpVtbl : IActiveScriptParseProcedure2_32Vtable* do
+  struct IActiveScriptParseProcedure2_32
     GUID = LibC::GUID.new(0x71ee5b20_u32, 0xfb04_u16, 0x11d1_u16, StaticArray[0xb3_u8, 0xa8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0xe8_u8, 0xb2_u8])
+    getter lpVtbl : IActiveScriptParseProcedure2_32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptParseProcedure2_32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1003,17 +1059,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptParseProcedure2_64Vtable,
-    query_interface : Proc(IActiveScriptParseProcedure2_64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptParseProcedure2_64*, UInt32),
-    release : Proc(IActiveScriptParseProcedure2_64*, UInt32),
-    parse_procedure_text : Proc(IActiveScriptParseProcedure2_64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptParseProcedure2_64Vtable
+    getter query_interface : Proc(IActiveScriptParseProcedure2_64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptParseProcedure2_64*, UInt32)
+    getter release : Proc(IActiveScriptParseProcedure2_64*, UInt32)
+    getter parse_procedure_text : Proc(IActiveScriptParseProcedure2_64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_procedure_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptParseProcedure2_64, lpVtbl : IActiveScriptParseProcedure2_64Vtable* do
+  struct IActiveScriptParseProcedure2_64
     GUID = LibC::GUID.new(0xfe7c4271_u32, 0x210c_u16, 0x448d_u16, StaticArray[0x9f_u8, 0x54_u8, 0x76_u8, 0xda_u8, 0xb7_u8, 0x4_u8, 0x7b_u8, 0x28_u8])
+    getter lpVtbl : IActiveScriptParseProcedure2_64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptParseProcedure2_64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1030,19 +1090,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptEncodeVtable,
-    query_interface : Proc(IActiveScriptEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptEncode*, UInt32),
-    release : Proc(IActiveScriptEncode*, UInt32),
-    encode_section : Proc(IActiveScriptEncode*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    decode_script : Proc(IActiveScriptEncode*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_encode_prog_id : Proc(IActiveScriptEncode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptEncodeVtable
+    getter query_interface : Proc(IActiveScriptEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptEncode*, UInt32)
+    getter release : Proc(IActiveScriptEncode*, UInt32)
+    getter encode_section : Proc(IActiveScriptEncode*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter decode_script : Proc(IActiveScriptEncode*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_encode_prog_id : Proc(IActiveScriptEncode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @encode_section, @decode_script, @get_encode_prog_id)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptEncode, lpVtbl : IActiveScriptEncodeVtable* do
+  struct IActiveScriptEncode
     GUID = LibC::GUID.new(0xbb1a2ae3_u32, 0xa4f9_u16, 0x11cf_u16, StaticArray[0x8f_u8, 0x20_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x2c_u8, 0xd0_u8, 0x64_u8])
+    getter lpVtbl : IActiveScriptEncodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptEncode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1065,17 +1129,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptHostEncodeVtable,
-    query_interface : Proc(IActiveScriptHostEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptHostEncode*, UInt32),
-    release : Proc(IActiveScriptHostEncode*, UInt32),
-    encode_script_host_file : Proc(IActiveScriptHostEncode*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptHostEncodeVtable
+    getter query_interface : Proc(IActiveScriptHostEncode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptHostEncode*, UInt32)
+    getter release : Proc(IActiveScriptHostEncode*, UInt32)
+    getter encode_script_host_file : Proc(IActiveScriptHostEncode*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @encode_script_host_file)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptHostEncode, lpVtbl : IActiveScriptHostEncodeVtable* do
+  struct IActiveScriptHostEncode
     GUID = LibC::GUID.new(0xbee9b76e_u32, 0xcfe3_u16, 0x11d1_u16, StaticArray[0xb7_u8, 0x47_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xb0_u8, 0x85_u8])
+    getter lpVtbl : IActiveScriptHostEncodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptHostEncode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1092,17 +1160,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IBindEventHandlerVtable,
-    query_interface : Proc(IBindEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBindEventHandler*, UInt32),
-    release : Proc(IBindEventHandler*, UInt32),
-    bind_handler : Proc(IBindEventHandler*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IBindEventHandlerVtable
+    getter query_interface : Proc(IBindEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBindEventHandler*, UInt32)
+    getter release : Proc(IBindEventHandler*, UInt32)
+    getter bind_handler : Proc(IBindEventHandler*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @bind_handler)
+    end
+  end
 
   @[Extern]
-  record IBindEventHandler, lpVtbl : IBindEventHandlerVtable* do
+  struct IBindEventHandler
     GUID = LibC::GUID.new(0x63cdbcb0_u32, 0xc1b1_u16, 0x11d0_u16, StaticArray[0x93_u8, 0x36_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0xca_u8, 0xa9_u8])
+    getter lpVtbl : IBindEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBindEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1119,19 +1191,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptStatsVtable,
-    query_interface : Proc(IActiveScriptStats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptStats*, UInt32),
-    release : Proc(IActiveScriptStats*, UInt32),
-    get_stat : Proc(IActiveScriptStats*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_stat_ex : Proc(IActiveScriptStats*, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset_stats : Proc(IActiveScriptStats*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptStatsVtable
+    getter query_interface : Proc(IActiveScriptStats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptStats*, UInt32)
+    getter release : Proc(IActiveScriptStats*, UInt32)
+    getter get_stat : Proc(IActiveScriptStats*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_stat_ex : Proc(IActiveScriptStats*, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset_stats : Proc(IActiveScriptStats*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_stat, @get_stat_ex, @reset_stats)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptStats, lpVtbl : IActiveScriptStatsVtable* do
+  struct IActiveScriptStats
     GUID = LibC::GUID.new(0xb8da6310_u32, 0xe19b_u16, 0x11d0_u16, StaticArray[0x93_u8, 0x3c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0xca_u8, 0xa9_u8])
+    getter lpVtbl : IActiveScriptStatsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptStats*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1154,18 +1230,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptPropertyVtable,
-    query_interface : Proc(IActiveScriptProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProperty*, UInt32),
-    release : Proc(IActiveScriptProperty*, UInt32),
-    get_property : Proc(IActiveScriptProperty*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IActiveScriptProperty*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptPropertyVtable
+    getter query_interface : Proc(IActiveScriptProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProperty*, UInt32)
+    getter release : Proc(IActiveScriptProperty*, UInt32)
+    getter get_property : Proc(IActiveScriptProperty*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IActiveScriptProperty*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property, @set_property)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProperty, lpVtbl : IActiveScriptPropertyVtable* do
+  struct IActiveScriptProperty
     GUID = LibC::GUID.new(0x4954e0d0_u32, 0xfbc7_u16, 0x11d1_u16, StaticArray[0x84_u8, 0x10_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0xc3_u8, 0xfb_u8, 0xfc_u8])
+    getter lpVtbl : IActiveScriptPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1185,17 +1265,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record ITridentEventSinkVtable,
-    query_interface : Proc(ITridentEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITridentEventSink*, UInt32),
-    release : Proc(ITridentEventSink*, UInt32),
-    fire_event : Proc(ITridentEventSink*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
-
+  struct ITridentEventSinkVtable
+    getter query_interface : Proc(ITridentEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITridentEventSink*, UInt32)
+    getter release : Proc(ITridentEventSink*, UInt32)
+    getter fire_event : Proc(ITridentEventSink*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @fire_event)
+    end
+  end
 
   @[Extern]
-  record ITridentEventSink, lpVtbl : ITridentEventSinkVtable* do
+  struct ITridentEventSink
     GUID = LibC::GUID.new(0x1dc9ca50_u32, 0x6ef_u16, 0x11d2_u16, StaticArray[0x84_u8, 0x15_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0xc3_u8, 0xfb_u8, 0xfc_u8])
+    getter lpVtbl : ITridentEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITridentEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1212,17 +1296,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptGarbageCollectorVtable,
-    query_interface : Proc(IActiveScriptGarbageCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptGarbageCollector*, UInt32),
-    release : Proc(IActiveScriptGarbageCollector*, UInt32),
-    collect_garbage : Proc(IActiveScriptGarbageCollector*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTGCTYPE, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptGarbageCollectorVtable
+    getter query_interface : Proc(IActiveScriptGarbageCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptGarbageCollector*, UInt32)
+    getter release : Proc(IActiveScriptGarbageCollector*, UInt32)
+    getter collect_garbage : Proc(IActiveScriptGarbageCollector*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTGCTYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @collect_garbage)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptGarbageCollector, lpVtbl : IActiveScriptGarbageCollectorVtable* do
+  struct IActiveScriptGarbageCollector
     GUID = LibC::GUID.new(0x6aa2c4a0_u32, 0x2b53_u16, 0x11d4_u16, StaticArray[0xa2_u8, 0xa0_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0xd3_u8, 0x50_u8, 0x90_u8])
+    getter lpVtbl : IActiveScriptGarbageCollectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptGarbageCollector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1239,17 +1327,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptSIPInfoVtable,
-    query_interface : Proc(IActiveScriptSIPInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptSIPInfo*, UInt32),
-    release : Proc(IActiveScriptSIPInfo*, UInt32),
-    get_sipoid : Proc(IActiveScriptSIPInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptSIPInfoVtable
+    getter query_interface : Proc(IActiveScriptSIPInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptSIPInfo*, UInt32)
+    getter release : Proc(IActiveScriptSIPInfo*, UInt32)
+    getter get_sipoid : Proc(IActiveScriptSIPInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_sipoid)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptSIPInfo, lpVtbl : IActiveScriptSIPInfoVtable* do
+  struct IActiveScriptSIPInfo
     GUID = LibC::GUID.new(0x764651d0_u32, 0x38de_u16, 0x11d4_u16, StaticArray[0xa2_u8, 0xa3_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0xd3_u8, 0x50_u8, 0x90_u8])
+    getter lpVtbl : IActiveScriptSIPInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptSIPInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1266,17 +1358,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptSiteTraceInfoVtable,
-    query_interface : Proc(IActiveScriptSiteTraceInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptSiteTraceInfo*, UInt32),
-    release : Proc(IActiveScriptSiteTraceInfo*, UInt32),
-    send_script_trace_info : Proc(IActiveScriptSiteTraceInfo*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTTRACEINFO, LibC::GUID, UInt32, Int32, Int32, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptSiteTraceInfoVtable
+    getter query_interface : Proc(IActiveScriptSiteTraceInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptSiteTraceInfo*, UInt32)
+    getter release : Proc(IActiveScriptSiteTraceInfo*, UInt32)
+    getter send_script_trace_info : Proc(IActiveScriptSiteTraceInfo*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPTTRACEINFO, LibC::GUID, UInt32, Int32, Int32, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @send_script_trace_info)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptSiteTraceInfo, lpVtbl : IActiveScriptSiteTraceInfoVtable* do
+  struct IActiveScriptSiteTraceInfo
     GUID = LibC::GUID.new(0x4b7272ae_u32, 0x1955_u16, 0x4bfe_u16, StaticArray[0x98_u8, 0xb0_u8, 0x78_u8, 0x6_u8, 0x21_u8, 0x88_u8, 0x85_u8, 0x69_u8])
+    getter lpVtbl : IActiveScriptSiteTraceInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptSiteTraceInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1293,18 +1389,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptTraceInfoVtable,
-    query_interface : Proc(IActiveScriptTraceInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptTraceInfo*, UInt32),
-    release : Proc(IActiveScriptTraceInfo*, UInt32),
-    start_script_tracing : Proc(IActiveScriptTraceInfo*, Void*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    stop_script_tracing : Proc(IActiveScriptTraceInfo*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptTraceInfoVtable
+    getter query_interface : Proc(IActiveScriptTraceInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptTraceInfo*, UInt32)
+    getter release : Proc(IActiveScriptTraceInfo*, UInt32)
+    getter start_script_tracing : Proc(IActiveScriptTraceInfo*, Void*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter stop_script_tracing : Proc(IActiveScriptTraceInfo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_script_tracing, @stop_script_tracing)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptTraceInfo, lpVtbl : IActiveScriptTraceInfoVtable* do
+  struct IActiveScriptTraceInfo
     GUID = LibC::GUID.new(0xc35456e7_u32, 0xbebf_u16, 0x4a1b_u16, StaticArray[0x86_u8, 0xa9_u8, 0x24_u8, 0xd5_u8, 0x6b_u8, 0xe8_u8, 0xb3_u8, 0x69_u8])
+    getter lpVtbl : IActiveScriptTraceInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptTraceInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1324,17 +1424,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptStringCompareVtable,
-    query_interface : Proc(IActiveScriptStringCompare*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptStringCompare*, UInt32),
-    release : Proc(IActiveScriptStringCompare*, UInt32),
-    str_comp : Proc(IActiveScriptStringCompare*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptStringCompareVtable
+    getter query_interface : Proc(IActiveScriptStringCompare*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptStringCompare*, UInt32)
+    getter release : Proc(IActiveScriptStringCompare*, UInt32)
+    getter str_comp : Proc(IActiveScriptStringCompare*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @str_comp)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptStringCompare, lpVtbl : IActiveScriptStringCompareVtable* do
+  struct IActiveScriptStringCompare
     GUID = LibC::GUID.new(0x58562769_u32, 0xed52_u16, 0x42f7_u16, StaticArray[0x84_u8, 0x3_u8, 0x49_u8, 0x63_u8, 0x51_u8, 0x4e_u8, 0x1f_u8, 0x11_u8])
+    getter lpVtbl : IActiveScriptStringCompareVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptStringCompare*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1351,19 +1455,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptDebug32Vtable,
-    query_interface : Proc(IActiveScriptDebug32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptDebug32*, UInt32),
-    release : Proc(IActiveScriptDebug32*, UInt32),
-    get_script_text_attributes : Proc(IActiveScriptDebug32*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    get_scriptlet_text_attributes : Proc(IActiveScriptDebug32*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    enum_code_contexts_of_position : Proc(IActiveScriptDebug32*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptDebug32Vtable
+    getter query_interface : Proc(IActiveScriptDebug32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptDebug32*, UInt32)
+    getter release : Proc(IActiveScriptDebug32*, UInt32)
+    getter get_script_text_attributes : Proc(IActiveScriptDebug32*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_scriptlet_text_attributes : Proc(IActiveScriptDebug32*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter enum_code_contexts_of_position : Proc(IActiveScriptDebug32*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_script_text_attributes, @get_scriptlet_text_attributes, @enum_code_contexts_of_position)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptDebug32, lpVtbl : IActiveScriptDebug32Vtable* do
+  struct IActiveScriptDebug32
     GUID = LibC::GUID.new(0x51973c10_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IActiveScriptDebug32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptDebug32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1386,19 +1494,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptDebug64Vtable,
-    query_interface : Proc(IActiveScriptDebug64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptDebug64*, UInt32),
-    release : Proc(IActiveScriptDebug64*, UInt32),
-    get_script_text_attributes : Proc(IActiveScriptDebug64*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    get_scriptlet_text_attributes : Proc(IActiveScriptDebug64*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    enum_code_contexts_of_position : Proc(IActiveScriptDebug64*, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptDebug64Vtable
+    getter query_interface : Proc(IActiveScriptDebug64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptDebug64*, UInt32)
+    getter release : Proc(IActiveScriptDebug64*, UInt32)
+    getter get_script_text_attributes : Proc(IActiveScriptDebug64*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_scriptlet_text_attributes : Proc(IActiveScriptDebug64*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter enum_code_contexts_of_position : Proc(IActiveScriptDebug64*, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_script_text_attributes, @get_scriptlet_text_attributes, @enum_code_contexts_of_position)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptDebug64, lpVtbl : IActiveScriptDebug64Vtable* do
+  struct IActiveScriptDebug64
     GUID = LibC::GUID.new(0xbc437e23_u32, 0xf5b8_u16, 0x47f4_u16, StaticArray[0xbb_u8, 0x79_u8, 0x7d_u8, 0x1c_u8, 0xe5_u8, 0x48_u8, 0x3b_u8, 0x86_u8])
+    getter lpVtbl : IActiveScriptDebug64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptDebug64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1421,20 +1533,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptSiteDebug32Vtable,
-    query_interface : Proc(IActiveScriptSiteDebug32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptSiteDebug32*, UInt32),
-    release : Proc(IActiveScriptSiteDebug32*, UInt32),
-    get_document_context_from_position : Proc(IActiveScriptSiteDebug32*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_application : Proc(IActiveScriptSiteDebug32*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_application_node : Proc(IActiveScriptSiteDebug32*, Void**, Win32cr::Foundation::HRESULT),
-    on_script_error_debug : Proc(IActiveScriptSiteDebug32*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptSiteDebug32Vtable
+    getter query_interface : Proc(IActiveScriptSiteDebug32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptSiteDebug32*, UInt32)
+    getter release : Proc(IActiveScriptSiteDebug32*, UInt32)
+    getter get_document_context_from_position : Proc(IActiveScriptSiteDebug32*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_application : Proc(IActiveScriptSiteDebug32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_application_node : Proc(IActiveScriptSiteDebug32*, Void**, Win32cr::Foundation::HRESULT)
+    getter on_script_error_debug : Proc(IActiveScriptSiteDebug32*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_document_context_from_position, @get_application, @get_root_application_node, @on_script_error_debug)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptSiteDebug32, lpVtbl : IActiveScriptSiteDebug32Vtable* do
+  struct IActiveScriptSiteDebug32
     GUID = LibC::GUID.new(0x51973c11_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IActiveScriptSiteDebug32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptSiteDebug32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1460,20 +1576,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptSiteDebug64Vtable,
-    query_interface : Proc(IActiveScriptSiteDebug64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptSiteDebug64*, UInt32),
-    release : Proc(IActiveScriptSiteDebug64*, UInt32),
-    get_document_context_from_position : Proc(IActiveScriptSiteDebug64*, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_application : Proc(IActiveScriptSiteDebug64*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_application_node : Proc(IActiveScriptSiteDebug64*, Void**, Win32cr::Foundation::HRESULT),
-    on_script_error_debug : Proc(IActiveScriptSiteDebug64*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptSiteDebug64Vtable
+    getter query_interface : Proc(IActiveScriptSiteDebug64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptSiteDebug64*, UInt32)
+    getter release : Proc(IActiveScriptSiteDebug64*, UInt32)
+    getter get_document_context_from_position : Proc(IActiveScriptSiteDebug64*, UInt64, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_application : Proc(IActiveScriptSiteDebug64*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_application_node : Proc(IActiveScriptSiteDebug64*, Void**, Win32cr::Foundation::HRESULT)
+    getter on_script_error_debug : Proc(IActiveScriptSiteDebug64*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_document_context_from_position, @get_application, @get_root_application_node, @on_script_error_debug)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptSiteDebug64, lpVtbl : IActiveScriptSiteDebug64Vtable* do
+  struct IActiveScriptSiteDebug64
     GUID = LibC::GUID.new(0xd6b96b0a_u32, 0x7463_u16, 0x402c_u16, StaticArray[0x92_u8, 0xac_u8, 0x89_u8, 0x98_u8, 0x42_u8, 0x26_u8, 0x94_u8, 0x2f_u8])
+    getter lpVtbl : IActiveScriptSiteDebug64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptSiteDebug64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1499,17 +1619,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptSiteDebugExVtable,
-    query_interface : Proc(IActiveScriptSiteDebugEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptSiteDebugEx*, UInt32),
-    release : Proc(IActiveScriptSiteDebugEx*, UInt32),
-    on_can_not_jit_script_error_debug : Proc(IActiveScriptSiteDebugEx*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptSiteDebugExVtable
+    getter query_interface : Proc(IActiveScriptSiteDebugEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptSiteDebugEx*, UInt32)
+    getter release : Proc(IActiveScriptSiteDebugEx*, UInt32)
+    getter on_can_not_jit_script_error_debug : Proc(IActiveScriptSiteDebugEx*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_can_not_jit_script_error_debug)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptSiteDebugEx, lpVtbl : IActiveScriptSiteDebugExVtable* do
+  struct IActiveScriptSiteDebugEx
     GUID = LibC::GUID.new(0xbb722ccb_u32, 0x6ad2_u16, 0x41c6_u16, StaticArray[0xb7_u8, 0x80_u8, 0xaf_u8, 0x9c_u8, 0x3_u8, 0xee_u8, 0x69_u8, 0xf5_u8])
+    getter lpVtbl : IActiveScriptSiteDebugExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptSiteDebugEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1526,21 +1650,25 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptErrorDebugVtable,
-    query_interface : Proc(IActiveScriptErrorDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptErrorDebug*, UInt32),
-    release : Proc(IActiveScriptErrorDebug*, UInt32),
-    get_exception_info : Proc(IActiveScriptErrorDebug*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT),
-    get_source_position : Proc(IActiveScriptErrorDebug*, UInt32*, UInt32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_source_line_text : Proc(IActiveScriptErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_document_context : Proc(IActiveScriptErrorDebug*, Void**, Win32cr::Foundation::HRESULT),
-    get_stack_frame : Proc(IActiveScriptErrorDebug*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptErrorDebugVtable
+    getter query_interface : Proc(IActiveScriptErrorDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptErrorDebug*, UInt32)
+    getter release : Proc(IActiveScriptErrorDebug*, UInt32)
+    getter get_exception_info : Proc(IActiveScriptErrorDebug*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    getter get_source_position : Proc(IActiveScriptErrorDebug*, UInt32*, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_source_line_text : Proc(IActiveScriptErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_document_context : Proc(IActiveScriptErrorDebug*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stack_frame : Proc(IActiveScriptErrorDebug*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_exception_info, @get_source_position, @get_source_line_text, @get_document_context, @get_stack_frame)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptErrorDebug, lpVtbl : IActiveScriptErrorDebugVtable* do
+  struct IActiveScriptErrorDebug
     GUID = LibC::GUID.new(0x51973c12_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IActiveScriptErrorDebugVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptErrorDebug*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1569,18 +1697,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugCodeContextVtable,
-    query_interface : Proc(IDebugCodeContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugCodeContext*, UInt32),
-    release : Proc(IDebugCodeContext*, UInt32),
-    get_document_context : Proc(IDebugCodeContext*, Void**, Win32cr::Foundation::HRESULT),
-    set_break_point : Proc(IDebugCodeContext*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKPOINT_STATE, Win32cr::Foundation::HRESULT)
-
+  struct IDebugCodeContextVtable
+    getter query_interface : Proc(IDebugCodeContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugCodeContext*, UInt32)
+    getter release : Proc(IDebugCodeContext*, UInt32)
+    getter get_document_context : Proc(IDebugCodeContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_break_point : Proc(IDebugCodeContext*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKPOINT_STATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_document_context, @set_break_point)
+    end
+  end
 
   @[Extern]
-  record IDebugCodeContext, lpVtbl : IDebugCodeContextVtable* do
+  struct IDebugCodeContext
     GUID = LibC::GUID.new(0x51973c13_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugCodeContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugCodeContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1600,21 +1732,25 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugExpressionVtable,
-    query_interface : Proc(IDebugExpression*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugExpression*, UInt32),
-    release : Proc(IDebugExpression*, UInt32),
-    start : Proc(IDebugExpression*, Void*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IDebugExpression*, Win32cr::Foundation::HRESULT),
-    query_is_complete : Proc(IDebugExpression*, Win32cr::Foundation::HRESULT),
-    get_result_as_string : Proc(IDebugExpression*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_result_as_debug_property : Proc(IDebugExpression*, Win32cr::Foundation::HRESULT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugExpressionVtable
+    getter query_interface : Proc(IDebugExpression*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugExpression*, UInt32)
+    getter release : Proc(IDebugExpression*, UInt32)
+    getter start : Proc(IDebugExpression*, Void*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IDebugExpression*, Win32cr::Foundation::HRESULT)
+    getter query_is_complete : Proc(IDebugExpression*, Win32cr::Foundation::HRESULT)
+    getter get_result_as_string : Proc(IDebugExpression*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_result_as_debug_property : Proc(IDebugExpression*, Win32cr::Foundation::HRESULT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @abort, @query_is_complete, @get_result_as_string, @get_result_as_debug_property)
+    end
+  end
 
   @[Extern]
-  record IDebugExpression, lpVtbl : IDebugExpressionVtable* do
+  struct IDebugExpression
     GUID = LibC::GUID.new(0x51973c14_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugExpressionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugExpression*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1643,18 +1779,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugExpressionContextVtable,
-    query_interface : Proc(IDebugExpressionContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugExpressionContext*, UInt32),
-    release : Proc(IDebugExpressionContext*, UInt32),
-    parse_language_text : Proc(IDebugExpressionContext*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_language_info : Proc(IDebugExpressionContext*, Win32cr::Foundation::BSTR*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugExpressionContextVtable
+    getter query_interface : Proc(IDebugExpressionContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugExpressionContext*, UInt32)
+    getter release : Proc(IDebugExpressionContext*, UInt32)
+    getter parse_language_text : Proc(IDebugExpressionContext*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_language_info : Proc(IDebugExpressionContext*, Win32cr::Foundation::BSTR*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_language_text, @get_language_info)
+    end
+  end
 
   @[Extern]
-  record IDebugExpressionContext, lpVtbl : IDebugExpressionContextVtable* do
+  struct IDebugExpressionContext
     GUID = LibC::GUID.new(0x51973c15_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugExpressionContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugExpressionContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1674,17 +1814,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugExpressionCallBackVtable,
-    query_interface : Proc(IDebugExpressionCallBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugExpressionCallBack*, UInt32),
-    release : Proc(IDebugExpressionCallBack*, UInt32),
-    onComplete : Proc(IDebugExpressionCallBack*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugExpressionCallBackVtable
+    getter query_interface : Proc(IDebugExpressionCallBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugExpressionCallBack*, UInt32)
+    getter release : Proc(IDebugExpressionCallBack*, UInt32)
+    getter onComplete : Proc(IDebugExpressionCallBack*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @onComplete)
+    end
+  end
 
   @[Extern]
-  record IDebugExpressionCallBack, lpVtbl : IDebugExpressionCallBackVtable* do
+  struct IDebugExpressionCallBack
     GUID = LibC::GUID.new(0x51973c16_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugExpressionCallBackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugExpressionCallBack*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1701,21 +1845,25 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugStackFrameVtable,
-    query_interface : Proc(IDebugStackFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugStackFrame*, UInt32),
-    release : Proc(IDebugStackFrame*, UInt32),
-    get_code_context : Proc(IDebugStackFrame*, Void**, Win32cr::Foundation::HRESULT),
-    get_description_string : Proc(IDebugStackFrame*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_language_string : Proc(IDebugStackFrame*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_thread : Proc(IDebugStackFrame*, Void**, Win32cr::Foundation::HRESULT),
-    get_debug_property : Proc(IDebugStackFrame*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugStackFrameVtable
+    getter query_interface : Proc(IDebugStackFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugStackFrame*, UInt32)
+    getter release : Proc(IDebugStackFrame*, UInt32)
+    getter get_code_context : Proc(IDebugStackFrame*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_description_string : Proc(IDebugStackFrame*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_language_string : Proc(IDebugStackFrame*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_thread : Proc(IDebugStackFrame*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_debug_property : Proc(IDebugStackFrame*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_code_context, @get_description_string, @get_language_string, @get_thread, @get_debug_property)
+    end
+  end
 
   @[Extern]
-  record IDebugStackFrame, lpVtbl : IDebugStackFrameVtable* do
+  struct IDebugStackFrame
     GUID = LibC::GUID.new(0x51973c17_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugStackFrameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugStackFrame*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1744,17 +1892,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugStackFrameSnifferVtable,
-    query_interface : Proc(IDebugStackFrameSniffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugStackFrameSniffer*, UInt32),
-    release : Proc(IDebugStackFrameSniffer*, UInt32),
-    enum_stack_frames : Proc(IDebugStackFrameSniffer*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugStackFrameSnifferVtable
+    getter query_interface : Proc(IDebugStackFrameSniffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugStackFrameSniffer*, UInt32)
+    getter release : Proc(IDebugStackFrameSniffer*, UInt32)
+    getter enum_stack_frames : Proc(IDebugStackFrameSniffer*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_stack_frames)
+    end
+  end
 
   @[Extern]
-  record IDebugStackFrameSniffer, lpVtbl : IDebugStackFrameSnifferVtable* do
+  struct IDebugStackFrameSniffer
     GUID = LibC::GUID.new(0x51973c18_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugStackFrameSnifferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugStackFrameSniffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1771,18 +1923,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugStackFrameSnifferEx32Vtable,
-    query_interface : Proc(IDebugStackFrameSnifferEx32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugStackFrameSnifferEx32*, UInt32),
-    release : Proc(IDebugStackFrameSnifferEx32*, UInt32),
-    enum_stack_frames : Proc(IDebugStackFrameSnifferEx32*, Void**, Win32cr::Foundation::HRESULT),
-    enum_stack_frames_ex32 : Proc(IDebugStackFrameSnifferEx32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugStackFrameSnifferEx32Vtable
+    getter query_interface : Proc(IDebugStackFrameSnifferEx32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugStackFrameSnifferEx32*, UInt32)
+    getter release : Proc(IDebugStackFrameSnifferEx32*, UInt32)
+    getter enum_stack_frames : Proc(IDebugStackFrameSnifferEx32*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_stack_frames_ex32 : Proc(IDebugStackFrameSnifferEx32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_stack_frames, @enum_stack_frames_ex32)
+    end
+  end
 
   @[Extern]
-  record IDebugStackFrameSnifferEx32, lpVtbl : IDebugStackFrameSnifferEx32Vtable* do
+  struct IDebugStackFrameSnifferEx32
     GUID = LibC::GUID.new(0x51973c19_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugStackFrameSnifferEx32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugStackFrameSnifferEx32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1802,18 +1958,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugStackFrameSnifferEx64Vtable,
-    query_interface : Proc(IDebugStackFrameSnifferEx64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugStackFrameSnifferEx64*, UInt32),
-    release : Proc(IDebugStackFrameSnifferEx64*, UInt32),
-    enum_stack_frames : Proc(IDebugStackFrameSnifferEx64*, Void**, Win32cr::Foundation::HRESULT),
-    enum_stack_frames_ex64 : Proc(IDebugStackFrameSnifferEx64*, UInt64, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugStackFrameSnifferEx64Vtable
+    getter query_interface : Proc(IDebugStackFrameSnifferEx64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugStackFrameSnifferEx64*, UInt32)
+    getter release : Proc(IDebugStackFrameSnifferEx64*, UInt32)
+    getter enum_stack_frames : Proc(IDebugStackFrameSnifferEx64*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_stack_frames_ex64 : Proc(IDebugStackFrameSnifferEx64*, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_stack_frames, @enum_stack_frames_ex64)
+    end
+  end
 
   @[Extern]
-  record IDebugStackFrameSnifferEx64, lpVtbl : IDebugStackFrameSnifferEx64Vtable* do
+  struct IDebugStackFrameSnifferEx64
     GUID = LibC::GUID.new(0x8cd12af4_u32, 0x49c1_u16, 0x4d52_u16, StaticArray[0x8d_u8, 0x8a_u8, 0xc1_u8, 0x46_u8, 0xf4_u8, 0x75_u8, 0x81_u8, 0xaa_u8])
+    getter lpVtbl : IDebugStackFrameSnifferEx64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugStackFrameSnifferEx64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1833,19 +1993,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugSyncOperationVtable,
-    query_interface : Proc(IDebugSyncOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugSyncOperation*, UInt32),
-    release : Proc(IDebugSyncOperation*, UInt32),
-    get_target_thread : Proc(IDebugSyncOperation*, Void**, Win32cr::Foundation::HRESULT),
-    execute : Proc(IDebugSyncOperation*, Void**, Win32cr::Foundation::HRESULT),
-    in_progress_abort : Proc(IDebugSyncOperation*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugSyncOperationVtable
+    getter query_interface : Proc(IDebugSyncOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugSyncOperation*, UInt32)
+    getter release : Proc(IDebugSyncOperation*, UInt32)
+    getter get_target_thread : Proc(IDebugSyncOperation*, Void**, Win32cr::Foundation::HRESULT)
+    getter execute : Proc(IDebugSyncOperation*, Void**, Win32cr::Foundation::HRESULT)
+    getter in_progress_abort : Proc(IDebugSyncOperation*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_target_thread, @execute, @in_progress_abort)
+    end
+  end
 
   @[Extern]
-  record IDebugSyncOperation, lpVtbl : IDebugSyncOperationVtable* do
+  struct IDebugSyncOperation
     GUID = LibC::GUID.new(0x51973c1a_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugSyncOperationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugSyncOperation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1868,21 +2032,25 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugAsyncOperationVtable,
-    query_interface : Proc(IDebugAsyncOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugAsyncOperation*, UInt32),
-    release : Proc(IDebugAsyncOperation*, UInt32),
-    get_sync_debug_operation : Proc(IDebugAsyncOperation*, Void**, Win32cr::Foundation::HRESULT),
-    start : Proc(IDebugAsyncOperation*, Void*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IDebugAsyncOperation*, Win32cr::Foundation::HRESULT),
-    query_is_complete : Proc(IDebugAsyncOperation*, Win32cr::Foundation::HRESULT),
-    get_result : Proc(IDebugAsyncOperation*, Win32cr::Foundation::HRESULT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugAsyncOperationVtable
+    getter query_interface : Proc(IDebugAsyncOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugAsyncOperation*, UInt32)
+    getter release : Proc(IDebugAsyncOperation*, UInt32)
+    getter get_sync_debug_operation : Proc(IDebugAsyncOperation*, Void**, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IDebugAsyncOperation*, Void*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IDebugAsyncOperation*, Win32cr::Foundation::HRESULT)
+    getter query_is_complete : Proc(IDebugAsyncOperation*, Win32cr::Foundation::HRESULT)
+    getter get_result : Proc(IDebugAsyncOperation*, Win32cr::Foundation::HRESULT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_sync_debug_operation, @start, @abort, @query_is_complete, @get_result)
+    end
+  end
 
   @[Extern]
-  record IDebugAsyncOperation, lpVtbl : IDebugAsyncOperationVtable* do
+  struct IDebugAsyncOperation
     GUID = LibC::GUID.new(0x51973c1b_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugAsyncOperationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugAsyncOperation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1911,17 +2079,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugAsyncOperationCallBackVtable,
-    query_interface : Proc(IDebugAsyncOperationCallBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugAsyncOperationCallBack*, UInt32),
-    release : Proc(IDebugAsyncOperationCallBack*, UInt32),
-    onComplete : Proc(IDebugAsyncOperationCallBack*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugAsyncOperationCallBackVtable
+    getter query_interface : Proc(IDebugAsyncOperationCallBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugAsyncOperationCallBack*, UInt32)
+    getter release : Proc(IDebugAsyncOperationCallBack*, UInt32)
+    getter onComplete : Proc(IDebugAsyncOperationCallBack*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @onComplete)
+    end
+  end
 
   @[Extern]
-  record IDebugAsyncOperationCallBack, lpVtbl : IDebugAsyncOperationCallBackVtable* do
+  struct IDebugAsyncOperationCallBack
     GUID = LibC::GUID.new(0x51973c1c_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugAsyncOperationCallBackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugAsyncOperationCallBack*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1938,20 +2110,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IEnumDebugCodeContextsVtable,
-    query_interface : Proc(IEnumDebugCodeContexts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDebugCodeContexts*, UInt32),
-    release : Proc(IEnumDebugCodeContexts*, UInt32),
-    next__ : Proc(IEnumDebugCodeContexts*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDebugCodeContexts*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDebugCodeContexts*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDebugCodeContexts*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDebugCodeContextsVtable
+    getter query_interface : Proc(IEnumDebugCodeContexts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDebugCodeContexts*, UInt32)
+    getter release : Proc(IEnumDebugCodeContexts*, UInt32)
+    getter next__ : Proc(IEnumDebugCodeContexts*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDebugCodeContexts*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDebugCodeContexts*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDebugCodeContexts*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDebugCodeContexts, lpVtbl : IEnumDebugCodeContextsVtable* do
+  struct IEnumDebugCodeContexts
     GUID = LibC::GUID.new(0x51973c1d_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IEnumDebugCodeContextsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDebugCodeContexts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1977,20 +2153,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IEnumDebugStackFramesVtable,
-    query_interface : Proc(IEnumDebugStackFrames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDebugStackFrames*, UInt32),
-    release : Proc(IEnumDebugStackFrames*, UInt32),
-    next__ : Proc(IEnumDebugStackFrames*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::DebugStackFrameDescriptor*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDebugStackFrames*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDebugStackFrames*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDebugStackFrames*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDebugStackFramesVtable
+    getter query_interface : Proc(IEnumDebugStackFrames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDebugStackFrames*, UInt32)
+    getter release : Proc(IEnumDebugStackFrames*, UInt32)
+    getter next__ : Proc(IEnumDebugStackFrames*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::DebugStackFrameDescriptor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDebugStackFrames*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDebugStackFrames*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDebugStackFrames*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDebugStackFrames, lpVtbl : IEnumDebugStackFramesVtable* do
+  struct IEnumDebugStackFrames
     GUID = LibC::GUID.new(0x51973c1e_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IEnumDebugStackFramesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDebugStackFrames*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2016,21 +2196,25 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IEnumDebugStackFrames64Vtable,
-    query_interface : Proc(IEnumDebugStackFrames64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDebugStackFrames64*, UInt32),
-    release : Proc(IEnumDebugStackFrames64*, UInt32),
-    next__ : Proc(IEnumDebugStackFrames64*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::DebugStackFrameDescriptor*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDebugStackFrames64*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDebugStackFrames64*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDebugStackFrames64*, Void**, Win32cr::Foundation::HRESULT),
-    next64 : Proc(IEnumDebugStackFrames64*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::DebugStackFrameDescriptor64*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDebugStackFrames64Vtable
+    getter query_interface : Proc(IEnumDebugStackFrames64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDebugStackFrames64*, UInt32)
+    getter release : Proc(IEnumDebugStackFrames64*, UInt32)
+    getter next__ : Proc(IEnumDebugStackFrames64*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::DebugStackFrameDescriptor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDebugStackFrames64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDebugStackFrames64*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDebugStackFrames64*, Void**, Win32cr::Foundation::HRESULT)
+    getter next64 : Proc(IEnumDebugStackFrames64*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::DebugStackFrameDescriptor64*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @next64)
+    end
+  end
 
   @[Extern]
-  record IEnumDebugStackFrames64, lpVtbl : IEnumDebugStackFrames64Vtable* do
+  struct IEnumDebugStackFrames64
     GUID = LibC::GUID.new(0xdc38853_u32, 0xc1b0_u16, 0x4176_u16, StaticArray[0xa9_u8, 0x84_u8, 0xb2_u8, 0x98_u8, 0x36_u8, 0x10_u8, 0x27_u8, 0xaf_u8])
+    getter lpVtbl : IEnumDebugStackFrames64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDebugStackFrames64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2059,18 +2243,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentInfoVtable,
-    query_interface : Proc(IDebugDocumentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentInfo*, UInt32),
-    release : Proc(IDebugDocumentInfo*, UInt32),
-    get_name : Proc(IDebugDocumentInfo*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_document_class_id : Proc(IDebugDocumentInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentInfoVtable
+    getter query_interface : Proc(IDebugDocumentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentInfo*, UInt32)
+    getter release : Proc(IDebugDocumentInfo*, UInt32)
+    getter get_name : Proc(IDebugDocumentInfo*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_document_class_id : Proc(IDebugDocumentInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_document_class_id)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentInfo, lpVtbl : IDebugDocumentInfoVtable* do
+  struct IDebugDocumentInfo
     GUID = LibC::GUID.new(0x51973c1f_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2090,19 +2278,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentProviderVtable,
-    query_interface : Proc(IDebugDocumentProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentProvider*, UInt32),
-    release : Proc(IDebugDocumentProvider*, UInt32),
-    get_name : Proc(IDebugDocumentProvider*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_document_class_id : Proc(IDebugDocumentProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_document : Proc(IDebugDocumentProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentProviderVtable
+    getter query_interface : Proc(IDebugDocumentProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentProvider*, UInt32)
+    getter release : Proc(IDebugDocumentProvider*, UInt32)
+    getter get_name : Proc(IDebugDocumentProvider*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_document_class_id : Proc(IDebugDocumentProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_document : Proc(IDebugDocumentProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_document_class_id, @get_document)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentProvider, lpVtbl : IDebugDocumentProviderVtable* do
+  struct IDebugDocumentProvider
     GUID = LibC::GUID.new(0x51973c20_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2125,18 +2317,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentVtable,
-    query_interface : Proc(IDebugDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocument*, UInt32),
-    release : Proc(IDebugDocument*, UInt32),
-    get_name : Proc(IDebugDocument*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_document_class_id : Proc(IDebugDocument*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentVtable
+    getter query_interface : Proc(IDebugDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocument*, UInt32)
+    getter release : Proc(IDebugDocument*, UInt32)
+    getter get_name : Proc(IDebugDocument*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_document_class_id : Proc(IDebugDocument*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_document_class_id)
+    end
+  end
 
   @[Extern]
-  record IDebugDocument, lpVtbl : IDebugDocumentVtable* do
+  struct IDebugDocument
     GUID = LibC::GUID.new(0x51973c21_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocument*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2156,25 +2352,29 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentTextVtable,
-    query_interface : Proc(IDebugDocumentText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentText*, UInt32),
-    release : Proc(IDebugDocumentText*, UInt32),
-    get_name : Proc(IDebugDocumentText*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_document_class_id : Proc(IDebugDocumentText*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_document_attributes : Proc(IDebugDocumentText*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IDebugDocumentText*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_position_of_line : Proc(IDebugDocumentText*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_line_of_position : Proc(IDebugDocumentText*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IDebugDocumentText*, UInt32, Win32cr::Foundation::PWSTR, UInt16*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_position_of_context : Proc(IDebugDocumentText*, Void*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_context_of_position : Proc(IDebugDocumentText*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentTextVtable
+    getter query_interface : Proc(IDebugDocumentText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentText*, UInt32)
+    getter release : Proc(IDebugDocumentText*, UInt32)
+    getter get_name : Proc(IDebugDocumentText*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_document_class_id : Proc(IDebugDocumentText*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_document_attributes : Proc(IDebugDocumentText*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IDebugDocumentText*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_position_of_line : Proc(IDebugDocumentText*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_line_of_position : Proc(IDebugDocumentText*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IDebugDocumentText*, UInt32, Win32cr::Foundation::PWSTR, UInt16*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_position_of_context : Proc(IDebugDocumentText*, Void*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_context_of_position : Proc(IDebugDocumentText*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_document_class_id, @get_document_attributes, @get_size, @get_position_of_line, @get_line_of_position, @get_text, @get_position_of_context, @get_context_of_position)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentText, lpVtbl : IDebugDocumentTextVtable* do
+  struct IDebugDocumentText
     GUID = LibC::GUID.new(0x51973c22_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentTextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentText*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2215,22 +2415,26 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentTextEventsVtable,
-    query_interface : Proc(IDebugDocumentTextEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentTextEvents*, UInt32),
-    release : Proc(IDebugDocumentTextEvents*, UInt32),
-    onDestroy : Proc(IDebugDocumentTextEvents*, Win32cr::Foundation::HRESULT),
-    onInsertText : Proc(IDebugDocumentTextEvents*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    onRemoveText : Proc(IDebugDocumentTextEvents*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    onReplaceText : Proc(IDebugDocumentTextEvents*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    onUpdateTextAttributes : Proc(IDebugDocumentTextEvents*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    onUpdateDocumentAttributes : Proc(IDebugDocumentTextEvents*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentTextEventsVtable
+    getter query_interface : Proc(IDebugDocumentTextEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentTextEvents*, UInt32)
+    getter release : Proc(IDebugDocumentTextEvents*, UInt32)
+    getter onDestroy : Proc(IDebugDocumentTextEvents*, Win32cr::Foundation::HRESULT)
+    getter onInsertText : Proc(IDebugDocumentTextEvents*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter onRemoveText : Proc(IDebugDocumentTextEvents*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter onReplaceText : Proc(IDebugDocumentTextEvents*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter onUpdateTextAttributes : Proc(IDebugDocumentTextEvents*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter onUpdateDocumentAttributes : Proc(IDebugDocumentTextEvents*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @onDestroy, @onInsertText, @onRemoveText, @onReplaceText, @onUpdateTextAttributes, @onUpdateDocumentAttributes)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentTextEvents, lpVtbl : IDebugDocumentTextEventsVtable* do
+  struct IDebugDocumentTextEvents
     GUID = LibC::GUID.new(0x51973c23_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentTextEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentTextEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2262,28 +2466,32 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentTextAuthorVtable,
-    query_interface : Proc(IDebugDocumentTextAuthor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentTextAuthor*, UInt32),
-    release : Proc(IDebugDocumentTextAuthor*, UInt32),
-    get_name : Proc(IDebugDocumentTextAuthor*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_document_class_id : Proc(IDebugDocumentTextAuthor*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_document_attributes : Proc(IDebugDocumentTextAuthor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IDebugDocumentTextAuthor*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_position_of_line : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_line_of_position : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IDebugDocumentTextAuthor*, UInt32, Win32cr::Foundation::PWSTR, UInt16*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_position_of_context : Proc(IDebugDocumentTextAuthor*, Void*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_context_of_position : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_text : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_text : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    replace_text : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentTextAuthorVtable
+    getter query_interface : Proc(IDebugDocumentTextAuthor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentTextAuthor*, UInt32)
+    getter release : Proc(IDebugDocumentTextAuthor*, UInt32)
+    getter get_name : Proc(IDebugDocumentTextAuthor*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_document_class_id : Proc(IDebugDocumentTextAuthor*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_document_attributes : Proc(IDebugDocumentTextAuthor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IDebugDocumentTextAuthor*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_position_of_line : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_line_of_position : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IDebugDocumentTextAuthor*, UInt32, Win32cr::Foundation::PWSTR, UInt16*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_position_of_context : Proc(IDebugDocumentTextAuthor*, Void*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_context_of_position : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_text : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_text : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter replace_text : Proc(IDebugDocumentTextAuthor*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_document_class_id, @get_document_attributes, @get_size, @get_position_of_line, @get_line_of_position, @get_text, @get_position_of_context, @get_context_of_position, @insert_text, @remove_text, @replace_text)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentTextAuthor, lpVtbl : IDebugDocumentTextAuthorVtable* do
+  struct IDebugDocumentTextAuthor
     GUID = LibC::GUID.new(0x51973c24_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentTextAuthorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentTextAuthor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2333,19 +2541,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentTextExternalAuthorVtable,
-    query_interface : Proc(IDebugDocumentTextExternalAuthor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentTextExternalAuthor*, UInt32),
-    release : Proc(IDebugDocumentTextExternalAuthor*, UInt32),
-    get_path_name : Proc(IDebugDocumentTextExternalAuthor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_file_name : Proc(IDebugDocumentTextExternalAuthor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    notify_changed : Proc(IDebugDocumentTextExternalAuthor*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentTextExternalAuthorVtable
+    getter query_interface : Proc(IDebugDocumentTextExternalAuthor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentTextExternalAuthor*, UInt32)
+    getter release : Proc(IDebugDocumentTextExternalAuthor*, UInt32)
+    getter get_path_name : Proc(IDebugDocumentTextExternalAuthor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_file_name : Proc(IDebugDocumentTextExternalAuthor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter notify_changed : Proc(IDebugDocumentTextExternalAuthor*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_path_name, @get_file_name, @notify_changed)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentTextExternalAuthor, lpVtbl : IDebugDocumentTextExternalAuthorVtable* do
+  struct IDebugDocumentTextExternalAuthor
     GUID = LibC::GUID.new(0x51973c25_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentTextExternalAuthorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentTextExternalAuthor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2368,34 +2580,38 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentHelper32Vtable,
-    query_interface : Proc(IDebugDocumentHelper32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentHelper32*, UInt32),
-    release : Proc(IDebugDocumentHelper32*, UInt32),
-    init : Proc(IDebugDocumentHelper32*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    attach : Proc(IDebugDocumentHelper32*, Void*, Win32cr::Foundation::HRESULT),
-    detach : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::HRESULT),
-    add_unicode_text : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_dbcs_text : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    set_debug_document_host : Proc(IDebugDocumentHelper32*, Void*, Win32cr::Foundation::HRESULT),
-    add_deferred_text : Proc(IDebugDocumentHelper32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    define_script_block : Proc(IDebugDocumentHelper32*, UInt32, UInt32, Void*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
-    set_default_text_attr : Proc(IDebugDocumentHelper32*, UInt16, Win32cr::Foundation::HRESULT),
-    set_text_attributes : Proc(IDebugDocumentHelper32*, UInt32, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    set_long_name : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_short_name : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_document_attr : Proc(IDebugDocumentHelper32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_debug_application_node : Proc(IDebugDocumentHelper32*, Void**, Win32cr::Foundation::HRESULT),
-    get_script_block_info : Proc(IDebugDocumentHelper32*, UInt32, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_debug_document_context : Proc(IDebugDocumentHelper32*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    bring_document_to_top : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::HRESULT),
-    bring_document_context_to_top : Proc(IDebugDocumentHelper32*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentHelper32Vtable
+    getter query_interface : Proc(IDebugDocumentHelper32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentHelper32*, UInt32)
+    getter release : Proc(IDebugDocumentHelper32*, UInt32)
+    getter init : Proc(IDebugDocumentHelper32*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter attach : Proc(IDebugDocumentHelper32*, Void*, Win32cr::Foundation::HRESULT)
+    getter detach : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::HRESULT)
+    getter add_unicode_text : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_dbcs_text : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter set_debug_document_host : Proc(IDebugDocumentHelper32*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_deferred_text : Proc(IDebugDocumentHelper32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_script_block : Proc(IDebugDocumentHelper32*, UInt32, UInt32, Void*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_default_text_attr : Proc(IDebugDocumentHelper32*, UInt16, Win32cr::Foundation::HRESULT)
+    getter set_text_attributes : Proc(IDebugDocumentHelper32*, UInt32, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_long_name : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_short_name : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_document_attr : Proc(IDebugDocumentHelper32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_debug_application_node : Proc(IDebugDocumentHelper32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_script_block_info : Proc(IDebugDocumentHelper32*, UInt32, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_debug_document_context : Proc(IDebugDocumentHelper32*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter bring_document_to_top : Proc(IDebugDocumentHelper32*, Win32cr::Foundation::HRESULT)
+    getter bring_document_context_to_top : Proc(IDebugDocumentHelper32*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init, @attach, @detach, @add_unicode_text, @add_dbcs_text, @set_debug_document_host, @add_deferred_text, @define_script_block, @set_default_text_attr, @set_text_attributes, @set_long_name, @set_short_name, @set_document_attr, @get_debug_application_node, @get_script_block_info, @create_debug_document_context, @bring_document_to_top, @bring_document_context_to_top)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentHelper32, lpVtbl : IDebugDocumentHelper32Vtable* do
+  struct IDebugDocumentHelper32
     GUID = LibC::GUID.new(0x51973c26_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentHelper32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentHelper32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2463,34 +2679,38 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentHelper64Vtable,
-    query_interface : Proc(IDebugDocumentHelper64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentHelper64*, UInt32),
-    release : Proc(IDebugDocumentHelper64*, UInt32),
-    init : Proc(IDebugDocumentHelper64*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    attach : Proc(IDebugDocumentHelper64*, Void*, Win32cr::Foundation::HRESULT),
-    detach : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::HRESULT),
-    add_unicode_text : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_dbcs_text : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    set_debug_document_host : Proc(IDebugDocumentHelper64*, Void*, Win32cr::Foundation::HRESULT),
-    add_deferred_text : Proc(IDebugDocumentHelper64*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    define_script_block : Proc(IDebugDocumentHelper64*, UInt32, UInt32, Void*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT),
-    set_default_text_attr : Proc(IDebugDocumentHelper64*, UInt16, Win32cr::Foundation::HRESULT),
-    set_text_attributes : Proc(IDebugDocumentHelper64*, UInt32, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    set_long_name : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_short_name : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_document_attr : Proc(IDebugDocumentHelper64*, UInt32, Win32cr::Foundation::HRESULT),
-    get_debug_application_node : Proc(IDebugDocumentHelper64*, Void**, Win32cr::Foundation::HRESULT),
-    get_script_block_info : Proc(IDebugDocumentHelper64*, UInt64, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_debug_document_context : Proc(IDebugDocumentHelper64*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    bring_document_to_top : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::HRESULT),
-    bring_document_context_to_top : Proc(IDebugDocumentHelper64*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentHelper64Vtable
+    getter query_interface : Proc(IDebugDocumentHelper64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentHelper64*, UInt32)
+    getter release : Proc(IDebugDocumentHelper64*, UInt32)
+    getter init : Proc(IDebugDocumentHelper64*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter attach : Proc(IDebugDocumentHelper64*, Void*, Win32cr::Foundation::HRESULT)
+    getter detach : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::HRESULT)
+    getter add_unicode_text : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_dbcs_text : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter set_debug_document_host : Proc(IDebugDocumentHelper64*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_deferred_text : Proc(IDebugDocumentHelper64*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_script_block : Proc(IDebugDocumentHelper64*, UInt32, UInt32, Void*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_default_text_attr : Proc(IDebugDocumentHelper64*, UInt16, Win32cr::Foundation::HRESULT)
+    getter set_text_attributes : Proc(IDebugDocumentHelper64*, UInt32, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_long_name : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_short_name : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_document_attr : Proc(IDebugDocumentHelper64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_debug_application_node : Proc(IDebugDocumentHelper64*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_script_block_info : Proc(IDebugDocumentHelper64*, UInt64, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_debug_document_context : Proc(IDebugDocumentHelper64*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter bring_document_to_top : Proc(IDebugDocumentHelper64*, Win32cr::Foundation::HRESULT)
+    getter bring_document_context_to_top : Proc(IDebugDocumentHelper64*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init, @attach, @detach, @add_unicode_text, @add_dbcs_text, @set_debug_document_host, @add_deferred_text, @define_script_block, @set_default_text_attr, @set_text_attributes, @set_long_name, @set_short_name, @set_document_attr, @get_debug_application_node, @get_script_block_info, @create_debug_document_context, @bring_document_to_top, @bring_document_context_to_top)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentHelper64, lpVtbl : IDebugDocumentHelper64Vtable* do
+  struct IDebugDocumentHelper64
     GUID = LibC::GUID.new(0xc4c7363c_u32, 0x20fd_u16, 0x47f9_u16, StaticArray[0xbd_u8, 0x82_u8, 0x48_u8, 0x55_u8, 0xe0_u8, 0x15_u8, 0x8_u8, 0x71_u8])
+    getter lpVtbl : IDebugDocumentHelper64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentHelper64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2558,22 +2778,26 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentHostVtable,
-    query_interface : Proc(IDebugDocumentHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentHost*, UInt32),
-    release : Proc(IDebugDocumentHost*, UInt32),
-    get_deferred_text : Proc(IDebugDocumentHost*, UInt32, Win32cr::Foundation::PWSTR, UInt16*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_script_text_attributes : Proc(IDebugDocumentHost*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    on_create_document_context : Proc(IDebugDocumentHost*, Void**, Win32cr::Foundation::HRESULT),
-    get_path_name : Proc(IDebugDocumentHost*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_file_name : Proc(IDebugDocumentHost*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    notify_changed : Proc(IDebugDocumentHost*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentHostVtable
+    getter query_interface : Proc(IDebugDocumentHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentHost*, UInt32)
+    getter release : Proc(IDebugDocumentHost*, UInt32)
+    getter get_deferred_text : Proc(IDebugDocumentHost*, UInt32, Win32cr::Foundation::PWSTR, UInt16*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_script_text_attributes : Proc(IDebugDocumentHost*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter on_create_document_context : Proc(IDebugDocumentHost*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_path_name : Proc(IDebugDocumentHost*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_file_name : Proc(IDebugDocumentHost*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter notify_changed : Proc(IDebugDocumentHost*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_deferred_text, @get_script_text_attributes, @on_create_document_context, @get_path_name, @get_file_name, @notify_changed)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentHost, lpVtbl : IDebugDocumentHostVtable* do
+  struct IDebugDocumentHost
     GUID = LibC::GUID.new(0x51973c27_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentHostVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentHost*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2605,18 +2829,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugDocumentContextVtable,
-    query_interface : Proc(IDebugDocumentContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugDocumentContext*, UInt32),
-    release : Proc(IDebugDocumentContext*, UInt32),
-    get_document : Proc(IDebugDocumentContext*, Void**, Win32cr::Foundation::HRESULT),
-    enum_code_contexts : Proc(IDebugDocumentContext*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugDocumentContextVtable
+    getter query_interface : Proc(IDebugDocumentContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugDocumentContext*, UInt32)
+    getter release : Proc(IDebugDocumentContext*, UInt32)
+    getter get_document : Proc(IDebugDocumentContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_code_contexts : Proc(IDebugDocumentContext*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_document, @enum_code_contexts)
+    end
+  end
 
   @[Extern]
-  record IDebugDocumentContext, lpVtbl : IDebugDocumentContextVtable* do
+  struct IDebugDocumentContext
     GUID = LibC::GUID.new(0x51973c28_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugDocumentContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugDocumentContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2636,17 +2864,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugSessionProviderVtable,
-    query_interface : Proc(IDebugSessionProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugSessionProvider*, UInt32),
-    release : Proc(IDebugSessionProvider*, UInt32),
-    start_debug_session : Proc(IDebugSessionProvider*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugSessionProviderVtable
+    getter query_interface : Proc(IDebugSessionProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugSessionProvider*, UInt32)
+    getter release : Proc(IDebugSessionProvider*, UInt32)
+    getter start_debug_session : Proc(IDebugSessionProvider*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_debug_session)
+    end
+  end
 
   @[Extern]
-  record IDebugSessionProvider, lpVtbl : IDebugSessionProviderVtable* do
+  struct IDebugSessionProvider
     GUID = LibC::GUID.new(0x51973c29_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugSessionProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugSessionProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2663,22 +2895,26 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IApplicationDebuggerVtable,
-    query_interface : Proc(IApplicationDebugger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IApplicationDebugger*, UInt32),
-    release : Proc(IApplicationDebugger*, UInt32),
-    query_alive : Proc(IApplicationDebugger*, Win32cr::Foundation::HRESULT),
-    create_instance_at_debugger : Proc(IApplicationDebugger*, LibC::GUID*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    onDebugOutput : Proc(IApplicationDebugger*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    onHandleBreakPoint : Proc(IApplicationDebugger*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKREASON, Void*, Win32cr::Foundation::HRESULT),
-    onClose : Proc(IApplicationDebugger*, Win32cr::Foundation::HRESULT),
-    onDebuggerEvent : Proc(IApplicationDebugger*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IApplicationDebuggerVtable
+    getter query_interface : Proc(IApplicationDebugger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IApplicationDebugger*, UInt32)
+    getter release : Proc(IApplicationDebugger*, UInt32)
+    getter query_alive : Proc(IApplicationDebugger*, Win32cr::Foundation::HRESULT)
+    getter create_instance_at_debugger : Proc(IApplicationDebugger*, LibC::GUID*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter onDebugOutput : Proc(IApplicationDebugger*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter onHandleBreakPoint : Proc(IApplicationDebugger*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKREASON, Void*, Win32cr::Foundation::HRESULT)
+    getter onClose : Proc(IApplicationDebugger*, Win32cr::Foundation::HRESULT)
+    getter onDebuggerEvent : Proc(IApplicationDebugger*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_alive, @create_instance_at_debugger, @onDebugOutput, @onHandleBreakPoint, @onClose, @onDebuggerEvent)
+    end
+  end
 
   @[Extern]
-  record IApplicationDebugger, lpVtbl : IApplicationDebuggerVtable* do
+  struct IApplicationDebugger
     GUID = LibC::GUID.new(0x51973c2a_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IApplicationDebuggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IApplicationDebugger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2710,18 +2946,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IApplicationDebuggerUIVtable,
-    query_interface : Proc(IApplicationDebuggerUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IApplicationDebuggerUI*, UInt32),
-    release : Proc(IApplicationDebuggerUI*, UInt32),
-    bring_document_to_top : Proc(IApplicationDebuggerUI*, Void*, Win32cr::Foundation::HRESULT),
-    bring_document_context_to_top : Proc(IApplicationDebuggerUI*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IApplicationDebuggerUIVtable
+    getter query_interface : Proc(IApplicationDebuggerUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IApplicationDebuggerUI*, UInt32)
+    getter release : Proc(IApplicationDebuggerUI*, UInt32)
+    getter bring_document_to_top : Proc(IApplicationDebuggerUI*, Void*, Win32cr::Foundation::HRESULT)
+    getter bring_document_context_to_top : Proc(IApplicationDebuggerUI*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @bring_document_to_top, @bring_document_context_to_top)
+    end
+  end
 
   @[Extern]
-  record IApplicationDebuggerUI, lpVtbl : IApplicationDebuggerUIVtable* do
+  struct IApplicationDebuggerUI
     GUID = LibC::GUID.new(0x51973c2b_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IApplicationDebuggerUIVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IApplicationDebuggerUI*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2741,19 +2981,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IMachineDebugManagerVtable,
-    query_interface : Proc(IMachineDebugManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMachineDebugManager*, UInt32),
-    release : Proc(IMachineDebugManager*, UInt32),
-    add_application : Proc(IMachineDebugManager*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_application : Proc(IMachineDebugManager*, UInt32, Win32cr::Foundation::HRESULT),
-    enum_applications : Proc(IMachineDebugManager*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMachineDebugManagerVtable
+    getter query_interface : Proc(IMachineDebugManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMachineDebugManager*, UInt32)
+    getter release : Proc(IMachineDebugManager*, UInt32)
+    getter add_application : Proc(IMachineDebugManager*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_application : Proc(IMachineDebugManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_applications : Proc(IMachineDebugManager*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_application, @remove_application, @enum_applications)
+    end
+  end
 
   @[Extern]
-  record IMachineDebugManager, lpVtbl : IMachineDebugManagerVtable* do
+  struct IMachineDebugManager
     GUID = LibC::GUID.new(0x51973c2c_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IMachineDebugManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMachineDebugManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2776,19 +3020,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IMachineDebugManagerCookieVtable,
-    query_interface : Proc(IMachineDebugManagerCookie*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMachineDebugManagerCookie*, UInt32),
-    release : Proc(IMachineDebugManagerCookie*, UInt32),
-    add_application : Proc(IMachineDebugManagerCookie*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_application : Proc(IMachineDebugManagerCookie*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_applications : Proc(IMachineDebugManagerCookie*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMachineDebugManagerCookieVtable
+    getter query_interface : Proc(IMachineDebugManagerCookie*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMachineDebugManagerCookie*, UInt32)
+    getter release : Proc(IMachineDebugManagerCookie*, UInt32)
+    getter add_application : Proc(IMachineDebugManagerCookie*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_application : Proc(IMachineDebugManagerCookie*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_applications : Proc(IMachineDebugManagerCookie*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_application, @remove_application, @enum_applications)
+    end
+  end
 
   @[Extern]
-  record IMachineDebugManagerCookie, lpVtbl : IMachineDebugManagerCookieVtable* do
+  struct IMachineDebugManagerCookie
     GUID = LibC::GUID.new(0x51973c2d_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IMachineDebugManagerCookieVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMachineDebugManagerCookie*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2811,18 +3059,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IMachineDebugManagerEventsVtable,
-    query_interface : Proc(IMachineDebugManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMachineDebugManagerEvents*, UInt32),
-    release : Proc(IMachineDebugManagerEvents*, UInt32),
-    onAddApplication : Proc(IMachineDebugManagerEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    onRemoveApplication : Proc(IMachineDebugManagerEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMachineDebugManagerEventsVtable
+    getter query_interface : Proc(IMachineDebugManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMachineDebugManagerEvents*, UInt32)
+    getter release : Proc(IMachineDebugManagerEvents*, UInt32)
+    getter onAddApplication : Proc(IMachineDebugManagerEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter onRemoveApplication : Proc(IMachineDebugManagerEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @onAddApplication, @onRemoveApplication)
+    end
+  end
 
   @[Extern]
-  record IMachineDebugManagerEvents, lpVtbl : IMachineDebugManagerEventsVtable* do
+  struct IMachineDebugManagerEvents
     GUID = LibC::GUID.new(0x51973c2e_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IMachineDebugManagerEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMachineDebugManagerEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2842,21 +3094,25 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IProcessDebugManager32Vtable,
-    query_interface : Proc(IProcessDebugManager32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProcessDebugManager32*, UInt32),
-    release : Proc(IProcessDebugManager32*, UInt32),
-    create_application : Proc(IProcessDebugManager32*, Void**, Win32cr::Foundation::HRESULT),
-    get_default_application : Proc(IProcessDebugManager32*, Void**, Win32cr::Foundation::HRESULT),
-    add_application : Proc(IProcessDebugManager32*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_application : Proc(IProcessDebugManager32*, UInt32, Win32cr::Foundation::HRESULT),
-    create_debug_document_helper : Proc(IProcessDebugManager32*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IProcessDebugManager32Vtable
+    getter query_interface : Proc(IProcessDebugManager32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProcessDebugManager32*, UInt32)
+    getter release : Proc(IProcessDebugManager32*, UInt32)
+    getter create_application : Proc(IProcessDebugManager32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_application : Proc(IProcessDebugManager32*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_application : Proc(IProcessDebugManager32*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_application : Proc(IProcessDebugManager32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_debug_document_helper : Proc(IProcessDebugManager32*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_application, @get_default_application, @add_application, @remove_application, @create_debug_document_helper)
+    end
+  end
 
   @[Extern]
-  record IProcessDebugManager32, lpVtbl : IProcessDebugManager32Vtable* do
+  struct IProcessDebugManager32
     GUID = LibC::GUID.new(0x51973c2f_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IProcessDebugManager32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProcessDebugManager32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2885,21 +3141,25 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IProcessDebugManager64Vtable,
-    query_interface : Proc(IProcessDebugManager64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProcessDebugManager64*, UInt32),
-    release : Proc(IProcessDebugManager64*, UInt32),
-    create_application : Proc(IProcessDebugManager64*, Void**, Win32cr::Foundation::HRESULT),
-    get_default_application : Proc(IProcessDebugManager64*, Void**, Win32cr::Foundation::HRESULT),
-    add_application : Proc(IProcessDebugManager64*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_application : Proc(IProcessDebugManager64*, UInt32, Win32cr::Foundation::HRESULT),
-    create_debug_document_helper : Proc(IProcessDebugManager64*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IProcessDebugManager64Vtable
+    getter query_interface : Proc(IProcessDebugManager64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProcessDebugManager64*, UInt32)
+    getter release : Proc(IProcessDebugManager64*, UInt32)
+    getter create_application : Proc(IProcessDebugManager64*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_application : Proc(IProcessDebugManager64*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_application : Proc(IProcessDebugManager64*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_application : Proc(IProcessDebugManager64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_debug_document_helper : Proc(IProcessDebugManager64*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_application, @get_default_application, @add_application, @remove_application, @create_debug_document_helper)
+    end
+  end
 
   @[Extern]
-  record IProcessDebugManager64, lpVtbl : IProcessDebugManager64Vtable* do
+  struct IProcessDebugManager64
     GUID = LibC::GUID.new(0x56b9fc1c_u32, 0x63a9_u16, 0x4cc1_u16, StaticArray[0xac_u8, 0x21_u8, 0x8_u8, 0x7d_u8, 0x69_u8, 0xa1_u8, 0x7f_u8, 0xab_u8])
+    getter lpVtbl : IProcessDebugManager64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProcessDebugManager64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2928,27 +3188,31 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IRemoteDebugApplicationVtable,
-    query_interface : Proc(IRemoteDebugApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDebugApplication*, UInt32),
-    release : Proc(IRemoteDebugApplication*, UInt32),
-    resume_from_break_point : Proc(IRemoteDebugApplication*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION, Win32cr::Foundation::HRESULT),
-    cause_break : Proc(IRemoteDebugApplication*, Win32cr::Foundation::HRESULT),
-    connect_debugger : Proc(IRemoteDebugApplication*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect_debugger : Proc(IRemoteDebugApplication*, Win32cr::Foundation::HRESULT),
-    get_debugger : Proc(IRemoteDebugApplication*, Void**, Win32cr::Foundation::HRESULT),
-    create_instance_at_application : Proc(IRemoteDebugApplication*, LibC::GUID*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    query_alive : Proc(IRemoteDebugApplication*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(IRemoteDebugApplication*, Void**, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IRemoteDebugApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_root_node : Proc(IRemoteDebugApplication*, Void**, Win32cr::Foundation::HRESULT),
-    enum_global_expression_contexts : Proc(IRemoteDebugApplication*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDebugApplicationVtable
+    getter query_interface : Proc(IRemoteDebugApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDebugApplication*, UInt32)
+    getter release : Proc(IRemoteDebugApplication*, UInt32)
+    getter resume_from_break_point : Proc(IRemoteDebugApplication*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION, Win32cr::Foundation::HRESULT)
+    getter cause_break : Proc(IRemoteDebugApplication*, Win32cr::Foundation::HRESULT)
+    getter connect_debugger : Proc(IRemoteDebugApplication*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect_debugger : Proc(IRemoteDebugApplication*, Win32cr::Foundation::HRESULT)
+    getter get_debugger : Proc(IRemoteDebugApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instance_at_application : Proc(IRemoteDebugApplication*, LibC::GUID*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_alive : Proc(IRemoteDebugApplication*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(IRemoteDebugApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IRemoteDebugApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_root_node : Proc(IRemoteDebugApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_global_expression_contexts : Proc(IRemoteDebugApplication*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @resume_from_break_point, @cause_break, @connect_debugger, @disconnect_debugger, @get_debugger, @create_instance_at_application, @query_alive, @enum_threads, @get_name, @get_root_node, @enum_global_expression_contexts)
+    end
+  end
 
   @[Extern]
-  record IRemoteDebugApplication, lpVtbl : IRemoteDebugApplicationVtable* do
+  struct IRemoteDebugApplication
     GUID = LibC::GUID.new(0x51973c30_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IRemoteDebugApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDebugApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2995,47 +3259,51 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplication32Vtable,
-    query_interface : Proc(IDebugApplication32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplication32*, UInt32),
-    release : Proc(IDebugApplication32*, UInt32),
-    resume_from_break_point : Proc(IDebugApplication32*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION, Win32cr::Foundation::HRESULT),
-    cause_break : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT),
-    connect_debugger : Proc(IDebugApplication32*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect_debugger : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT),
-    get_debugger : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT),
-    create_instance_at_application : Proc(IDebugApplication32*, LibC::GUID*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    query_alive : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IDebugApplication32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_root_node : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT),
-    enum_global_expression_contexts : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDebugApplication32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    step_out_complete : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT),
-    debug_output : Proc(IDebugApplication32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    start_debug_session : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT),
-    handle_break_point : Proc(IDebugApplication32*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKREASON, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION*, Win32cr::Foundation::HRESULT),
-    close : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT),
-    get_break_flags : Proc(IDebugApplication32*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_thread : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT),
-    create_async_debug_operation : Proc(IDebugApplication32*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_stack_frame_sniffer : Proc(IDebugApplication32*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_stack_frame_sniffer : Proc(IDebugApplication32*, UInt32, Win32cr::Foundation::HRESULT),
-    query_current_thread_is_debugger_thread : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT),
-    synchronous_call_in_debugger_thread : Proc(IDebugApplication32*, Void*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    create_application_node : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT),
-    fire_debugger_event : Proc(IDebugApplication32*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    handle_runtime_error : Proc(IDebugApplication32*, Void*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION*, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    f_can_jit_debug : Proc(IDebugApplication32*, Win32cr::Foundation::BOOL),
-    f_is_auto_jit_debug_enabled : Proc(IDebugApplication32*, Win32cr::Foundation::BOOL),
-    add_global_expression_context_provider : Proc(IDebugApplication32*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_global_expression_context_provider : Proc(IDebugApplication32*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplication32Vtable
+    getter query_interface : Proc(IDebugApplication32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplication32*, UInt32)
+    getter release : Proc(IDebugApplication32*, UInt32)
+    getter resume_from_break_point : Proc(IDebugApplication32*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION, Win32cr::Foundation::HRESULT)
+    getter cause_break : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT)
+    getter connect_debugger : Proc(IDebugApplication32*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect_debugger : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT)
+    getter get_debugger : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instance_at_application : Proc(IDebugApplication32*, LibC::GUID*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_alive : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IDebugApplication32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_root_node : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_global_expression_contexts : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDebugApplication32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter step_out_complete : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT)
+    getter debug_output : Proc(IDebugApplication32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter start_debug_session : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT)
+    getter handle_break_point : Proc(IDebugApplication32*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKREASON, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT)
+    getter get_break_flags : Proc(IDebugApplication32*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_thread : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_async_debug_operation : Proc(IDebugApplication32*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_stack_frame_sniffer : Proc(IDebugApplication32*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_stack_frame_sniffer : Proc(IDebugApplication32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_current_thread_is_debugger_thread : Proc(IDebugApplication32*, Win32cr::Foundation::HRESULT)
+    getter synchronous_call_in_debugger_thread : Proc(IDebugApplication32*, Void*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_application_node : Proc(IDebugApplication32*, Void**, Win32cr::Foundation::HRESULT)
+    getter fire_debugger_event : Proc(IDebugApplication32*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter handle_runtime_error : Proc(IDebugApplication32*, Void*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION*, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter f_can_jit_debug : Proc(IDebugApplication32*, Win32cr::Foundation::BOOL)
+    getter f_is_auto_jit_debug_enabled : Proc(IDebugApplication32*, Win32cr::Foundation::BOOL)
+    getter add_global_expression_context_provider : Proc(IDebugApplication32*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_global_expression_context_provider : Proc(IDebugApplication32*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @resume_from_break_point, @cause_break, @connect_debugger, @disconnect_debugger, @get_debugger, @create_instance_at_application, @query_alive, @enum_threads, @get_name, @get_root_node, @enum_global_expression_contexts, @set_name, @step_out_complete, @debug_output, @start_debug_session, @handle_break_point, @close, @get_break_flags, @get_current_thread, @create_async_debug_operation, @add_stack_frame_sniffer, @remove_stack_frame_sniffer, @query_current_thread_is_debugger_thread, @synchronous_call_in_debugger_thread, @create_application_node, @fire_debugger_event, @handle_runtime_error, @f_can_jit_debug, @f_is_auto_jit_debug_enabled, @add_global_expression_context_provider, @remove_global_expression_context_provider)
+    end
+  end
 
   @[Extern]
-  record IDebugApplication32, lpVtbl : IDebugApplication32Vtable* do
+  struct IDebugApplication32
     GUID = LibC::GUID.new(0x51973c32_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugApplication32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplication32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3142,47 +3410,51 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplication64Vtable,
-    query_interface : Proc(IDebugApplication64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplication64*, UInt32),
-    release : Proc(IDebugApplication64*, UInt32),
-    resume_from_break_point : Proc(IDebugApplication64*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION, Win32cr::Foundation::HRESULT),
-    cause_break : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT),
-    connect_debugger : Proc(IDebugApplication64*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect_debugger : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT),
-    get_debugger : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT),
-    create_instance_at_application : Proc(IDebugApplication64*, LibC::GUID*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    query_alive : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT),
-    enum_threads : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IDebugApplication64*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_root_node : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT),
-    enum_global_expression_contexts : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDebugApplication64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    step_out_complete : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT),
-    debug_output : Proc(IDebugApplication64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    start_debug_session : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT),
-    handle_break_point : Proc(IDebugApplication64*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKREASON, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION*, Win32cr::Foundation::HRESULT),
-    close : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT),
-    get_break_flags : Proc(IDebugApplication64*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_thread : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT),
-    create_async_debug_operation : Proc(IDebugApplication64*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_stack_frame_sniffer : Proc(IDebugApplication64*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_stack_frame_sniffer : Proc(IDebugApplication64*, UInt32, Win32cr::Foundation::HRESULT),
-    query_current_thread_is_debugger_thread : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT),
-    synchronous_call_in_debugger_thread : Proc(IDebugApplication64*, Void*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    create_application_node : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT),
-    fire_debugger_event : Proc(IDebugApplication64*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    handle_runtime_error : Proc(IDebugApplication64*, Void*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION*, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    f_can_jit_debug : Proc(IDebugApplication64*, Win32cr::Foundation::BOOL),
-    f_is_auto_jit_debug_enabled : Proc(IDebugApplication64*, Win32cr::Foundation::BOOL),
-    add_global_expression_context_provider : Proc(IDebugApplication64*, Void*, UInt64*, Win32cr::Foundation::HRESULT),
-    remove_global_expression_context_provider : Proc(IDebugApplication64*, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplication64Vtable
+    getter query_interface : Proc(IDebugApplication64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplication64*, UInt32)
+    getter release : Proc(IDebugApplication64*, UInt32)
+    getter resume_from_break_point : Proc(IDebugApplication64*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION, Win32cr::Foundation::HRESULT)
+    getter cause_break : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT)
+    getter connect_debugger : Proc(IDebugApplication64*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect_debugger : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT)
+    getter get_debugger : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instance_at_application : Proc(IDebugApplication64*, LibC::GUID*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_alive : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT)
+    getter enum_threads : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IDebugApplication64*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_root_node : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_global_expression_contexts : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDebugApplication64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter step_out_complete : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT)
+    getter debug_output : Proc(IDebugApplication64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter start_debug_session : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT)
+    getter handle_break_point : Proc(IDebugApplication64*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKREASON, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT)
+    getter get_break_flags : Proc(IDebugApplication64*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_thread : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_async_debug_operation : Proc(IDebugApplication64*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_stack_frame_sniffer : Proc(IDebugApplication64*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_stack_frame_sniffer : Proc(IDebugApplication64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_current_thread_is_debugger_thread : Proc(IDebugApplication64*, Win32cr::Foundation::HRESULT)
+    getter synchronous_call_in_debugger_thread : Proc(IDebugApplication64*, Void*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter create_application_node : Proc(IDebugApplication64*, Void**, Win32cr::Foundation::HRESULT)
+    getter fire_debugger_event : Proc(IDebugApplication64*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter handle_runtime_error : Proc(IDebugApplication64*, Void*, Void*, Win32cr::System::Diagnostics::Debug::ActiveScript::BREAKRESUMEACTION*, Win32cr::System::Diagnostics::Debug::ActiveScript::ERRORRESUMEACTION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter f_can_jit_debug : Proc(IDebugApplication64*, Win32cr::Foundation::BOOL)
+    getter f_is_auto_jit_debug_enabled : Proc(IDebugApplication64*, Win32cr::Foundation::BOOL)
+    getter add_global_expression_context_provider : Proc(IDebugApplication64*, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter remove_global_expression_context_provider : Proc(IDebugApplication64*, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @resume_from_break_point, @cause_break, @connect_debugger, @disconnect_debugger, @get_debugger, @create_instance_at_application, @query_alive, @enum_threads, @get_name, @get_root_node, @enum_global_expression_contexts, @set_name, @step_out_complete, @debug_output, @start_debug_session, @handle_break_point, @close, @get_break_flags, @get_current_thread, @create_async_debug_operation, @add_stack_frame_sniffer, @remove_stack_frame_sniffer, @query_current_thread_is_debugger_thread, @synchronous_call_in_debugger_thread, @create_application_node, @fire_debugger_event, @handle_runtime_error, @f_can_jit_debug, @f_is_auto_jit_debug_enabled, @add_global_expression_context_provider, @remove_global_expression_context_provider)
+    end
+  end
 
   @[Extern]
-  record IDebugApplication64, lpVtbl : IDebugApplication64Vtable* do
+  struct IDebugApplication64
     GUID = LibC::GUID.new(0x4dedc754_u32, 0x4c7_u16, 0x4f10_u16, StaticArray[0x9e_u8, 0x60_u8, 0x16_u8, 0xa3_u8, 0x90_u8, 0xfe_u8, 0x6e_u8, 0x62_u8])
+    getter lpVtbl : IDebugApplication64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplication64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3289,26 +3561,30 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IRemoteDebugApplicationEventsVtable,
-    query_interface : Proc(IRemoteDebugApplicationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDebugApplicationEvents*, UInt32),
-    release : Proc(IRemoteDebugApplicationEvents*, UInt32),
-    on_connect_debugger : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_disconnect_debugger : Proc(IRemoteDebugApplicationEvents*, Win32cr::Foundation::HRESULT),
-    on_set_name : Proc(IRemoteDebugApplicationEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_debug_output : Proc(IRemoteDebugApplicationEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_close : Proc(IRemoteDebugApplicationEvents*, Win32cr::Foundation::HRESULT),
-    on_enter_break_point : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_leave_break_point : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_create_thread : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_destroy_thread : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_break_flag_change : Proc(IRemoteDebugApplicationEvents*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDebugApplicationEventsVtable
+    getter query_interface : Proc(IRemoteDebugApplicationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDebugApplicationEvents*, UInt32)
+    getter release : Proc(IRemoteDebugApplicationEvents*, UInt32)
+    getter on_connect_debugger : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_disconnect_debugger : Proc(IRemoteDebugApplicationEvents*, Win32cr::Foundation::HRESULT)
+    getter on_set_name : Proc(IRemoteDebugApplicationEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_debug_output : Proc(IRemoteDebugApplicationEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_close : Proc(IRemoteDebugApplicationEvents*, Win32cr::Foundation::HRESULT)
+    getter on_enter_break_point : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_leave_break_point : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_create_thread : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_destroy_thread : Proc(IRemoteDebugApplicationEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_break_flag_change : Proc(IRemoteDebugApplicationEvents*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_connect_debugger, @on_disconnect_debugger, @on_set_name, @on_debug_output, @on_close, @on_enter_break_point, @on_leave_break_point, @on_create_thread, @on_destroy_thread, @on_break_flag_change)
+    end
+  end
 
   @[Extern]
-  record IRemoteDebugApplicationEvents, lpVtbl : IRemoteDebugApplicationEventsVtable* do
+  struct IRemoteDebugApplicationEvents
     GUID = LibC::GUID.new(0x51973c33_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IRemoteDebugApplicationEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDebugApplicationEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3352,25 +3628,29 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplicationNodeVtable,
-    query_interface : Proc(IDebugApplicationNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplicationNode*, UInt32),
-    release : Proc(IDebugApplicationNode*, UInt32),
-    get_name : Proc(IDebugApplicationNode*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_document_class_id : Proc(IDebugApplicationNode*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_document : Proc(IDebugApplicationNode*, Void**, Win32cr::Foundation::HRESULT),
-    enum_children : Proc(IDebugApplicationNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDebugApplicationNode*, Void**, Win32cr::Foundation::HRESULT),
-    set_document_provider : Proc(IDebugApplicationNode*, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IDebugApplicationNode*, Win32cr::Foundation::HRESULT),
-    attach : Proc(IDebugApplicationNode*, Void*, Win32cr::Foundation::HRESULT),
-    detach : Proc(IDebugApplicationNode*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplicationNodeVtable
+    getter query_interface : Proc(IDebugApplicationNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplicationNode*, UInt32)
+    getter release : Proc(IDebugApplicationNode*, UInt32)
+    getter get_name : Proc(IDebugApplicationNode*, Win32cr::System::Diagnostics::Debug::ActiveScript::DOCUMENTNAMETYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_document_class_id : Proc(IDebugApplicationNode*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_document : Proc(IDebugApplicationNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_children : Proc(IDebugApplicationNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDebugApplicationNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_document_provider : Proc(IDebugApplicationNode*, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IDebugApplicationNode*, Win32cr::Foundation::HRESULT)
+    getter attach : Proc(IDebugApplicationNode*, Void*, Win32cr::Foundation::HRESULT)
+    getter detach : Proc(IDebugApplicationNode*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_document_class_id, @get_document, @enum_children, @get_parent, @set_document_provider, @close, @attach, @detach)
+    end
+  end
 
   @[Extern]
-  record IDebugApplicationNode, lpVtbl : IDebugApplicationNodeVtable* do
+  struct IDebugApplicationNode
     GUID = LibC::GUID.new(0x51973c34_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugApplicationNodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplicationNode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3411,20 +3691,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplicationNodeEventsVtable,
-    query_interface : Proc(IDebugApplicationNodeEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplicationNodeEvents*, UInt32),
-    release : Proc(IDebugApplicationNodeEvents*, UInt32),
-    onAddChild : Proc(IDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT),
-    onRemoveChild : Proc(IDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT),
-    onDetach : Proc(IDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT),
-    onAttach : Proc(IDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplicationNodeEventsVtable
+    getter query_interface : Proc(IDebugApplicationNodeEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplicationNodeEvents*, UInt32)
+    getter release : Proc(IDebugApplicationNodeEvents*, UInt32)
+    getter onAddChild : Proc(IDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter onRemoveChild : Proc(IDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter onDetach : Proc(IDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT)
+    getter onAttach : Proc(IDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @onAddChild, @onRemoveChild, @onDetach, @onAttach)
+    end
+  end
 
   @[Extern]
-  record IDebugApplicationNodeEvents, lpVtbl : IDebugApplicationNodeEventsVtable* do
+  struct IDebugApplicationNodeEvents
     GUID = LibC::GUID.new(0x51973c35_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugApplicationNodeEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplicationNodeEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3450,24 +3734,28 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record AsyncIDebugApplicationNodeEventsVtable,
-    query_interface : Proc(AsyncIDebugApplicationNodeEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIDebugApplicationNodeEvents*, UInt32),
-    release : Proc(AsyncIDebugApplicationNodeEvents*, UInt32),
-    begin_on_add_child : Proc(AsyncIDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT),
-    finish_on_add_child : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT),
-    begin_on_remove_child : Proc(AsyncIDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT),
-    finish_on_remove_child : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT),
-    begin_on_detach : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT),
-    finish_on_detach : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT),
-    begin_on_attach : Proc(AsyncIDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT),
-    finish_on_attach : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIDebugApplicationNodeEventsVtable
+    getter query_interface : Proc(AsyncIDebugApplicationNodeEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIDebugApplicationNodeEvents*, UInt32)
+    getter release : Proc(AsyncIDebugApplicationNodeEvents*, UInt32)
+    getter begin_on_add_child : Proc(AsyncIDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter finish_on_add_child : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT)
+    getter begin_on_remove_child : Proc(AsyncIDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter finish_on_remove_child : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT)
+    getter begin_on_detach : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT)
+    getter finish_on_detach : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT)
+    getter begin_on_attach : Proc(AsyncIDebugApplicationNodeEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter finish_on_attach : Proc(AsyncIDebugApplicationNodeEvents*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_on_add_child, @finish_on_add_child, @begin_on_remove_child, @finish_on_remove_child, @begin_on_detach, @finish_on_detach, @begin_on_attach, @finish_on_attach)
+    end
+  end
 
   @[Extern]
-  record AsyncIDebugApplicationNodeEvents, lpVtbl : AsyncIDebugApplicationNodeEventsVtable* do
+  struct AsyncIDebugApplicationNodeEvents
     GUID = LibC::GUID.new(0xa2e3aa3b_u32, 0xaa8d_u16, 0x4ebf_u16, StaticArray[0x84_u8, 0xcd_u8, 0x64_u8, 0x8b_u8, 0x73_u8, 0x7b_u8, 0x8c_u8, 0x13_u8])
+    getter lpVtbl : AsyncIDebugApplicationNodeEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIDebugApplicationNodeEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3505,17 +3793,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugThreadCall32Vtable,
-    query_interface : Proc(IDebugThreadCall32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugThreadCall32*, UInt32),
-    release : Proc(IDebugThreadCall32*, UInt32),
-    thread_call_handler : Proc(IDebugThreadCall32*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDebugThreadCall32Vtable
+    getter query_interface : Proc(IDebugThreadCall32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugThreadCall32*, UInt32)
+    getter release : Proc(IDebugThreadCall32*, UInt32)
+    getter thread_call_handler : Proc(IDebugThreadCall32*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @thread_call_handler)
+    end
+  end
 
   @[Extern]
-  record IDebugThreadCall32, lpVtbl : IDebugThreadCall32Vtable* do
+  struct IDebugThreadCall32
     GUID = LibC::GUID.new(0x51973c36_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugThreadCall32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugThreadCall32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3532,17 +3824,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugThreadCall64Vtable,
-    query_interface : Proc(IDebugThreadCall64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugThreadCall64*, UInt32),
-    release : Proc(IDebugThreadCall64*, UInt32),
-    thread_call_handler : Proc(IDebugThreadCall64*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IDebugThreadCall64Vtable
+    getter query_interface : Proc(IDebugThreadCall64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugThreadCall64*, UInt32)
+    getter release : Proc(IDebugThreadCall64*, UInt32)
+    getter thread_call_handler : Proc(IDebugThreadCall64*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @thread_call_handler)
+    end
+  end
 
   @[Extern]
-  record IDebugThreadCall64, lpVtbl : IDebugThreadCall64Vtable* do
+  struct IDebugThreadCall64
     GUID = LibC::GUID.new(0xcb3fa335_u32, 0xe979_u16, 0x42fd_u16, StaticArray[0x9f_u8, 0xcf_u8, 0xa7_u8, 0x54_u8, 0x6a_u8, 0xf_u8, 0x39_u8, 0x5_u8])
+    getter lpVtbl : IDebugThreadCall64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugThreadCall64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3559,25 +3855,29 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IRemoteDebugApplicationThreadVtable,
-    query_interface : Proc(IRemoteDebugApplicationThread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDebugApplicationThread*, UInt32),
-    release : Proc(IRemoteDebugApplicationThread*, UInt32),
-    get_system_thread_id : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_application : Proc(IRemoteDebugApplicationThread*, Void**, Win32cr::Foundation::HRESULT),
-    enum_stack_frames : Proc(IRemoteDebugApplicationThread*, Void**, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IRemoteDebugApplicationThread*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_next_statement : Proc(IRemoteDebugApplicationThread*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_suspend_count : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDebugApplicationThreadVtable
+    getter query_interface : Proc(IRemoteDebugApplicationThread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDebugApplicationThread*, UInt32)
+    getter release : Proc(IRemoteDebugApplicationThread*, UInt32)
+    getter get_system_thread_id : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_application : Proc(IRemoteDebugApplicationThread*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_stack_frames : Proc(IRemoteDebugApplicationThread*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IRemoteDebugApplicationThread*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_next_statement : Proc(IRemoteDebugApplicationThread*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_suspend_count : Proc(IRemoteDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_thread_id, @get_application, @enum_stack_frames, @get_description, @set_next_statement, @get_state, @suspend, @resume, @get_suspend_count)
+    end
+  end
 
   @[Extern]
-  record IRemoteDebugApplicationThread, lpVtbl : IRemoteDebugApplicationThreadVtable* do
+  struct IRemoteDebugApplicationThread
     GUID = LibC::GUID.new(0x51973c37_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IRemoteDebugApplicationThreadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDebugApplicationThread*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3618,30 +3918,34 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplicationThreadVtable,
-    query_interface : Proc(IDebugApplicationThread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplicationThread*, UInt32),
-    release : Proc(IDebugApplicationThread*, UInt32),
-    get_system_thread_id : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_application : Proc(IDebugApplicationThread*, Void**, Win32cr::Foundation::HRESULT),
-    enum_stack_frames : Proc(IDebugApplicationThread*, Void**, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IDebugApplicationThread*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_next_statement : Proc(IDebugApplicationThread*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_suspend_count : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT),
-    synchronous_call_into_thread32 : Proc(IDebugApplicationThread*, Void*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    query_is_current_thread : Proc(IDebugApplicationThread*, Win32cr::Foundation::HRESULT),
-    query_is_debugger_thread : Proc(IDebugApplicationThread*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(IDebugApplicationThread*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_state_string : Proc(IDebugApplicationThread*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplicationThreadVtable
+    getter query_interface : Proc(IDebugApplicationThread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplicationThread*, UInt32)
+    getter release : Proc(IDebugApplicationThread*, UInt32)
+    getter get_system_thread_id : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_application : Proc(IDebugApplicationThread*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_stack_frames : Proc(IDebugApplicationThread*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IDebugApplicationThread*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_next_statement : Proc(IDebugApplicationThread*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_suspend_count : Proc(IDebugApplicationThread*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter synchronous_call_into_thread32 : Proc(IDebugApplicationThread*, Void*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_is_current_thread : Proc(IDebugApplicationThread*, Win32cr::Foundation::HRESULT)
+    getter query_is_debugger_thread : Proc(IDebugApplicationThread*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(IDebugApplicationThread*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_state_string : Proc(IDebugApplicationThread*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_thread_id, @get_application, @enum_stack_frames, @get_description, @set_next_statement, @get_state, @suspend, @resume, @get_suspend_count, @synchronous_call_into_thread32, @query_is_current_thread, @query_is_debugger_thread, @set_description, @set_state_string)
+    end
+  end
 
   @[Extern]
-  record IDebugApplicationThread, lpVtbl : IDebugApplicationThreadVtable* do
+  struct IDebugApplicationThread
     GUID = LibC::GUID.new(0x51973c38_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugApplicationThreadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplicationThread*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3697,31 +4001,35 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplicationThread64Vtable,
-    query_interface : Proc(IDebugApplicationThread64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplicationThread64*, UInt32),
-    release : Proc(IDebugApplicationThread64*, UInt32),
-    get_system_thread_id : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_application : Proc(IDebugApplicationThread64*, Void**, Win32cr::Foundation::HRESULT),
-    enum_stack_frames : Proc(IDebugApplicationThread64*, Void**, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IDebugApplicationThread64*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_next_statement : Proc(IDebugApplicationThread64*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_suspend_count : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT),
-    synchronous_call_into_thread32 : Proc(IDebugApplicationThread64*, Void*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    query_is_current_thread : Proc(IDebugApplicationThread64*, Win32cr::Foundation::HRESULT),
-    query_is_debugger_thread : Proc(IDebugApplicationThread64*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(IDebugApplicationThread64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_state_string : Proc(IDebugApplicationThread64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    synchronous_call_into_thread64 : Proc(IDebugApplicationThread64*, Void*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplicationThread64Vtable
+    getter query_interface : Proc(IDebugApplicationThread64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplicationThread64*, UInt32)
+    getter release : Proc(IDebugApplicationThread64*, UInt32)
+    getter get_system_thread_id : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_application : Proc(IDebugApplicationThread64*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_stack_frames : Proc(IDebugApplicationThread64*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IDebugApplicationThread64*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_next_statement : Proc(IDebugApplicationThread64*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_suspend_count : Proc(IDebugApplicationThread64*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter synchronous_call_into_thread32 : Proc(IDebugApplicationThread64*, Void*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_is_current_thread : Proc(IDebugApplicationThread64*, Win32cr::Foundation::HRESULT)
+    getter query_is_debugger_thread : Proc(IDebugApplicationThread64*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(IDebugApplicationThread64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_state_string : Proc(IDebugApplicationThread64*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter synchronous_call_into_thread64 : Proc(IDebugApplicationThread64*, Void*, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_system_thread_id, @get_application, @enum_stack_frames, @get_description, @set_next_statement, @get_state, @suspend, @resume, @get_suspend_count, @synchronous_call_into_thread32, @query_is_current_thread, @query_is_debugger_thread, @set_description, @set_state_string, @synchronous_call_into_thread64)
+    end
+  end
 
   @[Extern]
-  record IDebugApplicationThread64, lpVtbl : IDebugApplicationThread64Vtable* do
+  struct IDebugApplicationThread64
     GUID = LibC::GUID.new(0x9dac5886_u32, 0xdbad_u16, 0x456d_u16, StaticArray[0x9d_u8, 0xee_u8, 0x5d_u8, 0xec_u8, 0x39_u8, 0xab_u8, 0x3d_u8, 0xda_u8])
+    getter lpVtbl : IDebugApplicationThread64Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplicationThread64*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3780,17 +4088,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugCookieVtable,
-    query_interface : Proc(IDebugCookie*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugCookie*, UInt32),
-    release : Proc(IDebugCookie*, UInt32),
-    set_debug_cookie : Proc(IDebugCookie*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDebugCookieVtable
+    getter query_interface : Proc(IDebugCookie*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugCookie*, UInt32)
+    getter release : Proc(IDebugCookie*, UInt32)
+    getter set_debug_cookie : Proc(IDebugCookie*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_debug_cookie)
+    end
+  end
 
   @[Extern]
-  record IDebugCookie, lpVtbl : IDebugCookieVtable* do
+  struct IDebugCookie
     GUID = LibC::GUID.new(0x51973c39_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugCookieVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugCookie*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3807,20 +4119,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IEnumDebugApplicationNodesVtable,
-    query_interface : Proc(IEnumDebugApplicationNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDebugApplicationNodes*, UInt32),
-    release : Proc(IEnumDebugApplicationNodes*, UInt32),
-    next__ : Proc(IEnumDebugApplicationNodes*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDebugApplicationNodes*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDebugApplicationNodes*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDebugApplicationNodes*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDebugApplicationNodesVtable
+    getter query_interface : Proc(IEnumDebugApplicationNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDebugApplicationNodes*, UInt32)
+    getter release : Proc(IEnumDebugApplicationNodes*, UInt32)
+    getter next__ : Proc(IEnumDebugApplicationNodes*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDebugApplicationNodes*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDebugApplicationNodes*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDebugApplicationNodes*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDebugApplicationNodes, lpVtbl : IEnumDebugApplicationNodesVtable* do
+  struct IEnumDebugApplicationNodes
     GUID = LibC::GUID.new(0x51973c3a_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IEnumDebugApplicationNodesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDebugApplicationNodes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3846,20 +4162,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IEnumRemoteDebugApplicationsVtable,
-    query_interface : Proc(IEnumRemoteDebugApplications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumRemoteDebugApplications*, UInt32),
-    release : Proc(IEnumRemoteDebugApplications*, UInt32),
-    next__ : Proc(IEnumRemoteDebugApplications*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumRemoteDebugApplications*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumRemoteDebugApplications*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumRemoteDebugApplications*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumRemoteDebugApplicationsVtable
+    getter query_interface : Proc(IEnumRemoteDebugApplications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumRemoteDebugApplications*, UInt32)
+    getter release : Proc(IEnumRemoteDebugApplications*, UInt32)
+    getter next__ : Proc(IEnumRemoteDebugApplications*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumRemoteDebugApplications*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumRemoteDebugApplications*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumRemoteDebugApplications*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumRemoteDebugApplications, lpVtbl : IEnumRemoteDebugApplicationsVtable* do
+  struct IEnumRemoteDebugApplications
     GUID = LibC::GUID.new(0x51973c3b_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IEnumRemoteDebugApplicationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumRemoteDebugApplications*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3885,20 +4205,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IEnumRemoteDebugApplicationThreadsVtable,
-    query_interface : Proc(IEnumRemoteDebugApplicationThreads*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumRemoteDebugApplicationThreads*, UInt32),
-    release : Proc(IEnumRemoteDebugApplicationThreads*, UInt32),
-    next__ : Proc(IEnumRemoteDebugApplicationThreads*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumRemoteDebugApplicationThreads*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumRemoteDebugApplicationThreads*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumRemoteDebugApplicationThreads*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumRemoteDebugApplicationThreadsVtable
+    getter query_interface : Proc(IEnumRemoteDebugApplicationThreads*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumRemoteDebugApplicationThreads*, UInt32)
+    getter release : Proc(IEnumRemoteDebugApplicationThreads*, UInt32)
+    getter next__ : Proc(IEnumRemoteDebugApplicationThreads*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumRemoteDebugApplicationThreads*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumRemoteDebugApplicationThreads*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumRemoteDebugApplicationThreads*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumRemoteDebugApplicationThreads, lpVtbl : IEnumRemoteDebugApplicationThreadsVtable* do
+  struct IEnumRemoteDebugApplicationThreads
     GUID = LibC::GUID.new(0x51973c3c_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IEnumRemoteDebugApplicationThreadsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumRemoteDebugApplicationThreads*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3924,19 +4248,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugFormatterVtable,
-    query_interface : Proc(IDebugFormatter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugFormatter*, UInt32),
-    release : Proc(IDebugFormatter*, UInt32),
-    get_string_for_variant : Proc(IDebugFormatter*, Win32cr::System::Variant::VARIANT*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_variant_for_string : Proc(IDebugFormatter*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_string_for_var_type : Proc(IDebugFormatter*, Win32cr::System::Variant::VARENUM, Win32cr::System::Com::TYPEDESC*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugFormatterVtable
+    getter query_interface : Proc(IDebugFormatter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugFormatter*, UInt32)
+    getter release : Proc(IDebugFormatter*, UInt32)
+    getter get_string_for_variant : Proc(IDebugFormatter*, Win32cr::System::Variant::VARIANT*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_variant_for_string : Proc(IDebugFormatter*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_string_for_var_type : Proc(IDebugFormatter*, Win32cr::System::Variant::VARENUM, Win32cr::System::Com::TYPEDESC*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_string_for_variant, @get_variant_for_string, @get_string_for_var_type)
+    end
+  end
 
   @[Extern]
-  record IDebugFormatter, lpVtbl : IDebugFormatterVtable* do
+  struct IDebugFormatter
     GUID = LibC::GUID.new(0x51973c05_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugFormatterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugFormatter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3959,20 +4287,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record ISimpleConnectionPointVtable,
-    query_interface : Proc(ISimpleConnectionPoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISimpleConnectionPoint*, UInt32),
-    release : Proc(ISimpleConnectionPoint*, UInt32),
-    get_event_count : Proc(ISimpleConnectionPoint*, UInt32*, Win32cr::Foundation::HRESULT),
-    describe_events : Proc(ISimpleConnectionPoint*, UInt32, UInt32, Int32*, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    advise : Proc(ISimpleConnectionPoint*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(ISimpleConnectionPoint*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISimpleConnectionPointVtable
+    getter query_interface : Proc(ISimpleConnectionPoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISimpleConnectionPoint*, UInt32)
+    getter release : Proc(ISimpleConnectionPoint*, UInt32)
+    getter get_event_count : Proc(ISimpleConnectionPoint*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter describe_events : Proc(ISimpleConnectionPoint*, UInt32, UInt32, Int32*, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(ISimpleConnectionPoint*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(ISimpleConnectionPoint*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_event_count, @describe_events, @advise, @unadvise)
+    end
+  end
 
   @[Extern]
-  record ISimpleConnectionPoint, lpVtbl : ISimpleConnectionPointVtable* do
+  struct ISimpleConnectionPoint
     GUID = LibC::GUID.new(0x51973c3e_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : ISimpleConnectionPointVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISimpleConnectionPoint*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3998,19 +4330,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugHelperVtable,
-    query_interface : Proc(IDebugHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugHelper*, UInt32),
-    release : Proc(IDebugHelper*, UInt32),
-    create_property_browser : Proc(IDebugHelper*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_property_browser_ex : Proc(IDebugHelper*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_simple_connection_point : Proc(IDebugHelper*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugHelperVtable
+    getter query_interface : Proc(IDebugHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugHelper*, UInt32)
+    getter release : Proc(IDebugHelper*, UInt32)
+    getter create_property_browser : Proc(IDebugHelper*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_browser_ex : Proc(IDebugHelper*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_simple_connection_point : Proc(IDebugHelper*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_property_browser, @create_property_browser_ex, @create_simple_connection_point)
+    end
+  end
 
   @[Extern]
-  record IDebugHelper, lpVtbl : IDebugHelperVtable* do
+  struct IDebugHelper
     GUID = LibC::GUID.new(0x51973c3f_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4033,20 +4369,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IEnumDebugExpressionContextsVtable,
-    query_interface : Proc(IEnumDebugExpressionContexts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDebugExpressionContexts*, UInt32),
-    release : Proc(IEnumDebugExpressionContexts*, UInt32),
-    next__ : Proc(IEnumDebugExpressionContexts*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDebugExpressionContexts*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDebugExpressionContexts*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDebugExpressionContexts*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDebugExpressionContextsVtable
+    getter query_interface : Proc(IEnumDebugExpressionContexts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDebugExpressionContexts*, UInt32)
+    getter release : Proc(IEnumDebugExpressionContexts*, UInt32)
+    getter next__ : Proc(IEnumDebugExpressionContexts*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDebugExpressionContexts*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDebugExpressionContexts*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDebugExpressionContexts*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDebugExpressionContexts, lpVtbl : IEnumDebugExpressionContextsVtable* do
+  struct IEnumDebugExpressionContexts
     GUID = LibC::GUID.new(0x51973c40_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IEnumDebugExpressionContextsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDebugExpressionContexts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4072,17 +4412,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IProvideExpressionContextsVtable,
-    query_interface : Proc(IProvideExpressionContexts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProvideExpressionContexts*, UInt32),
-    release : Proc(IProvideExpressionContexts*, UInt32),
-    enum_expression_contexts : Proc(IProvideExpressionContexts*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IProvideExpressionContextsVtable
+    getter query_interface : Proc(IProvideExpressionContexts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProvideExpressionContexts*, UInt32)
+    getter release : Proc(IProvideExpressionContexts*, UInt32)
+    getter enum_expression_contexts : Proc(IProvideExpressionContexts*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_expression_contexts)
+    end
+  end
 
   @[Extern]
-  record IProvideExpressionContexts, lpVtbl : IProvideExpressionContextsVtable* do
+  struct IProvideExpressionContexts
     GUID = LibC::GUID.new(0x51973c41_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IProvideExpressionContextsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProvideExpressionContexts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4099,19 +4443,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptProfilerControlVtable,
-    query_interface : Proc(IActiveScriptProfilerControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProfilerControl*, UInt32),
-    release : Proc(IActiveScriptProfilerControl*, UInt32),
-    start_profiling : Proc(IActiveScriptProfilerControl*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_profiler_event_mask : Proc(IActiveScriptProfilerControl*, UInt32, Win32cr::Foundation::HRESULT),
-    stop_profiling : Proc(IActiveScriptProfilerControl*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptProfilerControlVtable
+    getter query_interface : Proc(IActiveScriptProfilerControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProfilerControl*, UInt32)
+    getter release : Proc(IActiveScriptProfilerControl*, UInt32)
+    getter start_profiling : Proc(IActiveScriptProfilerControl*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_profiler_event_mask : Proc(IActiveScriptProfilerControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_profiling : Proc(IActiveScriptProfilerControl*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_profiling, @set_profiler_event_mask, @stop_profiling)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProfilerControl, lpVtbl : IActiveScriptProfilerControlVtable* do
+  struct IActiveScriptProfilerControl
     GUID = LibC::GUID.new(0x784b5ff0_u32, 0x69b0_u16, 0x47d1_u16, StaticArray[0xa7_u8, 0xdc_u8, 0x25_u8, 0x18_u8, 0xf4_u8, 0x23_u8, 0xe_u8, 0x90_u8])
+    getter lpVtbl : IActiveScriptProfilerControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProfilerControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4134,21 +4482,25 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptProfilerControl2Vtable,
-    query_interface : Proc(IActiveScriptProfilerControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProfilerControl2*, UInt32),
-    release : Proc(IActiveScriptProfilerControl2*, UInt32),
-    start_profiling : Proc(IActiveScriptProfilerControl2*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_profiler_event_mask : Proc(IActiveScriptProfilerControl2*, UInt32, Win32cr::Foundation::HRESULT),
-    stop_profiling : Proc(IActiveScriptProfilerControl2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    complete_profiler_start : Proc(IActiveScriptProfilerControl2*, Win32cr::Foundation::HRESULT),
-    prepare_profiler_stop : Proc(IActiveScriptProfilerControl2*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptProfilerControl2Vtable
+    getter query_interface : Proc(IActiveScriptProfilerControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProfilerControl2*, UInt32)
+    getter release : Proc(IActiveScriptProfilerControl2*, UInt32)
+    getter start_profiling : Proc(IActiveScriptProfilerControl2*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_profiler_event_mask : Proc(IActiveScriptProfilerControl2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_profiling : Proc(IActiveScriptProfilerControl2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter complete_profiler_start : Proc(IActiveScriptProfilerControl2*, Win32cr::Foundation::HRESULT)
+    getter prepare_profiler_stop : Proc(IActiveScriptProfilerControl2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_profiling, @set_profiler_event_mask, @stop_profiling, @complete_profiler_start, @prepare_profiler_stop)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProfilerControl2, lpVtbl : IActiveScriptProfilerControl2Vtable* do
+  struct IActiveScriptProfilerControl2
     GUID = LibC::GUID.new(0x47810165_u32, 0x498f_u16, 0x40be_u16, StaticArray[0x94_u8, 0xf1_u8, 0x65_u8, 0x35_u8, 0x57_u8, 0xe9_u8, 0xe7_u8, 0xda_u8])
+    getter lpVtbl : IActiveScriptProfilerControl2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProfilerControl2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4177,20 +4529,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptProfilerHeapEnumVtable,
-    query_interface : Proc(IActiveScriptProfilerHeapEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProfilerHeapEnum*, UInt32),
-    release : Proc(IActiveScriptProfilerHeapEnum*, UInt32),
-    next__ : Proc(IActiveScriptProfilerHeapEnum*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_OBJECT**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_optional_info : Proc(IActiveScriptProfilerHeapEnum*, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_OBJECT*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_OBJECT_OPTIONAL_INFO*, Win32cr::Foundation::HRESULT),
-    free_object_and_optional_info : Proc(IActiveScriptProfilerHeapEnum*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_OBJECT**, Win32cr::Foundation::HRESULT),
-    get_name_id_map : Proc(IActiveScriptProfilerHeapEnum*, Win32cr::Foundation::PWSTR***, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptProfilerHeapEnumVtable
+    getter query_interface : Proc(IActiveScriptProfilerHeapEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProfilerHeapEnum*, UInt32)
+    getter release : Proc(IActiveScriptProfilerHeapEnum*, UInt32)
+    getter next__ : Proc(IActiveScriptProfilerHeapEnum*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_OBJECT**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_optional_info : Proc(IActiveScriptProfilerHeapEnum*, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_OBJECT*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_OBJECT_OPTIONAL_INFO*, Win32cr::Foundation::HRESULT)
+    getter free_object_and_optional_info : Proc(IActiveScriptProfilerHeapEnum*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_OBJECT**, Win32cr::Foundation::HRESULT)
+    getter get_name_id_map : Proc(IActiveScriptProfilerHeapEnum*, Win32cr::Foundation::PWSTR***, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @get_optional_info, @free_object_and_optional_info, @get_name_id_map)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProfilerHeapEnum, lpVtbl : IActiveScriptProfilerHeapEnumVtable* do
+  struct IActiveScriptProfilerHeapEnum
     GUID = LibC::GUID.new(0x32e4694e_u32, 0xd37_u16, 0x419b_u16, StaticArray[0xb9_u8, 0x3d_u8, 0xfa_u8, 0x20_u8, 0xde_u8, 0xd6_u8, 0xe8_u8, 0xea_u8])
+    getter lpVtbl : IActiveScriptProfilerHeapEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProfilerHeapEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4216,22 +4572,26 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptProfilerControl3Vtable,
-    query_interface : Proc(IActiveScriptProfilerControl3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProfilerControl3*, UInt32),
-    release : Proc(IActiveScriptProfilerControl3*, UInt32),
-    start_profiling : Proc(IActiveScriptProfilerControl3*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_profiler_event_mask : Proc(IActiveScriptProfilerControl3*, UInt32, Win32cr::Foundation::HRESULT),
-    stop_profiling : Proc(IActiveScriptProfilerControl3*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    complete_profiler_start : Proc(IActiveScriptProfilerControl3*, Win32cr::Foundation::HRESULT),
-    prepare_profiler_stop : Proc(IActiveScriptProfilerControl3*, Win32cr::Foundation::HRESULT),
-    enum_heap : Proc(IActiveScriptProfilerControl3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptProfilerControl3Vtable
+    getter query_interface : Proc(IActiveScriptProfilerControl3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProfilerControl3*, UInt32)
+    getter release : Proc(IActiveScriptProfilerControl3*, UInt32)
+    getter start_profiling : Proc(IActiveScriptProfilerControl3*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_profiler_event_mask : Proc(IActiveScriptProfilerControl3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_profiling : Proc(IActiveScriptProfilerControl3*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter complete_profiler_start : Proc(IActiveScriptProfilerControl3*, Win32cr::Foundation::HRESULT)
+    getter prepare_profiler_stop : Proc(IActiveScriptProfilerControl3*, Win32cr::Foundation::HRESULT)
+    getter enum_heap : Proc(IActiveScriptProfilerControl3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_profiling, @set_profiler_event_mask, @stop_profiling, @complete_profiler_start, @prepare_profiler_stop, @enum_heap)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProfilerControl3, lpVtbl : IActiveScriptProfilerControl3Vtable* do
+  struct IActiveScriptProfilerControl3
     GUID = LibC::GUID.new(0xb403015_u32, 0xf381_u16, 0x4023_u16, StaticArray[0xa5_u8, 0xd0_u8, 0x6f_u8, 0xed_u8, 0x7_u8, 0x6d_u8, 0xe7_u8, 0x16_u8])
+    getter lpVtbl : IActiveScriptProfilerControl3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProfilerControl3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4263,23 +4623,27 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptProfilerControl4Vtable,
-    query_interface : Proc(IActiveScriptProfilerControl4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProfilerControl4*, UInt32),
-    release : Proc(IActiveScriptProfilerControl4*, UInt32),
-    start_profiling : Proc(IActiveScriptProfilerControl4*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_profiler_event_mask : Proc(IActiveScriptProfilerControl4*, UInt32, Win32cr::Foundation::HRESULT),
-    stop_profiling : Proc(IActiveScriptProfilerControl4*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    complete_profiler_start : Proc(IActiveScriptProfilerControl4*, Win32cr::Foundation::HRESULT),
-    prepare_profiler_stop : Proc(IActiveScriptProfilerControl4*, Win32cr::Foundation::HRESULT),
-    enum_heap : Proc(IActiveScriptProfilerControl4*, Void**, Win32cr::Foundation::HRESULT),
-    summarize_heap : Proc(IActiveScriptProfilerControl4*, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_SUMMARY*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptProfilerControl4Vtable
+    getter query_interface : Proc(IActiveScriptProfilerControl4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProfilerControl4*, UInt32)
+    getter release : Proc(IActiveScriptProfilerControl4*, UInt32)
+    getter start_profiling : Proc(IActiveScriptProfilerControl4*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_profiler_event_mask : Proc(IActiveScriptProfilerControl4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_profiling : Proc(IActiveScriptProfilerControl4*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter complete_profiler_start : Proc(IActiveScriptProfilerControl4*, Win32cr::Foundation::HRESULT)
+    getter prepare_profiler_stop : Proc(IActiveScriptProfilerControl4*, Win32cr::Foundation::HRESULT)
+    getter enum_heap : Proc(IActiveScriptProfilerControl4*, Void**, Win32cr::Foundation::HRESULT)
+    getter summarize_heap : Proc(IActiveScriptProfilerControl4*, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_SUMMARY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_profiling, @set_profiler_event_mask, @stop_profiling, @complete_profiler_start, @prepare_profiler_stop, @enum_heap, @summarize_heap)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProfilerControl4, lpVtbl : IActiveScriptProfilerControl4Vtable* do
+  struct IActiveScriptProfilerControl4
     GUID = LibC::GUID.new(0x160f94fd_u32, 0x9dbc_u16, 0x40d4_u16, StaticArray[0x9e_u8, 0xac_u8, 0x2b_u8, 0x71_u8, 0xdb_u8, 0x31_u8, 0x32_u8, 0xf4_u8])
+    getter lpVtbl : IActiveScriptProfilerControl4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProfilerControl4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4314,24 +4678,28 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptProfilerControl5Vtable,
-    query_interface : Proc(IActiveScriptProfilerControl5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProfilerControl5*, UInt32),
-    release : Proc(IActiveScriptProfilerControl5*, UInt32),
-    start_profiling : Proc(IActiveScriptProfilerControl5*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_profiler_event_mask : Proc(IActiveScriptProfilerControl5*, UInt32, Win32cr::Foundation::HRESULT),
-    stop_profiling : Proc(IActiveScriptProfilerControl5*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    complete_profiler_start : Proc(IActiveScriptProfilerControl5*, Win32cr::Foundation::HRESULT),
-    prepare_profiler_stop : Proc(IActiveScriptProfilerControl5*, Win32cr::Foundation::HRESULT),
-    enum_heap : Proc(IActiveScriptProfilerControl5*, Void**, Win32cr::Foundation::HRESULT),
-    summarize_heap : Proc(IActiveScriptProfilerControl5*, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_SUMMARY*, Win32cr::Foundation::HRESULT),
-    enum_heap2 : Proc(IActiveScriptProfilerControl5*, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptProfilerControl5Vtable
+    getter query_interface : Proc(IActiveScriptProfilerControl5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProfilerControl5*, UInt32)
+    getter release : Proc(IActiveScriptProfilerControl5*, UInt32)
+    getter start_profiling : Proc(IActiveScriptProfilerControl5*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_profiler_event_mask : Proc(IActiveScriptProfilerControl5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_profiling : Proc(IActiveScriptProfilerControl5*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter complete_profiler_start : Proc(IActiveScriptProfilerControl5*, Win32cr::Foundation::HRESULT)
+    getter prepare_profiler_stop : Proc(IActiveScriptProfilerControl5*, Win32cr::Foundation::HRESULT)
+    getter enum_heap : Proc(IActiveScriptProfilerControl5*, Void**, Win32cr::Foundation::HRESULT)
+    getter summarize_heap : Proc(IActiveScriptProfilerControl5*, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_SUMMARY*, Win32cr::Foundation::HRESULT)
+    getter enum_heap2 : Proc(IActiveScriptProfilerControl5*, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_HEAP_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_profiling, @set_profiler_event_mask, @stop_profiling, @complete_profiler_start, @prepare_profiler_stop, @enum_heap, @summarize_heap, @enum_heap2)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProfilerControl5, lpVtbl : IActiveScriptProfilerControl5Vtable* do
+  struct IActiveScriptProfilerControl5
     GUID = LibC::GUID.new(0x1c01a2d1_u32, 0x8f0f_u16, 0x46a5_u16, StaticArray[0x97_u8, 0x20_u8, 0xd_u8, 0x7e_u8, 0xd2_u8, 0xc6_u8, 0x2f_u8, 0xa_u8])
+    getter lpVtbl : IActiveScriptProfilerControl5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProfilerControl5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4369,22 +4737,26 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptProfilerCallbackVtable,
-    query_interface : Proc(IActiveScriptProfilerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProfilerCallback*, UInt32),
-    release : Proc(IActiveScriptProfilerCallback*, UInt32),
-    initialize__ : Proc(IActiveScriptProfilerCallback*, UInt32, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(IActiveScriptProfilerCallback*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    script_compiled : Proc(IActiveScriptProfilerCallback*, Int32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Void*, Win32cr::Foundation::HRESULT),
-    function_compiled : Proc(IActiveScriptProfilerCallback*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    on_function_enter : Proc(IActiveScriptProfilerCallback*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    on_function_exit : Proc(IActiveScriptProfilerCallback*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptProfilerCallbackVtable
+    getter query_interface : Proc(IActiveScriptProfilerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProfilerCallback*, UInt32)
+    getter release : Proc(IActiveScriptProfilerCallback*, UInt32)
+    getter initialize__ : Proc(IActiveScriptProfilerCallback*, UInt32, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(IActiveScriptProfilerCallback*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter script_compiled : Proc(IActiveScriptProfilerCallback*, Int32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Void*, Win32cr::Foundation::HRESULT)
+    getter function_compiled : Proc(IActiveScriptProfilerCallback*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter on_function_enter : Proc(IActiveScriptProfilerCallback*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter on_function_exit : Proc(IActiveScriptProfilerCallback*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @script_compiled, @function_compiled, @on_function_enter, @on_function_exit)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProfilerCallback, lpVtbl : IActiveScriptProfilerCallbackVtable* do
+  struct IActiveScriptProfilerCallback
     GUID = LibC::GUID.new(0x740eca23_u32, 0x7d9d_u16, 0x42e5_u16, StaticArray[0xba_u8, 0x9d_u8, 0xf8_u8, 0xb2_u8, 0x4b_u8, 0x1c_u8, 0x7a_u8, 0x9b_u8])
+    getter lpVtbl : IActiveScriptProfilerCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProfilerCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4416,24 +4788,28 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptProfilerCallback2Vtable,
-    query_interface : Proc(IActiveScriptProfilerCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProfilerCallback2*, UInt32),
-    release : Proc(IActiveScriptProfilerCallback2*, UInt32),
-    initialize__ : Proc(IActiveScriptProfilerCallback2*, UInt32, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(IActiveScriptProfilerCallback2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    script_compiled : Proc(IActiveScriptProfilerCallback2*, Int32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Void*, Win32cr::Foundation::HRESULT),
-    function_compiled : Proc(IActiveScriptProfilerCallback2*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    on_function_enter : Proc(IActiveScriptProfilerCallback2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    on_function_exit : Proc(IActiveScriptProfilerCallback2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    on_function_enter_by_name : Proc(IActiveScriptProfilerCallback2*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Win32cr::Foundation::HRESULT),
-    on_function_exit_by_name : Proc(IActiveScriptProfilerCallback2*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptProfilerCallback2Vtable
+    getter query_interface : Proc(IActiveScriptProfilerCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProfilerCallback2*, UInt32)
+    getter release : Proc(IActiveScriptProfilerCallback2*, UInt32)
+    getter initialize__ : Proc(IActiveScriptProfilerCallback2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(IActiveScriptProfilerCallback2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter script_compiled : Proc(IActiveScriptProfilerCallback2*, Int32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Void*, Win32cr::Foundation::HRESULT)
+    getter function_compiled : Proc(IActiveScriptProfilerCallback2*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter on_function_enter : Proc(IActiveScriptProfilerCallback2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter on_function_exit : Proc(IActiveScriptProfilerCallback2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter on_function_enter_by_name : Proc(IActiveScriptProfilerCallback2*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Win32cr::Foundation::HRESULT)
+    getter on_function_exit_by_name : Proc(IActiveScriptProfilerCallback2*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @script_compiled, @function_compiled, @on_function_enter, @on_function_exit, @on_function_enter_by_name, @on_function_exit_by_name)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProfilerCallback2, lpVtbl : IActiveScriptProfilerCallback2Vtable* do
+  struct IActiveScriptProfilerCallback2
     GUID = LibC::GUID.new(0x31b7f8ad_u32, 0xa637_u16, 0x409c_u16, StaticArray[0xb2_u8, 0x2f_u8, 0x4_u8, 0x9_u8, 0x95_u8, 0xb6_u8, 0x10_u8, 0x3d_u8])
+    getter lpVtbl : IActiveScriptProfilerCallback2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProfilerCallback2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4471,25 +4847,29 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptProfilerCallback3Vtable,
-    query_interface : Proc(IActiveScriptProfilerCallback3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptProfilerCallback3*, UInt32),
-    release : Proc(IActiveScriptProfilerCallback3*, UInt32),
-    initialize__ : Proc(IActiveScriptProfilerCallback3*, UInt32, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(IActiveScriptProfilerCallback3*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    script_compiled : Proc(IActiveScriptProfilerCallback3*, Int32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Void*, Win32cr::Foundation::HRESULT),
-    function_compiled : Proc(IActiveScriptProfilerCallback3*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    on_function_enter : Proc(IActiveScriptProfilerCallback3*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    on_function_exit : Proc(IActiveScriptProfilerCallback3*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    on_function_enter_by_name : Proc(IActiveScriptProfilerCallback3*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Win32cr::Foundation::HRESULT),
-    on_function_exit_by_name : Proc(IActiveScriptProfilerCallback3*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Win32cr::Foundation::HRESULT),
-    set_web_worker_id : Proc(IActiveScriptProfilerCallback3*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptProfilerCallback3Vtable
+    getter query_interface : Proc(IActiveScriptProfilerCallback3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptProfilerCallback3*, UInt32)
+    getter release : Proc(IActiveScriptProfilerCallback3*, UInt32)
+    getter initialize__ : Proc(IActiveScriptProfilerCallback3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(IActiveScriptProfilerCallback3*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter script_compiled : Proc(IActiveScriptProfilerCallback3*, Int32, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Void*, Win32cr::Foundation::HRESULT)
+    getter function_compiled : Proc(IActiveScriptProfilerCallback3*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter on_function_enter : Proc(IActiveScriptProfilerCallback3*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter on_function_exit : Proc(IActiveScriptProfilerCallback3*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter on_function_enter_by_name : Proc(IActiveScriptProfilerCallback3*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Win32cr::Foundation::HRESULT)
+    getter on_function_exit_by_name : Proc(IActiveScriptProfilerCallback3*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_SCRIPT_TYPE, Win32cr::Foundation::HRESULT)
+    getter set_web_worker_id : Proc(IActiveScriptProfilerCallback3*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @script_compiled, @function_compiled, @on_function_enter, @on_function_exit, @on_function_enter_by_name, @on_function_exit_by_name, @set_web_worker_id)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptProfilerCallback3, lpVtbl : IActiveScriptProfilerCallback3Vtable* do
+  struct IActiveScriptProfilerCallback3
     GUID = LibC::GUID.new(0x6ac5ad25_u32, 0x2037_u16, 0x4687_u16, StaticArray[0x91_u8, 0xdf_u8, 0xb5_u8, 0x99_u8, 0x79_u8, 0xd9_u8, 0x3d_u8, 0x73_u8])
+    getter lpVtbl : IActiveScriptProfilerCallback3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptProfilerCallback3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4530,26 +4910,30 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IScriptNodeVtable,
-    query_interface : Proc(IScriptNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScriptNode*, UInt32),
-    release : Proc(IScriptNode*, UInt32),
-    alive : Proc(IScriptNode*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IScriptNode*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IScriptNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_index_in_parent : Proc(IScriptNode*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_cookie : Proc(IScriptNode*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_number_of_children : Proc(IScriptNode*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_child : Proc(IScriptNode*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IScriptNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_child_entry : Proc(IScriptNode*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_child_handler : Proc(IScriptNode*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IScriptNodeVtable
+    getter query_interface : Proc(IScriptNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScriptNode*, UInt32)
+    getter release : Proc(IScriptNode*, UInt32)
+    getter alive : Proc(IScriptNode*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IScriptNode*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IScriptNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index_in_parent : Proc(IScriptNode*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_cookie : Proc(IScriptNode*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_number_of_children : Proc(IScriptNode*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_child : Proc(IScriptNode*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IScriptNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_child_entry : Proc(IScriptNode*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_child_handler : Proc(IScriptNode*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @alive, @delete, @get_parent, @get_index_in_parent, @get_cookie, @get_number_of_children, @get_child, @get_language, @create_child_entry, @create_child_handler)
+    end
+  end
 
   @[Extern]
-  record IScriptNode, lpVtbl : IScriptNodeVtable* do
+  struct IScriptNode
     GUID = LibC::GUID.new(0xaee2a94_u32, 0xbcbb_u16, 0x11d0_u16, StaticArray[0x8c_u8, 0x72_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xb0_u8, 0x85_u8])
+    getter lpVtbl : IScriptNodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScriptNode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4593,37 +4977,41 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IScriptEntryVtable,
-    query_interface : Proc(IScriptEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScriptEntry*, UInt32),
-    release : Proc(IScriptEntry*, UInt32),
-    alive : Proc(IScriptEntry*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IScriptEntry*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IScriptEntry*, Void**, Win32cr::Foundation::HRESULT),
-    get_index_in_parent : Proc(IScriptEntry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_cookie : Proc(IScriptEntry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_number_of_children : Proc(IScriptEntry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_child : Proc(IScriptEntry*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_child_entry : Proc(IScriptEntry*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_child_handler : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_body : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_body : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_item_name : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_item_name : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_signature : Proc(IScriptEntry*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_signature : Proc(IScriptEntry*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_range : Proc(IScriptEntry*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IScriptEntryVtable
+    getter query_interface : Proc(IScriptEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScriptEntry*, UInt32)
+    getter release : Proc(IScriptEntry*, UInt32)
+    getter alive : Proc(IScriptEntry*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IScriptEntry*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IScriptEntry*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index_in_parent : Proc(IScriptEntry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_cookie : Proc(IScriptEntry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_number_of_children : Proc(IScriptEntry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_child : Proc(IScriptEntry*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_child_entry : Proc(IScriptEntry*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_child_handler : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_body : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_body : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_item_name : Proc(IScriptEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_item_name : Proc(IScriptEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_signature : Proc(IScriptEntry*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_signature : Proc(IScriptEntry*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_range : Proc(IScriptEntry*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @alive, @delete, @get_parent, @get_index_in_parent, @get_cookie, @get_number_of_children, @get_child, @get_language, @create_child_entry, @create_child_handler, @get_text, @set_text, @get_body, @set_body, @get_name, @set_name, @get_item_name, @set_item_name, @get_signature, @set_signature, @get_range)
+    end
+  end
 
   @[Extern]
-  record IScriptEntry, lpVtbl : IScriptEntryVtable* do
+  struct IScriptEntry
     GUID = LibC::GUID.new(0xaee2a95_u32, 0xbcbb_u16, 0x11d0_u16, StaticArray[0x8c_u8, 0x72_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xb0_u8, 0x85_u8])
+    getter lpVtbl : IScriptEntryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScriptEntry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4700,43 +5088,47 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IScriptScriptletVtable,
-    query_interface : Proc(IScriptScriptlet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScriptScriptlet*, UInt32),
-    release : Proc(IScriptScriptlet*, UInt32),
-    alive : Proc(IScriptScriptlet*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IScriptScriptlet*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IScriptScriptlet*, Void**, Win32cr::Foundation::HRESULT),
-    get_index_in_parent : Proc(IScriptScriptlet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_cookie : Proc(IScriptScriptlet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_number_of_children : Proc(IScriptScriptlet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_child : Proc(IScriptScriptlet*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_child_entry : Proc(IScriptScriptlet*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_child_handler : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_body : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_body : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_item_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_item_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_signature : Proc(IScriptScriptlet*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_signature : Proc(IScriptScriptlet*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_range : Proc(IScriptScriptlet*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_sub_item_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_sub_item_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_event_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_event_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_simple_event_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_simple_event_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IScriptScriptletVtable
+    getter query_interface : Proc(IScriptScriptlet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScriptScriptlet*, UInt32)
+    getter release : Proc(IScriptScriptlet*, UInt32)
+    getter alive : Proc(IScriptScriptlet*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IScriptScriptlet*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IScriptScriptlet*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index_in_parent : Proc(IScriptScriptlet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_cookie : Proc(IScriptScriptlet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_number_of_children : Proc(IScriptScriptlet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_child : Proc(IScriptScriptlet*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_child_entry : Proc(IScriptScriptlet*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_child_handler : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_body : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_body : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_item_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_item_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_signature : Proc(IScriptScriptlet*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_signature : Proc(IScriptScriptlet*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_range : Proc(IScriptScriptlet*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_sub_item_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_sub_item_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_event_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_event_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_simple_event_name : Proc(IScriptScriptlet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_simple_event_name : Proc(IScriptScriptlet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @alive, @delete, @get_parent, @get_index_in_parent, @get_cookie, @get_number_of_children, @get_child, @get_language, @create_child_entry, @create_child_handler, @get_text, @set_text, @get_body, @set_body, @get_name, @set_name, @get_item_name, @set_item_name, @get_signature, @set_signature, @get_range, @get_sub_item_name, @set_sub_item_name, @get_event_name, @set_event_name, @get_simple_event_name, @set_simple_event_name)
+    end
+  end
 
   @[Extern]
-  record IScriptScriptlet, lpVtbl : IScriptScriptletVtable* do
+  struct IScriptScriptlet
     GUID = LibC::GUID.new(0xaee2a96_u32, 0xbcbb_u16, 0x11d0_u16, StaticArray[0x8c_u8, 0x72_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xb0_u8, 0x85_u8])
+    getter lpVtbl : IScriptScriptletVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScriptScriptlet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4831,30 +5223,34 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptAuthorVtable,
-    query_interface : Proc(IActiveScriptAuthor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptAuthor*, UInt32),
-    release : Proc(IActiveScriptAuthor*, UInt32),
-    add_named_item : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    add_scriptlet : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    parse_script_text : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_script_text_attributes : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    get_scriptlet_text_attributes : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    get_root : Proc(IActiveScriptAuthor*, Void**, Win32cr::Foundation::HRESULT),
-    get_language_flags : Proc(IActiveScriptAuthor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_handler : Proc(IActiveScriptAuthor*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove_named_item : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_type_lib : Proc(IActiveScriptAuthor*, LibC::GUID*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    remove_type_lib : Proc(IActiveScriptAuthor*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_chars : Proc(IActiveScriptAuthor*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info_from_context : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, UInt32*, UInt32*, Int32*, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    is_commit_char : Proc(IActiveScriptAuthor*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptAuthorVtable
+    getter query_interface : Proc(IActiveScriptAuthor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptAuthor*, UInt32)
+    getter release : Proc(IActiveScriptAuthor*, UInt32)
+    getter add_named_item : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter add_scriptlet : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter parse_script_text : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_script_text_attributes : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_scriptlet_text_attributes : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_root : Proc(IActiveScriptAuthor*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_language_flags : Proc(IActiveScriptAuthor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_handler : Proc(IActiveScriptAuthor*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_named_item : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_type_lib : Proc(IActiveScriptAuthor*, LibC::GUID*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_type_lib : Proc(IActiveScriptAuthor*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_chars : Proc(IActiveScriptAuthor*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info_from_context : Proc(IActiveScriptAuthor*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, UInt32*, UInt32*, Int32*, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_commit_char : Proc(IActiveScriptAuthor*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_named_item, @add_scriptlet, @parse_script_text, @get_script_text_attributes, @get_scriptlet_text_attributes, @get_root, @get_language_flags, @get_event_handler, @remove_named_item, @add_type_lib, @remove_type_lib, @get_chars, @get_info_from_context, @is_commit_char)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptAuthor, lpVtbl : IActiveScriptAuthorVtable* do
+  struct IActiveScriptAuthor
     GUID = LibC::GUID.new(0x9c109da0_u32, 0x7006_u16, 0x11d1_u16, StaticArray[0xb3_u8, 0x6c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0xe8_u8, 0xb2_u8])
+    getter lpVtbl : IActiveScriptAuthorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptAuthor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4910,17 +5306,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptAuthorProcedureVtable,
-    query_interface : Proc(IActiveScriptAuthorProcedure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptAuthorProcedure*, UInt32),
-    release : Proc(IActiveScriptAuthorProcedure*, UInt32),
-    parse_procedure_text : Proc(IActiveScriptAuthorProcedure*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptAuthorProcedureVtable
+    getter query_interface : Proc(IActiveScriptAuthorProcedure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptAuthorProcedure*, UInt32)
+    getter release : Proc(IActiveScriptAuthorProcedure*, UInt32)
+    getter parse_procedure_text : Proc(IActiveScriptAuthorProcedure*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_procedure_text)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptAuthorProcedure, lpVtbl : IActiveScriptAuthorProcedureVtable* do
+  struct IActiveScriptAuthorProcedure
     GUID = LibC::GUID.new(0x7e2d4b70_u32, 0xbd9a_u16, 0x11d0_u16, StaticArray[0x93_u8, 0x36_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0xca_u8, 0xa9_u8])
+    getter lpVtbl : IActiveScriptAuthorProcedureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptAuthorProcedure*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4937,19 +5337,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplicationNode100Vtable,
-    query_interface : Proc(IDebugApplicationNode100*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplicationNode100*, UInt32),
-    release : Proc(IDebugApplicationNode100*, UInt32),
-    set_filter_for_event_sink : Proc(IDebugApplicationNode100*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::APPLICATION_NODE_EVENT_FILTER, Win32cr::Foundation::HRESULT),
-    get_excluded_documents : Proc(IDebugApplicationNode100*, Win32cr::System::Diagnostics::Debug::ActiveScript::APPLICATION_NODE_EVENT_FILTER, Win32cr::System::Diagnostics::Debug::ActiveScript::TEXT_DOCUMENT_ARRAY*, Win32cr::Foundation::HRESULT),
-    query_is_child_node : Proc(IDebugApplicationNode100*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplicationNode100Vtable
+    getter query_interface : Proc(IDebugApplicationNode100*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplicationNode100*, UInt32)
+    getter release : Proc(IDebugApplicationNode100*, UInt32)
+    getter set_filter_for_event_sink : Proc(IDebugApplicationNode100*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::APPLICATION_NODE_EVENT_FILTER, Win32cr::Foundation::HRESULT)
+    getter get_excluded_documents : Proc(IDebugApplicationNode100*, Win32cr::System::Diagnostics::Debug::ActiveScript::APPLICATION_NODE_EVENT_FILTER, Win32cr::System::Diagnostics::Debug::ActiveScript::TEXT_DOCUMENT_ARRAY*, Win32cr::Foundation::HRESULT)
+    getter query_is_child_node : Proc(IDebugApplicationNode100*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_filter_for_event_sink, @get_excluded_documents, @query_is_child_node)
+    end
+  end
 
   @[Extern]
-  record IDebugApplicationNode100, lpVtbl : IDebugApplicationNode100Vtable* do
+  struct IDebugApplicationNode100
     GUID = LibC::GUID.new(0x90a7734e_u32, 0x841b_u16, 0x4f77_u16, StaticArray[0x93_u8, 0x84_u8, 0xa2_u8, 0x89_u8, 0x1e_u8, 0x76_u8, 0xe7_u8, 0xe2_u8])
+    getter lpVtbl : IDebugApplicationNode100Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplicationNode100*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4972,18 +5376,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IWebAppDiagnosticsSetupVtable,
-    query_interface : Proc(IWebAppDiagnosticsSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWebAppDiagnosticsSetup*, UInt32),
-    release : Proc(IWebAppDiagnosticsSetup*, UInt32),
-    diagnostics_supported : Proc(IWebAppDiagnosticsSetup*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    create_object_with_site_at_web_app : Proc(IWebAppDiagnosticsSetup*, LibC::GUID*, UInt32, LibC::GUID*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IWebAppDiagnosticsSetupVtable
+    getter query_interface : Proc(IWebAppDiagnosticsSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWebAppDiagnosticsSetup*, UInt32)
+    getter release : Proc(IWebAppDiagnosticsSetup*, UInt32)
+    getter diagnostics_supported : Proc(IWebAppDiagnosticsSetup*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_object_with_site_at_web_app : Proc(IWebAppDiagnosticsSetup*, LibC::GUID*, UInt32, LibC::GUID*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @diagnostics_supported, @create_object_with_site_at_web_app)
+    end
+  end
 
   @[Extern]
-  record IWebAppDiagnosticsSetup, lpVtbl : IWebAppDiagnosticsSetupVtable* do
+  struct IWebAppDiagnosticsSetup
     GUID = LibC::GUID.new(0x379bfbe1_u32, 0xc6c9_u16, 0x432a_u16, StaticArray[0x93_u8, 0xe1_u8, 0x6d_u8, 0x17_u8, 0x65_u8, 0x6c_u8, 0x53_u8, 0x8c_u8])
+    getter lpVtbl : IWebAppDiagnosticsSetupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWebAppDiagnosticsSetup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5003,19 +5411,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IRemoteDebugApplication110Vtable,
-    query_interface : Proc(IRemoteDebugApplication110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDebugApplication110*, UInt32),
-    release : Proc(IRemoteDebugApplication110*, UInt32),
-    set_debugger_options : Proc(IRemoteDebugApplication110*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::Foundation::HRESULT),
-    get_current_debugger_options : Proc(IRemoteDebugApplication110*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS*, Win32cr::Foundation::HRESULT),
-    get_main_thread : Proc(IRemoteDebugApplication110*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDebugApplication110Vtable
+    getter query_interface : Proc(IRemoteDebugApplication110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDebugApplication110*, UInt32)
+    getter release : Proc(IRemoteDebugApplication110*, UInt32)
+    getter set_debugger_options : Proc(IRemoteDebugApplication110*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::Foundation::HRESULT)
+    getter get_current_debugger_options : Proc(IRemoteDebugApplication110*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS*, Win32cr::Foundation::HRESULT)
+    getter get_main_thread : Proc(IRemoteDebugApplication110*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_debugger_options, @get_current_debugger_options, @get_main_thread)
+    end
+  end
 
   @[Extern]
-  record IRemoteDebugApplication110, lpVtbl : IRemoteDebugApplication110Vtable* do
+  struct IRemoteDebugApplication110
     GUID = LibC::GUID.new(0xd5fe005b_u32, 0x2836_u16, 0x485e_u16, StaticArray[0xb1_u8, 0xf9_u8, 0x89_u8, 0xd9_u8, 0x1a_u8, 0xa2_u8, 0x4f_u8, 0xd4_u8])
+    getter lpVtbl : IRemoteDebugApplication110Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDebugApplication110*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5038,22 +5450,26 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplication11032Vtable,
-    query_interface : Proc(IDebugApplication11032*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplication11032*, UInt32),
-    release : Proc(IDebugApplication11032*, UInt32),
-    set_debugger_options : Proc(IDebugApplication11032*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::Foundation::HRESULT),
-    get_current_debugger_options : Proc(IDebugApplication11032*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS*, Win32cr::Foundation::HRESULT),
-    get_main_thread : Proc(IDebugApplication11032*, Void**, Win32cr::Foundation::HRESULT),
-    synchronous_call_in_main_thread : Proc(IDebugApplication11032*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    asynchronous_call_in_main_thread : Proc(IDebugApplication11032*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    callable_wait_for_handles : Proc(IDebugApplication11032*, UInt32, Win32cr::Foundation::HANDLE*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplication11032Vtable
+    getter query_interface : Proc(IDebugApplication11032*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplication11032*, UInt32)
+    getter release : Proc(IDebugApplication11032*, UInt32)
+    getter set_debugger_options : Proc(IDebugApplication11032*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::Foundation::HRESULT)
+    getter get_current_debugger_options : Proc(IDebugApplication11032*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS*, Win32cr::Foundation::HRESULT)
+    getter get_main_thread : Proc(IDebugApplication11032*, Void**, Win32cr::Foundation::HRESULT)
+    getter synchronous_call_in_main_thread : Proc(IDebugApplication11032*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter asynchronous_call_in_main_thread : Proc(IDebugApplication11032*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter callable_wait_for_handles : Proc(IDebugApplication11032*, UInt32, Win32cr::Foundation::HANDLE*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_debugger_options, @get_current_debugger_options, @get_main_thread, @synchronous_call_in_main_thread, @asynchronous_call_in_main_thread, @callable_wait_for_handles)
+    end
+  end
 
   @[Extern]
-  record IDebugApplication11032, lpVtbl : IDebugApplication11032Vtable* do
+  struct IDebugApplication11032
     GUID = LibC::GUID.new(0xbdb3b5de_u32, 0x89f2_u16, 0x4e11_u16, StaticArray[0x84_u8, 0xa5_u8, 0x97_u8, 0x44_u8, 0x5f_u8, 0x94_u8, 0x1c_u8, 0x7d_u8])
+    getter lpVtbl : IDebugApplication11032Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplication11032*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5085,22 +5501,26 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplication11064Vtable,
-    query_interface : Proc(IDebugApplication11064*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplication11064*, UInt32),
-    release : Proc(IDebugApplication11064*, UInt32),
-    set_debugger_options : Proc(IDebugApplication11064*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::Foundation::HRESULT),
-    get_current_debugger_options : Proc(IDebugApplication11064*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS*, Win32cr::Foundation::HRESULT),
-    get_main_thread : Proc(IDebugApplication11064*, Void**, Win32cr::Foundation::HRESULT),
-    synchronous_call_in_main_thread : Proc(IDebugApplication11064*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    asynchronous_call_in_main_thread : Proc(IDebugApplication11064*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    callable_wait_for_handles : Proc(IDebugApplication11064*, UInt32, Win32cr::Foundation::HANDLE*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplication11064Vtable
+    getter query_interface : Proc(IDebugApplication11064*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplication11064*, UInt32)
+    getter release : Proc(IDebugApplication11064*, UInt32)
+    getter set_debugger_options : Proc(IDebugApplication11064*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS, Win32cr::Foundation::HRESULT)
+    getter get_current_debugger_options : Proc(IDebugApplication11064*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_DEBUGGER_OPTIONS*, Win32cr::Foundation::HRESULT)
+    getter get_main_thread : Proc(IDebugApplication11064*, Void**, Win32cr::Foundation::HRESULT)
+    getter synchronous_call_in_main_thread : Proc(IDebugApplication11064*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter asynchronous_call_in_main_thread : Proc(IDebugApplication11064*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter callable_wait_for_handles : Proc(IDebugApplication11064*, UInt32, Win32cr::Foundation::HANDLE*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_debugger_options, @get_current_debugger_options, @get_main_thread, @synchronous_call_in_main_thread, @asynchronous_call_in_main_thread, @callable_wait_for_handles)
+    end
+  end
 
   @[Extern]
-  record IDebugApplication11064, lpVtbl : IDebugApplication11064Vtable* do
+  struct IDebugApplication11064
     GUID = LibC::GUID.new(0x2039d958_u32, 0x4eeb_u16, 0x496a_u16, StaticArray[0x87_u8, 0xbb_u8, 0x2e_u8, 0x52_u8, 0x1_u8, 0xea_u8, 0xde_u8, 0xef_u8])
+    getter lpVtbl : IDebugApplication11064Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplication11064*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5132,17 +5552,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IWebAppDiagnosticsObjectInitializationVtable,
-    query_interface : Proc(IWebAppDiagnosticsObjectInitialization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWebAppDiagnosticsObjectInitialization*, UInt32),
-    release : Proc(IWebAppDiagnosticsObjectInitialization*, UInt32),
-    initialize__ : Proc(IWebAppDiagnosticsObjectInitialization*, Win32cr::Foundation::HANDLE_PTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWebAppDiagnosticsObjectInitializationVtable
+    getter query_interface : Proc(IWebAppDiagnosticsObjectInitialization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWebAppDiagnosticsObjectInitialization*, UInt32)
+    getter release : Proc(IWebAppDiagnosticsObjectInitialization*, UInt32)
+    getter initialize__ : Proc(IWebAppDiagnosticsObjectInitialization*, Win32cr::Foundation::HANDLE_PTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IWebAppDiagnosticsObjectInitialization, lpVtbl : IWebAppDiagnosticsObjectInitializationVtable* do
+  struct IWebAppDiagnosticsObjectInitialization
     GUID = LibC::GUID.new(0x16ff3a42_u32, 0xa5f5_u16, 0x432b_u16, StaticArray[0xb6_u8, 0x25_u8, 0x8e_u8, 0x8e_u8, 0x16_u8, 0xf5_u8, 0x7e_u8, 0x15_u8])
+    getter lpVtbl : IWebAppDiagnosticsObjectInitializationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWebAppDiagnosticsObjectInitialization*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5159,22 +5583,26 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptWinRTErrorDebugVtable,
-    query_interface : Proc(IActiveScriptWinRTErrorDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptWinRTErrorDebug*, UInt32),
-    release : Proc(IActiveScriptWinRTErrorDebug*, UInt32),
-    get_exception_info : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT),
-    get_source_position : Proc(IActiveScriptWinRTErrorDebug*, UInt32*, UInt32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_source_line_text : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restricted_error_string : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restricted_error_reference : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_capability_sid : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptWinRTErrorDebugVtable
+    getter query_interface : Proc(IActiveScriptWinRTErrorDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptWinRTErrorDebug*, UInt32)
+    getter release : Proc(IActiveScriptWinRTErrorDebug*, UInt32)
+    getter get_exception_info : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::System::Com::EXCEPINFO*, Win32cr::Foundation::HRESULT)
+    getter get_source_position : Proc(IActiveScriptWinRTErrorDebug*, UInt32*, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_source_line_text : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restricted_error_string : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restricted_error_reference : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_capability_sid : Proc(IActiveScriptWinRTErrorDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_exception_info, @get_source_position, @get_source_line_text, @get_restricted_error_string, @get_restricted_error_reference, @get_capability_sid)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptWinRTErrorDebug, lpVtbl : IActiveScriptWinRTErrorDebugVtable* do
+  struct IActiveScriptWinRTErrorDebug
     GUID = LibC::GUID.new(0x73a3f82a_u32, 0xfe9_u16, 0x4b33_u16, StaticArray[0xba_u8, 0x3b_u8, 0xfe_u8, 0x9_u8, 0x5f_u8, 0x69_u8, 0x7e_u8, 0xa_u8])
+    getter lpVtbl : IActiveScriptWinRTErrorDebugVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptWinRTErrorDebug*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5206,17 +5634,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IActiveScriptErrorDebug110Vtable,
-    query_interface : Proc(IActiveScriptErrorDebug110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveScriptErrorDebug110*, UInt32),
-    release : Proc(IActiveScriptErrorDebug110*, UInt32),
-    get_exception_thrown_kind : Proc(IActiveScriptErrorDebug110*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_ERROR_DEBUG_EXCEPTION_THROWN_KIND*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveScriptErrorDebug110Vtable
+    getter query_interface : Proc(IActiveScriptErrorDebug110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveScriptErrorDebug110*, UInt32)
+    getter release : Proc(IActiveScriptErrorDebug110*, UInt32)
+    getter get_exception_thrown_kind : Proc(IActiveScriptErrorDebug110*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_ERROR_DEBUG_EXCEPTION_THROWN_KIND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_exception_thrown_kind)
+    end
+  end
 
   @[Extern]
-  record IActiveScriptErrorDebug110, lpVtbl : IActiveScriptErrorDebug110Vtable* do
+  struct IActiveScriptErrorDebug110
     GUID = LibC::GUID.new(0x516e42b6_u32, 0x89a8_u16, 0x4530_u16, StaticArray[0x93_u8, 0x7b_u8, 0x5f_u8, 0x7_u8, 0x8_u8, 0x43_u8, 0x14_u8, 0x42_u8])
+    getter lpVtbl : IActiveScriptErrorDebug110Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveScriptErrorDebug110*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5233,20 +5665,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplicationThreadEvents110Vtable,
-    query_interface : Proc(IDebugApplicationThreadEvents110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplicationThreadEvents110*, UInt32),
-    release : Proc(IDebugApplicationThreadEvents110*, UInt32),
-    on_suspend_for_break_point : Proc(IDebugApplicationThreadEvents110*, Win32cr::Foundation::HRESULT),
-    on_resume_from_break_point : Proc(IDebugApplicationThreadEvents110*, Win32cr::Foundation::HRESULT),
-    on_thread_request_complete : Proc(IDebugApplicationThreadEvents110*, Win32cr::Foundation::HRESULT),
-    on_begin_thread_request : Proc(IDebugApplicationThreadEvents110*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplicationThreadEvents110Vtable
+    getter query_interface : Proc(IDebugApplicationThreadEvents110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplicationThreadEvents110*, UInt32)
+    getter release : Proc(IDebugApplicationThreadEvents110*, UInt32)
+    getter on_suspend_for_break_point : Proc(IDebugApplicationThreadEvents110*, Win32cr::Foundation::HRESULT)
+    getter on_resume_from_break_point : Proc(IDebugApplicationThreadEvents110*, Win32cr::Foundation::HRESULT)
+    getter on_thread_request_complete : Proc(IDebugApplicationThreadEvents110*, Win32cr::Foundation::HRESULT)
+    getter on_begin_thread_request : Proc(IDebugApplicationThreadEvents110*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_suspend_for_break_point, @on_resume_from_break_point, @on_thread_request_complete, @on_begin_thread_request)
+    end
+  end
 
   @[Extern]
-  record IDebugApplicationThreadEvents110, lpVtbl : IDebugApplicationThreadEvents110Vtable* do
+  struct IDebugApplicationThreadEvents110
     GUID = LibC::GUID.new(0x84e5e468_u32, 0xd5da_u16, 0x48a8_u16, StaticArray[0x83_u8, 0xf4_u8, 0x40_u8, 0x36_u8, 0x64_u8, 0x29_u8, 0x0_u8, 0x7b_u8])
+    getter lpVtbl : IDebugApplicationThreadEvents110Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplicationThreadEvents110*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5272,20 +5708,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplicationThread11032Vtable,
-    query_interface : Proc(IDebugApplicationThread11032*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplicationThread11032*, UInt32),
-    release : Proc(IDebugApplicationThread11032*, UInt32),
-    get_active_thread_request_count : Proc(IDebugApplicationThread11032*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_suspended_for_break_point : Proc(IDebugApplicationThread11032*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_thread_callable : Proc(IDebugApplicationThread11032*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    asynchronous_call_into_thread : Proc(IDebugApplicationThread11032*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplicationThread11032Vtable
+    getter query_interface : Proc(IDebugApplicationThread11032*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplicationThread11032*, UInt32)
+    getter release : Proc(IDebugApplicationThread11032*, UInt32)
+    getter get_active_thread_request_count : Proc(IDebugApplicationThread11032*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_suspended_for_break_point : Proc(IDebugApplicationThread11032*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_thread_callable : Proc(IDebugApplicationThread11032*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter asynchronous_call_into_thread : Proc(IDebugApplicationThread11032*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_active_thread_request_count, @is_suspended_for_break_point, @is_thread_callable, @asynchronous_call_into_thread)
+    end
+  end
 
   @[Extern]
-  record IDebugApplicationThread11032, lpVtbl : IDebugApplicationThread11032Vtable* do
+  struct IDebugApplicationThread11032
     GUID = LibC::GUID.new(0x2194ac5c_u32, 0x6561_u16, 0x404a_u16, StaticArray[0xa2_u8, 0xe9_u8, 0xf5_u8, 0x7d_u8, 0x72_u8, 0xde_u8, 0x37_u8, 0x2_u8])
+    getter lpVtbl : IDebugApplicationThread11032Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplicationThread11032*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5311,20 +5751,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugApplicationThread11064Vtable,
-    query_interface : Proc(IDebugApplicationThread11064*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugApplicationThread11064*, UInt32),
-    release : Proc(IDebugApplicationThread11064*, UInt32),
-    get_active_thread_request_count : Proc(IDebugApplicationThread11064*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_suspended_for_break_point : Proc(IDebugApplicationThread11064*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_thread_callable : Proc(IDebugApplicationThread11064*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    asynchronous_call_into_thread : Proc(IDebugApplicationThread11064*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IDebugApplicationThread11064Vtable
+    getter query_interface : Proc(IDebugApplicationThread11064*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugApplicationThread11064*, UInt32)
+    getter release : Proc(IDebugApplicationThread11064*, UInt32)
+    getter get_active_thread_request_count : Proc(IDebugApplicationThread11064*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_suspended_for_break_point : Proc(IDebugApplicationThread11064*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_thread_callable : Proc(IDebugApplicationThread11064*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter asynchronous_call_into_thread : Proc(IDebugApplicationThread11064*, Void*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_active_thread_request_count, @is_suspended_for_break_point, @is_thread_callable, @asynchronous_call_into_thread)
+    end
+  end
 
   @[Extern]
-  record IDebugApplicationThread11064, lpVtbl : IDebugApplicationThread11064Vtable* do
+  struct IDebugApplicationThread11064
     GUID = LibC::GUID.new(0x420aa4cc_u32, 0xefd8_u16, 0x4dac_u16, StaticArray[0x98_u8, 0x3b_u8, 0x47_u8, 0x12_u8, 0x78_u8, 0x26_u8, 0x91_u8, 0x7d_u8])
+    getter lpVtbl : IDebugApplicationThread11064Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugApplicationThread11064*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5350,17 +5794,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IRemoteDebugCriticalErrorEvent110Vtable,
-    query_interface : Proc(IRemoteDebugCriticalErrorEvent110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDebugCriticalErrorEvent110*, UInt32),
-    release : Proc(IRemoteDebugCriticalErrorEvent110*, UInt32),
-    get_error_info : Proc(IRemoteDebugCriticalErrorEvent110*, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDebugCriticalErrorEvent110Vtable
+    getter query_interface : Proc(IRemoteDebugCriticalErrorEvent110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDebugCriticalErrorEvent110*, UInt32)
+    getter release : Proc(IRemoteDebugCriticalErrorEvent110*, UInt32)
+    getter get_error_info : Proc(IRemoteDebugCriticalErrorEvent110*, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_error_info)
+    end
+  end
 
   @[Extern]
-  record IRemoteDebugCriticalErrorEvent110, lpVtbl : IRemoteDebugCriticalErrorEvent110Vtable* do
+  struct IRemoteDebugCriticalErrorEvent110
     GUID = LibC::GUID.new(0x2f69c611_u32, 0x6b14_u16, 0x47e8_u16, StaticArray[0x92_u8, 0x60_u8, 0x4b_u8, 0xb7_u8, 0xc5_u8, 0x2f_u8, 0x50_u8, 0x4b_u8])
+    getter lpVtbl : IRemoteDebugCriticalErrorEvent110Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDebugCriticalErrorEvent110*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5377,19 +5825,23 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IScriptInvocationContextVtable,
-    query_interface : Proc(IScriptInvocationContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScriptInvocationContext*, UInt32),
-    release : Proc(IScriptInvocationContext*, UInt32),
-    get_context_type : Proc(IScriptInvocationContext*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_INVOCATION_CONTEXT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_context_description : Proc(IScriptInvocationContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_context_object : Proc(IScriptInvocationContext*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IScriptInvocationContextVtable
+    getter query_interface : Proc(IScriptInvocationContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScriptInvocationContext*, UInt32)
+    getter release : Proc(IScriptInvocationContext*, UInt32)
+    getter get_context_type : Proc(IScriptInvocationContext*, Win32cr::System::Diagnostics::Debug::ActiveScript::SCRIPT_INVOCATION_CONTEXT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_context_description : Proc(IScriptInvocationContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_context_object : Proc(IScriptInvocationContext*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_context_type, @get_context_description, @get_context_object)
+    end
+  end
 
   @[Extern]
-  record IScriptInvocationContext, lpVtbl : IScriptInvocationContextVtable* do
+  struct IScriptInvocationContext
     GUID = LibC::GUID.new(0x5d7741b7_u32, 0xaf7e_u16, 0x4a2a_u16, StaticArray[0x85_u8, 0xe5_u8, 0xc7_u8, 0x7f_u8, 0x4d_u8, 0x6_u8, 0x59_u8, 0xfb_u8])
+    getter lpVtbl : IScriptInvocationContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScriptInvocationContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5412,23 +5864,27 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IDebugStackFrame110Vtable,
-    query_interface : Proc(IDebugStackFrame110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugStackFrame110*, UInt32),
-    release : Proc(IDebugStackFrame110*, UInt32),
-    get_code_context : Proc(IDebugStackFrame110*, Void**, Win32cr::Foundation::HRESULT),
-    get_description_string : Proc(IDebugStackFrame110*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_language_string : Proc(IDebugStackFrame110*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_thread : Proc(IDebugStackFrame110*, Void**, Win32cr::Foundation::HRESULT),
-    get_debug_property : Proc(IDebugStackFrame110*, Void**, Win32cr::Foundation::HRESULT),
-    get_stack_frame_type : Proc(IDebugStackFrame110*, Win32cr::System::Diagnostics::Debug::ActiveScript::DEBUG_STACKFRAME_TYPE*, Win32cr::Foundation::HRESULT),
-    get_script_invocation_context : Proc(IDebugStackFrame110*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugStackFrame110Vtable
+    getter query_interface : Proc(IDebugStackFrame110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugStackFrame110*, UInt32)
+    getter release : Proc(IDebugStackFrame110*, UInt32)
+    getter get_code_context : Proc(IDebugStackFrame110*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_description_string : Proc(IDebugStackFrame110*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_language_string : Proc(IDebugStackFrame110*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_thread : Proc(IDebugStackFrame110*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_debug_property : Proc(IDebugStackFrame110*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stack_frame_type : Proc(IDebugStackFrame110*, Win32cr::System::Diagnostics::Debug::ActiveScript::DEBUG_STACKFRAME_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_script_invocation_context : Proc(IDebugStackFrame110*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_code_context, @get_description_string, @get_language_string, @get_thread, @get_debug_property, @get_stack_frame_type, @get_script_invocation_context)
+    end
+  end
 
   @[Extern]
-  record IDebugStackFrame110, lpVtbl : IDebugStackFrame110Vtable* do
+  struct IDebugStackFrame110
     GUID = LibC::GUID.new(0x4b509611_u32, 0xb6ea_u16, 0x4b24_u16, StaticArray[0xad_u8, 0xcb_u8, 0xd0_u8, 0xcc_u8, 0xfd_u8, 0x1a_u8, 0x7e_u8, 0x33_u8])
+    getter lpVtbl : IDebugStackFrame110Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugStackFrame110*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5463,17 +5919,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IRemoteDebugInfoEvent110Vtable,
-    query_interface : Proc(IRemoteDebugInfoEvent110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDebugInfoEvent110*, UInt32),
-    release : Proc(IRemoteDebugInfoEvent110*, UInt32),
-    get_event_info : Proc(IRemoteDebugInfoEvent110*, Win32cr::System::Diagnostics::Debug::ActiveScript::DEBUG_EVENT_INFO_TYPE*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDebugInfoEvent110Vtable
+    getter query_interface : Proc(IRemoteDebugInfoEvent110*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDebugInfoEvent110*, UInt32)
+    getter release : Proc(IRemoteDebugInfoEvent110*, UInt32)
+    getter get_event_info : Proc(IRemoteDebugInfoEvent110*, Win32cr::System::Diagnostics::Debug::ActiveScript::DEBUG_EVENT_INFO_TYPE*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_event_info)
+    end
+  end
 
   @[Extern]
-  record IRemoteDebugInfoEvent110, lpVtbl : IRemoteDebugInfoEvent110Vtable* do
+  struct IRemoteDebugInfoEvent110
     GUID = LibC::GUID.new(0x9ff56bb6_u32, 0xeb89_u16, 0x4c0f_u16, StaticArray[0x88_u8, 0x23_u8, 0xcc_u8, 0x2a_u8, 0x4c_u8, 0xb_u8, 0x7f_u8, 0x26_u8])
+    getter lpVtbl : IRemoteDebugInfoEvent110Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDebugInfoEvent110*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5490,17 +5950,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IJsDebugVtable,
-    query_interface : Proc(IJsDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IJsDebug*, UInt32),
-    release : Proc(IJsDebug*, UInt32),
-    open_virtual_process : Proc(IJsDebug*, UInt32, UInt64, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IJsDebugVtable
+    getter query_interface : Proc(IJsDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IJsDebug*, UInt32)
+    getter release : Proc(IJsDebug*, UInt32)
+    getter open_virtual_process : Proc(IJsDebug*, UInt32, UInt64, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open_virtual_process)
+    end
+  end
 
   @[Extern]
-  record IJsDebug, lpVtbl : IJsDebugVtable* do
+  struct IJsDebug
     GUID = LibC::GUID.new(0xbe0e89da_u32, 0x2ac5_u16, 0x4c04_u16, StaticArray[0xac_u8, 0x5e_u8, 0x59_u8, 0x95_u8, 0x6a_u8, 0xae_u8, 0x36_u8, 0x13_u8])
+    getter lpVtbl : IJsDebugVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IJsDebug*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5517,20 +5981,24 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IJsDebugProcessVtable,
-    query_interface : Proc(IJsDebugProcess*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IJsDebugProcess*, UInt32),
-    release : Proc(IJsDebugProcess*, UInt32),
-    create_stack_walker : Proc(IJsDebugProcess*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_break_point : Proc(IJsDebugProcess*, UInt64, UInt32, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    perform_async_break : Proc(IJsDebugProcess*, UInt32, Win32cr::Foundation::HRESULT),
-    get_external_step_address : Proc(IJsDebugProcess*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IJsDebugProcessVtable
+    getter query_interface : Proc(IJsDebugProcess*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IJsDebugProcess*, UInt32)
+    getter release : Proc(IJsDebugProcess*, UInt32)
+    getter create_stack_walker : Proc(IJsDebugProcess*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_break_point : Proc(IJsDebugProcess*, UInt64, UInt32, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter perform_async_break : Proc(IJsDebugProcess*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_external_step_address : Proc(IJsDebugProcess*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_stack_walker, @create_break_point, @perform_async_break, @get_external_step_address)
+    end
+  end
 
   @[Extern]
-  record IJsDebugProcess, lpVtbl : IJsDebugProcessVtable* do
+  struct IJsDebugProcess
     GUID = LibC::GUID.new(0x3d587168_u32, 0x6a2d_u16, 0x4041_u16, StaticArray[0xbd_u8, 0x3b_u8, 0xd_u8, 0xe6_u8, 0x74_u8, 0x50_u8, 0x28_u8, 0x62_u8])
+    getter lpVtbl : IJsDebugProcessVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IJsDebugProcess*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5556,17 +6024,21 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IJsDebugStackWalkerVtable,
-    query_interface : Proc(IJsDebugStackWalker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IJsDebugStackWalker*, UInt32),
-    release : Proc(IJsDebugStackWalker*, UInt32),
-    get_next : Proc(IJsDebugStackWalker*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IJsDebugStackWalkerVtable
+    getter query_interface : Proc(IJsDebugStackWalker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IJsDebugStackWalker*, UInt32)
+    getter release : Proc(IJsDebugStackWalker*, UInt32)
+    getter get_next : Proc(IJsDebugStackWalker*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_next)
+    end
+  end
 
   @[Extern]
-  record IJsDebugStackWalker, lpVtbl : IJsDebugStackWalkerVtable* do
+  struct IJsDebugStackWalker
     GUID = LibC::GUID.new(0xdb24b094_u32, 0x73c4_u16, 0x456c_u16, StaticArray[0xa4_u8, 0xec_u8, 0xe9_u8, 0xe_u8, 0xa0_u8, 0xb_u8, 0xdf_u8, 0xe3_u8])
+    getter lpVtbl : IJsDebugStackWalkerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IJsDebugStackWalker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5583,23 +6055,27 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IJsDebugFrameVtable,
-    query_interface : Proc(IJsDebugFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IJsDebugFrame*, UInt32),
-    release : Proc(IJsDebugFrame*, UInt32),
-    get_stack_range : Proc(IJsDebugFrame*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IJsDebugFrame*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_document_position_with_id : Proc(IJsDebugFrame*, UInt64*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_document_position_with_name : Proc(IJsDebugFrame*, Win32cr::Foundation::BSTR*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_debug_property : Proc(IJsDebugFrame*, Void**, Win32cr::Foundation::HRESULT),
-    get_return_address : Proc(IJsDebugFrame*, UInt64*, Win32cr::Foundation::HRESULT),
-    evaluate : Proc(IJsDebugFrame*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IJsDebugFrameVtable
+    getter query_interface : Proc(IJsDebugFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IJsDebugFrame*, UInt32)
+    getter release : Proc(IJsDebugFrame*, UInt32)
+    getter get_stack_range : Proc(IJsDebugFrame*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IJsDebugFrame*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_document_position_with_id : Proc(IJsDebugFrame*, UInt64*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_document_position_with_name : Proc(IJsDebugFrame*, Win32cr::Foundation::BSTR*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_debug_property : Proc(IJsDebugFrame*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_return_address : Proc(IJsDebugFrame*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter evaluate : Proc(IJsDebugFrame*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_stack_range, @get_name, @get_document_position_with_id, @get_document_position_with_name, @get_debug_property, @get_return_address, @evaluate)
+    end
+  end
 
   @[Extern]
-  record IJsDebugFrame, lpVtbl : IJsDebugFrameVtable* do
+  struct IJsDebugFrame
     GUID = LibC::GUID.new(0xc9196637_u32, 0xab9d_u16, 0x44b2_u16, StaticArray[0xba_u8, 0xd2_u8, 0x13_u8, 0xb9_u8, 0x5b_u8, 0x3f_u8, 0x39_u8, 0xe_u8])
+    getter lpVtbl : IJsDebugFrameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IJsDebugFrame*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5634,18 +6110,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IJsDebugPropertyVtable,
-    query_interface : Proc(IJsDebugProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IJsDebugProperty*, UInt32),
-    release : Proc(IJsDebugProperty*, UInt32),
-    get_property_info : Proc(IJsDebugProperty*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::JsDebugPropertyInfo*, Win32cr::Foundation::HRESULT),
-    get_members : Proc(IJsDebugProperty*, Win32cr::System::Diagnostics::Debug::ActiveScript::JS_PROPERTY_MEMBERS, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IJsDebugPropertyVtable
+    getter query_interface : Proc(IJsDebugProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IJsDebugProperty*, UInt32)
+    getter release : Proc(IJsDebugProperty*, UInt32)
+    getter get_property_info : Proc(IJsDebugProperty*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::JsDebugPropertyInfo*, Win32cr::Foundation::HRESULT)
+    getter get_members : Proc(IJsDebugProperty*, Win32cr::System::Diagnostics::Debug::ActiveScript::JS_PROPERTY_MEMBERS, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_info, @get_members)
+    end
+  end
 
   @[Extern]
-  record IJsDebugProperty, lpVtbl : IJsDebugPropertyVtable* do
+  struct IJsDebugProperty
     GUID = LibC::GUID.new(0xf8ffcf2b_u32, 0x3aa4_u16, 0x4320_u16, StaticArray[0x85_u8, 0xc3_u8, 0x52_u8, 0xa3_u8, 0x12_u8, 0xba_u8, 0x96_u8, 0x33_u8])
+    getter lpVtbl : IJsDebugPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IJsDebugProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5665,18 +6145,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IJsEnumDebugPropertyVtable,
-    query_interface : Proc(IJsEnumDebugProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IJsEnumDebugProperty*, UInt32),
-    release : Proc(IJsEnumDebugProperty*, UInt32),
-    next__ : Proc(IJsEnumDebugProperty*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IJsEnumDebugProperty*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IJsEnumDebugPropertyVtable
+    getter query_interface : Proc(IJsEnumDebugProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IJsEnumDebugProperty*, UInt32)
+    getter release : Proc(IJsEnumDebugProperty*, UInt32)
+    getter next__ : Proc(IJsEnumDebugProperty*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IJsEnumDebugProperty*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @get_count)
+    end
+  end
 
   @[Extern]
-  record IJsEnumDebugProperty, lpVtbl : IJsEnumDebugPropertyVtable* do
+  struct IJsEnumDebugProperty
     GUID = LibC::GUID.new(0x4092432f_u32, 0x2f0f_u16, 0x4fe1_u16, StaticArray[0xb6_u8, 0x38_u8, 0x5b_u8, 0x74_u8, 0xa5_u8, 0x2c_u8, 0xdc_u8, 0xbe_u8])
+    getter lpVtbl : IJsEnumDebugPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IJsEnumDebugProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5696,21 +6180,25 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IJsDebugBreakPointVtable,
-    query_interface : Proc(IJsDebugBreakPoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IJsDebugBreakPoint*, UInt32),
-    release : Proc(IJsDebugBreakPoint*, UInt32),
-    is_enabled : Proc(IJsDebugBreakPoint*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    enable : Proc(IJsDebugBreakPoint*, Win32cr::Foundation::HRESULT),
-    disable : Proc(IJsDebugBreakPoint*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IJsDebugBreakPoint*, Win32cr::Foundation::HRESULT),
-    get_document_position : Proc(IJsDebugBreakPoint*, UInt64*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IJsDebugBreakPointVtable
+    getter query_interface : Proc(IJsDebugBreakPoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IJsDebugBreakPoint*, UInt32)
+    getter release : Proc(IJsDebugBreakPoint*, UInt32)
+    getter is_enabled : Proc(IJsDebugBreakPoint*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(IJsDebugBreakPoint*, Win32cr::Foundation::HRESULT)
+    getter disable : Proc(IJsDebugBreakPoint*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IJsDebugBreakPoint*, Win32cr::Foundation::HRESULT)
+    getter get_document_position : Proc(IJsDebugBreakPoint*, UInt64*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_enabled, @enable, @disable, @delete, @get_document_position)
+    end
+  end
 
   @[Extern]
-  record IJsDebugBreakPoint, lpVtbl : IJsDebugBreakPointVtable* do
+  struct IJsDebugBreakPoint
     GUID = LibC::GUID.new(0xdf6773e3_u32, 0xed8d_u16, 0x488b_u16, StaticArray[0x8a_u8, 0x3e_u8, 0x58_u8, 0x12_u8, 0x57_u8, 0x7d_u8, 0x15_u8, 0x42_u8])
+    getter lpVtbl : IJsDebugBreakPointVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IJsDebugBreakPoint*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5739,18 +6227,22 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IEnumJsStackFramesVtable,
-    query_interface : Proc(IEnumJsStackFrames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumJsStackFrames*, UInt32),
-    release : Proc(IEnumJsStackFrames*, UInt32),
-    next__ : Proc(IEnumJsStackFrames*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::JS_NATIVE_FRAME*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumJsStackFrames*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumJsStackFramesVtable
+    getter query_interface : Proc(IEnumJsStackFrames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumJsStackFrames*, UInt32)
+    getter release : Proc(IEnumJsStackFrames*, UInt32)
+    getter next__ : Proc(IEnumJsStackFrames*, UInt32, Win32cr::System::Diagnostics::Debug::ActiveScript::JS_NATIVE_FRAME*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumJsStackFrames*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset)
+    end
+  end
 
   @[Extern]
-  record IEnumJsStackFrames, lpVtbl : IEnumJsStackFramesVtable* do
+  struct IEnumJsStackFrames
     GUID = LibC::GUID.new(0x5e7da34b_u32, 0xfb51_u16, 0x4791_u16, StaticArray[0xab_u8, 0xe7_u8, 0xcb_u8, 0x5b_u8, 0xdf_u8, 0x41_u8, 0x97_u8, 0x55_u8])
+    getter lpVtbl : IEnumJsStackFramesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumJsStackFrames*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5770,25 +6262,29 @@ module Win32cr::System::Diagnostics::Debug::ActiveScript
   end
 
   @[Extern]
-
-  record IJsDebugDataTargetVtable,
-    query_interface : Proc(IJsDebugDataTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IJsDebugDataTarget*, UInt32),
-    release : Proc(IJsDebugDataTarget*, UInt32),
-    read_memory : Proc(IJsDebugDataTarget*, UInt64, Win32cr::System::Diagnostics::Debug::ActiveScript::JsDebugReadMemoryFlags, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write_memory : Proc(IJsDebugDataTarget*, UInt64, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    allocate_virtual_memory : Proc(IJsDebugDataTarget*, UInt64, UInt32, UInt32, UInt32, UInt64*, Win32cr::Foundation::HRESULT),
-    free_virtual_memory : Proc(IJsDebugDataTarget*, UInt64, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_tls_value : Proc(IJsDebugDataTarget*, UInt32, UInt32, UInt64*, Win32cr::Foundation::HRESULT),
-    read_bstr : Proc(IJsDebugDataTarget*, UInt64, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    read_null_terminated_string : Proc(IJsDebugDataTarget*, UInt64, UInt16, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_stack_frame_enumerator : Proc(IJsDebugDataTarget*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_context : Proc(IJsDebugDataTarget*, UInt32, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IJsDebugDataTargetVtable
+    getter query_interface : Proc(IJsDebugDataTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IJsDebugDataTarget*, UInt32)
+    getter release : Proc(IJsDebugDataTarget*, UInt32)
+    getter read_memory : Proc(IJsDebugDataTarget*, UInt64, Win32cr::System::Diagnostics::Debug::ActiveScript::JsDebugReadMemoryFlags, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write_memory : Proc(IJsDebugDataTarget*, UInt64, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter allocate_virtual_memory : Proc(IJsDebugDataTarget*, UInt64, UInt32, UInt32, UInt32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter free_virtual_memory : Proc(IJsDebugDataTarget*, UInt64, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_tls_value : Proc(IJsDebugDataTarget*, UInt32, UInt32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter read_bstr : Proc(IJsDebugDataTarget*, UInt64, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter read_null_terminated_string : Proc(IJsDebugDataTarget*, UInt64, UInt16, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_stack_frame_enumerator : Proc(IJsDebugDataTarget*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_context : Proc(IJsDebugDataTarget*, UInt32, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read_memory, @write_memory, @allocate_virtual_memory, @free_virtual_memory, @get_tls_value, @read_bstr, @read_null_terminated_string, @create_stack_frame_enumerator, @get_thread_context)
+    end
+  end
 
   @[Extern]
-  record IJsDebugDataTarget, lpVtbl : IJsDebugDataTargetVtable* do
+  struct IJsDebugDataTarget
     GUID = LibC::GUID.new(0x53b28977_u32, 0x53a1_u16, 0x48e5_u16, StaticArray[0x90_u8, 0x0_u8, 0x5d_u8, 0xd_u8, 0xfa_u8, 0x89_u8, 0x39_u8, 0x31_u8])
+    getter lpVtbl : IJsDebugDataTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IJsDebugDataTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

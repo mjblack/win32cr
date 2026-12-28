@@ -3,7 +3,7 @@ require "./../system/com.cr"
 
 module Win32cr::Graphics::Direct3D
   extend self
-  alias PFN_DESTRUCTION_CALLBACK = Proc(Void*, Void)
+  alias PFN_DESTRUCTION_CALLBACK = Proc(Void*, Nil)
 
   D3D_FL9_1_REQ_TEXTURE1D_U_DIMENSION = 2048_u32
   D3D_FL9_3_REQ_TEXTURE1D_U_DIMENSION = 4096_u32
@@ -770,18 +770,22 @@ module Win32cr::Graphics::Direct3D
   end
 
   @[Extern]
-
-  record ID3DBlobVtable,
-    query_interface : Proc(ID3DBlob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3DBlob*, UInt32),
-    release : Proc(ID3DBlob*, UInt32),
-    get_buffer_pointer : Proc(ID3DBlob*, Void*),
-    get_buffer_size : Proc(ID3DBlob*, LibC::UIntPtrT)
-
+  struct ID3DBlobVtable
+    getter query_interface : Proc(ID3DBlob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3DBlob*, UInt32)
+    getter release : Proc(ID3DBlob*, UInt32)
+    getter get_buffer_pointer : Proc(ID3DBlob*, Void*)
+    getter get_buffer_size : Proc(ID3DBlob*, LibC::UIntPtrT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer_pointer, @get_buffer_size)
+    end
+  end
 
   @[Extern]
-  record ID3DBlob, lpVtbl : ID3DBlobVtable* do
+  struct ID3DBlob
     GUID = LibC::GUID.new(0x8ba5fb08_u32, 0x5195_u16, 0x40e2_u16, StaticArray[0xac_u8, 0x58_u8, 0xd_u8, 0x98_u8, 0x9c_u8, 0x3a_u8, 0x1_u8, 0x2_u8])
+    getter lpVtbl : ID3DBlobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3DBlob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -801,18 +805,22 @@ module Win32cr::Graphics::Direct3D
   end
 
   @[Extern]
-
-  record ID3DDestructionNotifierVtable,
-    query_interface : Proc(ID3DDestructionNotifier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3DDestructionNotifier*, UInt32),
-    release : Proc(ID3DDestructionNotifier*, UInt32),
-    register_destruction_callback : Proc(ID3DDestructionNotifier*, Win32cr::Graphics::Direct3D::PFN_DESTRUCTION_CALLBACK, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_destruction_callback : Proc(ID3DDestructionNotifier*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3DDestructionNotifierVtable
+    getter query_interface : Proc(ID3DDestructionNotifier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3DDestructionNotifier*, UInt32)
+    getter release : Proc(ID3DDestructionNotifier*, UInt32)
+    getter register_destruction_callback : Proc(ID3DDestructionNotifier*, Win32cr::Graphics::Direct3D::PFN_DESTRUCTION_CALLBACK, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_destruction_callback : Proc(ID3DDestructionNotifier*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_destruction_callback, @unregister_destruction_callback)
+    end
+  end
 
   @[Extern]
-  record ID3DDestructionNotifier, lpVtbl : ID3DDestructionNotifierVtable* do
+  struct ID3DDestructionNotifier
     GUID = LibC::GUID.new(0xa06eb39a_u32, 0x50da_u16, 0x425b_u16, StaticArray[0x8c_u8, 0x31_u8, 0x4e_u8, 0xec_u8, 0xd6_u8, 0xc2_u8, 0x70_u8, 0xf3_u8])
+    getter lpVtbl : ID3DDestructionNotifierVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3DDestructionNotifier*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -832,15 +840,19 @@ module Win32cr::Graphics::Direct3D
   end
 
   @[Extern]
-
-  record ID3DIncludeVtable,
-    open : Proc(ID3DInclude*, Win32cr::Graphics::Direct3D::D3D_INCLUDE_TYPE, Win32cr::Foundation::PSTR, Void*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(ID3DInclude*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3DIncludeVtable
+    getter open : Proc(ID3DInclude*, Win32cr::Graphics::Direct3D::D3D_INCLUDE_TYPE, Win32cr::Foundation::PSTR, Void*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ID3DInclude*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@open, @close)
+    end
+  end
 
   @[Extern]
-  record ID3DInclude, lpVtbl : ID3DIncludeVtable* do
+  struct ID3DInclude
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ID3DIncludeVtable*
+    def initialize(@lpVtbl)
+    end
     def open(this : ID3DInclude*, include_type : Win32cr::Graphics::Direct3D::D3D_INCLUDE_TYPE, pFileName : Win32cr::Foundation::PSTR, pParentData : Void*, ppData : Void**, pBytes : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.open.call(this, include_type, pFileName, pParentData, ppData, pBytes)
     end

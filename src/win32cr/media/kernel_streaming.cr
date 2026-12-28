@@ -2896,7 +2896,7 @@ module Win32cr::Media::KernelStreaming
     KsIoOperation_Read = 1_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct KSSTREAM_HEADER
     property size : UInt32
@@ -2913,7 +2913,7 @@ module Win32cr::Media::KernelStreaming
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct KSNODEPROPERTY_AUDIO_3D_LISTENER
     property node_property : Win32cr::Media::KernelStreaming::KSNODEPROPERTY
@@ -2923,7 +2923,7 @@ module Win32cr::Media::KernelStreaming
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct KSNODEPROPERTY_AUDIO_PROPERTY
     property node_property : Win32cr::Media::KernelStreaming::KSNODEPROPERTY
@@ -6956,19 +6956,23 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsPropertySetVtable,
-    query_interface : Proc(IKsPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsPropertySet*, UInt32),
-    release : Proc(IKsPropertySet*, UInt32),
-    set : Proc(IKsPropertySet*, LibC::GUID*, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get : Proc(IKsPropertySet*, LibC::GUID*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    query_supported : Proc(IKsPropertySet*, LibC::GUID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IKsPropertySetVtable
+    getter query_interface : Proc(IKsPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsPropertySet*, UInt32)
+    getter release : Proc(IKsPropertySet*, UInt32)
+    getter set : Proc(IKsPropertySet*, LibC::GUID*, UInt32, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IKsPropertySet*, LibC::GUID*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter query_supported : Proc(IKsPropertySet*, LibC::GUID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set, @get, @query_supported)
+    end
+  end
 
   @[Extern]
-  record IKsPropertySet, lpVtbl : IKsPropertySetVtable* do
+  struct IKsPropertySet
     GUID = LibC::GUID.new(0x31efac30_u32, 0x515c_u16, 0x11d0_u16, StaticArray[0xa9_u8, 0xaa_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x61_u8, 0xbe_u8, 0x93_u8])
+    getter lpVtbl : IKsPropertySetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsPropertySet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6991,24 +6995,28 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsTopologyInfoVtable,
-    query_interface : Proc(IKsTopologyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsTopologyInfo*, UInt32),
-    release : Proc(IKsTopologyInfo*, UInt32),
-    get_NumCategories : Proc(IKsTopologyInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Category : Proc(IKsTopologyInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_NumConnections : Proc(IKsTopologyInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ConnectionInfo : Proc(IKsTopologyInfo*, UInt32, Win32cr::Media::KernelStreaming::KSTOPOLOGY_CONNECTION*, Win32cr::Foundation::HRESULT),
-    get_NodeName : Proc(IKsTopologyInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_NumNodes : Proc(IKsTopologyInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_NodeType : Proc(IKsTopologyInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    create_node_instance : Proc(IKsTopologyInfo*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IKsTopologyInfoVtable
+    getter query_interface : Proc(IKsTopologyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsTopologyInfo*, UInt32)
+    getter release : Proc(IKsTopologyInfo*, UInt32)
+    getter get_NumCategories : Proc(IKsTopologyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Category : Proc(IKsTopologyInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_NumConnections : Proc(IKsTopologyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionInfo : Proc(IKsTopologyInfo*, UInt32, Win32cr::Media::KernelStreaming::KSTOPOLOGY_CONNECTION*, Win32cr::Foundation::HRESULT)
+    getter get_NodeName : Proc(IKsTopologyInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_NumNodes : Proc(IKsTopologyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_NodeType : Proc(IKsTopologyInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter create_node_instance : Proc(IKsTopologyInfo*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_NumCategories, @get_Category, @get_NumConnections, @get_ConnectionInfo, @get_NodeName, @get_NumNodes, @get_NodeType, @create_node_instance)
+    end
+  end
 
   @[Extern]
-  record IKsTopologyInfo, lpVtbl : IKsTopologyInfoVtable* do
+  struct IKsTopologyInfo
     GUID = LibC::GUID.new(0x720d4ac0_u32, 0x7533_u16, 0x11d0_u16, StaticArray[0xa5_u8, 0xd6_u8, 0x28_u8, 0xdb_u8, 0x4_u8, 0xc1_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IKsTopologyInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsTopologyInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7046,18 +7054,22 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsNodeControlVtable,
-    query_interface : Proc(IKsNodeControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsNodeControl*, UInt32),
-    release : Proc(IKsNodeControl*, UInt32),
-    put_NodeId : Proc(IKsNodeControl*, UInt32, Win32cr::Foundation::HRESULT),
-    put_KsControl : Proc(IKsNodeControl*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IKsNodeControlVtable
+    getter query_interface : Proc(IKsNodeControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsNodeControl*, UInt32)
+    getter release : Proc(IKsNodeControl*, UInt32)
+    getter put_NodeId : Proc(IKsNodeControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter put_KsControl : Proc(IKsNodeControl*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_NodeId, @put_KsControl)
+    end
+  end
 
   @[Extern]
-  record IKsNodeControl, lpVtbl : IKsNodeControlVtable* do
+  struct IKsNodeControl
     GUID = LibC::GUID.new(0x11737c14_u32, 0x24a7_u16, 0x4bb5_u16, StaticArray[0x81_u8, 0xa0_u8, 0xd_u8, 0x0_u8, 0x38_u8, 0x13_u8, 0xb0_u8, 0xc4_u8])
+    getter lpVtbl : IKsNodeControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsNodeControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7077,19 +7089,23 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsControlVtable,
-    query_interface : Proc(IKsControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsControl*, UInt32),
-    release : Proc(IKsControl*, UInt32),
-    ks_property : Proc(IKsControl*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    ks_method : Proc(IKsControl*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    ks_event : Proc(IKsControl*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IKsControlVtable
+    getter query_interface : Proc(IKsControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsControl*, UInt32)
+    getter release : Proc(IKsControl*, UInt32)
+    getter ks_property : Proc(IKsControl*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter ks_method : Proc(IKsControl*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter ks_event : Proc(IKsControl*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ks_property, @ks_method, @ks_event)
+    end
+  end
 
   @[Extern]
-  record IKsControl, lpVtbl : IKsControlVtable* do
+  struct IKsControl
     GUID = LibC::GUID.new(0x28f54685_u32, 0x6fd_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0x7a_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0x31_u8, 0x96_u8])
+    getter lpVtbl : IKsControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7112,18 +7128,22 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsFormatSupportVtable,
-    query_interface : Proc(IKsFormatSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsFormatSupport*, UInt32),
-    release : Proc(IKsFormatSupport*, UInt32),
-    is_format_supported : Proc(IKsFormatSupport*, Win32cr::Media::KernelStreaming::KSDATAFORMAT*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_device_preferred_format : Proc(IKsFormatSupport*, Win32cr::Media::KernelStreaming::KSDATAFORMAT**, Win32cr::Foundation::HRESULT)
-
+  struct IKsFormatSupportVtable
+    getter query_interface : Proc(IKsFormatSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsFormatSupport*, UInt32)
+    getter release : Proc(IKsFormatSupport*, UInt32)
+    getter is_format_supported : Proc(IKsFormatSupport*, Win32cr::Media::KernelStreaming::KSDATAFORMAT*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_device_preferred_format : Proc(IKsFormatSupport*, Win32cr::Media::KernelStreaming::KSDATAFORMAT**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_format_supported, @get_device_preferred_format)
+    end
+  end
 
   @[Extern]
-  record IKsFormatSupport, lpVtbl : IKsFormatSupportVtable* do
+  struct IKsFormatSupport
     GUID = LibC::GUID.new(0x3cb4a69d_u32, 0xbb6f_u16, 0x4d2b_u16, StaticArray[0x95_u8, 0xb7_u8, 0x45_u8, 0x2d_u8, 0x2c_u8, 0x15_u8, 0x5d_u8, 0xb5_u8])
+    getter lpVtbl : IKsFormatSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsFormatSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7143,18 +7163,22 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsJackDescriptionVtable,
-    query_interface : Proc(IKsJackDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsJackDescription*, UInt32),
-    release : Proc(IKsJackDescription*, UInt32),
-    get_jack_count : Proc(IKsJackDescription*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_jack_description : Proc(IKsJackDescription*, UInt32, Win32cr::Media::KernelStreaming::KSJACK_DESCRIPTION*, Win32cr::Foundation::HRESULT)
-
+  struct IKsJackDescriptionVtable
+    getter query_interface : Proc(IKsJackDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsJackDescription*, UInt32)
+    getter release : Proc(IKsJackDescription*, UInt32)
+    getter get_jack_count : Proc(IKsJackDescription*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_jack_description : Proc(IKsJackDescription*, UInt32, Win32cr::Media::KernelStreaming::KSJACK_DESCRIPTION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_jack_count, @get_jack_description)
+    end
+  end
 
   @[Extern]
-  record IKsJackDescription, lpVtbl : IKsJackDescriptionVtable* do
+  struct IKsJackDescription
     GUID = LibC::GUID.new(0x4509f757_u32, 0x2d46_u16, 0x4637_u16, StaticArray[0x8e_u8, 0x62_u8, 0xce_u8, 0x7d_u8, 0xb9_u8, 0x44_u8, 0xf5_u8, 0x7b_u8])
+    getter lpVtbl : IKsJackDescriptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsJackDescription*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7174,18 +7198,22 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsJackDescription2Vtable,
-    query_interface : Proc(IKsJackDescription2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsJackDescription2*, UInt32),
-    release : Proc(IKsJackDescription2*, UInt32),
-    get_jack_count : Proc(IKsJackDescription2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_jack_description2 : Proc(IKsJackDescription2*, UInt32, Win32cr::Media::KernelStreaming::KSJACK_DESCRIPTION2*, Win32cr::Foundation::HRESULT)
-
+  struct IKsJackDescription2Vtable
+    getter query_interface : Proc(IKsJackDescription2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsJackDescription2*, UInt32)
+    getter release : Proc(IKsJackDescription2*, UInt32)
+    getter get_jack_count : Proc(IKsJackDescription2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_jack_description2 : Proc(IKsJackDescription2*, UInt32, Win32cr::Media::KernelStreaming::KSJACK_DESCRIPTION2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_jack_count, @get_jack_description2)
+    end
+  end
 
   @[Extern]
-  record IKsJackDescription2, lpVtbl : IKsJackDescription2Vtable* do
+  struct IKsJackDescription2
     GUID = LibC::GUID.new(0x478f3a9b_u32, 0xe0c9_u16, 0x4827_u16, StaticArray[0x92_u8, 0x28_u8, 0x6f_u8, 0x55_u8, 0x5_u8, 0xff_u8, 0xe7_u8, 0x6a_u8])
+    getter lpVtbl : IKsJackDescription2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsJackDescription2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7205,18 +7233,22 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsJackDescription3Vtable,
-    query_interface : Proc(IKsJackDescription3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsJackDescription3*, UInt32),
-    release : Proc(IKsJackDescription3*, UInt32),
-    get_jack_count : Proc(IKsJackDescription3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_jack_description3 : Proc(IKsJackDescription3*, UInt32, Win32cr::Media::KernelStreaming::KSJACK_DESCRIPTION3*, Win32cr::Foundation::HRESULT)
-
+  struct IKsJackDescription3Vtable
+    getter query_interface : Proc(IKsJackDescription3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsJackDescription3*, UInt32)
+    getter release : Proc(IKsJackDescription3*, UInt32)
+    getter get_jack_count : Proc(IKsJackDescription3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_jack_description3 : Proc(IKsJackDescription3*, UInt32, Win32cr::Media::KernelStreaming::KSJACK_DESCRIPTION3*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_jack_count, @get_jack_description3)
+    end
+  end
 
   @[Extern]
-  record IKsJackDescription3, lpVtbl : IKsJackDescription3Vtable* do
+  struct IKsJackDescription3
     GUID = LibC::GUID.new(0xe3f6778b_u32, 0x6660_u16, 0x4cc8_u16, StaticArray[0xa2_u8, 0x91_u8, 0xec_u8, 0xc4_u8, 0x19_u8, 0x2d_u8, 0x99_u8, 0x67_u8])
+    getter lpVtbl : IKsJackDescription3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsJackDescription3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7236,17 +7268,21 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsJackSinkInformationVtable,
-    query_interface : Proc(IKsJackSinkInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsJackSinkInformation*, UInt32),
-    release : Proc(IKsJackSinkInformation*, UInt32),
-    get_jack_sink_information : Proc(IKsJackSinkInformation*, Win32cr::Media::KernelStreaming::KSJACK_SINK_INFORMATION*, Win32cr::Foundation::HRESULT)
-
+  struct IKsJackSinkInformationVtable
+    getter query_interface : Proc(IKsJackSinkInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsJackSinkInformation*, UInt32)
+    getter release : Proc(IKsJackSinkInformation*, UInt32)
+    getter get_jack_sink_information : Proc(IKsJackSinkInformation*, Win32cr::Media::KernelStreaming::KSJACK_SINK_INFORMATION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_jack_sink_information)
+    end
+  end
 
   @[Extern]
-  record IKsJackSinkInformation, lpVtbl : IKsJackSinkInformationVtable* do
+  struct IKsJackSinkInformation
     GUID = LibC::GUID.new(0xd9bd72ed_u32, 0x290f_u16, 0x4581_u16, StaticArray[0x9f_u8, 0xf3_u8, 0x61_u8, 0x2_u8, 0x7a_u8, 0x8f_u8, 0xe5_u8, 0x32_u8])
+    getter lpVtbl : IKsJackSinkInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsJackSinkInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7263,17 +7299,21 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsJackContainerIdVtable,
-    query_interface : Proc(IKsJackContainerId*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsJackContainerId*, UInt32),
-    release : Proc(IKsJackContainerId*, UInt32),
-    get_jack_container_id : Proc(IKsJackContainerId*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IKsJackContainerIdVtable
+    getter query_interface : Proc(IKsJackContainerId*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsJackContainerId*, UInt32)
+    getter release : Proc(IKsJackContainerId*, UInt32)
+    getter get_jack_container_id : Proc(IKsJackContainerId*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_jack_container_id)
+    end
+  end
 
   @[Extern]
-  record IKsJackContainerId, lpVtbl : IKsJackContainerIdVtable* do
+  struct IKsJackContainerId
     GUID = LibC::GUID.new(0xc99af463_u32, 0xd629_u16, 0x4ec4_u16, StaticArray[0x8c_u8, 0x0_u8, 0xe5_u8, 0x4d_u8, 0x68_u8, 0x15_u8, 0x42_u8, 0x48_u8])
+    getter lpVtbl : IKsJackContainerIdVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsJackContainerId*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7290,26 +7330,30 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsClockPropertySetVtable,
-    query_interface : Proc(IKsClockPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsClockPropertySet*, UInt32),
-    release : Proc(IKsClockPropertySet*, UInt32),
-    ks_get_time : Proc(IKsClockPropertySet*, Int64*, Win32cr::Foundation::HRESULT),
-    ks_set_time : Proc(IKsClockPropertySet*, Int64, Win32cr::Foundation::HRESULT),
-    ks_get_physical_time : Proc(IKsClockPropertySet*, Int64*, Win32cr::Foundation::HRESULT),
-    ks_set_physical_time : Proc(IKsClockPropertySet*, Int64, Win32cr::Foundation::HRESULT),
-    ks_get_correlated_time : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSCORRELATED_TIME*, Win32cr::Foundation::HRESULT),
-    ks_set_correlated_time : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSCORRELATED_TIME*, Win32cr::Foundation::HRESULT),
-    ks_get_correlated_physical_time : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSCORRELATED_TIME*, Win32cr::Foundation::HRESULT),
-    ks_set_correlated_physical_time : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSCORRELATED_TIME*, Win32cr::Foundation::HRESULT),
-    ks_get_resolution : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSRESOLUTION*, Win32cr::Foundation::HRESULT),
-    ks_get_state : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSSTATE*, Win32cr::Foundation::HRESULT)
-
+  struct IKsClockPropertySetVtable
+    getter query_interface : Proc(IKsClockPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsClockPropertySet*, UInt32)
+    getter release : Proc(IKsClockPropertySet*, UInt32)
+    getter ks_get_time : Proc(IKsClockPropertySet*, Int64*, Win32cr::Foundation::HRESULT)
+    getter ks_set_time : Proc(IKsClockPropertySet*, Int64, Win32cr::Foundation::HRESULT)
+    getter ks_get_physical_time : Proc(IKsClockPropertySet*, Int64*, Win32cr::Foundation::HRESULT)
+    getter ks_set_physical_time : Proc(IKsClockPropertySet*, Int64, Win32cr::Foundation::HRESULT)
+    getter ks_get_correlated_time : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSCORRELATED_TIME*, Win32cr::Foundation::HRESULT)
+    getter ks_set_correlated_time : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSCORRELATED_TIME*, Win32cr::Foundation::HRESULT)
+    getter ks_get_correlated_physical_time : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSCORRELATED_TIME*, Win32cr::Foundation::HRESULT)
+    getter ks_set_correlated_physical_time : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSCORRELATED_TIME*, Win32cr::Foundation::HRESULT)
+    getter ks_get_resolution : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSRESOLUTION*, Win32cr::Foundation::HRESULT)
+    getter ks_get_state : Proc(IKsClockPropertySet*, Win32cr::Media::KernelStreaming::KSSTATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ks_get_time, @ks_set_time, @ks_get_physical_time, @ks_set_physical_time, @ks_get_correlated_time, @ks_set_correlated_time, @ks_get_correlated_physical_time, @ks_set_correlated_physical_time, @ks_get_resolution, @ks_get_state)
+    end
+  end
 
   @[Extern]
-  record IKsClockPropertySet, lpVtbl : IKsClockPropertySetVtable* do
+  struct IKsClockPropertySet
     GUID = LibC::GUID.new(0x5c5cbd84_u32, 0xe755_u16, 0x11d0_u16, StaticArray[0xac_u8, 0x18_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0x31_u8, 0x96_u8])
+    getter lpVtbl : IKsClockPropertySetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsClockPropertySet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7353,20 +7397,24 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsAllocatorVtable,
-    query_interface : Proc(IKsAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsAllocator*, UInt32),
-    release : Proc(IKsAllocator*, UInt32),
-    ks_get_allocator_handle : Proc(IKsAllocator*, Win32cr::Foundation::HANDLE),
-    ks_get_allocator_mode : Proc(IKsAllocator*, Win32cr::Media::KernelStreaming::KSALLOCATORMODE),
-    ks_get_allocator_status : Proc(IKsAllocator*, Win32cr::Media::KernelStreaming::KSSTREAMALLOCATOR_STATUS*, Win32cr::Foundation::HRESULT),
-    ks_set_allocator_mode : Proc(IKsAllocator*, Win32cr::Media::KernelStreaming::KSALLOCATORMODE, Void)
-
+  struct IKsAllocatorVtable
+    getter query_interface : Proc(IKsAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsAllocator*, UInt32)
+    getter release : Proc(IKsAllocator*, UInt32)
+    getter ks_get_allocator_handle : Proc(IKsAllocator*, Win32cr::Foundation::HANDLE)
+    getter ks_get_allocator_mode : Proc(IKsAllocator*, Win32cr::Media::KernelStreaming::KSALLOCATORMODE)
+    getter ks_get_allocator_status : Proc(IKsAllocator*, Win32cr::Media::KernelStreaming::KSSTREAMALLOCATOR_STATUS*, Win32cr::Foundation::HRESULT)
+    getter ks_set_allocator_mode : Proc(IKsAllocator*, Win32cr::Media::KernelStreaming::KSALLOCATORMODE, Void)
+    def initialize(@query_interface, @add_ref, @release, @ks_get_allocator_handle, @ks_get_allocator_mode, @ks_get_allocator_status, @ks_set_allocator_mode)
+    end
+  end
 
   @[Extern]
-  record IKsAllocator, lpVtbl : IKsAllocatorVtable* do
+  struct IKsAllocator
     GUID = LibC::GUID.new(0x8da64899_u32, 0xc0d9_u16, 0x11d0_u16, StaticArray[0x84_u8, 0x13_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x22_u8, 0xfe_u8, 0x8a_u8])
+    getter lpVtbl : IKsAllocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsAllocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7392,24 +7440,28 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsAllocatorExVtable,
-    query_interface : Proc(IKsAllocatorEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsAllocatorEx*, UInt32),
-    release : Proc(IKsAllocatorEx*, UInt32),
-    ks_get_allocator_handle : Proc(IKsAllocatorEx*, Win32cr::Foundation::HANDLE),
-    ks_get_allocator_mode : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::KSALLOCATORMODE),
-    ks_get_allocator_status : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::KSSTREAMALLOCATOR_STATUS*, Win32cr::Foundation::HRESULT),
-    ks_set_allocator_mode : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::KSALLOCATORMODE, Void),
-    ks_get_properties : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::ALLOCATOR_PROPERTIES_EX*),
-    ks_set_properties : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::ALLOCATOR_PROPERTIES_EX*, Void),
-    ks_set_allocator_handle : Proc(IKsAllocatorEx*, Win32cr::Foundation::HANDLE, Void),
-    ks_create_allocator_and_get_handle : Proc(IKsAllocatorEx*, Void*, Win32cr::Foundation::HANDLE)
-
+  struct IKsAllocatorExVtable
+    getter query_interface : Proc(IKsAllocatorEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsAllocatorEx*, UInt32)
+    getter release : Proc(IKsAllocatorEx*, UInt32)
+    getter ks_get_allocator_handle : Proc(IKsAllocatorEx*, Win32cr::Foundation::HANDLE)
+    getter ks_get_allocator_mode : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::KSALLOCATORMODE)
+    getter ks_get_allocator_status : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::KSSTREAMALLOCATOR_STATUS*, Win32cr::Foundation::HRESULT)
+    getter ks_set_allocator_mode : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::KSALLOCATORMODE, Void)
+    getter ks_get_properties : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::ALLOCATOR_PROPERTIES_EX*)
+    getter ks_set_properties : Proc(IKsAllocatorEx*, Win32cr::Media::KernelStreaming::ALLOCATOR_PROPERTIES_EX*, Void)
+    getter ks_set_allocator_handle : Proc(IKsAllocatorEx*, Win32cr::Foundation::HANDLE, Void)
+    getter ks_create_allocator_and_get_handle : Proc(IKsAllocatorEx*, Void*, Win32cr::Foundation::HANDLE)
+    def initialize(@query_interface, @add_ref, @release, @ks_get_allocator_handle, @ks_get_allocator_mode, @ks_get_allocator_status, @ks_set_allocator_mode, @ks_get_properties, @ks_set_properties, @ks_set_allocator_handle, @ks_create_allocator_and_get_handle)
+    end
+  end
 
   @[Extern]
-  record IKsAllocatorEx, lpVtbl : IKsAllocatorExVtable* do
+  struct IKsAllocatorEx
     GUID = LibC::GUID.new(0x91bb63a_u32, 0x603f_u16, 0x11d1_u16, StaticArray[0xb0_u8, 0x67_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x6_u8, 0x28_u8, 0x2_u8])
+    getter lpVtbl : IKsAllocatorExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsAllocatorEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7447,29 +7499,33 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsPinVtable,
-    query_interface : Proc(IKsPin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsPin*, UInt32),
-    release : Proc(IKsPin*, UInt32),
-    ks_query_mediums : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSMULTIPLE_ITEM**, Win32cr::Foundation::HRESULT),
-    ks_query_interfaces : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSMULTIPLE_ITEM**, Win32cr::Foundation::HRESULT),
-    ks_create_sink_pin_handle : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Foundation::HRESULT),
-    ks_get_current_communication : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSPIN_COMMUNICATION*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Foundation::HRESULT),
-    ks_propagate_acquire : Proc(IKsPin*, Win32cr::Foundation::HRESULT),
-    ks_deliver : Proc(IKsPin*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    ks_media_samples_completed : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSSTREAM_SEGMENT*, Win32cr::Foundation::HRESULT),
-    ks_peek_allocator : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSPEEKOPERATION, Void*),
-    ks_receive_allocator : Proc(IKsPin*, Void*, Win32cr::Foundation::HRESULT),
-    ks_renegotiate_allocator : Proc(IKsPin*, Win32cr::Foundation::HRESULT),
-    ks_increment_pending_io_count : Proc(IKsPin*, Int32),
-    ks_decrement_pending_io_count : Proc(IKsPin*, Int32),
-    ks_quality_notify : Proc(IKsPin*, UInt32, Int64, Win32cr::Foundation::HRESULT)
-
+  struct IKsPinVtable
+    getter query_interface : Proc(IKsPin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsPin*, UInt32)
+    getter release : Proc(IKsPin*, UInt32)
+    getter ks_query_mediums : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSMULTIPLE_ITEM**, Win32cr::Foundation::HRESULT)
+    getter ks_query_interfaces : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSMULTIPLE_ITEM**, Win32cr::Foundation::HRESULT)
+    getter ks_create_sink_pin_handle : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Foundation::HRESULT)
+    getter ks_get_current_communication : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSPIN_COMMUNICATION*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Foundation::HRESULT)
+    getter ks_propagate_acquire : Proc(IKsPin*, Win32cr::Foundation::HRESULT)
+    getter ks_deliver : Proc(IKsPin*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter ks_media_samples_completed : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSSTREAM_SEGMENT*, Win32cr::Foundation::HRESULT)
+    getter ks_peek_allocator : Proc(IKsPin*, Win32cr::Media::KernelStreaming::KSPEEKOPERATION, Void*)
+    getter ks_receive_allocator : Proc(IKsPin*, Void*, Win32cr::Foundation::HRESULT)
+    getter ks_renegotiate_allocator : Proc(IKsPin*, Win32cr::Foundation::HRESULT)
+    getter ks_increment_pending_io_count : Proc(IKsPin*, Int32)
+    getter ks_decrement_pending_io_count : Proc(IKsPin*, Int32)
+    getter ks_quality_notify : Proc(IKsPin*, UInt32, Int64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ks_query_mediums, @ks_query_interfaces, @ks_create_sink_pin_handle, @ks_get_current_communication, @ks_propagate_acquire, @ks_deliver, @ks_media_samples_completed, @ks_peek_allocator, @ks_receive_allocator, @ks_renegotiate_allocator, @ks_increment_pending_io_count, @ks_decrement_pending_io_count, @ks_quality_notify)
+    end
+  end
 
   @[Extern]
-  record IKsPin, lpVtbl : IKsPinVtable* do
+  struct IKsPin
     GUID = LibC::GUID.new(0xb61178d1_u32, 0xa2d9_u16, 0x11cf_u16, StaticArray[0x9e_u8, 0x53_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa2_u8, 0x16_u8, 0xa1_u8])
+    getter lpVtbl : IKsPinVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsPin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7522,30 +7578,34 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsPinExVtable,
-    query_interface : Proc(IKsPinEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsPinEx*, UInt32),
-    release : Proc(IKsPinEx*, UInt32),
-    ks_query_mediums : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSMULTIPLE_ITEM**, Win32cr::Foundation::HRESULT),
-    ks_query_interfaces : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSMULTIPLE_ITEM**, Win32cr::Foundation::HRESULT),
-    ks_create_sink_pin_handle : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Foundation::HRESULT),
-    ks_get_current_communication : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSPIN_COMMUNICATION*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Foundation::HRESULT),
-    ks_propagate_acquire : Proc(IKsPinEx*, Win32cr::Foundation::HRESULT),
-    ks_deliver : Proc(IKsPinEx*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    ks_media_samples_completed : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSSTREAM_SEGMENT*, Win32cr::Foundation::HRESULT),
-    ks_peek_allocator : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSPEEKOPERATION, Void*),
-    ks_receive_allocator : Proc(IKsPinEx*, Void*, Win32cr::Foundation::HRESULT),
-    ks_renegotiate_allocator : Proc(IKsPinEx*, Win32cr::Foundation::HRESULT),
-    ks_increment_pending_io_count : Proc(IKsPinEx*, Int32),
-    ks_decrement_pending_io_count : Proc(IKsPinEx*, Int32),
-    ks_quality_notify : Proc(IKsPinEx*, UInt32, Int64, Win32cr::Foundation::HRESULT),
-    ks_notify_error : Proc(IKsPinEx*, Void*, Win32cr::Foundation::HRESULT, Void)
-
+  struct IKsPinExVtable
+    getter query_interface : Proc(IKsPinEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsPinEx*, UInt32)
+    getter release : Proc(IKsPinEx*, UInt32)
+    getter ks_query_mediums : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSMULTIPLE_ITEM**, Win32cr::Foundation::HRESULT)
+    getter ks_query_interfaces : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSMULTIPLE_ITEM**, Win32cr::Foundation::HRESULT)
+    getter ks_create_sink_pin_handle : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Foundation::HRESULT)
+    getter ks_get_current_communication : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSPIN_COMMUNICATION*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Media::KernelStreaming::KSIDENTIFIER*, Win32cr::Foundation::HRESULT)
+    getter ks_propagate_acquire : Proc(IKsPinEx*, Win32cr::Foundation::HRESULT)
+    getter ks_deliver : Proc(IKsPinEx*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter ks_media_samples_completed : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSSTREAM_SEGMENT*, Win32cr::Foundation::HRESULT)
+    getter ks_peek_allocator : Proc(IKsPinEx*, Win32cr::Media::KernelStreaming::KSPEEKOPERATION, Void*)
+    getter ks_receive_allocator : Proc(IKsPinEx*, Void*, Win32cr::Foundation::HRESULT)
+    getter ks_renegotiate_allocator : Proc(IKsPinEx*, Win32cr::Foundation::HRESULT)
+    getter ks_increment_pending_io_count : Proc(IKsPinEx*, Int32)
+    getter ks_decrement_pending_io_count : Proc(IKsPinEx*, Int32)
+    getter ks_quality_notify : Proc(IKsPinEx*, UInt32, Int64, Win32cr::Foundation::HRESULT)
+    getter ks_notify_error : Proc(IKsPinEx*, Void*, Win32cr::Foundation::HRESULT, Void)
+    def initialize(@query_interface, @add_ref, @release, @ks_query_mediums, @ks_query_interfaces, @ks_create_sink_pin_handle, @ks_get_current_communication, @ks_propagate_acquire, @ks_deliver, @ks_media_samples_completed, @ks_peek_allocator, @ks_receive_allocator, @ks_renegotiate_allocator, @ks_increment_pending_io_count, @ks_decrement_pending_io_count, @ks_quality_notify, @ks_notify_error)
+    end
+  end
 
   @[Extern]
-  record IKsPinEx, lpVtbl : IKsPinExVtable* do
+  struct IKsPinEx
     GUID = LibC::GUID.new(0x7bb38260_u32, 0xd19c_u16, 0x11d2_u16, StaticArray[0xb3_u8, 0x8a_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5e_u8, 0xc2_u8, 0x2e_u8])
+    getter lpVtbl : IKsPinExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsPinEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7601,27 +7661,31 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsPinPipeVtable,
-    query_interface : Proc(IKsPinPipe*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsPinPipe*, UInt32),
-    release : Proc(IKsPinPipe*, UInt32),
-    ks_get_pin_framing_cache : Proc(IKsPinPipe*, Win32cr::Media::KernelStreaming::KSALLOCATOR_FRAMING_EX**, Win32cr::Media::KernelStreaming::FRAMING_PROP*, Win32cr::Media::KernelStreaming::FRAMING_CACHE_OPS, Win32cr::Foundation::HRESULT),
-    ks_set_pin_framing_cache : Proc(IKsPinPipe*, Win32cr::Media::KernelStreaming::KSALLOCATOR_FRAMING_EX*, Win32cr::Media::KernelStreaming::FRAMING_PROP*, Win32cr::Media::KernelStreaming::FRAMING_CACHE_OPS, Win32cr::Foundation::HRESULT),
-    ks_get_connected_pin : Proc(IKsPinPipe*, Void*),
-    ks_get_pipe : Proc(IKsPinPipe*, Win32cr::Media::KernelStreaming::KSPEEKOPERATION, Void*),
-    ks_set_pipe : Proc(IKsPinPipe*, Void*, Win32cr::Foundation::HRESULT),
-    ks_get_pipe_allocator_flag : Proc(IKsPinPipe*, UInt32),
-    ks_set_pipe_allocator_flag : Proc(IKsPinPipe*, UInt32, Win32cr::Foundation::HRESULT),
-    ks_get_pin_bus_cache : Proc(IKsPinPipe*, LibC::GUID),
-    ks_set_pin_bus_cache : Proc(IKsPinPipe*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    ks_get_pin_name : Proc(IKsPinPipe*, Win32cr::Foundation::PWSTR),
-    ks_get_filter_name : Proc(IKsPinPipe*, Win32cr::Foundation::PWSTR)
-
+  struct IKsPinPipeVtable
+    getter query_interface : Proc(IKsPinPipe*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsPinPipe*, UInt32)
+    getter release : Proc(IKsPinPipe*, UInt32)
+    getter ks_get_pin_framing_cache : Proc(IKsPinPipe*, Win32cr::Media::KernelStreaming::KSALLOCATOR_FRAMING_EX**, Win32cr::Media::KernelStreaming::FRAMING_PROP*, Win32cr::Media::KernelStreaming::FRAMING_CACHE_OPS, Win32cr::Foundation::HRESULT)
+    getter ks_set_pin_framing_cache : Proc(IKsPinPipe*, Win32cr::Media::KernelStreaming::KSALLOCATOR_FRAMING_EX*, Win32cr::Media::KernelStreaming::FRAMING_PROP*, Win32cr::Media::KernelStreaming::FRAMING_CACHE_OPS, Win32cr::Foundation::HRESULT)
+    getter ks_get_connected_pin : Proc(IKsPinPipe*, Void*)
+    getter ks_get_pipe : Proc(IKsPinPipe*, Win32cr::Media::KernelStreaming::KSPEEKOPERATION, Void*)
+    getter ks_set_pipe : Proc(IKsPinPipe*, Void*, Win32cr::Foundation::HRESULT)
+    getter ks_get_pipe_allocator_flag : Proc(IKsPinPipe*, UInt32)
+    getter ks_set_pipe_allocator_flag : Proc(IKsPinPipe*, UInt32, Win32cr::Foundation::HRESULT)
+    getter ks_get_pin_bus_cache : Proc(IKsPinPipe*, LibC::GUID)
+    getter ks_set_pin_bus_cache : Proc(IKsPinPipe*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter ks_get_pin_name : Proc(IKsPinPipe*, Win32cr::Foundation::PWSTR)
+    getter ks_get_filter_name : Proc(IKsPinPipe*, Win32cr::Foundation::PWSTR)
+    def initialize(@query_interface, @add_ref, @release, @ks_get_pin_framing_cache, @ks_set_pin_framing_cache, @ks_get_connected_pin, @ks_get_pipe, @ks_set_pipe, @ks_get_pipe_allocator_flag, @ks_set_pipe_allocator_flag, @ks_get_pin_bus_cache, @ks_set_pin_bus_cache, @ks_get_pin_name, @ks_get_filter_name)
+    end
+  end
 
   @[Extern]
-  record IKsPinPipe, lpVtbl : IKsPinPipeVtable* do
+  struct IKsPinPipe
     GUID = LibC::GUID.new(0xe539cd90_u32, 0xa8b4_u16, 0x11d1_u16, StaticArray[0x81_u8, 0x89_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x6_u8, 0x28_u8, 0x2_u8])
+    getter lpVtbl : IKsPinPipeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsPinPipe*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7668,17 +7732,21 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsPinFactoryVtable,
-    query_interface : Proc(IKsPinFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsPinFactory*, UInt32),
-    release : Proc(IKsPinFactory*, UInt32),
-    ks_pin_factory : Proc(IKsPinFactory*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IKsPinFactoryVtable
+    getter query_interface : Proc(IKsPinFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsPinFactory*, UInt32)
+    getter release : Proc(IKsPinFactory*, UInt32)
+    getter ks_pin_factory : Proc(IKsPinFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ks_pin_factory)
+    end
+  end
 
   @[Extern]
-  record IKsPinFactory, lpVtbl : IKsPinFactoryVtable* do
+  struct IKsPinFactory
     GUID = LibC::GUID.new(0xcd5ebe6b_u32, 0x8b6e_u16, 0x11d1_u16, StaticArray[0x8a_u8, 0xe0_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0x31_u8, 0x96_u8])
+    getter lpVtbl : IKsPinFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsPinFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7695,21 +7763,25 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsDataTypeHandlerVtable,
-    query_interface : Proc(IKsDataTypeHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsDataTypeHandler*, UInt32),
-    release : Proc(IKsDataTypeHandler*, UInt32),
-    ks_complete_io_operation : Proc(IKsDataTypeHandler*, Void*, Void*, Win32cr::Media::KernelStreaming::KSIOOPERATION, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    ks_is_media_type_in_ranges : Proc(IKsDataTypeHandler*, Void*, Win32cr::Foundation::HRESULT),
-    ks_prepare_io_operation : Proc(IKsDataTypeHandler*, Void*, Void*, Win32cr::Media::KernelStreaming::KSIOOPERATION, Win32cr::Foundation::HRESULT),
-    ks_query_extended_size : Proc(IKsDataTypeHandler*, UInt32*, Win32cr::Foundation::HRESULT),
-    ks_set_media_type : Proc(IKsDataTypeHandler*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IKsDataTypeHandlerVtable
+    getter query_interface : Proc(IKsDataTypeHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsDataTypeHandler*, UInt32)
+    getter release : Proc(IKsDataTypeHandler*, UInt32)
+    getter ks_complete_io_operation : Proc(IKsDataTypeHandler*, Void*, Void*, Win32cr::Media::KernelStreaming::KSIOOPERATION, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter ks_is_media_type_in_ranges : Proc(IKsDataTypeHandler*, Void*, Win32cr::Foundation::HRESULT)
+    getter ks_prepare_io_operation : Proc(IKsDataTypeHandler*, Void*, Void*, Win32cr::Media::KernelStreaming::KSIOOPERATION, Win32cr::Foundation::HRESULT)
+    getter ks_query_extended_size : Proc(IKsDataTypeHandler*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter ks_set_media_type : Proc(IKsDataTypeHandler*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ks_complete_io_operation, @ks_is_media_type_in_ranges, @ks_prepare_io_operation, @ks_query_extended_size, @ks_set_media_type)
+    end
+  end
 
   @[Extern]
-  record IKsDataTypeHandler, lpVtbl : IKsDataTypeHandlerVtable* do
+  struct IKsDataTypeHandler
     GUID = LibC::GUID.new(0x5ffbaa02_u32, 0x49a3_u16, 0x11d0_u16, StaticArray[0x9f_u8, 0x36_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa2_u8, 0x16_u8, 0xa1_u8])
+    getter lpVtbl : IKsDataTypeHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsDataTypeHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7738,17 +7810,21 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsDataTypeCompletionVtable,
-    query_interface : Proc(IKsDataTypeCompletion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsDataTypeCompletion*, UInt32),
-    release : Proc(IKsDataTypeCompletion*, UInt32),
-    ks_complete_media_type : Proc(IKsDataTypeCompletion*, Win32cr::Foundation::HANDLE, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IKsDataTypeCompletionVtable
+    getter query_interface : Proc(IKsDataTypeCompletion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsDataTypeCompletion*, UInt32)
+    getter release : Proc(IKsDataTypeCompletion*, UInt32)
+    getter ks_complete_media_type : Proc(IKsDataTypeCompletion*, Win32cr::Foundation::HANDLE, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ks_complete_media_type)
+    end
+  end
 
   @[Extern]
-  record IKsDataTypeCompletion, lpVtbl : IKsDataTypeCompletionVtable* do
+  struct IKsDataTypeCompletion
     GUID = LibC::GUID.new(0x827d1a0e_u32, 0xf73_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0x7a_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0x31_u8, 0x96_u8])
+    getter lpVtbl : IKsDataTypeCompletionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsDataTypeCompletion*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7765,19 +7841,23 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsInterfaceHandlerVtable,
-    query_interface : Proc(IKsInterfaceHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsInterfaceHandler*, UInt32),
-    release : Proc(IKsInterfaceHandler*, UInt32),
-    ks_set_pin : Proc(IKsInterfaceHandler*, Void*, Win32cr::Foundation::HRESULT),
-    ks_process_media_samples : Proc(IKsInterfaceHandler*, Void*, Void**, Int32*, Win32cr::Media::KernelStreaming::KSIOOPERATION, Win32cr::Media::KernelStreaming::KSSTREAM_SEGMENT**, Win32cr::Foundation::HRESULT),
-    ks_complete_io : Proc(IKsInterfaceHandler*, Win32cr::Media::KernelStreaming::KSSTREAM_SEGMENT*, Win32cr::Foundation::HRESULT)
-
+  struct IKsInterfaceHandlerVtable
+    getter query_interface : Proc(IKsInterfaceHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsInterfaceHandler*, UInt32)
+    getter release : Proc(IKsInterfaceHandler*, UInt32)
+    getter ks_set_pin : Proc(IKsInterfaceHandler*, Void*, Win32cr::Foundation::HRESULT)
+    getter ks_process_media_samples : Proc(IKsInterfaceHandler*, Void*, Void**, Int32*, Win32cr::Media::KernelStreaming::KSIOOPERATION, Win32cr::Media::KernelStreaming::KSSTREAM_SEGMENT**, Win32cr::Foundation::HRESULT)
+    getter ks_complete_io : Proc(IKsInterfaceHandler*, Win32cr::Media::KernelStreaming::KSSTREAM_SEGMENT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ks_set_pin, @ks_process_media_samples, @ks_complete_io)
+    end
+  end
 
   @[Extern]
-  record IKsInterfaceHandler, lpVtbl : IKsInterfaceHandlerVtable* do
+  struct IKsInterfaceHandler
     GUID = LibC::GUID.new(0xd3abc7e0_u32, 0x9a61_u16, 0x11d0_u16, StaticArray[0xa4_u8, 0xd_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0x31_u8, 0x96_u8])
+    getter lpVtbl : IKsInterfaceHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsInterfaceHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7800,17 +7880,21 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsObjectVtable,
-    query_interface : Proc(IKsObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsObject*, UInt32),
-    release : Proc(IKsObject*, UInt32),
-    ks_get_object_handle : Proc(IKsObject*, Win32cr::Foundation::HANDLE)
-
+  struct IKsObjectVtable
+    getter query_interface : Proc(IKsObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsObject*, UInt32)
+    getter release : Proc(IKsObject*, UInt32)
+    getter ks_get_object_handle : Proc(IKsObject*, Win32cr::Foundation::HANDLE)
+    def initialize(@query_interface, @add_ref, @release, @ks_get_object_handle)
+    end
+  end
 
   @[Extern]
-  record IKsObject, lpVtbl : IKsObjectVtable* do
+  struct IKsObject
     GUID = LibC::GUID.new(0x423c13a2_u32, 0x2070_u16, 0x11d0_u16, StaticArray[0x9e_u8, 0xf7_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa2_u8, 0x16_u8, 0xa1_u8])
+    getter lpVtbl : IKsObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7827,18 +7911,22 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsQualityForwarderVtable,
-    query_interface : Proc(IKsQualityForwarder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsQualityForwarder*, UInt32),
-    release : Proc(IKsQualityForwarder*, UInt32),
-    ks_get_object_handle : Proc(IKsQualityForwarder*, Win32cr::Foundation::HANDLE),
-    ks_flush_client : Proc(IKsQualityForwarder*, Void*, Void)
-
+  struct IKsQualityForwarderVtable
+    getter query_interface : Proc(IKsQualityForwarder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsQualityForwarder*, UInt32)
+    getter release : Proc(IKsQualityForwarder*, UInt32)
+    getter ks_get_object_handle : Proc(IKsQualityForwarder*, Win32cr::Foundation::HANDLE)
+    getter ks_flush_client : Proc(IKsQualityForwarder*, Void*, Void)
+    def initialize(@query_interface, @add_ref, @release, @ks_get_object_handle, @ks_flush_client)
+    end
+  end
 
   @[Extern]
-  record IKsQualityForwarder, lpVtbl : IKsQualityForwarderVtable* do
+  struct IKsQualityForwarder
     GUID = LibC::GUID.new(0x97ebaacb_u32, 0x95bd_u16, 0x11d0_u16, StaticArray[0xa3_u8, 0xea_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0x31_u8, 0x96_u8])
+    getter lpVtbl : IKsQualityForwarderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsQualityForwarder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7858,17 +7946,21 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsNotifyEventVtable,
-    query_interface : Proc(IKsNotifyEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsNotifyEvent*, UInt32),
-    release : Proc(IKsNotifyEvent*, UInt32),
-    ks_notify_event : Proc(IKsNotifyEvent*, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IKsNotifyEventVtable
+    getter query_interface : Proc(IKsNotifyEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsNotifyEvent*, UInt32)
+    getter release : Proc(IKsNotifyEvent*, UInt32)
+    getter ks_notify_event : Proc(IKsNotifyEvent*, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ks_notify_event)
+    end
+  end
 
   @[Extern]
-  record IKsNotifyEvent, lpVtbl : IKsNotifyEventVtable* do
+  struct IKsNotifyEvent
     GUID = LibC::GUID.new(0x412bd695_u32, 0xf84b_u16, 0x46c1_u16, StaticArray[0xac_u8, 0x73_u8, 0x54_u8, 0x19_u8, 0x6d_u8, 0xbc_u8, 0x8f_u8, 0xa7_u8])
+    getter lpVtbl : IKsNotifyEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsNotifyEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7885,18 +7977,22 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsAggregateControlVtable,
-    query_interface : Proc(IKsAggregateControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsAggregateControl*, UInt32),
-    release : Proc(IKsAggregateControl*, UInt32),
-    ks_add_aggregate : Proc(IKsAggregateControl*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    ks_remove_aggregate : Proc(IKsAggregateControl*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IKsAggregateControlVtable
+    getter query_interface : Proc(IKsAggregateControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsAggregateControl*, UInt32)
+    getter release : Proc(IKsAggregateControl*, UInt32)
+    getter ks_add_aggregate : Proc(IKsAggregateControl*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter ks_remove_aggregate : Proc(IKsAggregateControl*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @ks_add_aggregate, @ks_remove_aggregate)
+    end
+  end
 
   @[Extern]
-  record IKsAggregateControl, lpVtbl : IKsAggregateControlVtable* do
+  struct IKsAggregateControl
     GUID = LibC::GUID.new(0x7f40eac0_u32, 0x3947_u16, 0x11d2_u16, StaticArray[0x87_u8, 0x4e_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0x31_u8, 0x96_u8])
+    getter lpVtbl : IKsAggregateControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsAggregateControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7916,17 +8012,21 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
-
-  record IKsTopologyVtable,
-    query_interface : Proc(IKsTopology*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IKsTopology*, UInt32),
-    release : Proc(IKsTopology*, UInt32),
-    create_node_instance : Proc(IKsTopology*, UInt32, UInt32, UInt32, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IKsTopologyVtable
+    getter query_interface : Proc(IKsTopology*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IKsTopology*, UInt32)
+    getter release : Proc(IKsTopology*, UInt32)
+    getter create_node_instance : Proc(IKsTopology*, UInt32, UInt32, UInt32, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_node_instance)
+    end
+  end
 
   @[Extern]
-  record IKsTopology, lpVtbl : IKsTopologyVtable* do
+  struct IKsTopology
     GUID = LibC::GUID.new(0x28f54683_u32, 0x6fd_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0x7a_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0x31_u8, 0x96_u8])
+    getter lpVtbl : IKsTopologyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IKsTopology*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

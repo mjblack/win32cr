@@ -453,19 +453,23 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyFileVtable,
-    query_interface : Proc(IBackgroundCopyFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyFile*, UInt32),
-    release : Proc(IBackgroundCopyFile*, UInt32),
-    get_remote_name : Proc(IBackgroundCopyFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_local_name : Proc(IBackgroundCopyFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyFile*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyFileVtable
+    getter query_interface : Proc(IBackgroundCopyFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyFile*, UInt32)
+    getter release : Proc(IBackgroundCopyFile*, UInt32)
+    getter get_remote_name : Proc(IBackgroundCopyFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_name : Proc(IBackgroundCopyFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyFile*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_remote_name, @get_local_name, @get_progress)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyFile, lpVtbl : IBackgroundCopyFileVtable* do
+  struct IBackgroundCopyFile
     GUID = LibC::GUID.new(0x1b7bd23_u32, 0xfb88_u16, 0x4a77_u16, StaticArray[0x84_u8, 0x90_u8, 0x58_u8, 0x91_u8, 0xd3_u8, 0xe4_u8, 0x65_u8, 0x3a_u8])
+    getter lpVtbl : IBackgroundCopyFileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyFile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -488,21 +492,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IEnumBackgroundCopyFilesVtable,
-    query_interface : Proc(IEnumBackgroundCopyFiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumBackgroundCopyFiles*, UInt32),
-    release : Proc(IEnumBackgroundCopyFiles*, UInt32),
-    next__ : Proc(IEnumBackgroundCopyFiles*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumBackgroundCopyFiles*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumBackgroundCopyFiles*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumBackgroundCopyFiles*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumBackgroundCopyFiles*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumBackgroundCopyFilesVtable
+    getter query_interface : Proc(IEnumBackgroundCopyFiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumBackgroundCopyFiles*, UInt32)
+    getter release : Proc(IEnumBackgroundCopyFiles*, UInt32)
+    getter next__ : Proc(IEnumBackgroundCopyFiles*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumBackgroundCopyFiles*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumBackgroundCopyFiles*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumBackgroundCopyFiles*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumBackgroundCopyFiles*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumBackgroundCopyFiles, lpVtbl : IEnumBackgroundCopyFilesVtable* do
+  struct IEnumBackgroundCopyFiles
     GUID = LibC::GUID.new(0xca51e165_u32, 0xc365_u16, 0x424c_u16, StaticArray[0x8d_u8, 0x41_u8, 0x24_u8, 0xaa_u8, 0xa4_u8, 0xff_u8, 0x3c_u8, 0x40_u8])
+    getter lpVtbl : IEnumBackgroundCopyFilesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumBackgroundCopyFiles*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -531,21 +539,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyErrorVtable,
-    query_interface : Proc(IBackgroundCopyError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyError*, UInt32),
-    release : Proc(IBackgroundCopyError*, UInt32),
-    get_error : Proc(IBackgroundCopyError*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_ERROR_CONTEXT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_file : Proc(IBackgroundCopyError*, Void**, Win32cr::Foundation::HRESULT),
-    get_error_description : Proc(IBackgroundCopyError*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_error_context_description : Proc(IBackgroundCopyError*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_protocol : Proc(IBackgroundCopyError*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyErrorVtable
+    getter query_interface : Proc(IBackgroundCopyError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyError*, UInt32)
+    getter release : Proc(IBackgroundCopyError*, UInt32)
+    getter get_error : Proc(IBackgroundCopyError*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_ERROR_CONTEXT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_file : Proc(IBackgroundCopyError*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_error_description : Proc(IBackgroundCopyError*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_error_context_description : Proc(IBackgroundCopyError*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_protocol : Proc(IBackgroundCopyError*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_error, @get_file, @get_error_description, @get_error_context_description, @get_protocol)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyError, lpVtbl : IBackgroundCopyErrorVtable* do
+  struct IBackgroundCopyError
     GUID = LibC::GUID.new(0x19c613a0_u32, 0xfcb8_u16, 0x4f28_u16, StaticArray[0x81_u8, 0xae_u8, 0x89_u8, 0x7c_u8, 0x3d_u8, 0x7_u8, 0x8f_u8, 0x81_u8])
+    getter lpVtbl : IBackgroundCopyErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -574,48 +586,52 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyJobVtable,
-    query_interface : Proc(IBackgroundCopyJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyJob*, UInt32),
-    release : Proc(IBackgroundCopyJob*, UInt32),
-    add_file_set : Proc(IBackgroundCopyJob*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT),
-    add_file : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_files : Proc(IBackgroundCopyJob*, Void**, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT),
-    complete : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IBackgroundCopyJob*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_times : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IBackgroundCopyJob*, Void**, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_display_name : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT),
-    get_priority : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT),
-    set_notify_flags : Proc(IBackgroundCopyJob*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_flags : Proc(IBackgroundCopyJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_notify_interface : Proc(IBackgroundCopyJob*, Void*, Win32cr::Foundation::HRESULT),
-    get_notify_interface : Proc(IBackgroundCopyJob*, Void**, Win32cr::Foundation::HRESULT),
-    set_minimum_retry_delay : Proc(IBackgroundCopyJob*, UInt32, Win32cr::Foundation::HRESULT),
-    get_minimum_retry_delay : Proc(IBackgroundCopyJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_no_progress_timeout : Proc(IBackgroundCopyJob*, UInt32, Win32cr::Foundation::HRESULT),
-    get_no_progress_timeout : Proc(IBackgroundCopyJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_error_count : Proc(IBackgroundCopyJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_proxy_settings : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_proxy_settings : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyJobVtable
+    getter query_interface : Proc(IBackgroundCopyJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyJob*, UInt32)
+    getter release : Proc(IBackgroundCopyJob*, UInt32)
+    getter add_file_set : Proc(IBackgroundCopyJob*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT)
+    getter add_file : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_files : Proc(IBackgroundCopyJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT)
+    getter complete : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IBackgroundCopyJob*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_times : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IBackgroundCopyJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_display_name : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IBackgroundCopyJob*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter get_priority : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT)
+    getter set_notify_flags : Proc(IBackgroundCopyJob*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_flags : Proc(IBackgroundCopyJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_notify_interface : Proc(IBackgroundCopyJob*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_notify_interface : Proc(IBackgroundCopyJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_minimum_retry_delay : Proc(IBackgroundCopyJob*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_minimum_retry_delay : Proc(IBackgroundCopyJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_no_progress_timeout : Proc(IBackgroundCopyJob*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_no_progress_timeout : Proc(IBackgroundCopyJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_error_count : Proc(IBackgroundCopyJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_proxy_settings : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_proxy_settings : Proc(IBackgroundCopyJob*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IBackgroundCopyJob*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_file_set, @add_file, @enum_files, @suspend, @resume, @cancel, @complete, @get_id, @get_type, @get_progress, @get_times, @get_state, @get_error, @get_owner, @set_display_name, @get_display_name, @set_description, @get_description, @set_priority, @get_priority, @set_notify_flags, @get_notify_flags, @set_notify_interface, @get_notify_interface, @set_minimum_retry_delay, @get_minimum_retry_delay, @set_no_progress_timeout, @get_no_progress_timeout, @get_error_count, @set_proxy_settings, @get_proxy_settings, @take_ownership)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyJob, lpVtbl : IBackgroundCopyJobVtable* do
+  struct IBackgroundCopyJob
     GUID = LibC::GUID.new(0x37668d37_u32, 0x507e_u16, 0x4160_u16, StaticArray[0x93_u8, 0x16_u8, 0x26_u8, 0x30_u8, 0x6d_u8, 0x15_u8, 0xb_u8, 0x12_u8])
+    getter lpVtbl : IBackgroundCopyJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -725,21 +741,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IEnumBackgroundCopyJobsVtable,
-    query_interface : Proc(IEnumBackgroundCopyJobs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumBackgroundCopyJobs*, UInt32),
-    release : Proc(IEnumBackgroundCopyJobs*, UInt32),
-    next__ : Proc(IEnumBackgroundCopyJobs*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumBackgroundCopyJobs*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumBackgroundCopyJobs*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumBackgroundCopyJobs*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumBackgroundCopyJobs*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumBackgroundCopyJobsVtable
+    getter query_interface : Proc(IEnumBackgroundCopyJobs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumBackgroundCopyJobs*, UInt32)
+    getter release : Proc(IEnumBackgroundCopyJobs*, UInt32)
+    getter next__ : Proc(IEnumBackgroundCopyJobs*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumBackgroundCopyJobs*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumBackgroundCopyJobs*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumBackgroundCopyJobs*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumBackgroundCopyJobs*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumBackgroundCopyJobs, lpVtbl : IEnumBackgroundCopyJobsVtable* do
+  struct IEnumBackgroundCopyJobs
     GUID = LibC::GUID.new(0x1af4f612_u32, 0x3b71_u16, 0x466f_u16, StaticArray[0x8f_u8, 0x58_u8, 0x7b_u8, 0x6f_u8, 0x73_u8, 0xac_u8, 0x57_u8, 0xad_u8])
+    getter lpVtbl : IEnumBackgroundCopyJobsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumBackgroundCopyJobs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -768,19 +788,23 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyCallbackVtable,
-    query_interface : Proc(IBackgroundCopyCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyCallback*, UInt32),
-    release : Proc(IBackgroundCopyCallback*, UInt32),
-    job_transferred : Proc(IBackgroundCopyCallback*, Void*, Win32cr::Foundation::HRESULT),
-    job_error : Proc(IBackgroundCopyCallback*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    job_modification : Proc(IBackgroundCopyCallback*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyCallbackVtable
+    getter query_interface : Proc(IBackgroundCopyCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyCallback*, UInt32)
+    getter release : Proc(IBackgroundCopyCallback*, UInt32)
+    getter job_transferred : Proc(IBackgroundCopyCallback*, Void*, Win32cr::Foundation::HRESULT)
+    getter job_error : Proc(IBackgroundCopyCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter job_modification : Proc(IBackgroundCopyCallback*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @job_transferred, @job_error, @job_modification)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyCallback, lpVtbl : IBackgroundCopyCallbackVtable* do
+  struct IBackgroundCopyCallback
     GUID = LibC::GUID.new(0x97ea99c7_u32, 0x186_u16, 0x4ad4_u16, StaticArray[0x8d_u8, 0xf9_u8, 0xc5_u8, 0xb4_u8, 0xe0_u8, 0xed_u8, 0x6b_u8, 0x22_u8])
+    getter lpVtbl : IBackgroundCopyCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -803,22 +827,26 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record AsyncIBackgroundCopyCallbackVtable,
-    query_interface : Proc(AsyncIBackgroundCopyCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIBackgroundCopyCallback*, UInt32),
-    release : Proc(AsyncIBackgroundCopyCallback*, UInt32),
-    begin_job_transferred : Proc(AsyncIBackgroundCopyCallback*, Void*, Win32cr::Foundation::HRESULT),
-    finish_job_transferred : Proc(AsyncIBackgroundCopyCallback*, Win32cr::Foundation::HRESULT),
-    begin_job_error : Proc(AsyncIBackgroundCopyCallback*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    finish_job_error : Proc(AsyncIBackgroundCopyCallback*, Win32cr::Foundation::HRESULT),
-    begin_job_modification : Proc(AsyncIBackgroundCopyCallback*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    finish_job_modification : Proc(AsyncIBackgroundCopyCallback*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIBackgroundCopyCallbackVtable
+    getter query_interface : Proc(AsyncIBackgroundCopyCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIBackgroundCopyCallback*, UInt32)
+    getter release : Proc(AsyncIBackgroundCopyCallback*, UInt32)
+    getter begin_job_transferred : Proc(AsyncIBackgroundCopyCallback*, Void*, Win32cr::Foundation::HRESULT)
+    getter finish_job_transferred : Proc(AsyncIBackgroundCopyCallback*, Win32cr::Foundation::HRESULT)
+    getter begin_job_error : Proc(AsyncIBackgroundCopyCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter finish_job_error : Proc(AsyncIBackgroundCopyCallback*, Win32cr::Foundation::HRESULT)
+    getter begin_job_modification : Proc(AsyncIBackgroundCopyCallback*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter finish_job_modification : Proc(AsyncIBackgroundCopyCallback*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_job_transferred, @finish_job_transferred, @begin_job_error, @finish_job_error, @begin_job_modification, @finish_job_modification)
+    end
+  end
 
   @[Extern]
-  record AsyncIBackgroundCopyCallback, lpVtbl : AsyncIBackgroundCopyCallbackVtable* do
+  struct AsyncIBackgroundCopyCallback
     GUID = LibC::GUID.new(0xca29d251_u32, 0xb4bb_u16, 0x4679_u16, StaticArray[0xa3_u8, 0xd9_u8, 0xae_u8, 0x80_u8, 0x6_u8, 0x11_u8, 0x9d_u8, 0x54_u8])
+    getter lpVtbl : AsyncIBackgroundCopyCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIBackgroundCopyCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -850,20 +878,24 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyManagerVtable,
-    query_interface : Proc(IBackgroundCopyManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyManager*, UInt32),
-    release : Proc(IBackgroundCopyManager*, UInt32),
-    create_job : Proc(IBackgroundCopyManager*, Win32cr::Foundation::PWSTR, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_job : Proc(IBackgroundCopyManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_jobs : Proc(IBackgroundCopyManager*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_error_description : Proc(IBackgroundCopyManager*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyManagerVtable
+    getter query_interface : Proc(IBackgroundCopyManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyManager*, UInt32)
+    getter release : Proc(IBackgroundCopyManager*, UInt32)
+    getter create_job : Proc(IBackgroundCopyManager*, Win32cr::Foundation::PWSTR, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_job : Proc(IBackgroundCopyManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_jobs : Proc(IBackgroundCopyManager*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_error_description : Proc(IBackgroundCopyManager*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_job, @get_job, @enum_jobs, @get_error_description)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyManager, lpVtbl : IBackgroundCopyManagerVtable* do
+  struct IBackgroundCopyManager
     GUID = LibC::GUID.new(0x5ce34c0d_u32, 0xdc9_u16, 0x4c1f_u16, StaticArray[0x89_u8, 0x7c_u8, 0xda_u8, 0xa1_u8, 0xb7_u8, 0x8c_u8, 0xee_u8, 0x7c_u8])
+    getter lpVtbl : IBackgroundCopyManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -889,56 +921,60 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyJob2Vtable,
-    query_interface : Proc(IBackgroundCopyJob2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyJob2*, UInt32),
-    release : Proc(IBackgroundCopyJob2*, UInt32),
-    add_file_set : Proc(IBackgroundCopyJob2*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT),
-    add_file : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_files : Proc(IBackgroundCopyJob2*, Void**, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT),
-    complete : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IBackgroundCopyJob2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_times : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IBackgroundCopyJob2*, Void**, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_display_name : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT),
-    get_priority : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT),
-    set_notify_flags : Proc(IBackgroundCopyJob2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_flags : Proc(IBackgroundCopyJob2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_notify_interface : Proc(IBackgroundCopyJob2*, Void*, Win32cr::Foundation::HRESULT),
-    get_notify_interface : Proc(IBackgroundCopyJob2*, Void**, Win32cr::Foundation::HRESULT),
-    set_minimum_retry_delay : Proc(IBackgroundCopyJob2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_minimum_retry_delay : Proc(IBackgroundCopyJob2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_no_progress_timeout : Proc(IBackgroundCopyJob2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_no_progress_timeout : Proc(IBackgroundCopyJob2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_error_count : Proc(IBackgroundCopyJob2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_proxy_settings : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_proxy_settings : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT),
-    set_notify_cmd_line : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_notify_cmd_line : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_reply_progress : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_REPLY_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_reply_data : Proc(IBackgroundCopyJob2*, UInt8**, UInt64*, Win32cr::Foundation::HRESULT),
-    set_reply_file_name : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_reply_file_name : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_CREDENTIALS*, Win32cr::Foundation::HRESULT),
-    remove_credentials : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_TARGET, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_SCHEME, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyJob2Vtable
+    getter query_interface : Proc(IBackgroundCopyJob2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyJob2*, UInt32)
+    getter release : Proc(IBackgroundCopyJob2*, UInt32)
+    getter add_file_set : Proc(IBackgroundCopyJob2*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT)
+    getter add_file : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_files : Proc(IBackgroundCopyJob2*, Void**, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT)
+    getter complete : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IBackgroundCopyJob2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_times : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IBackgroundCopyJob2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_display_name : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter get_priority : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT)
+    getter set_notify_flags : Proc(IBackgroundCopyJob2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_flags : Proc(IBackgroundCopyJob2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_notify_interface : Proc(IBackgroundCopyJob2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_notify_interface : Proc(IBackgroundCopyJob2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_minimum_retry_delay : Proc(IBackgroundCopyJob2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_minimum_retry_delay : Proc(IBackgroundCopyJob2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_no_progress_timeout : Proc(IBackgroundCopyJob2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_no_progress_timeout : Proc(IBackgroundCopyJob2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_error_count : Proc(IBackgroundCopyJob2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_proxy_settings : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_proxy_settings : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::HRESULT)
+    getter set_notify_cmd_line : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_notify_cmd_line : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_reply_progress : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_REPLY_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_reply_data : Proc(IBackgroundCopyJob2*, UInt8**, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_reply_file_name : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_reply_file_name : Proc(IBackgroundCopyJob2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_CREDENTIALS*, Win32cr::Foundation::HRESULT)
+    getter remove_credentials : Proc(IBackgroundCopyJob2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_TARGET, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_SCHEME, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_file_set, @add_file, @enum_files, @suspend, @resume, @cancel, @complete, @get_id, @get_type, @get_progress, @get_times, @get_state, @get_error, @get_owner, @set_display_name, @get_display_name, @set_description, @get_description, @set_priority, @get_priority, @set_notify_flags, @get_notify_flags, @set_notify_interface, @get_notify_interface, @set_minimum_retry_delay, @get_minimum_retry_delay, @set_no_progress_timeout, @get_no_progress_timeout, @get_error_count, @set_proxy_settings, @get_proxy_settings, @take_ownership, @set_notify_cmd_line, @get_notify_cmd_line, @get_reply_progress, @get_reply_data, @set_reply_file_name, @get_reply_file_name, @set_credentials, @remove_credentials)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyJob2, lpVtbl : IBackgroundCopyJob2Vtable* do
+  struct IBackgroundCopyJob2
     GUID = LibC::GUID.new(0x54b50739_u32, 0x686f_u16, 0x45eb_u16, StaticArray[0x9d_u8, 0xff_u8, 0xd6_u8, 0xa9_u8, 0xa0_u8, 0xfa_u8, 0xa9_u8, 0xaf_u8])
+    getter lpVtbl : IBackgroundCopyJob2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyJob2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1072,60 +1108,64 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyJob3Vtable,
-    query_interface : Proc(IBackgroundCopyJob3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyJob3*, UInt32),
-    release : Proc(IBackgroundCopyJob3*, UInt32),
-    add_file_set : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT),
-    add_file : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_files : Proc(IBackgroundCopyJob3*, Void**, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT),
-    complete : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IBackgroundCopyJob3*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_times : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IBackgroundCopyJob3*, Void**, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_display_name : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT),
-    get_priority : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT),
-    set_notify_flags : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_flags : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_notify_interface : Proc(IBackgroundCopyJob3*, Void*, Win32cr::Foundation::HRESULT),
-    get_notify_interface : Proc(IBackgroundCopyJob3*, Void**, Win32cr::Foundation::HRESULT),
-    set_minimum_retry_delay : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_minimum_retry_delay : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_no_progress_timeout : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_no_progress_timeout : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_error_count : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_proxy_settings : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_proxy_settings : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT),
-    set_notify_cmd_line : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_notify_cmd_line : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_reply_progress : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_REPLY_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_reply_data : Proc(IBackgroundCopyJob3*, UInt8**, UInt64*, Win32cr::Foundation::HRESULT),
-    set_reply_file_name : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_reply_file_name : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_CREDENTIALS*, Win32cr::Foundation::HRESULT),
-    remove_credentials : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_TARGET, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_SCHEME, Win32cr::Foundation::HRESULT),
-    replace_remote_prefix : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_file_with_ranges : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT),
-    set_file_acl_flags : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_file_acl_flags : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyJob3Vtable
+    getter query_interface : Proc(IBackgroundCopyJob3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyJob3*, UInt32)
+    getter release : Proc(IBackgroundCopyJob3*, UInt32)
+    getter add_file_set : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT)
+    getter add_file : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_files : Proc(IBackgroundCopyJob3*, Void**, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT)
+    getter complete : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IBackgroundCopyJob3*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_times : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IBackgroundCopyJob3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_display_name : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter get_priority : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT)
+    getter set_notify_flags : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_flags : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_notify_interface : Proc(IBackgroundCopyJob3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_notify_interface : Proc(IBackgroundCopyJob3*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_minimum_retry_delay : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_minimum_retry_delay : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_no_progress_timeout : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_no_progress_timeout : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_error_count : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_proxy_settings : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_proxy_settings : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::HRESULT)
+    getter set_notify_cmd_line : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_notify_cmd_line : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_reply_progress : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_REPLY_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_reply_data : Proc(IBackgroundCopyJob3*, UInt8**, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_reply_file_name : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_reply_file_name : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_CREDENTIALS*, Win32cr::Foundation::HRESULT)
+    getter remove_credentials : Proc(IBackgroundCopyJob3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_TARGET, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_SCHEME, Win32cr::Foundation::HRESULT)
+    getter replace_remote_prefix : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_file_with_ranges : Proc(IBackgroundCopyJob3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT)
+    getter set_file_acl_flags : Proc(IBackgroundCopyJob3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_file_acl_flags : Proc(IBackgroundCopyJob3*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_file_set, @add_file, @enum_files, @suspend, @resume, @cancel, @complete, @get_id, @get_type, @get_progress, @get_times, @get_state, @get_error, @get_owner, @set_display_name, @get_display_name, @set_description, @get_description, @set_priority, @get_priority, @set_notify_flags, @get_notify_flags, @set_notify_interface, @get_notify_interface, @set_minimum_retry_delay, @get_minimum_retry_delay, @set_no_progress_timeout, @get_no_progress_timeout, @get_error_count, @set_proxy_settings, @get_proxy_settings, @take_ownership, @set_notify_cmd_line, @get_notify_cmd_line, @get_reply_progress, @get_reply_data, @set_reply_file_name, @get_reply_file_name, @set_credentials, @remove_credentials, @replace_remote_prefix, @add_file_with_ranges, @set_file_acl_flags, @get_file_acl_flags)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyJob3, lpVtbl : IBackgroundCopyJob3Vtable* do
+  struct IBackgroundCopyJob3
     GUID = LibC::GUID.new(0x443c8934_u32, 0x90ff_u16, 0x48ed_u16, StaticArray[0xbc_u8, 0xde_u8, 0x26_u8, 0xf5_u8, 0xc7_u8, 0x45_u8, 0x0_u8, 0x42_u8])
+    getter lpVtbl : IBackgroundCopyJob3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyJob3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1271,21 +1311,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyFile2Vtable,
-    query_interface : Proc(IBackgroundCopyFile2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyFile2*, UInt32),
-    release : Proc(IBackgroundCopyFile2*, UInt32),
-    get_remote_name : Proc(IBackgroundCopyFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_local_name : Proc(IBackgroundCopyFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyFile2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_file_ranges : Proc(IBackgroundCopyFile2*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT),
-    set_remote_name : Proc(IBackgroundCopyFile2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyFile2Vtable
+    getter query_interface : Proc(IBackgroundCopyFile2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyFile2*, UInt32)
+    getter release : Proc(IBackgroundCopyFile2*, UInt32)
+    getter get_remote_name : Proc(IBackgroundCopyFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_name : Proc(IBackgroundCopyFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyFile2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_file_ranges : Proc(IBackgroundCopyFile2*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT)
+    getter set_remote_name : Proc(IBackgroundCopyFile2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_remote_name, @get_local_name, @get_progress, @get_file_ranges, @set_remote_name)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyFile2, lpVtbl : IBackgroundCopyFile2Vtable* do
+  struct IBackgroundCopyFile2
     GUID = LibC::GUID.new(0x83e81b93_u32, 0x873_u16, 0x474d_u16, StaticArray[0x8a_u8, 0x8c_u8, 0xf2_u8, 0x1_u8, 0x8b_u8, 0x1a_u8, 0x93_u8, 0x9c_u8])
+    getter lpVtbl : IBackgroundCopyFile2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyFile2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1314,24 +1358,28 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyJobHttpOptionsVtable,
-    query_interface : Proc(IBackgroundCopyJobHttpOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyJobHttpOptions*, UInt32),
-    release : Proc(IBackgroundCopyJobHttpOptions*, UInt32),
-    set_client_certificate_by_id : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT),
-    set_client_certificate_by_name : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_client_certificate : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Foundation::HRESULT),
-    get_client_certificate : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION*, Win32cr::Foundation::PWSTR*, UInt8**, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_custom_headers : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_custom_headers : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_security_flags : Proc(IBackgroundCopyJobHttpOptions*, UInt32, Win32cr::Foundation::HRESULT),
-    get_security_flags : Proc(IBackgroundCopyJobHttpOptions*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyJobHttpOptionsVtable
+    getter query_interface : Proc(IBackgroundCopyJobHttpOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyJobHttpOptions*, UInt32)
+    getter release : Proc(IBackgroundCopyJobHttpOptions*, UInt32)
+    getter set_client_certificate_by_id : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_client_certificate_by_name : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_client_certificate : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Foundation::HRESULT)
+    getter get_client_certificate : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION*, Win32cr::Foundation::PWSTR*, UInt8**, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_custom_headers : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_custom_headers : Proc(IBackgroundCopyJobHttpOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_security_flags : Proc(IBackgroundCopyJobHttpOptions*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_security_flags : Proc(IBackgroundCopyJobHttpOptions*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_client_certificate_by_id, @set_client_certificate_by_name, @remove_client_certificate, @get_client_certificate, @set_custom_headers, @get_custom_headers, @set_security_flags, @get_security_flags)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyJobHttpOptions, lpVtbl : IBackgroundCopyJobHttpOptionsVtable* do
+  struct IBackgroundCopyJobHttpOptions
     GUID = LibC::GUID.new(0xf1bd1079_u32, 0x9f01_u16, 0x4bdc_u16, StaticArray[0x80_u8, 0x36_u8, 0xf0_u8, 0x9b_u8, 0x70_u8, 0x9_u8, 0x50_u8, 0x66_u8])
+    getter lpVtbl : IBackgroundCopyJobHttpOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyJobHttpOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1369,23 +1417,27 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBitsPeerCacheRecordVtable,
-    query_interface : Proc(IBitsPeerCacheRecord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBitsPeerCacheRecord*, UInt32),
-    release : Proc(IBitsPeerCacheRecord*, UInt32),
-    get_id : Proc(IBitsPeerCacheRecord*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_origin_url : Proc(IBitsPeerCacheRecord*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_file_size : Proc(IBitsPeerCacheRecord*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_file_modification_time : Proc(IBitsPeerCacheRecord*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_last_access_time : Proc(IBitsPeerCacheRecord*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    is_file_validated : Proc(IBitsPeerCacheRecord*, Win32cr::Foundation::HRESULT),
-    get_file_ranges : Proc(IBitsPeerCacheRecord*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT)
-
+  struct IBitsPeerCacheRecordVtable
+    getter query_interface : Proc(IBitsPeerCacheRecord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBitsPeerCacheRecord*, UInt32)
+    getter release : Proc(IBitsPeerCacheRecord*, UInt32)
+    getter get_id : Proc(IBitsPeerCacheRecord*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_origin_url : Proc(IBitsPeerCacheRecord*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_file_size : Proc(IBitsPeerCacheRecord*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_file_modification_time : Proc(IBitsPeerCacheRecord*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_last_access_time : Proc(IBitsPeerCacheRecord*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter is_file_validated : Proc(IBitsPeerCacheRecord*, Win32cr::Foundation::HRESULT)
+    getter get_file_ranges : Proc(IBitsPeerCacheRecord*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @get_origin_url, @get_file_size, @get_file_modification_time, @get_last_access_time, @is_file_validated, @get_file_ranges)
+    end
+  end
 
   @[Extern]
-  record IBitsPeerCacheRecord, lpVtbl : IBitsPeerCacheRecordVtable* do
+  struct IBitsPeerCacheRecord
     GUID = LibC::GUID.new(0x659cdeaf_u32, 0x489e_u16, 0x11d9_u16, StaticArray[0xa9_u8, 0xcd_u8, 0x0_u8, 0xd_u8, 0x56_u8, 0x96_u8, 0x52_u8, 0x51_u8])
+    getter lpVtbl : IBitsPeerCacheRecordVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBitsPeerCacheRecord*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1420,21 +1472,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IEnumBitsPeerCacheRecordsVtable,
-    query_interface : Proc(IEnumBitsPeerCacheRecords*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumBitsPeerCacheRecords*, UInt32),
-    release : Proc(IEnumBitsPeerCacheRecords*, UInt32),
-    next__ : Proc(IEnumBitsPeerCacheRecords*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumBitsPeerCacheRecords*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumBitsPeerCacheRecords*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumBitsPeerCacheRecords*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumBitsPeerCacheRecords*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumBitsPeerCacheRecordsVtable
+    getter query_interface : Proc(IEnumBitsPeerCacheRecords*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumBitsPeerCacheRecords*, UInt32)
+    getter release : Proc(IEnumBitsPeerCacheRecords*, UInt32)
+    getter next__ : Proc(IEnumBitsPeerCacheRecords*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumBitsPeerCacheRecords*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumBitsPeerCacheRecords*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumBitsPeerCacheRecords*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumBitsPeerCacheRecords*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumBitsPeerCacheRecords, lpVtbl : IEnumBitsPeerCacheRecordsVtable* do
+  struct IEnumBitsPeerCacheRecords
     GUID = LibC::GUID.new(0x659cdea4_u32, 0x489e_u16, 0x11d9_u16, StaticArray[0xa9_u8, 0xcd_u8, 0x0_u8, 0xd_u8, 0x56_u8, 0x96_u8, 0x52_u8, 0x51_u8])
+    getter lpVtbl : IEnumBitsPeerCacheRecordsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumBitsPeerCacheRecords*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1463,19 +1519,23 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBitsPeerVtable,
-    query_interface : Proc(IBitsPeer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBitsPeer*, UInt32),
-    release : Proc(IBitsPeer*, UInt32),
-    get_peer_name : Proc(IBitsPeer*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_authenticated : Proc(IBitsPeer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_available : Proc(IBitsPeer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IBitsPeerVtable
+    getter query_interface : Proc(IBitsPeer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBitsPeer*, UInt32)
+    getter release : Proc(IBitsPeer*, UInt32)
+    getter get_peer_name : Proc(IBitsPeer*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_authenticated : Proc(IBitsPeer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_available : Proc(IBitsPeer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_peer_name, @is_authenticated, @is_available)
+    end
+  end
 
   @[Extern]
-  record IBitsPeer, lpVtbl : IBitsPeerVtable* do
+  struct IBitsPeer
     GUID = LibC::GUID.new(0x659cdea2_u32, 0x489e_u16, 0x11d9_u16, StaticArray[0xa9_u8, 0xcd_u8, 0x0_u8, 0xd_u8, 0x56_u8, 0x96_u8, 0x52_u8, 0x51_u8])
+    getter lpVtbl : IBitsPeerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBitsPeer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1498,21 +1558,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IEnumBitsPeersVtable,
-    query_interface : Proc(IEnumBitsPeers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumBitsPeers*, UInt32),
-    release : Proc(IEnumBitsPeers*, UInt32),
-    next__ : Proc(IEnumBitsPeers*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumBitsPeers*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumBitsPeers*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumBitsPeers*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumBitsPeers*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumBitsPeersVtable
+    getter query_interface : Proc(IEnumBitsPeers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumBitsPeers*, UInt32)
+    getter release : Proc(IEnumBitsPeers*, UInt32)
+    getter next__ : Proc(IEnumBitsPeers*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumBitsPeers*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumBitsPeers*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumBitsPeers*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumBitsPeers*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumBitsPeers, lpVtbl : IEnumBitsPeersVtable* do
+  struct IEnumBitsPeers
     GUID = LibC::GUID.new(0x659cdea5_u32, 0x489e_u16, 0x11d9_u16, StaticArray[0xa9_u8, 0xcd_u8, 0x0_u8, 0xd_u8, 0x56_u8, 0x96_u8, 0x52_u8, 0x51_u8])
+    getter lpVtbl : IEnumBitsPeersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumBitsPeers*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1541,30 +1605,34 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBitsPeerCacheAdministrationVtable,
-    query_interface : Proc(IBitsPeerCacheAdministration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBitsPeerCacheAdministration*, UInt32),
-    release : Proc(IBitsPeerCacheAdministration*, UInt32),
-    get_maximum_cache_size : Proc(IBitsPeerCacheAdministration*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_maximum_cache_size : Proc(IBitsPeerCacheAdministration*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_content_age : Proc(IBitsPeerCacheAdministration*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_maximum_content_age : Proc(IBitsPeerCacheAdministration*, UInt32, Win32cr::Foundation::HRESULT),
-    get_configuration_flags : Proc(IBitsPeerCacheAdministration*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_configuration_flags : Proc(IBitsPeerCacheAdministration*, UInt32, Win32cr::Foundation::HRESULT),
-    enum_records : Proc(IBitsPeerCacheAdministration*, Void**, Win32cr::Foundation::HRESULT),
-    get_record : Proc(IBitsPeerCacheAdministration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    clear_records : Proc(IBitsPeerCacheAdministration*, Win32cr::Foundation::HRESULT),
-    delete_record : Proc(IBitsPeerCacheAdministration*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    delete_url : Proc(IBitsPeerCacheAdministration*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_peers : Proc(IBitsPeerCacheAdministration*, Void**, Win32cr::Foundation::HRESULT),
-    clear_peers : Proc(IBitsPeerCacheAdministration*, Win32cr::Foundation::HRESULT),
-    discover_peers : Proc(IBitsPeerCacheAdministration*, Win32cr::Foundation::HRESULT)
-
+  struct IBitsPeerCacheAdministrationVtable
+    getter query_interface : Proc(IBitsPeerCacheAdministration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBitsPeerCacheAdministration*, UInt32)
+    getter release : Proc(IBitsPeerCacheAdministration*, UInt32)
+    getter get_maximum_cache_size : Proc(IBitsPeerCacheAdministration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_cache_size : Proc(IBitsPeerCacheAdministration*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_content_age : Proc(IBitsPeerCacheAdministration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_content_age : Proc(IBitsPeerCacheAdministration*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_configuration_flags : Proc(IBitsPeerCacheAdministration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_configuration_flags : Proc(IBitsPeerCacheAdministration*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_records : Proc(IBitsPeerCacheAdministration*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_record : Proc(IBitsPeerCacheAdministration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter clear_records : Proc(IBitsPeerCacheAdministration*, Win32cr::Foundation::HRESULT)
+    getter delete_record : Proc(IBitsPeerCacheAdministration*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter delete_url : Proc(IBitsPeerCacheAdministration*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_peers : Proc(IBitsPeerCacheAdministration*, Void**, Win32cr::Foundation::HRESULT)
+    getter clear_peers : Proc(IBitsPeerCacheAdministration*, Win32cr::Foundation::HRESULT)
+    getter discover_peers : Proc(IBitsPeerCacheAdministration*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_maximum_cache_size, @set_maximum_cache_size, @get_maximum_content_age, @set_maximum_content_age, @get_configuration_flags, @set_configuration_flags, @enum_records, @get_record, @clear_records, @delete_record, @delete_url, @enum_peers, @clear_peers, @discover_peers)
+    end
+  end
 
   @[Extern]
-  record IBitsPeerCacheAdministration, lpVtbl : IBitsPeerCacheAdministrationVtable* do
+  struct IBitsPeerCacheAdministration
     GUID = LibC::GUID.new(0x659cdead_u32, 0x489e_u16, 0x11d9_u16, StaticArray[0xa9_u8, 0xcd_u8, 0x0_u8, 0xd_u8, 0x56_u8, 0x96_u8, 0x52_u8, 0x51_u8])
+    getter lpVtbl : IBitsPeerCacheAdministrationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBitsPeerCacheAdministration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1620,66 +1688,70 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyJob4Vtable,
-    query_interface : Proc(IBackgroundCopyJob4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyJob4*, UInt32),
-    release : Proc(IBackgroundCopyJob4*, UInt32),
-    add_file_set : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT),
-    add_file : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_files : Proc(IBackgroundCopyJob4*, Void**, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT),
-    complete : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IBackgroundCopyJob4*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_times : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IBackgroundCopyJob4*, Void**, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_display_name : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT),
-    get_priority : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT),
-    set_notify_flags : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_flags : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_notify_interface : Proc(IBackgroundCopyJob4*, Void*, Win32cr::Foundation::HRESULT),
-    get_notify_interface : Proc(IBackgroundCopyJob4*, Void**, Win32cr::Foundation::HRESULT),
-    set_minimum_retry_delay : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_minimum_retry_delay : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_no_progress_timeout : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_no_progress_timeout : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_error_count : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_proxy_settings : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_proxy_settings : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT),
-    set_notify_cmd_line : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_notify_cmd_line : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_reply_progress : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_REPLY_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_reply_data : Proc(IBackgroundCopyJob4*, UInt8**, UInt64*, Win32cr::Foundation::HRESULT),
-    set_reply_file_name : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_reply_file_name : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_CREDENTIALS*, Win32cr::Foundation::HRESULT),
-    remove_credentials : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_TARGET, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_SCHEME, Win32cr::Foundation::HRESULT),
-    replace_remote_prefix : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_file_with_ranges : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT),
-    set_file_acl_flags : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_file_acl_flags : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_peer_caching_flags : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_peer_caching_flags : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_owner_integrity_level : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_owner_elevation_state : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_maximum_download_time : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_download_time : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyJob4Vtable
+    getter query_interface : Proc(IBackgroundCopyJob4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyJob4*, UInt32)
+    getter release : Proc(IBackgroundCopyJob4*, UInt32)
+    getter add_file_set : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT)
+    getter add_file : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_files : Proc(IBackgroundCopyJob4*, Void**, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT)
+    getter complete : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IBackgroundCopyJob4*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_times : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IBackgroundCopyJob4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_display_name : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter get_priority : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT)
+    getter set_notify_flags : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_flags : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_notify_interface : Proc(IBackgroundCopyJob4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_notify_interface : Proc(IBackgroundCopyJob4*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_minimum_retry_delay : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_minimum_retry_delay : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_no_progress_timeout : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_no_progress_timeout : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_error_count : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_proxy_settings : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_proxy_settings : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::HRESULT)
+    getter set_notify_cmd_line : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_notify_cmd_line : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_reply_progress : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_REPLY_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_reply_data : Proc(IBackgroundCopyJob4*, UInt8**, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_reply_file_name : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_reply_file_name : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_CREDENTIALS*, Win32cr::Foundation::HRESULT)
+    getter remove_credentials : Proc(IBackgroundCopyJob4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_TARGET, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_SCHEME, Win32cr::Foundation::HRESULT)
+    getter replace_remote_prefix : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_file_with_ranges : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT)
+    getter set_file_acl_flags : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_file_acl_flags : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_peer_caching_flags : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_peer_caching_flags : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_owner_integrity_level : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_owner_elevation_state : Proc(IBackgroundCopyJob4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_download_time : Proc(IBackgroundCopyJob4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_download_time : Proc(IBackgroundCopyJob4*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_file_set, @add_file, @enum_files, @suspend, @resume, @cancel, @complete, @get_id, @get_type, @get_progress, @get_times, @get_state, @get_error, @get_owner, @set_display_name, @get_display_name, @set_description, @get_description, @set_priority, @get_priority, @set_notify_flags, @get_notify_flags, @set_notify_interface, @get_notify_interface, @set_minimum_retry_delay, @get_minimum_retry_delay, @set_no_progress_timeout, @get_no_progress_timeout, @get_error_count, @set_proxy_settings, @get_proxy_settings, @take_ownership, @set_notify_cmd_line, @get_notify_cmd_line, @get_reply_progress, @get_reply_data, @set_reply_file_name, @get_reply_file_name, @set_credentials, @remove_credentials, @replace_remote_prefix, @add_file_with_ranges, @set_file_acl_flags, @get_file_acl_flags, @set_peer_caching_flags, @get_peer_caching_flags, @get_owner_integrity_level, @get_owner_elevation_state, @set_maximum_download_time, @get_maximum_download_time)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyJob4, lpVtbl : IBackgroundCopyJob4Vtable* do
+  struct IBackgroundCopyJob4
     GUID = LibC::GUID.new(0x659cdeae_u32, 0x489e_u16, 0x11d9_u16, StaticArray[0xa9_u8, 0xcd_u8, 0x0_u8, 0xd_u8, 0x56_u8, 0x96_u8, 0x52_u8, 0x51_u8])
+    getter lpVtbl : IBackgroundCopyJob4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyJob4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1843,25 +1915,29 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyFile3Vtable,
-    query_interface : Proc(IBackgroundCopyFile3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyFile3*, UInt32),
-    release : Proc(IBackgroundCopyFile3*, UInt32),
-    get_remote_name : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_local_name : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyFile3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_file_ranges : Proc(IBackgroundCopyFile3*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT),
-    set_remote_name : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_temporary_name : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_validation_state : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_validation_state : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_downloaded_from_peer : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyFile3Vtable
+    getter query_interface : Proc(IBackgroundCopyFile3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyFile3*, UInt32)
+    getter release : Proc(IBackgroundCopyFile3*, UInt32)
+    getter get_remote_name : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_name : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyFile3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_file_ranges : Proc(IBackgroundCopyFile3*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT)
+    getter set_remote_name : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_temporary_name : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_validation_state : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_validation_state : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_downloaded_from_peer : Proc(IBackgroundCopyFile3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_remote_name, @get_local_name, @get_progress, @get_file_ranges, @set_remote_name, @get_temporary_name, @set_validation_state, @get_validation_state, @is_downloaded_from_peer)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyFile3, lpVtbl : IBackgroundCopyFile3Vtable* do
+  struct IBackgroundCopyFile3
     GUID = LibC::GUID.new(0x659cdeaa_u32, 0x489e_u16, 0x11d9_u16, StaticArray[0xa9_u8, 0xcd_u8, 0x0_u8, 0xd_u8, 0x56_u8, 0x96_u8, 0x52_u8, 0x51_u8])
+    getter lpVtbl : IBackgroundCopyFile3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyFile3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1902,20 +1978,24 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyCallback2Vtable,
-    query_interface : Proc(IBackgroundCopyCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyCallback2*, UInt32),
-    release : Proc(IBackgroundCopyCallback2*, UInt32),
-    job_transferred : Proc(IBackgroundCopyCallback2*, Void*, Win32cr::Foundation::HRESULT),
-    job_error : Proc(IBackgroundCopyCallback2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    job_modification : Proc(IBackgroundCopyCallback2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    file_transferred : Proc(IBackgroundCopyCallback2*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyCallback2Vtable
+    getter query_interface : Proc(IBackgroundCopyCallback2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyCallback2*, UInt32)
+    getter release : Proc(IBackgroundCopyCallback2*, UInt32)
+    getter job_transferred : Proc(IBackgroundCopyCallback2*, Void*, Win32cr::Foundation::HRESULT)
+    getter job_error : Proc(IBackgroundCopyCallback2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter job_modification : Proc(IBackgroundCopyCallback2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter file_transferred : Proc(IBackgroundCopyCallback2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @job_transferred, @job_error, @job_modification, @file_transferred)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyCallback2, lpVtbl : IBackgroundCopyCallback2Vtable* do
+  struct IBackgroundCopyCallback2
     GUID = LibC::GUID.new(0x659cdeac_u32, 0x489e_u16, 0x11d9_u16, StaticArray[0xa9_u8, 0xcd_u8, 0x0_u8, 0xd_u8, 0x56_u8, 0x96_u8, 0x52_u8, 0x51_u8])
+    getter lpVtbl : IBackgroundCopyCallback2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyCallback2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1941,21 +2021,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBitsTokenOptionsVtable,
-    query_interface : Proc(IBitsTokenOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBitsTokenOptions*, UInt32),
-    release : Proc(IBitsTokenOptions*, UInt32),
-    set_helper_token_flags : Proc(IBitsTokenOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_TOKEN, Win32cr::Foundation::HRESULT),
-    get_helper_token_flags : Proc(IBitsTokenOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_TOKEN*, Win32cr::Foundation::HRESULT),
-    set_helper_token : Proc(IBitsTokenOptions*, Win32cr::Foundation::HRESULT),
-    clear_helper_token : Proc(IBitsTokenOptions*, Win32cr::Foundation::HRESULT),
-    get_helper_token_sid : Proc(IBitsTokenOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IBitsTokenOptionsVtable
+    getter query_interface : Proc(IBitsTokenOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBitsTokenOptions*, UInt32)
+    getter release : Proc(IBitsTokenOptions*, UInt32)
+    getter set_helper_token_flags : Proc(IBitsTokenOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_TOKEN, Win32cr::Foundation::HRESULT)
+    getter get_helper_token_flags : Proc(IBitsTokenOptions*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_TOKEN*, Win32cr::Foundation::HRESULT)
+    getter set_helper_token : Proc(IBitsTokenOptions*, Win32cr::Foundation::HRESULT)
+    getter clear_helper_token : Proc(IBitsTokenOptions*, Win32cr::Foundation::HRESULT)
+    getter get_helper_token_sid : Proc(IBitsTokenOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_helper_token_flags, @get_helper_token_flags, @set_helper_token, @clear_helper_token, @get_helper_token_sid)
+    end
+  end
 
   @[Extern]
-  record IBitsTokenOptions, lpVtbl : IBitsTokenOptionsVtable* do
+  struct IBitsTokenOptions
     GUID = LibC::GUID.new(0x9a2584c3_u32, 0xf7d2_u16, 0x457a_u16, StaticArray[0x9a_u8, 0x5e_u8, 0x22_u8, 0xb6_u8, 0x7b_u8, 0xff_u8, 0xc7_u8, 0xd2_u8])
+    getter lpVtbl : IBitsTokenOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBitsTokenOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1984,26 +2068,30 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyFile4Vtable,
-    query_interface : Proc(IBackgroundCopyFile4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyFile4*, UInt32),
-    release : Proc(IBackgroundCopyFile4*, UInt32),
-    get_remote_name : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_local_name : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyFile4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_file_ranges : Proc(IBackgroundCopyFile4*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT),
-    set_remote_name : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_temporary_name : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_validation_state : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_validation_state : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_downloaded_from_peer : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_peer_download_stats : Proc(IBackgroundCopyFile4*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyFile4Vtable
+    getter query_interface : Proc(IBackgroundCopyFile4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyFile4*, UInt32)
+    getter release : Proc(IBackgroundCopyFile4*, UInt32)
+    getter get_remote_name : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_name : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyFile4*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_file_ranges : Proc(IBackgroundCopyFile4*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT)
+    getter set_remote_name : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_temporary_name : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_validation_state : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_validation_state : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_downloaded_from_peer : Proc(IBackgroundCopyFile4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_peer_download_stats : Proc(IBackgroundCopyFile4*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_remote_name, @get_local_name, @get_progress, @get_file_ranges, @set_remote_name, @get_temporary_name, @set_validation_state, @get_validation_state, @is_downloaded_from_peer, @get_peer_download_stats)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyFile4, lpVtbl : IBackgroundCopyFile4Vtable* do
+  struct IBackgroundCopyFile4
     GUID = LibC::GUID.new(0xef7e0655_u32, 0x7888_u16, 0x4960_u16, StaticArray[0xb0_u8, 0xe5_u8, 0x73_u8, 0x8_u8, 0x46_u8, 0xe0_u8, 0x34_u8, 0x92_u8])
+    getter lpVtbl : IBackgroundCopyFile4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyFile4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2047,68 +2135,72 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyJob5Vtable,
-    query_interface : Proc(IBackgroundCopyJob5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyJob5*, UInt32),
-    release : Proc(IBackgroundCopyJob5*, UInt32),
-    add_file_set : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT),
-    add_file : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_files : Proc(IBackgroundCopyJob5*, Void**, Win32cr::Foundation::HRESULT),
-    suspend : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT),
-    complete : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IBackgroundCopyJob5*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_times : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IBackgroundCopyJob5*, Void**, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_display_name : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT),
-    get_priority : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT),
-    set_notify_flags : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_flags : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_notify_interface : Proc(IBackgroundCopyJob5*, Void*, Win32cr::Foundation::HRESULT),
-    get_notify_interface : Proc(IBackgroundCopyJob5*, Void**, Win32cr::Foundation::HRESULT),
-    set_minimum_retry_delay : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_minimum_retry_delay : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_no_progress_timeout : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_no_progress_timeout : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_error_count : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_proxy_settings : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_proxy_settings : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT),
-    set_notify_cmd_line : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_notify_cmd_line : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_reply_progress : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_REPLY_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_reply_data : Proc(IBackgroundCopyJob5*, UInt8**, UInt64*, Win32cr::Foundation::HRESULT),
-    set_reply_file_name : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_reply_file_name : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_CREDENTIALS*, Win32cr::Foundation::HRESULT),
-    remove_credentials : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_TARGET, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_SCHEME, Win32cr::Foundation::HRESULT),
-    replace_remote_prefix : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_file_with_ranges : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT),
-    set_file_acl_flags : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_file_acl_flags : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_peer_caching_flags : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_peer_caching_flags : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_owner_integrity_level : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_owner_elevation_state : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_maximum_download_time : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_download_time : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_JOB_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_JOB_PROPERTY_VALUE, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_JOB_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_JOB_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyJob5Vtable
+    getter query_interface : Proc(IBackgroundCopyJob5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyJob5*, UInt32)
+    getter release : Proc(IBackgroundCopyJob5*, UInt32)
+    getter add_file_set : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_INFO*, Win32cr::Foundation::HRESULT)
+    getter add_file : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_files : Proc(IBackgroundCopyJob5*, Void**, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT)
+    getter complete : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IBackgroundCopyJob5*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_times : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_TIMES*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IBackgroundCopyJob5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_display_name : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter get_priority : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PRIORITY*, Win32cr::Foundation::HRESULT)
+    getter set_notify_flags : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_flags : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_notify_interface : Proc(IBackgroundCopyJob5*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_notify_interface : Proc(IBackgroundCopyJob5*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_minimum_retry_delay : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_minimum_retry_delay : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_no_progress_timeout : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_no_progress_timeout : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_error_count : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_proxy_settings : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_proxy_settings : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_PROXY_USAGE*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::HRESULT)
+    getter set_notify_cmd_line : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_notify_cmd_line : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_reply_progress : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_JOB_REPLY_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_reply_data : Proc(IBackgroundCopyJob5*, UInt8**, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_reply_file_name : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_reply_file_name : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_CREDENTIALS*, Win32cr::Foundation::HRESULT)
+    getter remove_credentials : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_TARGET, Win32cr::Networking::BackgroundIntelligentTransferService::BG_AUTH_SCHEME, Win32cr::Foundation::HRESULT)
+    getter replace_remote_prefix : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_file_with_ranges : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT)
+    getter set_file_acl_flags : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_file_acl_flags : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_peer_caching_flags : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_peer_caching_flags : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_owner_integrity_level : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_owner_elevation_state : Proc(IBackgroundCopyJob5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_download_time : Proc(IBackgroundCopyJob5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_download_time : Proc(IBackgroundCopyJob5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_JOB_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_JOB_PROPERTY_VALUE, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IBackgroundCopyJob5*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_JOB_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_JOB_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_file_set, @add_file, @enum_files, @suspend, @resume, @cancel, @complete, @get_id, @get_type, @get_progress, @get_times, @get_state, @get_error, @get_owner, @set_display_name, @get_display_name, @set_description, @get_description, @set_priority, @get_priority, @set_notify_flags, @get_notify_flags, @set_notify_interface, @get_notify_interface, @set_minimum_retry_delay, @get_minimum_retry_delay, @set_no_progress_timeout, @get_no_progress_timeout, @get_error_count, @set_proxy_settings, @get_proxy_settings, @take_ownership, @set_notify_cmd_line, @get_notify_cmd_line, @get_reply_progress, @get_reply_data, @set_reply_file_name, @get_reply_file_name, @set_credentials, @remove_credentials, @replace_remote_prefix, @add_file_with_ranges, @set_file_acl_flags, @get_file_acl_flags, @set_peer_caching_flags, @get_peer_caching_flags, @get_owner_integrity_level, @get_owner_elevation_state, @set_maximum_download_time, @get_maximum_download_time, @set_property, @get_property)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyJob5, lpVtbl : IBackgroundCopyJob5Vtable* do
+  struct IBackgroundCopyJob5
     GUID = LibC::GUID.new(0xe847030c_u32, 0xbbba_u16, 0x4657_u16, StaticArray[0xaf_u8, 0x6d_u8, 0x48_u8, 0x4a_u8, 0xa4_u8, 0x2b_u8, 0xf1_u8, 0xfe_u8])
+    getter lpVtbl : IBackgroundCopyJob5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyJob5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2278,28 +2370,32 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyFile5Vtable,
-    query_interface : Proc(IBackgroundCopyFile5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyFile5*, UInt32),
-    release : Proc(IBackgroundCopyFile5*, UInt32),
-    get_remote_name : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_local_name : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyFile5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_file_ranges : Proc(IBackgroundCopyFile5*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT),
-    set_remote_name : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_temporary_name : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_validation_state : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_validation_state : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_downloaded_from_peer : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_peer_download_stats : Proc(IBackgroundCopyFile5*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IBackgroundCopyFile5*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_VALUE, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IBackgroundCopyFile5*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyFile5Vtable
+    getter query_interface : Proc(IBackgroundCopyFile5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyFile5*, UInt32)
+    getter release : Proc(IBackgroundCopyFile5*, UInt32)
+    getter get_remote_name : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_name : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyFile5*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_file_ranges : Proc(IBackgroundCopyFile5*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT)
+    getter set_remote_name : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_temporary_name : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_validation_state : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_validation_state : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_downloaded_from_peer : Proc(IBackgroundCopyFile5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_peer_download_stats : Proc(IBackgroundCopyFile5*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IBackgroundCopyFile5*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_VALUE, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IBackgroundCopyFile5*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_remote_name, @get_local_name, @get_progress, @get_file_ranges, @set_remote_name, @get_temporary_name, @set_validation_state, @get_validation_state, @is_downloaded_from_peer, @get_peer_download_stats, @set_property, @get_property)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyFile5, lpVtbl : IBackgroundCopyFile5Vtable* do
+  struct IBackgroundCopyFile5
     GUID = LibC::GUID.new(0x85c1657f_u32, 0xdafc_u16, 0x40e8_u16, StaticArray[0x88_u8, 0x34_u8, 0xdf_u8, 0x18_u8, 0xea_u8, 0x25_u8, 0x71_u8, 0x7e_u8])
+    getter lpVtbl : IBackgroundCopyFile5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyFile5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2349,21 +2445,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyCallback3Vtable,
-    query_interface : Proc(IBackgroundCopyCallback3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyCallback3*, UInt32),
-    release : Proc(IBackgroundCopyCallback3*, UInt32),
-    job_transferred : Proc(IBackgroundCopyCallback3*, Void*, Win32cr::Foundation::HRESULT),
-    job_error : Proc(IBackgroundCopyCallback3*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    job_modification : Proc(IBackgroundCopyCallback3*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    file_transferred : Proc(IBackgroundCopyCallback3*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    file_ranges_transferred : Proc(IBackgroundCopyCallback3*, Void*, Void*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyCallback3Vtable
+    getter query_interface : Proc(IBackgroundCopyCallback3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyCallback3*, UInt32)
+    getter release : Proc(IBackgroundCopyCallback3*, UInt32)
+    getter job_transferred : Proc(IBackgroundCopyCallback3*, Void*, Win32cr::Foundation::HRESULT)
+    getter job_error : Proc(IBackgroundCopyCallback3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter job_modification : Proc(IBackgroundCopyCallback3*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter file_transferred : Proc(IBackgroundCopyCallback3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter file_ranges_transferred : Proc(IBackgroundCopyCallback3*, Void*, Void*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @job_transferred, @job_error, @job_modification, @file_transferred, @file_ranges_transferred)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyCallback3, lpVtbl : IBackgroundCopyCallback3Vtable* do
+  struct IBackgroundCopyCallback3
     GUID = LibC::GUID.new(0x98c97bd2_u32, 0xe32b_u16, 0x4ad8_u16, StaticArray[0xa5_u8, 0x28_u8, 0x95_u8, 0xfd_u8, 0x8b_u8, 0x16_u8, 0xbd_u8, 0x42_u8])
+    getter lpVtbl : IBackgroundCopyCallback3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyCallback3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2392,31 +2492,35 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyFile6Vtable,
-    query_interface : Proc(IBackgroundCopyFile6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyFile6*, UInt32),
-    release : Proc(IBackgroundCopyFile6*, UInt32),
-    get_remote_name : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_local_name : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyFile6*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT),
-    get_file_ranges : Proc(IBackgroundCopyFile6*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT),
-    set_remote_name : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_temporary_name : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_validation_state : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_validation_state : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_downloaded_from_peer : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_peer_download_stats : Proc(IBackgroundCopyFile6*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IBackgroundCopyFile6*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_VALUE, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IBackgroundCopyFile6*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT),
-    update_download_position : Proc(IBackgroundCopyFile6*, UInt64, Win32cr::Foundation::HRESULT),
-    request_file_ranges : Proc(IBackgroundCopyFile6*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT),
-    get_filled_file_ranges : Proc(IBackgroundCopyFile6*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyFile6Vtable
+    getter query_interface : Proc(IBackgroundCopyFile6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyFile6*, UInt32)
+    getter release : Proc(IBackgroundCopyFile6*, UInt32)
+    getter get_remote_name : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_name : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyFile6*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_PROGRESS*, Win32cr::Foundation::HRESULT)
+    getter get_file_ranges : Proc(IBackgroundCopyFile6*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT)
+    getter set_remote_name : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_temporary_name : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_validation_state : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_validation_state : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_downloaded_from_peer : Proc(IBackgroundCopyFile6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_peer_download_stats : Proc(IBackgroundCopyFile6*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IBackgroundCopyFile6*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_VALUE, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IBackgroundCopyFile6*, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_ID, Win32cr::Networking::BackgroundIntelligentTransferService::BITS_FILE_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
+    getter update_download_position : Proc(IBackgroundCopyFile6*, UInt64, Win32cr::Foundation::HRESULT)
+    getter request_file_ranges : Proc(IBackgroundCopyFile6*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_filled_file_ranges : Proc(IBackgroundCopyFile6*, UInt32*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_FILE_RANGE**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_remote_name, @get_local_name, @get_progress, @get_file_ranges, @set_remote_name, @get_temporary_name, @set_validation_state, @get_validation_state, @is_downloaded_from_peer, @get_peer_download_stats, @set_property, @get_property, @update_download_position, @request_file_ranges, @get_filled_file_ranges)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyFile6, lpVtbl : IBackgroundCopyFile6Vtable* do
+  struct IBackgroundCopyFile6
     GUID = LibC::GUID.new(0xcf6784f7_u32, 0xd677_u16, 0x49fd_u16, StaticArray[0x93_u8, 0x68_u8, 0xcb_u8, 0x47_u8, 0xae_u8, 0xe9_u8, 0xd1_u8, 0xad_u8])
+    getter lpVtbl : IBackgroundCopyFile6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyFile6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2475,26 +2579,30 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyJobHttpOptions2Vtable,
-    query_interface : Proc(IBackgroundCopyJobHttpOptions2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyJobHttpOptions2*, UInt32),
-    release : Proc(IBackgroundCopyJobHttpOptions2*, UInt32),
-    set_client_certificate_by_id : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT),
-    set_client_certificate_by_name : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_client_certificate : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::HRESULT),
-    get_client_certificate : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION*, Win32cr::Foundation::PWSTR*, UInt8**, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_custom_headers : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_custom_headers : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_security_flags : Proc(IBackgroundCopyJobHttpOptions2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_security_flags : Proc(IBackgroundCopyJobHttpOptions2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_http_method : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_http_method : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyJobHttpOptions2Vtable
+    getter query_interface : Proc(IBackgroundCopyJobHttpOptions2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyJobHttpOptions2*, UInt32)
+    getter release : Proc(IBackgroundCopyJobHttpOptions2*, UInt32)
+    getter set_client_certificate_by_id : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_client_certificate_by_name : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_client_certificate : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::HRESULT)
+    getter get_client_certificate : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION*, Win32cr::Foundation::PWSTR*, UInt8**, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_custom_headers : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_custom_headers : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_security_flags : Proc(IBackgroundCopyJobHttpOptions2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_security_flags : Proc(IBackgroundCopyJobHttpOptions2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_http_method : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_http_method : Proc(IBackgroundCopyJobHttpOptions2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_client_certificate_by_id, @set_client_certificate_by_name, @remove_client_certificate, @get_client_certificate, @set_custom_headers, @get_custom_headers, @set_security_flags, @get_security_flags, @set_http_method, @get_http_method)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyJobHttpOptions2, lpVtbl : IBackgroundCopyJobHttpOptions2Vtable* do
+  struct IBackgroundCopyJobHttpOptions2
     GUID = LibC::GUID.new(0xb591a192_u32, 0xa405_u16, 0x4fc3_u16, StaticArray[0x83_u8, 0x23_u8, 0x4c_u8, 0x5c_u8, 0x54_u8, 0x25_u8, 0x78_u8, 0xfc_u8])
+    getter lpVtbl : IBackgroundCopyJobHttpOptions2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyJobHttpOptions2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2538,17 +2646,21 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyServerCertificateValidationCallbackVtable,
-    query_interface : Proc(IBackgroundCopyServerCertificateValidationCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyServerCertificateValidationCallback*, UInt32),
-    release : Proc(IBackgroundCopyServerCertificateValidationCallback*, UInt32),
-    validate_server_certificate : Proc(IBackgroundCopyServerCertificateValidationCallback*, Void*, Void*, UInt32, UInt8*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyServerCertificateValidationCallbackVtable
+    getter query_interface : Proc(IBackgroundCopyServerCertificateValidationCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyServerCertificateValidationCallback*, UInt32)
+    getter release : Proc(IBackgroundCopyServerCertificateValidationCallback*, UInt32)
+    getter validate_server_certificate : Proc(IBackgroundCopyServerCertificateValidationCallback*, Void*, Void*, UInt32, UInt8*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @validate_server_certificate)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyServerCertificateValidationCallback, lpVtbl : IBackgroundCopyServerCertificateValidationCallbackVtable* do
+  struct IBackgroundCopyServerCertificateValidationCallback
     GUID = LibC::GUID.new(0x4cec0d02_u32, 0xdef7_u16, 0x4158_u16, StaticArray[0x81_u8, 0x3a_u8, 0xc3_u8, 0x2a_u8, 0x46_u8, 0x94_u8, 0x5f_u8, 0xf7_u8])
+    getter lpVtbl : IBackgroundCopyServerCertificateValidationCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyServerCertificateValidationCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2565,28 +2677,32 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyJobHttpOptions3Vtable,
-    query_interface : Proc(IBackgroundCopyJobHttpOptions3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyJobHttpOptions3*, UInt32),
-    release : Proc(IBackgroundCopyJobHttpOptions3*, UInt32),
-    set_client_certificate_by_id : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT),
-    set_client_certificate_by_name : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_client_certificate : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::HRESULT),
-    get_client_certificate : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION*, Win32cr::Foundation::PWSTR*, UInt8**, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_custom_headers : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_custom_headers : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_security_flags : Proc(IBackgroundCopyJobHttpOptions3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_security_flags : Proc(IBackgroundCopyJobHttpOptions3*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_http_method : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_http_method : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_server_certificate_validation_interface : Proc(IBackgroundCopyJobHttpOptions3*, Void*, Win32cr::Foundation::HRESULT),
-    make_custom_headers_write_only : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyJobHttpOptions3Vtable
+    getter query_interface : Proc(IBackgroundCopyJobHttpOptions3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyJobHttpOptions3*, UInt32)
+    getter release : Proc(IBackgroundCopyJobHttpOptions3*, UInt32)
+    getter set_client_certificate_by_id : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_client_certificate_by_name : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_client_certificate : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::HRESULT)
+    getter get_client_certificate : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Networking::BackgroundIntelligentTransferService::BG_CERT_STORE_LOCATION*, Win32cr::Foundation::PWSTR*, UInt8**, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_custom_headers : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_custom_headers : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_security_flags : Proc(IBackgroundCopyJobHttpOptions3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_security_flags : Proc(IBackgroundCopyJobHttpOptions3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_http_method : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_http_method : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_server_certificate_validation_interface : Proc(IBackgroundCopyJobHttpOptions3*, Void*, Win32cr::Foundation::HRESULT)
+    getter make_custom_headers_write_only : Proc(IBackgroundCopyJobHttpOptions3*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_client_certificate_by_id, @set_client_certificate_by_name, @remove_client_certificate, @get_client_certificate, @set_custom_headers, @get_custom_headers, @set_security_flags, @get_security_flags, @set_http_method, @get_http_method, @set_server_certificate_validation_interface, @make_custom_headers_write_only)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyJobHttpOptions3, lpVtbl : IBackgroundCopyJobHttpOptions3Vtable* do
+  struct IBackgroundCopyJobHttpOptions3
     GUID = LibC::GUID.new(0x8a9263d3_u32, 0xfd4c_u16, 0x4eda_u16, StaticArray[0x9b_u8, 0x28_u8, 0x30_u8, 0x13_u8, 0x2a_u8, 0x4d_u8, 0x4e_u8, 0x3c_u8])
+    getter lpVtbl : IBackgroundCopyJobHttpOptions3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyJobHttpOptions3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2636,24 +2752,28 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBITSExtensionSetupVtable,
-    query_interface : Proc(IBITSExtensionSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBITSExtensionSetup*, UInt32),
-    release : Proc(IBITSExtensionSetup*, UInt32),
-    get_type_info_count : Proc(IBITSExtensionSetup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IBITSExtensionSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IBITSExtensionSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IBITSExtensionSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    enable_bits_uploads : Proc(IBITSExtensionSetup*, Win32cr::Foundation::HRESULT),
-    disable_bits_uploads : Proc(IBITSExtensionSetup*, Win32cr::Foundation::HRESULT),
-    get_cleanup_task_name : Proc(IBITSExtensionSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_cleanup_task : Proc(IBITSExtensionSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IBITSExtensionSetupVtable
+    getter query_interface : Proc(IBITSExtensionSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBITSExtensionSetup*, UInt32)
+    getter release : Proc(IBITSExtensionSetup*, UInt32)
+    getter get_type_info_count : Proc(IBITSExtensionSetup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IBITSExtensionSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IBITSExtensionSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IBITSExtensionSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enable_bits_uploads : Proc(IBITSExtensionSetup*, Win32cr::Foundation::HRESULT)
+    getter disable_bits_uploads : Proc(IBITSExtensionSetup*, Win32cr::Foundation::HRESULT)
+    getter get_cleanup_task_name : Proc(IBITSExtensionSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_cleanup_task : Proc(IBITSExtensionSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @enable_bits_uploads, @disable_bits_uploads, @get_cleanup_task_name, @get_cleanup_task)
+    end
+  end
 
   @[Extern]
-  record IBITSExtensionSetup, lpVtbl : IBITSExtensionSetupVtable* do
+  struct IBITSExtensionSetup
     GUID = LibC::GUID.new(0x29cfbbf7_u32, 0x9e4_u16, 0x4b97_u16, StaticArray[0xb0_u8, 0xbc_u8, 0xf2_u8, 0x28_u8, 0x7e_u8, 0x3d_u8, 0x8e_u8, 0xb3_u8])
+    getter lpVtbl : IBITSExtensionSetupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBITSExtensionSetup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2691,21 +2811,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBITSExtensionSetupFactoryVtable,
-    query_interface : Proc(IBITSExtensionSetupFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBITSExtensionSetupFactory*, UInt32),
-    release : Proc(IBITSExtensionSetupFactory*, UInt32),
-    get_type_info_count : Proc(IBITSExtensionSetupFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IBITSExtensionSetupFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IBITSExtensionSetupFactory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IBITSExtensionSetupFactory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_object : Proc(IBITSExtensionSetupFactory*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IBITSExtensionSetupFactoryVtable
+    getter query_interface : Proc(IBITSExtensionSetupFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBITSExtensionSetupFactory*, UInt32)
+    getter release : Proc(IBITSExtensionSetupFactory*, UInt32)
+    getter get_type_info_count : Proc(IBITSExtensionSetupFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IBITSExtensionSetupFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IBITSExtensionSetupFactory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IBITSExtensionSetupFactory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_object : Proc(IBITSExtensionSetupFactory*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_object)
+    end
+  end
 
   @[Extern]
-  record IBITSExtensionSetupFactory, lpVtbl : IBITSExtensionSetupFactoryVtable* do
+  struct IBITSExtensionSetupFactory
     GUID = LibC::GUID.new(0xd5d2d542_u32, 0x5503_u16, 0x4e64_u16, StaticArray[0x8b_u8, 0x48_u8, 0x72_u8, 0xef_u8, 0x91_u8, 0xa3_u8, 0x2e_u8, 0xe1_u8])
+    getter lpVtbl : IBITSExtensionSetupFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBITSExtensionSetupFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2734,24 +2858,28 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyJob1Vtable,
-    query_interface : Proc(IBackgroundCopyJob1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyJob1*, UInt32),
-    release : Proc(IBackgroundCopyJob1*, UInt32),
-    cancel_job : Proc(IBackgroundCopyJob1*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyJob1*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IBackgroundCopyJob1*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    add_files : Proc(IBackgroundCopyJob1*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::FILESETINFO**, Win32cr::Foundation::HRESULT),
-    get_file : Proc(IBackgroundCopyJob1*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::FILESETINFO*, Win32cr::Foundation::HRESULT),
-    get_file_count : Proc(IBackgroundCopyJob1*, UInt32*, Win32cr::Foundation::HRESULT),
-    switch_to_foreground : Proc(IBackgroundCopyJob1*, Win32cr::Foundation::HRESULT),
-    get_JobID : Proc(IBackgroundCopyJob1*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyJob1Vtable
+    getter query_interface : Proc(IBackgroundCopyJob1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyJob1*, UInt32)
+    getter release : Proc(IBackgroundCopyJob1*, UInt32)
+    getter cancel_job : Proc(IBackgroundCopyJob1*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyJob1*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IBackgroundCopyJob1*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add_files : Proc(IBackgroundCopyJob1*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::FILESETINFO**, Win32cr::Foundation::HRESULT)
+    getter get_file : Proc(IBackgroundCopyJob1*, UInt32, Win32cr::Networking::BackgroundIntelligentTransferService::FILESETINFO*, Win32cr::Foundation::HRESULT)
+    getter get_file_count : Proc(IBackgroundCopyJob1*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter switch_to_foreground : Proc(IBackgroundCopyJob1*, Win32cr::Foundation::HRESULT)
+    getter get_JobID : Proc(IBackgroundCopyJob1*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cancel_job, @get_progress, @get_status, @add_files, @get_file, @get_file_count, @switch_to_foreground, @get_JobID)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyJob1, lpVtbl : IBackgroundCopyJob1Vtable* do
+  struct IBackgroundCopyJob1
     GUID = LibC::GUID.new(0x59f5553c_u32, 0x2031_u16, 0x4629_u16, StaticArray[0xbb_u8, 0x18_u8, 0x26_u8, 0x45_u8, 0xa6_u8, 0x97_u8, 0x9_u8, 0x47_u8])
+    getter lpVtbl : IBackgroundCopyJob1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyJob1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2789,21 +2917,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IEnumBackgroundCopyJobs1Vtable,
-    query_interface : Proc(IEnumBackgroundCopyJobs1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumBackgroundCopyJobs1*, UInt32),
-    release : Proc(IEnumBackgroundCopyJobs1*, UInt32),
-    next__ : Proc(IEnumBackgroundCopyJobs1*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumBackgroundCopyJobs1*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumBackgroundCopyJobs1*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumBackgroundCopyJobs1*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumBackgroundCopyJobs1*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumBackgroundCopyJobs1Vtable
+    getter query_interface : Proc(IEnumBackgroundCopyJobs1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumBackgroundCopyJobs1*, UInt32)
+    getter release : Proc(IEnumBackgroundCopyJobs1*, UInt32)
+    getter next__ : Proc(IEnumBackgroundCopyJobs1*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumBackgroundCopyJobs1*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumBackgroundCopyJobs1*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumBackgroundCopyJobs1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumBackgroundCopyJobs1*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumBackgroundCopyJobs1, lpVtbl : IEnumBackgroundCopyJobs1Vtable* do
+  struct IEnumBackgroundCopyJobs1
     GUID = LibC::GUID.new(0x8baeba9d_u32, 0x8f1c_u16, 0x42c4_u16, StaticArray[0xb8_u8, 0x2c_u8, 0x9_u8, 0xae_u8, 0x79_u8, 0x98_u8, 0xd_u8, 0x25_u8])
+    getter lpVtbl : IEnumBackgroundCopyJobs1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumBackgroundCopyJobs1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2832,31 +2964,35 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyGroupVtable,
-    query_interface : Proc(IBackgroundCopyGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyGroup*, UInt32),
-    release : Proc(IBackgroundCopyGroup*, UInt32),
-    get_prop : Proc(IBackgroundCopyGroup*, Win32cr::Networking::BackgroundIntelligentTransferService::GROUPPROP, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_prop : Proc(IBackgroundCopyGroup*, Win32cr::Networking::BackgroundIntelligentTransferService::GROUPPROP, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IBackgroundCopyGroup*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IBackgroundCopyGroup*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_job : Proc(IBackgroundCopyGroup*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    suspend_group : Proc(IBackgroundCopyGroup*, Win32cr::Foundation::HRESULT),
-    resume_group : Proc(IBackgroundCopyGroup*, Win32cr::Foundation::HRESULT),
-    cancel_group : Proc(IBackgroundCopyGroup*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IBackgroundCopyGroup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_GroupID : Proc(IBackgroundCopyGroup*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    create_job : Proc(IBackgroundCopyGroup*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    enum_jobs : Proc(IBackgroundCopyGroup*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    switch_to_foreground : Proc(IBackgroundCopyGroup*, Win32cr::Foundation::HRESULT),
-    query_new_job_interface : Proc(IBackgroundCopyGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_notification_pointer : Proc(IBackgroundCopyGroup*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyGroupVtable
+    getter query_interface : Proc(IBackgroundCopyGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyGroup*, UInt32)
+    getter release : Proc(IBackgroundCopyGroup*, UInt32)
+    getter get_prop : Proc(IBackgroundCopyGroup*, Win32cr::Networking::BackgroundIntelligentTransferService::GROUPPROP, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_prop : Proc(IBackgroundCopyGroup*, Win32cr::Networking::BackgroundIntelligentTransferService::GROUPPROP, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IBackgroundCopyGroup*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IBackgroundCopyGroup*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_job : Proc(IBackgroundCopyGroup*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter suspend_group : Proc(IBackgroundCopyGroup*, Win32cr::Foundation::HRESULT)
+    getter resume_group : Proc(IBackgroundCopyGroup*, Win32cr::Foundation::HRESULT)
+    getter cancel_group : Proc(IBackgroundCopyGroup*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IBackgroundCopyGroup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_GroupID : Proc(IBackgroundCopyGroup*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter create_job : Proc(IBackgroundCopyGroup*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_jobs : Proc(IBackgroundCopyGroup*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter switch_to_foreground : Proc(IBackgroundCopyGroup*, Win32cr::Foundation::HRESULT)
+    getter query_new_job_interface : Proc(IBackgroundCopyGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_notification_pointer : Proc(IBackgroundCopyGroup*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_prop, @set_prop, @get_progress, @get_status, @get_job, @suspend_group, @resume_group, @cancel_group, @get_Size, @get_GroupID, @create_job, @enum_jobs, @switch_to_foreground, @query_new_job_interface, @set_notification_pointer)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyGroup, lpVtbl : IBackgroundCopyGroupVtable* do
+  struct IBackgroundCopyGroup
     GUID = LibC::GUID.new(0x1ded80a7_u32, 0x53ea_u16, 0x424f_u16, StaticArray[0x8a_u8, 0x4_u8, 0x17_u8, 0xfe_u8, 0xa9_u8, 0xad_u8, 0xc4_u8, 0xf5_u8])
+    getter lpVtbl : IBackgroundCopyGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2915,21 +3051,25 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IEnumBackgroundCopyGroupsVtable,
-    query_interface : Proc(IEnumBackgroundCopyGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumBackgroundCopyGroups*, UInt32),
-    release : Proc(IEnumBackgroundCopyGroups*, UInt32),
-    next__ : Proc(IEnumBackgroundCopyGroups*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumBackgroundCopyGroups*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumBackgroundCopyGroups*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumBackgroundCopyGroups*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumBackgroundCopyGroups*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumBackgroundCopyGroupsVtable
+    getter query_interface : Proc(IEnumBackgroundCopyGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumBackgroundCopyGroups*, UInt32)
+    getter release : Proc(IEnumBackgroundCopyGroups*, UInt32)
+    getter next__ : Proc(IEnumBackgroundCopyGroups*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumBackgroundCopyGroups*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumBackgroundCopyGroups*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumBackgroundCopyGroups*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumBackgroundCopyGroups*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumBackgroundCopyGroups, lpVtbl : IEnumBackgroundCopyGroupsVtable* do
+  struct IEnumBackgroundCopyGroups
     GUID = LibC::GUID.new(0xd993e603_u32, 0x4aa4_u16, 0x47c5_u16, StaticArray[0x86_u8, 0x65_u8, 0xc2_u8, 0xd_u8, 0x39_u8, 0xc2_u8, 0xba_u8, 0x4f_u8])
+    getter lpVtbl : IEnumBackgroundCopyGroupsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumBackgroundCopyGroups*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2958,19 +3098,23 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyCallback1Vtable,
-    query_interface : Proc(IBackgroundCopyCallback1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyCallback1*, UInt32),
-    release : Proc(IBackgroundCopyCallback1*, UInt32),
-    on_status : Proc(IBackgroundCopyCallback1*, Void*, Void*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    on_progress : Proc(IBackgroundCopyCallback1*, UInt32, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    on_progress_ex : Proc(IBackgroundCopyCallback1*, UInt32, Void*, Void*, UInt32, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyCallback1Vtable
+    getter query_interface : Proc(IBackgroundCopyCallback1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyCallback1*, UInt32)
+    getter release : Proc(IBackgroundCopyCallback1*, UInt32)
+    getter on_status : Proc(IBackgroundCopyCallback1*, Void*, Void*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_progress : Proc(IBackgroundCopyCallback1*, UInt32, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_progress_ex : Proc(IBackgroundCopyCallback1*, UInt32, Void*, Void*, UInt32, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_status, @on_progress, @on_progress_ex)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyCallback1, lpVtbl : IBackgroundCopyCallback1Vtable* do
+  struct IBackgroundCopyCallback1
     GUID = LibC::GUID.new(0x84f6593_u32, 0x3800_u16, 0x4e08_u16, StaticArray[0x9b_u8, 0x59_u8, 0x99_u8, 0xfa_u8, 0x59_u8, 0xad_u8, 0xdf_u8, 0x82_u8])
+    getter lpVtbl : IBackgroundCopyCallback1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyCallback1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2993,19 +3137,23 @@ module Win32cr::Networking::BackgroundIntelligentTransferService
   end
 
   @[Extern]
-
-  record IBackgroundCopyQMgrVtable,
-    query_interface : Proc(IBackgroundCopyQMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBackgroundCopyQMgr*, UInt32),
-    release : Proc(IBackgroundCopyQMgr*, UInt32),
-    create_group : Proc(IBackgroundCopyQMgr*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    get_group : Proc(IBackgroundCopyQMgr*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    enum_groups : Proc(IBackgroundCopyQMgr*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IBackgroundCopyQMgrVtable
+    getter query_interface : Proc(IBackgroundCopyQMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBackgroundCopyQMgr*, UInt32)
+    getter release : Proc(IBackgroundCopyQMgr*, UInt32)
+    getter create_group : Proc(IBackgroundCopyQMgr*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_group : Proc(IBackgroundCopyQMgr*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_groups : Proc(IBackgroundCopyQMgr*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_group, @get_group, @enum_groups)
+    end
+  end
 
   @[Extern]
-  record IBackgroundCopyQMgr, lpVtbl : IBackgroundCopyQMgrVtable* do
+  struct IBackgroundCopyQMgr
     GUID = LibC::GUID.new(0x16f41c69_u32, 0x9f5_u16, 0x41d2_u16, StaticArray[0x8c_u8, 0xd8_u8, 0x3c_u8, 0x8_u8, 0xc4_u8, 0x7b_u8, 0xc8_u8, 0xa8_u8])
+    getter lpVtbl : IBackgroundCopyQMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBackgroundCopyQMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

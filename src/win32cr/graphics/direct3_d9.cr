@@ -1504,7 +1504,7 @@ module Win32cr::Graphics::Direct3D9
     D3DTFP_LINEAR = 3_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct D3DADAPTER_IDENTIFIER9
     property driver : Win32cr::Foundation::CHAR[512]
@@ -1522,7 +1522,7 @@ module Win32cr::Graphics::Direct3D9
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct D3DMEMORYPRESSURE
     property bytes_evicted_from_process : UInt64
@@ -1533,7 +1533,7 @@ module Win32cr::Graphics::Direct3D9
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct D3DPRESENTSTATS
     property present_count : UInt32
@@ -1546,7 +1546,7 @@ module Win32cr::Graphics::Direct3D9
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct D3DAUTHENTICATEDCHANNEL_QUERYOUTPUTID_OUTPUT
     property output : Win32cr::Graphics::Direct3D9::D3DAUTHENTICATEDCHANNEL_QUERY_OUTPUT
@@ -1559,7 +1559,7 @@ module Win32cr::Graphics::Direct3D9
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct D3DAES_CTR_IV
     property iv : UInt64
@@ -3365,30 +3365,34 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3D9Vtable,
-    query_interface : Proc(IDirect3D9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3D9*, UInt32),
-    release : Proc(IDirect3D9*, UInt32),
-    register_software_device : Proc(IDirect3D9*, Void*, Win32cr::Foundation::HRESULT),
-    get_adapter_count : Proc(IDirect3D9*, UInt32),
-    get_adapter_identifier : Proc(IDirect3D9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DADAPTER_IDENTIFIER9*, Win32cr::Foundation::HRESULT),
-    get_adapter_mode_count : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32),
-    enum_adapter_modes : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT),
-    get_adapter_display_mode : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT),
-    check_device_type : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    check_device_format : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT),
-    check_device_multi_sample_type : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    check_depth_stencil_match : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT),
-    check_device_format_conversion : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT),
-    get_device_caps : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DCAPS9*, Win32cr::Foundation::HRESULT),
-    get_adapter_monitor : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Gdi::HMONITOR),
-    create_device : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Foundation::HWND, UInt32, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3D9Vtable
+    getter query_interface : Proc(IDirect3D9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3D9*, UInt32)
+    getter release : Proc(IDirect3D9*, UInt32)
+    getter register_software_device : Proc(IDirect3D9*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_count : Proc(IDirect3D9*, UInt32)
+    getter get_adapter_identifier : Proc(IDirect3D9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DADAPTER_IDENTIFIER9*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_mode_count : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32)
+    getter enum_adapter_modes : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_display_mode : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT)
+    getter check_device_type : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter check_device_format : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT)
+    getter check_device_multi_sample_type : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_depth_stencil_match : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT)
+    getter check_device_format_conversion : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT)
+    getter get_device_caps : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DCAPS9*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_monitor : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Gdi::HMONITOR)
+    getter create_device : Proc(IDirect3D9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Foundation::HWND, UInt32, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_software_device, @get_adapter_count, @get_adapter_identifier, @get_adapter_mode_count, @enum_adapter_modes, @get_adapter_display_mode, @check_device_type, @check_device_format, @check_device_multi_sample_type, @check_depth_stencil_match, @check_device_format_conversion, @get_device_caps, @get_adapter_monitor, @create_device)
+    end
+  end
 
   @[Extern]
-  record IDirect3D9, lpVtbl : IDirect3D9Vtable* do
+  struct IDirect3D9
     GUID = LibC::GUID.new(0x81bdcbca_u32, 0x64d4_u16, 0x426d_u16, StaticArray[0xae_u8, 0x8d_u8, 0xad_u8, 0x1_u8, 0x47_u8, 0xf4_u8, 0x27_u8, 0x5c_u8])
+    getter lpVtbl : IDirect3D9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3D9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3444,132 +3448,136 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DDevice9Vtable,
-    query_interface : Proc(IDirect3DDevice9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DDevice9*, UInt32),
-    release : Proc(IDirect3DDevice9*, UInt32),
-    test_cooperative_level : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT),
-    get_available_texture_mem : Proc(IDirect3DDevice9*, UInt32),
-    evict_managed_resources : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT),
-    get_direct3_d : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_caps : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DCAPS9*, Win32cr::Foundation::HRESULT),
-    get_display_mode : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT),
-    get_creation_parameters : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DDEVICE_CREATION_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    set_cursor_properties : Proc(IDirect3DDevice9*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_cursor_position : Proc(IDirect3DDevice9*, Int32, Int32, UInt32, Void),
-    show_cursor : Proc(IDirect3DDevice9*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    create_additional_swap_chain : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT),
-    get_swap_chain : Proc(IDirect3DDevice9*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_number_of_swap_chains : Proc(IDirect3DDevice9*, UInt32),
-    reset : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    present : Proc(IDirect3DDevice9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, Win32cr::Foundation::HRESULT),
-    get_back_buffer : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DBACKBUFFER_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_raster_status : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DRASTER_STATUS*, Win32cr::Foundation::HRESULT),
-    set_dialog_box_mode : Proc(IDirect3DDevice9*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_gamma_ramp : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DGAMMARAMP*, Void),
-    get_gamma_ramp : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DGAMMARAMP*, Void),
-    create_texture : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_volume_texture : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_cube_texture : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_vertex_buffer : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_index_buffer : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_render_target : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_surface : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    update_surface : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    update_texture : Proc(IDirect3DDevice9*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_render_target_data : Proc(IDirect3DDevice9*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_front_buffer_data : Proc(IDirect3DDevice9*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    stretch_rect : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT),
-    color_fill : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    create_offscreen_plain_surface : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    set_render_target : Proc(IDirect3DDevice9*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_render_target : Proc(IDirect3DDevice9*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_depth_stencil_surface : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT),
-    get_depth_stencil_surface : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT),
-    begin_scene : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT),
-    end_scene : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DRECT*, UInt32, UInt32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT),
-    multiply_transform : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT),
-    set_viewport : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DVIEWPORT9*, Win32cr::Foundation::HRESULT),
-    get_viewport : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DVIEWPORT9*, Win32cr::Foundation::HRESULT),
-    set_material : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DMATERIAL9*, Win32cr::Foundation::HRESULT),
-    get_material : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DMATERIAL9*, Win32cr::Foundation::HRESULT),
-    set_light : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DLIGHT9*, Win32cr::Foundation::HRESULT),
-    get_light : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DLIGHT9*, Win32cr::Foundation::HRESULT),
-    light_enable : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_light_enable : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_clip_plane : Proc(IDirect3DDevice9*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    get_clip_plane : Proc(IDirect3DDevice9*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_render_state : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DRENDERSTATETYPE, UInt32, Win32cr::Foundation::HRESULT),
-    get_render_state : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DRENDERSTATETYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    create_state_block : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DSTATEBLOCKTYPE, Void**, Win32cr::Foundation::HRESULT),
-    begin_state_block : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT),
-    end_state_block : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT),
-    set_clip_status : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DCLIPSTATUS9*, Win32cr::Foundation::HRESULT),
-    get_clip_status : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DCLIPSTATUS9*, Win32cr::Foundation::HRESULT),
-    get_texture : Proc(IDirect3DDevice9*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_texture : Proc(IDirect3DDevice9*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_texture_stage_state : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DTEXTURESTAGESTATETYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    set_texture_stage_state : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DTEXTURESTAGESTATETYPE, UInt32, Win32cr::Foundation::HRESULT),
-    get_sampler_state : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DSAMPLERSTATETYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    set_sampler_state : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DSAMPLERSTATETYPE, UInt32, Win32cr::Foundation::HRESULT),
-    validate_device : Proc(IDirect3DDevice9*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_palette_entries : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT),
-    get_palette_entries : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT),
-    set_current_texture_palette : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_current_texture_palette : Proc(IDirect3DDevice9*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_scissor_rect : Proc(IDirect3DDevice9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_scissor_rect : Proc(IDirect3DDevice9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_software_vertex_processing : Proc(IDirect3DDevice9*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_software_vertex_processing : Proc(IDirect3DDevice9*, Win32cr::Foundation::BOOL),
-    set_n_patch_mode : Proc(IDirect3DDevice9*, Float32, Win32cr::Foundation::HRESULT),
-    get_n_patch_mode : Proc(IDirect3DDevice9*, Float32),
-    draw_primitive : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    draw_indexed_primitive : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, Int32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    draw_primitive_up : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    draw_indexed_primitive_up : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, UInt32, UInt32, Void*, Win32cr::Graphics::Direct3D9::D3DFORMAT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    process_vertices : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    create_vertex_declaration : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DVERTEXELEMENT9*, Void**, Win32cr::Foundation::HRESULT),
-    set_vertex_declaration : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT),
-    get_vertex_declaration : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT),
-    set_fvf : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_fvf : Proc(IDirect3DDevice9*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(IDirect3DDevice9*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_vertex_shader : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT),
-    get_vertex_shader : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT),
-    set_vertex_shader_constant_f : Proc(IDirect3DDevice9*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_vertex_shader_constant_f : Proc(IDirect3DDevice9*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_vertex_shader_constant_i : Proc(IDirect3DDevice9*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_vertex_shader_constant_i : Proc(IDirect3DDevice9*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_vertex_shader_constant_b : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT),
-    get_vertex_shader_constant_b : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT),
-    set_stream_source : Proc(IDirect3DDevice9*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_stream_source : Proc(IDirect3DDevice9*, UInt32, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_stream_source_freq : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_stream_source_freq : Proc(IDirect3DDevice9*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_indices : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT),
-    get_indices : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(IDirect3DDevice9*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_pixel_shader : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT),
-    get_pixel_shader : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT),
-    set_pixel_shader_constant_f : Proc(IDirect3DDevice9*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_pixel_shader_constant_f : Proc(IDirect3DDevice9*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_pixel_shader_constant_i : Proc(IDirect3DDevice9*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_pixel_shader_constant_i : Proc(IDirect3DDevice9*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_pixel_shader_constant_b : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT),
-    get_pixel_shader_constant_b : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT),
-    draw_rect_patch : Proc(IDirect3DDevice9*, UInt32, Float32*, Win32cr::Graphics::Direct3D9::D3DRECTPATCH_INFO*, Win32cr::Foundation::HRESULT),
-    draw_tri_patch : Proc(IDirect3DDevice9*, UInt32, Float32*, Win32cr::Graphics::Direct3D9::D3DTRIPATCH_INFO*, Win32cr::Foundation::HRESULT),
-    delete_patch : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::HRESULT),
-    create_query : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DQUERYTYPE, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DDevice9Vtable
+    getter query_interface : Proc(IDirect3DDevice9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DDevice9*, UInt32)
+    getter release : Proc(IDirect3DDevice9*, UInt32)
+    getter test_cooperative_level : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT)
+    getter get_available_texture_mem : Proc(IDirect3DDevice9*, UInt32)
+    getter evict_managed_resources : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT)
+    getter get_direct3_d : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_caps : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DCAPS9*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT)
+    getter get_creation_parameters : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DDEVICE_CREATION_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter set_cursor_properties : Proc(IDirect3DDevice9*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_cursor_position : Proc(IDirect3DDevice9*, Int32, Int32, UInt32, Void)
+    getter show_cursor : Proc(IDirect3DDevice9*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter create_additional_swap_chain : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_swap_chain : Proc(IDirect3DDevice9*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_number_of_swap_chains : Proc(IDirect3DDevice9*, UInt32)
+    getter reset : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter present : Proc(IDirect3DDevice9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, Win32cr::Foundation::HRESULT)
+    getter get_back_buffer : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DBACKBUFFER_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_raster_status : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DRASTER_STATUS*, Win32cr::Foundation::HRESULT)
+    getter set_dialog_box_mode : Proc(IDirect3DDevice9*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_gamma_ramp : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DGAMMARAMP*, Void)
+    getter get_gamma_ramp : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DGAMMARAMP*, Void)
+    getter create_texture : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_volume_texture : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_cube_texture : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_vertex_buffer : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_index_buffer : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_render_target : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_surface : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter update_surface : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter update_texture : Proc(IDirect3DDevice9*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_render_target_data : Proc(IDirect3DDevice9*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_front_buffer_data : Proc(IDirect3DDevice9*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter stretch_rect : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT)
+    getter color_fill : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_offscreen_plain_surface : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter set_render_target : Proc(IDirect3DDevice9*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_render_target : Proc(IDirect3DDevice9*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_depth_stencil_surface : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_depth_stencil_surface : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_scene : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT)
+    getter end_scene : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DRECT*, UInt32, UInt32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT)
+    getter multiply_transform : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT)
+    getter set_viewport : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DVIEWPORT9*, Win32cr::Foundation::HRESULT)
+    getter get_viewport : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DVIEWPORT9*, Win32cr::Foundation::HRESULT)
+    getter set_material : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DMATERIAL9*, Win32cr::Foundation::HRESULT)
+    getter get_material : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DMATERIAL9*, Win32cr::Foundation::HRESULT)
+    getter set_light : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DLIGHT9*, Win32cr::Foundation::HRESULT)
+    getter get_light : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DLIGHT9*, Win32cr::Foundation::HRESULT)
+    getter light_enable : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_light_enable : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_clip_plane : Proc(IDirect3DDevice9*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_clip_plane : Proc(IDirect3DDevice9*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_render_state : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DRENDERSTATETYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_render_state : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DRENDERSTATETYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_state_block : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DSTATEBLOCKTYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_state_block : Proc(IDirect3DDevice9*, Win32cr::Foundation::HRESULT)
+    getter end_state_block : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_clip_status : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DCLIPSTATUS9*, Win32cr::Foundation::HRESULT)
+    getter get_clip_status : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DCLIPSTATUS9*, Win32cr::Foundation::HRESULT)
+    getter get_texture : Proc(IDirect3DDevice9*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_texture : Proc(IDirect3DDevice9*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_texture_stage_state : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DTEXTURESTAGESTATETYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_texture_stage_state : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DTEXTURESTAGESTATETYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_sampler_state : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DSAMPLERSTATETYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_sampler_state : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Direct3D9::D3DSAMPLERSTATETYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter validate_device : Proc(IDirect3DDevice9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_palette_entries : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    getter get_palette_entries : Proc(IDirect3DDevice9*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    getter set_current_texture_palette : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_current_texture_palette : Proc(IDirect3DDevice9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_scissor_rect : Proc(IDirect3DDevice9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_scissor_rect : Proc(IDirect3DDevice9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_software_vertex_processing : Proc(IDirect3DDevice9*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_software_vertex_processing : Proc(IDirect3DDevice9*, Win32cr::Foundation::BOOL)
+    getter set_n_patch_mode : Proc(IDirect3DDevice9*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_n_patch_mode : Proc(IDirect3DDevice9*, Float32)
+    getter draw_primitive : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter draw_indexed_primitive : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, Int32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter draw_primitive_up : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter draw_indexed_primitive_up : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, UInt32, UInt32, Void*, Win32cr::Graphics::Direct3D9::D3DFORMAT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter process_vertices : Proc(IDirect3DDevice9*, UInt32, UInt32, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_vertex_declaration : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DVERTEXELEMENT9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_vertex_declaration : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_vertex_declaration : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fvf : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_fvf : Proc(IDirect3DDevice9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(IDirect3DDevice9*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_vertex_shader : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_vertex_shader_constant_f : Proc(IDirect3DDevice9*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader_constant_f : Proc(IDirect3DDevice9*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_vertex_shader_constant_i : Proc(IDirect3DDevice9*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader_constant_i : Proc(IDirect3DDevice9*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_vertex_shader_constant_b : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader_constant_b : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_stream_source : Proc(IDirect3DDevice9*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_stream_source : Proc(IDirect3DDevice9*, UInt32, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_stream_source_freq : Proc(IDirect3DDevice9*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_stream_source_freq : Proc(IDirect3DDevice9*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_indices : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_indices : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(IDirect3DDevice9*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_pixel_shader : Proc(IDirect3DDevice9*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader : Proc(IDirect3DDevice9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_pixel_shader_constant_f : Proc(IDirect3DDevice9*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader_constant_f : Proc(IDirect3DDevice9*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_pixel_shader_constant_i : Proc(IDirect3DDevice9*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader_constant_i : Proc(IDirect3DDevice9*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_pixel_shader_constant_b : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader_constant_b : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT)
+    getter draw_rect_patch : Proc(IDirect3DDevice9*, UInt32, Float32*, Win32cr::Graphics::Direct3D9::D3DRECTPATCH_INFO*, Win32cr::Foundation::HRESULT)
+    getter draw_tri_patch : Proc(IDirect3DDevice9*, UInt32, Float32*, Win32cr::Graphics::Direct3D9::D3DTRIPATCH_INFO*, Win32cr::Foundation::HRESULT)
+    getter delete_patch : Proc(IDirect3DDevice9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(IDirect3DDevice9*, Win32cr::Graphics::Direct3D9::D3DQUERYTYPE, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @test_cooperative_level, @get_available_texture_mem, @evict_managed_resources, @get_direct3_d, @get_device_caps, @get_display_mode, @get_creation_parameters, @set_cursor_properties, @set_cursor_position, @show_cursor, @create_additional_swap_chain, @get_swap_chain, @get_number_of_swap_chains, @reset, @present, @get_back_buffer, @get_raster_status, @set_dialog_box_mode, @set_gamma_ramp, @get_gamma_ramp, @create_texture, @create_volume_texture, @create_cube_texture, @create_vertex_buffer, @create_index_buffer, @create_render_target, @create_depth_stencil_surface, @update_surface, @update_texture, @get_render_target_data, @get_front_buffer_data, @stretch_rect, @color_fill, @create_offscreen_plain_surface, @set_render_target, @get_render_target, @set_depth_stencil_surface, @get_depth_stencil_surface, @begin_scene, @end_scene, @clear, @set_transform, @get_transform, @multiply_transform, @set_viewport, @get_viewport, @set_material, @get_material, @set_light, @get_light, @light_enable, @get_light_enable, @set_clip_plane, @get_clip_plane, @set_render_state, @get_render_state, @create_state_block, @begin_state_block, @end_state_block, @set_clip_status, @get_clip_status, @get_texture, @set_texture, @get_texture_stage_state, @set_texture_stage_state, @get_sampler_state, @set_sampler_state, @validate_device, @set_palette_entries, @get_palette_entries, @set_current_texture_palette, @get_current_texture_palette, @set_scissor_rect, @get_scissor_rect, @set_software_vertex_processing, @get_software_vertex_processing, @set_n_patch_mode, @get_n_patch_mode, @draw_primitive, @draw_indexed_primitive, @draw_primitive_up, @draw_indexed_primitive_up, @process_vertices, @create_vertex_declaration, @set_vertex_declaration, @get_vertex_declaration, @set_fvf, @get_fvf, @create_vertex_shader, @set_vertex_shader, @get_vertex_shader, @set_vertex_shader_constant_f, @get_vertex_shader_constant_f, @set_vertex_shader_constant_i, @get_vertex_shader_constant_i, @set_vertex_shader_constant_b, @get_vertex_shader_constant_b, @set_stream_source, @get_stream_source, @set_stream_source_freq, @get_stream_source_freq, @set_indices, @get_indices, @create_pixel_shader, @set_pixel_shader, @get_pixel_shader, @set_pixel_shader_constant_f, @get_pixel_shader_constant_f, @set_pixel_shader_constant_i, @get_pixel_shader_constant_i, @set_pixel_shader_constant_b, @get_pixel_shader_constant_b, @draw_rect_patch, @draw_tri_patch, @delete_patch, @create_query)
+    end
+  end
 
   @[Extern]
-  record IDirect3DDevice9, lpVtbl : IDirect3DDevice9Vtable* do
+  struct IDirect3DDevice9
     GUID = LibC::GUID.new(0xd0223b96_u32, 0xbf7a_u16, 0x43fd_u16, StaticArray[0x92_u8, 0xbd_u8, 0xa4_u8, 0x3b_u8, 0xd_u8, 0x82_u8, 0xb9_u8, 0xeb_u8])
+    getter lpVtbl : IDirect3DDevice9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DDevice9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3931,19 +3939,23 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DStateBlock9Vtable,
-    query_interface : Proc(IDirect3DStateBlock9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DStateBlock9*, UInt32),
-    release : Proc(IDirect3DStateBlock9*, UInt32),
-    get_device : Proc(IDirect3DStateBlock9*, Void**, Win32cr::Foundation::HRESULT),
-    capture : Proc(IDirect3DStateBlock9*, Win32cr::Foundation::HRESULT),
-    apply : Proc(IDirect3DStateBlock9*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DStateBlock9Vtable
+    getter query_interface : Proc(IDirect3DStateBlock9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DStateBlock9*, UInt32)
+    getter release : Proc(IDirect3DStateBlock9*, UInt32)
+    getter get_device : Proc(IDirect3DStateBlock9*, Void**, Win32cr::Foundation::HRESULT)
+    getter capture : Proc(IDirect3DStateBlock9*, Win32cr::Foundation::HRESULT)
+    getter apply : Proc(IDirect3DStateBlock9*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @capture, @apply)
+    end
+  end
 
   @[Extern]
-  record IDirect3DStateBlock9, lpVtbl : IDirect3DStateBlock9Vtable* do
+  struct IDirect3DStateBlock9
     GUID = LibC::GUID.new(0xb07c4fe5_u32, 0x310d_u16, 0x4ba8_u16, StaticArray[0xa2_u8, 0x3c_u8, 0x4f_u8, 0xf_u8, 0x20_u8, 0x6f_u8, 0x21_u8, 0x8b_u8])
+    getter lpVtbl : IDirect3DStateBlock9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DStateBlock9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3966,23 +3978,27 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DSwapChain9Vtable,
-    query_interface : Proc(IDirect3DSwapChain9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DSwapChain9*, UInt32),
-    release : Proc(IDirect3DSwapChain9*, UInt32),
-    present : Proc(IDirect3DSwapChain9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, UInt32, Win32cr::Foundation::HRESULT),
-    get_front_buffer_data : Proc(IDirect3DSwapChain9*, Void*, Win32cr::Foundation::HRESULT),
-    get_back_buffer : Proc(IDirect3DSwapChain9*, UInt32, Win32cr::Graphics::Direct3D9::D3DBACKBUFFER_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_raster_status : Proc(IDirect3DSwapChain9*, Win32cr::Graphics::Direct3D9::D3DRASTER_STATUS*, Win32cr::Foundation::HRESULT),
-    get_display_mode : Proc(IDirect3DSwapChain9*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDirect3DSwapChain9*, Void**, Win32cr::Foundation::HRESULT),
-    get_present_parameters : Proc(IDirect3DSwapChain9*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DSwapChain9Vtable
+    getter query_interface : Proc(IDirect3DSwapChain9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DSwapChain9*, UInt32)
+    getter release : Proc(IDirect3DSwapChain9*, UInt32)
+    getter present : Proc(IDirect3DSwapChain9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_front_buffer_data : Proc(IDirect3DSwapChain9*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_back_buffer : Proc(IDirect3DSwapChain9*, UInt32, Win32cr::Graphics::Direct3D9::D3DBACKBUFFER_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_raster_status : Proc(IDirect3DSwapChain9*, Win32cr::Graphics::Direct3D9::D3DRASTER_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode : Proc(IDirect3DSwapChain9*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDirect3DSwapChain9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_present_parameters : Proc(IDirect3DSwapChain9*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @present, @get_front_buffer_data, @get_back_buffer, @get_raster_status, @get_display_mode, @get_device, @get_present_parameters)
+    end
+  end
 
   @[Extern]
-  record IDirect3DSwapChain9, lpVtbl : IDirect3DSwapChain9Vtable* do
+  struct IDirect3DSwapChain9
     GUID = LibC::GUID.new(0x794950f2_u32, 0xadfc_u16, 0x458a_u16, StaticArray[0x90_u8, 0x5e_u8, 0x10_u8, 0xa1_u8, 0xb_u8, 0xb_u8, 0x50_u8, 0x3b_u8])
+    getter lpVtbl : IDirect3DSwapChain9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DSwapChain9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4017,24 +4033,28 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DResource9Vtable,
-    query_interface : Proc(IDirect3DResource9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DResource9*, UInt32),
-    release : Proc(IDirect3DResource9*, UInt32),
-    get_device : Proc(IDirect3DResource9*, Void**, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirect3DResource9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirect3DResource9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirect3DResource9*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IDirect3DResource9*, UInt32, UInt32),
-    get_priority : Proc(IDirect3DResource9*, UInt32),
-    pre_load : Proc(IDirect3DResource9*, Void),
-    get_type : Proc(IDirect3DResource9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE)
-
+  struct IDirect3DResource9Vtable
+    getter query_interface : Proc(IDirect3DResource9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DResource9*, UInt32)
+    getter release : Proc(IDirect3DResource9*, UInt32)
+    getter get_device : Proc(IDirect3DResource9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirect3DResource9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirect3DResource9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirect3DResource9*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IDirect3DResource9*, UInt32, UInt32)
+    getter get_priority : Proc(IDirect3DResource9*, UInt32)
+    getter pre_load : Proc(IDirect3DResource9*, Void)
+    getter get_type : Proc(IDirect3DResource9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @set_private_data, @get_private_data, @free_private_data, @set_priority, @get_priority, @pre_load, @get_type)
+    end
+  end
 
   @[Extern]
-  record IDirect3DResource9, lpVtbl : IDirect3DResource9Vtable* do
+  struct IDirect3DResource9
     GUID = LibC::GUID.new(0x5eec05d_u32, 0x8f7d_u16, 0x4362_u16, StaticArray[0xb9_u8, 0x99_u8, 0xd1_u8, 0xba_u8, 0xf3_u8, 0x57_u8, 0xc7_u8, 0x4_u8])
+    getter lpVtbl : IDirect3DResource9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DResource9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4072,18 +4092,22 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DVertexDeclaration9Vtable,
-    query_interface : Proc(IDirect3DVertexDeclaration9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DVertexDeclaration9*, UInt32),
-    release : Proc(IDirect3DVertexDeclaration9*, UInt32),
-    get_device : Proc(IDirect3DVertexDeclaration9*, Void**, Win32cr::Foundation::HRESULT),
-    get_declaration : Proc(IDirect3DVertexDeclaration9*, Win32cr::Graphics::Direct3D9::D3DVERTEXELEMENT9*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DVertexDeclaration9Vtable
+    getter query_interface : Proc(IDirect3DVertexDeclaration9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DVertexDeclaration9*, UInt32)
+    getter release : Proc(IDirect3DVertexDeclaration9*, UInt32)
+    getter get_device : Proc(IDirect3DVertexDeclaration9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_declaration : Proc(IDirect3DVertexDeclaration9*, Win32cr::Graphics::Direct3D9::D3DVERTEXELEMENT9*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_declaration)
+    end
+  end
 
   @[Extern]
-  record IDirect3DVertexDeclaration9, lpVtbl : IDirect3DVertexDeclaration9Vtable* do
+  struct IDirect3DVertexDeclaration9
     GUID = LibC::GUID.new(0xdd13c59c_u32, 0x36fa_u16, 0x4098_u16, StaticArray[0xa8_u8, 0xfb_u8, 0xc7_u8, 0xed_u8, 0x39_u8, 0xdc_u8, 0x85_u8, 0x46_u8])
+    getter lpVtbl : IDirect3DVertexDeclaration9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DVertexDeclaration9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4103,18 +4127,22 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DVertexShader9Vtable,
-    query_interface : Proc(IDirect3DVertexShader9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DVertexShader9*, UInt32),
-    release : Proc(IDirect3DVertexShader9*, UInt32),
-    get_device : Proc(IDirect3DVertexShader9*, Void**, Win32cr::Foundation::HRESULT),
-    get_function : Proc(IDirect3DVertexShader9*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DVertexShader9Vtable
+    getter query_interface : Proc(IDirect3DVertexShader9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DVertexShader9*, UInt32)
+    getter release : Proc(IDirect3DVertexShader9*, UInt32)
+    getter get_device : Proc(IDirect3DVertexShader9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_function : Proc(IDirect3DVertexShader9*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_function)
+    end
+  end
 
   @[Extern]
-  record IDirect3DVertexShader9, lpVtbl : IDirect3DVertexShader9Vtable* do
+  struct IDirect3DVertexShader9
     GUID = LibC::GUID.new(0xefc5557e_u32, 0x6265_u16, 0x4613_u16, StaticArray[0x8a_u8, 0x94_u8, 0x43_u8, 0x85_u8, 0x78_u8, 0x89_u8, 0xeb_u8, 0x36_u8])
+    getter lpVtbl : IDirect3DVertexShader9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DVertexShader9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4134,18 +4162,22 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DPixelShader9Vtable,
-    query_interface : Proc(IDirect3DPixelShader9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DPixelShader9*, UInt32),
-    release : Proc(IDirect3DPixelShader9*, UInt32),
-    get_device : Proc(IDirect3DPixelShader9*, Void**, Win32cr::Foundation::HRESULT),
-    get_function : Proc(IDirect3DPixelShader9*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DPixelShader9Vtable
+    getter query_interface : Proc(IDirect3DPixelShader9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DPixelShader9*, UInt32)
+    getter release : Proc(IDirect3DPixelShader9*, UInt32)
+    getter get_device : Proc(IDirect3DPixelShader9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_function : Proc(IDirect3DPixelShader9*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_function)
+    end
+  end
 
   @[Extern]
-  record IDirect3DPixelShader9, lpVtbl : IDirect3DPixelShader9Vtable* do
+  struct IDirect3DPixelShader9
     GUID = LibC::GUID.new(0x6d3bdbdc_u32, 0x5b02_u16, 0x4415_u16, StaticArray[0xb8_u8, 0x52_u8, 0xce_u8, 0x5e_u8, 0x8b_u8, 0xcc_u8, 0xb2_u8, 0x89_u8])
+    getter lpVtbl : IDirect3DPixelShader9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DPixelShader9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4165,30 +4197,34 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DBaseTexture9Vtable,
-    query_interface : Proc(IDirect3DBaseTexture9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DBaseTexture9*, UInt32),
-    release : Proc(IDirect3DBaseTexture9*, UInt32),
-    get_device : Proc(IDirect3DBaseTexture9*, Void**, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirect3DBaseTexture9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirect3DBaseTexture9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirect3DBaseTexture9*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IDirect3DBaseTexture9*, UInt32, UInt32),
-    get_priority : Proc(IDirect3DBaseTexture9*, UInt32),
-    pre_load : Proc(IDirect3DBaseTexture9*, Void),
-    get_type : Proc(IDirect3DBaseTexture9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE),
-    set_lod : Proc(IDirect3DBaseTexture9*, UInt32, UInt32),
-    get_lod : Proc(IDirect3DBaseTexture9*, UInt32),
-    get_level_count : Proc(IDirect3DBaseTexture9*, UInt32),
-    set_auto_gen_filter_type : Proc(IDirect3DBaseTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT),
-    get_auto_gen_filter_type : Proc(IDirect3DBaseTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE),
-    generate_mip_sub_levels : Proc(IDirect3DBaseTexture9*, Void)
-
+  struct IDirect3DBaseTexture9Vtable
+    getter query_interface : Proc(IDirect3DBaseTexture9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DBaseTexture9*, UInt32)
+    getter release : Proc(IDirect3DBaseTexture9*, UInt32)
+    getter get_device : Proc(IDirect3DBaseTexture9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirect3DBaseTexture9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirect3DBaseTexture9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirect3DBaseTexture9*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IDirect3DBaseTexture9*, UInt32, UInt32)
+    getter get_priority : Proc(IDirect3DBaseTexture9*, UInt32)
+    getter pre_load : Proc(IDirect3DBaseTexture9*, Void)
+    getter get_type : Proc(IDirect3DBaseTexture9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE)
+    getter set_lod : Proc(IDirect3DBaseTexture9*, UInt32, UInt32)
+    getter get_lod : Proc(IDirect3DBaseTexture9*, UInt32)
+    getter get_level_count : Proc(IDirect3DBaseTexture9*, UInt32)
+    getter set_auto_gen_filter_type : Proc(IDirect3DBaseTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT)
+    getter get_auto_gen_filter_type : Proc(IDirect3DBaseTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE)
+    getter generate_mip_sub_levels : Proc(IDirect3DBaseTexture9*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @set_private_data, @get_private_data, @free_private_data, @set_priority, @get_priority, @pre_load, @get_type, @set_lod, @get_lod, @get_level_count, @set_auto_gen_filter_type, @get_auto_gen_filter_type, @generate_mip_sub_levels)
+    end
+  end
 
   @[Extern]
-  record IDirect3DBaseTexture9, lpVtbl : IDirect3DBaseTexture9Vtable* do
+  struct IDirect3DBaseTexture9
     GUID = LibC::GUID.new(0x580ca87e_u32, 0x1d3c_u16, 0x4d54_u16, StaticArray[0x99_u8, 0x1d_u8, 0xb7_u8, 0xd3_u8, 0xe3_u8, 0xc2_u8, 0x98_u8, 0xce_u8])
+    getter lpVtbl : IDirect3DBaseTexture9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DBaseTexture9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4244,35 +4280,39 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DTexture9Vtable,
-    query_interface : Proc(IDirect3DTexture9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DTexture9*, UInt32),
-    release : Proc(IDirect3DTexture9*, UInt32),
-    get_device : Proc(IDirect3DTexture9*, Void**, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirect3DTexture9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirect3DTexture9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirect3DTexture9*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IDirect3DTexture9*, UInt32, UInt32),
-    get_priority : Proc(IDirect3DTexture9*, UInt32),
-    pre_load : Proc(IDirect3DTexture9*, Void),
-    get_type : Proc(IDirect3DTexture9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE),
-    set_lod : Proc(IDirect3DTexture9*, UInt32, UInt32),
-    get_lod : Proc(IDirect3DTexture9*, UInt32),
-    get_level_count : Proc(IDirect3DTexture9*, UInt32),
-    set_auto_gen_filter_type : Proc(IDirect3DTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT),
-    get_auto_gen_filter_type : Proc(IDirect3DTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE),
-    generate_mip_sub_levels : Proc(IDirect3DTexture9*, Void),
-    get_level_desc : Proc(IDirect3DTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DSURFACE_DESC*, Win32cr::Foundation::HRESULT),
-    get_surface_level : Proc(IDirect3DTexture9*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    lock_rect : Proc(IDirect3DTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DLOCKED_RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    unlock_rect : Proc(IDirect3DTexture9*, UInt32, Win32cr::Foundation::HRESULT),
-    add_dirty_rect : Proc(IDirect3DTexture9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DTexture9Vtable
+    getter query_interface : Proc(IDirect3DTexture9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DTexture9*, UInt32)
+    getter release : Proc(IDirect3DTexture9*, UInt32)
+    getter get_device : Proc(IDirect3DTexture9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirect3DTexture9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirect3DTexture9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirect3DTexture9*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IDirect3DTexture9*, UInt32, UInt32)
+    getter get_priority : Proc(IDirect3DTexture9*, UInt32)
+    getter pre_load : Proc(IDirect3DTexture9*, Void)
+    getter get_type : Proc(IDirect3DTexture9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE)
+    getter set_lod : Proc(IDirect3DTexture9*, UInt32, UInt32)
+    getter get_lod : Proc(IDirect3DTexture9*, UInt32)
+    getter get_level_count : Proc(IDirect3DTexture9*, UInt32)
+    getter set_auto_gen_filter_type : Proc(IDirect3DTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT)
+    getter get_auto_gen_filter_type : Proc(IDirect3DTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE)
+    getter generate_mip_sub_levels : Proc(IDirect3DTexture9*, Void)
+    getter get_level_desc : Proc(IDirect3DTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DSURFACE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_surface_level : Proc(IDirect3DTexture9*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter lock_rect : Proc(IDirect3DTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DLOCKED_RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock_rect : Proc(IDirect3DTexture9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_dirty_rect : Proc(IDirect3DTexture9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @set_private_data, @get_private_data, @free_private_data, @set_priority, @get_priority, @pre_load, @get_type, @set_lod, @get_lod, @get_level_count, @set_auto_gen_filter_type, @get_auto_gen_filter_type, @generate_mip_sub_levels, @get_level_desc, @get_surface_level, @lock_rect, @unlock_rect, @add_dirty_rect)
+    end
+  end
 
   @[Extern]
-  record IDirect3DTexture9, lpVtbl : IDirect3DTexture9Vtable* do
+  struct IDirect3DTexture9
     GUID = LibC::GUID.new(0x85c31227_u32, 0x3de5_u16, 0x4f00_u16, StaticArray[0x9b_u8, 0x3a_u8, 0xf1_u8, 0x1a_u8, 0xc3_u8, 0x8c_u8, 0x18_u8, 0xb5_u8])
+    getter lpVtbl : IDirect3DTexture9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DTexture9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4343,35 +4383,39 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DVolumeTexture9Vtable,
-    query_interface : Proc(IDirect3DVolumeTexture9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DVolumeTexture9*, UInt32),
-    release : Proc(IDirect3DVolumeTexture9*, UInt32),
-    get_device : Proc(IDirect3DVolumeTexture9*, Void**, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirect3DVolumeTexture9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirect3DVolumeTexture9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirect3DVolumeTexture9*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IDirect3DVolumeTexture9*, UInt32, UInt32),
-    get_priority : Proc(IDirect3DVolumeTexture9*, UInt32),
-    pre_load : Proc(IDirect3DVolumeTexture9*, Void),
-    get_type : Proc(IDirect3DVolumeTexture9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE),
-    set_lod : Proc(IDirect3DVolumeTexture9*, UInt32, UInt32),
-    get_lod : Proc(IDirect3DVolumeTexture9*, UInt32),
-    get_level_count : Proc(IDirect3DVolumeTexture9*, UInt32),
-    set_auto_gen_filter_type : Proc(IDirect3DVolumeTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT),
-    get_auto_gen_filter_type : Proc(IDirect3DVolumeTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE),
-    generate_mip_sub_levels : Proc(IDirect3DVolumeTexture9*, Void),
-    get_level_desc : Proc(IDirect3DVolumeTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DVOLUME_DESC*, Win32cr::Foundation::HRESULT),
-    get_volume_level : Proc(IDirect3DVolumeTexture9*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    lock_box : Proc(IDirect3DVolumeTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DLOCKED_BOX*, Win32cr::Graphics::Direct3D9::D3DBOX*, UInt32, Win32cr::Foundation::HRESULT),
-    unlock_box : Proc(IDirect3DVolumeTexture9*, UInt32, Win32cr::Foundation::HRESULT),
-    add_dirty_box : Proc(IDirect3DVolumeTexture9*, Win32cr::Graphics::Direct3D9::D3DBOX*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DVolumeTexture9Vtable
+    getter query_interface : Proc(IDirect3DVolumeTexture9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DVolumeTexture9*, UInt32)
+    getter release : Proc(IDirect3DVolumeTexture9*, UInt32)
+    getter get_device : Proc(IDirect3DVolumeTexture9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirect3DVolumeTexture9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirect3DVolumeTexture9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirect3DVolumeTexture9*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IDirect3DVolumeTexture9*, UInt32, UInt32)
+    getter get_priority : Proc(IDirect3DVolumeTexture9*, UInt32)
+    getter pre_load : Proc(IDirect3DVolumeTexture9*, Void)
+    getter get_type : Proc(IDirect3DVolumeTexture9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE)
+    getter set_lod : Proc(IDirect3DVolumeTexture9*, UInt32, UInt32)
+    getter get_lod : Proc(IDirect3DVolumeTexture9*, UInt32)
+    getter get_level_count : Proc(IDirect3DVolumeTexture9*, UInt32)
+    getter set_auto_gen_filter_type : Proc(IDirect3DVolumeTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT)
+    getter get_auto_gen_filter_type : Proc(IDirect3DVolumeTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE)
+    getter generate_mip_sub_levels : Proc(IDirect3DVolumeTexture9*, Void)
+    getter get_level_desc : Proc(IDirect3DVolumeTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DVOLUME_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_volume_level : Proc(IDirect3DVolumeTexture9*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter lock_box : Proc(IDirect3DVolumeTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DLOCKED_BOX*, Win32cr::Graphics::Direct3D9::D3DBOX*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock_box : Proc(IDirect3DVolumeTexture9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_dirty_box : Proc(IDirect3DVolumeTexture9*, Win32cr::Graphics::Direct3D9::D3DBOX*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @set_private_data, @get_private_data, @free_private_data, @set_priority, @get_priority, @pre_load, @get_type, @set_lod, @get_lod, @get_level_count, @set_auto_gen_filter_type, @get_auto_gen_filter_type, @generate_mip_sub_levels, @get_level_desc, @get_volume_level, @lock_box, @unlock_box, @add_dirty_box)
+    end
+  end
 
   @[Extern]
-  record IDirect3DVolumeTexture9, lpVtbl : IDirect3DVolumeTexture9Vtable* do
+  struct IDirect3DVolumeTexture9
     GUID = LibC::GUID.new(0x2518526c_u32, 0xe789_u16, 0x4111_u16, StaticArray[0xa7_u8, 0xb9_u8, 0x47_u8, 0xef_u8, 0x32_u8, 0x8d_u8, 0x13_u8, 0xe6_u8])
+    getter lpVtbl : IDirect3DVolumeTexture9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DVolumeTexture9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4442,35 +4486,39 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DCubeTexture9Vtable,
-    query_interface : Proc(IDirect3DCubeTexture9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DCubeTexture9*, UInt32),
-    release : Proc(IDirect3DCubeTexture9*, UInt32),
-    get_device : Proc(IDirect3DCubeTexture9*, Void**, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirect3DCubeTexture9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirect3DCubeTexture9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirect3DCubeTexture9*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IDirect3DCubeTexture9*, UInt32, UInt32),
-    get_priority : Proc(IDirect3DCubeTexture9*, UInt32),
-    pre_load : Proc(IDirect3DCubeTexture9*, Void),
-    get_type : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE),
-    set_lod : Proc(IDirect3DCubeTexture9*, UInt32, UInt32),
-    get_lod : Proc(IDirect3DCubeTexture9*, UInt32),
-    get_level_count : Proc(IDirect3DCubeTexture9*, UInt32),
-    set_auto_gen_filter_type : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT),
-    get_auto_gen_filter_type : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE),
-    generate_mip_sub_levels : Proc(IDirect3DCubeTexture9*, Void),
-    get_level_desc : Proc(IDirect3DCubeTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DSURFACE_DESC*, Win32cr::Foundation::HRESULT),
-    get_cube_map_surface : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DCUBEMAP_FACES, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    lock_rect : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DCUBEMAP_FACES, UInt32, Win32cr::Graphics::Direct3D9::D3DLOCKED_RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    unlock_rect : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DCUBEMAP_FACES, UInt32, Win32cr::Foundation::HRESULT),
-    add_dirty_rect : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DCUBEMAP_FACES, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DCubeTexture9Vtable
+    getter query_interface : Proc(IDirect3DCubeTexture9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DCubeTexture9*, UInt32)
+    getter release : Proc(IDirect3DCubeTexture9*, UInt32)
+    getter get_device : Proc(IDirect3DCubeTexture9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirect3DCubeTexture9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirect3DCubeTexture9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirect3DCubeTexture9*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IDirect3DCubeTexture9*, UInt32, UInt32)
+    getter get_priority : Proc(IDirect3DCubeTexture9*, UInt32)
+    getter pre_load : Proc(IDirect3DCubeTexture9*, Void)
+    getter get_type : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE)
+    getter set_lod : Proc(IDirect3DCubeTexture9*, UInt32, UInt32)
+    getter get_lod : Proc(IDirect3DCubeTexture9*, UInt32)
+    getter get_level_count : Proc(IDirect3DCubeTexture9*, UInt32)
+    getter set_auto_gen_filter_type : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT)
+    getter get_auto_gen_filter_type : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE)
+    getter generate_mip_sub_levels : Proc(IDirect3DCubeTexture9*, Void)
+    getter get_level_desc : Proc(IDirect3DCubeTexture9*, UInt32, Win32cr::Graphics::Direct3D9::D3DSURFACE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_cube_map_surface : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DCUBEMAP_FACES, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter lock_rect : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DCUBEMAP_FACES, UInt32, Win32cr::Graphics::Direct3D9::D3DLOCKED_RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock_rect : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DCUBEMAP_FACES, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_dirty_rect : Proc(IDirect3DCubeTexture9*, Win32cr::Graphics::Direct3D9::D3DCUBEMAP_FACES, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @set_private_data, @get_private_data, @free_private_data, @set_priority, @get_priority, @pre_load, @get_type, @set_lod, @get_lod, @get_level_count, @set_auto_gen_filter_type, @get_auto_gen_filter_type, @generate_mip_sub_levels, @get_level_desc, @get_cube_map_surface, @lock_rect, @unlock_rect, @add_dirty_rect)
+    end
+  end
 
   @[Extern]
-  record IDirect3DCubeTexture9, lpVtbl : IDirect3DCubeTexture9Vtable* do
+  struct IDirect3DCubeTexture9
     GUID = LibC::GUID.new(0xfff32f81_u32, 0xd953_u16, 0x473a_u16, StaticArray[0x92_u8, 0x23_u8, 0x93_u8, 0xd6_u8, 0x52_u8, 0xab_u8, 0xa9_u8, 0x3f_u8])
+    getter lpVtbl : IDirect3DCubeTexture9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DCubeTexture9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4541,27 +4589,31 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DVertexBuffer9Vtable,
-    query_interface : Proc(IDirect3DVertexBuffer9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DVertexBuffer9*, UInt32),
-    release : Proc(IDirect3DVertexBuffer9*, UInt32),
-    get_device : Proc(IDirect3DVertexBuffer9*, Void**, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirect3DVertexBuffer9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirect3DVertexBuffer9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirect3DVertexBuffer9*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IDirect3DVertexBuffer9*, UInt32, UInt32),
-    get_priority : Proc(IDirect3DVertexBuffer9*, UInt32),
-    pre_load : Proc(IDirect3DVertexBuffer9*, Void),
-    get_type : Proc(IDirect3DVertexBuffer9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE),
-    lock : Proc(IDirect3DVertexBuffer9*, UInt32, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirect3DVertexBuffer9*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDirect3DVertexBuffer9*, Win32cr::Graphics::Direct3D9::D3DVERTEXBUFFER_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DVertexBuffer9Vtable
+    getter query_interface : Proc(IDirect3DVertexBuffer9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DVertexBuffer9*, UInt32)
+    getter release : Proc(IDirect3DVertexBuffer9*, UInt32)
+    getter get_device : Proc(IDirect3DVertexBuffer9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirect3DVertexBuffer9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirect3DVertexBuffer9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirect3DVertexBuffer9*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IDirect3DVertexBuffer9*, UInt32, UInt32)
+    getter get_priority : Proc(IDirect3DVertexBuffer9*, UInt32)
+    getter pre_load : Proc(IDirect3DVertexBuffer9*, Void)
+    getter get_type : Proc(IDirect3DVertexBuffer9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE)
+    getter lock : Proc(IDirect3DVertexBuffer9*, UInt32, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirect3DVertexBuffer9*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDirect3DVertexBuffer9*, Win32cr::Graphics::Direct3D9::D3DVERTEXBUFFER_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @set_private_data, @get_private_data, @free_private_data, @set_priority, @get_priority, @pre_load, @get_type, @lock, @unlock, @get_desc)
+    end
+  end
 
   @[Extern]
-  record IDirect3DVertexBuffer9, lpVtbl : IDirect3DVertexBuffer9Vtable* do
+  struct IDirect3DVertexBuffer9
     GUID = LibC::GUID.new(0xb64bb1b5_u32, 0xfd70_u16, 0x4df6_u16, StaticArray[0xbf_u8, 0x91_u8, 0x19_u8, 0xd0_u8, 0xa1_u8, 0x24_u8, 0x55_u8, 0xe3_u8])
+    getter lpVtbl : IDirect3DVertexBuffer9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DVertexBuffer9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4608,27 +4660,31 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DIndexBuffer9Vtable,
-    query_interface : Proc(IDirect3DIndexBuffer9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DIndexBuffer9*, UInt32),
-    release : Proc(IDirect3DIndexBuffer9*, UInt32),
-    get_device : Proc(IDirect3DIndexBuffer9*, Void**, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirect3DIndexBuffer9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirect3DIndexBuffer9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirect3DIndexBuffer9*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IDirect3DIndexBuffer9*, UInt32, UInt32),
-    get_priority : Proc(IDirect3DIndexBuffer9*, UInt32),
-    pre_load : Proc(IDirect3DIndexBuffer9*, Void),
-    get_type : Proc(IDirect3DIndexBuffer9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE),
-    lock : Proc(IDirect3DIndexBuffer9*, UInt32, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirect3DIndexBuffer9*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDirect3DIndexBuffer9*, Win32cr::Graphics::Direct3D9::D3DINDEXBUFFER_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DIndexBuffer9Vtable
+    getter query_interface : Proc(IDirect3DIndexBuffer9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DIndexBuffer9*, UInt32)
+    getter release : Proc(IDirect3DIndexBuffer9*, UInt32)
+    getter get_device : Proc(IDirect3DIndexBuffer9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirect3DIndexBuffer9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirect3DIndexBuffer9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirect3DIndexBuffer9*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IDirect3DIndexBuffer9*, UInt32, UInt32)
+    getter get_priority : Proc(IDirect3DIndexBuffer9*, UInt32)
+    getter pre_load : Proc(IDirect3DIndexBuffer9*, Void)
+    getter get_type : Proc(IDirect3DIndexBuffer9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE)
+    getter lock : Proc(IDirect3DIndexBuffer9*, UInt32, UInt32, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirect3DIndexBuffer9*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDirect3DIndexBuffer9*, Win32cr::Graphics::Direct3D9::D3DINDEXBUFFER_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @set_private_data, @get_private_data, @free_private_data, @set_priority, @get_priority, @pre_load, @get_type, @lock, @unlock, @get_desc)
+    end
+  end
 
   @[Extern]
-  record IDirect3DIndexBuffer9, lpVtbl : IDirect3DIndexBuffer9Vtable* do
+  struct IDirect3DIndexBuffer9
     GUID = LibC::GUID.new(0x7c9dd65e_u32, 0xd3f7_u16, 0x4529_u16, StaticArray[0xac_u8, 0xee_u8, 0x78_u8, 0x58_u8, 0x30_u8, 0xac_u8, 0xde_u8, 0x35_u8])
+    getter lpVtbl : IDirect3DIndexBuffer9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DIndexBuffer9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4675,30 +4731,34 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DSurface9Vtable,
-    query_interface : Proc(IDirect3DSurface9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DSurface9*, UInt32),
-    release : Proc(IDirect3DSurface9*, UInt32),
-    get_device : Proc(IDirect3DSurface9*, Void**, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirect3DSurface9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirect3DSurface9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirect3DSurface9*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IDirect3DSurface9*, UInt32, UInt32),
-    get_priority : Proc(IDirect3DSurface9*, UInt32),
-    pre_load : Proc(IDirect3DSurface9*, Void),
-    get_type : Proc(IDirect3DSurface9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE),
-    get_container : Proc(IDirect3DSurface9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDirect3DSurface9*, Win32cr::Graphics::Direct3D9::D3DSURFACE_DESC*, Win32cr::Foundation::HRESULT),
-    lock_rect : Proc(IDirect3DSurface9*, Win32cr::Graphics::Direct3D9::D3DLOCKED_RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    unlock_rect : Proc(IDirect3DSurface9*, Win32cr::Foundation::HRESULT),
-    get_dc : Proc(IDirect3DSurface9*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT),
-    release_dc : Proc(IDirect3DSurface9*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DSurface9Vtable
+    getter query_interface : Proc(IDirect3DSurface9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DSurface9*, UInt32)
+    getter release : Proc(IDirect3DSurface9*, UInt32)
+    getter get_device : Proc(IDirect3DSurface9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirect3DSurface9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirect3DSurface9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirect3DSurface9*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IDirect3DSurface9*, UInt32, UInt32)
+    getter get_priority : Proc(IDirect3DSurface9*, UInt32)
+    getter pre_load : Proc(IDirect3DSurface9*, Void)
+    getter get_type : Proc(IDirect3DSurface9*, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE)
+    getter get_container : Proc(IDirect3DSurface9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDirect3DSurface9*, Win32cr::Graphics::Direct3D9::D3DSURFACE_DESC*, Win32cr::Foundation::HRESULT)
+    getter lock_rect : Proc(IDirect3DSurface9*, Win32cr::Graphics::Direct3D9::D3DLOCKED_RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock_rect : Proc(IDirect3DSurface9*, Win32cr::Foundation::HRESULT)
+    getter get_dc : Proc(IDirect3DSurface9*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT)
+    getter release_dc : Proc(IDirect3DSurface9*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @set_private_data, @get_private_data, @free_private_data, @set_priority, @get_priority, @pre_load, @get_type, @get_container, @get_desc, @lock_rect, @unlock_rect, @get_dc, @release_dc)
+    end
+  end
 
   @[Extern]
-  record IDirect3DSurface9, lpVtbl : IDirect3DSurface9Vtable* do
+  struct IDirect3DSurface9
     GUID = LibC::GUID.new(0xcfbaf3a_u32, 0x9ff6_u16, 0x429a_u16, StaticArray[0x99_u8, 0xb3_u8, 0xa2_u8, 0x79_u8, 0x6a_u8, 0xf8_u8, 0xb8_u8, 0x9b_u8])
+    getter lpVtbl : IDirect3DSurface9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DSurface9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4754,24 +4814,28 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DVolume9Vtable,
-    query_interface : Proc(IDirect3DVolume9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DVolume9*, UInt32),
-    release : Proc(IDirect3DVolume9*, UInt32),
-    get_device : Proc(IDirect3DVolume9*, Void**, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirect3DVolume9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirect3DVolume9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirect3DVolume9*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_container : Proc(IDirect3DVolume9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDirect3DVolume9*, Win32cr::Graphics::Direct3D9::D3DVOLUME_DESC*, Win32cr::Foundation::HRESULT),
-    lock_box : Proc(IDirect3DVolume9*, Win32cr::Graphics::Direct3D9::D3DLOCKED_BOX*, Win32cr::Graphics::Direct3D9::D3DBOX*, UInt32, Win32cr::Foundation::HRESULT),
-    unlock_box : Proc(IDirect3DVolume9*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DVolume9Vtable
+    getter query_interface : Proc(IDirect3DVolume9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DVolume9*, UInt32)
+    getter release : Proc(IDirect3DVolume9*, UInt32)
+    getter get_device : Proc(IDirect3DVolume9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirect3DVolume9*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirect3DVolume9*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirect3DVolume9*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_container : Proc(IDirect3DVolume9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDirect3DVolume9*, Win32cr::Graphics::Direct3D9::D3DVOLUME_DESC*, Win32cr::Foundation::HRESULT)
+    getter lock_box : Proc(IDirect3DVolume9*, Win32cr::Graphics::Direct3D9::D3DLOCKED_BOX*, Win32cr::Graphics::Direct3D9::D3DBOX*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unlock_box : Proc(IDirect3DVolume9*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @set_private_data, @get_private_data, @free_private_data, @get_container, @get_desc, @lock_box, @unlock_box)
+    end
+  end
 
   @[Extern]
-  record IDirect3DVolume9, lpVtbl : IDirect3DVolume9Vtable* do
+  struct IDirect3DVolume9
     GUID = LibC::GUID.new(0x24f416e6_u32, 0x1f67_u16, 0x4aa7_u16, StaticArray[0xb8_u8, 0x8e_u8, 0xd3_u8, 0x3f_u8, 0x6f_u8, 0x31_u8, 0x28_u8, 0xa1_u8])
+    getter lpVtbl : IDirect3DVolume9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DVolume9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4809,21 +4873,25 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DQuery9Vtable,
-    query_interface : Proc(IDirect3DQuery9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DQuery9*, UInt32),
-    release : Proc(IDirect3DQuery9*, UInt32),
-    get_device : Proc(IDirect3DQuery9*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IDirect3DQuery9*, Win32cr::Graphics::Direct3D9::D3DQUERYTYPE),
-    get_data_size : Proc(IDirect3DQuery9*, UInt32),
-    issue : Proc(IDirect3DQuery9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IDirect3DQuery9*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DQuery9Vtable
+    getter query_interface : Proc(IDirect3DQuery9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DQuery9*, UInt32)
+    getter release : Proc(IDirect3DQuery9*, UInt32)
+    getter get_device : Proc(IDirect3DQuery9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IDirect3DQuery9*, Win32cr::Graphics::Direct3D9::D3DQUERYTYPE)
+    getter get_data_size : Proc(IDirect3DQuery9*, UInt32)
+    getter issue : Proc(IDirect3DQuery9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IDirect3DQuery9*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_type, @get_data_size, @issue, @get_data)
+    end
+  end
 
   @[Extern]
-  record IDirect3DQuery9, lpVtbl : IDirect3DQuery9Vtable* do
+  struct IDirect3DQuery9
     GUID = LibC::GUID.new(0xd9771460_u32, 0xa695_u16, 0x4f26_u16, StaticArray[0xbb_u8, 0xd3_u8, 0x27_u8, 0xb8_u8, 0x40_u8, 0xb5_u8, 0x41_u8, 0xcc_u8])
+    getter lpVtbl : IDirect3DQuery9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DQuery9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4852,35 +4920,39 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3D9ExVtable,
-    query_interface : Proc(IDirect3D9Ex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3D9Ex*, UInt32),
-    release : Proc(IDirect3D9Ex*, UInt32),
-    register_software_device : Proc(IDirect3D9Ex*, Void*, Win32cr::Foundation::HRESULT),
-    get_adapter_count : Proc(IDirect3D9Ex*, UInt32),
-    get_adapter_identifier : Proc(IDirect3D9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DADAPTER_IDENTIFIER9*, Win32cr::Foundation::HRESULT),
-    get_adapter_mode_count : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32),
-    enum_adapter_modes : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT),
-    get_adapter_display_mode : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT),
-    check_device_type : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    check_device_format : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT),
-    check_device_multi_sample_type : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    check_depth_stencil_match : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT),
-    check_device_format_conversion : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT),
-    get_device_caps : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DCAPS9*, Win32cr::Foundation::HRESULT),
-    get_adapter_monitor : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Gdi::HMONITOR),
-    create_device : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Foundation::HWND, UInt32, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter_mode_count_ex : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEFILTER*, UInt32),
-    enum_adapter_modes_ex : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEFILTER*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Foundation::HRESULT),
-    get_adapter_display_mode_ex : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Graphics::Direct3D9::D3DDISPLAYROTATION*, Win32cr::Foundation::HRESULT),
-    create_device_ex : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Foundation::HWND, UInt32, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter_luid : Proc(IDirect3D9Ex*, UInt32, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3D9ExVtable
+    getter query_interface : Proc(IDirect3D9Ex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3D9Ex*, UInt32)
+    getter release : Proc(IDirect3D9Ex*, UInt32)
+    getter register_software_device : Proc(IDirect3D9Ex*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_count : Proc(IDirect3D9Ex*, UInt32)
+    getter get_adapter_identifier : Proc(IDirect3D9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DADAPTER_IDENTIFIER9*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_mode_count : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32)
+    getter enum_adapter_modes : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_display_mode : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT)
+    getter check_device_type : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter check_device_format : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, UInt32, Win32cr::Graphics::Direct3D9::D3DRESOURCETYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT)
+    getter check_device_multi_sample_type : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_depth_stencil_match : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT)
+    getter check_device_format_conversion : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Foundation::HRESULT)
+    getter get_device_caps : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Graphics::Direct3D9::D3DCAPS9*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_monitor : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Gdi::HMONITOR)
+    getter create_device : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Foundation::HWND, UInt32, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter_mode_count_ex : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEFILTER*, UInt32)
+    getter enum_adapter_modes_ex : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEFILTER*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_display_mode_ex : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Graphics::Direct3D9::D3DDISPLAYROTATION*, Win32cr::Foundation::HRESULT)
+    getter create_device_ex : Proc(IDirect3D9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDEVTYPE, Win32cr::Foundation::HWND, UInt32, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter_luid : Proc(IDirect3D9Ex*, UInt32, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_software_device, @get_adapter_count, @get_adapter_identifier, @get_adapter_mode_count, @enum_adapter_modes, @get_adapter_display_mode, @check_device_type, @check_device_format, @check_device_multi_sample_type, @check_depth_stencil_match, @check_device_format_conversion, @get_device_caps, @get_adapter_monitor, @create_device, @get_adapter_mode_count_ex, @enum_adapter_modes_ex, @get_adapter_display_mode_ex, @create_device_ex, @get_adapter_luid)
+    end
+  end
 
   @[Extern]
-  record IDirect3D9Ex, lpVtbl : IDirect3D9ExVtable* do
+  struct IDirect3D9Ex
     GUID = LibC::GUID.new(0x2177241_u32, 0x69fc_u16, 0x400c_u16, StaticArray[0x8f_u8, 0xf1_u8, 0x93_u8, 0xa4_u8, 0x4d_u8, 0xf6_u8, 0x86_u8, 0x1d_u8])
+    getter lpVtbl : IDirect3D9ExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3D9Ex*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4951,147 +5023,151 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DDevice9ExVtable,
-    query_interface : Proc(IDirect3DDevice9Ex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DDevice9Ex*, UInt32),
-    release : Proc(IDirect3DDevice9Ex*, UInt32),
-    test_cooperative_level : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT),
-    get_available_texture_mem : Proc(IDirect3DDevice9Ex*, UInt32),
-    evict_managed_resources : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT),
-    get_direct3_d : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_caps : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DCAPS9*, Win32cr::Foundation::HRESULT),
-    get_display_mode : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT),
-    get_creation_parameters : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DDEVICE_CREATION_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    set_cursor_properties : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_cursor_position : Proc(IDirect3DDevice9Ex*, Int32, Int32, UInt32, Void),
-    show_cursor : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    create_additional_swap_chain : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT),
-    get_swap_chain : Proc(IDirect3DDevice9Ex*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_number_of_swap_chains : Proc(IDirect3DDevice9Ex*, UInt32),
-    reset : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    present : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, Win32cr::Foundation::HRESULT),
-    get_back_buffer : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DBACKBUFFER_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_raster_status : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DRASTER_STATUS*, Win32cr::Foundation::HRESULT),
-    set_dialog_box_mode : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_gamma_ramp : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DGAMMARAMP*, Void),
-    get_gamma_ramp : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DGAMMARAMP*, Void),
-    create_texture : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_volume_texture : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_cube_texture : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_vertex_buffer : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_index_buffer : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_render_target : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_surface : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    update_surface : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    update_texture : Proc(IDirect3DDevice9Ex*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_render_target_data : Proc(IDirect3DDevice9Ex*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_front_buffer_data : Proc(IDirect3DDevice9Ex*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    stretch_rect : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT),
-    color_fill : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    create_offscreen_plain_surface : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    set_render_target : Proc(IDirect3DDevice9Ex*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_render_target : Proc(IDirect3DDevice9Ex*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_depth_stencil_surface : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT),
-    get_depth_stencil_surface : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT),
-    begin_scene : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT),
-    end_scene : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DRECT*, UInt32, UInt32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT),
-    multiply_transform : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT),
-    set_viewport : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DVIEWPORT9*, Win32cr::Foundation::HRESULT),
-    get_viewport : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DVIEWPORT9*, Win32cr::Foundation::HRESULT),
-    set_material : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DMATERIAL9*, Win32cr::Foundation::HRESULT),
-    get_material : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DMATERIAL9*, Win32cr::Foundation::HRESULT),
-    set_light : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DLIGHT9*, Win32cr::Foundation::HRESULT),
-    get_light : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DLIGHT9*, Win32cr::Foundation::HRESULT),
-    light_enable : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_light_enable : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_clip_plane : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    get_clip_plane : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_render_state : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DRENDERSTATETYPE, UInt32, Win32cr::Foundation::HRESULT),
-    get_render_state : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DRENDERSTATETYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    create_state_block : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DSTATEBLOCKTYPE, Void**, Win32cr::Foundation::HRESULT),
-    begin_state_block : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT),
-    end_state_block : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT),
-    set_clip_status : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DCLIPSTATUS9*, Win32cr::Foundation::HRESULT),
-    get_clip_status : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DCLIPSTATUS9*, Win32cr::Foundation::HRESULT),
-    get_texture : Proc(IDirect3DDevice9Ex*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_texture : Proc(IDirect3DDevice9Ex*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_texture_stage_state : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DTEXTURESTAGESTATETYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    set_texture_stage_state : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DTEXTURESTAGESTATETYPE, UInt32, Win32cr::Foundation::HRESULT),
-    get_sampler_state : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DSAMPLERSTATETYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    set_sampler_state : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DSAMPLERSTATETYPE, UInt32, Win32cr::Foundation::HRESULT),
-    validate_device : Proc(IDirect3DDevice9Ex*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_palette_entries : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT),
-    get_palette_entries : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT),
-    set_current_texture_palette : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT),
-    get_current_texture_palette : Proc(IDirect3DDevice9Ex*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_scissor_rect : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_scissor_rect : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_software_vertex_processing : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_software_vertex_processing : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::BOOL),
-    set_n_patch_mode : Proc(IDirect3DDevice9Ex*, Float32, Win32cr::Foundation::HRESULT),
-    get_n_patch_mode : Proc(IDirect3DDevice9Ex*, Float32),
-    draw_primitive : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    draw_indexed_primitive : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, Int32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    draw_primitive_up : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    draw_indexed_primitive_up : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, UInt32, UInt32, Void*, Win32cr::Graphics::Direct3D9::D3DFORMAT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    process_vertices : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    create_vertex_declaration : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DVERTEXELEMENT9*, Void**, Win32cr::Foundation::HRESULT),
-    set_vertex_declaration : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT),
-    get_vertex_declaration : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT),
-    set_fvf : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT),
-    get_fvf : Proc(IDirect3DDevice9Ex*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(IDirect3DDevice9Ex*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_vertex_shader : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT),
-    get_vertex_shader : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT),
-    set_vertex_shader_constant_f : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_vertex_shader_constant_f : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_vertex_shader_constant_i : Proc(IDirect3DDevice9Ex*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_vertex_shader_constant_i : Proc(IDirect3DDevice9Ex*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_vertex_shader_constant_b : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT),
-    get_vertex_shader_constant_b : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT),
-    set_stream_source : Proc(IDirect3DDevice9Ex*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_stream_source : Proc(IDirect3DDevice9Ex*, UInt32, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_stream_source_freq : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_stream_source_freq : Proc(IDirect3DDevice9Ex*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_indices : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT),
-    get_indices : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(IDirect3DDevice9Ex*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_pixel_shader : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT),
-    get_pixel_shader : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT),
-    set_pixel_shader_constant_f : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_pixel_shader_constant_f : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_pixel_shader_constant_i : Proc(IDirect3DDevice9Ex*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_pixel_shader_constant_i : Proc(IDirect3DDevice9Ex*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_pixel_shader_constant_b : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT),
-    get_pixel_shader_constant_b : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT),
-    draw_rect_patch : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, Win32cr::Graphics::Direct3D9::D3DRECTPATCH_INFO*, Win32cr::Foundation::HRESULT),
-    draw_tri_patch : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, Win32cr::Graphics::Direct3D9::D3DTRIPATCH_INFO*, Win32cr::Foundation::HRESULT),
-    delete_patch : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT),
-    create_query : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DQUERYTYPE, Void**, Win32cr::Foundation::HRESULT),
-    set_convolution_mono_kernel : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    compose_rects : Proc(IDirect3DDevice9Ex*, Void*, Void*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D9::D3DCOMPOSERECTSOP, Int32, Int32, Win32cr::Foundation::HRESULT),
-    present_ex : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, UInt32, Win32cr::Foundation::HRESULT),
-    get_gpu_thread_priority : Proc(IDirect3DDevice9Ex*, Int32*, Win32cr::Foundation::HRESULT),
-    set_gpu_thread_priority : Proc(IDirect3DDevice9Ex*, Int32, Win32cr::Foundation::HRESULT),
-    wait_for_v_blank : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT),
-    check_resource_residency : Proc(IDirect3DDevice9Ex*, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    set_maximum_frame_latency : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_frame_latency : Proc(IDirect3DDevice9Ex*, UInt32*, Win32cr::Foundation::HRESULT),
-    check_device_state : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    create_render_target_ex : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, UInt32, Win32cr::Foundation::HRESULT),
-    create_offscreen_plain_surface_ex : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, UInt32, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_surface_ex : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, UInt32, Win32cr::Foundation::HRESULT),
-    reset_ex : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Foundation::HRESULT),
-    get_display_mode_ex : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Graphics::Direct3D9::D3DDISPLAYROTATION*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DDevice9ExVtable
+    getter query_interface : Proc(IDirect3DDevice9Ex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DDevice9Ex*, UInt32)
+    getter release : Proc(IDirect3DDevice9Ex*, UInt32)
+    getter test_cooperative_level : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT)
+    getter get_available_texture_mem : Proc(IDirect3DDevice9Ex*, UInt32)
+    getter evict_managed_resources : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT)
+    getter get_direct3_d : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_caps : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DCAPS9*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT)
+    getter get_creation_parameters : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DDEVICE_CREATION_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter set_cursor_properties : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_cursor_position : Proc(IDirect3DDevice9Ex*, Int32, Int32, UInt32, Void)
+    getter show_cursor : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter create_additional_swap_chain : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_swap_chain : Proc(IDirect3DDevice9Ex*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_number_of_swap_chains : Proc(IDirect3DDevice9Ex*, UInt32)
+    getter reset : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter present : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, Win32cr::Foundation::HRESULT)
+    getter get_back_buffer : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DBACKBUFFER_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_raster_status : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DRASTER_STATUS*, Win32cr::Foundation::HRESULT)
+    getter set_dialog_box_mode : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_gamma_ramp : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DGAMMARAMP*, Void)
+    getter get_gamma_ramp : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DGAMMARAMP*, Void)
+    getter create_texture : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_volume_texture : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_cube_texture : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_vertex_buffer : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_index_buffer : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_render_target : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_surface : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter update_surface : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter update_texture : Proc(IDirect3DDevice9Ex*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_render_target_data : Proc(IDirect3DDevice9Ex*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_front_buffer_data : Proc(IDirect3DDevice9Ex*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter stretch_rect : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Direct3D9::D3DTEXTUREFILTERTYPE, Win32cr::Foundation::HRESULT)
+    getter color_fill : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_offscreen_plain_surface : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter set_render_target : Proc(IDirect3DDevice9Ex*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_render_target : Proc(IDirect3DDevice9Ex*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_depth_stencil_surface : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_depth_stencil_surface : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_scene : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT)
+    getter end_scene : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DRECT*, UInt32, UInt32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT)
+    getter multiply_transform : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DTRANSFORMSTATETYPE, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT)
+    getter set_viewport : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DVIEWPORT9*, Win32cr::Foundation::HRESULT)
+    getter get_viewport : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DVIEWPORT9*, Win32cr::Foundation::HRESULT)
+    getter set_material : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DMATERIAL9*, Win32cr::Foundation::HRESULT)
+    getter get_material : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DMATERIAL9*, Win32cr::Foundation::HRESULT)
+    getter set_light : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DLIGHT9*, Win32cr::Foundation::HRESULT)
+    getter get_light : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DLIGHT9*, Win32cr::Foundation::HRESULT)
+    getter light_enable : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_light_enable : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_clip_plane : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_clip_plane : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_render_state : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DRENDERSTATETYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_render_state : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DRENDERSTATETYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_state_block : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DSTATEBLOCKTYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_state_block : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HRESULT)
+    getter end_state_block : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_clip_status : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DCLIPSTATUS9*, Win32cr::Foundation::HRESULT)
+    getter get_clip_status : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DCLIPSTATUS9*, Win32cr::Foundation::HRESULT)
+    getter get_texture : Proc(IDirect3DDevice9Ex*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_texture : Proc(IDirect3DDevice9Ex*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_texture_stage_state : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DTEXTURESTAGESTATETYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_texture_stage_state : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DTEXTURESTAGESTATETYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_sampler_state : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DSAMPLERSTATETYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_sampler_state : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DSAMPLERSTATETYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter validate_device : Proc(IDirect3DDevice9Ex*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_palette_entries : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    getter get_palette_entries : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    getter set_current_texture_palette : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_current_texture_palette : Proc(IDirect3DDevice9Ex*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_scissor_rect : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_scissor_rect : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_software_vertex_processing : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_software_vertex_processing : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::BOOL)
+    getter set_n_patch_mode : Proc(IDirect3DDevice9Ex*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_n_patch_mode : Proc(IDirect3DDevice9Ex*, Float32)
+    getter draw_primitive : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter draw_indexed_primitive : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, Int32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter draw_primitive_up : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter draw_indexed_primitive_up : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRIMITIVETYPE, UInt32, UInt32, UInt32, Void*, Win32cr::Graphics::Direct3D9::D3DFORMAT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter process_vertices : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_vertex_declaration : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DVERTEXELEMENT9*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_vertex_declaration : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_vertex_declaration : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fvf : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_fvf : Proc(IDirect3DDevice9Ex*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(IDirect3DDevice9Ex*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_vertex_shader : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_vertex_shader_constant_f : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader_constant_f : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_vertex_shader_constant_i : Proc(IDirect3DDevice9Ex*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader_constant_i : Proc(IDirect3DDevice9Ex*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_vertex_shader_constant_b : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader_constant_b : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_stream_source : Proc(IDirect3DDevice9Ex*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_stream_source : Proc(IDirect3DDevice9Ex*, UInt32, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_stream_source_freq : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_stream_source_freq : Proc(IDirect3DDevice9Ex*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_indices : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_indices : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(IDirect3DDevice9Ex*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_pixel_shader : Proc(IDirect3DDevice9Ex*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader : Proc(IDirect3DDevice9Ex*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_pixel_shader_constant_f : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader_constant_f : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_pixel_shader_constant_i : Proc(IDirect3DDevice9Ex*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader_constant_i : Proc(IDirect3DDevice9Ex*, UInt32, Int32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_pixel_shader_constant_b : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader_constant_b : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::BOOL*, UInt32, Win32cr::Foundation::HRESULT)
+    getter draw_rect_patch : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, Win32cr::Graphics::Direct3D9::D3DRECTPATCH_INFO*, Win32cr::Foundation::HRESULT)
+    getter draw_tri_patch : Proc(IDirect3DDevice9Ex*, UInt32, Float32*, Win32cr::Graphics::Direct3D9::D3DTRIPATCH_INFO*, Win32cr::Foundation::HRESULT)
+    getter delete_patch : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DQUERYTYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter set_convolution_mono_kernel : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter compose_rects : Proc(IDirect3DDevice9Ex*, Void*, Void*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D9::D3DCOMPOSERECTSOP, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter present_ex : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_gpu_thread_priority : Proc(IDirect3DDevice9Ex*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_gpu_thread_priority : Proc(IDirect3DDevice9Ex*, Int32, Win32cr::Foundation::HRESULT)
+    getter wait_for_v_blank : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT)
+    getter check_resource_residency : Proc(IDirect3DDevice9Ex*, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_maximum_frame_latency : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_frame_latency : Proc(IDirect3DDevice9Ex*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_device_state : Proc(IDirect3DDevice9Ex*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter create_render_target_ex : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_offscreen_plain_surface_ex : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DPOOL, Void**, Win32cr::Foundation::HANDLE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_surface_ex : Proc(IDirect3DDevice9Ex*, UInt32, UInt32, Win32cr::Graphics::Direct3D9::D3DFORMAT, Win32cr::Graphics::Direct3D9::D3DMULTISAMPLE_TYPE, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HANDLE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset_ex : Proc(IDirect3DDevice9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_ex : Proc(IDirect3DDevice9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Graphics::Direct3D9::D3DDISPLAYROTATION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @test_cooperative_level, @get_available_texture_mem, @evict_managed_resources, @get_direct3_d, @get_device_caps, @get_display_mode, @get_creation_parameters, @set_cursor_properties, @set_cursor_position, @show_cursor, @create_additional_swap_chain, @get_swap_chain, @get_number_of_swap_chains, @reset, @present, @get_back_buffer, @get_raster_status, @set_dialog_box_mode, @set_gamma_ramp, @get_gamma_ramp, @create_texture, @create_volume_texture, @create_cube_texture, @create_vertex_buffer, @create_index_buffer, @create_render_target, @create_depth_stencil_surface, @update_surface, @update_texture, @get_render_target_data, @get_front_buffer_data, @stretch_rect, @color_fill, @create_offscreen_plain_surface, @set_render_target, @get_render_target, @set_depth_stencil_surface, @get_depth_stencil_surface, @begin_scene, @end_scene, @clear, @set_transform, @get_transform, @multiply_transform, @set_viewport, @get_viewport, @set_material, @get_material, @set_light, @get_light, @light_enable, @get_light_enable, @set_clip_plane, @get_clip_plane, @set_render_state, @get_render_state, @create_state_block, @begin_state_block, @end_state_block, @set_clip_status, @get_clip_status, @get_texture, @set_texture, @get_texture_stage_state, @set_texture_stage_state, @get_sampler_state, @set_sampler_state, @validate_device, @set_palette_entries, @get_palette_entries, @set_current_texture_palette, @get_current_texture_palette, @set_scissor_rect, @get_scissor_rect, @set_software_vertex_processing, @get_software_vertex_processing, @set_n_patch_mode, @get_n_patch_mode, @draw_primitive, @draw_indexed_primitive, @draw_primitive_up, @draw_indexed_primitive_up, @process_vertices, @create_vertex_declaration, @set_vertex_declaration, @get_vertex_declaration, @set_fvf, @get_fvf, @create_vertex_shader, @set_vertex_shader, @get_vertex_shader, @set_vertex_shader_constant_f, @get_vertex_shader_constant_f, @set_vertex_shader_constant_i, @get_vertex_shader_constant_i, @set_vertex_shader_constant_b, @get_vertex_shader_constant_b, @set_stream_source, @get_stream_source, @set_stream_source_freq, @get_stream_source_freq, @set_indices, @get_indices, @create_pixel_shader, @set_pixel_shader, @get_pixel_shader, @set_pixel_shader_constant_f, @get_pixel_shader_constant_f, @set_pixel_shader_constant_i, @get_pixel_shader_constant_i, @set_pixel_shader_constant_b, @get_pixel_shader_constant_b, @draw_rect_patch, @draw_tri_patch, @delete_patch, @create_query, @set_convolution_mono_kernel, @compose_rects, @present_ex, @get_gpu_thread_priority, @set_gpu_thread_priority, @wait_for_v_blank, @check_resource_residency, @set_maximum_frame_latency, @get_maximum_frame_latency, @check_device_state, @create_render_target_ex, @create_offscreen_plain_surface_ex, @create_depth_stencil_surface_ex, @reset_ex, @get_display_mode_ex)
+    end
+  end
 
   @[Extern]
-  record IDirect3DDevice9Ex, lpVtbl : IDirect3DDevice9ExVtable* do
+  struct IDirect3DDevice9Ex
     GUID = LibC::GUID.new(0xb18b10ce_u32, 0x2649_u16, 0x405a_u16, StaticArray[0x87_u8, 0xf_u8, 0x95_u8, 0xf7_u8, 0x77_u8, 0xd4_u8, 0x31_u8, 0x3a_u8])
+    getter lpVtbl : IDirect3DDevice9ExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DDevice9Ex*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5498,26 +5574,30 @@ module Win32cr::Graphics::Direct3D9
   end
 
   @[Extern]
-
-  record IDirect3DSwapChain9ExVtable,
-    query_interface : Proc(IDirect3DSwapChain9Ex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirect3DSwapChain9Ex*, UInt32),
-    release : Proc(IDirect3DSwapChain9Ex*, UInt32),
-    present : Proc(IDirect3DSwapChain9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, UInt32, Win32cr::Foundation::HRESULT),
-    get_front_buffer_data : Proc(IDirect3DSwapChain9Ex*, Void*, Win32cr::Foundation::HRESULT),
-    get_back_buffer : Proc(IDirect3DSwapChain9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DBACKBUFFER_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_raster_status : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DRASTER_STATUS*, Win32cr::Foundation::HRESULT),
-    get_display_mode : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDirect3DSwapChain9Ex*, Void**, Win32cr::Foundation::HRESULT),
-    get_present_parameters : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    get_last_present_count : Proc(IDirect3DSwapChain9Ex*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_present_stats : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENTSTATS*, Win32cr::Foundation::HRESULT),
-    get_display_mode_ex : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Graphics::Direct3D9::D3DDISPLAYROTATION*, Win32cr::Foundation::HRESULT)
-
+  struct IDirect3DSwapChain9ExVtable
+    getter query_interface : Proc(IDirect3DSwapChain9Ex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirect3DSwapChain9Ex*, UInt32)
+    getter release : Proc(IDirect3DSwapChain9Ex*, UInt32)
+    getter present : Proc(IDirect3DSwapChain9Ex*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::RGNDATA*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_front_buffer_data : Proc(IDirect3DSwapChain9Ex*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_back_buffer : Proc(IDirect3DSwapChain9Ex*, UInt32, Win32cr::Graphics::Direct3D9::D3DBACKBUFFER_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_raster_status : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DRASTER_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODE*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDirect3DSwapChain9Ex*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_present_parameters : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter get_last_present_count : Proc(IDirect3DSwapChain9Ex*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_present_stats : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DPRESENTSTATS*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_ex : Proc(IDirect3DSwapChain9Ex*, Win32cr::Graphics::Direct3D9::D3DDISPLAYMODEEX*, Win32cr::Graphics::Direct3D9::D3DDISPLAYROTATION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @present, @get_front_buffer_data, @get_back_buffer, @get_raster_status, @get_display_mode, @get_device, @get_present_parameters, @get_last_present_count, @get_present_stats, @get_display_mode_ex)
+    end
+  end
 
   @[Extern]
-  record IDirect3DSwapChain9Ex, lpVtbl : IDirect3DSwapChain9ExVtable* do
+  struct IDirect3DSwapChain9Ex
     GUID = LibC::GUID.new(0x91886caf_u32, 0x1c3d_u16, 0x4d2e_u16, StaticArray[0xa0_u8, 0xab_u8, 0x3e_u8, 0x4c_u8, 0x7d_u8, 0x8d_u8, 0x33_u8, 0x3_u8])
+    getter lpVtbl : IDirect3DSwapChain9ExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirect3DSwapChain9Ex*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

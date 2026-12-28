@@ -2,19 +2,19 @@ require "./../foundation.cr"
 
 module Win32cr::NetworkManagement::Dns
   extend self
-  alias DNS_PROXY_COMPLETION_ROUTINE = Proc(Void*, Int32, Void)
+  alias DNS_PROXY_COMPLETION_ROUTINE = Proc(Void*, Int32, Nil)
 
-  alias PDNS_QUERY_COMPLETION_ROUTINE = Proc(Void*, Win32cr::NetworkManagement::Dns::DNS_QUERY_RESULT*, Void)
+  alias PDNS_QUERY_COMPLETION_ROUTINE = Proc(Void*, Win32cr::NetworkManagement::Dns::DNS_QUERY_RESULT*, Nil)
 
-  alias DNS_QUERY_RAW_COMPLETION_ROUTINE = Proc(Void*, Win32cr::NetworkManagement::Dns::DNS_QUERY_RAW_RESULT*, Void)
+  alias DNS_QUERY_RAW_COMPLETION_ROUTINE = Proc(Void*, Win32cr::NetworkManagement::Dns::DNS_QUERY_RAW_RESULT*, Nil)
 
-  alias PDNS_SERVICE_BROWSE_CALLBACK = Proc(UInt32, Void*, Win32cr::NetworkManagement::Dns::DNS_RECORDW*, Void)
+  alias PDNS_SERVICE_BROWSE_CALLBACK = Proc(UInt32, Void*, Win32cr::NetworkManagement::Dns::DNS_RECORDW*, Nil)
 
-  alias PDNS_SERVICE_RESOLVE_COMPLETE = Proc(UInt32, Void*, Win32cr::NetworkManagement::Dns::DNS_SERVICE_INSTANCE*, Void)
+  alias PDNS_SERVICE_RESOLVE_COMPLETE = Proc(UInt32, Void*, Win32cr::NetworkManagement::Dns::DNS_SERVICE_INSTANCE*, Nil)
 
-  alias PDNS_SERVICE_REGISTER_COMPLETE = Proc(UInt32, Void*, Win32cr::NetworkManagement::Dns::DNS_SERVICE_INSTANCE*, Void)
+  alias PDNS_SERVICE_REGISTER_COMPLETE = Proc(UInt32, Void*, Win32cr::NetworkManagement::Dns::DNS_SERVICE_INSTANCE*, Nil)
 
-  alias PMDNS_QUERY_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::Dns::MDNS_QUERY_HANDLE*, Win32cr::NetworkManagement::Dns::DNS_QUERY_RESULT*, Void)
+  alias PMDNS_QUERY_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::Dns::MDNS_QUERY_HANDLE*, Win32cr::NetworkManagement::Dns::DNS_QUERY_RESULT*, Nil)
 
   SIZEOF_IP4_ADDRESS = 4_u32
   IP4_ADDRESS_STRING_LENGTH = 16_u32
@@ -446,7 +446,7 @@ module Win32cr::NetworkManagement::Dns
     TAG_DNS_CONNECTION_POLICY_TAG_WWWPT = 2_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct IP6_ADDRESS
     property ip6_qword : UInt64[2]

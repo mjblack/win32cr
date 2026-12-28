@@ -50,19 +50,23 @@ module Win32cr::Storage::Xps::Printing
   end
 
   @[Extern]
-
-  record IXpsPrintJobStreamVtable,
-    query_interface : Proc(IXpsPrintJobStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsPrintJobStream*, UInt32),
-    release : Proc(IXpsPrintJobStream*, UInt32),
-    read : Proc(IXpsPrintJobStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(IXpsPrintJobStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IXpsPrintJobStream*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsPrintJobStreamVtable
+    getter query_interface : Proc(IXpsPrintJobStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsPrintJobStream*, UInt32)
+    getter release : Proc(IXpsPrintJobStream*, UInt32)
+    getter read : Proc(IXpsPrintJobStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IXpsPrintJobStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IXpsPrintJobStream*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @close)
+    end
+  end
 
   @[Extern]
-  record IXpsPrintJobStream, lpVtbl : IXpsPrintJobStreamVtable* do
+  struct IXpsPrintJobStream
     GUID = LibC::GUID.new(0x7a77dc5f_u32, 0x45d6_u16, 0x4dff_u16, StaticArray[0x93_u8, 0x7_u8, 0xd8_u8, 0xcb_u8, 0x84_u8, 0x63_u8, 0x47_u8, 0xca_u8])
+    getter lpVtbl : IXpsPrintJobStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsPrintJobStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -85,18 +89,22 @@ module Win32cr::Storage::Xps::Printing
   end
 
   @[Extern]
-
-  record IXpsPrintJobVtable,
-    query_interface : Proc(IXpsPrintJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsPrintJob*, UInt32),
-    release : Proc(IXpsPrintJob*, UInt32),
-    cancel : Proc(IXpsPrintJob*, Win32cr::Foundation::HRESULT),
-    get_job_status : Proc(IXpsPrintJob*, Win32cr::Storage::Xps::Printing::XPS_JOB_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsPrintJobVtable
+    getter query_interface : Proc(IXpsPrintJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsPrintJob*, UInt32)
+    getter release : Proc(IXpsPrintJob*, UInt32)
+    getter cancel : Proc(IXpsPrintJob*, Win32cr::Foundation::HRESULT)
+    getter get_job_status : Proc(IXpsPrintJob*, Win32cr::Storage::Xps::Printing::XPS_JOB_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cancel, @get_job_status)
+    end
+  end
 
   @[Extern]
-  record IXpsPrintJob, lpVtbl : IXpsPrintJobVtable* do
+  struct IXpsPrintJob
     GUID = LibC::GUID.new(0x5ab89b06_u32, 0x8194_u16, 0x425f_u16, StaticArray[0xab_u8, 0x3b_u8, 0xd7_u8, 0xa9_u8, 0x6e_u8, 0x35_u8, 0x1_u8, 0x61_u8])
+    getter lpVtbl : IXpsPrintJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsPrintJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -116,19 +124,23 @@ module Win32cr::Storage::Xps::Printing
   end
 
   @[Extern]
-
-  record IPrintDocumentPackageTargetVtable,
-    query_interface : Proc(IPrintDocumentPackageTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrintDocumentPackageTarget*, UInt32),
-    release : Proc(IPrintDocumentPackageTarget*, UInt32),
-    get_package_target_types : Proc(IPrintDocumentPackageTarget*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_package_target : Proc(IPrintDocumentPackageTarget*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IPrintDocumentPackageTarget*, Win32cr::Foundation::HRESULT)
-
+  struct IPrintDocumentPackageTargetVtable
+    getter query_interface : Proc(IPrintDocumentPackageTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrintDocumentPackageTarget*, UInt32)
+    getter release : Proc(IPrintDocumentPackageTarget*, UInt32)
+    getter get_package_target_types : Proc(IPrintDocumentPackageTarget*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_package_target : Proc(IPrintDocumentPackageTarget*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IPrintDocumentPackageTarget*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_package_target_types, @get_package_target, @cancel)
+    end
+  end
 
   @[Extern]
-  record IPrintDocumentPackageTarget, lpVtbl : IPrintDocumentPackageTargetVtable* do
+  struct IPrintDocumentPackageTarget
     GUID = LibC::GUID.new(0x1b8efec4_u32, 0x3019_u16, 0x4c27_u16, StaticArray[0x96_u8, 0x4e_u8, 0x36_u8, 0x72_u8, 0x2_u8, 0x15_u8, 0x69_u8, 0x6_u8])
+    getter lpVtbl : IPrintDocumentPackageTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrintDocumentPackageTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -151,18 +163,22 @@ module Win32cr::Storage::Xps::Printing
   end
 
   @[Extern]
-
-  record IPrintDocumentPackageTarget2Vtable,
-    query_interface : Proc(IPrintDocumentPackageTarget2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrintDocumentPackageTarget2*, UInt32),
-    release : Proc(IPrintDocumentPackageTarget2*, UInt32),
-    get_is_target_ipp_printer : Proc(IPrintDocumentPackageTarget2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_target_ipp_print_device : Proc(IPrintDocumentPackageTarget2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPrintDocumentPackageTarget2Vtable
+    getter query_interface : Proc(IPrintDocumentPackageTarget2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrintDocumentPackageTarget2*, UInt32)
+    getter release : Proc(IPrintDocumentPackageTarget2*, UInt32)
+    getter get_is_target_ipp_printer : Proc(IPrintDocumentPackageTarget2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_target_ipp_print_device : Proc(IPrintDocumentPackageTarget2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_is_target_ipp_printer, @get_target_ipp_print_device)
+    end
+  end
 
   @[Extern]
-  record IPrintDocumentPackageTarget2, lpVtbl : IPrintDocumentPackageTarget2Vtable* do
+  struct IPrintDocumentPackageTarget2
     GUID = LibC::GUID.new(0xc560298a_u32, 0x535c_u16, 0x48f9_u16, StaticArray[0x86_u8, 0x6a_u8, 0x63_u8, 0x25_u8, 0x40_u8, 0x66_u8, 0xc_u8, 0xb4_u8])
+    getter lpVtbl : IPrintDocumentPackageTarget2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrintDocumentPackageTarget2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -182,21 +198,25 @@ module Win32cr::Storage::Xps::Printing
   end
 
   @[Extern]
-
-  record IPrintDocumentPackageStatusEventVtable,
-    query_interface : Proc(IPrintDocumentPackageStatusEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrintDocumentPackageStatusEvent*, UInt32),
-    release : Proc(IPrintDocumentPackageStatusEvent*, UInt32),
-    get_type_info_count : Proc(IPrintDocumentPackageStatusEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IPrintDocumentPackageStatusEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IPrintDocumentPackageStatusEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IPrintDocumentPackageStatusEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    package_status_updated : Proc(IPrintDocumentPackageStatusEvent*, Win32cr::Storage::Xps::Printing::PrintDocumentPackageStatus*, Win32cr::Foundation::HRESULT)
-
+  struct IPrintDocumentPackageStatusEventVtable
+    getter query_interface : Proc(IPrintDocumentPackageStatusEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrintDocumentPackageStatusEvent*, UInt32)
+    getter release : Proc(IPrintDocumentPackageStatusEvent*, UInt32)
+    getter get_type_info_count : Proc(IPrintDocumentPackageStatusEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IPrintDocumentPackageStatusEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IPrintDocumentPackageStatusEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IPrintDocumentPackageStatusEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter package_status_updated : Proc(IPrintDocumentPackageStatusEvent*, Win32cr::Storage::Xps::Printing::PrintDocumentPackageStatus*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @package_status_updated)
+    end
+  end
 
   @[Extern]
-  record IPrintDocumentPackageStatusEvent, lpVtbl : IPrintDocumentPackageStatusEventVtable* do
+  struct IPrintDocumentPackageStatusEvent
     GUID = LibC::GUID.new(0xed90c8ad_u32, 0x5c34_u16, 0x4d05_u16, StaticArray[0xa1_u8, 0xec_u8, 0xe_u8, 0x8a_u8, 0x9b_u8, 0x3a_u8, 0xd7_u8, 0xaf_u8])
+    getter lpVtbl : IPrintDocumentPackageStatusEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrintDocumentPackageStatusEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -225,17 +245,21 @@ module Win32cr::Storage::Xps::Printing
   end
 
   @[Extern]
-
-  record IPrintDocumentPackageTargetFactoryVtable,
-    query_interface : Proc(IPrintDocumentPackageTargetFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrintDocumentPackageTargetFactory*, UInt32),
-    release : Proc(IPrintDocumentPackageTargetFactory*, UInt32),
-    create_document_package_target_for_print_job : Proc(IPrintDocumentPackageTargetFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPrintDocumentPackageTargetFactoryVtable
+    getter query_interface : Proc(IPrintDocumentPackageTargetFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrintDocumentPackageTargetFactory*, UInt32)
+    getter release : Proc(IPrintDocumentPackageTargetFactory*, UInt32)
+    getter create_document_package_target_for_print_job : Proc(IPrintDocumentPackageTargetFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_document_package_target_for_print_job)
+    end
+  end
 
   @[Extern]
-  record IPrintDocumentPackageTargetFactory, lpVtbl : IPrintDocumentPackageTargetFactoryVtable* do
+  struct IPrintDocumentPackageTargetFactory
     GUID = LibC::GUID.new(0xd2959bf7_u32, 0xb31b_u16, 0x4a3d_u16, StaticArray[0x96_u8, 0x0_u8, 0x71_u8, 0x2e_u8, 0xb1_u8, 0x33_u8, 0x5b_u8, 0xa4_u8])
+    getter lpVtbl : IPrintDocumentPackageTargetFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrintDocumentPackageTargetFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

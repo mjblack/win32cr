@@ -15,7 +15,7 @@ module Win32cr::Media::Speech
   alias SPPHRASERULEHANDLE = Void*
   alias SPPHRASEPROPERTYHANDLE = Void*
   alias SPTRANSITIONID = Void*
-  alias SPNOTIFYCALLBACK = Proc(Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Void)
+  alias SPNOTIFYCALLBACK = Proc(Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Nil)
 
   SPDUI_EngineProperties = "EngineProperties"
   SPDUI_AddRemoveWord = "AddRemoveWord"
@@ -2053,14 +2053,18 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpNotifyCallbackVtable,
-    notify_callback : Proc(ISpNotifyCallback*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
-
+  struct ISpNotifyCallbackVtable
+    getter notify_callback : Proc(ISpNotifyCallback*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    def initialize(@notify_callback)
+    end
+  end
 
   @[Extern]
-  record ISpNotifyCallback, lpVtbl : ISpNotifyCallbackVtable* do
+  struct ISpNotifyCallback
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ISpNotifyCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def notify_callback(this : ISpNotifyCallback*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.notify_callback.call(this, wParam, lParam)
     end
@@ -2068,23 +2072,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpNotifySourceVtable,
-    query_interface : Proc(ISpNotifySource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpNotifySource*, UInt32),
-    release : Proc(ISpNotifySource*, UInt32),
-    set_notify_sink : Proc(ISpNotifySource*, Void*, Win32cr::Foundation::HRESULT),
-    set_notify_window_message : Proc(ISpNotifySource*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpNotifySource*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_interface : Proc(ISpNotifySource*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_win32_event : Proc(ISpNotifySource*, Win32cr::Foundation::HRESULT),
-    wait_for_notify_event : Proc(ISpNotifySource*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_event_handle : Proc(ISpNotifySource*, Win32cr::Foundation::HANDLE)
-
+  struct ISpNotifySourceVtable
+    getter query_interface : Proc(ISpNotifySource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpNotifySource*, UInt32)
+    getter release : Proc(ISpNotifySource*, UInt32)
+    getter set_notify_sink : Proc(ISpNotifySource*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_notify_window_message : Proc(ISpNotifySource*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_function : Proc(ISpNotifySource*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_interface : Proc(ISpNotifySource*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_win32_event : Proc(ISpNotifySource*, Win32cr::Foundation::HRESULT)
+    getter wait_for_notify_event : Proc(ISpNotifySource*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_event_handle : Proc(ISpNotifySource*, Win32cr::Foundation::HANDLE)
+    def initialize(@query_interface, @add_ref, @release, @set_notify_sink, @set_notify_window_message, @set_notify_callback_function, @set_notify_callback_interface, @set_notify_win32_event, @wait_for_notify_event, @get_notify_event_handle)
+    end
+  end
 
   @[Extern]
-  record ISpNotifySource, lpVtbl : ISpNotifySourceVtable* do
+  struct ISpNotifySource
     GUID = LibC::GUID.new(0x5eff4aef_u32, 0x8487_u16, 0x11d2_u16, StaticArray[0x96_u8, 0x1c_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0x28_u8])
+    getter lpVtbl : ISpNotifySourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpNotifySource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2119,17 +2127,21 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpNotifySinkVtable,
-    query_interface : Proc(ISpNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpNotifySink*, UInt32),
-    release : Proc(ISpNotifySink*, UInt32),
-    notify : Proc(ISpNotifySink*, Win32cr::Foundation::HRESULT)
-
+  struct ISpNotifySinkVtable
+    getter query_interface : Proc(ISpNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpNotifySink*, UInt32)
+    getter release : Proc(ISpNotifySink*, UInt32)
+    getter notify : Proc(ISpNotifySink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify)
+    end
+  end
 
   @[Extern]
-  record ISpNotifySink, lpVtbl : ISpNotifySinkVtable* do
+  struct ISpNotifySink
     GUID = LibC::GUID.new(0x259684dc_u32, 0x37c3_u16, 0x11d2_u16, StaticArray[0x96_u8, 0x3_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0x28_u8])
+    getter lpVtbl : ISpNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2146,23 +2158,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpNotifyTranslatorVtable,
-    query_interface : Proc(ISpNotifyTranslator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpNotifyTranslator*, UInt32),
-    release : Proc(ISpNotifyTranslator*, UInt32),
-    notify : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HRESULT),
-    init_window_message : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    init_callback : Proc(ISpNotifyTranslator*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    init_sp_notify_callback : Proc(ISpNotifyTranslator*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    init_win32_event : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    wait : Proc(ISpNotifyTranslator*, UInt32, Win32cr::Foundation::HRESULT),
-    get_event_handle : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HANDLE)
-
+  struct ISpNotifyTranslatorVtable
+    getter query_interface : Proc(ISpNotifyTranslator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpNotifyTranslator*, UInt32)
+    getter release : Proc(ISpNotifyTranslator*, UInt32)
+    getter notify : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HRESULT)
+    getter init_window_message : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter init_callback : Proc(ISpNotifyTranslator*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter init_sp_notify_callback : Proc(ISpNotifyTranslator*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter init_win32_event : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter wait : Proc(ISpNotifyTranslator*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_event_handle : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HANDLE)
+    def initialize(@query_interface, @add_ref, @release, @notify, @init_window_message, @init_callback, @init_sp_notify_callback, @init_win32_event, @wait, @get_event_handle)
+    end
+  end
 
   @[Extern]
-  record ISpNotifyTranslator, lpVtbl : ISpNotifyTranslatorVtable* do
+  struct ISpNotifyTranslator
     GUID = LibC::GUID.new(0xaca16614_u32, 0x5d3d_u16, 0x11d2_u16, StaticArray[0x96_u8, 0xe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0x28_u8])
+    getter lpVtbl : ISpNotifyTranslatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpNotifyTranslator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2197,28 +2213,32 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpDataKeyVtable,
-    query_interface : Proc(ISpDataKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpDataKey*, UInt32),
-    release : Proc(ISpDataKey*, UInt32),
-    set_data : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    set_string_value : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_string_value : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_dword : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_dword : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    open_key : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_key : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_key : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_value : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_keys : Proc(ISpDataKey*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    enum_values : Proc(ISpDataKey*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISpDataKeyVtable
+    getter query_interface : Proc(ISpDataKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpDataKey*, UInt32)
+    getter release : Proc(ISpDataKey*, UInt32)
+    getter set_data : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_string_value : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_string_value : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_dword : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dword : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_key : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_key : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_key : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_value : Proc(ISpDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_keys : Proc(ISpDataKey*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter enum_values : Proc(ISpDataKey*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_data, @get_data, @set_string_value, @get_string_value, @set_dword, @get_dword, @open_key, @create_key, @delete_key, @delete_value, @enum_keys, @enum_values)
+    end
+  end
 
   @[Extern]
-  record ISpDataKey, lpVtbl : ISpDataKeyVtable* do
+  struct ISpDataKey
     GUID = LibC::GUID.new(0x14056581_u32, 0xe16c_u16, 0x11d2_u16, StaticArray[0xbb_u8, 0x90_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0xc0_u8])
+    getter lpVtbl : ISpDataKeyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpDataKey*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2268,29 +2288,33 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpRegDataKeyVtable,
-    query_interface : Proc(ISpRegDataKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpRegDataKey*, UInt32),
-    release : Proc(ISpRegDataKey*, UInt32),
-    set_data : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    set_string_value : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_string_value : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_dword : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_dword : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    open_key : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_key : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_key : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_value : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_keys : Proc(ISpRegDataKey*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    enum_values : Proc(ISpRegDataKey*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_key : Proc(ISpRegDataKey*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ISpRegDataKeyVtable
+    getter query_interface : Proc(ISpRegDataKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpRegDataKey*, UInt32)
+    getter release : Proc(ISpRegDataKey*, UInt32)
+    getter set_data : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_string_value : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_string_value : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_dword : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dword : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_key : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_key : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_key : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_value : Proc(ISpRegDataKey*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_keys : Proc(ISpRegDataKey*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter enum_values : Proc(ISpRegDataKey*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_key : Proc(ISpRegDataKey*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_data, @get_data, @set_string_value, @get_string_value, @set_dword, @get_dword, @open_key, @create_key, @delete_key, @delete_value, @enum_keys, @enum_values, @set_key)
+    end
+  end
 
   @[Extern]
-  record ISpRegDataKey, lpVtbl : ISpRegDataKeyVtable* do
+  struct ISpRegDataKey
     GUID = LibC::GUID.new(0x92a66e2b_u32, 0xc830_u16, 0x4149_u16, StaticArray[0x83_u8, 0xdf_u8, 0x6f_u8, 0xc2_u8, 0xba_u8, 0x1e_u8, 0x7a_u8, 0x5b_u8])
+    getter lpVtbl : ISpRegDataKeyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpRegDataKey*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2343,34 +2367,38 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpObjectTokenCategoryVtable,
-    query_interface : Proc(ISpObjectTokenCategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpObjectTokenCategory*, UInt32),
-    release : Proc(ISpObjectTokenCategory*, UInt32),
-    set_data : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    set_string_value : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_string_value : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_dword : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_dword : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    open_key : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_key : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_key : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_value : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_keys : Proc(ISpObjectTokenCategory*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    enum_values : Proc(ISpObjectTokenCategory*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_id : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_data_key : Proc(ISpObjectTokenCategory*, Win32cr::Media::Speech::SPDATAKEYLOCATION, Void**, Win32cr::Foundation::HRESULT),
-    enum_tokens : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_default_token_id : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_default_token_id : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISpObjectTokenCategoryVtable
+    getter query_interface : Proc(ISpObjectTokenCategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpObjectTokenCategory*, UInt32)
+    getter release : Proc(ISpObjectTokenCategory*, UInt32)
+    getter set_data : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_string_value : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_string_value : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_dword : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dword : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_key : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_key : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_key : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_value : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_keys : Proc(ISpObjectTokenCategory*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter enum_values : Proc(ISpObjectTokenCategory*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_id : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_data_key : Proc(ISpObjectTokenCategory*, Win32cr::Media::Speech::SPDATAKEYLOCATION, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_tokens : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_default_token_id : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_default_token_id : Proc(ISpObjectTokenCategory*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_data, @get_data, @set_string_value, @get_string_value, @set_dword, @get_dword, @open_key, @create_key, @delete_key, @delete_value, @enum_keys, @enum_values, @set_id, @get_id, @get_data_key, @enum_tokens, @set_default_token_id, @get_default_token_id)
+    end
+  end
 
   @[Extern]
-  record ISpObjectTokenCategory, lpVtbl : ISpObjectTokenCategoryVtable* do
+  struct ISpObjectTokenCategory
     GUID = LibC::GUID.new(0x2d3d3845_u32, 0x39af_u16, 0x4850_u16, StaticArray[0xbb_u8, 0xf9_u8, 0x40_u8, 0xb4_u8, 0x97_u8, 0x80_u8, 0x1_u8, 0x1d_u8])
+    getter lpVtbl : ISpObjectTokenCategoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpObjectTokenCategory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2438,38 +2466,42 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpObjectTokenVtable,
-    query_interface : Proc(ISpObjectToken*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpObjectToken*, UInt32),
-    release : Proc(ISpObjectToken*, UInt32),
-    set_data : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    set_string_value : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_string_value : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_dword : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_dword : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    open_key : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_key : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_key : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_value : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_keys : Proc(ISpObjectToken*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    enum_values : Proc(ISpObjectToken*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_id : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_category : Proc(ISpObjectToken*, Void**, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(ISpObjectToken*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_storage_file_name : Proc(ISpObjectToken*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    remove_storage_file_name : Proc(ISpObjectToken*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISpObjectToken*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_ui_supported : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    display_ui : Proc(ISpObjectToken*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    matches_attributes : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISpObjectTokenVtable
+    getter query_interface : Proc(ISpObjectToken*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpObjectToken*, UInt32)
+    getter release : Proc(ISpObjectToken*, UInt32)
+    getter set_data : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_string_value : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_string_value : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_dword : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dword : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_key : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_key : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_key : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_value : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_keys : Proc(ISpObjectToken*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter enum_values : Proc(ISpObjectToken*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_id : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_category : Proc(ISpObjectToken*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(ISpObjectToken*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_storage_file_name : Proc(ISpObjectToken*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter remove_storage_file_name : Proc(ISpObjectToken*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISpObjectToken*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_ui_supported : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter display_ui : Proc(ISpObjectToken*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter matches_attributes : Proc(ISpObjectToken*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_data, @get_data, @set_string_value, @get_string_value, @set_dword, @get_dword, @open_key, @create_key, @delete_key, @delete_value, @enum_keys, @enum_values, @set_id, @get_id, @get_category, @create_instance, @get_storage_file_name, @remove_storage_file_name, @remove, @is_ui_supported, @display_ui, @matches_attributes)
+    end
+  end
 
   @[Extern]
-  record ISpObjectToken, lpVtbl : ISpObjectTokenVtable* do
+  struct ISpObjectToken
     GUID = LibC::GUID.new(0x14056589_u32, 0xe16c_u16, 0x11d2_u16, StaticArray[0xbb_u8, 0x90_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0xc0_u8])
+    getter lpVtbl : ISpObjectTokenVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpObjectToken*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2549,39 +2581,43 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpObjectTokenInitVtable,
-    query_interface : Proc(ISpObjectTokenInit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpObjectTokenInit*, UInt32),
-    release : Proc(ISpObjectTokenInit*, UInt32),
-    set_data : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    set_string_value : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_string_value : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_dword : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_dword : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    open_key : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_key : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_key : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_value : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_keys : Proc(ISpObjectTokenInit*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    enum_values : Proc(ISpObjectTokenInit*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_id : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_category : Proc(ISpObjectTokenInit*, Void**, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(ISpObjectTokenInit*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_storage_file_name : Proc(ISpObjectTokenInit*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    remove_storage_file_name : Proc(ISpObjectTokenInit*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISpObjectTokenInit*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_ui_supported : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    display_ui : Proc(ISpObjectTokenInit*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    matches_attributes : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    init_from_data_key : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpObjectTokenInitVtable
+    getter query_interface : Proc(ISpObjectTokenInit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpObjectTokenInit*, UInt32)
+    getter release : Proc(ISpObjectTokenInit*, UInt32)
+    getter set_data : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_string_value : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_string_value : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_dword : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dword : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_key : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_key : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_key : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_value : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_keys : Proc(ISpObjectTokenInit*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter enum_values : Proc(ISpObjectTokenInit*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_id : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_category : Proc(ISpObjectTokenInit*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(ISpObjectTokenInit*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_storage_file_name : Proc(ISpObjectTokenInit*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter remove_storage_file_name : Proc(ISpObjectTokenInit*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISpObjectTokenInit*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_ui_supported : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter display_ui : Proc(ISpObjectTokenInit*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter matches_attributes : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter init_from_data_key : Proc(ISpObjectTokenInit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_data, @get_data, @set_string_value, @get_string_value, @set_dword, @get_dword, @open_key, @create_key, @delete_key, @delete_value, @enum_keys, @enum_values, @set_id, @get_id, @get_category, @create_instance, @get_storage_file_name, @remove_storage_file_name, @remove, @is_ui_supported, @display_ui, @matches_attributes, @init_from_data_key)
+    end
+  end
 
   @[Extern]
-  record ISpObjectTokenInit, lpVtbl : ISpObjectTokenInitVtable* do
+  struct ISpObjectTokenInit
     GUID = LibC::GUID.new(0xb8aab0cf_u32, 0x346f_u16, 0x49d8_u16, StaticArray[0x94_u8, 0x99_u8, 0xc8_u8, 0xb0_u8, 0x3f_u8, 0x16_u8, 0x1d_u8, 0x51_u8])
+    getter lpVtbl : ISpObjectTokenInitVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpObjectTokenInit*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2664,22 +2700,26 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record IEnumSpObjectTokensVtable,
-    query_interface : Proc(IEnumSpObjectTokens*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumSpObjectTokens*, UInt32),
-    release : Proc(IEnumSpObjectTokens*, UInt32),
-    next__ : Proc(IEnumSpObjectTokens*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumSpObjectTokens*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumSpObjectTokens*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumSpObjectTokens*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IEnumSpObjectTokens*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumSpObjectTokens*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumSpObjectTokensVtable
+    getter query_interface : Proc(IEnumSpObjectTokens*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumSpObjectTokens*, UInt32)
+    getter release : Proc(IEnumSpObjectTokens*, UInt32)
+    getter next__ : Proc(IEnumSpObjectTokens*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumSpObjectTokens*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumSpObjectTokens*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumSpObjectTokens*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IEnumSpObjectTokens*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumSpObjectTokens*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @item, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumSpObjectTokens, lpVtbl : IEnumSpObjectTokensVtable* do
+  struct IEnumSpObjectTokens
     GUID = LibC::GUID.new(0x6b64f9e_u32, 0x7fda_u16, 0x11d2_u16, StaticArray[0xb4_u8, 0xf2_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x73_u8, 0x96_u8])
+    getter lpVtbl : IEnumSpObjectTokensVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumSpObjectTokens*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2711,18 +2751,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpObjectWithTokenVtable,
-    query_interface : Proc(ISpObjectWithToken*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpObjectWithToken*, UInt32),
-    release : Proc(ISpObjectWithToken*, UInt32),
-    set_object_token : Proc(ISpObjectWithToken*, Void*, Win32cr::Foundation::HRESULT),
-    get_object_token : Proc(ISpObjectWithToken*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpObjectWithTokenVtable
+    getter query_interface : Proc(ISpObjectWithToken*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpObjectWithToken*, UInt32)
+    getter release : Proc(ISpObjectWithToken*, UInt32)
+    getter set_object_token : Proc(ISpObjectWithToken*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_object_token : Proc(ISpObjectWithToken*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_object_token, @get_object_token)
+    end
+  end
 
   @[Extern]
-  record ISpObjectWithToken, lpVtbl : ISpObjectWithTokenVtable* do
+  struct ISpObjectWithToken
     GUID = LibC::GUID.new(0x5b559f40_u32, 0xe952_u16, 0x11d2_u16, StaticArray[0xbb_u8, 0x91_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0xc0_u8])
+    getter lpVtbl : ISpObjectWithTokenVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpObjectWithToken*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2742,19 +2786,23 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpResourceManagerVtable,
-    query_interface : Proc(ISpResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpResourceManager*, UInt32),
-    release : Proc(ISpResourceManager*, UInt32),
-    query_service : Proc(ISpResourceManager*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_object : Proc(ISpResourceManager*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_object : Proc(ISpResourceManager*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpResourceManagerVtable
+    getter query_interface : Proc(ISpResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpResourceManager*, UInt32)
+    getter release : Proc(ISpResourceManager*, UInt32)
+    getter query_service : Proc(ISpResourceManager*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_object : Proc(ISpResourceManager*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_object : Proc(ISpResourceManager*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_service, @set_object, @get_object)
+    end
+  end
 
   @[Extern]
-  record ISpResourceManager, lpVtbl : ISpResourceManagerVtable* do
+  struct ISpResourceManager
     GUID = LibC::GUID.new(0x93384e18_u32, 0x5014_u16, 0x43d5_u16, StaticArray[0xad_u8, 0xbb_u8, 0xa7_u8, 0x8e_u8, 0x5_u8, 0x59_u8, 0x26_u8, 0xbd_u8])
+    getter lpVtbl : ISpResourceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpResourceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2777,26 +2825,30 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpEventSourceVtable,
-    query_interface : Proc(ISpEventSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpEventSource*, UInt32),
-    release : Proc(ISpEventSource*, UInt32),
-    set_notify_sink : Proc(ISpEventSource*, Void*, Win32cr::Foundation::HRESULT),
-    set_notify_window_message : Proc(ISpEventSource*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpEventSource*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_interface : Proc(ISpEventSource*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_win32_event : Proc(ISpEventSource*, Win32cr::Foundation::HRESULT),
-    wait_for_notify_event : Proc(ISpEventSource*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_event_handle : Proc(ISpEventSource*, Win32cr::Foundation::HANDLE),
-    set_interest : Proc(ISpEventSource*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    get_events : Proc(ISpEventSource*, UInt32, Win32cr::Media::Speech::SPEVENT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(ISpEventSource*, Win32cr::Media::Speech::SPEVENTSOURCEINFO*, Win32cr::Foundation::HRESULT)
-
+  struct ISpEventSourceVtable
+    getter query_interface : Proc(ISpEventSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpEventSource*, UInt32)
+    getter release : Proc(ISpEventSource*, UInt32)
+    getter set_notify_sink : Proc(ISpEventSource*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_notify_window_message : Proc(ISpEventSource*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_function : Proc(ISpEventSource*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_interface : Proc(ISpEventSource*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_win32_event : Proc(ISpEventSource*, Win32cr::Foundation::HRESULT)
+    getter wait_for_notify_event : Proc(ISpEventSource*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_event_handle : Proc(ISpEventSource*, Win32cr::Foundation::HANDLE)
+    getter set_interest : Proc(ISpEventSource*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_events : Proc(ISpEventSource*, UInt32, Win32cr::Media::Speech::SPEVENT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(ISpEventSource*, Win32cr::Media::Speech::SPEVENTSOURCEINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_notify_sink, @set_notify_window_message, @set_notify_callback_function, @set_notify_callback_interface, @set_notify_win32_event, @wait_for_notify_event, @get_notify_event_handle, @set_interest, @get_events, @get_info)
+    end
+  end
 
   @[Extern]
-  record ISpEventSource, lpVtbl : ISpEventSourceVtable* do
+  struct ISpEventSource
     GUID = LibC::GUID.new(0xbe7a9cce_u32, 0x5f9e_u16, 0x11d2_u16, StaticArray[0x96_u8, 0xf_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0x28_u8])
+    getter lpVtbl : ISpEventSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpEventSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2840,27 +2892,31 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpEventSource2Vtable,
-    query_interface : Proc(ISpEventSource2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpEventSource2*, UInt32),
-    release : Proc(ISpEventSource2*, UInt32),
-    set_notify_sink : Proc(ISpEventSource2*, Void*, Win32cr::Foundation::HRESULT),
-    set_notify_window_message : Proc(ISpEventSource2*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpEventSource2*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_interface : Proc(ISpEventSource2*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_win32_event : Proc(ISpEventSource2*, Win32cr::Foundation::HRESULT),
-    wait_for_notify_event : Proc(ISpEventSource2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_event_handle : Proc(ISpEventSource2*, Win32cr::Foundation::HANDLE),
-    set_interest : Proc(ISpEventSource2*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    get_events : Proc(ISpEventSource2*, UInt32, Win32cr::Media::Speech::SPEVENT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(ISpEventSource2*, Win32cr::Media::Speech::SPEVENTSOURCEINFO*, Win32cr::Foundation::HRESULT),
-    get_events_ex : Proc(ISpEventSource2*, UInt32, Win32cr::Media::Speech::SPEVENTEX*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpEventSource2Vtable
+    getter query_interface : Proc(ISpEventSource2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpEventSource2*, UInt32)
+    getter release : Proc(ISpEventSource2*, UInt32)
+    getter set_notify_sink : Proc(ISpEventSource2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_notify_window_message : Proc(ISpEventSource2*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_function : Proc(ISpEventSource2*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_interface : Proc(ISpEventSource2*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_win32_event : Proc(ISpEventSource2*, Win32cr::Foundation::HRESULT)
+    getter wait_for_notify_event : Proc(ISpEventSource2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_event_handle : Proc(ISpEventSource2*, Win32cr::Foundation::HANDLE)
+    getter set_interest : Proc(ISpEventSource2*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_events : Proc(ISpEventSource2*, UInt32, Win32cr::Media::Speech::SPEVENT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(ISpEventSource2*, Win32cr::Media::Speech::SPEVENTSOURCEINFO*, Win32cr::Foundation::HRESULT)
+    getter get_events_ex : Proc(ISpEventSource2*, UInt32, Win32cr::Media::Speech::SPEVENTEX*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_notify_sink, @set_notify_window_message, @set_notify_callback_function, @set_notify_callback_interface, @set_notify_win32_event, @wait_for_notify_event, @get_notify_event_handle, @set_interest, @get_events, @get_info, @get_events_ex)
+    end
+  end
 
   @[Extern]
-  record ISpEventSource2, lpVtbl : ISpEventSource2Vtable* do
+  struct ISpEventSource2
     GUID = LibC::GUID.new(0x2373a435_u32, 0x6a4b_u16, 0x429e_u16, StaticArray[0xa6_u8, 0xac_u8, 0xd4_u8, 0x23_u8, 0x1a_u8, 0x61_u8, 0x97_u8, 0x5b_u8])
+    getter lpVtbl : ISpEventSource2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpEventSource2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2907,18 +2963,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpEventSinkVtable,
-    query_interface : Proc(ISpEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpEventSink*, UInt32),
-    release : Proc(ISpEventSink*, UInt32),
-    add_events : Proc(ISpEventSink*, Win32cr::Media::Speech::SPEVENT*, UInt32, Win32cr::Foundation::HRESULT),
-    get_event_interest : Proc(ISpEventSink*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct ISpEventSinkVtable
+    getter query_interface : Proc(ISpEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpEventSink*, UInt32)
+    getter release : Proc(ISpEventSink*, UInt32)
+    getter add_events : Proc(ISpEventSink*, Win32cr::Media::Speech::SPEVENT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_event_interest : Proc(ISpEventSink*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_events, @get_event_interest)
+    end
+  end
 
   @[Extern]
-  record ISpEventSink, lpVtbl : ISpEventSinkVtable* do
+  struct ISpEventSink
     GUID = LibC::GUID.new(0xbe7a9cc9_u32, 0x5f9e_u16, 0x11d2_u16, StaticArray[0x96_u8, 0xf_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0x28_u8])
+    getter lpVtbl : ISpEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2938,28 +2998,32 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpStreamFormatVtable,
-    query_interface : Proc(ISpStreamFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpStreamFormat*, UInt32),
-    release : Proc(ISpStreamFormat*, UInt32),
-    read : Proc(ISpStreamFormat*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpStreamFormat*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpStreamFormat*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(ISpStreamFormat*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(ISpStreamFormat*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpStreamFormat*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(ISpStreamFormat*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(ISpStreamFormat*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(ISpStreamFormat*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(ISpStreamFormat*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(ISpStreamFormat*, Void**, Win32cr::Foundation::HRESULT),
-    get_format : Proc(ISpStreamFormat*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
-
+  struct ISpStreamFormatVtable
+    getter query_interface : Proc(ISpStreamFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpStreamFormat*, UInt32)
+    getter release : Proc(ISpStreamFormat*, UInt32)
+    getter read : Proc(ISpStreamFormat*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpStreamFormat*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpStreamFormat*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(ISpStreamFormat*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(ISpStreamFormat*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpStreamFormat*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(ISpStreamFormat*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(ISpStreamFormat*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(ISpStreamFormat*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(ISpStreamFormat*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ISpStreamFormat*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(ISpStreamFormat*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @get_format)
+    end
+  end
 
   @[Extern]
-  record ISpStreamFormat, lpVtbl : ISpStreamFormatVtable* do
+  struct ISpStreamFormat
     GUID = LibC::GUID.new(0xbed530be_u32, 0x2606_u16, 0x4f4d_u16, StaticArray[0xa1_u8, 0xc0_u8, 0x54_u8, 0xc5_u8, 0xcd_u8, 0xa5_u8, 0x56_u8, 0x6f_u8])
+    getter lpVtbl : ISpStreamFormatVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpStreamFormat*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3009,32 +3073,36 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpStreamVtable,
-    query_interface : Proc(ISpStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpStream*, UInt32),
-    release : Proc(ISpStream*, UInt32),
-    read : Proc(ISpStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpStream*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(ISpStream*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(ISpStream*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpStream*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(ISpStream*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(ISpStream*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(ISpStream*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(ISpStream*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(ISpStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_format : Proc(ISpStream*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    set_base_stream : Proc(ISpStream*, Void*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_base_stream : Proc(ISpStream*, Void**, Win32cr::Foundation::HRESULT),
-    bind_to_file : Proc(ISpStream*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPFILEMODE, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt64, Win32cr::Foundation::HRESULT),
-    close : Proc(ISpStream*, Win32cr::Foundation::HRESULT)
-
+  struct ISpStreamVtable
+    getter query_interface : Proc(ISpStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpStream*, UInt32)
+    getter release : Proc(ISpStream*, UInt32)
+    getter read : Proc(ISpStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpStream*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(ISpStream*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(ISpStream*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpStream*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(ISpStream*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(ISpStream*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(ISpStream*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(ISpStream*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ISpStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(ISpStream*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter set_base_stream : Proc(ISpStream*, Void*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_base_stream : Proc(ISpStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter bind_to_file : Proc(ISpStream*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPFILEMODE, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt64, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ISpStream*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @get_format, @set_base_stream, @get_base_stream, @bind_to_file, @close)
+    end
+  end
 
   @[Extern]
-  record ISpStream, lpVtbl : ISpStreamVtable* do
+  struct ISpStream
     GUID = LibC::GUID.new(0x12e3cca9_u32, 0x7518_u16, 0x44c5_u16, StaticArray[0xa5_u8, 0xe7_u8, 0xba_u8, 0x5a_u8, 0x79_u8, 0xcb_u8, 0x92_u8, 0x9e_u8])
+    getter lpVtbl : ISpStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3096,34 +3164,38 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpStreamFormatConverterVtable,
-    query_interface : Proc(ISpStreamFormatConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpStreamFormatConverter*, UInt32),
-    release : Proc(ISpStreamFormatConverter*, UInt32),
-    read : Proc(ISpStreamFormatConverter*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpStreamFormatConverter*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpStreamFormatConverter*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(ISpStreamFormatConverter*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(ISpStreamFormatConverter*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpStreamFormatConverter*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(ISpStreamFormatConverter*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(ISpStreamFormatConverter*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(ISpStreamFormatConverter*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(ISpStreamFormatConverter*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(ISpStreamFormatConverter*, Void**, Win32cr::Foundation::HRESULT),
-    get_format : Proc(ISpStreamFormatConverter*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    set_base_stream : Proc(ISpStreamFormatConverter*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_base_stream : Proc(ISpStreamFormatConverter*, Void**, Win32cr::Foundation::HRESULT),
-    set_format : Proc(ISpStreamFormatConverter*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    reset_seek_position : Proc(ISpStreamFormatConverter*, Win32cr::Foundation::HRESULT),
-    scale_converted_to_base_offset : Proc(ISpStreamFormatConverter*, UInt64, UInt64*, Win32cr::Foundation::HRESULT),
-    scale_base_to_converted_offset : Proc(ISpStreamFormatConverter*, UInt64, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct ISpStreamFormatConverterVtable
+    getter query_interface : Proc(ISpStreamFormatConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpStreamFormatConverter*, UInt32)
+    getter release : Proc(ISpStreamFormatConverter*, UInt32)
+    getter read : Proc(ISpStreamFormatConverter*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpStreamFormatConverter*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpStreamFormatConverter*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(ISpStreamFormatConverter*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(ISpStreamFormatConverter*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpStreamFormatConverter*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(ISpStreamFormatConverter*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(ISpStreamFormatConverter*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(ISpStreamFormatConverter*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(ISpStreamFormatConverter*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ISpStreamFormatConverter*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(ISpStreamFormatConverter*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter set_base_stream : Proc(ISpStreamFormatConverter*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_base_stream : Proc(ISpStreamFormatConverter*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(ISpStreamFormatConverter*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter reset_seek_position : Proc(ISpStreamFormatConverter*, Win32cr::Foundation::HRESULT)
+    getter scale_converted_to_base_offset : Proc(ISpStreamFormatConverter*, UInt64, UInt64*, Win32cr::Foundation::HRESULT)
+    getter scale_base_to_converted_offset : Proc(ISpStreamFormatConverter*, UInt64, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @get_format, @set_base_stream, @get_base_stream, @set_format, @reset_seek_position, @scale_converted_to_base_offset, @scale_base_to_converted_offset)
+    end
+  end
 
   @[Extern]
-  record ISpStreamFormatConverter, lpVtbl : ISpStreamFormatConverterVtable* do
+  struct ISpStreamFormatConverter
     GUID = LibC::GUID.new(0x678a932c_u32, 0xea71_u16, 0x4446_u16, StaticArray[0x9b_u8, 0x41_u8, 0x78_u8, 0xfd_u8, 0xa6_u8, 0x28_u8, 0xa_u8, 0x29_u8])
+    getter lpVtbl : ISpStreamFormatConverterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpStreamFormatConverter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3191,39 +3263,43 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpAudioVtable,
-    query_interface : Proc(ISpAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpAudio*, UInt32),
-    release : Proc(ISpAudio*, UInt32),
-    read : Proc(ISpAudio*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpAudio*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpAudio*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(ISpAudio*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(ISpAudio*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpAudio*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(ISpAudio*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(ISpAudio*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(ISpAudio*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(ISpAudio*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(ISpAudio*, Void**, Win32cr::Foundation::HRESULT),
-    get_format : Proc(ISpAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    set_state : Proc(ISpAudio*, Win32cr::Media::Speech::SPAUDIOSTATE, UInt64, Win32cr::Foundation::HRESULT),
-    set_format : Proc(ISpAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ISpAudio*, Win32cr::Media::Speech::SPAUDIOSTATUS*, Win32cr::Foundation::HRESULT),
-    set_buffer_info : Proc(ISpAudio*, Win32cr::Media::Speech::SPAUDIOBUFFERINFO*, Win32cr::Foundation::HRESULT),
-    get_buffer_info : Proc(ISpAudio*, Win32cr::Media::Speech::SPAUDIOBUFFERINFO*, Win32cr::Foundation::HRESULT),
-    get_default_format : Proc(ISpAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    event_handle : Proc(ISpAudio*, Win32cr::Foundation::HANDLE),
-    get_volume_level : Proc(ISpAudio*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_volume_level : Proc(ISpAudio*, UInt32, Win32cr::Foundation::HRESULT),
-    get_buffer_notify_size : Proc(ISpAudio*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_buffer_notify_size : Proc(ISpAudio*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpAudioVtable
+    getter query_interface : Proc(ISpAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpAudio*, UInt32)
+    getter release : Proc(ISpAudio*, UInt32)
+    getter read : Proc(ISpAudio*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpAudio*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpAudio*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(ISpAudio*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(ISpAudio*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpAudio*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(ISpAudio*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(ISpAudio*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(ISpAudio*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(ISpAudio*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ISpAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(ISpAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(ISpAudio*, Win32cr::Media::Speech::SPAUDIOSTATE, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(ISpAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ISpAudio*, Win32cr::Media::Speech::SPAUDIOSTATUS*, Win32cr::Foundation::HRESULT)
+    getter set_buffer_info : Proc(ISpAudio*, Win32cr::Media::Speech::SPAUDIOBUFFERINFO*, Win32cr::Foundation::HRESULT)
+    getter get_buffer_info : Proc(ISpAudio*, Win32cr::Media::Speech::SPAUDIOBUFFERINFO*, Win32cr::Foundation::HRESULT)
+    getter get_default_format : Proc(ISpAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter event_handle : Proc(ISpAudio*, Win32cr::Foundation::HANDLE)
+    getter get_volume_level : Proc(ISpAudio*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_volume_level : Proc(ISpAudio*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_buffer_notify_size : Proc(ISpAudio*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_buffer_notify_size : Proc(ISpAudio*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @get_format, @set_state, @set_format, @get_status, @set_buffer_info, @get_buffer_info, @get_default_format, @event_handle, @get_volume_level, @set_volume_level, @get_buffer_notify_size, @set_buffer_notify_size)
+    end
+  end
 
   @[Extern]
-  record ISpAudio, lpVtbl : ISpAudioVtable* do
+  struct ISpAudio
     GUID = LibC::GUID.new(0xc05c768f_u32, 0xfae8_u16, 0x4ec2_u16, StaticArray[0x8e_u8, 0x7_u8, 0x33_u8, 0x83_u8, 0x21_u8, 0xc1_u8, 0x24_u8, 0x52_u8])
+    getter lpVtbl : ISpAudioVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpAudio*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3306,44 +3382,48 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpMMSysAudioVtable,
-    query_interface : Proc(ISpMMSysAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpMMSysAudio*, UInt32),
-    release : Proc(ISpMMSysAudio*, UInt32),
-    read : Proc(ISpMMSysAudio*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpMMSysAudio*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpMMSysAudio*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(ISpMMSysAudio*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(ISpMMSysAudio*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpMMSysAudio*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(ISpMMSysAudio*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(ISpMMSysAudio*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(ISpMMSysAudio*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(ISpMMSysAudio*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(ISpMMSysAudio*, Void**, Win32cr::Foundation::HRESULT),
-    get_format : Proc(ISpMMSysAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    set_state : Proc(ISpMMSysAudio*, Win32cr::Media::Speech::SPAUDIOSTATE, UInt64, Win32cr::Foundation::HRESULT),
-    set_format : Proc(ISpMMSysAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ISpMMSysAudio*, Win32cr::Media::Speech::SPAUDIOSTATUS*, Win32cr::Foundation::HRESULT),
-    set_buffer_info : Proc(ISpMMSysAudio*, Win32cr::Media::Speech::SPAUDIOBUFFERINFO*, Win32cr::Foundation::HRESULT),
-    get_buffer_info : Proc(ISpMMSysAudio*, Win32cr::Media::Speech::SPAUDIOBUFFERINFO*, Win32cr::Foundation::HRESULT),
-    get_default_format : Proc(ISpMMSysAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    event_handle : Proc(ISpMMSysAudio*, Win32cr::Foundation::HANDLE),
-    get_volume_level : Proc(ISpMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_volume_level : Proc(ISpMMSysAudio*, UInt32, Win32cr::Foundation::HRESULT),
-    get_buffer_notify_size : Proc(ISpMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_buffer_notify_size : Proc(ISpMMSysAudio*, UInt32, Win32cr::Foundation::HRESULT),
-    get_device_id : Proc(ISpMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_device_id : Proc(ISpMMSysAudio*, UInt32, Win32cr::Foundation::HRESULT),
-    get_mm_handle : Proc(ISpMMSysAudio*, Void**, Win32cr::Foundation::HRESULT),
-    get_line_id : Proc(ISpMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_line_id : Proc(ISpMMSysAudio*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpMMSysAudioVtable
+    getter query_interface : Proc(ISpMMSysAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpMMSysAudio*, UInt32)
+    getter release : Proc(ISpMMSysAudio*, UInt32)
+    getter read : Proc(ISpMMSysAudio*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpMMSysAudio*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpMMSysAudio*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(ISpMMSysAudio*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(ISpMMSysAudio*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpMMSysAudio*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(ISpMMSysAudio*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(ISpMMSysAudio*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(ISpMMSysAudio*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(ISpMMSysAudio*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ISpMMSysAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(ISpMMSysAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(ISpMMSysAudio*, Win32cr::Media::Speech::SPAUDIOSTATE, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(ISpMMSysAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ISpMMSysAudio*, Win32cr::Media::Speech::SPAUDIOSTATUS*, Win32cr::Foundation::HRESULT)
+    getter set_buffer_info : Proc(ISpMMSysAudio*, Win32cr::Media::Speech::SPAUDIOBUFFERINFO*, Win32cr::Foundation::HRESULT)
+    getter get_buffer_info : Proc(ISpMMSysAudio*, Win32cr::Media::Speech::SPAUDIOBUFFERINFO*, Win32cr::Foundation::HRESULT)
+    getter get_default_format : Proc(ISpMMSysAudio*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter event_handle : Proc(ISpMMSysAudio*, Win32cr::Foundation::HANDLE)
+    getter get_volume_level : Proc(ISpMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_volume_level : Proc(ISpMMSysAudio*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_buffer_notify_size : Proc(ISpMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_buffer_notify_size : Proc(ISpMMSysAudio*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_device_id : Proc(ISpMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_device_id : Proc(ISpMMSysAudio*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_mm_handle : Proc(ISpMMSysAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_line_id : Proc(ISpMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_line_id : Proc(ISpMMSysAudio*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @get_format, @set_state, @set_format, @get_status, @set_buffer_info, @get_buffer_info, @get_default_format, @event_handle, @get_volume_level, @set_volume_level, @get_buffer_notify_size, @set_buffer_notify_size, @get_device_id, @set_device_id, @get_mm_handle, @get_line_id, @set_line_id)
+    end
+  end
 
   @[Extern]
-  record ISpMMSysAudio, lpVtbl : ISpMMSysAudioVtable* do
+  struct ISpMMSysAudio
     GUID = LibC::GUID.new(0x15806f6e_u32, 0x1d70_u16, 0x4b48_u16, StaticArray[0x98_u8, 0xe6_u8, 0x3b_u8, 0x1a_u8, 0x0_u8, 0x75_u8, 0x9_u8, 0xab_u8])
+    getter lpVtbl : ISpMMSysAudioVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpMMSysAudio*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3441,18 +3521,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpTranscriptVtable,
-    query_interface : Proc(ISpTranscript*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpTranscript*, UInt32),
-    release : Proc(ISpTranscript*, UInt32),
-    get_transcript : Proc(ISpTranscript*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    append_transcript : Proc(ISpTranscript*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISpTranscriptVtable
+    getter query_interface : Proc(ISpTranscript*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpTranscript*, UInt32)
+    getter release : Proc(ISpTranscript*, UInt32)
+    getter get_transcript : Proc(ISpTranscript*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter append_transcript : Proc(ISpTranscript*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_transcript, @append_transcript)
+    end
+  end
 
   @[Extern]
-  record ISpTranscript, lpVtbl : ISpTranscriptVtable* do
+  struct ISpTranscript
     GUID = LibC::GUID.new(0x10f63bce_u32, 0x201a_u16, 0x11d3_u16, StaticArray[0xac_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0xc0_u8])
+    getter lpVtbl : ISpTranscriptVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpTranscript*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3472,22 +3556,26 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpLexiconVtable,
-    query_interface : Proc(ISpLexicon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpLexicon*, UInt32),
-    release : Proc(ISpLexicon*, UInt32),
-    get_pronunciations : Proc(ISpLexicon*, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Media::Speech::SPWORDPRONUNCIATIONLIST*, Win32cr::Foundation::HRESULT),
-    add_pronunciation : Proc(ISpLexicon*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPPARTOFSPEECH, UInt16*, Win32cr::Foundation::HRESULT),
-    remove_pronunciation : Proc(ISpLexicon*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPPARTOFSPEECH, UInt16*, Win32cr::Foundation::HRESULT),
-    get_generation : Proc(ISpLexicon*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_generation_change : Proc(ISpLexicon*, UInt32, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT),
-    get_words : Proc(ISpLexicon*, UInt32, UInt32*, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT)
-
+  struct ISpLexiconVtable
+    getter query_interface : Proc(ISpLexicon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpLexicon*, UInt32)
+    getter release : Proc(ISpLexicon*, UInt32)
+    getter get_pronunciations : Proc(ISpLexicon*, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Media::Speech::SPWORDPRONUNCIATIONLIST*, Win32cr::Foundation::HRESULT)
+    getter add_pronunciation : Proc(ISpLexicon*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPPARTOFSPEECH, UInt16*, Win32cr::Foundation::HRESULT)
+    getter remove_pronunciation : Proc(ISpLexicon*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPPARTOFSPEECH, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_generation : Proc(ISpLexicon*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_generation_change : Proc(ISpLexicon*, UInt32, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT)
+    getter get_words : Proc(ISpLexicon*, UInt32, UInt32*, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_pronunciations, @add_pronunciation, @remove_pronunciation, @get_generation, @get_generation_change, @get_words)
+    end
+  end
 
   @[Extern]
-  record ISpLexicon, lpVtbl : ISpLexiconVtable* do
+  struct ISpLexicon
     GUID = LibC::GUID.new(0xda41a7c2_u32, 0x5383_u16, 0x4db2_u16, StaticArray[0x91_u8, 0x6b_u8, 0x6c_u8, 0x17_u8, 0x19_u8, 0xe3_u8, 0xdb_u8, 0x58_u8])
+    getter lpVtbl : ISpLexiconVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpLexicon*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3519,23 +3607,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpContainerLexiconVtable,
-    query_interface : Proc(ISpContainerLexicon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpContainerLexicon*, UInt32),
-    release : Proc(ISpContainerLexicon*, UInt32),
-    get_pronunciations : Proc(ISpContainerLexicon*, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Media::Speech::SPWORDPRONUNCIATIONLIST*, Win32cr::Foundation::HRESULT),
-    add_pronunciation : Proc(ISpContainerLexicon*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPPARTOFSPEECH, UInt16*, Win32cr::Foundation::HRESULT),
-    remove_pronunciation : Proc(ISpContainerLexicon*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPPARTOFSPEECH, UInt16*, Win32cr::Foundation::HRESULT),
-    get_generation : Proc(ISpContainerLexicon*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_generation_change : Proc(ISpContainerLexicon*, UInt32, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT),
-    get_words : Proc(ISpContainerLexicon*, UInt32, UInt32*, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT),
-    add_lexicon : Proc(ISpContainerLexicon*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpContainerLexiconVtable
+    getter query_interface : Proc(ISpContainerLexicon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpContainerLexicon*, UInt32)
+    getter release : Proc(ISpContainerLexicon*, UInt32)
+    getter get_pronunciations : Proc(ISpContainerLexicon*, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Media::Speech::SPWORDPRONUNCIATIONLIST*, Win32cr::Foundation::HRESULT)
+    getter add_pronunciation : Proc(ISpContainerLexicon*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPPARTOFSPEECH, UInt16*, Win32cr::Foundation::HRESULT)
+    getter remove_pronunciation : Proc(ISpContainerLexicon*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPPARTOFSPEECH, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_generation : Proc(ISpContainerLexicon*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_generation_change : Proc(ISpContainerLexicon*, UInt32, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT)
+    getter get_words : Proc(ISpContainerLexicon*, UInt32, UInt32*, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT)
+    getter add_lexicon : Proc(ISpContainerLexicon*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_pronunciations, @add_pronunciation, @remove_pronunciation, @get_generation, @get_generation_change, @get_words, @add_lexicon)
+    end
+  end
 
   @[Extern]
-  record ISpContainerLexicon, lpVtbl : ISpContainerLexiconVtable* do
+  struct ISpContainerLexicon
     GUID = LibC::GUID.new(0x8565572f_u32, 0xc094_u16, 0x41cc_u16, StaticArray[0xb5_u8, 0x6e_u8, 0x10_u8, 0xbd_u8, 0x9c_u8, 0x3f_u8, 0xf0_u8, 0x44_u8])
+    getter lpVtbl : ISpContainerLexiconVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpContainerLexicon*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3570,24 +3662,28 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpShortcutVtable,
-    query_interface : Proc(ISpShortcut*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpShortcut*, UInt32),
-    release : Proc(ISpShortcut*, UInt32),
-    add_shortcut : Proc(ISpShortcut*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPSHORTCUTTYPE, Win32cr::Foundation::HRESULT),
-    remove_shortcut : Proc(ISpShortcut*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPSHORTCUTTYPE, Win32cr::Foundation::HRESULT),
-    get_shortcuts : Proc(ISpShortcut*, UInt16, Win32cr::Media::Speech::SPSHORTCUTPAIRLIST*, Win32cr::Foundation::HRESULT),
-    get_generation : Proc(ISpShortcut*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_words_from_generation_change : Proc(ISpShortcut*, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT),
-    get_words : Proc(ISpShortcut*, UInt32*, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT),
-    get_shortcuts_for_generation : Proc(ISpShortcut*, UInt32*, UInt32*, Win32cr::Media::Speech::SPSHORTCUTPAIRLIST*, Win32cr::Foundation::HRESULT),
-    get_generation_change : Proc(ISpShortcut*, UInt32*, Win32cr::Media::Speech::SPSHORTCUTPAIRLIST*, Win32cr::Foundation::HRESULT)
-
+  struct ISpShortcutVtable
+    getter query_interface : Proc(ISpShortcut*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpShortcut*, UInt32)
+    getter release : Proc(ISpShortcut*, UInt32)
+    getter add_shortcut : Proc(ISpShortcut*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPSHORTCUTTYPE, Win32cr::Foundation::HRESULT)
+    getter remove_shortcut : Proc(ISpShortcut*, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPSHORTCUTTYPE, Win32cr::Foundation::HRESULT)
+    getter get_shortcuts : Proc(ISpShortcut*, UInt16, Win32cr::Media::Speech::SPSHORTCUTPAIRLIST*, Win32cr::Foundation::HRESULT)
+    getter get_generation : Proc(ISpShortcut*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_words_from_generation_change : Proc(ISpShortcut*, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT)
+    getter get_words : Proc(ISpShortcut*, UInt32*, UInt32*, Win32cr::Media::Speech::SPWORDLIST*, Win32cr::Foundation::HRESULT)
+    getter get_shortcuts_for_generation : Proc(ISpShortcut*, UInt32*, UInt32*, Win32cr::Media::Speech::SPSHORTCUTPAIRLIST*, Win32cr::Foundation::HRESULT)
+    getter get_generation_change : Proc(ISpShortcut*, UInt32*, Win32cr::Media::Speech::SPSHORTCUTPAIRLIST*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_shortcut, @remove_shortcut, @get_shortcuts, @get_generation, @get_words_from_generation_change, @get_words, @get_shortcuts_for_generation, @get_generation_change)
+    end
+  end
 
   @[Extern]
-  record ISpShortcut, lpVtbl : ISpShortcutVtable* do
+  struct ISpShortcut
     GUID = LibC::GUID.new(0x3df681e2_u32, 0xea56_u16, 0x11d9_u16, StaticArray[0x8b_u8, 0xde_u8, 0xf6_u8, 0x6b_u8, 0xad_u8, 0x1e_u8, 0x3f_u8, 0x3a_u8])
+    getter lpVtbl : ISpShortcutVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpShortcut*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3625,20 +3721,24 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPhoneConverterVtable,
-    query_interface : Proc(ISpPhoneConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpPhoneConverter*, UInt32),
-    release : Proc(ISpPhoneConverter*, UInt32),
-    set_object_token : Proc(ISpPhoneConverter*, Void*, Win32cr::Foundation::HRESULT),
-    get_object_token : Proc(ISpPhoneConverter*, Void**, Win32cr::Foundation::HRESULT),
-    phone_to_id : Proc(ISpPhoneConverter*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Foundation::HRESULT),
-    id_to_phone : Proc(ISpPhoneConverter*, UInt16*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISpPhoneConverterVtable
+    getter query_interface : Proc(ISpPhoneConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpPhoneConverter*, UInt32)
+    getter release : Proc(ISpPhoneConverter*, UInt32)
+    getter set_object_token : Proc(ISpPhoneConverter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_object_token : Proc(ISpPhoneConverter*, Void**, Win32cr::Foundation::HRESULT)
+    getter phone_to_id : Proc(ISpPhoneConverter*, Win32cr::Foundation::PWSTR, UInt16*, Win32cr::Foundation::HRESULT)
+    getter id_to_phone : Proc(ISpPhoneConverter*, UInt16*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_object_token, @get_object_token, @phone_to_id, @id_to_phone)
+    end
+  end
 
   @[Extern]
-  record ISpPhoneConverter, lpVtbl : ISpPhoneConverterVtable* do
+  struct ISpPhoneConverter
     GUID = LibC::GUID.new(0x8445c581_u32, 0xcac_u16, 0x4a38_u16, StaticArray[0xab_u8, 0xfe_u8, 0x9b_u8, 0x2c_u8, 0xe2_u8, 0x82_u8, 0x64_u8, 0x55_u8])
+    getter lpVtbl : ISpPhoneConverterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpPhoneConverter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3664,21 +3764,25 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPhoneticAlphabetConverterVtable,
-    query_interface : Proc(ISpPhoneticAlphabetConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpPhoneticAlphabetConverter*, UInt32),
-    release : Proc(ISpPhoneticAlphabetConverter*, UInt32),
-    get_lang_id : Proc(ISpPhoneticAlphabetConverter*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_lang_id : Proc(ISpPhoneticAlphabetConverter*, UInt16, Win32cr::Foundation::HRESULT),
-    sapi2_ups : Proc(ISpPhoneticAlphabetConverter*, UInt16*, UInt16*, UInt32, Win32cr::Foundation::HRESULT),
-    ups2_sapi : Proc(ISpPhoneticAlphabetConverter*, UInt16*, UInt16*, UInt32, Win32cr::Foundation::HRESULT),
-    get_max_convert_length : Proc(ISpPhoneticAlphabetConverter*, UInt32, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpPhoneticAlphabetConverterVtable
+    getter query_interface : Proc(ISpPhoneticAlphabetConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpPhoneticAlphabetConverter*, UInt32)
+    getter release : Proc(ISpPhoneticAlphabetConverter*, UInt32)
+    getter get_lang_id : Proc(ISpPhoneticAlphabetConverter*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_lang_id : Proc(ISpPhoneticAlphabetConverter*, UInt16, Win32cr::Foundation::HRESULT)
+    getter sapi2_ups : Proc(ISpPhoneticAlphabetConverter*, UInt16*, UInt16*, UInt32, Win32cr::Foundation::HRESULT)
+    getter ups2_sapi : Proc(ISpPhoneticAlphabetConverter*, UInt16*, UInt16*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_max_convert_length : Proc(ISpPhoneticAlphabetConverter*, UInt32, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_lang_id, @set_lang_id, @sapi2_ups, @ups2_sapi, @get_max_convert_length)
+    end
+  end
 
   @[Extern]
-  record ISpPhoneticAlphabetConverter, lpVtbl : ISpPhoneticAlphabetConverterVtable* do
+  struct ISpPhoneticAlphabetConverter
     GUID = LibC::GUID.new(0x133adcd4_u32, 0x19b4_u16, 0x4020_u16, StaticArray[0x9f_u8, 0xdc_u8, 0x84_u8, 0x2e_u8, 0x78_u8, 0x25_u8, 0x3b_u8, 0x17_u8])
+    getter lpVtbl : ISpPhoneticAlphabetConverterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpPhoneticAlphabetConverter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3707,18 +3811,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPhoneticAlphabetSelectionVtable,
-    query_interface : Proc(ISpPhoneticAlphabetSelection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpPhoneticAlphabetSelection*, UInt32),
-    release : Proc(ISpPhoneticAlphabetSelection*, UInt32),
-    is_alphabet_ups : Proc(ISpPhoneticAlphabetSelection*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_alphabet_to_ups : Proc(ISpPhoneticAlphabetSelection*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ISpPhoneticAlphabetSelectionVtable
+    getter query_interface : Proc(ISpPhoneticAlphabetSelection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpPhoneticAlphabetSelection*, UInt32)
+    getter release : Proc(ISpPhoneticAlphabetSelection*, UInt32)
+    getter is_alphabet_ups : Proc(ISpPhoneticAlphabetSelection*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_alphabet_to_ups : Proc(ISpPhoneticAlphabetSelection*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_alphabet_ups, @set_alphabet_to_ups)
+    end
+  end
 
   @[Extern]
-  record ISpPhoneticAlphabetSelection, lpVtbl : ISpPhoneticAlphabetSelectionVtable* do
+  struct ISpPhoneticAlphabetSelection
     GUID = LibC::GUID.new(0xb2745efd_u32, 0x42ce_u16, 0x48ca_u16, StaticArray[0x81_u8, 0xf1_u8, 0xa9_u8, 0x6e_u8, 0x2_u8, 0x53_u8, 0x8a_u8, 0x90_u8])
+    getter lpVtbl : ISpPhoneticAlphabetSelectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpPhoneticAlphabetSelection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3738,51 +3846,55 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpVoiceVtable,
-    query_interface : Proc(ISpVoice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpVoice*, UInt32),
-    release : Proc(ISpVoice*, UInt32),
-    set_notify_sink : Proc(ISpVoice*, Void*, Win32cr::Foundation::HRESULT),
-    set_notify_window_message : Proc(ISpVoice*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpVoice*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_interface : Proc(ISpVoice*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_win32_event : Proc(ISpVoice*, Win32cr::Foundation::HRESULT),
-    wait_for_notify_event : Proc(ISpVoice*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_event_handle : Proc(ISpVoice*, Win32cr::Foundation::HANDLE),
-    set_interest : Proc(ISpVoice*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    get_events : Proc(ISpVoice*, UInt32, Win32cr::Media::Speech::SPEVENT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(ISpVoice*, Win32cr::Media::Speech::SPEVENTSOURCEINFO*, Win32cr::Foundation::HRESULT),
-    set_output : Proc(ISpVoice*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_output_object_token : Proc(ISpVoice*, Void**, Win32cr::Foundation::HRESULT),
-    get_output_stream : Proc(ISpVoice*, Void**, Win32cr::Foundation::HRESULT),
-    pause : Proc(ISpVoice*, Win32cr::Foundation::HRESULT),
-    resume : Proc(ISpVoice*, Win32cr::Foundation::HRESULT),
-    set_voice : Proc(ISpVoice*, Void*, Win32cr::Foundation::HRESULT),
-    get_voice : Proc(ISpVoice*, Void**, Win32cr::Foundation::HRESULT),
-    speak : Proc(ISpVoice*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    speak_stream : Proc(ISpVoice*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ISpVoice*, Win32cr::Media::Speech::SPVOICESTATUS*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    skip : Proc(ISpVoice*, Win32cr::Foundation::PWSTR, Int32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(ISpVoice*, Win32cr::Media::Speech::SPVPRIORITY, Win32cr::Foundation::HRESULT),
-    get_priority : Proc(ISpVoice*, Win32cr::Media::Speech::SPVPRIORITY*, Win32cr::Foundation::HRESULT),
-    set_alert_boundary : Proc(ISpVoice*, Win32cr::Media::Speech::SPEVENTENUM, Win32cr::Foundation::HRESULT),
-    get_alert_boundary : Proc(ISpVoice*, Win32cr::Media::Speech::SPEVENTENUM*, Win32cr::Foundation::HRESULT),
-    set_rate : Proc(ISpVoice*, Int32, Win32cr::Foundation::HRESULT),
-    get_rate : Proc(ISpVoice*, Int32*, Win32cr::Foundation::HRESULT),
-    set_volume : Proc(ISpVoice*, UInt16, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(ISpVoice*, UInt16*, Win32cr::Foundation::HRESULT),
-    wait_until_done : Proc(ISpVoice*, UInt32, Win32cr::Foundation::HRESULT),
-    set_sync_speak_timeout : Proc(ISpVoice*, UInt32, Win32cr::Foundation::HRESULT),
-    get_sync_speak_timeout : Proc(ISpVoice*, UInt32*, Win32cr::Foundation::HRESULT),
-    speak_complete_event : Proc(ISpVoice*, Win32cr::Foundation::HANDLE),
-    is_ui_supported : Proc(ISpVoice*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    display_ui : Proc(ISpVoice*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpVoiceVtable
+    getter query_interface : Proc(ISpVoice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpVoice*, UInt32)
+    getter release : Proc(ISpVoice*, UInt32)
+    getter set_notify_sink : Proc(ISpVoice*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_notify_window_message : Proc(ISpVoice*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_function : Proc(ISpVoice*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_interface : Proc(ISpVoice*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_win32_event : Proc(ISpVoice*, Win32cr::Foundation::HRESULT)
+    getter wait_for_notify_event : Proc(ISpVoice*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_event_handle : Proc(ISpVoice*, Win32cr::Foundation::HANDLE)
+    getter set_interest : Proc(ISpVoice*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_events : Proc(ISpVoice*, UInt32, Win32cr::Media::Speech::SPEVENT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(ISpVoice*, Win32cr::Media::Speech::SPEVENTSOURCEINFO*, Win32cr::Foundation::HRESULT)
+    getter set_output : Proc(ISpVoice*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_output_object_token : Proc(ISpVoice*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_output_stream : Proc(ISpVoice*, Void**, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(ISpVoice*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(ISpVoice*, Win32cr::Foundation::HRESULT)
+    getter set_voice : Proc(ISpVoice*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_voice : Proc(ISpVoice*, Void**, Win32cr::Foundation::HRESULT)
+    getter speak : Proc(ISpVoice*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter speak_stream : Proc(ISpVoice*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ISpVoice*, Win32cr::Media::Speech::SPVOICESTATUS*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(ISpVoice*, Win32cr::Foundation::PWSTR, Int32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(ISpVoice*, Win32cr::Media::Speech::SPVPRIORITY, Win32cr::Foundation::HRESULT)
+    getter get_priority : Proc(ISpVoice*, Win32cr::Media::Speech::SPVPRIORITY*, Win32cr::Foundation::HRESULT)
+    getter set_alert_boundary : Proc(ISpVoice*, Win32cr::Media::Speech::SPEVENTENUM, Win32cr::Foundation::HRESULT)
+    getter get_alert_boundary : Proc(ISpVoice*, Win32cr::Media::Speech::SPEVENTENUM*, Win32cr::Foundation::HRESULT)
+    getter set_rate : Proc(ISpVoice*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_rate : Proc(ISpVoice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_volume : Proc(ISpVoice*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(ISpVoice*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter wait_until_done : Proc(ISpVoice*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_sync_speak_timeout : Proc(ISpVoice*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_sync_speak_timeout : Proc(ISpVoice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter speak_complete_event : Proc(ISpVoice*, Win32cr::Foundation::HANDLE)
+    getter is_ui_supported : Proc(ISpVoice*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter display_ui : Proc(ISpVoice*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_notify_sink, @set_notify_window_message, @set_notify_callback_function, @set_notify_callback_interface, @set_notify_win32_event, @wait_for_notify_event, @get_notify_event_handle, @set_interest, @get_events, @get_info, @set_output, @get_output_object_token, @get_output_stream, @pause, @resume, @set_voice, @get_voice, @speak, @speak_stream, @get_status, @skip, @set_priority, @get_priority, @set_alert_boundary, @get_alert_boundary, @set_rate, @get_rate, @set_volume, @get_volume, @wait_until_done, @set_sync_speak_timeout, @get_sync_speak_timeout, @speak_complete_event, @is_ui_supported, @display_ui)
+    end
+  end
 
   @[Extern]
-  record ISpVoice, lpVtbl : ISpVoiceVtable* do
+  struct ISpVoice
     GUID = LibC::GUID.new(0x6c44df74_u32, 0x72b9_u16, 0x4992_u16, StaticArray[0xa1_u8, 0xec_u8, 0xef_u8, 0x99_u8, 0x6e_u8, 0x4_u8, 0x22_u8, 0xd4_u8])
+    getter lpVtbl : ISpVoiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpVoice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3901,20 +4013,24 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPhraseVtable,
-    query_interface : Proc(ISpPhrase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpPhrase*, UInt32),
-    release : Proc(ISpPhrase*, UInt32),
-    get_phrase : Proc(ISpPhrase*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT),
-    get_serialized_phrase : Proc(ISpPhrase*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ISpPhrase*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT),
-    discard : Proc(ISpPhrase*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpPhraseVtable
+    getter query_interface : Proc(ISpPhrase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpPhrase*, UInt32)
+    getter release : Proc(ISpPhrase*, UInt32)
+    getter get_phrase : Proc(ISpPhrase*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_serialized_phrase : Proc(ISpPhrase*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ISpPhrase*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(ISpPhrase*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_phrase, @get_serialized_phrase, @get_text, @discard)
+    end
+  end
 
   @[Extern]
-  record ISpPhrase, lpVtbl : ISpPhraseVtable* do
+  struct ISpPhrase
     GUID = LibC::GUID.new(0x1a5c0354_u32, 0xb621_u16, 0x4b5a_u16, StaticArray[0x87_u8, 0x91_u8, 0xd3_u8, 0x6_u8, 0xed_u8, 0x37_u8, 0x9e_u8, 0x53_u8])
+    getter lpVtbl : ISpPhraseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpPhrase*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3940,22 +4056,26 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPhraseAltVtable,
-    query_interface : Proc(ISpPhraseAlt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpPhraseAlt*, UInt32),
-    release : Proc(ISpPhraseAlt*, UInt32),
-    get_phrase : Proc(ISpPhraseAlt*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT),
-    get_serialized_phrase : Proc(ISpPhraseAlt*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ISpPhraseAlt*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT),
-    discard : Proc(ISpPhraseAlt*, UInt32, Win32cr::Foundation::HRESULT),
-    get_alt_info : Proc(ISpPhraseAlt*, Void**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpPhraseAlt*, Win32cr::Foundation::HRESULT)
-
+  struct ISpPhraseAltVtable
+    getter query_interface : Proc(ISpPhraseAlt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpPhraseAlt*, UInt32)
+    getter release : Proc(ISpPhraseAlt*, UInt32)
+    getter get_phrase : Proc(ISpPhraseAlt*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_serialized_phrase : Proc(ISpPhraseAlt*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ISpPhraseAlt*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(ISpPhraseAlt*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_alt_info : Proc(ISpPhraseAlt*, Void**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpPhraseAlt*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_phrase, @get_serialized_phrase, @get_text, @discard, @get_alt_info, @commit)
+    end
+  end
 
   @[Extern]
-  record ISpPhraseAlt, lpVtbl : ISpPhraseAltVtable* do
+  struct ISpPhraseAlt
     GUID = LibC::GUID.new(0x8fcebc98_u32, 0x4e49_u16, 0x4067_u16, StaticArray[0x9c_u8, 0x6c_u8, 0xd8_u8, 0x6a_u8, 0xe_u8, 0x9_u8, 0x2e_u8, 0x3d_u8])
+    getter lpVtbl : ISpPhraseAltVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpPhraseAlt*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3987,23 +4107,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPhrase2Vtable,
-    query_interface : Proc(ISpPhrase2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpPhrase2*, UInt32),
-    release : Proc(ISpPhrase2*, UInt32),
-    get_phrase : Proc(ISpPhrase2*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT),
-    get_serialized_phrase : Proc(ISpPhrase2*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ISpPhrase2*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT),
-    discard : Proc(ISpPhrase2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_xml_result : Proc(ISpPhrase2*, Win32cr::Foundation::PWSTR*, Win32cr::Media::Speech::SPXMLRESULTOPTIONS, Win32cr::Foundation::HRESULT),
-    get_xml_error_info : Proc(ISpPhrase2*, Win32cr::Media::Speech::SPSEMANTICERRORINFO*, Win32cr::Foundation::HRESULT),
-    get_audio : Proc(ISpPhrase2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpPhrase2Vtable
+    getter query_interface : Proc(ISpPhrase2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpPhrase2*, UInt32)
+    getter release : Proc(ISpPhrase2*, UInt32)
+    getter get_phrase : Proc(ISpPhrase2*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_serialized_phrase : Proc(ISpPhrase2*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ISpPhrase2*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(ISpPhrase2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_xml_result : Proc(ISpPhrase2*, Win32cr::Foundation::PWSTR*, Win32cr::Media::Speech::SPXMLRESULTOPTIONS, Win32cr::Foundation::HRESULT)
+    getter get_xml_error_info : Proc(ISpPhrase2*, Win32cr::Media::Speech::SPSEMANTICERRORINFO*, Win32cr::Foundation::HRESULT)
+    getter get_audio : Proc(ISpPhrase2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_phrase, @get_serialized_phrase, @get_text, @discard, @get_xml_result, @get_xml_error_info, @get_audio)
+    end
+  end
 
   @[Extern]
-  record ISpPhrase2, lpVtbl : ISpPhrase2Vtable* do
+  struct ISpPhrase2
     GUID = LibC::GUID.new(0xf264da52_u32, 0xe457_u16, 0x4696_u16, StaticArray[0xb8_u8, 0x56_u8, 0xa7_u8, 0x37_u8, 0xb7_u8, 0x17_u8, 0xaf_u8, 0x79_u8])
+    getter lpVtbl : ISpPhrase2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpPhrase2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4038,27 +4162,31 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpRecoResultVtable,
-    query_interface : Proc(ISpRecoResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpRecoResult*, UInt32),
-    release : Proc(ISpRecoResult*, UInt32),
-    get_phrase : Proc(ISpRecoResult*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT),
-    get_serialized_phrase : Proc(ISpRecoResult*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ISpRecoResult*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT),
-    discard : Proc(ISpRecoResult*, UInt32, Win32cr::Foundation::HRESULT),
-    get_result_times : Proc(ISpRecoResult*, Win32cr::Media::Speech::SPRECORESULTTIMES*, Win32cr::Foundation::HRESULT),
-    get_alternates : Proc(ISpRecoResult*, UInt32, UInt32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_audio : Proc(ISpRecoResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    speak_audio : Proc(ISpRecoResult*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    serialize : Proc(ISpRecoResult*, Win32cr::Media::Speech::SPSERIALIZEDRESULT**, Win32cr::Foundation::HRESULT),
-    scale_audio : Proc(ISpRecoResult*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_reco_context : Proc(ISpRecoResult*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpRecoResultVtable
+    getter query_interface : Proc(ISpRecoResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpRecoResult*, UInt32)
+    getter release : Proc(ISpRecoResult*, UInt32)
+    getter get_phrase : Proc(ISpRecoResult*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_serialized_phrase : Proc(ISpRecoResult*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ISpRecoResult*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(ISpRecoResult*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_result_times : Proc(ISpRecoResult*, Win32cr::Media::Speech::SPRECORESULTTIMES*, Win32cr::Foundation::HRESULT)
+    getter get_alternates : Proc(ISpRecoResult*, UInt32, UInt32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_audio : Proc(ISpRecoResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter speak_audio : Proc(ISpRecoResult*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter serialize : Proc(ISpRecoResult*, Win32cr::Media::Speech::SPSERIALIZEDRESULT**, Win32cr::Foundation::HRESULT)
+    getter scale_audio : Proc(ISpRecoResult*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_reco_context : Proc(ISpRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_phrase, @get_serialized_phrase, @get_text, @discard, @get_result_times, @get_alternates, @get_audio, @speak_audio, @serialize, @scale_audio, @get_reco_context)
+    end
+  end
 
   @[Extern]
-  record ISpRecoResult, lpVtbl : ISpRecoResultVtable* do
+  struct ISpRecoResult
     GUID = LibC::GUID.new(0x20b053be_u32, 0xe235_u16, 0x43cd_u16, StaticArray[0x9a_u8, 0x2a_u8, 0x8d_u8, 0x17_u8, 0xa4_u8, 0x8b_u8, 0x78_u8, 0x42_u8])
+    getter lpVtbl : ISpRecoResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpRecoResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4105,30 +4233,34 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpRecoResult2Vtable,
-    query_interface : Proc(ISpRecoResult2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpRecoResult2*, UInt32),
-    release : Proc(ISpRecoResult2*, UInt32),
-    get_phrase : Proc(ISpRecoResult2*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT),
-    get_serialized_phrase : Proc(ISpRecoResult2*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ISpRecoResult2*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT),
-    discard : Proc(ISpRecoResult2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_result_times : Proc(ISpRecoResult2*, Win32cr::Media::Speech::SPRECORESULTTIMES*, Win32cr::Foundation::HRESULT),
-    get_alternates : Proc(ISpRecoResult2*, UInt32, UInt32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_audio : Proc(ISpRecoResult2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    speak_audio : Proc(ISpRecoResult2*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    serialize : Proc(ISpRecoResult2*, Win32cr::Media::Speech::SPSERIALIZEDRESULT**, Win32cr::Foundation::HRESULT),
-    scale_audio : Proc(ISpRecoResult2*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_reco_context : Proc(ISpRecoResult2*, Void**, Win32cr::Foundation::HRESULT),
-    commit_alternate : Proc(ISpRecoResult2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    commit_text : Proc(ISpRecoResult2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_text_feedback : Proc(ISpRecoResult2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ISpRecoResult2Vtable
+    getter query_interface : Proc(ISpRecoResult2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpRecoResult2*, UInt32)
+    getter release : Proc(ISpRecoResult2*, UInt32)
+    getter get_phrase : Proc(ISpRecoResult2*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_serialized_phrase : Proc(ISpRecoResult2*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ISpRecoResult2*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(ISpRecoResult2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_result_times : Proc(ISpRecoResult2*, Win32cr::Media::Speech::SPRECORESULTTIMES*, Win32cr::Foundation::HRESULT)
+    getter get_alternates : Proc(ISpRecoResult2*, UInt32, UInt32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_audio : Proc(ISpRecoResult2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter speak_audio : Proc(ISpRecoResult2*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter serialize : Proc(ISpRecoResult2*, Win32cr::Media::Speech::SPSERIALIZEDRESULT**, Win32cr::Foundation::HRESULT)
+    getter scale_audio : Proc(ISpRecoResult2*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_reco_context : Proc(ISpRecoResult2*, Void**, Win32cr::Foundation::HRESULT)
+    getter commit_alternate : Proc(ISpRecoResult2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter commit_text : Proc(ISpRecoResult2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_text_feedback : Proc(ISpRecoResult2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_phrase, @get_serialized_phrase, @get_text, @discard, @get_result_times, @get_alternates, @get_audio, @speak_audio, @serialize, @scale_audio, @get_reco_context, @commit_alternate, @commit_text, @set_text_feedback)
+    end
+  end
 
   @[Extern]
-  record ISpRecoResult2, lpVtbl : ISpRecoResult2Vtable* do
+  struct ISpRecoResult2
     GUID = LibC::GUID.new(0x27cac6c4_u32, 0x88f2_u16, 0x41f2_u16, StaticArray[0x88_u8, 0x17_u8, 0xc_u8, 0x95_u8, 0xe5_u8, 0x9f_u8, 0x1e_u8, 0x6e_u8])
+    getter lpVtbl : ISpRecoResult2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpRecoResult2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4184,29 +4316,33 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpXMLRecoResultVtable,
-    query_interface : Proc(ISpXMLRecoResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpXMLRecoResult*, UInt32),
-    release : Proc(ISpXMLRecoResult*, UInt32),
-    get_phrase : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT),
-    get_serialized_phrase : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ISpXMLRecoResult*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT),
-    discard : Proc(ISpXMLRecoResult*, UInt32, Win32cr::Foundation::HRESULT),
-    get_result_times : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPRECORESULTTIMES*, Win32cr::Foundation::HRESULT),
-    get_alternates : Proc(ISpXMLRecoResult*, UInt32, UInt32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_audio : Proc(ISpXMLRecoResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    speak_audio : Proc(ISpXMLRecoResult*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    serialize : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPSERIALIZEDRESULT**, Win32cr::Foundation::HRESULT),
-    scale_audio : Proc(ISpXMLRecoResult*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_reco_context : Proc(ISpXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_xml_result : Proc(ISpXMLRecoResult*, Win32cr::Foundation::PWSTR*, Win32cr::Media::Speech::SPXMLRESULTOPTIONS, Win32cr::Foundation::HRESULT),
-    get_xml_error_info : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPSEMANTICERRORINFO*, Win32cr::Foundation::HRESULT)
-
+  struct ISpXMLRecoResultVtable
+    getter query_interface : Proc(ISpXMLRecoResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpXMLRecoResult*, UInt32)
+    getter release : Proc(ISpXMLRecoResult*, UInt32)
+    getter get_phrase : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_serialized_phrase : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ISpXMLRecoResult*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(ISpXMLRecoResult*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_result_times : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPRECORESULTTIMES*, Win32cr::Foundation::HRESULT)
+    getter get_alternates : Proc(ISpXMLRecoResult*, UInt32, UInt32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_audio : Proc(ISpXMLRecoResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter speak_audio : Proc(ISpXMLRecoResult*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter serialize : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPSERIALIZEDRESULT**, Win32cr::Foundation::HRESULT)
+    getter scale_audio : Proc(ISpXMLRecoResult*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_reco_context : Proc(ISpXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_xml_result : Proc(ISpXMLRecoResult*, Win32cr::Foundation::PWSTR*, Win32cr::Media::Speech::SPXMLRESULTOPTIONS, Win32cr::Foundation::HRESULT)
+    getter get_xml_error_info : Proc(ISpXMLRecoResult*, Win32cr::Media::Speech::SPSEMANTICERRORINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_phrase, @get_serialized_phrase, @get_text, @discard, @get_result_times, @get_alternates, @get_audio, @speak_audio, @serialize, @scale_audio, @get_reco_context, @get_xml_result, @get_xml_error_info)
+    end
+  end
 
   @[Extern]
-  record ISpXMLRecoResult, lpVtbl : ISpXMLRecoResultVtable* do
+  struct ISpXMLRecoResult
     GUID = LibC::GUID.new(0xae39362b_u32, 0x45a8_u16, 0x4074_u16, StaticArray[0x9b_u8, 0x9e_u8, 0xcc_u8, 0xf4_u8, 0x9a_u8, 0xa2_u8, 0xd0_u8, 0xb6_u8])
+    getter lpVtbl : ISpXMLRecoResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpXMLRecoResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4259,24 +4395,28 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpGrammarBuilderVtable,
-    query_interface : Proc(ISpGrammarBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpGrammarBuilder*, UInt32),
-    release : Proc(ISpGrammarBuilder*, UInt32),
-    reset_grammar : Proc(ISpGrammarBuilder*, UInt16, Win32cr::Foundation::HRESULT),
-    get_rule : Proc(ISpGrammarBuilder*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT),
-    clear_rule : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::HRESULT),
-    create_new_state : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT),
-    add_word_transition : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPGRAMMARWORDTYPE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT),
-    add_rule_transition : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT),
-    add_resource : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpGrammarBuilder*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpGrammarBuilderVtable
+    getter query_interface : Proc(ISpGrammarBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpGrammarBuilder*, UInt32)
+    getter release : Proc(ISpGrammarBuilder*, UInt32)
+    getter reset_grammar : Proc(ISpGrammarBuilder*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_rule : Proc(ISpGrammarBuilder*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT)
+    getter clear_rule : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::HRESULT)
+    getter create_new_state : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT)
+    getter add_word_transition : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPGRAMMARWORDTYPE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT)
+    getter add_rule_transition : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT)
+    getter add_resource : Proc(ISpGrammarBuilder*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpGrammarBuilder*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reset_grammar, @get_rule, @clear_rule, @create_new_state, @add_word_transition, @add_rule_transition, @add_resource, @commit)
+    end
+  end
 
   @[Extern]
-  record ISpGrammarBuilder, lpVtbl : ISpGrammarBuilderVtable* do
+  struct ISpGrammarBuilder
     GUID = LibC::GUID.new(0x8137828f_u32, 0x591a_u16, 0x4a42_u16, StaticArray[0xbe_u8, 0x58_u8, 0x49_u8, 0xea_u8, 0x7e_u8, 0xba_u8, 0xac_u8, 0x68_u8])
+    getter lpVtbl : ISpGrammarBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpGrammarBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4314,42 +4454,46 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpRecoGrammarVtable,
-    query_interface : Proc(ISpRecoGrammar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpRecoGrammar*, UInt32),
-    release : Proc(ISpRecoGrammar*, UInt32),
-    reset_grammar : Proc(ISpRecoGrammar*, UInt16, Win32cr::Foundation::HRESULT),
-    get_rule : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT),
-    clear_rule : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::HRESULT),
-    create_new_state : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT),
-    add_word_transition : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPGRAMMARWORDTYPE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT),
-    add_rule_transition : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT),
-    add_resource : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpRecoGrammar*, UInt32, Win32cr::Foundation::HRESULT),
-    get_grammar_id : Proc(ISpRecoGrammar*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_reco_context : Proc(ISpRecoGrammar*, Void**, Win32cr::Foundation::HRESULT),
-    load_cmd_from_file : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT),
-    load_cmd_from_object : Proc(ISpRecoGrammar*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT),
-    load_cmd_from_resource : Proc(ISpRecoGrammar*, Win32cr::Foundation::HMODULE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT),
-    load_cmd_from_memory : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPBINARYGRAMMAR*, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT),
-    load_cmd_from_proprietary_grammar : Proc(ISpRecoGrammar*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT),
-    set_rule_state : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT),
-    set_rule_id_state : Proc(ISpRecoGrammar*, UInt32, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT),
-    load_dictation : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT),
-    unload_dictation : Proc(ISpRecoGrammar*, Win32cr::Foundation::HRESULT),
-    set_dictation_state : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT),
-    set_word_sequence_data : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT),
-    set_text_selection : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT),
-    is_pronounceable : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPWORDPRONOUNCEABLE*, Win32cr::Foundation::HRESULT),
-    set_grammar_state : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPGRAMMARSTATE, Win32cr::Foundation::HRESULT),
-    save_cmd : Proc(ISpRecoGrammar*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_grammar_state : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPGRAMMARSTATE*, Win32cr::Foundation::HRESULT)
-
+  struct ISpRecoGrammarVtable
+    getter query_interface : Proc(ISpRecoGrammar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpRecoGrammar*, UInt32)
+    getter release : Proc(ISpRecoGrammar*, UInt32)
+    getter reset_grammar : Proc(ISpRecoGrammar*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_rule : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT)
+    getter clear_rule : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::HRESULT)
+    getter create_new_state : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT)
+    getter add_word_transition : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPGRAMMARWORDTYPE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT)
+    getter add_rule_transition : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT)
+    getter add_resource : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpRecoGrammar*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_grammar_id : Proc(ISpRecoGrammar*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_reco_context : Proc(ISpRecoGrammar*, Void**, Win32cr::Foundation::HRESULT)
+    getter load_cmd_from_file : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT)
+    getter load_cmd_from_object : Proc(ISpRecoGrammar*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT)
+    getter load_cmd_from_resource : Proc(ISpRecoGrammar*, Win32cr::Foundation::HMODULE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT)
+    getter load_cmd_from_memory : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPBINARYGRAMMAR*, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT)
+    getter load_cmd_from_proprietary_grammar : Proc(ISpRecoGrammar*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT)
+    getter set_rule_state : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT)
+    getter set_rule_id_state : Proc(ISpRecoGrammar*, UInt32, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT)
+    getter load_dictation : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT)
+    getter unload_dictation : Proc(ISpRecoGrammar*, Win32cr::Foundation::HRESULT)
+    getter set_dictation_state : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT)
+    getter set_word_sequence_data : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT)
+    getter set_text_selection : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT)
+    getter is_pronounceable : Proc(ISpRecoGrammar*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPWORDPRONOUNCEABLE*, Win32cr::Foundation::HRESULT)
+    getter set_grammar_state : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPGRAMMARSTATE, Win32cr::Foundation::HRESULT)
+    getter save_cmd : Proc(ISpRecoGrammar*, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_grammar_state : Proc(ISpRecoGrammar*, Win32cr::Media::Speech::SPGRAMMARSTATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reset_grammar, @get_rule, @clear_rule, @create_new_state, @add_word_transition, @add_rule_transition, @add_resource, @commit, @get_grammar_id, @get_reco_context, @load_cmd_from_file, @load_cmd_from_object, @load_cmd_from_resource, @load_cmd_from_memory, @load_cmd_from_proprietary_grammar, @set_rule_state, @set_rule_id_state, @load_dictation, @unload_dictation, @set_dictation_state, @set_word_sequence_data, @set_text_selection, @is_pronounceable, @set_grammar_state, @save_cmd, @get_grammar_state)
+    end
+  end
 
   @[Extern]
-  record ISpRecoGrammar, lpVtbl : ISpRecoGrammarVtable* do
+  struct ISpRecoGrammar
     GUID = LibC::GUID.new(0x2177db29_u32, 0x7f45_u16, 0x47d0_u16, StaticArray[0x85_u8, 0x54_u8, 0x6_u8, 0x7e_u8, 0x91_u8, 0xc8_u8, 0x5_u8, 0x2_u8])
+    getter lpVtbl : ISpRecoGrammarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpRecoGrammar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4441,18 +4585,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpGrammarBuilder2Vtable,
-    query_interface : Proc(ISpGrammarBuilder2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpGrammarBuilder2*, UInt32),
-    release : Proc(ISpGrammarBuilder2*, UInt32),
-    add_text_subset : Proc(ISpGrammarBuilder2*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPMATCHINGMODE, Win32cr::Foundation::HRESULT),
-    set_phonetic_alphabet : Proc(ISpGrammarBuilder2*, Win32cr::Media::Speech::PHONETICALPHABET, Win32cr::Foundation::HRESULT)
-
+  struct ISpGrammarBuilder2Vtable
+    getter query_interface : Proc(ISpGrammarBuilder2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpGrammarBuilder2*, UInt32)
+    getter release : Proc(ISpGrammarBuilder2*, UInt32)
+    getter add_text_subset : Proc(ISpGrammarBuilder2*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPMATCHINGMODE, Win32cr::Foundation::HRESULT)
+    getter set_phonetic_alphabet : Proc(ISpGrammarBuilder2*, Win32cr::Media::Speech::PHONETICALPHABET, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_text_subset, @set_phonetic_alphabet)
+    end
+  end
 
   @[Extern]
-  record ISpGrammarBuilder2, lpVtbl : ISpGrammarBuilder2Vtable* do
+  struct ISpGrammarBuilder2
     GUID = LibC::GUID.new(0x8ab10026_u32, 0x20cc_u16, 0x4b20_u16, StaticArray[0x8c_u8, 0x22_u8, 0xa4_u8, 0x9c_u8, 0x9b_u8, 0xa7_u8, 0x8f_u8, 0x60_u8])
+    getter lpVtbl : ISpGrammarBuilder2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpGrammarBuilder2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4472,24 +4620,28 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpRecoGrammar2Vtable,
-    query_interface : Proc(ISpRecoGrammar2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpRecoGrammar2*, UInt32),
-    release : Proc(ISpRecoGrammar2*, UInt32),
-    get_rules : Proc(ISpRecoGrammar2*, Win32cr::Media::Speech::SPRULE**, UInt32*, Win32cr::Foundation::HRESULT),
-    load_cmd_from_file2 : Proc(ISpRecoGrammar2*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    load_cmd_from_memory2 : Proc(ISpRecoGrammar2*, Win32cr::Media::Speech::SPBINARYGRAMMAR*, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_rule_priority : Proc(ISpRecoGrammar2*, Win32cr::Foundation::PWSTR, UInt32, Int32, Win32cr::Foundation::HRESULT),
-    set_rule_weight : Proc(ISpRecoGrammar2*, Win32cr::Foundation::PWSTR, UInt32, Float32, Win32cr::Foundation::HRESULT),
-    set_dictation_weight : Proc(ISpRecoGrammar2*, Float32, Win32cr::Foundation::HRESULT),
-    set_grammar_loader : Proc(ISpRecoGrammar2*, Void*, Win32cr::Foundation::HRESULT),
-    set_sml_security_manager : Proc(ISpRecoGrammar2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpRecoGrammar2Vtable
+    getter query_interface : Proc(ISpRecoGrammar2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpRecoGrammar2*, UInt32)
+    getter release : Proc(ISpRecoGrammar2*, UInt32)
+    getter get_rules : Proc(ISpRecoGrammar2*, Win32cr::Media::Speech::SPRULE**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter load_cmd_from_file2 : Proc(ISpRecoGrammar2*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter load_cmd_from_memory2 : Proc(ISpRecoGrammar2*, Win32cr::Media::Speech::SPBINARYGRAMMAR*, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_rule_priority : Proc(ISpRecoGrammar2*, Win32cr::Foundation::PWSTR, UInt32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_rule_weight : Proc(ISpRecoGrammar2*, Win32cr::Foundation::PWSTR, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_dictation_weight : Proc(ISpRecoGrammar2*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_grammar_loader : Proc(ISpRecoGrammar2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_sml_security_manager : Proc(ISpRecoGrammar2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_rules, @load_cmd_from_file2, @load_cmd_from_memory2, @set_rule_priority, @set_rule_weight, @set_dictation_weight, @set_grammar_loader, @set_sml_security_manager)
+    end
+  end
 
   @[Extern]
-  record ISpRecoGrammar2, lpVtbl : ISpRecoGrammar2Vtable* do
+  struct ISpRecoGrammar2
     GUID = LibC::GUID.new(0x4b37bc9e_u32, 0x9ed6_u16, 0x44a3_u16, StaticArray[0x93_u8, 0xd3_u8, 0x18_u8, 0xf0_u8, 0x22_u8, 0xb7_u8, 0x9e_u8, 0xc3_u8])
+    getter lpVtbl : ISpRecoGrammar2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpRecoGrammar2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4527,23 +4679,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechResourceLoaderVtable,
-    query_interface : Proc(ISpeechResourceLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechResourceLoader*, UInt32),
-    release : Proc(ISpeechResourceLoader*, UInt32),
-    get_type_info_count : Proc(ISpeechResourceLoader*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechResourceLoader*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechResourceLoader*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechResourceLoader*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    load_resource : Proc(ISpeechResourceLoader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_local_copy : Proc(ISpeechResourceLoader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    release_local_copy : Proc(ISpeechResourceLoader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechResourceLoaderVtable
+    getter query_interface : Proc(ISpeechResourceLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechResourceLoader*, UInt32)
+    getter release : Proc(ISpeechResourceLoader*, UInt32)
+    getter get_type_info_count : Proc(ISpeechResourceLoader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechResourceLoader*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechResourceLoader*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechResourceLoader*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter load_resource : Proc(ISpeechResourceLoader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_copy : Proc(ISpeechResourceLoader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter release_local_copy : Proc(ISpeechResourceLoader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @load_resource, @get_local_copy, @release_local_copy)
+    end
+  end
 
   @[Extern]
-  record ISpeechResourceLoader, lpVtbl : ISpeechResourceLoaderVtable* do
+  struct ISpeechResourceLoader
     GUID = LibC::GUID.new(0xb9ac5783_u32, 0xfcd0_u16, 0x4b21_u16, StaticArray[0xb1_u8, 0x19_u8, 0xb4_u8, 0xf8_u8, 0xda_u8, 0x8f_u8, 0xd2_u8, 0xc3_u8])
+    getter lpVtbl : ISpeechResourceLoaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechResourceLoader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4578,44 +4734,48 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpRecoContextVtable,
-    query_interface : Proc(ISpRecoContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpRecoContext*, UInt32),
-    release : Proc(ISpRecoContext*, UInt32),
-    set_notify_sink : Proc(ISpRecoContext*, Void*, Win32cr::Foundation::HRESULT),
-    set_notify_window_message : Proc(ISpRecoContext*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_interface : Proc(ISpRecoContext*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_win32_event : Proc(ISpRecoContext*, Win32cr::Foundation::HRESULT),
-    wait_for_notify_event : Proc(ISpRecoContext*, UInt32, Win32cr::Foundation::HRESULT),
-    get_notify_event_handle : Proc(ISpRecoContext*, Win32cr::Foundation::HANDLE),
-    set_interest : Proc(ISpRecoContext*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    get_events : Proc(ISpRecoContext*, UInt32, Win32cr::Media::Speech::SPEVENT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPEVENTSOURCEINFO*, Win32cr::Foundation::HRESULT),
-    get_recognizer : Proc(ISpRecoContext*, Void**, Win32cr::Foundation::HRESULT),
-    create_grammar : Proc(ISpRecoContext*, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPRECOCONTEXTSTATUS*, Win32cr::Foundation::HRESULT),
-    get_max_alternates : Proc(ISpRecoContext*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_max_alternates : Proc(ISpRecoContext*, UInt32, Win32cr::Foundation::HRESULT),
-    set_audio_options : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPAUDIOOPTIONS, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_audio_options : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPAUDIOOPTIONS*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    deserialize_result : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPSERIALIZEDRESULT*, Void**, Win32cr::Foundation::HRESULT),
-    bookmark : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPBOOKMARKOPTIONS, UInt64, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_adaptation_data : Proc(ISpRecoContext*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    pause : Proc(ISpRecoContext*, UInt32, Win32cr::Foundation::HRESULT),
-    resume : Proc(ISpRecoContext*, UInt32, Win32cr::Foundation::HRESULT),
-    set_voice : Proc(ISpRecoContext*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_voice : Proc(ISpRecoContext*, Void**, Win32cr::Foundation::HRESULT),
-    set_voice_purge_event : Proc(ISpRecoContext*, UInt64, Win32cr::Foundation::HRESULT),
-    get_voice_purge_event : Proc(ISpRecoContext*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_context_state : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPCONTEXTSTATE, Win32cr::Foundation::HRESULT),
-    get_context_state : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPCONTEXTSTATE*, Win32cr::Foundation::HRESULT)
-
+  struct ISpRecoContextVtable
+    getter query_interface : Proc(ISpRecoContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpRecoContext*, UInt32)
+    getter release : Proc(ISpRecoContext*, UInt32)
+    getter set_notify_sink : Proc(ISpRecoContext*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_notify_window_message : Proc(ISpRecoContext*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_function : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_callback_interface : Proc(ISpRecoContext*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_notify_win32_event : Proc(ISpRecoContext*, Win32cr::Foundation::HRESULT)
+    getter wait_for_notify_event : Proc(ISpRecoContext*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_notify_event_handle : Proc(ISpRecoContext*, Win32cr::Foundation::HANDLE)
+    getter set_interest : Proc(ISpRecoContext*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_events : Proc(ISpRecoContext*, UInt32, Win32cr::Media::Speech::SPEVENT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPEVENTSOURCEINFO*, Win32cr::Foundation::HRESULT)
+    getter get_recognizer : Proc(ISpRecoContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_grammar : Proc(ISpRecoContext*, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPRECOCONTEXTSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_max_alternates : Proc(ISpRecoContext*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_max_alternates : Proc(ISpRecoContext*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_audio_options : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPAUDIOOPTIONS, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_audio_options : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPAUDIOOPTIONS*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter deserialize_result : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPSERIALIZEDRESULT*, Void**, Win32cr::Foundation::HRESULT)
+    getter bookmark : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPBOOKMARKOPTIONS, UInt64, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_adaptation_data : Proc(ISpRecoContext*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(ISpRecoContext*, UInt32, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(ISpRecoContext*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_voice : Proc(ISpRecoContext*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_voice : Proc(ISpRecoContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_voice_purge_event : Proc(ISpRecoContext*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_voice_purge_event : Proc(ISpRecoContext*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_context_state : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPCONTEXTSTATE, Win32cr::Foundation::HRESULT)
+    getter get_context_state : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPCONTEXTSTATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_notify_sink, @set_notify_window_message, @set_notify_callback_function, @set_notify_callback_interface, @set_notify_win32_event, @wait_for_notify_event, @get_notify_event_handle, @set_interest, @get_events, @get_info, @get_recognizer, @create_grammar, @get_status, @get_max_alternates, @set_max_alternates, @set_audio_options, @get_audio_options, @deserialize_result, @bookmark, @set_adaptation_data, @pause, @resume, @set_voice, @get_voice, @set_voice_purge_event, @get_voice_purge_event, @set_context_state, @get_context_state)
+    end
+  end
 
   @[Extern]
-  record ISpRecoContext, lpVtbl : ISpRecoContextVtable* do
+  struct ISpRecoContext
     GUID = LibC::GUID.new(0xf740a62f_u32, 0x7c15_u16, 0x489e_u16, StaticArray[0x82_u8, 0x34_u8, 0x94_u8, 0xa_u8, 0x33_u8, 0xd9_u8, 0x27_u8, 0x2d_u8])
+    getter lpVtbl : ISpRecoContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpRecoContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4713,19 +4873,23 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpRecoContext2Vtable,
-    query_interface : Proc(ISpRecoContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpRecoContext2*, UInt32),
-    release : Proc(ISpRecoContext2*, UInt32),
-    set_grammar_options : Proc(ISpRecoContext2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_grammar_options : Proc(ISpRecoContext2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_adaptation_data2 : Proc(ISpRecoContext2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::Speech::SPADAPTATIONRELEVANCE, Win32cr::Foundation::HRESULT)
-
+  struct ISpRecoContext2Vtable
+    getter query_interface : Proc(ISpRecoContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpRecoContext2*, UInt32)
+    getter release : Proc(ISpRecoContext2*, UInt32)
+    getter set_grammar_options : Proc(ISpRecoContext2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_grammar_options : Proc(ISpRecoContext2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_adaptation_data2 : Proc(ISpRecoContext2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::Speech::SPADAPTATIONRELEVANCE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_grammar_options, @get_grammar_options, @set_adaptation_data2)
+    end
+  end
 
   @[Extern]
-  record ISpRecoContext2, lpVtbl : ISpRecoContext2Vtable* do
+  struct ISpRecoContext2
     GUID = LibC::GUID.new(0xbead311c_u32, 0x52ff_u16, 0x437f_u16, StaticArray[0x94_u8, 0x64_u8, 0x6b_u8, 0x21_u8, 0x5_u8, 0x4c_u8, 0xa7_u8, 0x3d_u8])
+    getter lpVtbl : ISpRecoContext2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpRecoContext2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4748,20 +4912,24 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPropertiesVtable,
-    query_interface : Proc(ISpProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpProperties*, UInt32),
-    release : Proc(ISpProperties*, UInt32),
-    set_property_num : Proc(ISpProperties*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_property_num : Proc(ISpProperties*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT),
-    set_property_string : Proc(ISpProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_property_string : Proc(ISpProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISpPropertiesVtable
+    getter query_interface : Proc(ISpProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpProperties*, UInt32)
+    getter release : Proc(ISpProperties*, UInt32)
+    getter set_property_num : Proc(ISpProperties*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_property_num : Proc(ISpProperties*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_property_string : Proc(ISpProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_property_string : Proc(ISpProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_property_num, @get_property_num, @set_property_string, @get_property_string)
+    end
+  end
 
   @[Extern]
-  record ISpProperties, lpVtbl : ISpPropertiesVtable* do
+  struct ISpProperties
     GUID = LibC::GUID.new(0x5b4fb971_u32, 0xb115_u16, 0x4de1_u16, StaticArray[0xad_u8, 0x97_u8, 0xe4_u8, 0x82_u8, 0xe3_u8, 0xbf_u8, 0x6e_u8, 0xe4_u8])
+    getter lpVtbl : ISpPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4787,36 +4955,40 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpRecognizerVtable,
-    query_interface : Proc(ISpRecognizer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpRecognizer*, UInt32),
-    release : Proc(ISpRecognizer*, UInt32),
-    set_property_num : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_property_num : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT),
-    set_property_string : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_property_string : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_recognizer : Proc(ISpRecognizer*, Void*, Win32cr::Foundation::HRESULT),
-    get_recognizer : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    set_input : Proc(ISpRecognizer*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_input_object_token : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    get_input_stream : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    create_reco_context : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    get_reco_profile : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    set_reco_profile : Proc(ISpRecognizer*, Void*, Win32cr::Foundation::HRESULT),
-    is_shared_instance : Proc(ISpRecognizer*, Win32cr::Foundation::HRESULT),
-    get_reco_state : Proc(ISpRecognizer*, Win32cr::Media::Speech::SPRECOSTATE*, Win32cr::Foundation::HRESULT),
-    set_reco_state : Proc(ISpRecognizer*, Win32cr::Media::Speech::SPRECOSTATE, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ISpRecognizer*, Win32cr::Media::Speech::SPRECOGNIZERSTATUS*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(ISpRecognizer*, Win32cr::Media::Speech::SPSTREAMFORMATTYPE, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    is_ui_supported : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    display_ui : Proc(ISpRecognizer*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    emulate_recognition : Proc(ISpRecognizer*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpRecognizerVtable
+    getter query_interface : Proc(ISpRecognizer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpRecognizer*, UInt32)
+    getter release : Proc(ISpRecognizer*, UInt32)
+    getter set_property_num : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_property_num : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_property_string : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_property_string : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_recognizer : Proc(ISpRecognizer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_recognizer : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_input : Proc(ISpRecognizer*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_input_object_token : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_input_stream : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_reco_context : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_reco_profile : Proc(ISpRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_reco_profile : Proc(ISpRecognizer*, Void*, Win32cr::Foundation::HRESULT)
+    getter is_shared_instance : Proc(ISpRecognizer*, Win32cr::Foundation::HRESULT)
+    getter get_reco_state : Proc(ISpRecognizer*, Win32cr::Media::Speech::SPRECOSTATE*, Win32cr::Foundation::HRESULT)
+    getter set_reco_state : Proc(ISpRecognizer*, Win32cr::Media::Speech::SPRECOSTATE, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ISpRecognizer*, Win32cr::Media::Speech::SPRECOGNIZERSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(ISpRecognizer*, Win32cr::Media::Speech::SPSTREAMFORMATTYPE, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter is_ui_supported : Proc(ISpRecognizer*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter display_ui : Proc(ISpRecognizer*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter emulate_recognition : Proc(ISpRecognizer*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_property_num, @get_property_num, @set_property_string, @get_property_string, @set_recognizer, @get_recognizer, @set_input, @get_input_object_token, @get_input_stream, @create_reco_context, @get_reco_profile, @set_reco_profile, @is_shared_instance, @get_reco_state, @set_reco_state, @get_status, @get_format, @is_ui_supported, @display_ui, @emulate_recognition)
+    end
+  end
 
   @[Extern]
-  record ISpRecognizer, lpVtbl : ISpRecognizerVtable* do
+  struct ISpRecognizer
     GUID = LibC::GUID.new(0xc2b5f241_u32, 0xdaa0_u16, 0x4507_u16, StaticArray[0x9e_u8, 0x16_u8, 0x5a_u8, 0x1e_u8, 0xaa_u8, 0x2b_u8, 0x7a_u8, 0x5c_u8])
+    getter lpVtbl : ISpRecognizerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpRecognizer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4890,18 +5062,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpSerializeStateVtable,
-    query_interface : Proc(ISpSerializeState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpSerializeState*, UInt32),
-    release : Proc(ISpSerializeState*, UInt32),
-    get_serialized_state : Proc(ISpSerializeState*, UInt8**, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_serialized_state : Proc(ISpSerializeState*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpSerializeStateVtable
+    getter query_interface : Proc(ISpSerializeState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpSerializeState*, UInt32)
+    getter release : Proc(ISpSerializeState*, UInt32)
+    getter get_serialized_state : Proc(ISpSerializeState*, UInt8**, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_serialized_state : Proc(ISpSerializeState*, UInt8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_serialized_state, @set_serialized_state)
+    end
+  end
 
   @[Extern]
-  record ISpSerializeState, lpVtbl : ISpSerializeStateVtable* do
+  struct ISpSerializeState
     GUID = LibC::GUID.new(0x21b501a0_u32, 0xec7_u16, 0x46c9_u16, StaticArray[0x92_u8, 0xc3_u8, 0xa2_u8, 0xbc_u8, 0x78_u8, 0x4c_u8, 0x54_u8, 0xb9_u8])
+    getter lpVtbl : ISpSerializeStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpSerializeState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4921,19 +5097,23 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpRecognizer2Vtable,
-    query_interface : Proc(ISpRecognizer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpRecognizer2*, UInt32),
-    release : Proc(ISpRecognizer2*, UInt32),
-    emulate_recognition_ex : Proc(ISpRecognizer2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_training_state : Proc(ISpRecognizer2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    reset_acoustic_model_adaptation : Proc(ISpRecognizer2*, Win32cr::Foundation::HRESULT)
-
+  struct ISpRecognizer2Vtable
+    getter query_interface : Proc(ISpRecognizer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpRecognizer2*, UInt32)
+    getter release : Proc(ISpRecognizer2*, UInt32)
+    getter emulate_recognition_ex : Proc(ISpRecognizer2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_training_state : Proc(ISpRecognizer2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter reset_acoustic_model_adaptation : Proc(ISpRecognizer2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @emulate_recognition_ex, @set_training_state, @reset_acoustic_model_adaptation)
+    end
+  end
 
   @[Extern]
-  record ISpRecognizer2, lpVtbl : ISpRecognizer2Vtable* do
+  struct ISpRecognizer2
     GUID = LibC::GUID.new(0x8fc6d974_u32, 0xc81e_u16, 0x4098_u16, StaticArray[0x93_u8, 0xc5_u8, 0x1_u8, 0x47_u8, 0xf6_u8, 0x1e_u8, 0xd4_u8, 0xd3_u8])
+    getter lpVtbl : ISpRecognizer2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpRecognizer2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4956,18 +5136,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpEnginePronunciationVtable,
-    query_interface : Proc(ISpEnginePronunciation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpEnginePronunciation*, UInt32),
-    release : Proc(ISpEnginePronunciation*, UInt32),
-    normalize : Proc(ISpEnginePronunciation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPNORMALIZATIONLIST*, Win32cr::Foundation::HRESULT),
-    get_pronunciations : Proc(ISpEnginePronunciation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPWORDPRONUNCIATIONLIST*, Win32cr::Foundation::HRESULT)
-
+  struct ISpEnginePronunciationVtable
+    getter query_interface : Proc(ISpEnginePronunciation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpEnginePronunciation*, UInt32)
+    getter release : Proc(ISpEnginePronunciation*, UInt32)
+    getter normalize : Proc(ISpEnginePronunciation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPNORMALIZATIONLIST*, Win32cr::Foundation::HRESULT)
+    getter get_pronunciations : Proc(ISpEnginePronunciation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt16, Win32cr::Media::Speech::SPWORDPRONUNCIATIONLIST*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @normalize, @get_pronunciations)
+    end
+  end
 
   @[Extern]
-  record ISpEnginePronunciation, lpVtbl : ISpEnginePronunciationVtable* do
+  struct ISpEnginePronunciation
     GUID = LibC::GUID.new(0xc360ce4b_u32, 0x76d1_u16, 0x4214_u16, StaticArray[0xad_u8, 0x68_u8, 0x52_u8, 0x65_u8, 0x7d_u8, 0x50_u8, 0x83_u8, 0xda_u8])
+    getter lpVtbl : ISpEnginePronunciationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpEnginePronunciation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4987,18 +5171,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpDisplayAlternatesVtable,
-    query_interface : Proc(ISpDisplayAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpDisplayAlternates*, UInt32),
-    release : Proc(ISpDisplayAlternates*, UInt32),
-    get_display_alternates : Proc(ISpDisplayAlternates*, Win32cr::Media::Speech::SPDISPLAYPHRASE*, UInt32, Win32cr::Media::Speech::SPDISPLAYPHRASE**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_full_stop_trail_space : Proc(ISpDisplayAlternates*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpDisplayAlternatesVtable
+    getter query_interface : Proc(ISpDisplayAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpDisplayAlternates*, UInt32)
+    getter release : Proc(ISpDisplayAlternates*, UInt32)
+    getter get_display_alternates : Proc(ISpDisplayAlternates*, Win32cr::Media::Speech::SPDISPLAYPHRASE*, UInt32, Win32cr::Media::Speech::SPDISPLAYPHRASE**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_full_stop_trail_space : Proc(ISpDisplayAlternates*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_alternates, @set_full_stop_trail_space)
+    end
+  end
 
   @[Extern]
-  record ISpDisplayAlternates, lpVtbl : ISpDisplayAlternatesVtable* do
+  struct ISpDisplayAlternates
     GUID = LibC::GUID.new(0xc8d7c7e2_u32, 0xdde_u16, 0x44b7_u16, StaticArray[0xaf_u8, 0xe3_u8, 0xb0_u8, 0xc9_u8, 0x91_u8, 0xfb_u8, 0xeb_u8, 0x5e_u8])
+    getter lpVtbl : ISpDisplayAlternatesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpDisplayAlternates*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5018,32 +5206,36 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechDataKeyVtable,
-    query_interface : Proc(ISpeechDataKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechDataKey*, UInt32),
-    release : Proc(ISpeechDataKey*, UInt32),
-    get_type_info_count : Proc(ISpeechDataKey*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechDataKey*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechDataKey*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechDataKey*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_binary_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_binary_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_string_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_string_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_long_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_long_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    open_key : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_key : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_key : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    enum_keys : Proc(ISpeechDataKey*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enum_values : Proc(ISpeechDataKey*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechDataKeyVtable
+    getter query_interface : Proc(ISpeechDataKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechDataKey*, UInt32)
+    getter release : Proc(ISpeechDataKey*, UInt32)
+    getter get_type_info_count : Proc(ISpeechDataKey*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechDataKey*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechDataKey*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechDataKey*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_binary_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_binary_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_string_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_string_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_long_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_long_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter open_key : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_key : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_key : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete_value : Proc(ISpeechDataKey*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter enum_keys : Proc(ISpeechDataKey*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enum_values : Proc(ISpeechDataKey*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @set_binary_value, @get_binary_value, @set_string_value, @get_string_value, @set_long_value, @get_long_value, @open_key, @create_key, @delete_key, @delete_value, @enum_keys, @enum_values)
+    end
+  end
 
   @[Extern]
-  record ISpeechDataKey, lpVtbl : ISpeechDataKeyVtable* do
+  struct ISpeechDataKey
     GUID = LibC::GUID.new(0xce17c09b_u32, 0x4efa_u16, 0x44d5_u16, StaticArray[0xa4_u8, 0xc9_u8, 0x59_u8, 0xd9_u8, 0x58_u8, 0x5a_u8, 0xb0_u8, 0xcd_u8])
+    getter lpVtbl : ISpeechDataKeyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechDataKey*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5105,33 +5297,37 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechObjectTokenVtable,
-    query_interface : Proc(ISpeechObjectToken*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechObjectToken*, UInt32),
-    release : Proc(ISpeechObjectToken*, UInt32),
-    get_type_info_count : Proc(ISpeechObjectToken*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechObjectToken*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechObjectToken*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechObjectToken*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DataKey : Proc(ISpeechObjectToken*, Void**, Win32cr::Foundation::HRESULT),
-    get_Category : Proc(ISpeechObjectToken*, Void**, Win32cr::Foundation::HRESULT),
-    get_description : Proc(ISpeechObjectToken*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_id : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_attribute : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(ISpeechObjectToken*, Void*, Win32cr::Media::Speech::SpeechTokenContext, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_storage_file_name : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechTokenShellFolder, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    remove_storage_file_name : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    is_ui_supported : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    display_ui : Proc(ISpeechObjectToken*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    matches_attributes : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechObjectTokenVtable
+    getter query_interface : Proc(ISpeechObjectToken*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechObjectToken*, UInt32)
+    getter release : Proc(ISpeechObjectToken*, UInt32)
+    getter get_type_info_count : Proc(ISpeechObjectToken*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechObjectToken*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechObjectToken*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechObjectToken*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DataKey : Proc(ISpeechObjectToken*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Category : Proc(ISpeechObjectToken*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(ISpeechObjectToken*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_id : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_attribute : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(ISpeechObjectToken*, Void*, Win32cr::Media::Speech::SpeechTokenContext, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_storage_file_name : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechTokenShellFolder, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter remove_storage_file_name : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter is_ui_supported : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter display_ui : Proc(ISpeechObjectToken*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter matches_attributes : Proc(ISpeechObjectToken*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_DataKey, @get_Category, @get_description, @set_id, @get_attribute, @create_instance, @remove, @get_storage_file_name, @remove_storage_file_name, @is_ui_supported, @display_ui, @matches_attributes)
+    end
+  end
 
   @[Extern]
-  record ISpeechObjectToken, lpVtbl : ISpeechObjectTokenVtable* do
+  struct ISpeechObjectToken
     GUID = LibC::GUID.new(0xc74a3adc_u32, 0xb727_u16, 0x4500_u16, StaticArray[0xa8_u8, 0x4a_u8, 0xb5_u8, 0x26_u8, 0x72_u8, 0x1c_u8, 0x8b_u8, 0x8c_u8])
+    getter lpVtbl : ISpeechObjectTokenVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechObjectToken*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5196,23 +5392,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechObjectTokensVtable,
-    query_interface : Proc(ISpeechObjectTokens*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechObjectTokens*, UInt32),
-    release : Proc(ISpeechObjectTokens*, UInt32),
-    get_type_info_count : Proc(ISpeechObjectTokens*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechObjectTokens*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechObjectTokens*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechObjectTokens*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechObjectTokens*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechObjectTokens*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechObjectTokens*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechObjectTokensVtable
+    getter query_interface : Proc(ISpeechObjectTokens*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechObjectTokens*, UInt32)
+    getter release : Proc(ISpeechObjectTokens*, UInt32)
+    getter get_type_info_count : Proc(ISpeechObjectTokens*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechObjectTokens*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechObjectTokens*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechObjectTokens*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechObjectTokens*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechObjectTokens*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechObjectTokens*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISpeechObjectTokens, lpVtbl : ISpeechObjectTokensVtable* do
+  struct ISpeechObjectTokens
     GUID = LibC::GUID.new(0x9285b776_u32, 0x2e7b_u16, 0x4bc0_u16, StaticArray[0xb5_u8, 0x3e_u8, 0x58_u8, 0xe_u8, 0xb6_u8, 0xfa_u8, 0x96_u8, 0x7f_u8])
+    getter lpVtbl : ISpeechObjectTokensVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechObjectTokens*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5247,26 +5447,30 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechObjectTokenCategoryVtable,
-    query_interface : Proc(ISpeechObjectTokenCategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechObjectTokenCategory*, UInt32),
-    release : Proc(ISpeechObjectTokenCategory*, UInt32),
-    get_type_info_count : Proc(ISpeechObjectTokenCategory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechObjectTokenCategory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechObjectTokenCategory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechObjectTokenCategory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Default : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Default : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_id : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_data_key : Proc(ISpeechObjectTokenCategory*, Win32cr::Media::Speech::SpeechDataKeyLocation, Void**, Win32cr::Foundation::HRESULT),
-    enumerate_tokens : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechObjectTokenCategoryVtable
+    getter query_interface : Proc(ISpeechObjectTokenCategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechObjectTokenCategory*, UInt32)
+    getter release : Proc(ISpeechObjectTokenCategory*, UInt32)
+    getter get_type_info_count : Proc(ISpeechObjectTokenCategory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechObjectTokenCategory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechObjectTokenCategory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechObjectTokenCategory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Default : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Default : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_id : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_data_key : Proc(ISpeechObjectTokenCategory*, Win32cr::Media::Speech::SpeechDataKeyLocation, Void**, Win32cr::Foundation::HRESULT)
+    getter enumerate_tokens : Proc(ISpeechObjectTokenCategory*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @put_Default, @get_Default, @set_id, @get_data_key, @enumerate_tokens)
+    end
+  end
 
   @[Extern]
-  record ISpeechObjectTokenCategory, lpVtbl : ISpeechObjectTokenCategoryVtable* do
+  struct ISpeechObjectTokenCategory
     GUID = LibC::GUID.new(0xca7eac50_u32, 0x2d01_u16, 0x4145_u16, StaticArray[0x86_u8, 0xd4_u8, 0x5a_u8, 0xe7_u8, 0xd7_u8, 0xf_u8, 0x44_u8, 0x69_u8])
+    getter lpVtbl : ISpeechObjectTokenCategoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechObjectTokenCategory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5310,26 +5514,30 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechAudioBufferInfoVtable,
-    query_interface : Proc(ISpeechAudioBufferInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechAudioBufferInfo*, UInt32),
-    release : Proc(ISpeechAudioBufferInfo*, UInt32),
-    get_type_info_count : Proc(ISpeechAudioBufferInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechAudioBufferInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechAudioBufferInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechAudioBufferInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MinNotification : Proc(ISpeechAudioBufferInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MinNotification : Proc(ISpeechAudioBufferInfo*, Int32, Win32cr::Foundation::HRESULT),
-    get_BufferSize : Proc(ISpeechAudioBufferInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BufferSize : Proc(ISpeechAudioBufferInfo*, Int32, Win32cr::Foundation::HRESULT),
-    get_EventBias : Proc(ISpeechAudioBufferInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EventBias : Proc(ISpeechAudioBufferInfo*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechAudioBufferInfoVtable
+    getter query_interface : Proc(ISpeechAudioBufferInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechAudioBufferInfo*, UInt32)
+    getter release : Proc(ISpeechAudioBufferInfo*, UInt32)
+    getter get_type_info_count : Proc(ISpeechAudioBufferInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechAudioBufferInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechAudioBufferInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechAudioBufferInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MinNotification : Proc(ISpeechAudioBufferInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MinNotification : Proc(ISpeechAudioBufferInfo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BufferSize : Proc(ISpeechAudioBufferInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BufferSize : Proc(ISpeechAudioBufferInfo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EventBias : Proc(ISpeechAudioBufferInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EventBias : Proc(ISpeechAudioBufferInfo*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_MinNotification, @put_MinNotification, @get_BufferSize, @put_BufferSize, @get_EventBias, @put_EventBias)
+    end
+  end
 
   @[Extern]
-  record ISpeechAudioBufferInfo, lpVtbl : ISpeechAudioBufferInfoVtable* do
+  struct ISpeechAudioBufferInfo
     GUID = LibC::GUID.new(0x11b103d8_u32, 0x1142_u16, 0x4edf_u16, StaticArray[0xa0_u8, 0x93_u8, 0x82_u8, 0xfb_u8, 0x39_u8, 0x15_u8, 0xf8_u8, 0xcc_u8])
+    getter lpVtbl : ISpeechAudioBufferInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechAudioBufferInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5373,25 +5581,29 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechAudioStatusVtable,
-    query_interface : Proc(ISpeechAudioStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechAudioStatus*, UInt32),
-    release : Proc(ISpeechAudioStatus*, UInt32),
-    get_type_info_count : Proc(ISpeechAudioStatus*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechAudioStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechAudioStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechAudioStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_FreeBufferSpace : Proc(ISpeechAudioStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NonBlockingIO : Proc(ISpeechAudioStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ISpeechAudioStatus*, Win32cr::Media::Speech::SpeechAudioState*, Win32cr::Foundation::HRESULT),
-    get_CurrentSeekPosition : Proc(ISpeechAudioStatus*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CurrentDevicePosition : Proc(ISpeechAudioStatus*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechAudioStatusVtable
+    getter query_interface : Proc(ISpeechAudioStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechAudioStatus*, UInt32)
+    getter release : Proc(ISpeechAudioStatus*, UInt32)
+    getter get_type_info_count : Proc(ISpeechAudioStatus*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechAudioStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechAudioStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechAudioStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeBufferSpace : Proc(ISpeechAudioStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NonBlockingIO : Proc(ISpeechAudioStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ISpeechAudioStatus*, Win32cr::Media::Speech::SpeechAudioState*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSeekPosition : Proc(ISpeechAudioStatus*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDevicePosition : Proc(ISpeechAudioStatus*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_FreeBufferSpace, @get_NonBlockingIO, @get_State, @get_CurrentSeekPosition, @get_CurrentDevicePosition)
+    end
+  end
 
   @[Extern]
-  record ISpeechAudioStatus, lpVtbl : ISpeechAudioStatusVtable* do
+  struct ISpeechAudioStatus
     GUID = LibC::GUID.new(0xc62d9c91_u32, 0x7458_u16, 0x47f6_u16, StaticArray[0x86_u8, 0x2d_u8, 0x1e_u8, 0xf8_u8, 0x6f_u8, 0xb0_u8, 0xb2_u8, 0x78_u8])
+    getter lpVtbl : ISpeechAudioStatusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechAudioStatus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5432,26 +5644,30 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechAudioFormatVtable,
-    query_interface : Proc(ISpeechAudioFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechAudioFormat*, UInt32),
-    release : Proc(ISpeechAudioFormat*, UInt32),
-    get_type_info_count : Proc(ISpeechAudioFormat*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechAudioFormat*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechAudioFormat*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechAudioFormat*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ISpeechAudioFormat*, Win32cr::Media::Speech::SpeechAudioFormatType*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(ISpeechAudioFormat*, Win32cr::Media::Speech::SpeechAudioFormatType, Win32cr::Foundation::HRESULT),
-    get_Guid : Proc(ISpeechAudioFormat*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Guid : Proc(ISpeechAudioFormat*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_wave_format_ex : Proc(ISpeechAudioFormat*, Void**, Win32cr::Foundation::HRESULT),
-    set_wave_format_ex : Proc(ISpeechAudioFormat*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechAudioFormatVtable
+    getter query_interface : Proc(ISpeechAudioFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechAudioFormat*, UInt32)
+    getter release : Proc(ISpeechAudioFormat*, UInt32)
+    getter get_type_info_count : Proc(ISpeechAudioFormat*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechAudioFormat*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechAudioFormat*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechAudioFormat*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ISpeechAudioFormat*, Win32cr::Media::Speech::SpeechAudioFormatType*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(ISpeechAudioFormat*, Win32cr::Media::Speech::SpeechAudioFormatType, Win32cr::Foundation::HRESULT)
+    getter get_Guid : Proc(ISpeechAudioFormat*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Guid : Proc(ISpeechAudioFormat*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_wave_format_ex : Proc(ISpeechAudioFormat*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_wave_format_ex : Proc(ISpeechAudioFormat*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @put_Type, @get_Guid, @put_Guid, @get_wave_format_ex, @set_wave_format_ex)
+    end
+  end
 
   @[Extern]
-  record ISpeechAudioFormat, lpVtbl : ISpeechAudioFormatVtable* do
+  struct ISpeechAudioFormat
     GUID = LibC::GUID.new(0xe6e9c590_u32, 0x3e18_u16, 0x40e3_u16, StaticArray[0x82_u8, 0x99_u8, 0x6_u8, 0x1f_u8, 0x98_u8, 0xbd_u8, 0xe7_u8, 0xc7_u8])
+    getter lpVtbl : ISpeechAudioFormatVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechAudioFormat*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5495,34 +5711,38 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechWaveFormatExVtable,
-    query_interface : Proc(ISpeechWaveFormatEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechWaveFormatEx*, UInt32),
-    release : Proc(ISpeechWaveFormatEx*, UInt32),
-    get_type_info_count : Proc(ISpeechWaveFormatEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechWaveFormatEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechWaveFormatEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechWaveFormatEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_FormatTag : Proc(ISpeechWaveFormatEx*, Int16*, Win32cr::Foundation::HRESULT),
-    put_FormatTag : Proc(ISpeechWaveFormatEx*, Int16, Win32cr::Foundation::HRESULT),
-    get_Channels : Proc(ISpeechWaveFormatEx*, Int16*, Win32cr::Foundation::HRESULT),
-    put_Channels : Proc(ISpeechWaveFormatEx*, Int16, Win32cr::Foundation::HRESULT),
-    get_SamplesPerSec : Proc(ISpeechWaveFormatEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SamplesPerSec : Proc(ISpeechWaveFormatEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_AvgBytesPerSec : Proc(ISpeechWaveFormatEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AvgBytesPerSec : Proc(ISpeechWaveFormatEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_BlockAlign : Proc(ISpeechWaveFormatEx*, Int16*, Win32cr::Foundation::HRESULT),
-    put_BlockAlign : Proc(ISpeechWaveFormatEx*, Int16, Win32cr::Foundation::HRESULT),
-    get_BitsPerSample : Proc(ISpeechWaveFormatEx*, Int16*, Win32cr::Foundation::HRESULT),
-    put_BitsPerSample : Proc(ISpeechWaveFormatEx*, Int16, Win32cr::Foundation::HRESULT),
-    get_ExtraData : Proc(ISpeechWaveFormatEx*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ExtraData : Proc(ISpeechWaveFormatEx*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechWaveFormatExVtable
+    getter query_interface : Proc(ISpeechWaveFormatEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechWaveFormatEx*, UInt32)
+    getter release : Proc(ISpeechWaveFormatEx*, UInt32)
+    getter get_type_info_count : Proc(ISpeechWaveFormatEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechWaveFormatEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechWaveFormatEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechWaveFormatEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_FormatTag : Proc(ISpeechWaveFormatEx*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_FormatTag : Proc(ISpeechWaveFormatEx*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_Channels : Proc(ISpeechWaveFormatEx*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_Channels : Proc(ISpeechWaveFormatEx*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_SamplesPerSec : Proc(ISpeechWaveFormatEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SamplesPerSec : Proc(ISpeechWaveFormatEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AvgBytesPerSec : Proc(ISpeechWaveFormatEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AvgBytesPerSec : Proc(ISpeechWaveFormatEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BlockAlign : Proc(ISpeechWaveFormatEx*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_BlockAlign : Proc(ISpeechWaveFormatEx*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_BitsPerSample : Proc(ISpeechWaveFormatEx*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_BitsPerSample : Proc(ISpeechWaveFormatEx*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_ExtraData : Proc(ISpeechWaveFormatEx*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ExtraData : Proc(ISpeechWaveFormatEx*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_FormatTag, @put_FormatTag, @get_Channels, @put_Channels, @get_SamplesPerSec, @put_SamplesPerSec, @get_AvgBytesPerSec, @put_AvgBytesPerSec, @get_BlockAlign, @put_BlockAlign, @get_BitsPerSample, @put_BitsPerSample, @get_ExtraData, @put_ExtraData)
+    end
+  end
 
   @[Extern]
-  record ISpeechWaveFormatEx, lpVtbl : ISpeechWaveFormatExVtable* do
+  struct ISpeechWaveFormatEx
     GUID = LibC::GUID.new(0x7a1ef0d5_u32, 0x1581_u16, 0x4741_u16, StaticArray[0x88_u8, 0xe4_u8, 0x20_u8, 0x9a_u8, 0x49_u8, 0xf1_u8, 0x1a_u8, 0x10_u8])
+    getter lpVtbl : ISpeechWaveFormatExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechWaveFormatEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5590,25 +5810,29 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechBaseStreamVtable,
-    query_interface : Proc(ISpeechBaseStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechBaseStream*, UInt32),
-    release : Proc(ISpeechBaseStream*, UInt32),
-    get_type_info_count : Proc(ISpeechBaseStream*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechBaseStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechBaseStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechBaseStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Format : Proc(ISpeechBaseStream*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Format : Proc(ISpeechBaseStream*, Void*, Win32cr::Foundation::HRESULT),
-    read : Proc(ISpeechBaseStream*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpeechBaseStream*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpeechBaseStream*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechBaseStreamVtable
+    getter query_interface : Proc(ISpeechBaseStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechBaseStream*, UInt32)
+    getter release : Proc(ISpeechBaseStream*, UInt32)
+    getter get_type_info_count : Proc(ISpeechBaseStream*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechBaseStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechBaseStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechBaseStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Format : Proc(ISpeechBaseStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Format : Proc(ISpeechBaseStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(ISpeechBaseStream*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpeechBaseStream*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpeechBaseStream*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Format, @putref_Format, @read, @write, @seek)
+    end
+  end
 
   @[Extern]
-  record ISpeechBaseStream, lpVtbl : ISpeechBaseStreamVtable* do
+  struct ISpeechBaseStream
     GUID = LibC::GUID.new(0x6450336f_u32, 0x7d49_u16, 0x4ced_u16, StaticArray[0x80_u8, 0x97_u8, 0x49_u8, 0xd6_u8, 0xde_u8, 0xe3_u8, 0x72_u8, 0x94_u8])
+    getter lpVtbl : ISpeechBaseStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechBaseStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5649,27 +5873,31 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechFileStreamVtable,
-    query_interface : Proc(ISpeechFileStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechFileStream*, UInt32),
-    release : Proc(ISpeechFileStream*, UInt32),
-    get_type_info_count : Proc(ISpeechFileStream*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechFileStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechFileStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechFileStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Format : Proc(ISpeechFileStream*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Format : Proc(ISpeechFileStream*, Void*, Win32cr::Foundation::HRESULT),
-    read : Proc(ISpeechFileStream*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpeechFileStream*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpeechFileStream*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    open : Proc(ISpeechFileStream*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechStreamFileMode, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    close : Proc(ISpeechFileStream*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechFileStreamVtable
+    getter query_interface : Proc(ISpeechFileStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechFileStream*, UInt32)
+    getter release : Proc(ISpeechFileStream*, UInt32)
+    getter get_type_info_count : Proc(ISpeechFileStream*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechFileStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechFileStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechFileStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Format : Proc(ISpeechFileStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Format : Proc(ISpeechFileStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(ISpeechFileStream*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpeechFileStream*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpeechFileStream*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(ISpeechFileStream*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechStreamFileMode, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ISpeechFileStream*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Format, @putref_Format, @read, @write, @seek, @open, @close)
+    end
+  end
 
   @[Extern]
-  record ISpeechFileStream, lpVtbl : ISpeechFileStreamVtable* do
+  struct ISpeechFileStream
     GUID = LibC::GUID.new(0xaf67f125_u32, 0xab39_u16, 0x4e93_u16, StaticArray[0xb4_u8, 0xa2_u8, 0xcc_u8, 0x2e_u8, 0x66_u8, 0xe1_u8, 0x82_u8, 0xa7_u8])
+    getter lpVtbl : ISpeechFileStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechFileStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5716,27 +5944,31 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechMemoryStreamVtable,
-    query_interface : Proc(ISpeechMemoryStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechMemoryStream*, UInt32),
-    release : Proc(ISpeechMemoryStream*, UInt32),
-    get_type_info_count : Proc(ISpeechMemoryStream*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechMemoryStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechMemoryStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechMemoryStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Format : Proc(ISpeechMemoryStream*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Format : Proc(ISpeechMemoryStream*, Void*, Win32cr::Foundation::HRESULT),
-    read : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_data : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_data : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechMemoryStreamVtable
+    getter query_interface : Proc(ISpeechMemoryStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechMemoryStream*, UInt32)
+    getter release : Proc(ISpeechMemoryStream*, UInt32)
+    getter get_type_info_count : Proc(ISpeechMemoryStream*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechMemoryStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechMemoryStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechMemoryStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Format : Proc(ISpeechMemoryStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Format : Proc(ISpeechMemoryStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_data : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(ISpeechMemoryStream*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Format, @putref_Format, @read, @write, @seek, @set_data, @get_data)
+    end
+  end
 
   @[Extern]
-  record ISpeechMemoryStream, lpVtbl : ISpeechMemoryStreamVtable* do
+  struct ISpeechMemoryStream
     GUID = LibC::GUID.new(0xeeb14b68_u32, 0x808b_u16, 0x4abe_u16, StaticArray[0xa5_u8, 0xea_u8, 0xb5_u8, 0x1d_u8, 0xa7_u8, 0x58_u8, 0x80_u8, 0x8_u8])
+    getter lpVtbl : ISpeechMemoryStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechMemoryStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5783,27 +6015,31 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechCustomStreamVtable,
-    query_interface : Proc(ISpeechCustomStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechCustomStream*, UInt32),
-    release : Proc(ISpeechCustomStream*, UInt32),
-    get_type_info_count : Proc(ISpeechCustomStream*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechCustomStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechCustomStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechCustomStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Format : Proc(ISpeechCustomStream*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Format : Proc(ISpeechCustomStream*, Void*, Win32cr::Foundation::HRESULT),
-    read : Proc(ISpeechCustomStream*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpeechCustomStream*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpeechCustomStream*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_BaseStream : Proc(ISpeechCustomStream*, Void**, Win32cr::Foundation::HRESULT),
-    putref_BaseStream : Proc(ISpeechCustomStream*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechCustomStreamVtable
+    getter query_interface : Proc(ISpeechCustomStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechCustomStream*, UInt32)
+    getter release : Proc(ISpeechCustomStream*, UInt32)
+    getter get_type_info_count : Proc(ISpeechCustomStream*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechCustomStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechCustomStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechCustomStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Format : Proc(ISpeechCustomStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Format : Proc(ISpeechCustomStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(ISpeechCustomStream*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpeechCustomStream*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpeechCustomStream*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_BaseStream : Proc(ISpeechCustomStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_BaseStream : Proc(ISpeechCustomStream*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Format, @putref_Format, @read, @write, @seek, @get_BaseStream, @putref_BaseStream)
+    end
+  end
 
   @[Extern]
-  record ISpeechCustomStream, lpVtbl : ISpeechCustomStreamVtable* do
+  struct ISpeechCustomStream
     GUID = LibC::GUID.new(0x1a9e9f4f_u32, 0x104f_u16, 0x4db8_u16, StaticArray[0xa1_u8, 0x15_u8, 0xef_u8, 0xd7_u8, 0xfd_u8, 0xc_u8, 0x97_u8, 0xae_u8])
+    getter lpVtbl : ISpeechCustomStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechCustomStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5850,34 +6086,38 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechAudioVtable,
-    query_interface : Proc(ISpeechAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechAudio*, UInt32),
-    release : Proc(ISpeechAudio*, UInt32),
-    get_type_info_count : Proc(ISpeechAudio*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechAudio*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechAudio*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechAudio*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Format : Proc(ISpeechAudio*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Format : Proc(ISpeechAudio*, Void*, Win32cr::Foundation::HRESULT),
-    read : Proc(ISpeechAudio*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpeechAudio*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpeechAudio*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(ISpeechAudio*, Void**, Win32cr::Foundation::HRESULT),
-    get_BufferInfo : Proc(ISpeechAudio*, Void**, Win32cr::Foundation::HRESULT),
-    get_DefaultFormat : Proc(ISpeechAudio*, Void**, Win32cr::Foundation::HRESULT),
-    get_Volume : Proc(ISpeechAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Volume : Proc(ISpeechAudio*, Int32, Win32cr::Foundation::HRESULT),
-    get_BufferNotifySize : Proc(ISpeechAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BufferNotifySize : Proc(ISpeechAudio*, Int32, Win32cr::Foundation::HRESULT),
-    get_EventHandle : Proc(ISpeechAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    set_state : Proc(ISpeechAudio*, Win32cr::Media::Speech::SpeechAudioState, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechAudioVtable
+    getter query_interface : Proc(ISpeechAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechAudio*, UInt32)
+    getter release : Proc(ISpeechAudio*, UInt32)
+    getter get_type_info_count : Proc(ISpeechAudio*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechAudio*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechAudio*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechAudio*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Format : Proc(ISpeechAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Format : Proc(ISpeechAudio*, Void*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(ISpeechAudio*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpeechAudio*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpeechAudio*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(ISpeechAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_BufferInfo : Proc(ISpeechAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DefaultFormat : Proc(ISpeechAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Volume : Proc(ISpeechAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Volume : Proc(ISpeechAudio*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BufferNotifySize : Proc(ISpeechAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BufferNotifySize : Proc(ISpeechAudio*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EventHandle : Proc(ISpeechAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(ISpeechAudio*, Win32cr::Media::Speech::SpeechAudioState, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Format, @putref_Format, @read, @write, @seek, @get_Status, @get_BufferInfo, @get_DefaultFormat, @get_Volume, @put_Volume, @get_BufferNotifySize, @put_BufferNotifySize, @get_EventHandle, @set_state)
+    end
+  end
 
   @[Extern]
-  record ISpeechAudio, lpVtbl : ISpeechAudioVtable* do
+  struct ISpeechAudio
     GUID = LibC::GUID.new(0xcff8e175_u32, 0x19e_u16, 0x11d3_u16, StaticArray[0xa0_u8, 0x8e_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xf9_u8, 0xb5_u8])
+    getter lpVtbl : ISpeechAudioVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechAudio*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5945,39 +6185,43 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechMMSysAudioVtable,
-    query_interface : Proc(ISpeechMMSysAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechMMSysAudio*, UInt32),
-    release : Proc(ISpeechMMSysAudio*, UInt32),
-    get_type_info_count : Proc(ISpeechMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechMMSysAudio*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechMMSysAudio*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechMMSysAudio*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Format : Proc(ISpeechMMSysAudio*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Format : Proc(ISpeechMMSysAudio*, Void*, Win32cr::Foundation::HRESULT),
-    read : Proc(ISpeechMMSysAudio*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    write : Proc(ISpeechMMSysAudio*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(ISpeechMMSysAudio*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(ISpeechMMSysAudio*, Void**, Win32cr::Foundation::HRESULT),
-    get_BufferInfo : Proc(ISpeechMMSysAudio*, Void**, Win32cr::Foundation::HRESULT),
-    get_DefaultFormat : Proc(ISpeechMMSysAudio*, Void**, Win32cr::Foundation::HRESULT),
-    get_Volume : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Volume : Proc(ISpeechMMSysAudio*, Int32, Win32cr::Foundation::HRESULT),
-    get_BufferNotifySize : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BufferNotifySize : Proc(ISpeechMMSysAudio*, Int32, Win32cr::Foundation::HRESULT),
-    get_EventHandle : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    set_state : Proc(ISpeechMMSysAudio*, Win32cr::Media::Speech::SpeechAudioState, Win32cr::Foundation::HRESULT),
-    get_DeviceId : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DeviceId : Proc(ISpeechMMSysAudio*, Int32, Win32cr::Foundation::HRESULT),
-    get_LineId : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LineId : Proc(ISpeechMMSysAudio*, Int32, Win32cr::Foundation::HRESULT),
-    get_MMHandle : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechMMSysAudioVtable
+    getter query_interface : Proc(ISpeechMMSysAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechMMSysAudio*, UInt32)
+    getter release : Proc(ISpeechMMSysAudio*, UInt32)
+    getter get_type_info_count : Proc(ISpeechMMSysAudio*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechMMSysAudio*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechMMSysAudio*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechMMSysAudio*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Format : Proc(ISpeechMMSysAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Format : Proc(ISpeechMMSysAudio*, Void*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(ISpeechMMSysAudio*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ISpeechMMSysAudio*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(ISpeechMMSysAudio*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechStreamSeekPositionType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(ISpeechMMSysAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_BufferInfo : Proc(ISpeechMMSysAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DefaultFormat : Proc(ISpeechMMSysAudio*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Volume : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Volume : Proc(ISpeechMMSysAudio*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BufferNotifySize : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BufferNotifySize : Proc(ISpeechMMSysAudio*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EventHandle : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(ISpeechMMSysAudio*, Win32cr::Media::Speech::SpeechAudioState, Win32cr::Foundation::HRESULT)
+    getter get_DeviceId : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DeviceId : Proc(ISpeechMMSysAudio*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LineId : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LineId : Proc(ISpeechMMSysAudio*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MMHandle : Proc(ISpeechMMSysAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Format, @putref_Format, @read, @write, @seek, @get_Status, @get_BufferInfo, @get_DefaultFormat, @get_Volume, @put_Volume, @get_BufferNotifySize, @put_BufferNotifySize, @get_EventHandle, @set_state, @get_DeviceId, @put_DeviceId, @get_LineId, @put_LineId, @get_MMHandle)
+    end
+  end
 
   @[Extern]
-  record ISpeechMMSysAudio, lpVtbl : ISpeechMMSysAudioVtable* do
+  struct ISpeechMMSysAudio
     GUID = LibC::GUID.new(0x3c76af6d_u32, 0x1fd7_u16, 0x4831_u16, StaticArray[0x81_u8, 0xd1_u8, 0x3b_u8, 0x71_u8, 0xd5_u8, 0xa1_u8, 0x3c_u8, 0x44_u8])
+    getter lpVtbl : ISpeechMMSysAudioVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechMMSysAudio*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6060,52 +6304,56 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechVoiceVtable,
-    query_interface : Proc(ISpeechVoice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechVoice*, UInt32),
-    release : Proc(ISpeechVoice*, UInt32),
-    get_type_info_count : Proc(ISpeechVoice*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechVoice*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechVoice*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechVoice*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(ISpeechVoice*, Void**, Win32cr::Foundation::HRESULT),
-    get_Voice : Proc(ISpeechVoice*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Voice : Proc(ISpeechVoice*, Void*, Win32cr::Foundation::HRESULT),
-    get_AudioOutput : Proc(ISpeechVoice*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AudioOutput : Proc(ISpeechVoice*, Void*, Win32cr::Foundation::HRESULT),
-    get_AudioOutputStream : Proc(ISpeechVoice*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AudioOutputStream : Proc(ISpeechVoice*, Void*, Win32cr::Foundation::HRESULT),
-    get_Rate : Proc(ISpeechVoice*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Rate : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::HRESULT),
-    get_Volume : Proc(ISpeechVoice*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Volume : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::HRESULT),
-    put_AllowAudioOutputFormatChangesOnNextSet : Proc(ISpeechVoice*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowAudioOutputFormatChangesOnNextSet : Proc(ISpeechVoice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EventInterests : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoiceEvents*, Win32cr::Foundation::HRESULT),
-    put_EventInterests : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoiceEvents, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoicePriority, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoicePriority*, Win32cr::Foundation::HRESULT),
-    put_AlertBoundary : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoiceEvents, Win32cr::Foundation::HRESULT),
-    get_AlertBoundary : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoiceEvents*, Win32cr::Foundation::HRESULT),
-    put_SynchronousSpeakTimeout : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::HRESULT),
-    get_SynchronousSpeakTimeout : Proc(ISpeechVoice*, Int32*, Win32cr::Foundation::HRESULT),
-    speak : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT),
-    speak_stream : Proc(ISpeechVoice*, Void*, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT),
-    pause : Proc(ISpeechVoice*, Win32cr::Foundation::HRESULT),
-    resume : Proc(ISpeechVoice*, Win32cr::Foundation::HRESULT),
-    skip : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_voices : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_audio_outputs : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    wait_until_done : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    speak_complete_event : Proc(ISpeechVoice*, Int32*, Win32cr::Foundation::HRESULT),
-    is_ui_supported : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    display_ui : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechVoiceVtable
+    getter query_interface : Proc(ISpeechVoice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechVoice*, UInt32)
+    getter release : Proc(ISpeechVoice*, UInt32)
+    getter get_type_info_count : Proc(ISpeechVoice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechVoice*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechVoice*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechVoice*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(ISpeechVoice*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Voice : Proc(ISpeechVoice*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Voice : Proc(ISpeechVoice*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AudioOutput : Proc(ISpeechVoice*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AudioOutput : Proc(ISpeechVoice*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AudioOutputStream : Proc(ISpeechVoice*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AudioOutputStream : Proc(ISpeechVoice*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Rate : Proc(ISpeechVoice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Rate : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Volume : Proc(ISpeechVoice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Volume : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::HRESULT)
+    getter put_AllowAudioOutputFormatChangesOnNextSet : Proc(ISpeechVoice*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowAudioOutputFormatChangesOnNextSet : Proc(ISpeechVoice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EventInterests : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoiceEvents*, Win32cr::Foundation::HRESULT)
+    getter put_EventInterests : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoiceEvents, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoicePriority, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoicePriority*, Win32cr::Foundation::HRESULT)
+    getter put_AlertBoundary : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoiceEvents, Win32cr::Foundation::HRESULT)
+    getter get_AlertBoundary : Proc(ISpeechVoice*, Win32cr::Media::Speech::SpeechVoiceEvents*, Win32cr::Foundation::HRESULT)
+    getter put_SynchronousSpeakTimeout : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SynchronousSpeakTimeout : Proc(ISpeechVoice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter speak : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT)
+    getter speak_stream : Proc(ISpeechVoice*, Void*, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(ISpeechVoice*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(ISpeechVoice*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_voices : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_audio_outputs : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter wait_until_done : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter speak_complete_event : Proc(ISpeechVoice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_ui_supported : Proc(ISpeechVoice*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter display_ui : Proc(ISpeechVoice*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Status, @get_Voice, @putref_Voice, @get_AudioOutput, @putref_AudioOutput, @get_AudioOutputStream, @putref_AudioOutputStream, @get_Rate, @put_Rate, @get_Volume, @put_Volume, @put_AllowAudioOutputFormatChangesOnNextSet, @get_AllowAudioOutputFormatChangesOnNextSet, @get_EventInterests, @put_EventInterests, @put_Priority, @get_Priority, @put_AlertBoundary, @get_AlertBoundary, @put_SynchronousSpeakTimeout, @get_SynchronousSpeakTimeout, @speak, @speak_stream, @pause, @resume, @skip, @get_voices, @get_audio_outputs, @wait_until_done, @speak_complete_event, @is_ui_supported, @display_ui)
+    end
+  end
 
   @[Extern]
-  record ISpeechVoice, lpVtbl : ISpeechVoiceVtable* do
+  struct ISpeechVoice
     GUID = LibC::GUID.new(0x269316d8_u32, 0x57bd_u16, 0x11d2_u16, StaticArray[0x9e_u8, 0xee_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x73_u8, 0x96_u8])
+    getter lpVtbl : ISpeechVoiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechVoice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6227,32 +6475,36 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechVoiceStatusVtable,
-    query_interface : Proc(ISpeechVoiceStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechVoiceStatus*, UInt32),
-    release : Proc(ISpeechVoiceStatus*, UInt32),
-    get_type_info_count : Proc(ISpeechVoiceStatus*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechVoiceStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechVoiceStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechVoiceStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CurrentStreamNumber : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastStreamNumberQueued : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastHResult : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RunningState : Proc(ISpeechVoiceStatus*, Win32cr::Media::Speech::SpeechRunState*, Win32cr::Foundation::HRESULT),
-    get_InputWordPosition : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_InputWordLength : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_InputSentencePosition : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_InputSentenceLength : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastBookmark : Proc(ISpeechVoiceStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LastBookmarkId : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PhonemeId : Proc(ISpeechVoiceStatus*, Int16*, Win32cr::Foundation::HRESULT),
-    get_VisemeId : Proc(ISpeechVoiceStatus*, Int16*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechVoiceStatusVtable
+    getter query_interface : Proc(ISpeechVoiceStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechVoiceStatus*, UInt32)
+    getter release : Proc(ISpeechVoiceStatus*, UInt32)
+    getter get_type_info_count : Proc(ISpeechVoiceStatus*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechVoiceStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechVoiceStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechVoiceStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentStreamNumber : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastStreamNumberQueued : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastHResult : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RunningState : Proc(ISpeechVoiceStatus*, Win32cr::Media::Speech::SpeechRunState*, Win32cr::Foundation::HRESULT)
+    getter get_InputWordPosition : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_InputWordLength : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_InputSentencePosition : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_InputSentenceLength : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastBookmark : Proc(ISpeechVoiceStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LastBookmarkId : Proc(ISpeechVoiceStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PhonemeId : Proc(ISpeechVoiceStatus*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_VisemeId : Proc(ISpeechVoiceStatus*, Int16*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CurrentStreamNumber, @get_LastStreamNumberQueued, @get_LastHResult, @get_RunningState, @get_InputWordPosition, @get_InputWordLength, @get_InputSentencePosition, @get_InputSentenceLength, @get_LastBookmark, @get_LastBookmarkId, @get_PhonemeId, @get_VisemeId)
+    end
+  end
 
   @[Extern]
-  record ISpeechVoiceStatus, lpVtbl : ISpeechVoiceStatusVtable* do
+  struct ISpeechVoiceStatus
     GUID = LibC::GUID.new(0x8be47b07_u32, 0x57f6_u16, 0x11d2_u16, StaticArray[0x9e_u8, 0xee_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x73_u8, 0x96_u8])
+    getter lpVtbl : ISpeechVoiceStatusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechVoiceStatus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6314,20 +6566,24 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechVoiceEvents_Vtable,
-    query_interface : Proc(ISpeechVoiceEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechVoiceEvents_*, UInt32),
-    release : Proc(ISpeechVoiceEvents_*, UInt32),
-    get_type_info_count : Proc(ISpeechVoiceEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechVoiceEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechVoiceEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechVoiceEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechVoiceEvents_Vtable
+    getter query_interface : Proc(ISpeechVoiceEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechVoiceEvents_*, UInt32)
+    getter release : Proc(ISpeechVoiceEvents_*, UInt32)
+    getter get_type_info_count : Proc(ISpeechVoiceEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechVoiceEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechVoiceEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechVoiceEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ISpeechVoiceEvents_, lpVtbl : ISpeechVoiceEvents_Vtable* do
+  struct ISpeechVoiceEvents_
     GUID = LibC::GUID.new(0xa372acd1_u32, 0x3bef_u16, 0x4bbd_u16, StaticArray[0x8f_u8, 0xfb_u8, 0xcb_u8, 0x3e_u8, 0x2b_u8, 0x41_u8, 0x6a_u8, 0xf8_u8])
+    getter lpVtbl : ISpeechVoiceEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechVoiceEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6353,46 +6609,50 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechRecognizerVtable,
-    query_interface : Proc(ISpeechRecognizer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechRecognizer*, UInt32),
-    release : Proc(ISpeechRecognizer*, UInt32),
-    get_type_info_count : Proc(ISpeechRecognizer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechRecognizer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechRecognizer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechRecognizer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    putref_Recognizer : Proc(ISpeechRecognizer*, Void*, Win32cr::Foundation::HRESULT),
-    get_Recognizer : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    put_AllowAudioInputFormatChangesOnNextSet : Proc(ISpeechRecognizer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowAudioInputFormatChangesOnNextSet : Proc(ISpeechRecognizer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    putref_AudioInput : Proc(ISpeechRecognizer*, Void*, Win32cr::Foundation::HRESULT),
-    get_AudioInput : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AudioInputStream : Proc(ISpeechRecognizer*, Void*, Win32cr::Foundation::HRESULT),
-    get_AudioInputStream : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsShared : Proc(ISpeechRecognizer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_State : Proc(ISpeechRecognizer*, Win32cr::Media::Speech::SpeechRecognizerState, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ISpeechRecognizer*, Win32cr::Media::Speech::SpeechRecognizerState*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Profile : Proc(ISpeechRecognizer*, Void*, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    emulate_recognition : Proc(ISpeechRecognizer*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT),
-    create_reco_context : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT),
-    get_format : Proc(ISpeechRecognizer*, Win32cr::Media::Speech::SpeechFormatType, Void**, Win32cr::Foundation::HRESULT),
-    set_property_number : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_property_number : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    set_property_string : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_property_string : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_ui_supported : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    display_ui : Proc(ISpeechRecognizer*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_recognizers : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_audio_inputs : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_profiles : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechRecognizerVtable
+    getter query_interface : Proc(ISpeechRecognizer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechRecognizer*, UInt32)
+    getter release : Proc(ISpeechRecognizer*, UInt32)
+    getter get_type_info_count : Proc(ISpeechRecognizer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechRecognizer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechRecognizer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechRecognizer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter putref_Recognizer : Proc(ISpeechRecognizer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Recognizer : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_AllowAudioInputFormatChangesOnNextSet : Proc(ISpeechRecognizer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowAudioInputFormatChangesOnNextSet : Proc(ISpeechRecognizer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter putref_AudioInput : Proc(ISpeechRecognizer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AudioInput : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AudioInputStream : Proc(ISpeechRecognizer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AudioInputStream : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsShared : Proc(ISpeechRecognizer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_State : Proc(ISpeechRecognizer*, Win32cr::Media::Speech::SpeechRecognizerState, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ISpeechRecognizer*, Win32cr::Media::Speech::SpeechRecognizerState*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Profile : Proc(ISpeechRecognizer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter emulate_recognition : Proc(ISpeechRecognizer*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT)
+    getter create_reco_context : Proc(ISpeechRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(ISpeechRecognizer*, Win32cr::Media::Speech::SpeechFormatType, Void**, Win32cr::Foundation::HRESULT)
+    getter set_property_number : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property_number : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_property_string : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property_string : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_ui_supported : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter display_ui : Proc(ISpeechRecognizer*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_recognizers : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_audio_inputs : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_profiles : Proc(ISpeechRecognizer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @putref_Recognizer, @get_Recognizer, @put_AllowAudioInputFormatChangesOnNextSet, @get_AllowAudioInputFormatChangesOnNextSet, @putref_AudioInput, @get_AudioInput, @putref_AudioInputStream, @get_AudioInputStream, @get_IsShared, @put_State, @get_State, @get_Status, @putref_Profile, @get_Profile, @emulate_recognition, @create_reco_context, @get_format, @set_property_number, @get_property_number, @set_property_string, @get_property_string, @is_ui_supported, @display_ui, @get_recognizers, @get_audio_inputs, @get_profiles)
+    end
+  end
 
   @[Extern]
-  record ISpeechRecognizer, lpVtbl : ISpeechRecognizerVtable* do
+  struct ISpeechRecognizer
     GUID = LibC::GUID.new(0x2d5f1c0c_u32, 0xbd75_u16, 0x4b08_u16, StaticArray[0x94_u8, 0x78_u8, 0x3b_u8, 0x11_u8, 0xfe_u8, 0xa2_u8, 0x58_u8, 0x6c_u8])
+    getter lpVtbl : ISpeechRecognizerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechRecognizer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6496,26 +6756,30 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechRecognizerStatusVtable,
-    query_interface : Proc(ISpeechRecognizerStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechRecognizerStatus*, UInt32),
-    release : Proc(ISpeechRecognizerStatus*, UInt32),
-    get_type_info_count : Proc(ISpeechRecognizerStatus*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechRecognizerStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechRecognizerStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechRecognizerStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AudioStatus : Proc(ISpeechRecognizerStatus*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentStreamPosition : Proc(ISpeechRecognizerStatus*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CurrentStreamNumber : Proc(ISpeechRecognizerStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfActiveRules : Proc(ISpeechRecognizerStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ClsidEngine : Proc(ISpeechRecognizerStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SupportedLanguages : Proc(ISpeechRecognizerStatus*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechRecognizerStatusVtable
+    getter query_interface : Proc(ISpeechRecognizerStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechRecognizerStatus*, UInt32)
+    getter release : Proc(ISpeechRecognizerStatus*, UInt32)
+    getter get_type_info_count : Proc(ISpeechRecognizerStatus*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechRecognizerStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechRecognizerStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechRecognizerStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AudioStatus : Proc(ISpeechRecognizerStatus*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentStreamPosition : Proc(ISpeechRecognizerStatus*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentStreamNumber : Proc(ISpeechRecognizerStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfActiveRules : Proc(ISpeechRecognizerStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ClsidEngine : Proc(ISpeechRecognizerStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedLanguages : Proc(ISpeechRecognizerStatus*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AudioStatus, @get_CurrentStreamPosition, @get_CurrentStreamNumber, @get_NumberOfActiveRules, @get_ClsidEngine, @get_SupportedLanguages)
+    end
+  end
 
   @[Extern]
-  record ISpeechRecognizerStatus, lpVtbl : ISpeechRecognizerStatusVtable* do
+  struct ISpeechRecognizerStatus
     GUID = LibC::GUID.new(0xbff9e781_u32, 0x53ec_u16, 0x484e_u16, StaticArray[0xbb_u8, 0x8a_u8, 0xe_u8, 0x1b_u8, 0x55_u8, 0x51_u8, 0xe3_u8, 0x5c_u8])
+    getter lpVtbl : ISpeechRecognizerStatusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechRecognizerStatus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6559,45 +6823,49 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechRecoContextVtable,
-    query_interface : Proc(ISpeechRecoContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechRecoContext*, UInt32),
-    release : Proc(ISpeechRecoContext*, UInt32),
-    get_type_info_count : Proc(ISpeechRecoContext*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechRecoContext*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechRecoContext*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechRecoContext*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Recognizer : Proc(ISpeechRecoContext*, Void**, Win32cr::Foundation::HRESULT),
-    get_AudioInputInterferenceStatus : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechInterference*, Win32cr::Foundation::HRESULT),
-    get_RequestedUIType : Proc(ISpeechRecoContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    putref_Voice : Proc(ISpeechRecoContext*, Void*, Win32cr::Foundation::HRESULT),
-    get_Voice : Proc(ISpeechRecoContext*, Void**, Win32cr::Foundation::HRESULT),
-    put_AllowVoiceFormatMatchingOnNextSet : Proc(ISpeechRecoContext*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowVoiceFormatMatchingOnNextSet : Proc(ISpeechRecoContext*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_VoicePurgeEvent : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoEvents, Win32cr::Foundation::HRESULT),
-    get_VoicePurgeEvent : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoEvents*, Win32cr::Foundation::HRESULT),
-    put_EventInterests : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoEvents, Win32cr::Foundation::HRESULT),
-    get_EventInterests : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoEvents*, Win32cr::Foundation::HRESULT),
-    put_CmdMaxAlternates : Proc(ISpeechRecoContext*, Int32, Win32cr::Foundation::HRESULT),
-    get_CmdMaxAlternates : Proc(ISpeechRecoContext*, Int32*, Win32cr::Foundation::HRESULT),
-    put_State : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoContextState, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoContextState*, Win32cr::Foundation::HRESULT),
-    put_RetainedAudio : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRetainedAudioOptions, Win32cr::Foundation::HRESULT),
-    get_RetainedAudio : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRetainedAudioOptions*, Win32cr::Foundation::HRESULT),
-    putref_RetainedAudioFormat : Proc(ISpeechRecoContext*, Void*, Win32cr::Foundation::HRESULT),
-    get_RetainedAudioFormat : Proc(ISpeechRecoContext*, Void**, Win32cr::Foundation::HRESULT),
-    pause : Proc(ISpeechRecoContext*, Win32cr::Foundation::HRESULT),
-    resume : Proc(ISpeechRecoContext*, Win32cr::Foundation::HRESULT),
-    create_grammar : Proc(ISpeechRecoContext*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_result_from_memory : Proc(ISpeechRecoContext*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    bookmark : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechBookmarkOptions, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    set_adaptation_data : Proc(ISpeechRecoContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechRecoContextVtable
+    getter query_interface : Proc(ISpeechRecoContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechRecoContext*, UInt32)
+    getter release : Proc(ISpeechRecoContext*, UInt32)
+    getter get_type_info_count : Proc(ISpeechRecoContext*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechRecoContext*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechRecoContext*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechRecoContext*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Recognizer : Proc(ISpeechRecoContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AudioInputInterferenceStatus : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechInterference*, Win32cr::Foundation::HRESULT)
+    getter get_RequestedUIType : Proc(ISpeechRecoContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter putref_Voice : Proc(ISpeechRecoContext*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Voice : Proc(ISpeechRecoContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_AllowVoiceFormatMatchingOnNextSet : Proc(ISpeechRecoContext*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowVoiceFormatMatchingOnNextSet : Proc(ISpeechRecoContext*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_VoicePurgeEvent : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoEvents, Win32cr::Foundation::HRESULT)
+    getter get_VoicePurgeEvent : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoEvents*, Win32cr::Foundation::HRESULT)
+    getter put_EventInterests : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoEvents, Win32cr::Foundation::HRESULT)
+    getter get_EventInterests : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoEvents*, Win32cr::Foundation::HRESULT)
+    getter put_CmdMaxAlternates : Proc(ISpeechRecoContext*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CmdMaxAlternates : Proc(ISpeechRecoContext*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_State : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoContextState, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRecoContextState*, Win32cr::Foundation::HRESULT)
+    getter put_RetainedAudio : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRetainedAudioOptions, Win32cr::Foundation::HRESULT)
+    getter get_RetainedAudio : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechRetainedAudioOptions*, Win32cr::Foundation::HRESULT)
+    getter putref_RetainedAudioFormat : Proc(ISpeechRecoContext*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_RetainedAudioFormat : Proc(ISpeechRecoContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(ISpeechRecoContext*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(ISpeechRecoContext*, Win32cr::Foundation::HRESULT)
+    getter create_grammar : Proc(ISpeechRecoContext*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_result_from_memory : Proc(ISpeechRecoContext*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter bookmark : Proc(ISpeechRecoContext*, Win32cr::Media::Speech::SpeechBookmarkOptions, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter set_adaptation_data : Proc(ISpeechRecoContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Recognizer, @get_AudioInputInterferenceStatus, @get_RequestedUIType, @putref_Voice, @get_Voice, @put_AllowVoiceFormatMatchingOnNextSet, @get_AllowVoiceFormatMatchingOnNextSet, @put_VoicePurgeEvent, @get_VoicePurgeEvent, @put_EventInterests, @get_EventInterests, @put_CmdMaxAlternates, @get_CmdMaxAlternates, @put_State, @get_State, @put_RetainedAudio, @get_RetainedAudio, @putref_RetainedAudioFormat, @get_RetainedAudioFormat, @pause, @resume, @create_grammar, @create_result_from_memory, @bookmark, @set_adaptation_data)
+    end
+  end
 
   @[Extern]
-  record ISpeechRecoContext, lpVtbl : ISpeechRecoContextVtable* do
+  struct ISpeechRecoContext
     GUID = LibC::GUID.new(0x580aa49d_u32, 0x7e1e_u16, 0x4809_u16, StaticArray[0xb8_u8, 0xe2_u8, 0x57_u8, 0xda_u8, 0x80_u8, 0x61_u8, 0x4_u8, 0xb8_u8])
+    getter lpVtbl : ISpeechRecoContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechRecoContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6698,39 +6966,43 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechRecoGrammarVtable,
-    query_interface : Proc(ISpeechRecoGrammar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechRecoGrammar*, UInt32),
-    release : Proc(ISpeechRecoGrammar*, UInt32),
-    get_type_info_count : Proc(ISpeechRecoGrammar*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechRecoGrammar*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechRecoGrammar*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechRecoGrammar*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISpeechRecoGrammar*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_RecoContext : Proc(ISpeechRecoGrammar*, Void**, Win32cr::Foundation::HRESULT),
-    put_State : Proc(ISpeechRecoGrammar*, Win32cr::Media::Speech::SpeechGrammarState, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ISpeechRecoGrammar*, Win32cr::Media::Speech::SpeechGrammarState*, Win32cr::Foundation::HRESULT),
-    get_Rules : Proc(ISpeechRecoGrammar*, Void**, Win32cr::Foundation::HRESULT),
-    reset : Proc(ISpeechRecoGrammar*, Int32, Win32cr::Foundation::HRESULT),
-    cmd_load_from_file : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT),
-    cmd_load_from_object : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT),
-    cmd_load_from_resource : Proc(ISpeechRecoGrammar*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT),
-    cmd_load_from_memory : Proc(ISpeechRecoGrammar*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT),
-    cmd_load_from_proprietary_grammar : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT),
-    cmd_set_rule_state : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechRuleState, Win32cr::Foundation::HRESULT),
-    cmd_set_rule_id_state : Proc(ISpeechRecoGrammar*, Int32, Win32cr::Media::Speech::SpeechRuleState, Win32cr::Foundation::HRESULT),
-    dictation_load : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT),
-    dictation_unload : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::HRESULT),
-    dictation_set_state : Proc(ISpeechRecoGrammar*, Win32cr::Media::Speech::SpeechRuleState, Win32cr::Foundation::HRESULT),
-    set_word_sequence_data : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Int32, Void*, Win32cr::Foundation::HRESULT),
-    set_text_selection : Proc(ISpeechRecoGrammar*, Void*, Win32cr::Foundation::HRESULT),
-    is_pronounceable : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechWordPronounceable*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechRecoGrammarVtable
+    getter query_interface : Proc(ISpeechRecoGrammar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechRecoGrammar*, UInt32)
+    getter release : Proc(ISpeechRecoGrammar*, UInt32)
+    getter get_type_info_count : Proc(ISpeechRecoGrammar*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechRecoGrammar*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechRecoGrammar*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechRecoGrammar*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISpeechRecoGrammar*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_RecoContext : Proc(ISpeechRecoGrammar*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_State : Proc(ISpeechRecoGrammar*, Win32cr::Media::Speech::SpeechGrammarState, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ISpeechRecoGrammar*, Win32cr::Media::Speech::SpeechGrammarState*, Win32cr::Foundation::HRESULT)
+    getter get_Rules : Proc(ISpeechRecoGrammar*, Void**, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ISpeechRecoGrammar*, Int32, Win32cr::Foundation::HRESULT)
+    getter cmd_load_from_file : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT)
+    getter cmd_load_from_object : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT)
+    getter cmd_load_from_resource : Proc(ISpeechRecoGrammar*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT)
+    getter cmd_load_from_memory : Proc(ISpeechRecoGrammar*, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT)
+    getter cmd_load_from_proprietary_grammar : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT)
+    getter cmd_set_rule_state : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechRuleState, Win32cr::Foundation::HRESULT)
+    getter cmd_set_rule_id_state : Proc(ISpeechRecoGrammar*, Int32, Win32cr::Media::Speech::SpeechRuleState, Win32cr::Foundation::HRESULT)
+    getter dictation_load : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechLoadOption, Win32cr::Foundation::HRESULT)
+    getter dictation_unload : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::HRESULT)
+    getter dictation_set_state : Proc(ISpeechRecoGrammar*, Win32cr::Media::Speech::SpeechRuleState, Win32cr::Foundation::HRESULT)
+    getter set_word_sequence_data : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_text_selection : Proc(ISpeechRecoGrammar*, Void*, Win32cr::Foundation::HRESULT)
+    getter is_pronounceable : Proc(ISpeechRecoGrammar*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechWordPronounceable*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_RecoContext, @put_State, @get_State, @get_Rules, @reset, @cmd_load_from_file, @cmd_load_from_object, @cmd_load_from_resource, @cmd_load_from_memory, @cmd_load_from_proprietary_grammar, @cmd_set_rule_state, @cmd_set_rule_id_state, @dictation_load, @dictation_unload, @dictation_set_state, @set_word_sequence_data, @set_text_selection, @is_pronounceable)
+    end
+  end
 
   @[Extern]
-  record ISpeechRecoGrammar, lpVtbl : ISpeechRecoGrammarVtable* do
+  struct ISpeechRecoGrammar
     GUID = LibC::GUID.new(0xb6d6f79f_u32, 0x2158_u16, 0x4e50_u16, StaticArray[0xb5_u8, 0xbc_u8, 0x9a_u8, 0x9c_u8, 0xcd_u8, 0x85_u8, 0x2a_u8, 0x9_u8])
+    getter lpVtbl : ISpeechRecoGrammarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechRecoGrammar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6813,20 +7085,24 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechRecoContextEvents_Vtable,
-    query_interface : Proc(ISpeechRecoContextEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechRecoContextEvents_*, UInt32),
-    release : Proc(ISpeechRecoContextEvents_*, UInt32),
-    get_type_info_count : Proc(ISpeechRecoContextEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechRecoContextEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechRecoContextEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechRecoContextEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechRecoContextEvents_Vtable
+    getter query_interface : Proc(ISpeechRecoContextEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechRecoContextEvents_*, UInt32)
+    getter release : Proc(ISpeechRecoContextEvents_*, UInt32)
+    getter get_type_info_count : Proc(ISpeechRecoContextEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechRecoContextEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechRecoContextEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechRecoContextEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ISpeechRecoContextEvents_, lpVtbl : ISpeechRecoContextEvents_Vtable* do
+  struct ISpeechRecoContextEvents_
     GUID = LibC::GUID.new(0x7b8fcb42_u32, 0xe9d_u16, 0x4f00_u16, StaticArray[0xa0_u8, 0x48_u8, 0x7b_u8, 0x4_u8, 0xd6_u8, 0x17_u8, 0x9d_u8, 0x3d_u8])
+    getter lpVtbl : ISpeechRecoContextEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechRecoContextEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6852,27 +7128,31 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechGrammarRuleVtable,
-    query_interface : Proc(ISpeechGrammarRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechGrammarRule*, UInt32),
-    release : Proc(ISpeechGrammarRule*, UInt32),
-    get_type_info_count : Proc(ISpeechGrammarRule*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechGrammarRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechGrammarRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechGrammarRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Attributes : Proc(ISpeechGrammarRule*, Win32cr::Media::Speech::SpeechRuleAttributes*, Win32cr::Foundation::HRESULT),
-    get_InitialState : Proc(ISpeechGrammarRule*, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISpeechGrammarRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISpeechGrammarRule*, Int32*, Win32cr::Foundation::HRESULT),
-    clear : Proc(ISpeechGrammarRule*, Win32cr::Foundation::HRESULT),
-    add_resource : Proc(ISpeechGrammarRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_state : Proc(ISpeechGrammarRule*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechGrammarRuleVtable
+    getter query_interface : Proc(ISpeechGrammarRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechGrammarRule*, UInt32)
+    getter release : Proc(ISpeechGrammarRule*, UInt32)
+    getter get_type_info_count : Proc(ISpeechGrammarRule*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechGrammarRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechGrammarRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechGrammarRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Attributes : Proc(ISpeechGrammarRule*, Win32cr::Media::Speech::SpeechRuleAttributes*, Win32cr::Foundation::HRESULT)
+    getter get_InitialState : Proc(ISpeechGrammarRule*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISpeechGrammarRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISpeechGrammarRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ISpeechGrammarRule*, Win32cr::Foundation::HRESULT)
+    getter add_resource : Proc(ISpeechGrammarRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_state : Proc(ISpeechGrammarRule*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Attributes, @get_InitialState, @get_Name, @get_Id, @clear, @add_resource, @add_state)
+    end
+  end
 
   @[Extern]
-  record ISpeechGrammarRule, lpVtbl : ISpeechGrammarRuleVtable* do
+  struct ISpeechGrammarRule
     GUID = LibC::GUID.new(0xafe719cf_u32, 0x5dd1_u16, 0x44f2_u16, StaticArray[0x99_u8, 0x9c_u8, 0x7a_u8, 0x39_u8, 0x9f_u8, 0x1c_u8, 0xfc_u8, 0xcc_u8])
+    getter lpVtbl : ISpeechGrammarRuleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechGrammarRule*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6919,28 +7199,32 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechGrammarRulesVtable,
-    query_interface : Proc(ISpeechGrammarRules*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechGrammarRules*, UInt32),
-    release : Proc(ISpeechGrammarRules*, UInt32),
-    get_type_info_count : Proc(ISpeechGrammarRules*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechGrammarRules*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechGrammarRules*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechGrammarRules*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechGrammarRules*, Int32*, Win32cr::Foundation::HRESULT),
-    find_rule : Proc(ISpeechGrammarRules*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechGrammarRules*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechGrammarRules*, Void**, Win32cr::Foundation::HRESULT),
-    get_Dynamic : Proc(ISpeechGrammarRules*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    add : Proc(ISpeechGrammarRules*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechRuleAttributes, Int32, Void**, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpeechGrammarRules*, Win32cr::Foundation::HRESULT),
-    commit_and_save : Proc(ISpeechGrammarRules*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechGrammarRulesVtable
+    getter query_interface : Proc(ISpeechGrammarRules*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechGrammarRules*, UInt32)
+    getter release : Proc(ISpeechGrammarRules*, UInt32)
+    getter get_type_info_count : Proc(ISpeechGrammarRules*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechGrammarRules*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechGrammarRules*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechGrammarRules*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechGrammarRules*, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_rule : Proc(ISpeechGrammarRules*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechGrammarRules*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechGrammarRules*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Dynamic : Proc(ISpeechGrammarRules*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISpeechGrammarRules*, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechRuleAttributes, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpeechGrammarRules*, Win32cr::Foundation::HRESULT)
+    getter commit_and_save : Proc(ISpeechGrammarRules*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @find_rule, @item, @get__NewEnum, @get_Dynamic, @add, @commit, @commit_and_save)
+    end
+  end
 
   @[Extern]
-  record ISpeechGrammarRules, lpVtbl : ISpeechGrammarRulesVtable* do
+  struct ISpeechGrammarRules
     GUID = LibC::GUID.new(0x6ffa3b44_u32, 0xfc2d_u16, 0x40d1_u16, StaticArray[0x8a_u8, 0xfc_u8, 0x32_u8, 0x91_u8, 0x1c_u8, 0x7f_u8, 0x1a_u8, 0xd1_u8])
+    getter lpVtbl : ISpeechGrammarRulesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechGrammarRules*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6990,25 +7274,29 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechGrammarRuleStateVtable,
-    query_interface : Proc(ISpeechGrammarRuleState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechGrammarRuleState*, UInt32),
-    release : Proc(ISpeechGrammarRuleState*, UInt32),
-    get_type_info_count : Proc(ISpeechGrammarRuleState*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechGrammarRuleState*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechGrammarRuleState*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechGrammarRuleState*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Rule : Proc(ISpeechGrammarRuleState*, Void**, Win32cr::Foundation::HRESULT),
-    get_Transitions : Proc(ISpeechGrammarRuleState*, Void**, Win32cr::Foundation::HRESULT),
-    add_word_transition : Proc(ISpeechGrammarRuleState*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechGrammarWordType, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Float32, Win32cr::Foundation::HRESULT),
-    add_rule_transition : Proc(ISpeechGrammarRuleState*, Void*, Void*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Float32, Win32cr::Foundation::HRESULT),
-    add_special_transition : Proc(ISpeechGrammarRuleState*, Void*, Win32cr::Media::Speech::SpeechSpecialTransitionType, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechGrammarRuleStateVtable
+    getter query_interface : Proc(ISpeechGrammarRuleState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechGrammarRuleState*, UInt32)
+    getter release : Proc(ISpeechGrammarRuleState*, UInt32)
+    getter get_type_info_count : Proc(ISpeechGrammarRuleState*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechGrammarRuleState*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechGrammarRuleState*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechGrammarRuleState*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Rule : Proc(ISpeechGrammarRuleState*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Transitions : Proc(ISpeechGrammarRuleState*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_word_transition : Proc(ISpeechGrammarRuleState*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Media::Speech::SpeechGrammarWordType, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Float32, Win32cr::Foundation::HRESULT)
+    getter add_rule_transition : Proc(ISpeechGrammarRuleState*, Void*, Void*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Float32, Win32cr::Foundation::HRESULT)
+    getter add_special_transition : Proc(ISpeechGrammarRuleState*, Void*, Win32cr::Media::Speech::SpeechSpecialTransitionType, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Rule, @get_Transitions, @add_word_transition, @add_rule_transition, @add_special_transition)
+    end
+  end
 
   @[Extern]
-  record ISpeechGrammarRuleState, lpVtbl : ISpeechGrammarRuleStateVtable* do
+  struct ISpeechGrammarRuleState
     GUID = LibC::GUID.new(0xd4286f2c_u32, 0xee67_u16, 0x45ae_u16, StaticArray[0xb9_u8, 0x28_u8, 0x28_u8, 0xd6_u8, 0x95_u8, 0x36_u8, 0x2e_u8, 0xda_u8])
+    getter lpVtbl : ISpeechGrammarRuleStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechGrammarRuleState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7049,28 +7337,32 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechGrammarRuleStateTransitionVtable,
-    query_interface : Proc(ISpeechGrammarRuleStateTransition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechGrammarRuleStateTransition*, UInt32),
-    release : Proc(ISpeechGrammarRuleStateTransition*, UInt32),
-    get_type_info_count : Proc(ISpeechGrammarRuleStateTransition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechGrammarRuleStateTransition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechGrammarRuleStateTransition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechGrammarRuleStateTransition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::Media::Speech::SpeechGrammarRuleStateTransitionType*, Win32cr::Foundation::HRESULT),
-    get_Text : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Rule : Proc(ISpeechGrammarRuleStateTransition*, Void**, Win32cr::Foundation::HRESULT),
-    get_Weight : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PropertyName : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PropertyId : Proc(ISpeechGrammarRuleStateTransition*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PropertyValue : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_NextState : Proc(ISpeechGrammarRuleStateTransition*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechGrammarRuleStateTransitionVtable
+    getter query_interface : Proc(ISpeechGrammarRuleStateTransition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechGrammarRuleStateTransition*, UInt32)
+    getter release : Proc(ISpeechGrammarRuleStateTransition*, UInt32)
+    getter get_type_info_count : Proc(ISpeechGrammarRuleStateTransition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechGrammarRuleStateTransition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechGrammarRuleStateTransition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechGrammarRuleStateTransition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::Media::Speech::SpeechGrammarRuleStateTransitionType*, Win32cr::Foundation::HRESULT)
+    getter get_Text : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Rule : Proc(ISpeechGrammarRuleStateTransition*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Weight : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyName : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyId : Proc(ISpeechGrammarRuleStateTransition*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyValue : Proc(ISpeechGrammarRuleStateTransition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_NextState : Proc(ISpeechGrammarRuleStateTransition*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Text, @get_Rule, @get_Weight, @get_PropertyName, @get_PropertyId, @get_PropertyValue, @get_NextState)
+    end
+  end
 
   @[Extern]
-  record ISpeechGrammarRuleStateTransition, lpVtbl : ISpeechGrammarRuleStateTransitionVtable* do
+  struct ISpeechGrammarRuleStateTransition
     GUID = LibC::GUID.new(0xcafd1db1_u32, 0x41d1_u16, 0x4a06_u16, StaticArray[0x98_u8, 0x63_u8, 0xe2_u8, 0xe8_u8, 0x1d_u8, 0xa1_u8, 0x7a_u8, 0x9a_u8])
+    getter lpVtbl : ISpeechGrammarRuleStateTransitionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechGrammarRuleStateTransition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7120,23 +7412,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechGrammarRuleStateTransitionsVtable,
-    query_interface : Proc(ISpeechGrammarRuleStateTransitions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechGrammarRuleStateTransitions*, UInt32),
-    release : Proc(ISpeechGrammarRuleStateTransitions*, UInt32),
-    get_type_info_count : Proc(ISpeechGrammarRuleStateTransitions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechGrammarRuleStateTransitions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechGrammarRuleStateTransitions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechGrammarRuleStateTransitions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechGrammarRuleStateTransitions*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechGrammarRuleStateTransitions*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechGrammarRuleStateTransitions*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechGrammarRuleStateTransitionsVtable
+    getter query_interface : Proc(ISpeechGrammarRuleStateTransitions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechGrammarRuleStateTransitions*, UInt32)
+    getter release : Proc(ISpeechGrammarRuleStateTransitions*, UInt32)
+    getter get_type_info_count : Proc(ISpeechGrammarRuleStateTransitions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechGrammarRuleStateTransitions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechGrammarRuleStateTransitions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechGrammarRuleStateTransitions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechGrammarRuleStateTransitions*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechGrammarRuleStateTransitions*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechGrammarRuleStateTransitions*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISpeechGrammarRuleStateTransitions, lpVtbl : ISpeechGrammarRuleStateTransitionsVtable* do
+  struct ISpeechGrammarRuleStateTransitions
     GUID = LibC::GUID.new(0xeabce657_u32, 0x75bc_u16, 0x44a2_u16, StaticArray[0xaa_u8, 0x7f_u8, 0xc5_u8, 0x64_u8, 0x76_u8, 0x74_u8, 0x29_u8, 0x63_u8])
+    getter lpVtbl : ISpeechGrammarRuleStateTransitionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechGrammarRuleStateTransitions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7171,28 +7467,32 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechTextSelectionInformationVtable,
-    query_interface : Proc(ISpeechTextSelectionInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechTextSelectionInformation*, UInt32),
-    release : Proc(ISpeechTextSelectionInformation*, UInt32),
-    get_type_info_count : Proc(ISpeechTextSelectionInformation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechTextSelectionInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechTextSelectionInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechTextSelectionInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ActiveOffset : Proc(ISpeechTextSelectionInformation*, Int32, Win32cr::Foundation::HRESULT),
-    get_ActiveOffset : Proc(ISpeechTextSelectionInformation*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ActiveLength : Proc(ISpeechTextSelectionInformation*, Int32, Win32cr::Foundation::HRESULT),
-    get_ActiveLength : Proc(ISpeechTextSelectionInformation*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SelectionOffset : Proc(ISpeechTextSelectionInformation*, Int32, Win32cr::Foundation::HRESULT),
-    get_SelectionOffset : Proc(ISpeechTextSelectionInformation*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SelectionLength : Proc(ISpeechTextSelectionInformation*, Int32, Win32cr::Foundation::HRESULT),
-    get_SelectionLength : Proc(ISpeechTextSelectionInformation*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechTextSelectionInformationVtable
+    getter query_interface : Proc(ISpeechTextSelectionInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechTextSelectionInformation*, UInt32)
+    getter release : Proc(ISpeechTextSelectionInformation*, UInt32)
+    getter get_type_info_count : Proc(ISpeechTextSelectionInformation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechTextSelectionInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechTextSelectionInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechTextSelectionInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ActiveOffset : Proc(ISpeechTextSelectionInformation*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ActiveOffset : Proc(ISpeechTextSelectionInformation*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ActiveLength : Proc(ISpeechTextSelectionInformation*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ActiveLength : Proc(ISpeechTextSelectionInformation*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SelectionOffset : Proc(ISpeechTextSelectionInformation*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SelectionOffset : Proc(ISpeechTextSelectionInformation*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SelectionLength : Proc(ISpeechTextSelectionInformation*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SelectionLength : Proc(ISpeechTextSelectionInformation*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_ActiveOffset, @get_ActiveOffset, @put_ActiveLength, @get_ActiveLength, @put_SelectionOffset, @get_SelectionOffset, @put_SelectionLength, @get_SelectionLength)
+    end
+  end
 
   @[Extern]
-  record ISpeechTextSelectionInformation, lpVtbl : ISpeechTextSelectionInformationVtable* do
+  struct ISpeechTextSelectionInformation
     GUID = LibC::GUID.new(0x3b9c7e7a_u32, 0x6eee_u16, 0x4ded_u16, StaticArray[0x90_u8, 0x92_u8, 0x11_u8, 0x65_u8, 0x72_u8, 0x79_u8, 0xad_u8, 0xbe_u8])
+    getter lpVtbl : ISpeechTextSelectionInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechTextSelectionInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7242,30 +7542,34 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechRecoResultVtable,
-    query_interface : Proc(ISpeechRecoResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechRecoResult*, UInt32),
-    release : Proc(ISpeechRecoResult*, UInt32),
-    get_type_info_count : Proc(ISpeechRecoResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechRecoResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechRecoResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechRecoResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RecoContext : Proc(ISpeechRecoResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_Times : Proc(ISpeechRecoResult*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AudioFormat : Proc(ISpeechRecoResult*, Void*, Win32cr::Foundation::HRESULT),
-    get_AudioFormat : Proc(ISpeechRecoResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_PhraseInfo : Proc(ISpeechRecoResult*, Void**, Win32cr::Foundation::HRESULT),
-    alternates : Proc(ISpeechRecoResult*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    audio : Proc(ISpeechRecoResult*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    speak_audio : Proc(ISpeechRecoResult*, Int32, Int32, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT),
-    save_to_memory : Proc(ISpeechRecoResult*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    discard_result_info : Proc(ISpeechRecoResult*, Win32cr::Media::Speech::SpeechDiscardType, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechRecoResultVtable
+    getter query_interface : Proc(ISpeechRecoResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechRecoResult*, UInt32)
+    getter release : Proc(ISpeechRecoResult*, UInt32)
+    getter get_type_info_count : Proc(ISpeechRecoResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechRecoResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechRecoResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechRecoResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RecoContext : Proc(ISpeechRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Times : Proc(ISpeechRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AudioFormat : Proc(ISpeechRecoResult*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AudioFormat : Proc(ISpeechRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PhraseInfo : Proc(ISpeechRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter alternates : Proc(ISpeechRecoResult*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter audio : Proc(ISpeechRecoResult*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter speak_audio : Proc(ISpeechRecoResult*, Int32, Int32, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT)
+    getter save_to_memory : Proc(ISpeechRecoResult*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter discard_result_info : Proc(ISpeechRecoResult*, Win32cr::Media::Speech::SpeechDiscardType, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RecoContext, @get_Times, @putref_AudioFormat, @get_AudioFormat, @get_PhraseInfo, @alternates, @audio, @speak_audio, @save_to_memory, @discard_result_info)
+    end
+  end
 
   @[Extern]
-  record ISpeechRecoResult, lpVtbl : ISpeechRecoResultVtable* do
+  struct ISpeechRecoResult
     GUID = LibC::GUID.new(0xed2879cf_u32, 0xced9_u16, 0x4ee6_u16, StaticArray[0xa5_u8, 0x34_u8, 0xde_u8, 0x1_u8, 0x91_u8, 0xd5_u8, 0x46_u8, 0x8d_u8])
+    getter lpVtbl : ISpeechRecoResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechRecoResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7321,31 +7625,35 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechRecoResult2Vtable,
-    query_interface : Proc(ISpeechRecoResult2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechRecoResult2*, UInt32),
-    release : Proc(ISpeechRecoResult2*, UInt32),
-    get_type_info_count : Proc(ISpeechRecoResult2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechRecoResult2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechRecoResult2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechRecoResult2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RecoContext : Proc(ISpeechRecoResult2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Times : Proc(ISpeechRecoResult2*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AudioFormat : Proc(ISpeechRecoResult2*, Void*, Win32cr::Foundation::HRESULT),
-    get_AudioFormat : Proc(ISpeechRecoResult2*, Void**, Win32cr::Foundation::HRESULT),
-    get_PhraseInfo : Proc(ISpeechRecoResult2*, Void**, Win32cr::Foundation::HRESULT),
-    alternates : Proc(ISpeechRecoResult2*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    audio : Proc(ISpeechRecoResult2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    speak_audio : Proc(ISpeechRecoResult2*, Int32, Int32, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT),
-    save_to_memory : Proc(ISpeechRecoResult2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    discard_result_info : Proc(ISpeechRecoResult2*, Win32cr::Media::Speech::SpeechDiscardType, Win32cr::Foundation::HRESULT),
-    set_text_feedback : Proc(ISpeechRecoResult2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechRecoResult2Vtable
+    getter query_interface : Proc(ISpeechRecoResult2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechRecoResult2*, UInt32)
+    getter release : Proc(ISpeechRecoResult2*, UInt32)
+    getter get_type_info_count : Proc(ISpeechRecoResult2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechRecoResult2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechRecoResult2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechRecoResult2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RecoContext : Proc(ISpeechRecoResult2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Times : Proc(ISpeechRecoResult2*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AudioFormat : Proc(ISpeechRecoResult2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AudioFormat : Proc(ISpeechRecoResult2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PhraseInfo : Proc(ISpeechRecoResult2*, Void**, Win32cr::Foundation::HRESULT)
+    getter alternates : Proc(ISpeechRecoResult2*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter audio : Proc(ISpeechRecoResult2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter speak_audio : Proc(ISpeechRecoResult2*, Int32, Int32, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT)
+    getter save_to_memory : Proc(ISpeechRecoResult2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter discard_result_info : Proc(ISpeechRecoResult2*, Win32cr::Media::Speech::SpeechDiscardType, Win32cr::Foundation::HRESULT)
+    getter set_text_feedback : Proc(ISpeechRecoResult2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RecoContext, @get_Times, @putref_AudioFormat, @get_AudioFormat, @get_PhraseInfo, @alternates, @audio, @speak_audio, @save_to_memory, @discard_result_info, @set_text_feedback)
+    end
+  end
 
   @[Extern]
-  record ISpeechRecoResult2, lpVtbl : ISpeechRecoResult2Vtable* do
+  struct ISpeechRecoResult2
     GUID = LibC::GUID.new(0x8e0a246d_u32, 0xd3c8_u16, 0x45de_u16, StaticArray[0x86_u8, 0x57_u8, 0x4_u8, 0x29_u8, 0xc_u8, 0x45_u8, 0x8c_u8, 0x3c_u8])
+    getter lpVtbl : ISpeechRecoResult2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechRecoResult2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7404,24 +7712,28 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechRecoResultTimesVtable,
-    query_interface : Proc(ISpeechRecoResultTimes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechRecoResultTimes*, UInt32),
-    release : Proc(ISpeechRecoResultTimes*, UInt32),
-    get_type_info_count : Proc(ISpeechRecoResultTimes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechRecoResultTimes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechRecoResultTimes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechRecoResultTimes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StreamTime : Proc(ISpeechRecoResultTimes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Length : Proc(ISpeechRecoResultTimes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_TickCount : Proc(ISpeechRecoResultTimes*, Int32*, Win32cr::Foundation::HRESULT),
-    get_OffsetFromStart : Proc(ISpeechRecoResultTimes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechRecoResultTimesVtable
+    getter query_interface : Proc(ISpeechRecoResultTimes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechRecoResultTimes*, UInt32)
+    getter release : Proc(ISpeechRecoResultTimes*, UInt32)
+    getter get_type_info_count : Proc(ISpeechRecoResultTimes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechRecoResultTimes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechRecoResultTimes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechRecoResultTimes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StreamTime : Proc(ISpeechRecoResultTimes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Length : Proc(ISpeechRecoResultTimes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_TickCount : Proc(ISpeechRecoResultTimes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_OffsetFromStart : Proc(ISpeechRecoResultTimes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StreamTime, @get_Length, @get_TickCount, @get_OffsetFromStart)
+    end
+  end
 
   @[Extern]
-  record ISpeechRecoResultTimes, lpVtbl : ISpeechRecoResultTimesVtable* do
+  struct ISpeechRecoResultTimes
     GUID = LibC::GUID.new(0x62b3b8fb_u32, 0xf6e7_u16, 0x41be_u16, StaticArray[0xbd_u8, 0xcb_u8, 0x5_u8, 0x6b_u8, 0x1c_u8, 0x29_u8, 0xef_u8, 0xc0_u8])
+    getter lpVtbl : ISpeechRecoResultTimesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechRecoResultTimes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7459,25 +7771,29 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseAlternateVtable,
-    query_interface : Proc(ISpeechPhraseAlternate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseAlternate*, UInt32),
-    release : Proc(ISpeechPhraseAlternate*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseAlternate*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseAlternate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseAlternate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseAlternate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RecoResult : Proc(ISpeechPhraseAlternate*, Void**, Win32cr::Foundation::HRESULT),
-    get_StartElementInResult : Proc(ISpeechPhraseAlternate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfElementsInResult : Proc(ISpeechPhraseAlternate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PhraseInfo : Proc(ISpeechPhraseAlternate*, Void**, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpeechPhraseAlternate*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseAlternateVtable
+    getter query_interface : Proc(ISpeechPhraseAlternate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseAlternate*, UInt32)
+    getter release : Proc(ISpeechPhraseAlternate*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseAlternate*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseAlternate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseAlternate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseAlternate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RecoResult : Proc(ISpeechPhraseAlternate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_StartElementInResult : Proc(ISpeechPhraseAlternate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfElementsInResult : Proc(ISpeechPhraseAlternate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PhraseInfo : Proc(ISpeechPhraseAlternate*, Void**, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpeechPhraseAlternate*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RecoResult, @get_StartElementInResult, @get_NumberOfElementsInResult, @get_PhraseInfo, @commit)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseAlternate, lpVtbl : ISpeechPhraseAlternateVtable* do
+  struct ISpeechPhraseAlternate
     GUID = LibC::GUID.new(0x27864a2a_u32, 0x2b9f_u16, 0x4cb8_u16, StaticArray[0x92_u8, 0xd3_u8, 0xd_u8, 0x27_u8, 0x22_u8, 0xfd_u8, 0x1e_u8, 0x73_u8])
+    getter lpVtbl : ISpeechPhraseAlternateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseAlternate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7518,23 +7834,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseAlternatesVtable,
-    query_interface : Proc(ISpeechPhraseAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseAlternates*, UInt32),
-    release : Proc(ISpeechPhraseAlternates*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseAlternates*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseAlternates*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseAlternates*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseAlternates*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechPhraseAlternates*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechPhraseAlternates*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechPhraseAlternates*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseAlternatesVtable
+    getter query_interface : Proc(ISpeechPhraseAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseAlternates*, UInt32)
+    getter release : Proc(ISpeechPhraseAlternates*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseAlternates*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseAlternates*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseAlternates*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseAlternates*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechPhraseAlternates*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechPhraseAlternates*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechPhraseAlternates*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseAlternates, lpVtbl : ISpeechPhraseAlternatesVtable* do
+  struct ISpeechPhraseAlternates
     GUID = LibC::GUID.new(0xb238b6d5_u32, 0xf276_u16, 0x4c3d_u16, StaticArray[0xa6_u8, 0xc1_u8, 0x29_u8, 0x74_u8, 0x80_u8, 0x1c_u8, 0x3c_u8, 0xc2_u8])
+    getter lpVtbl : ISpeechPhraseAlternatesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseAlternates*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7569,36 +7889,40 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseInfoVtable,
-    query_interface : Proc(ISpeechPhraseInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseInfo*, UInt32),
-    release : Proc(ISpeechPhraseInfo*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_LanguageId : Proc(ISpeechPhraseInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_GrammarId : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_StartTime : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_AudioStreamPosition : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_AudioSizeBytes : Proc(ISpeechPhraseInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RetainedSizeBytes : Proc(ISpeechPhraseInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AudioSizeTime : Proc(ISpeechPhraseInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Rule : Proc(ISpeechPhraseInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(ISpeechPhraseInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_Elements : Proc(ISpeechPhraseInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_Replacements : Proc(ISpeechPhraseInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_EngineId : Proc(ISpeechPhraseInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EnginePrivateData : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    save_to_memory : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ISpeechPhraseInfo*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_display_attributes : Proc(ISpeechPhraseInfo*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Media::Speech::SpeechDisplayAttributes*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseInfoVtable
+    getter query_interface : Proc(ISpeechPhraseInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseInfo*, UInt32)
+    getter release : Proc(ISpeechPhraseInfo*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_LanguageId : Proc(ISpeechPhraseInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_GrammarId : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_StartTime : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_AudioStreamPosition : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_AudioSizeBytes : Proc(ISpeechPhraseInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RetainedSizeBytes : Proc(ISpeechPhraseInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AudioSizeTime : Proc(ISpeechPhraseInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Rule : Proc(ISpeechPhraseInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(ISpeechPhraseInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Elements : Proc(ISpeechPhraseInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Replacements : Proc(ISpeechPhraseInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_EngineId : Proc(ISpeechPhraseInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EnginePrivateData : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter save_to_memory : Proc(ISpeechPhraseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ISpeechPhraseInfo*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_display_attributes : Proc(ISpeechPhraseInfo*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Media::Speech::SpeechDisplayAttributes*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_LanguageId, @get_GrammarId, @get_StartTime, @get_AudioStreamPosition, @get_AudioSizeBytes, @get_RetainedSizeBytes, @get_AudioSizeTime, @get_Rule, @get_Properties, @get_Elements, @get_Replacements, @get_EngineId, @get_EnginePrivateData, @save_to_memory, @get_text, @get_display_attributes)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseInfo, lpVtbl : ISpeechPhraseInfoVtable* do
+  struct ISpeechPhraseInfo
     GUID = LibC::GUID.new(0x961559cf_u32, 0x4e67_u16, 0x4662_u16, StaticArray[0x8b_u8, 0xf0_u8, 0xd9_u8, 0x3f_u8, 0x1f_u8, 0xcd_u8, 0x61_u8, 0xb3_u8])
+    getter lpVtbl : ISpeechPhraseInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7672,33 +7996,37 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseElementVtable,
-    query_interface : Proc(ISpeechPhraseElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseElement*, UInt32),
-    release : Proc(ISpeechPhraseElement*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseElement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseElement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseElement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AudioTimeOffset : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AudioSizeTime : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AudioStreamOffset : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AudioSizeBytes : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RetainedStreamOffset : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RetainedSizeBytes : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DisplayText : Proc(ISpeechPhraseElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LexicalForm : Proc(ISpeechPhraseElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Pronunciation : Proc(ISpeechPhraseElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DisplayAttributes : Proc(ISpeechPhraseElement*, Win32cr::Media::Speech::SpeechDisplayAttributes*, Win32cr::Foundation::HRESULT),
-    get_RequiredConfidence : Proc(ISpeechPhraseElement*, Win32cr::Media::Speech::SpeechEngineConfidence*, Win32cr::Foundation::HRESULT),
-    get_ActualConfidence : Proc(ISpeechPhraseElement*, Win32cr::Media::Speech::SpeechEngineConfidence*, Win32cr::Foundation::HRESULT),
-    get_EngineConfidence : Proc(ISpeechPhraseElement*, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseElementVtable
+    getter query_interface : Proc(ISpeechPhraseElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseElement*, UInt32)
+    getter release : Proc(ISpeechPhraseElement*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseElement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseElement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseElement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AudioTimeOffset : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AudioSizeTime : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AudioStreamOffset : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AudioSizeBytes : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RetainedStreamOffset : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RetainedSizeBytes : Proc(ISpeechPhraseElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayText : Proc(ISpeechPhraseElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LexicalForm : Proc(ISpeechPhraseElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Pronunciation : Proc(ISpeechPhraseElement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayAttributes : Proc(ISpeechPhraseElement*, Win32cr::Media::Speech::SpeechDisplayAttributes*, Win32cr::Foundation::HRESULT)
+    getter get_RequiredConfidence : Proc(ISpeechPhraseElement*, Win32cr::Media::Speech::SpeechEngineConfidence*, Win32cr::Foundation::HRESULT)
+    getter get_ActualConfidence : Proc(ISpeechPhraseElement*, Win32cr::Media::Speech::SpeechEngineConfidence*, Win32cr::Foundation::HRESULT)
+    getter get_EngineConfidence : Proc(ISpeechPhraseElement*, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AudioTimeOffset, @get_AudioSizeTime, @get_AudioStreamOffset, @get_AudioSizeBytes, @get_RetainedStreamOffset, @get_RetainedSizeBytes, @get_DisplayText, @get_LexicalForm, @get_Pronunciation, @get_DisplayAttributes, @get_RequiredConfidence, @get_ActualConfidence, @get_EngineConfidence)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseElement, lpVtbl : ISpeechPhraseElementVtable* do
+  struct ISpeechPhraseElement
     GUID = LibC::GUID.new(0xe6176f96_u32, 0xe373_u16, 0x4801_u16, StaticArray[0xb2_u8, 0x23_u8, 0x3b_u8, 0x62_u8, 0xc0_u8, 0x68_u8, 0xc0_u8, 0xb4_u8])
+    getter lpVtbl : ISpeechPhraseElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7763,23 +8091,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseElementsVtable,
-    query_interface : Proc(ISpeechPhraseElements*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseElements*, UInt32),
-    release : Proc(ISpeechPhraseElements*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseElements*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseElements*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseElements*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseElements*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechPhraseElements*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechPhraseElements*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechPhraseElements*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseElementsVtable
+    getter query_interface : Proc(ISpeechPhraseElements*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseElements*, UInt32)
+    getter release : Proc(ISpeechPhraseElements*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseElements*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseElements*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseElements*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseElements*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechPhraseElements*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechPhraseElements*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechPhraseElements*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseElements, lpVtbl : ISpeechPhraseElementsVtable* do
+  struct ISpeechPhraseElements
     GUID = LibC::GUID.new(0x626b328_u32, 0x3478_u16, 0x467d_u16, StaticArray[0xa0_u8, 0xb3_u8, 0xd0_u8, 0x85_u8, 0x3b_u8, 0x93_u8, 0xdd_u8, 0xa3_u8])
+    getter lpVtbl : ISpeechPhraseElementsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseElements*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7814,24 +8146,28 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseReplacementVtable,
-    query_interface : Proc(ISpeechPhraseReplacement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseReplacement*, UInt32),
-    release : Proc(ISpeechPhraseReplacement*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseReplacement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseReplacement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseReplacement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseReplacement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DisplayAttributes : Proc(ISpeechPhraseReplacement*, Win32cr::Media::Speech::SpeechDisplayAttributes*, Win32cr::Foundation::HRESULT),
-    get_Text : Proc(ISpeechPhraseReplacement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FirstElement : Proc(ISpeechPhraseReplacement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfElements : Proc(ISpeechPhraseReplacement*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseReplacementVtable
+    getter query_interface : Proc(ISpeechPhraseReplacement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseReplacement*, UInt32)
+    getter release : Proc(ISpeechPhraseReplacement*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseReplacement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseReplacement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseReplacement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseReplacement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayAttributes : Proc(ISpeechPhraseReplacement*, Win32cr::Media::Speech::SpeechDisplayAttributes*, Win32cr::Foundation::HRESULT)
+    getter get_Text : Proc(ISpeechPhraseReplacement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FirstElement : Proc(ISpeechPhraseReplacement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfElements : Proc(ISpeechPhraseReplacement*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DisplayAttributes, @get_Text, @get_FirstElement, @get_NumberOfElements)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseReplacement, lpVtbl : ISpeechPhraseReplacementVtable* do
+  struct ISpeechPhraseReplacement
     GUID = LibC::GUID.new(0x2890a410_u32, 0x53a7_u16, 0x4fb5_u16, StaticArray[0x94_u8, 0xec_u8, 0x6_u8, 0xd4_u8, 0x99_u8, 0x8e_u8, 0x3d_u8, 0x2_u8])
+    getter lpVtbl : ISpeechPhraseReplacementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseReplacement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7869,23 +8205,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseReplacementsVtable,
-    query_interface : Proc(ISpeechPhraseReplacements*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseReplacements*, UInt32),
-    release : Proc(ISpeechPhraseReplacements*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseReplacements*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseReplacements*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseReplacements*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseReplacements*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechPhraseReplacements*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechPhraseReplacements*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechPhraseReplacements*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseReplacementsVtable
+    getter query_interface : Proc(ISpeechPhraseReplacements*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseReplacements*, UInt32)
+    getter release : Proc(ISpeechPhraseReplacements*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseReplacements*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseReplacements*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseReplacements*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseReplacements*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechPhraseReplacements*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechPhraseReplacements*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechPhraseReplacements*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseReplacements, lpVtbl : ISpeechPhraseReplacementsVtable* do
+  struct ISpeechPhraseReplacements
     GUID = LibC::GUID.new(0x38bc662f_u32, 0x2257_u16, 0x4525_u16, StaticArray[0x95_u8, 0x9e_u8, 0x20_u8, 0x69_u8, 0xd2_u8, 0x59_u8, 0x6c_u8, 0x5_u8])
+    getter lpVtbl : ISpeechPhraseReplacementsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseReplacements*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7920,29 +8260,33 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhrasePropertyVtable,
-    query_interface : Proc(ISpeechPhraseProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseProperty*, UInt32),
-    release : Proc(ISpeechPhraseProperty*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseProperty*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISpeechPhraseProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISpeechPhraseProperty*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(ISpeechPhraseProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_FirstElement : Proc(ISpeechPhraseProperty*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfElements : Proc(ISpeechPhraseProperty*, Int32*, Win32cr::Foundation::HRESULT),
-    get_EngineConfidence : Proc(ISpeechPhraseProperty*, Float32*, Win32cr::Foundation::HRESULT),
-    get_Confidence : Proc(ISpeechPhraseProperty*, Win32cr::Media::Speech::SpeechEngineConfidence*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(ISpeechPhraseProperty*, Void**, Win32cr::Foundation::HRESULT),
-    get_Children : Proc(ISpeechPhraseProperty*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhrasePropertyVtable
+    getter query_interface : Proc(ISpeechPhraseProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseProperty*, UInt32)
+    getter release : Proc(ISpeechPhraseProperty*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseProperty*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISpeechPhraseProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISpeechPhraseProperty*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(ISpeechPhraseProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_FirstElement : Proc(ISpeechPhraseProperty*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfElements : Proc(ISpeechPhraseProperty*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_EngineConfidence : Proc(ISpeechPhraseProperty*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_Confidence : Proc(ISpeechPhraseProperty*, Win32cr::Media::Speech::SpeechEngineConfidence*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(ISpeechPhraseProperty*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Children : Proc(ISpeechPhraseProperty*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Id, @get_Value, @get_FirstElement, @get_NumberOfElements, @get_EngineConfidence, @get_Confidence, @get_Parent, @get_Children)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseProperty, lpVtbl : ISpeechPhrasePropertyVtable* do
+  struct ISpeechPhraseProperty
     GUID = LibC::GUID.new(0xce563d48_u32, 0x961e_u16, 0x4732_u16, StaticArray[0xa2_u8, 0xe1_u8, 0x37_u8, 0x8a_u8, 0x42_u8, 0xb4_u8, 0x30_u8, 0xbe_u8])
+    getter lpVtbl : ISpeechPhrasePropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7995,23 +8339,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhrasePropertiesVtable,
-    query_interface : Proc(ISpeechPhraseProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseProperties*, UInt32),
-    release : Proc(ISpeechPhraseProperties*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseProperties*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseProperties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseProperties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseProperties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechPhraseProperties*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechPhraseProperties*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechPhraseProperties*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhrasePropertiesVtable
+    getter query_interface : Proc(ISpeechPhraseProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseProperties*, UInt32)
+    getter release : Proc(ISpeechPhraseProperties*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseProperties*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseProperties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseProperties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseProperties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechPhraseProperties*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechPhraseProperties*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechPhraseProperties*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseProperties, lpVtbl : ISpeechPhrasePropertiesVtable* do
+  struct ISpeechPhraseProperties
     GUID = LibC::GUID.new(0x8166b47_u32, 0x102e_u16, 0x4b23_u16, StaticArray[0xa5_u8, 0x99_u8, 0xbd_u8, 0xb9_u8, 0x8d_u8, 0xbf_u8, 0xd1_u8, 0xf4_u8])
+    getter lpVtbl : ISpeechPhrasePropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8046,28 +8394,32 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseRuleVtable,
-    query_interface : Proc(ISpeechPhraseRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseRule*, UInt32),
-    release : Proc(ISpeechPhraseRule*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseRule*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISpeechPhraseRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISpeechPhraseRule*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FirstElement : Proc(ISpeechPhraseRule*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfElements : Proc(ISpeechPhraseRule*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(ISpeechPhraseRule*, Void**, Win32cr::Foundation::HRESULT),
-    get_Children : Proc(ISpeechPhraseRule*, Void**, Win32cr::Foundation::HRESULT),
-    get_Confidence : Proc(ISpeechPhraseRule*, Win32cr::Media::Speech::SpeechEngineConfidence*, Win32cr::Foundation::HRESULT),
-    get_EngineConfidence : Proc(ISpeechPhraseRule*, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseRuleVtable
+    getter query_interface : Proc(ISpeechPhraseRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseRule*, UInt32)
+    getter release : Proc(ISpeechPhraseRule*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseRule*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISpeechPhraseRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISpeechPhraseRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FirstElement : Proc(ISpeechPhraseRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfElements : Proc(ISpeechPhraseRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(ISpeechPhraseRule*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Children : Proc(ISpeechPhraseRule*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Confidence : Proc(ISpeechPhraseRule*, Win32cr::Media::Speech::SpeechEngineConfidence*, Win32cr::Foundation::HRESULT)
+    getter get_EngineConfidence : Proc(ISpeechPhraseRule*, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Id, @get_FirstElement, @get_NumberOfElements, @get_Parent, @get_Children, @get_Confidence, @get_EngineConfidence)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseRule, lpVtbl : ISpeechPhraseRuleVtable* do
+  struct ISpeechPhraseRule
     GUID = LibC::GUID.new(0xa7bfe112_u32, 0xa4a0_u16, 0x48d9_u16, StaticArray[0xb6_u8, 0x2_u8, 0xc3_u8, 0x13_u8, 0x84_u8, 0x3f_u8, 0x69_u8, 0x64_u8])
+    getter lpVtbl : ISpeechPhraseRuleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseRule*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8117,23 +8469,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseRulesVtable,
-    query_interface : Proc(ISpeechPhraseRules*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseRules*, UInt32),
-    release : Proc(ISpeechPhraseRules*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseRules*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseRules*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseRules*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseRules*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechPhraseRules*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechPhraseRules*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechPhraseRules*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseRulesVtable
+    getter query_interface : Proc(ISpeechPhraseRules*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseRules*, UInt32)
+    getter release : Proc(ISpeechPhraseRules*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseRules*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseRules*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseRules*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseRules*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechPhraseRules*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechPhraseRules*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechPhraseRules*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseRules, lpVtbl : ISpeechPhraseRulesVtable* do
+  struct ISpeechPhraseRules
     GUID = LibC::GUID.new(0x9047d593_u32, 0x1dd_u16, 0x4b72_u16, StaticArray[0x81_u8, 0xa3_u8, 0xe4_u8, 0xa0_u8, 0xca_u8, 0x69_u8, 0xf4_u8, 0x7_u8])
+    getter lpVtbl : ISpeechPhraseRulesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseRules*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8168,28 +8524,32 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechLexiconVtable,
-    query_interface : Proc(ISpeechLexicon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechLexicon*, UInt32),
-    release : Proc(ISpeechLexicon*, UInt32),
-    get_type_info_count : Proc(ISpeechLexicon*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechLexicon*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechLexicon*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechLexicon*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_GenerationId : Proc(ISpeechLexicon*, Int32*, Win32cr::Foundation::HRESULT),
-    get_words : Proc(ISpeechLexicon*, Win32cr::Media::Speech::SpeechLexiconType, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    add_pronunciation : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechPartOfSpeech, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_pronunciation_by_phone_ids : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechPartOfSpeech, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    remove_pronunciation : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechPartOfSpeech, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_pronunciation_by_phone_ids : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechPartOfSpeech, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_pronunciations : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechLexiconType, Void**, Win32cr::Foundation::HRESULT),
-    get_generation_change : Proc(ISpeechLexicon*, Int32*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechLexiconVtable
+    getter query_interface : Proc(ISpeechLexicon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechLexicon*, UInt32)
+    getter release : Proc(ISpeechLexicon*, UInt32)
+    getter get_type_info_count : Proc(ISpeechLexicon*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechLexicon*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechLexicon*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechLexicon*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_GenerationId : Proc(ISpeechLexicon*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_words : Proc(ISpeechLexicon*, Win32cr::Media::Speech::SpeechLexiconType, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_pronunciation : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechPartOfSpeech, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_pronunciation_by_phone_ids : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechPartOfSpeech, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove_pronunciation : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechPartOfSpeech, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_pronunciation_by_phone_ids : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechPartOfSpeech, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_pronunciations : Proc(ISpeechLexicon*, Win32cr::Foundation::BSTR, Int32, Win32cr::Media::Speech::SpeechLexiconType, Void**, Win32cr::Foundation::HRESULT)
+    getter get_generation_change : Proc(ISpeechLexicon*, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_GenerationId, @get_words, @add_pronunciation, @add_pronunciation_by_phone_ids, @remove_pronunciation, @remove_pronunciation_by_phone_ids, @get_pronunciations, @get_generation_change)
+    end
+  end
 
   @[Extern]
-  record ISpeechLexicon, lpVtbl : ISpeechLexiconVtable* do
+  struct ISpeechLexicon
     GUID = LibC::GUID.new(0x3da7627a_u32, 0xc7ae_u16, 0x4b23_u16, StaticArray[0x87_u8, 0x8_u8, 0x63_u8, 0x8c_u8, 0x50_u8, 0x36_u8, 0x2c_u8, 0x25_u8])
+    getter lpVtbl : ISpeechLexiconVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechLexicon*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8239,23 +8599,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechLexiconWordsVtable,
-    query_interface : Proc(ISpeechLexiconWords*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechLexiconWords*, UInt32),
-    release : Proc(ISpeechLexiconWords*, UInt32),
-    get_type_info_count : Proc(ISpeechLexiconWords*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechLexiconWords*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechLexiconWords*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechLexiconWords*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechLexiconWords*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechLexiconWords*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechLexiconWords*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechLexiconWordsVtable
+    getter query_interface : Proc(ISpeechLexiconWords*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechLexiconWords*, UInt32)
+    getter release : Proc(ISpeechLexiconWords*, UInt32)
+    getter get_type_info_count : Proc(ISpeechLexiconWords*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechLexiconWords*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechLexiconWords*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechLexiconWords*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechLexiconWords*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechLexiconWords*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechLexiconWords*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISpeechLexiconWords, lpVtbl : ISpeechLexiconWordsVtable* do
+  struct ISpeechLexiconWords
     GUID = LibC::GUID.new(0x8d199862_u32, 0x415e_u16, 0x47d5_u16, StaticArray[0xac_u8, 0x4f_u8, 0xfa_u8, 0xa6_u8, 0x8_u8, 0xb4_u8, 0x24_u8, 0xe6_u8])
+    getter lpVtbl : ISpeechLexiconWordsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechLexiconWords*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8290,24 +8654,28 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechLexiconWordVtable,
-    query_interface : Proc(ISpeechLexiconWord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechLexiconWord*, UInt32),
-    release : Proc(ISpeechLexiconWord*, UInt32),
-    get_type_info_count : Proc(ISpeechLexiconWord*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechLexiconWord*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechLexiconWord*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechLexiconWord*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_LangId : Proc(ISpeechLexiconWord*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ISpeechLexiconWord*, Win32cr::Media::Speech::SpeechWordType*, Win32cr::Foundation::HRESULT),
-    get_Word : Proc(ISpeechLexiconWord*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Pronunciations : Proc(ISpeechLexiconWord*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechLexiconWordVtable
+    getter query_interface : Proc(ISpeechLexiconWord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechLexiconWord*, UInt32)
+    getter release : Proc(ISpeechLexiconWord*, UInt32)
+    getter get_type_info_count : Proc(ISpeechLexiconWord*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechLexiconWord*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechLexiconWord*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechLexiconWord*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_LangId : Proc(ISpeechLexiconWord*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ISpeechLexiconWord*, Win32cr::Media::Speech::SpeechWordType*, Win32cr::Foundation::HRESULT)
+    getter get_Word : Proc(ISpeechLexiconWord*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Pronunciations : Proc(ISpeechLexiconWord*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_LangId, @get_Type, @get_Word, @get_Pronunciations)
+    end
+  end
 
   @[Extern]
-  record ISpeechLexiconWord, lpVtbl : ISpeechLexiconWordVtable* do
+  struct ISpeechLexiconWord
     GUID = LibC::GUID.new(0x4e5b933c_u32, 0xc9be_u16, 0x48ed_u16, StaticArray[0x88_u8, 0x42_u8, 0x1e_u8, 0xe5_u8, 0x1b_u8, 0xb1_u8, 0xd4_u8, 0xff_u8])
+    getter lpVtbl : ISpeechLexiconWordVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechLexiconWord*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8345,23 +8713,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechLexiconPronunciationsVtable,
-    query_interface : Proc(ISpeechLexiconPronunciations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechLexiconPronunciations*, UInt32),
-    release : Proc(ISpeechLexiconPronunciations*, UInt32),
-    get_type_info_count : Proc(ISpeechLexiconPronunciations*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechLexiconPronunciations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechLexiconPronunciations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechLexiconPronunciations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISpeechLexiconPronunciations*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpeechLexiconPronunciations*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISpeechLexiconPronunciations*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechLexiconPronunciationsVtable
+    getter query_interface : Proc(ISpeechLexiconPronunciations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechLexiconPronunciations*, UInt32)
+    getter release : Proc(ISpeechLexiconPronunciations*, UInt32)
+    getter get_type_info_count : Proc(ISpeechLexiconPronunciations*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechLexiconPronunciations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechLexiconPronunciations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechLexiconPronunciations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISpeechLexiconPronunciations*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpeechLexiconPronunciations*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISpeechLexiconPronunciations*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISpeechLexiconPronunciations, lpVtbl : ISpeechLexiconPronunciationsVtable* do
+  struct ISpeechLexiconPronunciations
     GUID = LibC::GUID.new(0x72829128_u32, 0x5682_u16, 0x4704_u16, StaticArray[0xa0_u8, 0xd4_u8, 0x3e_u8, 0x2b_u8, 0xb6_u8, 0xf2_u8, 0xea_u8, 0xd3_u8])
+    getter lpVtbl : ISpeechLexiconPronunciationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechLexiconPronunciations*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8396,25 +8768,29 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechLexiconPronunciationVtable,
-    query_interface : Proc(ISpeechLexiconPronunciation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechLexiconPronunciation*, UInt32),
-    release : Proc(ISpeechLexiconPronunciation*, UInt32),
-    get_type_info_count : Proc(ISpeechLexiconPronunciation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechLexiconPronunciation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechLexiconPronunciation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechLexiconPronunciation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ISpeechLexiconPronunciation*, Win32cr::Media::Speech::SpeechLexiconType*, Win32cr::Foundation::HRESULT),
-    get_LangId : Proc(ISpeechLexiconPronunciation*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PartOfSpeech : Proc(ISpeechLexiconPronunciation*, Win32cr::Media::Speech::SpeechPartOfSpeech*, Win32cr::Foundation::HRESULT),
-    get_PhoneIds : Proc(ISpeechLexiconPronunciation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Symbolic : Proc(ISpeechLexiconPronunciation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechLexiconPronunciationVtable
+    getter query_interface : Proc(ISpeechLexiconPronunciation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechLexiconPronunciation*, UInt32)
+    getter release : Proc(ISpeechLexiconPronunciation*, UInt32)
+    getter get_type_info_count : Proc(ISpeechLexiconPronunciation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechLexiconPronunciation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechLexiconPronunciation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechLexiconPronunciation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ISpeechLexiconPronunciation*, Win32cr::Media::Speech::SpeechLexiconType*, Win32cr::Foundation::HRESULT)
+    getter get_LangId : Proc(ISpeechLexiconPronunciation*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PartOfSpeech : Proc(ISpeechLexiconPronunciation*, Win32cr::Media::Speech::SpeechPartOfSpeech*, Win32cr::Foundation::HRESULT)
+    getter get_PhoneIds : Proc(ISpeechLexiconPronunciation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Symbolic : Proc(ISpeechLexiconPronunciation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_LangId, @get_PartOfSpeech, @get_PhoneIds, @get_Symbolic)
+    end
+  end
 
   @[Extern]
-  record ISpeechLexiconPronunciation, lpVtbl : ISpeechLexiconPronunciationVtable* do
+  struct ISpeechLexiconPronunciation
     GUID = LibC::GUID.new(0x95252c5d_u32, 0x9e43_u16, 0x4f4a_u16, StaticArray[0x98_u8, 0x99_u8, 0x48_u8, 0xee_u8, 0x73_u8, 0x35_u8, 0x2f_u8, 0x9f_u8])
+    getter lpVtbl : ISpeechLexiconPronunciationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechLexiconPronunciation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8455,32 +8831,36 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechXMLRecoResultVtable,
-    query_interface : Proc(ISpeechXMLRecoResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechXMLRecoResult*, UInt32),
-    release : Proc(ISpeechXMLRecoResult*, UInt32),
-    get_type_info_count : Proc(ISpeechXMLRecoResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechXMLRecoResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechXMLRecoResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechXMLRecoResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RecoContext : Proc(ISpeechXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_Times : Proc(ISpeechXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AudioFormat : Proc(ISpeechXMLRecoResult*, Void*, Win32cr::Foundation::HRESULT),
-    get_AudioFormat : Proc(ISpeechXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_PhraseInfo : Proc(ISpeechXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT),
-    alternates : Proc(ISpeechXMLRecoResult*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    audio : Proc(ISpeechXMLRecoResult*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    speak_audio : Proc(ISpeechXMLRecoResult*, Int32, Int32, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT),
-    save_to_memory : Proc(ISpeechXMLRecoResult*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    discard_result_info : Proc(ISpeechXMLRecoResult*, Win32cr::Media::Speech::SpeechDiscardType, Win32cr::Foundation::HRESULT),
-    get_xml_result : Proc(ISpeechXMLRecoResult*, Win32cr::Media::Speech::SPXMLRESULTOPTIONS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_xml_error_info : Proc(ISpeechXMLRecoResult*, Int32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechXMLRecoResultVtable
+    getter query_interface : Proc(ISpeechXMLRecoResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechXMLRecoResult*, UInt32)
+    getter release : Proc(ISpeechXMLRecoResult*, UInt32)
+    getter get_type_info_count : Proc(ISpeechXMLRecoResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechXMLRecoResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechXMLRecoResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechXMLRecoResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RecoContext : Proc(ISpeechXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Times : Proc(ISpeechXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AudioFormat : Proc(ISpeechXMLRecoResult*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AudioFormat : Proc(ISpeechXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PhraseInfo : Proc(ISpeechXMLRecoResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter alternates : Proc(ISpeechXMLRecoResult*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter audio : Proc(ISpeechXMLRecoResult*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter speak_audio : Proc(ISpeechXMLRecoResult*, Int32, Int32, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT)
+    getter save_to_memory : Proc(ISpeechXMLRecoResult*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter discard_result_info : Proc(ISpeechXMLRecoResult*, Win32cr::Media::Speech::SpeechDiscardType, Win32cr::Foundation::HRESULT)
+    getter get_xml_result : Proc(ISpeechXMLRecoResult*, Win32cr::Media::Speech::SPXMLRESULTOPTIONS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_xml_error_info : Proc(ISpeechXMLRecoResult*, Int32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RecoContext, @get_Times, @putref_AudioFormat, @get_AudioFormat, @get_PhraseInfo, @alternates, @audio, @speak_audio, @save_to_memory, @discard_result_info, @get_xml_result, @get_xml_error_info)
+    end
+  end
 
   @[Extern]
-  record ISpeechXMLRecoResult, lpVtbl : ISpeechXMLRecoResultVtable* do
+  struct ISpeechXMLRecoResult
     GUID = LibC::GUID.new(0xaaec54af_u32, 0x8f85_u16, 0x4924_u16, StaticArray[0x94_u8, 0x4d_u8, 0xb7_u8, 0x9d_u8, 0x39_u8, 0xd7_u8, 0x2e_u8, 0x19_u8])
+    getter lpVtbl : ISpeechXMLRecoResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechXMLRecoResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8542,33 +8922,37 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechRecoResultDispatchVtable,
-    query_interface : Proc(ISpeechRecoResultDispatch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechRecoResultDispatch*, UInt32),
-    release : Proc(ISpeechRecoResultDispatch*, UInt32),
-    get_type_info_count : Proc(ISpeechRecoResultDispatch*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechRecoResultDispatch*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechRecoResultDispatch*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechRecoResultDispatch*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RecoContext : Proc(ISpeechRecoResultDispatch*, Void**, Win32cr::Foundation::HRESULT),
-    get_Times : Proc(ISpeechRecoResultDispatch*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AudioFormat : Proc(ISpeechRecoResultDispatch*, Void*, Win32cr::Foundation::HRESULT),
-    get_AudioFormat : Proc(ISpeechRecoResultDispatch*, Void**, Win32cr::Foundation::HRESULT),
-    get_PhraseInfo : Proc(ISpeechRecoResultDispatch*, Void**, Win32cr::Foundation::HRESULT),
-    alternates : Proc(ISpeechRecoResultDispatch*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    audio : Proc(ISpeechRecoResultDispatch*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    speak_audio : Proc(ISpeechRecoResultDispatch*, Int32, Int32, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT),
-    save_to_memory : Proc(ISpeechRecoResultDispatch*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    discard_result_info : Proc(ISpeechRecoResultDispatch*, Win32cr::Media::Speech::SpeechDiscardType, Win32cr::Foundation::HRESULT),
-    get_xml_result : Proc(ISpeechRecoResultDispatch*, Win32cr::Media::Speech::SPXMLRESULTOPTIONS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_xml_error_info : Proc(ISpeechRecoResultDispatch*, Int32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    set_text_feedback : Proc(ISpeechRecoResultDispatch*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechRecoResultDispatchVtable
+    getter query_interface : Proc(ISpeechRecoResultDispatch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechRecoResultDispatch*, UInt32)
+    getter release : Proc(ISpeechRecoResultDispatch*, UInt32)
+    getter get_type_info_count : Proc(ISpeechRecoResultDispatch*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechRecoResultDispatch*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechRecoResultDispatch*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechRecoResultDispatch*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RecoContext : Proc(ISpeechRecoResultDispatch*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Times : Proc(ISpeechRecoResultDispatch*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AudioFormat : Proc(ISpeechRecoResultDispatch*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AudioFormat : Proc(ISpeechRecoResultDispatch*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PhraseInfo : Proc(ISpeechRecoResultDispatch*, Void**, Win32cr::Foundation::HRESULT)
+    getter alternates : Proc(ISpeechRecoResultDispatch*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter audio : Proc(ISpeechRecoResultDispatch*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter speak_audio : Proc(ISpeechRecoResultDispatch*, Int32, Int32, Win32cr::Media::Speech::SpeechVoiceSpeakFlags, Int32*, Win32cr::Foundation::HRESULT)
+    getter save_to_memory : Proc(ISpeechRecoResultDispatch*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter discard_result_info : Proc(ISpeechRecoResultDispatch*, Win32cr::Media::Speech::SpeechDiscardType, Win32cr::Foundation::HRESULT)
+    getter get_xml_result : Proc(ISpeechRecoResultDispatch*, Win32cr::Media::Speech::SPXMLRESULTOPTIONS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_xml_error_info : Proc(ISpeechRecoResultDispatch*, Int32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_text_feedback : Proc(ISpeechRecoResultDispatch*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RecoContext, @get_Times, @putref_AudioFormat, @get_AudioFormat, @get_PhraseInfo, @alternates, @audio, @speak_audio, @save_to_memory, @discard_result_info, @get_xml_result, @get_xml_error_info, @set_text_feedback)
+    end
+  end
 
   @[Extern]
-  record ISpeechRecoResultDispatch, lpVtbl : ISpeechRecoResultDispatchVtable* do
+  struct ISpeechRecoResultDispatch
     GUID = LibC::GUID.new(0x6d60eb64_u32, 0xaced_u16, 0x40a6_u16, StaticArray[0xbb_u8, 0xf3_u8, 0x4e_u8, 0x55_u8, 0x7f_u8, 0x71_u8, 0xde_u8, 0xe2_u8])
+    getter lpVtbl : ISpeechRecoResultDispatchVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechRecoResultDispatch*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8633,21 +9017,25 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhraseInfoBuilderVtable,
-    query_interface : Proc(ISpeechPhraseInfoBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhraseInfoBuilder*, UInt32),
-    release : Proc(ISpeechPhraseInfoBuilder*, UInt32),
-    get_type_info_count : Proc(ISpeechPhraseInfoBuilder*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhraseInfoBuilder*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhraseInfoBuilder*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhraseInfoBuilder*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    restore_phrase_from_memory : Proc(ISpeechPhraseInfoBuilder*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhraseInfoBuilderVtable
+    getter query_interface : Proc(ISpeechPhraseInfoBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhraseInfoBuilder*, UInt32)
+    getter release : Proc(ISpeechPhraseInfoBuilder*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhraseInfoBuilder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhraseInfoBuilder*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhraseInfoBuilder*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhraseInfoBuilder*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter restore_phrase_from_memory : Proc(ISpeechPhraseInfoBuilder*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @restore_phrase_from_memory)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhraseInfoBuilder, lpVtbl : ISpeechPhraseInfoBuilderVtable* do
+  struct ISpeechPhraseInfoBuilder
     GUID = LibC::GUID.new(0x3b151836_u32, 0xdf3a_u16, 0x4e0a_u16, StaticArray[0x84_u8, 0x6c_u8, 0xd2_u8, 0xad_u8, 0xc9_u8, 0x33_u8, 0x43_u8, 0x33_u8])
+    getter lpVtbl : ISpeechPhraseInfoBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhraseInfoBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8676,24 +9064,28 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpeechPhoneConverterVtable,
-    query_interface : Proc(ISpeechPhoneConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechPhoneConverter*, UInt32),
-    release : Proc(ISpeechPhoneConverter*, UInt32),
-    get_type_info_count : Proc(ISpeechPhoneConverter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISpeechPhoneConverter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISpeechPhoneConverter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISpeechPhoneConverter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_LanguageId : Proc(ISpeechPhoneConverter*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LanguageId : Proc(ISpeechPhoneConverter*, Int32, Win32cr::Foundation::HRESULT),
-    phone_to_id : Proc(ISpeechPhoneConverter*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    id_to_phone : Proc(ISpeechPhoneConverter*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechPhoneConverterVtable
+    getter query_interface : Proc(ISpeechPhoneConverter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechPhoneConverter*, UInt32)
+    getter release : Proc(ISpeechPhoneConverter*, UInt32)
+    getter get_type_info_count : Proc(ISpeechPhoneConverter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISpeechPhoneConverter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISpeechPhoneConverter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISpeechPhoneConverter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_LanguageId : Proc(ISpeechPhoneConverter*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LanguageId : Proc(ISpeechPhoneConverter*, Int32, Win32cr::Foundation::HRESULT)
+    getter phone_to_id : Proc(ISpeechPhoneConverter*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter id_to_phone : Proc(ISpeechPhoneConverter*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_LanguageId, @put_LanguageId, @phone_to_id, @id_to_phone)
+    end
+  end
 
   @[Extern]
-  record ISpeechPhoneConverter, lpVtbl : ISpeechPhoneConverterVtable* do
+  struct ISpeechPhoneConverter
     GUID = LibC::GUID.new(0xc3e4f353_u32, 0x433f_u16, 0x43d6_u16, StaticArray[0x89_u8, 0xa1_u8, 0x6a_u8, 0x62_u8, 0xa7_u8, 0x5_u8, 0x4c_u8, 0x3d_u8])
+    getter lpVtbl : ISpeechPhoneConverterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechPhoneConverter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8731,18 +9123,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpTokenUIVtable,
-    query_interface : Proc(ISpTokenUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpTokenUI*, UInt32),
-    release : Proc(ISpTokenUI*, UInt32),
-    is_ui_supported : Proc(ISpTokenUI*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    display_ui : Proc(ISpTokenUI*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpTokenUIVtable
+    getter query_interface : Proc(ISpTokenUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpTokenUI*, UInt32)
+    getter release : Proc(ISpTokenUI*, UInt32)
+    getter is_ui_supported : Proc(ISpTokenUI*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter display_ui : Proc(ISpTokenUI*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_ui_supported, @display_ui)
+    end
+  end
 
   @[Extern]
-  record ISpTokenUI, lpVtbl : ISpTokenUIVtable* do
+  struct ISpTokenUI
     GUID = LibC::GUID.new(0xf8e690f0_u32, 0x39cb_u16, 0x4843_u16, StaticArray[0xb8_u8, 0xd7_u8, 0xc8_u8, 0x46_u8, 0x96_u8, 0xe1_u8, 0x11_u8, 0x9d_u8])
+    getter lpVtbl : ISpTokenUIVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpTokenUI*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8762,27 +9158,31 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpObjectTokenEnumBuilderVtable,
-    query_interface : Proc(ISpObjectTokenEnumBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpObjectTokenEnumBuilder*, UInt32),
-    release : Proc(ISpObjectTokenEnumBuilder*, UInt32),
-    next__ : Proc(ISpObjectTokenEnumBuilder*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(ISpObjectTokenEnumBuilder*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(ISpObjectTokenEnumBuilder*, Win32cr::Foundation::HRESULT),
-    clone : Proc(ISpObjectTokenEnumBuilder*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ISpObjectTokenEnumBuilder*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ISpObjectTokenEnumBuilder*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_attribs : Proc(ISpObjectTokenEnumBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_tokens : Proc(ISpObjectTokenEnumBuilder*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add_tokens_from_data_key : Proc(ISpObjectTokenEnumBuilder*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_tokens_from_token_enum : Proc(ISpObjectTokenEnumBuilder*, Void*, Win32cr::Foundation::HRESULT),
-    sort : Proc(ISpObjectTokenEnumBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISpObjectTokenEnumBuilderVtable
+    getter query_interface : Proc(ISpObjectTokenEnumBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpObjectTokenEnumBuilder*, UInt32)
+    getter release : Proc(ISpObjectTokenEnumBuilder*, UInt32)
+    getter next__ : Proc(ISpObjectTokenEnumBuilder*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(ISpObjectTokenEnumBuilder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ISpObjectTokenEnumBuilder*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ISpObjectTokenEnumBuilder*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISpObjectTokenEnumBuilder*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ISpObjectTokenEnumBuilder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_attribs : Proc(ISpObjectTokenEnumBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_tokens : Proc(ISpObjectTokenEnumBuilder*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add_tokens_from_data_key : Proc(ISpObjectTokenEnumBuilder*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_tokens_from_token_enum : Proc(ISpObjectTokenEnumBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    getter sort : Proc(ISpObjectTokenEnumBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @item, @get_count, @set_attribs, @add_tokens, @add_tokens_from_data_key, @add_tokens_from_token_enum, @sort)
+    end
+  end
 
   @[Extern]
-  record ISpObjectTokenEnumBuilder, lpVtbl : ISpObjectTokenEnumBuilderVtable* do
+  struct ISpObjectTokenEnumBuilder
     GUID = LibC::GUID.new(0x6b64f9f_u32, 0x7fda_u16, 0x11d2_u16, StaticArray[0xb4_u8, 0xf2_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x73_u8, 0x96_u8])
+    getter lpVtbl : ISpObjectTokenEnumBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpObjectTokenEnumBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8829,17 +9229,21 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpErrorLogVtable,
-    query_interface : Proc(ISpErrorLog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpErrorLog*, UInt32),
-    release : Proc(ISpErrorLog*, UInt32),
-    add_error : Proc(ISpErrorLog*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpErrorLogVtable
+    getter query_interface : Proc(ISpErrorLog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpErrorLog*, UInt32)
+    getter release : Proc(ISpErrorLog*, UInt32)
+    getter add_error : Proc(ISpErrorLog*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_error)
+    end
+  end
 
   @[Extern]
-  record ISpErrorLog, lpVtbl : ISpErrorLogVtable* do
+  struct ISpErrorLog
     GUID = LibC::GUID.new(0xf4711347_u32, 0xe608_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x86_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xf9_u8, 0xb5_u8])
+    getter lpVtbl : ISpErrorLogVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpErrorLog*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8856,17 +9260,21 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpGrammarCompilerVtable,
-    query_interface : Proc(ISpGrammarCompiler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpGrammarCompiler*, UInt32),
-    release : Proc(ISpGrammarCompiler*, UInt32),
-    compile_stream : Proc(ISpGrammarCompiler*, Void*, Void*, Void*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpGrammarCompilerVtable
+    getter query_interface : Proc(ISpGrammarCompiler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpGrammarCompiler*, UInt32)
+    getter release : Proc(ISpGrammarCompiler*, UInt32)
+    getter compile_stream : Proc(ISpGrammarCompiler*, Void*, Void*, Void*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compile_stream)
+    end
+  end
 
   @[Extern]
-  record ISpGrammarCompiler, lpVtbl : ISpGrammarCompilerVtable* do
+  struct ISpGrammarCompiler
     GUID = LibC::GUID.new(0xb1e29d58_u32, 0xa675_u16, 0x11d2_u16, StaticArray[0x83_u8, 0x2_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0xc0_u8])
+    getter lpVtbl : ISpGrammarCompilerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpGrammarCompiler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8883,26 +9291,30 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpGramCompBackendVtable,
-    query_interface : Proc(ISpGramCompBackend*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpGramCompBackend*, UInt32),
-    release : Proc(ISpGramCompBackend*, UInt32),
-    reset_grammar : Proc(ISpGramCompBackend*, UInt16, Win32cr::Foundation::HRESULT),
-    get_rule : Proc(ISpGramCompBackend*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT),
-    clear_rule : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::HRESULT),
-    create_new_state : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT),
-    add_word_transition : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPGRAMMARWORDTYPE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT),
-    add_rule_transition : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT),
-    add_resource : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpGramCompBackend*, UInt32, Win32cr::Foundation::HRESULT),
-    set_save_objects : Proc(ISpGramCompBackend*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    init_from_binary_grammar : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPBINARYGRAMMAR*, Win32cr::Foundation::HRESULT)
-
+  struct ISpGramCompBackendVtable
+    getter query_interface : Proc(ISpGramCompBackend*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpGramCompBackend*, UInt32)
+    getter release : Proc(ISpGramCompBackend*, UInt32)
+    getter reset_grammar : Proc(ISpGramCompBackend*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_rule : Proc(ISpGramCompBackend*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT)
+    getter clear_rule : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::HRESULT)
+    getter create_new_state : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE*, Win32cr::Foundation::HRESULT)
+    getter add_word_transition : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPGRAMMARWORDTYPE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT)
+    getter add_rule_transition : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEHANDLE, Float32, Win32cr::Media::Speech::SPPROPERTYINFO*, Win32cr::Foundation::HRESULT)
+    getter add_resource : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpGramCompBackend*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_save_objects : Proc(ISpGramCompBackend*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter init_from_binary_grammar : Proc(ISpGramCompBackend*, Win32cr::Media::Speech::SPBINARYGRAMMAR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reset_grammar, @get_rule, @clear_rule, @create_new_state, @add_word_transition, @add_rule_transition, @add_resource, @commit, @set_save_objects, @init_from_binary_grammar)
+    end
+  end
 
   @[Extern]
-  record ISpGramCompBackend, lpVtbl : ISpGramCompBackendVtable* do
+  struct ISpGramCompBackend
     GUID = LibC::GUID.new(0x3ddca27c_u32, 0x665c_u16, 0x4786_u16, StaticArray[0x9f_u8, 0x97_u8, 0x8c_u8, 0x90_u8, 0xc3_u8, 0x48_u8, 0x8b_u8, 0x61_u8])
+    getter lpVtbl : ISpGramCompBackendVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpGramCompBackend*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8946,18 +9358,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpITNProcessorVtable,
-    query_interface : Proc(ISpITNProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpITNProcessor*, UInt32),
-    release : Proc(ISpITNProcessor*, UInt32),
-    load_itn_grammar : Proc(ISpITNProcessor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    itn_phrase : Proc(ISpITNProcessor*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpITNProcessorVtable
+    getter query_interface : Proc(ISpITNProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpITNProcessor*, UInt32)
+    getter release : Proc(ISpITNProcessor*, UInt32)
+    getter load_itn_grammar : Proc(ISpITNProcessor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter itn_phrase : Proc(ISpITNProcessor*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @load_itn_grammar, @itn_phrase)
+    end
+  end
 
   @[Extern]
-  record ISpITNProcessor, lpVtbl : ISpITNProcessorVtable* do
+  struct ISpITNProcessor
     GUID = LibC::GUID.new(0x12d7360f_u32, 0xa1c9_u16, 0x11d3_u16, StaticArray[0xbc_u8, 0x90_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x72_u8, 0xdf_u8, 0x9f_u8])
+    getter lpVtbl : ISpITNProcessorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpITNProcessor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8977,26 +9393,30 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPhraseBuilderVtable,
-    query_interface : Proc(ISpPhraseBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpPhraseBuilder*, UInt32),
-    release : Proc(ISpPhraseBuilder*, UInt32),
-    get_phrase : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT),
-    get_serialized_phrase : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ISpPhraseBuilder*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT),
-    discard : Proc(ISpPhraseBuilder*, UInt32, Win32cr::Foundation::HRESULT),
-    init_from_phrase : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPPHRASE*, Win32cr::Foundation::HRESULT),
-    init_from_serialized_phrase : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE*, Win32cr::Foundation::HRESULT),
-    add_elements : Proc(ISpPhraseBuilder*, UInt32, Win32cr::Media::Speech::SPPHRASEELEMENT*, Win32cr::Foundation::HRESULT),
-    add_rules : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPPHRASERULEHANDLE, Win32cr::Media::Speech::SPPHRASERULE*, Win32cr::Media::Speech::SPPHRASERULEHANDLE*, Win32cr::Foundation::HRESULT),
-    add_properties : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPPHRASEPROPERTYHANDLE, Win32cr::Media::Speech::SPPHRASEPROPERTY*, Win32cr::Media::Speech::SPPHRASEPROPERTYHANDLE*, Win32cr::Foundation::HRESULT),
-    add_replacements : Proc(ISpPhraseBuilder*, UInt32, Win32cr::Media::Speech::SPPHRASEREPLACEMENT*, Win32cr::Foundation::HRESULT)
-
+  struct ISpPhraseBuilderVtable
+    getter query_interface : Proc(ISpPhraseBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpPhraseBuilder*, UInt32)
+    getter release : Proc(ISpPhraseBuilder*, UInt32)
+    getter get_phrase : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_serialized_phrase : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ISpPhraseBuilder*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(ISpPhraseBuilder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter init_from_phrase : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPPHRASE*, Win32cr::Foundation::HRESULT)
+    getter init_from_serialized_phrase : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPSERIALIZEDPHRASE*, Win32cr::Foundation::HRESULT)
+    getter add_elements : Proc(ISpPhraseBuilder*, UInt32, Win32cr::Media::Speech::SPPHRASEELEMENT*, Win32cr::Foundation::HRESULT)
+    getter add_rules : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPPHRASERULEHANDLE, Win32cr::Media::Speech::SPPHRASERULE*, Win32cr::Media::Speech::SPPHRASERULEHANDLE*, Win32cr::Foundation::HRESULT)
+    getter add_properties : Proc(ISpPhraseBuilder*, Win32cr::Media::Speech::SPPHRASEPROPERTYHANDLE, Win32cr::Media::Speech::SPPHRASEPROPERTY*, Win32cr::Media::Speech::SPPHRASEPROPERTYHANDLE*, Win32cr::Foundation::HRESULT)
+    getter add_replacements : Proc(ISpPhraseBuilder*, UInt32, Win32cr::Media::Speech::SPPHRASEREPLACEMENT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_phrase, @get_serialized_phrase, @get_text, @discard, @init_from_phrase, @init_from_serialized_phrase, @add_elements, @add_rules, @add_properties, @add_replacements)
+    end
+  end
 
   @[Extern]
-  record ISpPhraseBuilder, lpVtbl : ISpPhraseBuilderVtable* do
+  struct ISpPhraseBuilder
     GUID = LibC::GUID.new(0x88a3342a_u32, 0xbed_u16, 0x4834_u16, StaticArray[0x92_u8, 0x2b_u8, 0x88_u8, 0xd4_u8, 0x31_u8, 0x73_u8, 0x16_u8, 0x2f_u8])
+    getter lpVtbl : ISpPhraseBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpPhraseBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9040,14 +9460,18 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpTaskVtable,
-    execute : Proc(ISpTask*, Void*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpTaskVtable
+    getter execute : Proc(ISpTask*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@execute)
+    end
+  end
 
   @[Extern]
-  record ISpTask, lpVtbl : ISpTaskVtable* do
+  struct ISpTask
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ISpTaskVtable*
+    def initialize(@lpVtbl)
+    end
     def execute(this : ISpTask*, pvTaskData : Void*, pfContinueProcessing : Int32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.execute.call(this, pvTaskData, pfContinueProcessing)
     end
@@ -9055,16 +9479,20 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpThreadTaskVtable,
-    init_thread : Proc(ISpThreadTask*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    thread_proc : Proc(ISpThreadTask*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HWND, Int32*, Win32cr::Foundation::HRESULT),
-    window_message : Proc(ISpThreadTask*, Void*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT)
-
+  struct ISpThreadTaskVtable
+    getter init_thread : Proc(ISpThreadTask*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter thread_proc : Proc(ISpThreadTask*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HWND, Int32*, Win32cr::Foundation::HRESULT)
+    getter window_message : Proc(ISpThreadTask*, Void*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT)
+    def initialize(@init_thread, @thread_proc, @window_message)
+    end
+  end
 
   @[Extern]
-  record ISpThreadTask, lpVtbl : ISpThreadTaskVtable* do
+  struct ISpThreadTask
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ISpThreadTaskVtable*
+    def initialize(@lpVtbl)
+    end
     def init_thread(this : ISpThreadTask*, pvTaskData : Void*, hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.init_thread.call(this, pvTaskData, hwnd)
     end
@@ -9078,26 +9506,30 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpThreadControlVtable,
-    query_interface : Proc(ISpThreadControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpThreadControl*, UInt32),
-    release : Proc(ISpThreadControl*, UInt32),
-    notify : Proc(ISpThreadControl*, Win32cr::Foundation::HRESULT),
-    start_thread : Proc(ISpThreadControl*, UInt32, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    wait_for_thread_done : Proc(ISpThreadControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT*, UInt32, Win32cr::Foundation::HRESULT),
-    terminate_thread : Proc(ISpThreadControl*, Win32cr::Foundation::HRESULT),
-    thread_handle : Proc(ISpThreadControl*, Win32cr::Foundation::HANDLE),
-    thread_id : Proc(ISpThreadControl*, UInt32),
-    notify_event : Proc(ISpThreadControl*, Win32cr::Foundation::HANDLE),
-    window_handle : Proc(ISpThreadControl*, Win32cr::Foundation::HWND),
-    thread_complete_event : Proc(ISpThreadControl*, Win32cr::Foundation::HANDLE),
-    exit_thread_event : Proc(ISpThreadControl*, Win32cr::Foundation::HANDLE)
-
+  struct ISpThreadControlVtable
+    getter query_interface : Proc(ISpThreadControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpThreadControl*, UInt32)
+    getter release : Proc(ISpThreadControl*, UInt32)
+    getter notify : Proc(ISpThreadControl*, Win32cr::Foundation::HRESULT)
+    getter start_thread : Proc(ISpThreadControl*, UInt32, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter wait_for_thread_done : Proc(ISpThreadControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter terminate_thread : Proc(ISpThreadControl*, Win32cr::Foundation::HRESULT)
+    getter thread_handle : Proc(ISpThreadControl*, Win32cr::Foundation::HANDLE)
+    getter thread_id : Proc(ISpThreadControl*, UInt32)
+    getter notify_event : Proc(ISpThreadControl*, Win32cr::Foundation::HANDLE)
+    getter window_handle : Proc(ISpThreadControl*, Win32cr::Foundation::HWND)
+    getter thread_complete_event : Proc(ISpThreadControl*, Win32cr::Foundation::HANDLE)
+    getter exit_thread_event : Proc(ISpThreadControl*, Win32cr::Foundation::HANDLE)
+    def initialize(@query_interface, @add_ref, @release, @notify, @start_thread, @wait_for_thread_done, @terminate_thread, @thread_handle, @thread_id, @notify_event, @window_handle, @thread_complete_event, @exit_thread_event)
+    end
+  end
 
   @[Extern]
-  record ISpThreadControl, lpVtbl : ISpThreadControlVtable* do
+  struct ISpThreadControl
     GUID = LibC::GUID.new(0xa6be4d73_u32, 0x4403_u16, 0x4358_u16, StaticArray[0xb2_u8, 0x2d_u8, 0x3_u8, 0x46_u8, 0xe2_u8, 0x3b_u8, 0x17_u8, 0x64_u8])
+    getter lpVtbl : ISpThreadControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpThreadControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9141,23 +9573,27 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpTaskManagerVtable,
-    query_interface : Proc(ISpTaskManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpTaskManager*, UInt32),
-    release : Proc(ISpTaskManager*, UInt32),
-    set_thread_pool_info : Proc(ISpTaskManager*, Win32cr::Media::Speech::SPTMTHREADINFO*, Win32cr::Foundation::HRESULT),
-    get_thread_pool_info : Proc(ISpTaskManager*, Win32cr::Media::Speech::SPTMTHREADINFO*, Win32cr::Foundation::HRESULT),
-    queue_task : Proc(ISpTaskManager*, Void*, Void*, Win32cr::Foundation::HANDLE, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_reoccurring_task : Proc(ISpTaskManager*, Void*, Void*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT),
-    create_thread_control : Proc(ISpTaskManager*, Void*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    terminate_task : Proc(ISpTaskManager*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    terminate_task_group : Proc(ISpTaskManager*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpTaskManagerVtable
+    getter query_interface : Proc(ISpTaskManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpTaskManager*, UInt32)
+    getter release : Proc(ISpTaskManager*, UInt32)
+    getter set_thread_pool_info : Proc(ISpTaskManager*, Win32cr::Media::Speech::SPTMTHREADINFO*, Win32cr::Foundation::HRESULT)
+    getter get_thread_pool_info : Proc(ISpTaskManager*, Win32cr::Media::Speech::SPTMTHREADINFO*, Win32cr::Foundation::HRESULT)
+    getter queue_task : Proc(ISpTaskManager*, Void*, Void*, Win32cr::Foundation::HANDLE, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_reoccurring_task : Proc(ISpTaskManager*, Void*, Void*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_thread_control : Proc(ISpTaskManager*, Void*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter terminate_task : Proc(ISpTaskManager*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter terminate_task_group : Proc(ISpTaskManager*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_thread_pool_info, @get_thread_pool_info, @queue_task, @create_reoccurring_task, @create_thread_control, @terminate_task, @terminate_task_group)
+    end
+  end
 
   @[Extern]
-  record ISpTaskManager, lpVtbl : ISpTaskManagerVtable* do
+  struct ISpTaskManager
     GUID = LibC::GUID.new(0x2baeef81_u32, 0x2ca3_u16, 0x4331_u16, StaticArray[0x98_u8, 0xf3_u8, 0x26_u8, 0xec_u8, 0x5a_u8, 0xbe_u8, 0xfb_u8, 0x3_u8])
+    getter lpVtbl : ISpTaskManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpTaskManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9192,24 +9628,28 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpTTSEngineSiteVtable,
-    query_interface : Proc(ISpTTSEngineSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpTTSEngineSite*, UInt32),
-    release : Proc(ISpTTSEngineSite*, UInt32),
-    add_events : Proc(ISpTTSEngineSite*, Win32cr::Media::Speech::SPEVENT*, UInt32, Win32cr::Foundation::HRESULT),
-    get_event_interest : Proc(ISpTTSEngineSite*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_actions : Proc(ISpTTSEngineSite*, UInt32),
-    write : Proc(ISpTTSEngineSite*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rate : Proc(ISpTTSEngineSite*, Int32*, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(ISpTTSEngineSite*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_skip_info : Proc(ISpTTSEngineSite*, Win32cr::Media::Speech::SPVSKIPTYPE*, Int32*, Win32cr::Foundation::HRESULT),
-    complete_skip : Proc(ISpTTSEngineSite*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ISpTTSEngineSiteVtable
+    getter query_interface : Proc(ISpTTSEngineSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpTTSEngineSite*, UInt32)
+    getter release : Proc(ISpTTSEngineSite*, UInt32)
+    getter add_events : Proc(ISpTTSEngineSite*, Win32cr::Media::Speech::SPEVENT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_event_interest : Proc(ISpTTSEngineSite*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_actions : Proc(ISpTTSEngineSite*, UInt32)
+    getter write : Proc(ISpTTSEngineSite*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rate : Proc(ISpTTSEngineSite*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(ISpTTSEngineSite*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_skip_info : Proc(ISpTTSEngineSite*, Win32cr::Media::Speech::SPVSKIPTYPE*, Int32*, Win32cr::Foundation::HRESULT)
+    getter complete_skip : Proc(ISpTTSEngineSite*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_events, @get_event_interest, @get_actions, @write, @get_rate, @get_volume, @get_skip_info, @complete_skip)
+    end
+  end
 
   @[Extern]
-  record ISpTTSEngineSite, lpVtbl : ISpTTSEngineSiteVtable* do
+  struct ISpTTSEngineSite
     GUID = LibC::GUID.new(0x9880499b_u32, 0xcce9_u16, 0x11d2_u16, StaticArray[0xb5_u8, 0x3_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x73_u8, 0x96_u8])
+    getter lpVtbl : ISpTTSEngineSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpTTSEngineSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9247,18 +9687,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpTTSEngineVtable,
-    query_interface : Proc(ISpTTSEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpTTSEngine*, UInt32),
-    release : Proc(ISpTTSEngine*, UInt32),
-    speak : Proc(ISpTTSEngine*, UInt32, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Speech::SPVTEXTFRAG*, Void*, Win32cr::Foundation::HRESULT),
-    get_output_format : Proc(ISpTTSEngine*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
-
+  struct ISpTTSEngineVtable
+    getter query_interface : Proc(ISpTTSEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpTTSEngine*, UInt32)
+    getter release : Proc(ISpTTSEngine*, UInt32)
+    getter speak : Proc(ISpTTSEngine*, UInt32, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::Speech::SPVTEXTFRAG*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_output_format : Proc(ISpTTSEngine*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @speak, @get_output_format)
+    end
+  end
 
   @[Extern]
-  record ISpTTSEngine, lpVtbl : ISpTTSEngineVtable* do
+  struct ISpTTSEngine
     GUID = LibC::GUID.new(0xa74d7c8e_u32, 0x4cc5_u16, 0x4f2f_u16, StaticArray[0xa6_u8, 0xeb_u8, 0x80_u8, 0x4d_u8, 0xee_u8, 0x18_u8, 0x50_u8, 0xe_u8])
+    getter lpVtbl : ISpTTSEngineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpTTSEngine*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9278,19 +9722,23 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpCFGInterpreterSiteVtable,
-    query_interface : Proc(ISpCFGInterpreterSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpCFGInterpreterSite*, UInt32),
-    release : Proc(ISpCFGInterpreterSite*, UInt32),
-    add_text_replacement : Proc(ISpCFGInterpreterSite*, Win32cr::Media::Speech::SPPHRASEREPLACEMENT*, Win32cr::Foundation::HRESULT),
-    add_property : Proc(ISpCFGInterpreterSite*, Win32cr::Media::Speech::SPPHRASEPROPERTY*, Win32cr::Foundation::HRESULT),
-    get_resource_value : Proc(ISpCFGInterpreterSite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISpCFGInterpreterSiteVtable
+    getter query_interface : Proc(ISpCFGInterpreterSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpCFGInterpreterSite*, UInt32)
+    getter release : Proc(ISpCFGInterpreterSite*, UInt32)
+    getter add_text_replacement : Proc(ISpCFGInterpreterSite*, Win32cr::Media::Speech::SPPHRASEREPLACEMENT*, Win32cr::Foundation::HRESULT)
+    getter add_property : Proc(ISpCFGInterpreterSite*, Win32cr::Media::Speech::SPPHRASEPROPERTY*, Win32cr::Foundation::HRESULT)
+    getter get_resource_value : Proc(ISpCFGInterpreterSite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_text_replacement, @add_property, @get_resource_value)
+    end
+  end
 
   @[Extern]
-  record ISpCFGInterpreterSite, lpVtbl : ISpCFGInterpreterSiteVtable* do
+  struct ISpCFGInterpreterSite
     GUID = LibC::GUID.new(0x6a6ffad8_u32, 0x78b6_u16, 0x473d_u16, StaticArray[0xb8_u8, 0x44_u8, 0x98_u8, 0x15_u8, 0x2e_u8, 0x4f_u8, 0xb1_u8, 0x6b_u8])
+    getter lpVtbl : ISpCFGInterpreterSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpCFGInterpreterSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9313,18 +9761,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpCFGInterpreterVtable,
-    query_interface : Proc(ISpCFGInterpreter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpCFGInterpreter*, UInt32),
-    release : Proc(ISpCFGInterpreter*, UInt32),
-    init_grammar : Proc(ISpCFGInterpreter*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    interpret : Proc(ISpCFGInterpreter*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpCFGInterpreterVtable
+    getter query_interface : Proc(ISpCFGInterpreter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpCFGInterpreter*, UInt32)
+    getter release : Proc(ISpCFGInterpreter*, UInt32)
+    getter init_grammar : Proc(ISpCFGInterpreter*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter interpret : Proc(ISpCFGInterpreter*, Void*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init_grammar, @interpret)
+    end
+  end
 
   @[Extern]
-  record ISpCFGInterpreter, lpVtbl : ISpCFGInterpreterVtable* do
+  struct ISpCFGInterpreter
     GUID = LibC::GUID.new(0xf3d3f926_u32, 0x11fc_u16, 0x11d3_u16, StaticArray[0xbb_u8, 0x97_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xe6_u8, 0xc0_u8])
+    getter lpVtbl : ISpCFGInterpreterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpCFGInterpreter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9344,34 +9796,38 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpSREngineSiteVtable,
-    query_interface : Proc(ISpSREngineSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpSREngineSite*, UInt32),
-    release : Proc(ISpSREngineSite*, UInt32),
-    read : Proc(ISpSREngineSite*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    data_available : Proc(ISpSREngineSite*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_buffer_notify_size : Proc(ISpSREngineSite*, UInt32, Win32cr::Foundation::HRESULT),
-    parse_from_transitions : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPPARSEINFO*, Void**, Win32cr::Foundation::HRESULT),
-    recognition : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRECORESULTINFO*, Win32cr::Foundation::HRESULT),
-    add_event : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPEVENT*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Win32cr::Foundation::HRESULT),
-    synchronize : Proc(ISpSREngineSite*, UInt64, Win32cr::Foundation::HRESULT),
-    get_word_info : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPWORDENTRY*, Win32cr::Media::Speech::SPWORDINFOOPT, Win32cr::Foundation::HRESULT),
-    set_word_client_context : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPWORDHANDLE, Void*, Win32cr::Foundation::HRESULT),
-    get_rule_info : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEENTRY*, Win32cr::Media::Speech::SPRULEINFOOPT, Win32cr::Foundation::HRESULT),
-    set_rule_client_context : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEHANDLE, Void*, Win32cr::Foundation::HRESULT),
-    get_state_info : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEINFO*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_transition_property : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPTRANSITIONID, Win32cr::Media::Speech::SPTRANSITIONPROPERTY**, Win32cr::Foundation::HRESULT),
-    is_alternate : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Foundation::HRESULT),
-    get_max_alternates : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEHANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    get_context_max_alternates : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    update_reco_pos : Proc(ISpSREngineSite*, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct ISpSREngineSiteVtable
+    getter query_interface : Proc(ISpSREngineSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpSREngineSite*, UInt32)
+    getter release : Proc(ISpSREngineSite*, UInt32)
+    getter read : Proc(ISpSREngineSite*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter data_available : Proc(ISpSREngineSite*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_buffer_notify_size : Proc(ISpSREngineSite*, UInt32, Win32cr::Foundation::HRESULT)
+    getter parse_from_transitions : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPPARSEINFO*, Void**, Win32cr::Foundation::HRESULT)
+    getter recognition : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRECORESULTINFO*, Win32cr::Foundation::HRESULT)
+    getter add_event : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPEVENT*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Win32cr::Foundation::HRESULT)
+    getter synchronize : Proc(ISpSREngineSite*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_word_info : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPWORDENTRY*, Win32cr::Media::Speech::SPWORDINFOOPT, Win32cr::Foundation::HRESULT)
+    getter set_word_client_context : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPWORDHANDLE, Void*, Win32cr::Foundation::HRESULT)
+    getter get_rule_info : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEENTRY*, Win32cr::Media::Speech::SPRULEINFOOPT, Win32cr::Foundation::HRESULT)
+    getter set_rule_client_context : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEHANDLE, Void*, Win32cr::Foundation::HRESULT)
+    getter get_state_info : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEINFO*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_transition_property : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPTRANSITIONID, Win32cr::Media::Speech::SPTRANSITIONPROPERTY**, Win32cr::Foundation::HRESULT)
+    getter is_alternate : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Foundation::HRESULT)
+    getter get_max_alternates : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRULEHANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_context_max_alternates : Proc(ISpSREngineSite*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update_reco_pos : Proc(ISpSREngineSite*, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @data_available, @set_buffer_notify_size, @parse_from_transitions, @recognition, @add_event, @synchronize, @get_word_info, @set_word_client_context, @get_rule_info, @set_rule_client_context, @get_state_info, @get_resource, @get_transition_property, @is_alternate, @get_max_alternates, @get_context_max_alternates, @update_reco_pos)
+    end
+  end
 
   @[Extern]
-  record ISpSREngineSite, lpVtbl : ISpSREngineSiteVtable* do
+  struct ISpSREngineSite
     GUID = LibC::GUID.new(0x3b414aec_u32, 0x720c_u16, 0x4883_u16, StaticArray[0xb9_u8, 0xef_u8, 0x17_u8, 0x8c_u8, 0xd3_u8, 0x94_u8, 0xfb_u8, 0x3a_u8])
+    getter lpVtbl : ISpSREngineSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpSREngineSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9439,38 +9895,42 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpSREngineSite2Vtable,
-    query_interface : Proc(ISpSREngineSite2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpSREngineSite2*, UInt32),
-    release : Proc(ISpSREngineSite2*, UInt32),
-    read : Proc(ISpSREngineSite2*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    data_available : Proc(ISpSREngineSite2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_buffer_notify_size : Proc(ISpSREngineSite2*, UInt32, Win32cr::Foundation::HRESULT),
-    parse_from_transitions : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPPARSEINFO*, Void**, Win32cr::Foundation::HRESULT),
-    recognition : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRECORESULTINFO*, Win32cr::Foundation::HRESULT),
-    add_event : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPEVENT*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Win32cr::Foundation::HRESULT),
-    synchronize : Proc(ISpSREngineSite2*, UInt64, Win32cr::Foundation::HRESULT),
-    get_word_info : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPWORDENTRY*, Win32cr::Media::Speech::SPWORDINFOOPT, Win32cr::Foundation::HRESULT),
-    set_word_client_context : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPWORDHANDLE, Void*, Win32cr::Foundation::HRESULT),
-    get_rule_info : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEENTRY*, Win32cr::Media::Speech::SPRULEINFOOPT, Win32cr::Foundation::HRESULT),
-    set_rule_client_context : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEHANDLE, Void*, Win32cr::Foundation::HRESULT),
-    get_state_info : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEINFO*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_transition_property : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPTRANSITIONID, Win32cr::Media::Speech::SPTRANSITIONPROPERTY**, Win32cr::Foundation::HRESULT),
-    is_alternate : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Foundation::HRESULT),
-    get_max_alternates : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEHANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    get_context_max_alternates : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    update_reco_pos : Proc(ISpSREngineSite2*, UInt64, Win32cr::Foundation::HRESULT),
-    add_event_ex : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPEVENTEX*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Win32cr::Foundation::HRESULT),
-    update_reco_pos_ex : Proc(ISpSREngineSite2*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    get_rule_transition : Proc(ISpSREngineSite2*, UInt32, UInt32, Win32cr::Media::Speech::SPTRANSITIONENTRY*, Win32cr::Foundation::HRESULT),
-    recognition_ex : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRECORESULTINFOEX*, Win32cr::Foundation::HRESULT)
-
+  struct ISpSREngineSite2Vtable
+    getter query_interface : Proc(ISpSREngineSite2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpSREngineSite2*, UInt32)
+    getter release : Proc(ISpSREngineSite2*, UInt32)
+    getter read : Proc(ISpSREngineSite2*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter data_available : Proc(ISpSREngineSite2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_buffer_notify_size : Proc(ISpSREngineSite2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter parse_from_transitions : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPPARSEINFO*, Void**, Win32cr::Foundation::HRESULT)
+    getter recognition : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRECORESULTINFO*, Win32cr::Foundation::HRESULT)
+    getter add_event : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPEVENT*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Win32cr::Foundation::HRESULT)
+    getter synchronize : Proc(ISpSREngineSite2*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_word_info : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPWORDENTRY*, Win32cr::Media::Speech::SPWORDINFOOPT, Win32cr::Foundation::HRESULT)
+    getter set_word_client_context : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPWORDHANDLE, Void*, Win32cr::Foundation::HRESULT)
+    getter get_rule_info : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEENTRY*, Win32cr::Media::Speech::SPRULEINFOOPT, Win32cr::Foundation::HRESULT)
+    getter set_rule_client_context : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEHANDLE, Void*, Win32cr::Foundation::HRESULT)
+    getter get_state_info : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPSTATEHANDLE, Win32cr::Media::Speech::SPSTATEINFO*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_transition_property : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPTRANSITIONID, Win32cr::Media::Speech::SPTRANSITIONPROPERTY**, Win32cr::Foundation::HRESULT)
+    getter is_alternate : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Media::Speech::SPRULEHANDLE, Win32cr::Foundation::HRESULT)
+    getter get_max_alternates : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRULEHANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_context_max_alternates : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update_reco_pos : Proc(ISpSREngineSite2*, UInt64, Win32cr::Foundation::HRESULT)
+    getter add_event_ex : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPEVENTEX*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Win32cr::Foundation::HRESULT)
+    getter update_reco_pos_ex : Proc(ISpSREngineSite2*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_rule_transition : Proc(ISpSREngineSite2*, UInt32, UInt32, Win32cr::Media::Speech::SPTRANSITIONENTRY*, Win32cr::Foundation::HRESULT)
+    getter recognition_ex : Proc(ISpSREngineSite2*, Win32cr::Media::Speech::SPRECORESULTINFOEX*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @data_available, @set_buffer_notify_size, @parse_from_transitions, @recognition, @add_event, @synchronize, @get_word_info, @set_word_client_context, @get_rule_info, @set_rule_client_context, @get_state_info, @get_resource, @get_transition_property, @is_alternate, @get_max_alternates, @get_context_max_alternates, @update_reco_pos, @add_event_ex, @update_reco_pos_ex, @get_rule_transition, @recognition_ex)
+    end
+  end
 
   @[Extern]
-  record ISpSREngineSite2, lpVtbl : ISpSREngineSite2Vtable* do
+  struct ISpSREngineSite2
     GUID = LibC::GUID.new(0x7bc6e012_u32, 0x684a_u16, 0x493e_u16, StaticArray[0xbd_u8, 0xd4_u8, 0x2b_u8, 0xf5_u8, 0xfb_u8, 0xf4_u8, 0x8c_u8, 0xfe_u8])
+    getter lpVtbl : ISpSREngineSite2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpSREngineSite2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9550,45 +10010,49 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpSREngineVtable,
-    query_interface : Proc(ISpSREngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpSREngine*, UInt32),
-    release : Proc(ISpSREngine*, UInt32),
-    set_site : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT),
-    get_input_audio_format : Proc(ISpSREngine*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    recognize_stream : Proc(ISpSREngine*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    set_reco_profile : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT),
-    on_create_grammar : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPGRAMMARHANDLE, Void**, Win32cr::Foundation::HRESULT),
-    on_delete_grammar : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT),
-    load_proprietary_grammar : Proc(ISpSREngine*, Void*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT),
-    unload_proprietary_grammar : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT),
-    set_proprietary_rule_state : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Media::Speech::SPRULESTATE, UInt32*, Win32cr::Foundation::HRESULT),
-    set_proprietary_rule_id_state : Proc(ISpSREngine*, Void*, UInt32, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT),
-    load_slm : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unload_slm : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT),
-    set_slm_state : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT),
-    set_word_sequence_data : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT),
-    set_text_selection : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT),
-    is_pronounceable : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPWORDPRONOUNCEABLE*, Win32cr::Foundation::HRESULT),
-    on_create_reco_context : Proc(ISpSREngine*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Void**, Win32cr::Foundation::HRESULT),
-    on_delete_reco_context : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT),
-    private_call : Proc(ISpSREngine*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_adaptation_data : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_property_num : Proc(ISpSREngine*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_property_num : Proc(ISpSREngine*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT),
-    set_property_string : Proc(ISpSREngine*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_property_string : Proc(ISpSREngine*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_grammar_state : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPGRAMMARSTATE, Win32cr::Foundation::HRESULT),
-    word_notify : Proc(ISpSREngine*, Win32cr::Media::Speech::SPCFGNOTIFY, UInt32, Win32cr::Media::Speech::SPWORDENTRY*, Win32cr::Foundation::HRESULT),
-    rule_notify : Proc(ISpSREngine*, Win32cr::Media::Speech::SPCFGNOTIFY, UInt32, Win32cr::Media::Speech::SPRULEENTRY*, Win32cr::Foundation::HRESULT),
-    private_call_ex : Proc(ISpSREngine*, Void*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_context_state : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPCONTEXTSTATE, Win32cr::Foundation::HRESULT)
-
+  struct ISpSREngineVtable
+    getter query_interface : Proc(ISpSREngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpSREngine*, UInt32)
+    getter release : Proc(ISpSREngine*, UInt32)
+    getter set_site : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_input_audio_format : Proc(ISpSREngine*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter recognize_stream : Proc(ISpSREngine*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter set_reco_profile : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_create_grammar : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPGRAMMARHANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter on_delete_grammar : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT)
+    getter load_proprietary_grammar : Proc(ISpSREngine*, Void*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT)
+    getter unload_proprietary_grammar : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_proprietary_rule_state : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Media::Speech::SPRULESTATE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_proprietary_rule_id_state : Proc(ISpSREngine*, Void*, UInt32, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT)
+    getter load_slm : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unload_slm : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_slm_state : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT)
+    getter set_word_sequence_data : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT)
+    getter set_text_selection : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT)
+    getter is_pronounceable : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPWORDPRONOUNCEABLE*, Win32cr::Foundation::HRESULT)
+    getter on_create_reco_context : Proc(ISpSREngine*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter on_delete_reco_context : Proc(ISpSREngine*, Void*, Win32cr::Foundation::HRESULT)
+    getter private_call : Proc(ISpSREngine*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_adaptation_data : Proc(ISpSREngine*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_property_num : Proc(ISpSREngine*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_property_num : Proc(ISpSREngine*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_property_string : Proc(ISpSREngine*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_property_string : Proc(ISpSREngine*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_grammar_state : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPGRAMMARSTATE, Win32cr::Foundation::HRESULT)
+    getter word_notify : Proc(ISpSREngine*, Win32cr::Media::Speech::SPCFGNOTIFY, UInt32, Win32cr::Media::Speech::SPWORDENTRY*, Win32cr::Foundation::HRESULT)
+    getter rule_notify : Proc(ISpSREngine*, Win32cr::Media::Speech::SPCFGNOTIFY, UInt32, Win32cr::Media::Speech::SPRULEENTRY*, Win32cr::Foundation::HRESULT)
+    getter private_call_ex : Proc(ISpSREngine*, Void*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_context_state : Proc(ISpSREngine*, Void*, Win32cr::Media::Speech::SPCONTEXTSTATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_site, @get_input_audio_format, @recognize_stream, @set_reco_profile, @on_create_grammar, @on_delete_grammar, @load_proprietary_grammar, @unload_proprietary_grammar, @set_proprietary_rule_state, @set_proprietary_rule_id_state, @load_slm, @unload_slm, @set_slm_state, @set_word_sequence_data, @set_text_selection, @is_pronounceable, @on_create_reco_context, @on_delete_reco_context, @private_call, @set_adaptation_data, @set_property_num, @get_property_num, @set_property_string, @get_property_string, @set_grammar_state, @word_notify, @rule_notify, @private_call_ex, @set_context_state)
+    end
+  end
 
   @[Extern]
-  record ISpSREngine, lpVtbl : ISpSREngineVtable* do
+  struct ISpSREngine
     GUID = LibC::GUID.new(0x2f472991_u32, 0x854b_u16, 0x4465_u16, StaticArray[0xb6_u8, 0x13_u8, 0xfb_u8, 0xaf_u8, 0xb3_u8, 0xad_u8, 0x8e_u8, 0xd8_u8])
+    getter lpVtbl : ISpSREngineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpSREngine*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9689,56 +10153,60 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpSREngine2Vtable,
-    query_interface : Proc(ISpSREngine2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpSREngine2*, UInt32),
-    release : Proc(ISpSREngine2*, UInt32),
-    set_site : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT),
-    get_input_audio_format : Proc(ISpSREngine2*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    recognize_stream : Proc(ISpSREngine2*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    set_reco_profile : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT),
-    on_create_grammar : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPGRAMMARHANDLE, Void**, Win32cr::Foundation::HRESULT),
-    on_delete_grammar : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT),
-    load_proprietary_grammar : Proc(ISpSREngine2*, Void*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT),
-    unload_proprietary_grammar : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT),
-    set_proprietary_rule_state : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Media::Speech::SPRULESTATE, UInt32*, Win32cr::Foundation::HRESULT),
-    set_proprietary_rule_id_state : Proc(ISpSREngine2*, Void*, UInt32, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT),
-    load_slm : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unload_slm : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT),
-    set_slm_state : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT),
-    set_word_sequence_data : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT),
-    set_text_selection : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT),
-    is_pronounceable : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPWORDPRONOUNCEABLE*, Win32cr::Foundation::HRESULT),
-    on_create_reco_context : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Void**, Win32cr::Foundation::HRESULT),
-    on_delete_reco_context : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT),
-    private_call : Proc(ISpSREngine2*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_adaptation_data : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_property_num : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_property_num : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT),
-    set_property_string : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_property_string : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_grammar_state : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPGRAMMARSTATE, Win32cr::Foundation::HRESULT),
-    word_notify : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPCFGNOTIFY, UInt32, Win32cr::Media::Speech::SPWORDENTRY*, Win32cr::Foundation::HRESULT),
-    rule_notify : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPCFGNOTIFY, UInt32, Win32cr::Media::Speech::SPRULEENTRY*, Win32cr::Foundation::HRESULT),
-    private_call_ex : Proc(ISpSREngine2*, Void*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_context_state : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPCONTEXTSTATE, Win32cr::Foundation::HRESULT),
-    private_call_immediate : Proc(ISpSREngine2*, Void*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_adaptation_data2 : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPADAPTATIONSETTINGS, Win32cr::Media::Speech::SPADAPTATIONRELEVANCE, Win32cr::Foundation::HRESULT),
-    set_grammar_prefix : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_rule_priority : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPRULEHANDLE, Void*, Int32, Win32cr::Foundation::HRESULT),
-    emulate_recognition : Proc(ISpSREngine2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_slm_weight : Proc(ISpSREngine2*, Void*, Float32, Win32cr::Foundation::HRESULT),
-    set_rule_weight : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPRULEHANDLE, Void*, Float32, Win32cr::Foundation::HRESULT),
-    set_training_state : Proc(ISpSREngine2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    reset_acoustic_model_adaptation : Proc(ISpSREngine2*, Win32cr::Foundation::HRESULT),
-    on_load_cfg : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPBINARYGRAMMAR*, UInt32, Win32cr::Foundation::HRESULT),
-    on_unload_cfg : Proc(ISpSREngine2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISpSREngine2Vtable
+    getter query_interface : Proc(ISpSREngine2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpSREngine2*, UInt32)
+    getter release : Proc(ISpSREngine2*, UInt32)
+    getter set_site : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_input_audio_format : Proc(ISpSREngine2*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter recognize_stream : Proc(ISpSREngine2*, LibC::GUID*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter set_reco_profile : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_create_grammar : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPGRAMMARHANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter on_delete_grammar : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT)
+    getter load_proprietary_grammar : Proc(ISpSREngine2*, Void*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Media::Speech::SPLOADOPTIONS, Win32cr::Foundation::HRESULT)
+    getter unload_proprietary_grammar : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_proprietary_rule_state : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Media::Speech::SPRULESTATE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_proprietary_rule_id_state : Proc(ISpSREngine2*, Void*, UInt32, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT)
+    getter load_slm : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unload_slm : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_slm_state : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPRULESTATE, Win32cr::Foundation::HRESULT)
+    getter set_word_sequence_data : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT)
+    getter set_text_selection : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPTEXTSELECTIONINFO*, Win32cr::Foundation::HRESULT)
+    getter is_pronounceable : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPWORDPRONOUNCEABLE*, Win32cr::Foundation::HRESULT)
+    getter on_create_reco_context : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPRECOCONTEXTHANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter on_delete_reco_context : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::HRESULT)
+    getter private_call : Proc(ISpSREngine2*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_adaptation_data : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_property_num : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_property_num : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_property_string : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_property_string : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPPROPSRC, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_grammar_state : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPGRAMMARSTATE, Win32cr::Foundation::HRESULT)
+    getter word_notify : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPCFGNOTIFY, UInt32, Win32cr::Media::Speech::SPWORDENTRY*, Win32cr::Foundation::HRESULT)
+    getter rule_notify : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPCFGNOTIFY, UInt32, Win32cr::Media::Speech::SPRULEENTRY*, Win32cr::Foundation::HRESULT)
+    getter private_call_ex : Proc(ISpSREngine2*, Void*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_context_state : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPCONTEXTSTATE, Win32cr::Foundation::HRESULT)
+    getter private_call_immediate : Proc(ISpSREngine2*, Void*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_adaptation_data2 : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPADAPTATIONSETTINGS, Win32cr::Media::Speech::SPADAPTATIONRELEVANCE, Win32cr::Foundation::HRESULT)
+    getter set_grammar_prefix : Proc(ISpSREngine2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_rule_priority : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPRULEHANDLE, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter emulate_recognition : Proc(ISpSREngine2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_slm_weight : Proc(ISpSREngine2*, Void*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_rule_weight : Proc(ISpSREngine2*, Win32cr::Media::Speech::SPRULEHANDLE, Void*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_training_state : Proc(ISpSREngine2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter reset_acoustic_model_adaptation : Proc(ISpSREngine2*, Win32cr::Foundation::HRESULT)
+    getter on_load_cfg : Proc(ISpSREngine2*, Void*, Win32cr::Media::Speech::SPBINARYGRAMMAR*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_unload_cfg : Proc(ISpSREngine2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_site, @get_input_audio_format, @recognize_stream, @set_reco_profile, @on_create_grammar, @on_delete_grammar, @load_proprietary_grammar, @unload_proprietary_grammar, @set_proprietary_rule_state, @set_proprietary_rule_id_state, @load_slm, @unload_slm, @set_slm_state, @set_word_sequence_data, @set_text_selection, @is_pronounceable, @on_create_reco_context, @on_delete_reco_context, @private_call, @set_adaptation_data, @set_property_num, @get_property_num, @set_property_string, @get_property_string, @set_grammar_state, @word_notify, @rule_notify, @private_call_ex, @set_context_state, @private_call_immediate, @set_adaptation_data2, @set_grammar_prefix, @set_rule_priority, @emulate_recognition, @set_slm_weight, @set_rule_weight, @set_training_state, @reset_acoustic_model_adaptation, @on_load_cfg, @on_unload_cfg)
+    end
+  end
 
   @[Extern]
-  record ISpSREngine2, lpVtbl : ISpSREngine2Vtable* do
+  struct ISpSREngine2
     GUID = LibC::GUID.new(0x7ba627d8_u32, 0x33f9_u16, 0x4375_u16, StaticArray[0x90_u8, 0xc5_u8, 0x99_u8, 0x85_u8, 0xae_u8, 0xe5_u8, 0xed_u8, 0xe5_u8])
+    getter lpVtbl : ISpSREngine2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpSREngine2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9872,18 +10340,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpSRAlternatesVtable,
-    query_interface : Proc(ISpSRAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpSRAlternates*, UInt32),
-    release : Proc(ISpSRAlternates*, UInt32),
-    get_alternates : Proc(ISpSRAlternates*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Media::Speech::SPPHRASEALT**, UInt32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpSRAlternates*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Media::Speech::SPPHRASEALT*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpSRAlternatesVtable
+    getter query_interface : Proc(ISpSRAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpSRAlternates*, UInt32)
+    getter release : Proc(ISpSRAlternates*, UInt32)
+    getter get_alternates : Proc(ISpSRAlternates*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Media::Speech::SPPHRASEALT**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpSRAlternates*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Media::Speech::SPPHRASEALT*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_alternates, @commit)
+    end
+  end
 
   @[Extern]
-  record ISpSRAlternates, lpVtbl : ISpSRAlternatesVtable* do
+  struct ISpSRAlternates
     GUID = LibC::GUID.new(0xfece8294_u32, 0x2be1_u16, 0x408f_u16, StaticArray[0x8e_u8, 0x68_u8, 0x2d_u8, 0xe3_u8, 0x77_u8, 0x9_u8, 0x2f_u8, 0xe_u8])
+    getter lpVtbl : ISpSRAlternatesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpSRAlternates*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9903,19 +10375,23 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpSRAlternates2Vtable,
-    query_interface : Proc(ISpSRAlternates2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpSRAlternates2*, UInt32),
-    release : Proc(ISpSRAlternates2*, UInt32),
-    get_alternates : Proc(ISpSRAlternates2*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Media::Speech::SPPHRASEALT**, UInt32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(ISpSRAlternates2*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Media::Speech::SPPHRASEALT*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    commit_text : Proc(ISpSRAlternates2*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPCOMMITFLAGS, Win32cr::Foundation::HRESULT)
-
+  struct ISpSRAlternates2Vtable
+    getter query_interface : Proc(ISpSRAlternates2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpSRAlternates2*, UInt32)
+    getter release : Proc(ISpSRAlternates2*, UInt32)
+    getter get_alternates : Proc(ISpSRAlternates2*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Media::Speech::SPPHRASEALT**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ISpSRAlternates2*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Media::Speech::SPPHRASEALT*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter commit_text : Proc(ISpSRAlternates2*, Win32cr::Media::Speech::SPPHRASEALTREQUEST*, Win32cr::Foundation::PWSTR, Win32cr::Media::Speech::SPCOMMITFLAGS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_alternates, @commit, @commit_text)
+    end
+  end
 
   @[Extern]
-  record ISpSRAlternates2, lpVtbl : ISpSRAlternates2Vtable* do
+  struct ISpSRAlternates2
     GUID = LibC::GUID.new(0xf338f437_u32, 0xcb33_u16, 0x4020_u16, StaticArray[0x9c_u8, 0xab_u8, 0xc7_u8, 0x1f_u8, 0xf9_u8, 0xce_u8, 0x12_u8, 0xd3_u8])
+    getter lpVtbl : ISpSRAlternates2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpSRAlternates2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9938,18 +10414,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPrivateEngineCall_Vtable,
-    query_interface : Proc(ISpPrivateEngineCall_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpPrivateEngineCall_*, UInt32),
-    release : Proc(ISpPrivateEngineCall_*, UInt32),
-    call_engine : Proc(ISpPrivateEngineCall_*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    call_engine_ex : Proc(ISpPrivateEngineCall_*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpPrivateEngineCall_Vtable
+    getter query_interface : Proc(ISpPrivateEngineCall_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpPrivateEngineCall_*, UInt32)
+    getter release : Proc(ISpPrivateEngineCall_*, UInt32)
+    getter call_engine : Proc(ISpPrivateEngineCall_*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter call_engine_ex : Proc(ISpPrivateEngineCall_*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @call_engine, @call_engine_ex)
+    end
+  end
 
   @[Extern]
-  record ISpPrivateEngineCall_, lpVtbl : ISpPrivateEngineCall_Vtable* do
+  struct ISpPrivateEngineCall_
     GUID = LibC::GUID.new(0x8e7c791e_u32, 0x4467_u16, 0x11d3_u16, StaticArray[0x97_u8, 0x23_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x72_u8, 0xdb_u8, 0x8_u8])
+    getter lpVtbl : ISpPrivateEngineCall_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpPrivateEngineCall_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9969,18 +10449,22 @@ module Win32cr::Media::Speech
   end
 
   @[Extern]
-
-  record ISpPrivateEngineCallExVtable,
-    query_interface : Proc(ISpPrivateEngineCallEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpPrivateEngineCallEx*, UInt32),
-    release : Proc(ISpPrivateEngineCallEx*, UInt32),
-    call_engine_synchronize : Proc(ISpPrivateEngineCallEx*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    call_engine_immediate : Proc(ISpPrivateEngineCallEx*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISpPrivateEngineCallExVtable
+    getter query_interface : Proc(ISpPrivateEngineCallEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpPrivateEngineCallEx*, UInt32)
+    getter release : Proc(ISpPrivateEngineCallEx*, UInt32)
+    getter call_engine_synchronize : Proc(ISpPrivateEngineCallEx*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter call_engine_immediate : Proc(ISpPrivateEngineCallEx*, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @call_engine_synchronize, @call_engine_immediate)
+    end
+  end
 
   @[Extern]
-  record ISpPrivateEngineCallEx, lpVtbl : ISpPrivateEngineCallExVtable* do
+  struct ISpPrivateEngineCallEx
     GUID = LibC::GUID.new(0xdefd682a_u32, 0xfe0a_u16, 0x42b9_u16, StaticArray[0xbf_u8, 0xa1_u8, 0x56_u8, 0xd3_u8, 0xd6_u8, 0xce_u8, 0xcf_u8, 0xaf_u8])
+    getter lpVtbl : ISpPrivateEngineCallExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpPrivateEngineCallEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

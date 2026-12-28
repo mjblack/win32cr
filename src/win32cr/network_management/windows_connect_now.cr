@@ -352,27 +352,31 @@ module Win32cr::NetworkManagement::WindowsConnectNow
   end
 
   @[Extern]
-
-  record IWCNDeviceVtable,
-    query_interface : Proc(IWCNDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWCNDevice*, UInt32),
-    release : Proc(IWCNDevice*, UInt32),
-    set_password : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_PASSWORD_TYPE, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IWCNDevice*, Void*, Win32cr::Foundation::HRESULT),
-    get_attribute : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_ATTRIBUTE_TYPE, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_integer_attribute : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_ATTRIBUTE_TYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string_attribute : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_ATTRIBUTE_TYPE, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_network_profile : Proc(IWCNDevice*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_network_profile : Proc(IWCNDevice*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_vendor_extension : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_VENDOR_EXTENSION_SPEC*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_vendor_extension : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_VENDOR_EXTENSION_SPEC*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IWCNDevice*, Win32cr::Foundation::HRESULT),
-    set_nfc_password_params : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_PASSWORD_TYPE, UInt32, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWCNDeviceVtable
+    getter query_interface : Proc(IWCNDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWCNDevice*, UInt32)
+    getter release : Proc(IWCNDevice*, UInt32)
+    getter set_password : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_PASSWORD_TYPE, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IWCNDevice*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_attribute : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_ATTRIBUTE_TYPE, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_integer_attribute : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_ATTRIBUTE_TYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string_attribute : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_ATTRIBUTE_TYPE, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_network_profile : Proc(IWCNDevice*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_network_profile : Proc(IWCNDevice*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_vendor_extension : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_VENDOR_EXTENSION_SPEC*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_vendor_extension : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_VENDOR_EXTENSION_SPEC*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IWCNDevice*, Win32cr::Foundation::HRESULT)
+    getter set_nfc_password_params : Proc(IWCNDevice*, Win32cr::NetworkManagement::WindowsConnectNow::WCN_PASSWORD_TYPE, UInt32, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_password, @connect, @get_attribute, @get_integer_attribute, @get_string_attribute, @get_network_profile, @set_network_profile, @get_vendor_extension, @set_vendor_extension, @unadvise, @set_nfc_password_params)
+    end
+  end
 
   @[Extern]
-  record IWCNDevice, lpVtbl : IWCNDeviceVtable* do
+  struct IWCNDevice
     GUID = LibC::GUID.new(0xc100be9c_u32, 0xd33a_u16, 0x4a4b_u16, StaticArray[0xbf_u8, 0x23_u8, 0xbb_u8, 0xef_u8, 0x46_u8, 0x63_u8, 0xd0_u8, 0x17_u8])
+    getter lpVtbl : IWCNDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWCNDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -419,18 +423,22 @@ module Win32cr::NetworkManagement::WindowsConnectNow
   end
 
   @[Extern]
-
-  record IWCNConnectNotifyVtable,
-    query_interface : Proc(IWCNConnectNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWCNConnectNotify*, UInt32),
-    release : Proc(IWCNConnectNotify*, UInt32),
-    connect_succeeded : Proc(IWCNConnectNotify*, Win32cr::Foundation::HRESULT),
-    connect_failed : Proc(IWCNConnectNotify*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IWCNConnectNotifyVtable
+    getter query_interface : Proc(IWCNConnectNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWCNConnectNotify*, UInt32)
+    getter release : Proc(IWCNConnectNotify*, UInt32)
+    getter connect_succeeded : Proc(IWCNConnectNotify*, Win32cr::Foundation::HRESULT)
+    getter connect_failed : Proc(IWCNConnectNotify*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect_succeeded, @connect_failed)
+    end
+  end
 
   @[Extern]
-  record IWCNConnectNotify, lpVtbl : IWCNConnectNotifyVtable* do
+  struct IWCNConnectNotify
     GUID = LibC::GUID.new(0xc100be9f_u32, 0xd33a_u16, 0x4a4b_u16, StaticArray[0xbf_u8, 0x23_u8, 0xbb_u8, 0xef_u8, 0x46_u8, 0x63_u8, 0xd0_u8, 0x17_u8])
+    getter lpVtbl : IWCNConnectNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWCNConnectNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

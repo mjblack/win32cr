@@ -225,19 +225,23 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskTriggerVtable,
-    query_interface : Proc(ITaskTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskTrigger*, UInt32),
-    release : Proc(ITaskTrigger*, UInt32),
-    set_trigger : Proc(ITaskTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER*, Win32cr::Foundation::HRESULT),
-    get_trigger : Proc(ITaskTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER*, Win32cr::Foundation::HRESULT),
-    get_trigger_string : Proc(ITaskTrigger*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITaskTriggerVtable
+    getter query_interface : Proc(ITaskTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskTrigger*, UInt32)
+    getter release : Proc(ITaskTrigger*, UInt32)
+    getter set_trigger : Proc(ITaskTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER*, Win32cr::Foundation::HRESULT)
+    getter get_trigger : Proc(ITaskTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER*, Win32cr::Foundation::HRESULT)
+    getter get_trigger_string : Proc(ITaskTrigger*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_trigger, @get_trigger, @get_trigger_string)
+    end
+  end
 
   @[Extern]
-  record ITaskTrigger, lpVtbl : ITaskTriggerVtable* do
+  struct ITaskTrigger
     GUID = LibC::GUID.new(0x148bd52b_u32, 0xa2ab_u16, 0x11ce_u16, StaticArray[0xb1_u8, 0x1f_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x53_u8, 0x5_u8, 0x3_u8])
+    getter lpVtbl : ITaskTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -260,45 +264,49 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IScheduledWorkItemVtable,
-    query_interface : Proc(IScheduledWorkItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScheduledWorkItem*, UInt32),
-    release : Proc(IScheduledWorkItem*, UInt32),
-    create_trigger : Proc(IScheduledWorkItem*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    delete_trigger : Proc(IScheduledWorkItem*, UInt16, Win32cr::Foundation::HRESULT),
-    get_trigger_count : Proc(IScheduledWorkItem*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_trigger : Proc(IScheduledWorkItem*, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    get_trigger_string : Proc(IScheduledWorkItem*, UInt16, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_run_times : Proc(IScheduledWorkItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::SYSTEMTIME*, UInt16*, Win32cr::Foundation::SYSTEMTIME**, Win32cr::Foundation::HRESULT),
-    get_next_run_time : Proc(IScheduledWorkItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    set_idle_wait : Proc(IScheduledWorkItem*, UInt16, UInt16, Win32cr::Foundation::HRESULT),
-    get_idle_wait : Proc(IScheduledWorkItem*, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    run : Proc(IScheduledWorkItem*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IScheduledWorkItem*, Win32cr::Foundation::HRESULT),
-    edit_work_item : Proc(IScheduledWorkItem*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    get_most_recent_run_time : Proc(IScheduledWorkItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IScheduledWorkItem*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_exit_code : Proc(IScheduledWorkItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_comment : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_comment : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_creator : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_creator : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_work_item_data : Proc(IScheduledWorkItem*, UInt16, UInt8*, Win32cr::Foundation::HRESULT),
-    get_work_item_data : Proc(IScheduledWorkItem*, UInt16*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_error_retry_count : Proc(IScheduledWorkItem*, UInt16, Win32cr::Foundation::HRESULT),
-    get_error_retry_count : Proc(IScheduledWorkItem*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_error_retry_interval : Proc(IScheduledWorkItem*, UInt16, Win32cr::Foundation::HRESULT),
-    get_error_retry_interval : Proc(IScheduledWorkItem*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(IScheduledWorkItem*, UInt32, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(IScheduledWorkItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_account_information : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_account_information : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IScheduledWorkItemVtable
+    getter query_interface : Proc(IScheduledWorkItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScheduledWorkItem*, UInt32)
+    getter release : Proc(IScheduledWorkItem*, UInt32)
+    getter create_trigger : Proc(IScheduledWorkItem*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_trigger : Proc(IScheduledWorkItem*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_trigger_count : Proc(IScheduledWorkItem*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_trigger : Proc(IScheduledWorkItem*, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter get_trigger_string : Proc(IScheduledWorkItem*, UInt16, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_run_times : Proc(IScheduledWorkItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::SYSTEMTIME*, UInt16*, Win32cr::Foundation::SYSTEMTIME**, Win32cr::Foundation::HRESULT)
+    getter get_next_run_time : Proc(IScheduledWorkItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter set_idle_wait : Proc(IScheduledWorkItem*, UInt16, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_idle_wait : Proc(IScheduledWorkItem*, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IScheduledWorkItem*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IScheduledWorkItem*, Win32cr::Foundation::HRESULT)
+    getter edit_work_item : Proc(IScheduledWorkItem*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_most_recent_run_time : Proc(IScheduledWorkItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IScheduledWorkItem*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_exit_code : Proc(IScheduledWorkItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_comment : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_comment : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_creator : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_creator : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_work_item_data : Proc(IScheduledWorkItem*, UInt16, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_work_item_data : Proc(IScheduledWorkItem*, UInt16*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_error_retry_count : Proc(IScheduledWorkItem*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_error_retry_count : Proc(IScheduledWorkItem*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_error_retry_interval : Proc(IScheduledWorkItem*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_error_retry_interval : Proc(IScheduledWorkItem*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(IScheduledWorkItem*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(IScheduledWorkItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_account_information : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_account_information : Proc(IScheduledWorkItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_trigger, @delete_trigger, @get_trigger_count, @get_trigger, @get_trigger_string, @get_run_times, @get_next_run_time, @set_idle_wait, @get_idle_wait, @run, @terminate, @edit_work_item, @get_most_recent_run_time, @get_status, @get_exit_code, @set_comment, @get_comment, @set_creator, @get_creator, @set_work_item_data, @get_work_item_data, @set_error_retry_count, @get_error_retry_count, @set_error_retry_interval, @get_error_retry_interval, @set_flags, @get_flags, @set_account_information, @get_account_information)
+    end
+  end
 
   @[Extern]
-  record IScheduledWorkItem, lpVtbl : IScheduledWorkItemVtable* do
+  struct IScheduledWorkItem
     GUID = LibC::GUID.new(0xa6b952f0_u32, 0xa4b1_u16, 0x11d0_u16, StaticArray[0x99_u8, 0x7d_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x68_u8, 0x87_u8, 0xec_u8])
+    getter lpVtbl : IScheduledWorkItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScheduledWorkItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -399,57 +407,61 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskVtable,
-    query_interface : Proc(ITask*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITask*, UInt32),
-    release : Proc(ITask*, UInt32),
-    create_trigger : Proc(ITask*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    delete_trigger : Proc(ITask*, UInt16, Win32cr::Foundation::HRESULT),
-    get_trigger_count : Proc(ITask*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_trigger : Proc(ITask*, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    get_trigger_string : Proc(ITask*, UInt16, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_run_times : Proc(ITask*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::SYSTEMTIME*, UInt16*, Win32cr::Foundation::SYSTEMTIME**, Win32cr::Foundation::HRESULT),
-    get_next_run_time : Proc(ITask*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    set_idle_wait : Proc(ITask*, UInt16, UInt16, Win32cr::Foundation::HRESULT),
-    get_idle_wait : Proc(ITask*, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    run : Proc(ITask*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(ITask*, Win32cr::Foundation::HRESULT),
-    edit_work_item : Proc(ITask*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    get_most_recent_run_time : Proc(ITask*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITask*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_exit_code : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_comment : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_comment : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_creator : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_creator : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_work_item_data : Proc(ITask*, UInt16, UInt8*, Win32cr::Foundation::HRESULT),
-    get_work_item_data : Proc(ITask*, UInt16*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_error_retry_count : Proc(ITask*, UInt16, Win32cr::Foundation::HRESULT),
-    get_error_retry_count : Proc(ITask*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_error_retry_interval : Proc(ITask*, UInt16, Win32cr::Foundation::HRESULT),
-    get_error_retry_interval : Proc(ITask*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(ITask*, UInt32, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_account_information : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_account_information : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_application_name : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_application_name : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_parameters : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_parameters : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_working_directory : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_working_directory : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(ITask*, UInt32, Win32cr::Foundation::HRESULT),
-    get_priority : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_task_flags : Proc(ITask*, UInt32, Win32cr::Foundation::HRESULT),
-    get_task_flags : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_max_run_time : Proc(ITask*, UInt32, Win32cr::Foundation::HRESULT),
-    get_max_run_time : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITaskVtable
+    getter query_interface : Proc(ITask*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITask*, UInt32)
+    getter release : Proc(ITask*, UInt32)
+    getter create_trigger : Proc(ITask*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_trigger : Proc(ITask*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_trigger_count : Proc(ITask*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_trigger : Proc(ITask*, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter get_trigger_string : Proc(ITask*, UInt16, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_run_times : Proc(ITask*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::SYSTEMTIME*, UInt16*, Win32cr::Foundation::SYSTEMTIME**, Win32cr::Foundation::HRESULT)
+    getter get_next_run_time : Proc(ITask*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter set_idle_wait : Proc(ITask*, UInt16, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_idle_wait : Proc(ITask*, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter run : Proc(ITask*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(ITask*, Win32cr::Foundation::HRESULT)
+    getter edit_work_item : Proc(ITask*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_most_recent_run_time : Proc(ITask*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITask*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_exit_code : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_comment : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_comment : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_creator : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_creator : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_work_item_data : Proc(ITask*, UInt16, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_work_item_data : Proc(ITask*, UInt16*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_error_retry_count : Proc(ITask*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_error_retry_count : Proc(ITask*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_error_retry_interval : Proc(ITask*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_error_retry_interval : Proc(ITask*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(ITask*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_account_information : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_account_information : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_application_name : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_application_name : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_parameters : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_parameters : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_working_directory : Proc(ITask*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_working_directory : Proc(ITask*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(ITask*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_priority : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_task_flags : Proc(ITask*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_task_flags : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_max_run_time : Proc(ITask*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_max_run_time : Proc(ITask*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_trigger, @delete_trigger, @get_trigger_count, @get_trigger, @get_trigger_string, @get_run_times, @get_next_run_time, @set_idle_wait, @get_idle_wait, @run, @terminate, @edit_work_item, @get_most_recent_run_time, @get_status, @get_exit_code, @set_comment, @get_comment, @set_creator, @get_creator, @set_work_item_data, @get_work_item_data, @set_error_retry_count, @get_error_retry_count, @set_error_retry_interval, @get_error_retry_interval, @set_flags, @get_flags, @set_account_information, @get_account_information, @set_application_name, @get_application_name, @set_parameters, @get_parameters, @set_working_directory, @get_working_directory, @set_priority, @get_priority, @set_task_flags, @get_task_flags, @set_max_run_time, @get_max_run_time)
+    end
+  end
 
   @[Extern]
-  record ITask, lpVtbl : ITaskVtable* do
+  struct ITask
     GUID = LibC::GUID.new(0x148bd524_u32, 0xa2ab_u16, 0x11ce_u16, StaticArray[0xb1_u8, 0x1f_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x53_u8, 0x5_u8, 0x3_u8])
+    getter lpVtbl : ITaskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITask*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -586,20 +598,24 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IEnumWorkItemsVtable,
-    query_interface : Proc(IEnumWorkItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumWorkItems*, UInt32),
-    release : Proc(IEnumWorkItems*, UInt32),
-    next__ : Proc(IEnumWorkItems*, UInt32, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumWorkItems*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumWorkItems*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumWorkItems*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumWorkItemsVtable
+    getter query_interface : Proc(IEnumWorkItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumWorkItems*, UInt32)
+    getter release : Proc(IEnumWorkItems*, UInt32)
+    getter next__ : Proc(IEnumWorkItems*, UInt32, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumWorkItems*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumWorkItems*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumWorkItems*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumWorkItems, lpVtbl : IEnumWorkItemsVtable* do
+  struct IEnumWorkItems
     GUID = LibC::GUID.new(0x148bd528_u32, 0xa2ab_u16, 0x11ce_u16, StaticArray[0xb1_u8, 0x1f_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x53_u8, 0x5_u8, 0x3_u8])
+    getter lpVtbl : IEnumWorkItemsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumWorkItems*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -625,24 +641,28 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskSchedulerVtable,
-    query_interface : Proc(ITaskScheduler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskScheduler*, UInt32),
-    release : Proc(ITaskScheduler*, UInt32),
-    set_target_computer : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_target_computer : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    enum__ : Proc(ITaskScheduler*, Void**, Win32cr::Foundation::HRESULT),
-    activate : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    new_work_item : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_work_item : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    is_of_type : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ITaskSchedulerVtable
+    getter query_interface : Proc(ITaskScheduler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskScheduler*, UInt32)
+    getter release : Proc(ITaskScheduler*, UInt32)
+    getter set_target_computer : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_target_computer : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter enum__ : Proc(ITaskScheduler*, Void**, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter new_work_item : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_work_item : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter is_of_type : Proc(ITaskScheduler*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_target_computer, @get_target_computer, @enum__, @activate, @delete, @new_work_item, @add_work_item, @is_of_type)
+    end
+  end
 
   @[Extern]
-  record ITaskScheduler, lpVtbl : ITaskSchedulerVtable* do
+  struct ITaskScheduler
     GUID = LibC::GUID.new(0x148bd527_u32, 0xa2ab_u16, 0x11ce_u16, StaticArray[0xb1_u8, 0x1f_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x53_u8, 0x5_u8, 0x3_u8])
+    getter lpVtbl : ITaskSchedulerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskScheduler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -680,17 +700,21 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IProvideTaskPageVtable,
-    query_interface : Proc(IProvideTaskPage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProvideTaskPage*, UInt32),
-    release : Proc(IProvideTaskPage*, UInt32),
-    get_page : Proc(IProvideTaskPage*, Win32cr::System::TaskScheduler::TASKPAGE, Win32cr::Foundation::BOOL, Win32cr::UI::Controls::HPROPSHEETPAGE*, Win32cr::Foundation::HRESULT)
-
+  struct IProvideTaskPageVtable
+    getter query_interface : Proc(IProvideTaskPage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProvideTaskPage*, UInt32)
+    getter release : Proc(IProvideTaskPage*, UInt32)
+    getter get_page : Proc(IProvideTaskPage*, Win32cr::System::TaskScheduler::TASKPAGE, Win32cr::Foundation::BOOL, Win32cr::UI::Controls::HPROPSHEETPAGE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_page)
+    end
+  end
 
   @[Extern]
-  record IProvideTaskPage, lpVtbl : IProvideTaskPageVtable* do
+  struct IProvideTaskPage
     GUID = LibC::GUID.new(0x4086658a_u32, 0xcbbb_u16, 0x11cf_u16, StaticArray[0xb6_u8, 0x4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x65_u8])
+    getter lpVtbl : IProvideTaskPageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProvideTaskPage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -707,23 +731,27 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskFolderCollectionVtable,
-    query_interface : Proc(ITaskFolderCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskFolderCollection*, UInt32),
-    release : Proc(ITaskFolderCollection*, UInt32),
-    get_type_info_count : Proc(ITaskFolderCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITaskFolderCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITaskFolderCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITaskFolderCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ITaskFolderCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ITaskFolderCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ITaskFolderCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITaskFolderCollectionVtable
+    getter query_interface : Proc(ITaskFolderCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskFolderCollection*, UInt32)
+    getter release : Proc(ITaskFolderCollection*, UInt32)
+    getter get_type_info_count : Proc(ITaskFolderCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITaskFolderCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITaskFolderCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITaskFolderCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ITaskFolderCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ITaskFolderCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ITaskFolderCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ITaskFolderCollection, lpVtbl : ITaskFolderCollectionVtable* do
+  struct ITaskFolderCollection
     GUID = LibC::GUID.new(0x79184a66_u32, 0x8664_u16, 0x423f_u16, StaticArray[0x97_u8, 0xf1_u8, 0x63_u8, 0x73_u8, 0x56_u8, 0xa5_u8, 0xd8_u8, 0x12_u8])
+    getter lpVtbl : ITaskFolderCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskFolderCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -758,29 +786,33 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskServiceVtable,
-    query_interface : Proc(ITaskService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskService*, UInt32),
-    release : Proc(ITaskService*, UInt32),
-    get_type_info_count : Proc(ITaskService*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITaskService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITaskService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITaskService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_folder : Proc(ITaskService*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_running_tasks : Proc(ITaskService*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    new_task : Proc(ITaskService*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    connect : Proc(ITaskService*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Connected : Proc(ITaskService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TargetServer : Proc(ITaskService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ConnectedUser : Proc(ITaskService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ConnectedDomain : Proc(ITaskService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HighestVersion : Proc(ITaskService*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITaskServiceVtable
+    getter query_interface : Proc(ITaskService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskService*, UInt32)
+    getter release : Proc(ITaskService*, UInt32)
+    getter get_type_info_count : Proc(ITaskService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITaskService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITaskService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITaskService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_folder : Proc(ITaskService*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_running_tasks : Proc(ITaskService*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter new_task : Proc(ITaskService*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(ITaskService*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Connected : Proc(ITaskService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TargetServer : Proc(ITaskService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ConnectedUser : Proc(ITaskService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ConnectedDomain : Proc(ITaskService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HighestVersion : Proc(ITaskService*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_folder, @get_running_tasks, @new_task, @connect, @get_Connected, @get_TargetServer, @get_ConnectedUser, @get_ConnectedDomain, @get_HighestVersion)
+    end
+  end
 
   @[Extern]
-  record ITaskService, lpVtbl : ITaskServiceVtable* do
+  struct ITaskService
     GUID = LibC::GUID.new(0x2faba4c7_u32, 0x4da9_u16, 0x4013_u16, StaticArray[0x96_u8, 0x97_u8, 0x20_u8, 0xcc_u8, 0x3f_u8, 0xd4_u8, 0xf_u8, 0x85_u8])
+    getter lpVtbl : ITaskServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -833,20 +865,24 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskHandlerVtable,
-    query_interface : Proc(ITaskHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskHandler*, UInt32),
-    release : Proc(ITaskHandler*, UInt32),
-    start : Proc(ITaskHandler*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    stop : Proc(ITaskHandler*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    pause : Proc(ITaskHandler*, Win32cr::Foundation::HRESULT),
-    resume : Proc(ITaskHandler*, Win32cr::Foundation::HRESULT)
-
+  struct ITaskHandlerVtable
+    getter query_interface : Proc(ITaskHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskHandler*, UInt32)
+    getter release : Proc(ITaskHandler*, UInt32)
+    getter start : Proc(ITaskHandler*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(ITaskHandler*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(ITaskHandler*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(ITaskHandler*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @stop, @pause, @resume)
+    end
+  end
 
   @[Extern]
-  record ITaskHandler, lpVtbl : ITaskHandlerVtable* do
+  struct ITaskHandler
     GUID = LibC::GUID.new(0x839d7762_u32, 0x5121_u16, 0x4009_u16, StaticArray[0x92_u8, 0x34_u8, 0x4f_u8, 0xd_u8, 0x19_u8, 0x39_u8, 0x4f_u8, 0x4_u8])
+    getter lpVtbl : ITaskHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -872,18 +908,22 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskHandlerStatusVtable,
-    query_interface : Proc(ITaskHandlerStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskHandlerStatus*, UInt32),
-    release : Proc(ITaskHandlerStatus*, UInt32),
-    update_status : Proc(ITaskHandlerStatus*, Int16, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    task_completed : Proc(ITaskHandlerStatus*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct ITaskHandlerStatusVtable
+    getter query_interface : Proc(ITaskHandlerStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskHandlerStatus*, UInt32)
+    getter release : Proc(ITaskHandlerStatus*, UInt32)
+    getter update_status : Proc(ITaskHandlerStatus*, Int16, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter task_completed : Proc(ITaskHandlerStatus*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @update_status, @task_completed)
+    end
+  end
 
   @[Extern]
-  record ITaskHandlerStatus, lpVtbl : ITaskHandlerStatusVtable* do
+  struct ITaskHandlerStatus
     GUID = LibC::GUID.new(0xeaec7a8f_u32, 0x27a0_u16, 0x4ddc_u16, StaticArray[0x86_u8, 0x75_u8, 0x14_u8, 0x72_u8, 0x6a_u8, 0x1_u8, 0xa3_u8, 0x8a_u8])
+    getter lpVtbl : ITaskHandlerStatusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskHandlerStatus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -903,19 +943,23 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskVariablesVtable,
-    query_interface : Proc(ITaskVariables*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskVariables*, UInt32),
-    release : Proc(ITaskVariables*, UInt32),
-    get_input : Proc(ITaskVariables*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_output : Proc(ITaskVariables*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_context : Proc(ITaskVariables*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITaskVariablesVtable
+    getter query_interface : Proc(ITaskVariables*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskVariables*, UInt32)
+    getter release : Proc(ITaskVariables*, UInt32)
+    getter get_input : Proc(ITaskVariables*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_output : Proc(ITaskVariables*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(ITaskVariables*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input, @set_output, @get_context)
+    end
+  end
 
   @[Extern]
-  record ITaskVariables, lpVtbl : ITaskVariablesVtable* do
+  struct ITaskVariables
     GUID = LibC::GUID.new(0x3e4c9351_u32, 0xd966_u16, 0x4b8b_u16, StaticArray[0xbb_u8, 0x87_u8, 0xce_u8, 0xba_u8, 0x68_u8, 0xbb_u8, 0x1_u8, 0x7_u8])
+    getter lpVtbl : ITaskVariablesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskVariables*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -938,24 +982,28 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskNamedValuePairVtable,
-    query_interface : Proc(ITaskNamedValuePair*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskNamedValuePair*, UInt32),
-    release : Proc(ITaskNamedValuePair*, UInt32),
-    get_type_info_count : Proc(ITaskNamedValuePair*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITaskNamedValuePair*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITaskNamedValuePair*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITaskNamedValuePair*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITaskNamedValuePair*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(ITaskNamedValuePair*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(ITaskNamedValuePair*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(ITaskNamedValuePair*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITaskNamedValuePairVtable
+    getter query_interface : Proc(ITaskNamedValuePair*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskNamedValuePair*, UInt32)
+    getter release : Proc(ITaskNamedValuePair*, UInt32)
+    getter get_type_info_count : Proc(ITaskNamedValuePair*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITaskNamedValuePair*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITaskNamedValuePair*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITaskNamedValuePair*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITaskNamedValuePair*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(ITaskNamedValuePair*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(ITaskNamedValuePair*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(ITaskNamedValuePair*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Value, @put_Value)
+    end
+  end
 
   @[Extern]
-  record ITaskNamedValuePair, lpVtbl : ITaskNamedValuePairVtable* do
+  struct ITaskNamedValuePair
     GUID = LibC::GUID.new(0x39038068_u32, 0x2b46_u16, 0x4afd_u16, StaticArray[0x86_u8, 0x62_u8, 0x7b_u8, 0xb6_u8, 0xf8_u8, 0x68_u8, 0xd2_u8, 0x21_u8])
+    getter lpVtbl : ITaskNamedValuePairVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskNamedValuePair*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -993,26 +1041,30 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskNamedValueCollectionVtable,
-    query_interface : Proc(ITaskNamedValueCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskNamedValueCollection*, UInt32),
-    release : Proc(ITaskNamedValueCollection*, UInt32),
-    get_type_info_count : Proc(ITaskNamedValueCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITaskNamedValueCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITaskNamedValueCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITaskNamedValueCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ITaskNamedValueCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ITaskNamedValueCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ITaskNamedValueCollection*, Void**, Win32cr::Foundation::HRESULT),
-    create : Proc(ITaskNamedValueCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ITaskNamedValueCollection*, Int32, Win32cr::Foundation::HRESULT),
-    clear : Proc(ITaskNamedValueCollection*, Win32cr::Foundation::HRESULT)
-
+  struct ITaskNamedValueCollectionVtable
+    getter query_interface : Proc(ITaskNamedValueCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskNamedValueCollection*, UInt32)
+    getter release : Proc(ITaskNamedValueCollection*, UInt32)
+    getter get_type_info_count : Proc(ITaskNamedValueCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITaskNamedValueCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITaskNamedValueCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITaskNamedValueCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ITaskNamedValueCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ITaskNamedValueCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ITaskNamedValueCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter create : Proc(ITaskNamedValueCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ITaskNamedValueCollection*, Int32, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ITaskNamedValueCollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @create, @remove, @clear)
+    end
+  end
 
   @[Extern]
-  record ITaskNamedValueCollection, lpVtbl : ITaskNamedValueCollectionVtable* do
+  struct ITaskNamedValueCollection
     GUID = LibC::GUID.new(0xb4ef826b_u32, 0x63c3_u16, 0x46e4_u16, StaticArray[0xa5_u8, 0x4_u8, 0xef_u8, 0x69_u8, 0xe4_u8, 0xf7_u8, 0xea_u8, 0x4d_u8])
+    getter lpVtbl : ITaskNamedValueCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskNamedValueCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1056,28 +1108,32 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IRunningTaskVtable,
-    query_interface : Proc(IRunningTask*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRunningTask*, UInt32),
-    release : Proc(IRunningTask*, UInt32),
-    get_type_info_count : Proc(IRunningTask*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRunningTask*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRunningTask*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRunningTask*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRunningTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InstanceGuid : Proc(IRunningTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IRunningTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRunningTask*, Win32cr::System::TaskScheduler::TASK_STATE*, Win32cr::Foundation::HRESULT),
-    get_CurrentAction : Proc(IRunningTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IRunningTask*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IRunningTask*, Win32cr::Foundation::HRESULT),
-    get_EnginePID : Proc(IRunningTask*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IRunningTaskVtable
+    getter query_interface : Proc(IRunningTask*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRunningTask*, UInt32)
+    getter release : Proc(IRunningTask*, UInt32)
+    getter get_type_info_count : Proc(IRunningTask*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRunningTask*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRunningTask*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRunningTask*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRunningTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InstanceGuid : Proc(IRunningTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IRunningTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRunningTask*, Win32cr::System::TaskScheduler::TASK_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAction : Proc(IRunningTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IRunningTask*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IRunningTask*, Win32cr::Foundation::HRESULT)
+    getter get_EnginePID : Proc(IRunningTask*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_InstanceGuid, @get_Path, @get_State, @get_CurrentAction, @stop, @refresh, @get_EnginePID)
+    end
+  end
 
   @[Extern]
-  record IRunningTask, lpVtbl : IRunningTaskVtable* do
+  struct IRunningTask
     GUID = LibC::GUID.new(0x653758fb_u32, 0x7b9a_u16, 0x4f1e_u16, StaticArray[0xa4_u8, 0x71_u8, 0xbe_u8, 0xeb_u8, 0x8e_u8, 0x9b_u8, 0x83_u8, 0x4e_u8])
+    getter lpVtbl : IRunningTaskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRunningTask*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1127,23 +1183,27 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IRunningTaskCollectionVtable,
-    query_interface : Proc(IRunningTaskCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRunningTaskCollection*, UInt32),
-    release : Proc(IRunningTaskCollection*, UInt32),
-    get_type_info_count : Proc(IRunningTaskCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRunningTaskCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRunningTaskCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRunningTaskCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IRunningTaskCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IRunningTaskCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IRunningTaskCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRunningTaskCollectionVtable
+    getter query_interface : Proc(IRunningTaskCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRunningTaskCollection*, UInt32)
+    getter release : Proc(IRunningTaskCollection*, UInt32)
+    getter get_type_info_count : Proc(IRunningTaskCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRunningTaskCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRunningTaskCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRunningTaskCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IRunningTaskCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IRunningTaskCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IRunningTaskCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IRunningTaskCollection, lpVtbl : IRunningTaskCollectionVtable* do
+  struct IRunningTaskCollection
     GUID = LibC::GUID.new(0x6a67614b_u32, 0x6828_u16, 0x4fec_u16, StaticArray[0xaa_u8, 0x54_u8, 0x6d_u8, 0x52_u8, 0xe8_u8, 0xf1_u8, 0xf2_u8, 0xdb_u8])
+    getter lpVtbl : IRunningTaskCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRunningTaskCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1178,38 +1238,42 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IRegisteredTaskVtable,
-    query_interface : Proc(IRegisteredTask*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRegisteredTask*, UInt32),
-    release : Proc(IRegisteredTask*, UInt32),
-    get_type_info_count : Proc(IRegisteredTask*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRegisteredTask*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRegisteredTask*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRegisteredTask*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRegisteredTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IRegisteredTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRegisteredTask*, Win32cr::System::TaskScheduler::TASK_STATE*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IRegisteredTask*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IRegisteredTask*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    run : Proc(IRegisteredTask*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    run_ex : Proc(IRegisteredTask*, Win32cr::System::Variant::VARIANT, Int32, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_instances : Proc(IRegisteredTask*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_LastRunTime : Proc(IRegisteredTask*, Float64*, Win32cr::Foundation::HRESULT),
-    get_LastTaskResult : Proc(IRegisteredTask*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfMissedRuns : Proc(IRegisteredTask*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NextRunTime : Proc(IRegisteredTask*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Definition : Proc(IRegisteredTask*, Void**, Win32cr::Foundation::HRESULT),
-    get_Xml : Proc(IRegisteredTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_security_descriptor : Proc(IRegisteredTask*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_security_descriptor : Proc(IRegisteredTask*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    stop : Proc(IRegisteredTask*, Int32, Win32cr::Foundation::HRESULT),
-    get_run_times : Proc(IRegisteredTask*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::SYSTEMTIME*, UInt32*, Win32cr::Foundation::SYSTEMTIME**, Win32cr::Foundation::HRESULT)
-
+  struct IRegisteredTaskVtable
+    getter query_interface : Proc(IRegisteredTask*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRegisteredTask*, UInt32)
+    getter release : Proc(IRegisteredTask*, UInt32)
+    getter get_type_info_count : Proc(IRegisteredTask*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRegisteredTask*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRegisteredTask*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRegisteredTask*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRegisteredTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IRegisteredTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRegisteredTask*, Win32cr::System::TaskScheduler::TASK_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IRegisteredTask*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IRegisteredTask*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IRegisteredTask*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter run_ex : Proc(IRegisteredTask*, Win32cr::System::Variant::VARIANT, Int32, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_instances : Proc(IRegisteredTask*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastRunTime : Proc(IRegisteredTask*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_LastTaskResult : Proc(IRegisteredTask*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfMissedRuns : Proc(IRegisteredTask*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NextRunTime : Proc(IRegisteredTask*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Definition : Proc(IRegisteredTask*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Xml : Proc(IRegisteredTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_security_descriptor : Proc(IRegisteredTask*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_security_descriptor : Proc(IRegisteredTask*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IRegisteredTask*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_run_times : Proc(IRegisteredTask*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::SYSTEMTIME*, UInt32*, Win32cr::Foundation::SYSTEMTIME**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Path, @get_State, @get_Enabled, @put_Enabled, @run, @run_ex, @get_instances, @get_LastRunTime, @get_LastTaskResult, @get_NumberOfMissedRuns, @get_NextRunTime, @get_Definition, @get_Xml, @get_security_descriptor, @set_security_descriptor, @stop, @get_run_times)
+    end
+  end
 
   @[Extern]
-  record IRegisteredTask, lpVtbl : IRegisteredTaskVtable* do
+  struct IRegisteredTask
     GUID = LibC::GUID.new(0x9c86f320_u32, 0xdee3_u16, 0x4dd1_u16, StaticArray[0xb9_u8, 0x72_u8, 0xa3_u8, 0x3_u8, 0xf2_u8, 0x6b_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : IRegisteredTaskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRegisteredTask*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1289,33 +1353,37 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITriggerVtable,
-    query_interface : Proc(ITrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITrigger*, UInt32),
-    release : Proc(ITrigger*, UInt32),
-    get_type_info_count : Proc(ITrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ITrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ITrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(ITrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(ITrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(ITrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(ITrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(ITrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(ITrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(ITrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(ITrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(ITrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(ITrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(ITrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ITriggerVtable
+    getter query_interface : Proc(ITrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITrigger*, UInt32)
+    getter release : Proc(ITrigger*, UInt32)
+    getter get_type_info_count : Proc(ITrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ITrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ITrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(ITrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(ITrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(ITrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(ITrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(ITrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(ITrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(ITrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(ITrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(ITrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(ITrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(ITrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled)
+    end
+  end
 
   @[Extern]
-  record ITrigger, lpVtbl : ITriggerVtable* do
+  struct ITrigger
     GUID = LibC::GUID.new(0x9941815_u32, 0xea89_u16, 0x4b5b_u16, StaticArray[0x89_u8, 0xe0_u8, 0x2a_u8, 0x77_u8, 0x38_u8, 0x1_u8, 0xfa_u8, 0xc3_u8])
+    getter lpVtbl : ITriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1380,33 +1448,37 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IIdleTriggerVtable,
-    query_interface : Proc(IIdleTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIdleTrigger*, UInt32),
-    release : Proc(IIdleTrigger*, UInt32),
-    get_type_info_count : Proc(IIdleTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IIdleTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IIdleTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IIdleTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IIdleTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(IIdleTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(IIdleTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IIdleTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IIdleTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IIdleTriggerVtable
+    getter query_interface : Proc(IIdleTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIdleTrigger*, UInt32)
+    getter release : Proc(IIdleTrigger*, UInt32)
+    getter get_type_info_count : Proc(IIdleTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IIdleTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IIdleTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IIdleTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IIdleTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(IIdleTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(IIdleTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(IIdleTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IIdleTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IIdleTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled)
+    end
+  end
 
   @[Extern]
-  record IIdleTrigger, lpVtbl : IIdleTriggerVtable* do
+  struct IIdleTrigger
     GUID = LibC::GUID.new(0xd537d2b0_u32, 0x9fb3_u16, 0x4d34_u16, StaticArray[0x97_u8, 0x39_u8, 0x1f_u8, 0xf5_u8, 0xce_u8, 0x7b_u8, 0x1e_u8, 0xf3_u8])
+    getter lpVtbl : IIdleTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIdleTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1471,37 +1543,41 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ILogonTriggerVtable,
-    query_interface : Proc(ILogonTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILogonTrigger*, UInt32),
-    release : Proc(ILogonTrigger*, UInt32),
-    get_type_info_count : Proc(ILogonTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ILogonTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ILogonTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ILogonTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ILogonTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(ILogonTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(ILogonTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(ILogonTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(ILogonTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Delay : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Delay : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_UserId : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_UserId : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ILogonTriggerVtable
+    getter query_interface : Proc(ILogonTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILogonTrigger*, UInt32)
+    getter release : Proc(ILogonTrigger*, UInt32)
+    getter get_type_info_count : Proc(ILogonTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ILogonTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ILogonTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ILogonTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ILogonTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(ILogonTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(ILogonTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(ILogonTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(ILogonTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Delay : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Delay : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_UserId : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_UserId : Proc(ILogonTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_Delay, @put_Delay, @get_UserId, @put_UserId)
+    end
+  end
 
   @[Extern]
-  record ILogonTrigger, lpVtbl : ILogonTriggerVtable* do
+  struct ILogonTrigger
     GUID = LibC::GUID.new(0x72dade38_u32, 0xfae4_u16, 0x4b3e_u16, StaticArray[0xba_u8, 0xf4_u8, 0x5d_u8, 0x0_u8, 0x9a_u8, 0xf0_u8, 0x2b_u8, 0x1c_u8])
+    getter lpVtbl : ILogonTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILogonTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1578,39 +1654,43 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ISessionStateChangeTriggerVtable,
-    query_interface : Proc(ISessionStateChangeTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISessionStateChangeTrigger*, UInt32),
-    release : Proc(ISessionStateChangeTrigger*, UInt32),
-    get_type_info_count : Proc(ISessionStateChangeTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISessionStateChangeTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISessionStateChangeTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISessionStateChangeTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ISessionStateChangeTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(ISessionStateChangeTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(ISessionStateChangeTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Delay : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Delay : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_UserId : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_UserId : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StateChange : Proc(ISessionStateChangeTrigger*, Win32cr::System::TaskScheduler::TASK_SESSION_STATE_CHANGE_TYPE*, Win32cr::Foundation::HRESULT),
-    put_StateChange : Proc(ISessionStateChangeTrigger*, Win32cr::System::TaskScheduler::TASK_SESSION_STATE_CHANGE_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct ISessionStateChangeTriggerVtable
+    getter query_interface : Proc(ISessionStateChangeTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISessionStateChangeTrigger*, UInt32)
+    getter release : Proc(ISessionStateChangeTrigger*, UInt32)
+    getter get_type_info_count : Proc(ISessionStateChangeTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISessionStateChangeTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISessionStateChangeTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISessionStateChangeTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ISessionStateChangeTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(ISessionStateChangeTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(ISessionStateChangeTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Delay : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Delay : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_UserId : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_UserId : Proc(ISessionStateChangeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StateChange : Proc(ISessionStateChangeTrigger*, Win32cr::System::TaskScheduler::TASK_SESSION_STATE_CHANGE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_StateChange : Proc(ISessionStateChangeTrigger*, Win32cr::System::TaskScheduler::TASK_SESSION_STATE_CHANGE_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_Delay, @put_Delay, @get_UserId, @put_UserId, @get_StateChange, @put_StateChange)
+    end
+  end
 
   @[Extern]
-  record ISessionStateChangeTrigger, lpVtbl : ISessionStateChangeTriggerVtable* do
+  struct ISessionStateChangeTrigger
     GUID = LibC::GUID.new(0x754da71b_u32, 0x4385_u16, 0x4475_u16, StaticArray[0x9d_u8, 0xd9_u8, 0x59_u8, 0x82_u8, 0x94_u8, 0xfa_u8, 0x36_u8, 0x41_u8])
+    getter lpVtbl : ISessionStateChangeTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISessionStateChangeTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1693,39 +1773,43 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IEventTriggerVtable,
-    query_interface : Proc(IEventTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventTrigger*, UInt32),
-    release : Proc(IEventTrigger*, UInt32),
-    get_type_info_count : Proc(IEventTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEventTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEventTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEventTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IEventTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(IEventTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(IEventTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IEventTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IEventTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Subscription : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Subscription : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Delay : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Delay : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ValueQueries : Proc(IEventTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_ValueQueries : Proc(IEventTrigger*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IEventTriggerVtable
+    getter query_interface : Proc(IEventTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventTrigger*, UInt32)
+    getter release : Proc(IEventTrigger*, UInt32)
+    getter get_type_info_count : Proc(IEventTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEventTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEventTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEventTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IEventTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(IEventTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(IEventTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IEventTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IEventTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Subscription : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Subscription : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Delay : Proc(IEventTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Delay : Proc(IEventTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ValueQueries : Proc(IEventTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_ValueQueries : Proc(IEventTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_Subscription, @put_Subscription, @get_Delay, @put_Delay, @get_ValueQueries, @put_ValueQueries)
+    end
+  end
 
   @[Extern]
-  record IEventTrigger, lpVtbl : IEventTriggerVtable* do
+  struct IEventTrigger
     GUID = LibC::GUID.new(0xd45b0167_u32, 0x9653_u16, 0x4eef_u16, StaticArray[0xb9_u8, 0x4f_u8, 0x7_u8, 0x32_u8, 0xca_u8, 0x7a_u8, 0xf2_u8, 0x51_u8])
+    getter lpVtbl : IEventTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1808,35 +1892,39 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITimeTriggerVtable,
-    query_interface : Proc(ITimeTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITimeTrigger*, UInt32),
-    release : Proc(ITimeTrigger*, UInt32),
-    get_type_info_count : Proc(ITimeTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITimeTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITimeTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITimeTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ITimeTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(ITimeTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(ITimeTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(ITimeTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(ITimeTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RandomDelay : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RandomDelay : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITimeTriggerVtable
+    getter query_interface : Proc(ITimeTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITimeTrigger*, UInt32)
+    getter release : Proc(ITimeTrigger*, UInt32)
+    getter get_type_info_count : Proc(ITimeTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITimeTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITimeTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITimeTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ITimeTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(ITimeTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(ITimeTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(ITimeTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(ITimeTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RandomDelay : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RandomDelay : Proc(ITimeTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_RandomDelay, @put_RandomDelay)
+    end
+  end
 
   @[Extern]
-  record ITimeTrigger, lpVtbl : ITimeTriggerVtable* do
+  struct ITimeTrigger
     GUID = LibC::GUID.new(0xb45747e0_u32, 0xeba7_u16, 0x4276_u16, StaticArray[0x9f_u8, 0x29_u8, 0x85_u8, 0xc5_u8, 0xbb_u8, 0x30_u8, 0x0_u8, 0x6_u8])
+    getter lpVtbl : ITimeTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITimeTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1907,37 +1995,41 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IDailyTriggerVtable,
-    query_interface : Proc(IDailyTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDailyTrigger*, UInt32),
-    release : Proc(IDailyTrigger*, UInt32),
-    get_type_info_count : Proc(IDailyTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDailyTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDailyTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDailyTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IDailyTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(IDailyTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(IDailyTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IDailyTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IDailyTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DaysInterval : Proc(IDailyTrigger*, Int16*, Win32cr::Foundation::HRESULT),
-    put_DaysInterval : Proc(IDailyTrigger*, Int16, Win32cr::Foundation::HRESULT),
-    get_RandomDelay : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RandomDelay : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDailyTriggerVtable
+    getter query_interface : Proc(IDailyTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDailyTrigger*, UInt32)
+    getter release : Proc(IDailyTrigger*, UInt32)
+    getter get_type_info_count : Proc(IDailyTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDailyTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDailyTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDailyTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IDailyTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(IDailyTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(IDailyTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IDailyTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IDailyTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DaysInterval : Proc(IDailyTrigger*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_DaysInterval : Proc(IDailyTrigger*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_RandomDelay : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RandomDelay : Proc(IDailyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_DaysInterval, @put_DaysInterval, @get_RandomDelay, @put_RandomDelay)
+    end
+  end
 
   @[Extern]
-  record IDailyTrigger, lpVtbl : IDailyTriggerVtable* do
+  struct IDailyTrigger
     GUID = LibC::GUID.new(0x126c5cd8_u32, 0xb288_u16, 0x41d5_u16, StaticArray[0x8d_u8, 0xbf_u8, 0xe4_u8, 0x91_u8, 0x44_u8, 0x6a_u8, 0xdc_u8, 0x5c_u8])
+    getter lpVtbl : IDailyTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDailyTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2014,39 +2106,43 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IWeeklyTriggerVtable,
-    query_interface : Proc(IWeeklyTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWeeklyTrigger*, UInt32),
-    release : Proc(IWeeklyTrigger*, UInt32),
-    get_type_info_count : Proc(IWeeklyTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWeeklyTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWeeklyTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWeeklyTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWeeklyTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(IWeeklyTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(IWeeklyTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IWeeklyTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IWeeklyTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DaysOfWeek : Proc(IWeeklyTrigger*, Int16*, Win32cr::Foundation::HRESULT),
-    put_DaysOfWeek : Proc(IWeeklyTrigger*, Int16, Win32cr::Foundation::HRESULT),
-    get_WeeksInterval : Proc(IWeeklyTrigger*, Int16*, Win32cr::Foundation::HRESULT),
-    put_WeeksInterval : Proc(IWeeklyTrigger*, Int16, Win32cr::Foundation::HRESULT),
-    get_RandomDelay : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RandomDelay : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWeeklyTriggerVtable
+    getter query_interface : Proc(IWeeklyTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWeeklyTrigger*, UInt32)
+    getter release : Proc(IWeeklyTrigger*, UInt32)
+    getter get_type_info_count : Proc(IWeeklyTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWeeklyTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWeeklyTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWeeklyTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWeeklyTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(IWeeklyTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(IWeeklyTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IWeeklyTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IWeeklyTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DaysOfWeek : Proc(IWeeklyTrigger*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_DaysOfWeek : Proc(IWeeklyTrigger*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_WeeksInterval : Proc(IWeeklyTrigger*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_WeeksInterval : Proc(IWeeklyTrigger*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_RandomDelay : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RandomDelay : Proc(IWeeklyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_DaysOfWeek, @put_DaysOfWeek, @get_WeeksInterval, @put_WeeksInterval, @get_RandomDelay, @put_RandomDelay)
+    end
+  end
 
   @[Extern]
-  record IWeeklyTrigger, lpVtbl : IWeeklyTriggerVtable* do
+  struct IWeeklyTrigger
     GUID = LibC::GUID.new(0x5038fc98_u32, 0x82ff_u16, 0x436d_u16, StaticArray[0x87_u8, 0x28_u8, 0xa5_u8, 0x12_u8, 0xa5_u8, 0x7c_u8, 0x9d_u8, 0xc1_u8])
+    getter lpVtbl : IWeeklyTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWeeklyTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2129,41 +2225,45 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IMonthlyTriggerVtable,
-    query_interface : Proc(IMonthlyTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMonthlyTrigger*, UInt32),
-    release : Proc(IMonthlyTrigger*, UInt32),
-    get_type_info_count : Proc(IMonthlyTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMonthlyTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMonthlyTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMonthlyTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IMonthlyTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(IMonthlyTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(IMonthlyTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IMonthlyTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IMonthlyTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DaysOfMonth : Proc(IMonthlyTrigger*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DaysOfMonth : Proc(IMonthlyTrigger*, Int32, Win32cr::Foundation::HRESULT),
-    get_MonthsOfYear : Proc(IMonthlyTrigger*, Int16*, Win32cr::Foundation::HRESULT),
-    put_MonthsOfYear : Proc(IMonthlyTrigger*, Int16, Win32cr::Foundation::HRESULT),
-    get_RunOnLastDayOfMonth : Proc(IMonthlyTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_RunOnLastDayOfMonth : Proc(IMonthlyTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RandomDelay : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RandomDelay : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMonthlyTriggerVtable
+    getter query_interface : Proc(IMonthlyTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMonthlyTrigger*, UInt32)
+    getter release : Proc(IMonthlyTrigger*, UInt32)
+    getter get_type_info_count : Proc(IMonthlyTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMonthlyTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMonthlyTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMonthlyTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IMonthlyTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(IMonthlyTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(IMonthlyTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IMonthlyTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IMonthlyTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DaysOfMonth : Proc(IMonthlyTrigger*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DaysOfMonth : Proc(IMonthlyTrigger*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MonthsOfYear : Proc(IMonthlyTrigger*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_MonthsOfYear : Proc(IMonthlyTrigger*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_RunOnLastDayOfMonth : Proc(IMonthlyTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_RunOnLastDayOfMonth : Proc(IMonthlyTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RandomDelay : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RandomDelay : Proc(IMonthlyTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_DaysOfMonth, @put_DaysOfMonth, @get_MonthsOfYear, @put_MonthsOfYear, @get_RunOnLastDayOfMonth, @put_RunOnLastDayOfMonth, @get_RandomDelay, @put_RandomDelay)
+    end
+  end
 
   @[Extern]
-  record IMonthlyTrigger, lpVtbl : IMonthlyTriggerVtable* do
+  struct IMonthlyTrigger
     GUID = LibC::GUID.new(0x97c45ef1_u32, 0x6b02_u16, 0x4a1a_u16, StaticArray[0x9c_u8, 0xe_u8, 0x1e_u8, 0xbf_u8, 0xba_u8, 0x15_u8, 0x0_u8, 0xac_u8])
+    getter lpVtbl : IMonthlyTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMonthlyTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2252,43 +2352,47 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IMonthlyDOWTriggerVtable,
-    query_interface : Proc(IMonthlyDOWTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMonthlyDOWTrigger*, UInt32),
-    release : Proc(IMonthlyDOWTrigger*, UInt32),
-    get_type_info_count : Proc(IMonthlyDOWTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMonthlyDOWTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMonthlyDOWTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMonthlyDOWTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IMonthlyDOWTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(IMonthlyDOWTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(IMonthlyDOWTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DaysOfWeek : Proc(IMonthlyDOWTrigger*, Int16*, Win32cr::Foundation::HRESULT),
-    put_DaysOfWeek : Proc(IMonthlyDOWTrigger*, Int16, Win32cr::Foundation::HRESULT),
-    get_WeeksOfMonth : Proc(IMonthlyDOWTrigger*, Int16*, Win32cr::Foundation::HRESULT),
-    put_WeeksOfMonth : Proc(IMonthlyDOWTrigger*, Int16, Win32cr::Foundation::HRESULT),
-    get_MonthsOfYear : Proc(IMonthlyDOWTrigger*, Int16*, Win32cr::Foundation::HRESULT),
-    put_MonthsOfYear : Proc(IMonthlyDOWTrigger*, Int16, Win32cr::Foundation::HRESULT),
-    get_RunOnLastWeekOfMonth : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_RunOnLastWeekOfMonth : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RandomDelay : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RandomDelay : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMonthlyDOWTriggerVtable
+    getter query_interface : Proc(IMonthlyDOWTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMonthlyDOWTrigger*, UInt32)
+    getter release : Proc(IMonthlyDOWTrigger*, UInt32)
+    getter get_type_info_count : Proc(IMonthlyDOWTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMonthlyDOWTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMonthlyDOWTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMonthlyDOWTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IMonthlyDOWTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(IMonthlyDOWTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(IMonthlyDOWTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DaysOfWeek : Proc(IMonthlyDOWTrigger*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_DaysOfWeek : Proc(IMonthlyDOWTrigger*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_WeeksOfMonth : Proc(IMonthlyDOWTrigger*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_WeeksOfMonth : Proc(IMonthlyDOWTrigger*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_MonthsOfYear : Proc(IMonthlyDOWTrigger*, Int16*, Win32cr::Foundation::HRESULT)
+    getter put_MonthsOfYear : Proc(IMonthlyDOWTrigger*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_RunOnLastWeekOfMonth : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_RunOnLastWeekOfMonth : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RandomDelay : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RandomDelay : Proc(IMonthlyDOWTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_DaysOfWeek, @put_DaysOfWeek, @get_WeeksOfMonth, @put_WeeksOfMonth, @get_MonthsOfYear, @put_MonthsOfYear, @get_RunOnLastWeekOfMonth, @put_RunOnLastWeekOfMonth, @get_RandomDelay, @put_RandomDelay)
+    end
+  end
 
   @[Extern]
-  record IMonthlyDOWTrigger, lpVtbl : IMonthlyDOWTriggerVtable* do
+  struct IMonthlyDOWTrigger
     GUID = LibC::GUID.new(0x77d025a3_u32, 0x90fa_u16, 0x43aa_u16, StaticArray[0xb5_u8, 0x2e_u8, 0xcd_u8, 0xa5_u8, 0x49_u8, 0x9b_u8, 0x94_u8, 0x6a_u8])
+    getter lpVtbl : IMonthlyDOWTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMonthlyDOWTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2383,35 +2487,39 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IBootTriggerVtable,
-    query_interface : Proc(IBootTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBootTrigger*, UInt32),
-    release : Proc(IBootTrigger*, UInt32),
-    get_type_info_count : Proc(IBootTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IBootTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IBootTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IBootTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IBootTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(IBootTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(IBootTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IBootTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IBootTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Delay : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Delay : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IBootTriggerVtable
+    getter query_interface : Proc(IBootTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBootTrigger*, UInt32)
+    getter release : Proc(IBootTrigger*, UInt32)
+    getter get_type_info_count : Proc(IBootTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IBootTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IBootTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IBootTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IBootTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(IBootTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(IBootTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IBootTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IBootTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Delay : Proc(IBootTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Delay : Proc(IBootTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_Delay, @put_Delay)
+    end
+  end
 
   @[Extern]
-  record IBootTrigger, lpVtbl : IBootTriggerVtable* do
+  struct IBootTrigger
     GUID = LibC::GUID.new(0x2a9c35da_u32, 0xd357_u16, 0x41f4_u16, StaticArray[0xbb_u8, 0xc1_u8, 0x20_u8, 0x7a_u8, 0xc1_u8, 0xb1_u8, 0xf3_u8, 0xcb_u8])
+    getter lpVtbl : IBootTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBootTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2482,35 +2590,39 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IRegistrationTriggerVtable,
-    query_interface : Proc(IRegistrationTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRegistrationTrigger*, UInt32),
-    release : Proc(IRegistrationTrigger*, UInt32),
-    get_type_info_count : Proc(IRegistrationTrigger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRegistrationTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRegistrationTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRegistrationTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IRegistrationTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Repetition : Proc(IRegistrationTrigger*, Void**, Win32cr::Foundation::HRESULT),
-    put_Repetition : Proc(IRegistrationTrigger*, Void*, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartBoundary : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartBoundary : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndBoundary : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndBoundary : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IRegistrationTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IRegistrationTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Delay : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Delay : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IRegistrationTriggerVtable
+    getter query_interface : Proc(IRegistrationTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRegistrationTrigger*, UInt32)
+    getter release : Proc(IRegistrationTrigger*, UInt32)
+    getter get_type_info_count : Proc(IRegistrationTrigger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRegistrationTrigger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRegistrationTrigger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRegistrationTrigger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IRegistrationTrigger*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Repetition : Proc(IRegistrationTrigger*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Repetition : Proc(IRegistrationTrigger*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartBoundary : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartBoundary : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndBoundary : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndBoundary : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IRegistrationTrigger*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IRegistrationTrigger*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Delay : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Delay : Proc(IRegistrationTrigger*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @put_Id, @get_Repetition, @put_Repetition, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_StartBoundary, @put_StartBoundary, @get_EndBoundary, @put_EndBoundary, @get_Enabled, @put_Enabled, @get_Delay, @put_Delay)
+    end
+  end
 
   @[Extern]
-  record IRegistrationTrigger, lpVtbl : IRegistrationTriggerVtable* do
+  struct IRegistrationTrigger
     GUID = LibC::GUID.new(0x4c8fec3a_u32, 0xc218_u16, 0x4e0c_u16, StaticArray[0xb2_u8, 0x3d_u8, 0x62_u8, 0x90_u8, 0x24_u8, 0xdb_u8, 0x91_u8, 0xa2_u8])
+    getter lpVtbl : IRegistrationTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRegistrationTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2581,23 +2693,27 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IActionVtable,
-    query_interface : Proc(IAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAction*, UInt32),
-    release : Proc(IAction*, UInt32),
-    get_type_info_count : Proc(IAction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IActionVtable
+    getter query_interface : Proc(IAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAction*, UInt32)
+    getter release : Proc(IAction*, UInt32)
+    getter get_type_info_count : Proc(IAction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @put_Id, @get_Type)
+    end
+  end
 
   @[Extern]
-  record IAction, lpVtbl : IActionVtable* do
+  struct IAction
     GUID = LibC::GUID.new(0xbae54997_u32, 0x48b1_u16, 0x4cbe_u16, StaticArray[0x99_u8, 0x65_u8, 0xd6_u8, 0xbe_u8, 0x26_u8, 0x3e_u8, 0xbe_u8, 0xa4_u8])
+    getter lpVtbl : IActionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2632,29 +2748,33 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IExecActionVtable,
-    query_interface : Proc(IExecAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExecAction*, UInt32),
-    release : Proc(IExecAction*, UInt32),
-    get_type_info_count : Proc(IExecAction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IExecAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IExecAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IExecAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IExecAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IExecAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IExecAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IExecAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Path : Proc(IExecAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Arguments : Proc(IExecAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Arguments : Proc(IExecAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_WorkingDirectory : Proc(IExecAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_WorkingDirectory : Proc(IExecAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IExecActionVtable
+    getter query_interface : Proc(IExecAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExecAction*, UInt32)
+    getter release : Proc(IExecAction*, UInt32)
+    getter get_type_info_count : Proc(IExecAction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IExecAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IExecAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IExecAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IExecAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IExecAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IExecAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IExecAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Path : Proc(IExecAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Arguments : Proc(IExecAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Arguments : Proc(IExecAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_WorkingDirectory : Proc(IExecAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_WorkingDirectory : Proc(IExecAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @put_Id, @get_Type, @get_Path, @put_Path, @get_Arguments, @put_Arguments, @get_WorkingDirectory, @put_WorkingDirectory)
+    end
+  end
 
   @[Extern]
-  record IExecAction, lpVtbl : IExecActionVtable* do
+  struct IExecAction
     GUID = LibC::GUID.new(0x4c3d624d_u32, 0xfd6b_u16, 0x49a3_u16, StaticArray[0xb9_u8, 0xb7_u8, 0x9_u8, 0xcb_u8, 0x3c_u8, 0xd3_u8, 0xf0_u8, 0x47_u8])
+    getter lpVtbl : IExecActionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExecAction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2707,31 +2827,35 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IExecAction2Vtable,
-    query_interface : Proc(IExecAction2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExecAction2*, UInt32),
-    release : Proc(IExecAction2*, UInt32),
-    get_type_info_count : Proc(IExecAction2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IExecAction2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IExecAction2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IExecAction2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IExecAction2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IExecAction2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IExecAction2*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IExecAction2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Path : Proc(IExecAction2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Arguments : Proc(IExecAction2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Arguments : Proc(IExecAction2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_WorkingDirectory : Proc(IExecAction2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_WorkingDirectory : Proc(IExecAction2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_HideAppWindow : Proc(IExecAction2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_HideAppWindow : Proc(IExecAction2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IExecAction2Vtable
+    getter query_interface : Proc(IExecAction2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExecAction2*, UInt32)
+    getter release : Proc(IExecAction2*, UInt32)
+    getter get_type_info_count : Proc(IExecAction2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IExecAction2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IExecAction2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IExecAction2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IExecAction2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IExecAction2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IExecAction2*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IExecAction2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Path : Proc(IExecAction2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Arguments : Proc(IExecAction2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Arguments : Proc(IExecAction2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_WorkingDirectory : Proc(IExecAction2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_WorkingDirectory : Proc(IExecAction2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_HideAppWindow : Proc(IExecAction2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_HideAppWindow : Proc(IExecAction2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @put_Id, @get_Type, @get_Path, @put_Path, @get_Arguments, @put_Arguments, @get_WorkingDirectory, @put_WorkingDirectory, @get_HideAppWindow, @put_HideAppWindow)
+    end
+  end
 
   @[Extern]
-  record IExecAction2, lpVtbl : IExecAction2Vtable* do
+  struct IExecAction2
     GUID = LibC::GUID.new(0xf2a82542_u32, 0xbda5_u16, 0x4e6b_u16, StaticArray[0x91_u8, 0x43_u8, 0xe2_u8, 0xbf_u8, 0x4f_u8, 0x89_u8, 0x87_u8, 0xb6_u8])
+    getter lpVtbl : IExecAction2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExecAction2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2790,27 +2914,31 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IShowMessageActionVtable,
-    query_interface : Proc(IShowMessageAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IShowMessageAction*, UInt32),
-    release : Proc(IShowMessageAction*, UInt32),
-    get_type_info_count : Proc(IShowMessageAction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IShowMessageAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IShowMessageAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IShowMessageAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IShowMessageAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Title : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MessageBody : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MessageBody : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IShowMessageActionVtable
+    getter query_interface : Proc(IShowMessageAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IShowMessageAction*, UInt32)
+    getter release : Proc(IShowMessageAction*, UInt32)
+    getter get_type_info_count : Proc(IShowMessageAction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IShowMessageAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IShowMessageAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IShowMessageAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IShowMessageAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Title : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MessageBody : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MessageBody : Proc(IShowMessageAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @put_Id, @get_Type, @get_Title, @put_Title, @get_MessageBody, @put_MessageBody)
+    end
+  end
 
   @[Extern]
-  record IShowMessageAction, lpVtbl : IShowMessageActionVtable* do
+  struct IShowMessageAction
     GUID = LibC::GUID.new(0x505e9e68_u32, 0xaf89_u16, 0x46b8_u16, StaticArray[0xa3_u8, 0xf_u8, 0x56_u8, 0x16_u8, 0x2a_u8, 0x83_u8, 0xd5_u8, 0x37_u8])
+    getter lpVtbl : IShowMessageActionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IShowMessageAction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2857,27 +2985,31 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IComHandlerActionVtable,
-    query_interface : Proc(IComHandlerAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IComHandlerAction*, UInt32),
-    release : Proc(IComHandlerAction*, UInt32),
-    get_type_info_count : Proc(IComHandlerAction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IComHandlerAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IComHandlerAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IComHandlerAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IComHandlerAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_ClassId : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClassId : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IComHandlerActionVtable
+    getter query_interface : Proc(IComHandlerAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IComHandlerAction*, UInt32)
+    getter release : Proc(IComHandlerAction*, UInt32)
+    getter get_type_info_count : Proc(IComHandlerAction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IComHandlerAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IComHandlerAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IComHandlerAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IComHandlerAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_ClassId : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClassId : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IComHandlerAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @put_Id, @get_Type, @get_ClassId, @put_ClassId, @get_Data, @put_Data)
+    end
+  end
 
   @[Extern]
-  record IComHandlerAction, lpVtbl : IComHandlerActionVtable* do
+  struct IComHandlerAction
     GUID = LibC::GUID.new(0x6d2fd252_u32, 0x75c5_u16, 0x4f66_u16, StaticArray[0x90_u8, 0xba_u8, 0x2a_u8, 0x7d_u8, 0x8c_u8, 0xc3_u8, 0x3_u8, 0x9f_u8])
+    getter lpVtbl : IComHandlerActionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IComHandlerAction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2924,43 +3056,47 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IEmailActionVtable,
-    query_interface : Proc(IEmailAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEmailAction*, UInt32),
-    release : Proc(IEmailAction*, UInt32),
-    get_type_info_count : Proc(IEmailAction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEmailAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEmailAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEmailAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IEmailAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Server : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Server : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Subject : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Subject : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_To : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_To : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Cc : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Cc : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Bcc : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Bcc : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ReplyTo : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ReplyTo : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_From : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_From : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_HeaderFields : Proc(IEmailAction*, Void**, Win32cr::Foundation::HRESULT),
-    put_HeaderFields : Proc(IEmailAction*, Void*, Win32cr::Foundation::HRESULT),
-    get_Body : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Body : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Attachments : Proc(IEmailAction*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Attachments : Proc(IEmailAction*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IEmailActionVtable
+    getter query_interface : Proc(IEmailAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEmailAction*, UInt32)
+    getter release : Proc(IEmailAction*, UInt32)
+    getter get_type_info_count : Proc(IEmailAction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEmailAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEmailAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEmailAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IEmailAction*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Server : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Server : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Subject : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Subject : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_To : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_To : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Cc : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Cc : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Bcc : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Bcc : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ReplyTo : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ReplyTo : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_From : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_From : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_HeaderFields : Proc(IEmailAction*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_HeaderFields : Proc(IEmailAction*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Body : Proc(IEmailAction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Body : Proc(IEmailAction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Attachments : Proc(IEmailAction*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Attachments : Proc(IEmailAction*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @put_Id, @get_Type, @get_Server, @put_Server, @get_Subject, @put_Subject, @get_To, @put_To, @get_Cc, @put_Cc, @get_Bcc, @put_Bcc, @get_ReplyTo, @put_ReplyTo, @get_From, @put_From, @get_HeaderFields, @put_HeaderFields, @get_Body, @put_Body, @get_Attachments, @put_Attachments)
+    end
+  end
 
   @[Extern]
-  record IEmailAction, lpVtbl : IEmailActionVtable* do
+  struct IEmailAction
     GUID = LibC::GUID.new(0x10f62c64_u32, 0x7e16_u16, 0x4314_u16, StaticArray[0xa0_u8, 0xc2_u8, 0xc_u8, 0x36_u8, 0x83_u8, 0xf9_u8, 0x9d_u8, 0x40_u8])
+    getter lpVtbl : IEmailActionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEmailAction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3055,26 +3191,30 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITriggerCollectionVtable,
-    query_interface : Proc(ITriggerCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITriggerCollection*, UInt32),
-    release : Proc(ITriggerCollection*, UInt32),
-    get_type_info_count : Proc(ITriggerCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITriggerCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITriggerCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITriggerCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ITriggerCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ITriggerCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ITriggerCollection*, Void**, Win32cr::Foundation::HRESULT),
-    create : Proc(ITriggerCollection*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ITriggerCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(ITriggerCollection*, Win32cr::Foundation::HRESULT)
-
+  struct ITriggerCollectionVtable
+    getter query_interface : Proc(ITriggerCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITriggerCollection*, UInt32)
+    getter release : Proc(ITriggerCollection*, UInt32)
+    getter get_type_info_count : Proc(ITriggerCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITriggerCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITriggerCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITriggerCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ITriggerCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ITriggerCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ITriggerCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter create : Proc(ITriggerCollection*, Win32cr::System::TaskScheduler::TASK_TRIGGER_TYPE2, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ITriggerCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ITriggerCollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @create, @remove, @clear)
+    end
+  end
 
   @[Extern]
-  record ITriggerCollection, lpVtbl : ITriggerCollectionVtable* do
+  struct ITriggerCollection
     GUID = LibC::GUID.new(0x85df5081_u32, 0x1b24_u16, 0x4f32_u16, StaticArray[0x87_u8, 0x8a_u8, 0xd9_u8, 0xd1_u8, 0x4d_u8, 0xf4_u8, 0xcb_u8, 0x77_u8])
+    getter lpVtbl : ITriggerCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITriggerCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3118,30 +3258,34 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IActionCollectionVtable,
-    query_interface : Proc(IActionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActionCollection*, UInt32),
-    release : Proc(IActionCollection*, UInt32),
-    get_type_info_count : Proc(IActionCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IActionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IActionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IActionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IActionCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IActionCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IActionCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_XmlText : Proc(IActionCollection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_XmlText : Proc(IActionCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    create : Proc(IActionCollection*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(IActionCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(IActionCollection*, Win32cr::Foundation::HRESULT),
-    get_Context : Proc(IActionCollection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Context : Proc(IActionCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IActionCollectionVtable
+    getter query_interface : Proc(IActionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActionCollection*, UInt32)
+    getter release : Proc(IActionCollection*, UInt32)
+    getter get_type_info_count : Proc(IActionCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IActionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IActionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IActionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IActionCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IActionCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IActionCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_XmlText : Proc(IActionCollection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_XmlText : Proc(IActionCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IActionCollection*, Win32cr::System::TaskScheduler::TASK_ACTION_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IActionCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IActionCollection*, Win32cr::Foundation::HRESULT)
+    getter get_Context : Proc(IActionCollection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Context : Proc(IActionCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @get_XmlText, @put_XmlText, @create, @remove, @clear, @get_Context, @put_Context)
+    end
+  end
 
   @[Extern]
-  record IActionCollection, lpVtbl : IActionCollectionVtable* do
+  struct IActionCollection
     GUID = LibC::GUID.new(0x2820e19_u32, 0x7b98_u16, 0x4ed2_u16, StaticArray[0xb2_u8, 0xe8_u8, 0xfd_u8, 0xcc_u8, 0xce_u8, 0xff_u8, 0x61_u8, 0x9b_u8])
+    getter lpVtbl : IActionCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActionCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3197,32 +3341,36 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IPrincipalVtable,
-    query_interface : Proc(IPrincipal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrincipal*, UInt32),
-    release : Proc(IPrincipal*, UInt32),
-    get_type_info_count : Proc(IPrincipal*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IPrincipal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IPrincipal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IPrincipal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IPrincipal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(IPrincipal*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IPrincipal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(IPrincipal*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_UserId : Proc(IPrincipal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_UserId : Proc(IPrincipal*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LogonType : Proc(IPrincipal*, Win32cr::System::TaskScheduler::TASK_LOGON_TYPE*, Win32cr::Foundation::HRESULT),
-    put_LogonType : Proc(IPrincipal*, Win32cr::System::TaskScheduler::TASK_LOGON_TYPE, Win32cr::Foundation::HRESULT),
-    get_GroupId : Proc(IPrincipal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_GroupId : Proc(IPrincipal*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RunLevel : Proc(IPrincipal*, Win32cr::System::TaskScheduler::TASK_RUNLEVEL_TYPE*, Win32cr::Foundation::HRESULT),
-    put_RunLevel : Proc(IPrincipal*, Win32cr::System::TaskScheduler::TASK_RUNLEVEL_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IPrincipalVtable
+    getter query_interface : Proc(IPrincipal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrincipal*, UInt32)
+    getter release : Proc(IPrincipal*, UInt32)
+    getter get_type_info_count : Proc(IPrincipal*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IPrincipal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IPrincipal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IPrincipal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IPrincipal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(IPrincipal*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IPrincipal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(IPrincipal*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_UserId : Proc(IPrincipal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_UserId : Proc(IPrincipal*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LogonType : Proc(IPrincipal*, Win32cr::System::TaskScheduler::TASK_LOGON_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_LogonType : Proc(IPrincipal*, Win32cr::System::TaskScheduler::TASK_LOGON_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_GroupId : Proc(IPrincipal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_GroupId : Proc(IPrincipal*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RunLevel : Proc(IPrincipal*, Win32cr::System::TaskScheduler::TASK_RUNLEVEL_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_RunLevel : Proc(IPrincipal*, Win32cr::System::TaskScheduler::TASK_RUNLEVEL_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @put_Id, @get_DisplayName, @put_DisplayName, @get_UserId, @put_UserId, @get_LogonType, @put_LogonType, @get_GroupId, @put_GroupId, @get_RunLevel, @put_RunLevel)
+    end
+  end
 
   @[Extern]
-  record IPrincipal, lpVtbl : IPrincipalVtable* do
+  struct IPrincipal
     GUID = LibC::GUID.new(0xd98d51e5_u32, 0xc9b4_u16, 0x496a_u16, StaticArray[0xa9_u8, 0xc1_u8, 0x18_u8, 0x98_u8, 0x2_u8, 0x61_u8, 0xcf_u8, 0xf_u8])
+    getter lpVtbl : IPrincipalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrincipal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3284,25 +3432,29 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IPrincipal2Vtable,
-    query_interface : Proc(IPrincipal2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrincipal2*, UInt32),
-    release : Proc(IPrincipal2*, UInt32),
-    get_type_info_count : Proc(IPrincipal2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IPrincipal2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IPrincipal2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IPrincipal2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ProcessTokenSidType : Proc(IPrincipal2*, Win32cr::System::TaskScheduler::TASK_PROCESSTOKENSID_TYPE*, Win32cr::Foundation::HRESULT),
-    put_ProcessTokenSidType : Proc(IPrincipal2*, Win32cr::System::TaskScheduler::TASK_PROCESSTOKENSID_TYPE, Win32cr::Foundation::HRESULT),
-    get_RequiredPrivilegeCount : Proc(IPrincipal2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RequiredPrivilege : Proc(IPrincipal2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_required_privilege : Proc(IPrincipal2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IPrincipal2Vtable
+    getter query_interface : Proc(IPrincipal2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrincipal2*, UInt32)
+    getter release : Proc(IPrincipal2*, UInt32)
+    getter get_type_info_count : Proc(IPrincipal2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IPrincipal2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IPrincipal2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IPrincipal2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ProcessTokenSidType : Proc(IPrincipal2*, Win32cr::System::TaskScheduler::TASK_PROCESSTOKENSID_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_ProcessTokenSidType : Proc(IPrincipal2*, Win32cr::System::TaskScheduler::TASK_PROCESSTOKENSID_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_RequiredPrivilegeCount : Proc(IPrincipal2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RequiredPrivilege : Proc(IPrincipal2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_required_privilege : Proc(IPrincipal2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ProcessTokenSidType, @put_ProcessTokenSidType, @get_RequiredPrivilegeCount, @get_RequiredPrivilege, @add_required_privilege)
+    end
+  end
 
   @[Extern]
-  record IPrincipal2, lpVtbl : IPrincipal2Vtable* do
+  struct IPrincipal2
     GUID = LibC::GUID.new(0x248919ae_u32, 0xe345_u16, 0x4a6d_u16, StaticArray[0x8a_u8, 0xeb_u8, 0xe0_u8, 0xd3_u8, 0x16_u8, 0x5c_u8, 0x90_u8, 0x4e_u8])
+    getter lpVtbl : IPrincipal2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrincipal2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3343,38 +3495,42 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IRegistrationInfoVtable,
-    query_interface : Proc(IRegistrationInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRegistrationInfo*, UInt32),
-    release : Proc(IRegistrationInfo*, UInt32),
-    get_type_info_count : Proc(IRegistrationInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRegistrationInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRegistrationInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRegistrationInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Author : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Author : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Version : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Date : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Date : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Documentation : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Documentation : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_XmlText : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_XmlText : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_URI : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URI : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SecurityDescriptor : Proc(IRegistrationInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SecurityDescriptor : Proc(IRegistrationInfo*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Source : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Source : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IRegistrationInfoVtable
+    getter query_interface : Proc(IRegistrationInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRegistrationInfo*, UInt32)
+    getter release : Proc(IRegistrationInfo*, UInt32)
+    getter get_type_info_count : Proc(IRegistrationInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRegistrationInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRegistrationInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRegistrationInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Author : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Author : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Version : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Date : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Date : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Documentation : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Documentation : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_XmlText : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_XmlText : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_URI : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URI : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SecurityDescriptor : Proc(IRegistrationInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SecurityDescriptor : Proc(IRegistrationInfo*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Source : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Source : Proc(IRegistrationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Description, @put_Description, @get_Author, @put_Author, @get_Version, @put_Version, @get_Date, @put_Date, @get_Documentation, @put_Documentation, @get_XmlText, @put_XmlText, @get_URI, @put_URI, @get_SecurityDescriptor, @put_SecurityDescriptor, @get_Source, @put_Source)
+    end
+  end
 
   @[Extern]
-  record IRegistrationInfo, lpVtbl : IRegistrationInfoVtable* do
+  struct IRegistrationInfo
     GUID = LibC::GUID.new(0x416d8b73_u32, 0xcb41_u16, 0x4ea1_u16, StaticArray[0x80_u8, 0x5c_u8, 0x9b_u8, 0xe9_u8, 0xa5_u8, 0xac_u8, 0x4a_u8, 0x74_u8])
+    getter lpVtbl : IRegistrationInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRegistrationInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3454,34 +3610,38 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskDefinitionVtable,
-    query_interface : Proc(ITaskDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskDefinition*, UInt32),
-    release : Proc(ITaskDefinition*, UInt32),
-    get_type_info_count : Proc(ITaskDefinition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITaskDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITaskDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITaskDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RegistrationInfo : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT),
-    put_RegistrationInfo : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT),
-    get_Triggers : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT),
-    put_Triggers : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT),
-    get_Settings : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT),
-    put_Settings : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(ITaskDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(ITaskDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Principal : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT),
-    put_Principal : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT),
-    get_Actions : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT),
-    put_Actions : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT),
-    get_XmlText : Proc(ITaskDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_XmlText : Proc(ITaskDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITaskDefinitionVtable
+    getter query_interface : Proc(ITaskDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskDefinition*, UInt32)
+    getter release : Proc(ITaskDefinition*, UInt32)
+    getter get_type_info_count : Proc(ITaskDefinition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITaskDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITaskDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITaskDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RegistrationInfo : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_RegistrationInfo : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Triggers : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Triggers : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Settings : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Settings : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(ITaskDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(ITaskDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Principal : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Principal : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Actions : Proc(ITaskDefinition*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Actions : Proc(ITaskDefinition*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_XmlText : Proc(ITaskDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_XmlText : Proc(ITaskDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RegistrationInfo, @put_RegistrationInfo, @get_Triggers, @put_Triggers, @get_Settings, @put_Settings, @get_Data, @put_Data, @get_Principal, @put_Principal, @get_Actions, @put_Actions, @get_XmlText, @put_XmlText)
+    end
+  end
 
   @[Extern]
-  record ITaskDefinition, lpVtbl : ITaskDefinitionVtable* do
+  struct ITaskDefinition
     GUID = LibC::GUID.new(0xf5bc8fc5_u32, 0x536d_u16, 0x4f77_u16, StaticArray[0xb8_u8, 0x52_u8, 0xfb_u8, 0xc1_u8, 0x35_u8, 0x6f_u8, 0xde_u8, 0xb6_u8])
+    getter lpVtbl : ITaskDefinitionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskDefinition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3549,60 +3709,64 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskSettingsVtable,
-    query_interface : Proc(ITaskSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskSettings*, UInt32),
-    release : Proc(ITaskSettings*, UInt32),
-    get_type_info_count : Proc(ITaskSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITaskSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITaskSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITaskSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AllowDemandStart : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowDemandStart : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RestartInterval : Proc(ITaskSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RestartInterval : Proc(ITaskSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RestartCount : Proc(ITaskSettings*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RestartCount : Proc(ITaskSettings*, Int32, Win32cr::Foundation::HRESULT),
-    get_MultipleInstances : Proc(ITaskSettings*, Win32cr::System::TaskScheduler::TASK_INSTANCES_POLICY*, Win32cr::Foundation::HRESULT),
-    put_MultipleInstances : Proc(ITaskSettings*, Win32cr::System::TaskScheduler::TASK_INSTANCES_POLICY, Win32cr::Foundation::HRESULT),
-    get_StopIfGoingOnBatteries : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StopIfGoingOnBatteries : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DisallowStartIfOnBatteries : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisallowStartIfOnBatteries : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowHardTerminate : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowHardTerminate : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_StartWhenAvailable : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StartWhenAvailable : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_XmlText : Proc(ITaskSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_XmlText : Proc(ITaskSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RunOnlyIfNetworkAvailable : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_RunOnlyIfNetworkAvailable : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(ITaskSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(ITaskSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DeleteExpiredTaskAfter : Proc(ITaskSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DeleteExpiredTaskAfter : Proc(ITaskSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(ITaskSettings*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(ITaskSettings*, Int32, Win32cr::Foundation::HRESULT),
-    get_Compatibility : Proc(ITaskSettings*, Win32cr::System::TaskScheduler::TASK_COMPATIBILITY*, Win32cr::Foundation::HRESULT),
-    put_Compatibility : Proc(ITaskSettings*, Win32cr::System::TaskScheduler::TASK_COMPATIBILITY, Win32cr::Foundation::HRESULT),
-    get_Hidden : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Hidden : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IdleSettings : Proc(ITaskSettings*, Void**, Win32cr::Foundation::HRESULT),
-    put_IdleSettings : Proc(ITaskSettings*, Void*, Win32cr::Foundation::HRESULT),
-    get_RunOnlyIfIdle : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_RunOnlyIfIdle : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_WakeToRun : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_WakeToRun : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_NetworkSettings : Proc(ITaskSettings*, Void**, Win32cr::Foundation::HRESULT),
-    put_NetworkSettings : Proc(ITaskSettings*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITaskSettingsVtable
+    getter query_interface : Proc(ITaskSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskSettings*, UInt32)
+    getter release : Proc(ITaskSettings*, UInt32)
+    getter get_type_info_count : Proc(ITaskSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITaskSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITaskSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITaskSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AllowDemandStart : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowDemandStart : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RestartInterval : Proc(ITaskSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RestartInterval : Proc(ITaskSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RestartCount : Proc(ITaskSettings*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RestartCount : Proc(ITaskSettings*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MultipleInstances : Proc(ITaskSettings*, Win32cr::System::TaskScheduler::TASK_INSTANCES_POLICY*, Win32cr::Foundation::HRESULT)
+    getter put_MultipleInstances : Proc(ITaskSettings*, Win32cr::System::TaskScheduler::TASK_INSTANCES_POLICY, Win32cr::Foundation::HRESULT)
+    getter get_StopIfGoingOnBatteries : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StopIfGoingOnBatteries : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DisallowStartIfOnBatteries : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisallowStartIfOnBatteries : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowHardTerminate : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowHardTerminate : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_StartWhenAvailable : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StartWhenAvailable : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_XmlText : Proc(ITaskSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_XmlText : Proc(ITaskSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RunOnlyIfNetworkAvailable : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_RunOnlyIfNetworkAvailable : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(ITaskSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(ITaskSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DeleteExpiredTaskAfter : Proc(ITaskSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DeleteExpiredTaskAfter : Proc(ITaskSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(ITaskSettings*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(ITaskSettings*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Compatibility : Proc(ITaskSettings*, Win32cr::System::TaskScheduler::TASK_COMPATIBILITY*, Win32cr::Foundation::HRESULT)
+    getter put_Compatibility : Proc(ITaskSettings*, Win32cr::System::TaskScheduler::TASK_COMPATIBILITY, Win32cr::Foundation::HRESULT)
+    getter get_Hidden : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Hidden : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IdleSettings : Proc(ITaskSettings*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_IdleSettings : Proc(ITaskSettings*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_RunOnlyIfIdle : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_RunOnlyIfIdle : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_WakeToRun : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_WakeToRun : Proc(ITaskSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_NetworkSettings : Proc(ITaskSettings*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_NetworkSettings : Proc(ITaskSettings*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AllowDemandStart, @put_AllowDemandStart, @get_RestartInterval, @put_RestartInterval, @get_RestartCount, @put_RestartCount, @get_MultipleInstances, @put_MultipleInstances, @get_StopIfGoingOnBatteries, @put_StopIfGoingOnBatteries, @get_DisallowStartIfOnBatteries, @put_DisallowStartIfOnBatteries, @get_AllowHardTerminate, @put_AllowHardTerminate, @get_StartWhenAvailable, @put_StartWhenAvailable, @get_XmlText, @put_XmlText, @get_RunOnlyIfNetworkAvailable, @put_RunOnlyIfNetworkAvailable, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_Enabled, @put_Enabled, @get_DeleteExpiredTaskAfter, @put_DeleteExpiredTaskAfter, @get_Priority, @put_Priority, @get_Compatibility, @put_Compatibility, @get_Hidden, @put_Hidden, @get_IdleSettings, @put_IdleSettings, @get_RunOnlyIfIdle, @put_RunOnlyIfIdle, @get_WakeToRun, @put_WakeToRun, @get_NetworkSettings, @put_NetworkSettings)
+    end
+  end
 
   @[Extern]
-  record ITaskSettings, lpVtbl : ITaskSettingsVtable* do
+  struct ITaskSettings
     GUID = LibC::GUID.new(0x8fd4711d_u32, 0x2d02_u16, 0x4c8c_u16, StaticArray[0x87_u8, 0xe3_u8, 0xef_u8, 0xf6_u8, 0x99_u8, 0xde_u8, 0x12_u8, 0x7e_u8])
+    getter lpVtbl : ITaskSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3748,24 +3912,28 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskSettings2Vtable,
-    query_interface : Proc(ITaskSettings2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskSettings2*, UInt32),
-    release : Proc(ITaskSettings2*, UInt32),
-    get_type_info_count : Proc(ITaskSettings2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITaskSettings2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITaskSettings2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITaskSettings2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DisallowStartOnRemoteAppSession : Proc(ITaskSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisallowStartOnRemoteAppSession : Proc(ITaskSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UseUnifiedSchedulingEngine : Proc(ITaskSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseUnifiedSchedulingEngine : Proc(ITaskSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ITaskSettings2Vtable
+    getter query_interface : Proc(ITaskSettings2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskSettings2*, UInt32)
+    getter release : Proc(ITaskSettings2*, UInt32)
+    getter get_type_info_count : Proc(ITaskSettings2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITaskSettings2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITaskSettings2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITaskSettings2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DisallowStartOnRemoteAppSession : Proc(ITaskSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisallowStartOnRemoteAppSession : Proc(ITaskSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UseUnifiedSchedulingEngine : Proc(ITaskSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseUnifiedSchedulingEngine : Proc(ITaskSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DisallowStartOnRemoteAppSession, @put_DisallowStartOnRemoteAppSession, @get_UseUnifiedSchedulingEngine, @put_UseUnifiedSchedulingEngine)
+    end
+  end
 
   @[Extern]
-  record ITaskSettings2, lpVtbl : ITaskSettings2Vtable* do
+  struct ITaskSettings2
     GUID = LibC::GUID.new(0x2c05c3f0_u32, 0x6eed_u16, 0x4c05_u16, StaticArray[0xa1_u8, 0x5f_u8, 0xed_u8, 0x7d_u8, 0x7a_u8, 0x98_u8, 0xa3_u8, 0x69_u8])
+    getter lpVtbl : ITaskSettings2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskSettings2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3803,69 +3971,73 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskSettings3Vtable,
-    query_interface : Proc(ITaskSettings3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskSettings3*, UInt32),
-    release : Proc(ITaskSettings3*, UInt32),
-    get_type_info_count : Proc(ITaskSettings3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITaskSettings3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITaskSettings3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITaskSettings3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AllowDemandStart : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowDemandStart : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RestartInterval : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RestartInterval : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RestartCount : Proc(ITaskSettings3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RestartCount : Proc(ITaskSettings3*, Int32, Win32cr::Foundation::HRESULT),
-    get_MultipleInstances : Proc(ITaskSettings3*, Win32cr::System::TaskScheduler::TASK_INSTANCES_POLICY*, Win32cr::Foundation::HRESULT),
-    put_MultipleInstances : Proc(ITaskSettings3*, Win32cr::System::TaskScheduler::TASK_INSTANCES_POLICY, Win32cr::Foundation::HRESULT),
-    get_StopIfGoingOnBatteries : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StopIfGoingOnBatteries : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DisallowStartIfOnBatteries : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisallowStartIfOnBatteries : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowHardTerminate : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowHardTerminate : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_StartWhenAvailable : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StartWhenAvailable : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_XmlText : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_XmlText : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RunOnlyIfNetworkAvailable : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_RunOnlyIfNetworkAvailable : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ExecutionTimeLimit : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutionTimeLimit : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DeleteExpiredTaskAfter : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DeleteExpiredTaskAfter : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(ITaskSettings3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(ITaskSettings3*, Int32, Win32cr::Foundation::HRESULT),
-    get_Compatibility : Proc(ITaskSettings3*, Win32cr::System::TaskScheduler::TASK_COMPATIBILITY*, Win32cr::Foundation::HRESULT),
-    put_Compatibility : Proc(ITaskSettings3*, Win32cr::System::TaskScheduler::TASK_COMPATIBILITY, Win32cr::Foundation::HRESULT),
-    get_Hidden : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Hidden : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IdleSettings : Proc(ITaskSettings3*, Void**, Win32cr::Foundation::HRESULT),
-    put_IdleSettings : Proc(ITaskSettings3*, Void*, Win32cr::Foundation::HRESULT),
-    get_RunOnlyIfIdle : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_RunOnlyIfIdle : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_WakeToRun : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_WakeToRun : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_NetworkSettings : Proc(ITaskSettings3*, Void**, Win32cr::Foundation::HRESULT),
-    put_NetworkSettings : Proc(ITaskSettings3*, Void*, Win32cr::Foundation::HRESULT),
-    get_DisallowStartOnRemoteAppSession : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisallowStartOnRemoteAppSession : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UseUnifiedSchedulingEngine : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseUnifiedSchedulingEngine : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MaintenanceSettings : Proc(ITaskSettings3*, Void**, Win32cr::Foundation::HRESULT),
-    put_MaintenanceSettings : Proc(ITaskSettings3*, Void*, Win32cr::Foundation::HRESULT),
-    create_maintenance_settings : Proc(ITaskSettings3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Volatile : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Volatile : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ITaskSettings3Vtable
+    getter query_interface : Proc(ITaskSettings3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskSettings3*, UInt32)
+    getter release : Proc(ITaskSettings3*, UInt32)
+    getter get_type_info_count : Proc(ITaskSettings3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITaskSettings3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITaskSettings3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITaskSettings3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AllowDemandStart : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowDemandStart : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RestartInterval : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RestartInterval : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RestartCount : Proc(ITaskSettings3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RestartCount : Proc(ITaskSettings3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MultipleInstances : Proc(ITaskSettings3*, Win32cr::System::TaskScheduler::TASK_INSTANCES_POLICY*, Win32cr::Foundation::HRESULT)
+    getter put_MultipleInstances : Proc(ITaskSettings3*, Win32cr::System::TaskScheduler::TASK_INSTANCES_POLICY, Win32cr::Foundation::HRESULT)
+    getter get_StopIfGoingOnBatteries : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StopIfGoingOnBatteries : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DisallowStartIfOnBatteries : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisallowStartIfOnBatteries : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowHardTerminate : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowHardTerminate : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_StartWhenAvailable : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StartWhenAvailable : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_XmlText : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_XmlText : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RunOnlyIfNetworkAvailable : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_RunOnlyIfNetworkAvailable : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionTimeLimit : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionTimeLimit : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DeleteExpiredTaskAfter : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DeleteExpiredTaskAfter : Proc(ITaskSettings3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(ITaskSettings3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(ITaskSettings3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Compatibility : Proc(ITaskSettings3*, Win32cr::System::TaskScheduler::TASK_COMPATIBILITY*, Win32cr::Foundation::HRESULT)
+    getter put_Compatibility : Proc(ITaskSettings3*, Win32cr::System::TaskScheduler::TASK_COMPATIBILITY, Win32cr::Foundation::HRESULT)
+    getter get_Hidden : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Hidden : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IdleSettings : Proc(ITaskSettings3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_IdleSettings : Proc(ITaskSettings3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_RunOnlyIfIdle : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_RunOnlyIfIdle : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_WakeToRun : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_WakeToRun : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_NetworkSettings : Proc(ITaskSettings3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_NetworkSettings : Proc(ITaskSettings3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DisallowStartOnRemoteAppSession : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisallowStartOnRemoteAppSession : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UseUnifiedSchedulingEngine : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseUnifiedSchedulingEngine : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MaintenanceSettings : Proc(ITaskSettings3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_MaintenanceSettings : Proc(ITaskSettings3*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_maintenance_settings : Proc(ITaskSettings3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Volatile : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Volatile : Proc(ITaskSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AllowDemandStart, @put_AllowDemandStart, @get_RestartInterval, @put_RestartInterval, @get_RestartCount, @put_RestartCount, @get_MultipleInstances, @put_MultipleInstances, @get_StopIfGoingOnBatteries, @put_StopIfGoingOnBatteries, @get_DisallowStartIfOnBatteries, @put_DisallowStartIfOnBatteries, @get_AllowHardTerminate, @put_AllowHardTerminate, @get_StartWhenAvailable, @put_StartWhenAvailable, @get_XmlText, @put_XmlText, @get_RunOnlyIfNetworkAvailable, @put_RunOnlyIfNetworkAvailable, @get_ExecutionTimeLimit, @put_ExecutionTimeLimit, @get_Enabled, @put_Enabled, @get_DeleteExpiredTaskAfter, @put_DeleteExpiredTaskAfter, @get_Priority, @put_Priority, @get_Compatibility, @put_Compatibility, @get_Hidden, @put_Hidden, @get_IdleSettings, @put_IdleSettings, @get_RunOnlyIfIdle, @put_RunOnlyIfIdle, @get_WakeToRun, @put_WakeToRun, @get_NetworkSettings, @put_NetworkSettings, @get_DisallowStartOnRemoteAppSession, @put_DisallowStartOnRemoteAppSession, @get_UseUnifiedSchedulingEngine, @put_UseUnifiedSchedulingEngine, @get_MaintenanceSettings, @put_MaintenanceSettings, @create_maintenance_settings, @get_Volatile, @put_Volatile)
+    end
+  end
 
   @[Extern]
-  record ITaskSettings3, lpVtbl : ITaskSettings3Vtable* do
+  struct ITaskSettings3
     GUID = LibC::GUID.new(0xad9d0d7_u32, 0xc7f_u16, 0x4ebb_u16, StaticArray[0x9a_u8, 0x5f_u8, 0xd1_u8, 0xc6_u8, 0x48_u8, 0xdc_u8, 0xa5_u8, 0x28_u8])
+    getter lpVtbl : ITaskSettings3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskSettings3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4038,26 +4210,30 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IMaintenanceSettingsVtable,
-    query_interface : Proc(IMaintenanceSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMaintenanceSettings*, UInt32),
-    release : Proc(IMaintenanceSettings*, UInt32),
-    get_type_info_count : Proc(IMaintenanceSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMaintenanceSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMaintenanceSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMaintenanceSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Period : Proc(IMaintenanceSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Period : Proc(IMaintenanceSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Deadline : Proc(IMaintenanceSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IMaintenanceSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Exclusive : Proc(IMaintenanceSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Exclusive : Proc(IMaintenanceSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IMaintenanceSettingsVtable
+    getter query_interface : Proc(IMaintenanceSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMaintenanceSettings*, UInt32)
+    getter release : Proc(IMaintenanceSettings*, UInt32)
+    getter get_type_info_count : Proc(IMaintenanceSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMaintenanceSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMaintenanceSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMaintenanceSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Period : Proc(IMaintenanceSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Period : Proc(IMaintenanceSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Deadline : Proc(IMaintenanceSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IMaintenanceSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Exclusive : Proc(IMaintenanceSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Exclusive : Proc(IMaintenanceSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_Period, @get_Period, @put_Deadline, @get_Deadline, @put_Exclusive, @get_Exclusive)
+    end
+  end
 
   @[Extern]
-  record IMaintenanceSettings, lpVtbl : IMaintenanceSettingsVtable* do
+  struct IMaintenanceSettings
     GUID = LibC::GUID.new(0xa6024fa8_u32, 0x9652_u16, 0x4adb_u16, StaticArray[0xa6_u8, 0xbf_u8, 0x5c_u8, 0xfc_u8, 0xd8_u8, 0x77_u8, 0xa7_u8, 0xba_u8])
+    getter lpVtbl : IMaintenanceSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMaintenanceSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4101,23 +4277,27 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IRegisteredTaskCollectionVtable,
-    query_interface : Proc(IRegisteredTaskCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRegisteredTaskCollection*, UInt32),
-    release : Proc(IRegisteredTaskCollection*, UInt32),
-    get_type_info_count : Proc(IRegisteredTaskCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRegisteredTaskCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRegisteredTaskCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRegisteredTaskCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IRegisteredTaskCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IRegisteredTaskCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IRegisteredTaskCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRegisteredTaskCollectionVtable
+    getter query_interface : Proc(IRegisteredTaskCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRegisteredTaskCollection*, UInt32)
+    getter release : Proc(IRegisteredTaskCollection*, UInt32)
+    getter get_type_info_count : Proc(IRegisteredTaskCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRegisteredTaskCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRegisteredTaskCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRegisteredTaskCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IRegisteredTaskCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IRegisteredTaskCollection*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IRegisteredTaskCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IRegisteredTaskCollection, lpVtbl : IRegisteredTaskCollectionVtable* do
+  struct IRegisteredTaskCollection
     GUID = LibC::GUID.new(0x86627eb4_u32, 0x42a7_u16, 0x41e4_u16, StaticArray[0xa4_u8, 0xd9_u8, 0xac_u8, 0x33_u8, 0xa7_u8, 0x2f_u8, 0x2d_u8, 0x52_u8])
+    getter lpVtbl : IRegisteredTaskCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRegisteredTaskCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4152,33 +4332,37 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record ITaskFolderVtable,
-    query_interface : Proc(ITaskFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITaskFolder*, UInt32),
-    release : Proc(ITaskFolder*, UInt32),
-    get_type_info_count : Proc(ITaskFolder*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITaskFolder*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITaskFolder*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITaskFolder*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITaskFolder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(ITaskFolder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_folder : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_folders : Proc(ITaskFolder*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_folder : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_folder : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_task : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_tasks : Proc(ITaskFolder*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    register_task : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::TaskScheduler::TASK_LOGON_TYPE, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    register_task_definition : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Void*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::TaskScheduler::TASK_LOGON_TYPE, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_security_descriptor : Proc(ITaskFolder*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_security_descriptor : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITaskFolderVtable
+    getter query_interface : Proc(ITaskFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITaskFolder*, UInt32)
+    getter release : Proc(ITaskFolder*, UInt32)
+    getter get_type_info_count : Proc(ITaskFolder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITaskFolder*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITaskFolder*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITaskFolder*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITaskFolder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(ITaskFolder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_folder : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_folders : Proc(ITaskFolder*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_folder : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_folder : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_task : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_tasks : Proc(ITaskFolder*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter register_task : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::TaskScheduler::TASK_LOGON_TYPE, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter register_task_definition : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Void*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::TaskScheduler::TASK_LOGON_TYPE, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_security_descriptor : Proc(ITaskFolder*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_security_descriptor : Proc(ITaskFolder*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Path, @get_folder, @get_folders, @create_folder, @delete_folder, @get_task, @get_tasks, @delete_task, @register_task, @register_task_definition, @get_security_descriptor, @set_security_descriptor)
+    end
+  end
 
   @[Extern]
-  record ITaskFolder, lpVtbl : ITaskFolderVtable* do
+  struct ITaskFolder
     GUID = LibC::GUID.new(0x8cfac062_u32, 0xa080_u16, 0x4c15_u16, StaticArray[0x9a_u8, 0x88_u8, 0xaa_u8, 0x7c_u8, 0x2a_u8, 0xf8_u8, 0xd_u8, 0xfc_u8])
+    getter lpVtbl : ITaskFolderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITaskFolder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4243,28 +4427,32 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IIdleSettingsVtable,
-    query_interface : Proc(IIdleSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIdleSettings*, UInt32),
-    release : Proc(IIdleSettings*, UInt32),
-    get_type_info_count : Proc(IIdleSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IIdleSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IIdleSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IIdleSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IdleDuration : Proc(IIdleSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_IdleDuration : Proc(IIdleSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_WaitTimeout : Proc(IIdleSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_WaitTimeout : Proc(IIdleSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StopOnIdleEnd : Proc(IIdleSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StopOnIdleEnd : Proc(IIdleSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RestartOnIdle : Proc(IIdleSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_RestartOnIdle : Proc(IIdleSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IIdleSettingsVtable
+    getter query_interface : Proc(IIdleSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIdleSettings*, UInt32)
+    getter release : Proc(IIdleSettings*, UInt32)
+    getter get_type_info_count : Proc(IIdleSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IIdleSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IIdleSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IIdleSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IdleDuration : Proc(IIdleSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_IdleDuration : Proc(IIdleSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_WaitTimeout : Proc(IIdleSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_WaitTimeout : Proc(IIdleSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StopOnIdleEnd : Proc(IIdleSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StopOnIdleEnd : Proc(IIdleSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RestartOnIdle : Proc(IIdleSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_RestartOnIdle : Proc(IIdleSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IdleDuration, @put_IdleDuration, @get_WaitTimeout, @put_WaitTimeout, @get_StopOnIdleEnd, @put_StopOnIdleEnd, @get_RestartOnIdle, @put_RestartOnIdle)
+    end
+  end
 
   @[Extern]
-  record IIdleSettings, lpVtbl : IIdleSettingsVtable* do
+  struct IIdleSettings
     GUID = LibC::GUID.new(0x84594461_u32, 0x53_u16, 0x4342_u16, StaticArray[0xa8_u8, 0xfd_u8, 0x8_u8, 0x8f_u8, 0xab_u8, 0xf1_u8, 0x1f_u8, 0x32_u8])
+    getter lpVtbl : IIdleSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIdleSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4314,24 +4502,28 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record INetworkSettingsVtable,
-    query_interface : Proc(INetworkSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkSettings*, UInt32),
-    release : Proc(INetworkSettings*, UInt32),
-    get_type_info_count : Proc(INetworkSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetworkSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetworkSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetworkSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(INetworkSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(INetworkSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(INetworkSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Id : Proc(INetworkSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct INetworkSettingsVtable
+    getter query_interface : Proc(INetworkSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkSettings*, UInt32)
+    getter release : Proc(INetworkSettings*, UInt32)
+    getter get_type_info_count : Proc(INetworkSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetworkSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetworkSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetworkSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(INetworkSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(INetworkSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(INetworkSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Id : Proc(INetworkSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Id, @put_Id)
+    end
+  end
 
   @[Extern]
-  record INetworkSettings, lpVtbl : INetworkSettingsVtable* do
+  struct INetworkSettings
     GUID = LibC::GUID.new(0x9f7dea84_u32, 0xc30b_u16, 0x4245_u16, StaticArray[0x80_u8, 0xb6_u8, 0x0_u8, 0xe9_u8, 0xf6_u8, 0x46_u8, 0xf1_u8, 0xb4_u8])
+    getter lpVtbl : INetworkSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4369,26 +4561,30 @@ module Win32cr::System::TaskScheduler
   end
 
   @[Extern]
-
-  record IRepetitionPatternVtable,
-    query_interface : Proc(IRepetitionPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRepetitionPattern*, UInt32),
-    release : Proc(IRepetitionPattern*, UInt32),
-    get_type_info_count : Proc(IRepetitionPattern*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRepetitionPattern*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRepetitionPattern*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRepetitionPattern*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Interval : Proc(IRepetitionPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Interval : Proc(IRepetitionPattern*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Duration : Proc(IRepetitionPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Duration : Proc(IRepetitionPattern*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StopAtDurationEnd : Proc(IRepetitionPattern*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_StopAtDurationEnd : Proc(IRepetitionPattern*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IRepetitionPatternVtable
+    getter query_interface : Proc(IRepetitionPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRepetitionPattern*, UInt32)
+    getter release : Proc(IRepetitionPattern*, UInt32)
+    getter get_type_info_count : Proc(IRepetitionPattern*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRepetitionPattern*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRepetitionPattern*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRepetitionPattern*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Interval : Proc(IRepetitionPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Interval : Proc(IRepetitionPattern*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Duration : Proc(IRepetitionPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Duration : Proc(IRepetitionPattern*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StopAtDurationEnd : Proc(IRepetitionPattern*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_StopAtDurationEnd : Proc(IRepetitionPattern*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Interval, @put_Interval, @get_Duration, @put_Duration, @get_StopAtDurationEnd, @put_StopAtDurationEnd)
+    end
+  end
 
   @[Extern]
-  record IRepetitionPattern, lpVtbl : IRepetitionPatternVtable* do
+  struct IRepetitionPattern
     GUID = LibC::GUID.new(0x7fb9acf1_u32, 0x26be_u16, 0x400e_u16, StaticArray[0x85_u8, 0xb5_u8, 0x29_u8, 0x4b_u8, 0x9c_u8, 0x75_u8, 0xdf_u8, 0xd6_u8])
+    getter lpVtbl : IRepetitionPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRepetitionPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

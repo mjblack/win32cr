@@ -18,21 +18,21 @@ module Win32cr::Storage::FileSystem
 
   alias CLFS_BLOCK_ALLOCATION = Proc(UInt32, Void*, Void*)
 
-  alias CLFS_BLOCK_DEALLOCATION = Proc(Void*, Void*, Void)
+  alias CLFS_BLOCK_DEALLOCATION = Proc(Void*, Void*, Nil)
 
-  alias PCLFS_COMPLETION_ROUTINE = Proc(Void*, UInt32, Void)
+  alias PCLFS_COMPLETION_ROUTINE = Proc(Void*, UInt32, Nil)
 
-  alias PLOG_TAIL_ADVANCE_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Win32cr::Storage::FileSystem::CLS_LSN, Void*, Void)
+  alias PLOG_TAIL_ADVANCE_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Win32cr::Storage::FileSystem::CLS_LSN, Void*, Nil)
 
-  alias PLOG_FULL_HANDLER_CALLBACK = Proc(Win32cr::Foundation::HANDLE, UInt32, Win32cr::Foundation::BOOL, Void*, Void)
+  alias PLOG_FULL_HANDLER_CALLBACK = Proc(Win32cr::Foundation::HANDLE, UInt32, Win32cr::Foundation::BOOL, Void*, Nil)
 
-  alias PLOG_UNPINNED_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Void*, Void)
+  alias PLOG_UNPINNED_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Void*, Nil)
 
   alias WofEnumEntryProc = Proc(Void*, Void*, Win32cr::Foundation::BOOL)
 
   alias WofEnumFilesProc = Proc(Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::BOOL)
 
-  alias PFN_IO_COMPLETION = Proc(Win32cr::Storage::FileSystem::FIO_CONTEXT*, Win32cr::Storage::FileSystem::FH_OVERLAPPED*, UInt32, UInt32, Void)
+  alias PFN_IO_COMPLETION = Proc(Win32cr::Storage::FileSystem::FIO_CONTEXT*, Win32cr::Storage::FileSystem::FH_OVERLAPPED*, UInt32, UInt32, Nil)
 
   alias FCACHE_CREATE_CALLBACK = Proc(Win32cr::Foundation::PSTR, Void*, UInt32*, UInt32*, Win32cr::Foundation::HANDLE)
 
@@ -44,7 +44,7 @@ module Win32cr::Storage::FileSystem
 
   alias CACHE_READ_CALLBACK = Proc(UInt32, UInt8*, Void*, Win32cr::Foundation::BOOL)
 
-  alias CACHE_DESTROY_CALLBACK = Proc(UInt32, UInt8*, Void)
+  alias CACHE_DESTROY_CALLBACK = Proc(UInt32, UInt8*, Nil)
 
   alias CACHE_ACCESS_CHECK = Proc(Win32cr::Security::PSECURITY_DESCRIPTOR, Win32cr::Foundation::HANDLE, UInt32, Win32cr::Security::GENERIC_MAPPING*, Win32cr::Security::PRIVILEGE_SET*, UInt32*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL)
 
@@ -4009,31 +4009,35 @@ module Win32cr::Storage::FileSystem
   end
 
   @[Extern]
-
-  record IDiskQuotaUserVtable,
-    query_interface : Proc(IDiskQuotaUser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiskQuotaUser*, UInt32),
-    release : Proc(IDiskQuotaUser*, UInt32),
-    get_id : Proc(IDiskQuotaUser*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IDiskQuotaUser*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_sid_length : Proc(IDiskQuotaUser*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_sid : Proc(IDiskQuotaUser*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_quota_threshold : Proc(IDiskQuotaUser*, Int64*, Win32cr::Foundation::HRESULT),
-    get_quota_threshold_text : Proc(IDiskQuotaUser*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_quota_limit : Proc(IDiskQuotaUser*, Int64*, Win32cr::Foundation::HRESULT),
-    get_quota_limit_text : Proc(IDiskQuotaUser*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_quota_used : Proc(IDiskQuotaUser*, Int64*, Win32cr::Foundation::HRESULT),
-    get_quota_used_text : Proc(IDiskQuotaUser*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_quota_information : Proc(IDiskQuotaUser*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_quota_threshold : Proc(IDiskQuotaUser*, Int64, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_quota_limit : Proc(IDiskQuotaUser*, Int64, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    invalidate : Proc(IDiskQuotaUser*, Win32cr::Foundation::HRESULT),
-    get_account_status : Proc(IDiskQuotaUser*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDiskQuotaUserVtable
+    getter query_interface : Proc(IDiskQuotaUser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiskQuotaUser*, UInt32)
+    getter release : Proc(IDiskQuotaUser*, UInt32)
+    getter get_id : Proc(IDiskQuotaUser*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IDiskQuotaUser*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_sid_length : Proc(IDiskQuotaUser*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_sid : Proc(IDiskQuotaUser*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_quota_threshold : Proc(IDiskQuotaUser*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_quota_threshold_text : Proc(IDiskQuotaUser*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_quota_limit : Proc(IDiskQuotaUser*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_quota_limit_text : Proc(IDiskQuotaUser*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_quota_used : Proc(IDiskQuotaUser*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_quota_used_text : Proc(IDiskQuotaUser*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_quota_information : Proc(IDiskQuotaUser*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_quota_threshold : Proc(IDiskQuotaUser*, Int64, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_quota_limit : Proc(IDiskQuotaUser*, Int64, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter invalidate : Proc(IDiskQuotaUser*, Win32cr::Foundation::HRESULT)
+    getter get_account_status : Proc(IDiskQuotaUser*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @get_name, @get_sid_length, @get_sid, @get_quota_threshold, @get_quota_threshold_text, @get_quota_limit, @get_quota_limit_text, @get_quota_used, @get_quota_used_text, @get_quota_information, @set_quota_threshold, @set_quota_limit, @invalidate, @get_account_status)
+    end
+  end
 
   @[Extern]
-  record IDiskQuotaUser, lpVtbl : IDiskQuotaUserVtable* do
+  struct IDiskQuotaUser
     GUID = LibC::GUID.new(0x7988b574_u32, 0xec89_u16, 0x11cf_u16, StaticArray[0x9c_u8, 0x0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa1_u8, 0x4f_u8, 0x56_u8])
+    getter lpVtbl : IDiskQuotaUserVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiskQuotaUser*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4092,20 +4096,24 @@ module Win32cr::Storage::FileSystem
   end
 
   @[Extern]
-
-  record IEnumDiskQuotaUsersVtable,
-    query_interface : Proc(IEnumDiskQuotaUsers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDiskQuotaUsers*, UInt32),
-    release : Proc(IEnumDiskQuotaUsers*, UInt32),
-    next__ : Proc(IEnumDiskQuotaUsers*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDiskQuotaUsers*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDiskQuotaUsers*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDiskQuotaUsers*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDiskQuotaUsersVtable
+    getter query_interface : Proc(IEnumDiskQuotaUsers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDiskQuotaUsers*, UInt32)
+    getter release : Proc(IEnumDiskQuotaUsers*, UInt32)
+    getter next__ : Proc(IEnumDiskQuotaUsers*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDiskQuotaUsers*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDiskQuotaUsers*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDiskQuotaUsers*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDiskQuotaUsers, lpVtbl : IEnumDiskQuotaUsersVtable* do
+  struct IEnumDiskQuotaUsers
     GUID = LibC::GUID.new(0x7988b577_u32, 0xec89_u16, 0x11cf_u16, StaticArray[0x9c_u8, 0x0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa1_u8, 0x4f_u8, 0x56_u8])
+    getter lpVtbl : IEnumDiskQuotaUsersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDiskQuotaUsers*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4131,20 +4139,24 @@ module Win32cr::Storage::FileSystem
   end
 
   @[Extern]
-
-  record IDiskQuotaUserBatchVtable,
-    query_interface : Proc(IDiskQuotaUserBatch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiskQuotaUserBatch*, UInt32),
-    release : Proc(IDiskQuotaUserBatch*, UInt32),
-    add : Proc(IDiskQuotaUserBatch*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IDiskQuotaUserBatch*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all : Proc(IDiskQuotaUserBatch*, Win32cr::Foundation::HRESULT),
-    flush_to_disk : Proc(IDiskQuotaUserBatch*, Win32cr::Foundation::HRESULT)
-
+  struct IDiskQuotaUserBatchVtable
+    getter query_interface : Proc(IDiskQuotaUserBatch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiskQuotaUserBatch*, UInt32)
+    getter release : Proc(IDiskQuotaUserBatch*, UInt32)
+    getter add : Proc(IDiskQuotaUserBatch*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IDiskQuotaUserBatch*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all : Proc(IDiskQuotaUserBatch*, Win32cr::Foundation::HRESULT)
+    getter flush_to_disk : Proc(IDiskQuotaUserBatch*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @remove, @remove_all, @flush_to_disk)
+    end
+  end
 
   @[Extern]
-  record IDiskQuotaUserBatch, lpVtbl : IDiskQuotaUserBatchVtable* do
+  struct IDiskQuotaUserBatch
     GUID = LibC::GUID.new(0x7988b576_u32, 0xec89_u16, 0x11cf_u16, StaticArray[0x9c_u8, 0x0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa1_u8, 0x4f_u8, 0x56_u8])
+    getter lpVtbl : IDiskQuotaUserBatchVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiskQuotaUserBatch*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4170,39 +4182,43 @@ module Win32cr::Storage::FileSystem
   end
 
   @[Extern]
-
-  record IDiskQuotaControlVtable,
-    query_interface : Proc(IDiskQuotaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiskQuotaControl*, UInt32),
-    release : Proc(IDiskQuotaControl*, UInt32),
-    enum_connection_points : Proc(IDiskQuotaControl*, Void**, Win32cr::Foundation::HRESULT),
-    find_connection_point : Proc(IDiskQuotaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_quota_state : Proc(IDiskQuotaControl*, UInt32, Win32cr::Foundation::HRESULT),
-    get_quota_state : Proc(IDiskQuotaControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_quota_log_flags : Proc(IDiskQuotaControl*, UInt32, Win32cr::Foundation::HRESULT),
-    get_quota_log_flags : Proc(IDiskQuotaControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_default_quota_threshold : Proc(IDiskQuotaControl*, Int64, Win32cr::Foundation::HRESULT),
-    get_default_quota_threshold : Proc(IDiskQuotaControl*, Int64*, Win32cr::Foundation::HRESULT),
-    get_default_quota_threshold_text : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_default_quota_limit : Proc(IDiskQuotaControl*, Int64, Win32cr::Foundation::HRESULT),
-    get_default_quota_limit : Proc(IDiskQuotaControl*, Int64*, Win32cr::Foundation::HRESULT),
-    get_default_quota_limit_text : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    add_user_sid : Proc(IDiskQuotaControl*, Win32cr::Security::PSID, Win32cr::Storage::FileSystem::DISKQUOTA_USERNAME_RESOLVE, Void**, Win32cr::Foundation::HRESULT),
-    add_user_name : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, Win32cr::Storage::FileSystem::DISKQUOTA_USERNAME_RESOLVE, Void**, Win32cr::Foundation::HRESULT),
-    delete_user : Proc(IDiskQuotaControl*, Void*, Win32cr::Foundation::HRESULT),
-    find_user_sid : Proc(IDiskQuotaControl*, Win32cr::Security::PSID, Win32cr::Storage::FileSystem::DISKQUOTA_USERNAME_RESOLVE, Void**, Win32cr::Foundation::HRESULT),
-    find_user_name : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_enum_users : Proc(IDiskQuotaControl*, Win32cr::Security::PSID*, UInt32, Win32cr::Storage::FileSystem::DISKQUOTA_USERNAME_RESOLVE, Void**, Win32cr::Foundation::HRESULT),
-    create_user_batch : Proc(IDiskQuotaControl*, Void**, Win32cr::Foundation::HRESULT),
-    invalidate_sid_name_cache : Proc(IDiskQuotaControl*, Win32cr::Foundation::HRESULT),
-    give_user_name_resolution_priority : Proc(IDiskQuotaControl*, Void*, Win32cr::Foundation::HRESULT),
-    shutdown_name_resolution : Proc(IDiskQuotaControl*, Win32cr::Foundation::HRESULT)
-
+  struct IDiskQuotaControlVtable
+    getter query_interface : Proc(IDiskQuotaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiskQuotaControl*, UInt32)
+    getter release : Proc(IDiskQuotaControl*, UInt32)
+    getter enum_connection_points : Proc(IDiskQuotaControl*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_connection_point : Proc(IDiskQuotaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_quota_state : Proc(IDiskQuotaControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_quota_state : Proc(IDiskQuotaControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_quota_log_flags : Proc(IDiskQuotaControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_quota_log_flags : Proc(IDiskQuotaControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_default_quota_threshold : Proc(IDiskQuotaControl*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_default_quota_threshold : Proc(IDiskQuotaControl*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_default_quota_threshold_text : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_default_quota_limit : Proc(IDiskQuotaControl*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_default_quota_limit : Proc(IDiskQuotaControl*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_default_quota_limit_text : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_user_sid : Proc(IDiskQuotaControl*, Win32cr::Security::PSID, Win32cr::Storage::FileSystem::DISKQUOTA_USERNAME_RESOLVE, Void**, Win32cr::Foundation::HRESULT)
+    getter add_user_name : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, Win32cr::Storage::FileSystem::DISKQUOTA_USERNAME_RESOLVE, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_user : Proc(IDiskQuotaControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter find_user_sid : Proc(IDiskQuotaControl*, Win32cr::Security::PSID, Win32cr::Storage::FileSystem::DISKQUOTA_USERNAME_RESOLVE, Void**, Win32cr::Foundation::HRESULT)
+    getter find_user_name : Proc(IDiskQuotaControl*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_enum_users : Proc(IDiskQuotaControl*, Win32cr::Security::PSID*, UInt32, Win32cr::Storage::FileSystem::DISKQUOTA_USERNAME_RESOLVE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_user_batch : Proc(IDiskQuotaControl*, Void**, Win32cr::Foundation::HRESULT)
+    getter invalidate_sid_name_cache : Proc(IDiskQuotaControl*, Win32cr::Foundation::HRESULT)
+    getter give_user_name_resolution_priority : Proc(IDiskQuotaControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter shutdown_name_resolution : Proc(IDiskQuotaControl*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_connection_points, @find_connection_point, @initialize__, @set_quota_state, @get_quota_state, @set_quota_log_flags, @get_quota_log_flags, @set_default_quota_threshold, @get_default_quota_threshold, @get_default_quota_threshold_text, @set_default_quota_limit, @get_default_quota_limit, @get_default_quota_limit_text, @add_user_sid, @add_user_name, @delete_user, @find_user_sid, @find_user_name, @create_enum_users, @create_user_batch, @invalidate_sid_name_cache, @give_user_name_resolution_priority, @shutdown_name_resolution)
+    end
+  end
 
   @[Extern]
-  record IDiskQuotaControl, lpVtbl : IDiskQuotaControlVtable* do
+  struct IDiskQuotaControl
     GUID = LibC::GUID.new(0x7988b572_u32, 0xec89_u16, 0x11cf_u16, StaticArray[0x9c_u8, 0x0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa1_u8, 0x4f_u8, 0x56_u8])
+    getter lpVtbl : IDiskQuotaControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiskQuotaControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4285,17 +4301,21 @@ module Win32cr::Storage::FileSystem
   end
 
   @[Extern]
-
-  record IDiskQuotaEventsVtable,
-    query_interface : Proc(IDiskQuotaEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDiskQuotaEvents*, UInt32),
-    release : Proc(IDiskQuotaEvents*, UInt32),
-    on_user_name_changed : Proc(IDiskQuotaEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDiskQuotaEventsVtable
+    getter query_interface : Proc(IDiskQuotaEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDiskQuotaEvents*, UInt32)
+    getter release : Proc(IDiskQuotaEvents*, UInt32)
+    getter on_user_name_changed : Proc(IDiskQuotaEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_user_name_changed)
+    end
+  end
 
   @[Extern]
-  record IDiskQuotaEvents, lpVtbl : IDiskQuotaEventsVtable* do
+  struct IDiskQuotaEvents
     GUID = LibC::GUID.new(0x7988b579_u32, 0xec89_u16, 0x11cf_u16, StaticArray[0x9c_u8, 0x0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa1_u8, 0x4f_u8, 0x56_u8])
+    getter lpVtbl : IDiskQuotaEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDiskQuotaEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -14,7 +14,7 @@ module Win32cr::NetworkManagement::Snmp
 
   alias PFNSNMPEXTENSIONTRAP = Proc(Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*, Int32*, Int32*, UInt32*, Win32cr::NetworkManagement::Snmp::SnmpVarBindList*, Win32cr::Foundation::BOOL)
 
-  alias PFNSNMPEXTENSIONCLOSE = Proc(Void)
+  alias PFNSNMPEXTENSIONCLOSE = Proc(Nil)
 
   alias SNMPAPI_CALLBACK = Proc(LibC::IntPtrT, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Void*, UInt32)
 
@@ -205,7 +205,7 @@ module Win32cr::NetworkManagement::Snmp
     SNMP_ERROR_INCONSISTENTNAME = 18_u32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct AsnOctetString
     property stream : UInt8*
@@ -216,7 +216,7 @@ module Win32cr::NetworkManagement::Snmp
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct AsnObjectIdentifier
     property idLength : UInt32
@@ -226,7 +226,7 @@ module Win32cr::NetworkManagement::Snmp
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SnmpVarBindList
     property list : Win32cr::NetworkManagement::Snmp::SnmpVarBind*

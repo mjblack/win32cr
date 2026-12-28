@@ -44,25 +44,29 @@ module Win32cr::System::EventNotificationService
   end
 
   @[Extern]
-
-  record ISensNetworkVtable,
-    query_interface : Proc(ISensNetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensNetwork*, UInt32),
-    release : Proc(ISensNetwork*, UInt32),
-    get_type_info_count : Proc(ISensNetwork*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISensNetwork*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISensNetwork*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISensNetwork*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    connection_made : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, UInt32, Win32cr::System::EventNotificationService::SENS_QOCINFO*, Win32cr::Foundation::HRESULT),
-    connection_made_no_qoc_info : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    connection_lost : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, Win32cr::System::EventNotificationService::SENS_CONNECTION_TYPE, Win32cr::Foundation::HRESULT),
-    destination_reachable : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::System::EventNotificationService::SENS_QOCINFO*, Win32cr::Foundation::HRESULT),
-    destination_reachable_no_qoc_info : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISensNetworkVtable
+    getter query_interface : Proc(ISensNetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensNetwork*, UInt32)
+    getter release : Proc(ISensNetwork*, UInt32)
+    getter get_type_info_count : Proc(ISensNetwork*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISensNetwork*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISensNetwork*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISensNetwork*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter connection_made : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, UInt32, Win32cr::System::EventNotificationService::SENS_QOCINFO*, Win32cr::Foundation::HRESULT)
+    getter connection_made_no_qoc_info : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter connection_lost : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, Win32cr::System::EventNotificationService::SENS_CONNECTION_TYPE, Win32cr::Foundation::HRESULT)
+    getter destination_reachable : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::System::EventNotificationService::SENS_QOCINFO*, Win32cr::Foundation::HRESULT)
+    getter destination_reachable_no_qoc_info : Proc(ISensNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @connection_made, @connection_made_no_qoc_info, @connection_lost, @destination_reachable, @destination_reachable_no_qoc_info)
+    end
+  end
 
   @[Extern]
-  record ISensNetwork, lpVtbl : ISensNetworkVtable* do
+  struct ISensNetwork
     GUID = LibC::GUID.new(0xd597bab1_u32, 0x5b9f_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0xd2_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4a_u8, 0xbd_u8, 0x5e_u8])
+    getter lpVtbl : ISensNetworkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensNetwork*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -103,23 +107,27 @@ module Win32cr::System::EventNotificationService
   end
 
   @[Extern]
-
-  record ISensOnNowVtable,
-    query_interface : Proc(ISensOnNow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensOnNow*, UInt32),
-    release : Proc(ISensOnNow*, UInt32),
-    get_type_info_count : Proc(ISensOnNow*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISensOnNow*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISensOnNow*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISensOnNow*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    on_ac_power : Proc(ISensOnNow*, Win32cr::Foundation::HRESULT),
-    on_battery_power : Proc(ISensOnNow*, UInt32, Win32cr::Foundation::HRESULT),
-    battery_low : Proc(ISensOnNow*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISensOnNowVtable
+    getter query_interface : Proc(ISensOnNow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensOnNow*, UInt32)
+    getter release : Proc(ISensOnNow*, UInt32)
+    getter get_type_info_count : Proc(ISensOnNow*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISensOnNow*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISensOnNow*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISensOnNow*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_ac_power : Proc(ISensOnNow*, Win32cr::Foundation::HRESULT)
+    getter on_battery_power : Proc(ISensOnNow*, UInt32, Win32cr::Foundation::HRESULT)
+    getter battery_low : Proc(ISensOnNow*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @on_ac_power, @on_battery_power, @battery_low)
+    end
+  end
 
   @[Extern]
-  record ISensOnNow, lpVtbl : ISensOnNowVtable* do
+  struct ISensOnNow
     GUID = LibC::GUID.new(0xd597bab2_u32, 0x5b9f_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0xd2_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4a_u8, 0xbd_u8, 0x5e_u8])
+    getter lpVtbl : ISensOnNowVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensOnNow*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -154,27 +162,31 @@ module Win32cr::System::EventNotificationService
   end
 
   @[Extern]
-
-  record ISensLogonVtable,
-    query_interface : Proc(ISensLogon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensLogon*, UInt32),
-    release : Proc(ISensLogon*, UInt32),
-    get_type_info_count : Proc(ISensLogon*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISensLogon*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISensLogon*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISensLogon*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    logon : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    logoff : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    start_shell : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    display_lock : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    display_unlock : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    start_screen_saver : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    stop_screen_saver : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISensLogonVtable
+    getter query_interface : Proc(ISensLogon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensLogon*, UInt32)
+    getter release : Proc(ISensLogon*, UInt32)
+    getter get_type_info_count : Proc(ISensLogon*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISensLogon*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISensLogon*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISensLogon*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter logon : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter logoff : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter start_shell : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter display_lock : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter display_unlock : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter start_screen_saver : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter stop_screen_saver : Proc(ISensLogon*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @logon, @logoff, @start_shell, @display_lock, @display_unlock, @start_screen_saver, @stop_screen_saver)
+    end
+  end
 
   @[Extern]
-  record ISensLogon, lpVtbl : ISensLogonVtable* do
+  struct ISensLogon
     GUID = LibC::GUID.new(0xd597bab3_u32, 0x5b9f_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0xd2_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4a_u8, 0xbd_u8, 0x5e_u8])
+    getter lpVtbl : ISensLogonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensLogon*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -221,25 +233,29 @@ module Win32cr::System::EventNotificationService
   end
 
   @[Extern]
-
-  record ISensLogon2Vtable,
-    query_interface : Proc(ISensLogon2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensLogon2*, UInt32),
-    release : Proc(ISensLogon2*, UInt32),
-    get_type_info_count : Proc(ISensLogon2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISensLogon2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISensLogon2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISensLogon2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    logon : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    logoff : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    session_disconnect : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    session_reconnect : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    post_shell : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISensLogon2Vtable
+    getter query_interface : Proc(ISensLogon2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensLogon2*, UInt32)
+    getter release : Proc(ISensLogon2*, UInt32)
+    getter get_type_info_count : Proc(ISensLogon2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISensLogon2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISensLogon2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISensLogon2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter logon : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter logoff : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter session_disconnect : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter session_reconnect : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter post_shell : Proc(ISensLogon2*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @logon, @logoff, @session_disconnect, @session_reconnect, @post_shell)
+    end
+  end
 
   @[Extern]
-  record ISensLogon2, lpVtbl : ISensLogon2Vtable* do
+  struct ISensLogon2
     GUID = LibC::GUID.new(0xd597bab4_u32, 0x5b9f_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0xd2_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4a_u8, 0xbd_u8, 0x5e_u8])
+    getter lpVtbl : ISensLogon2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensLogon2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

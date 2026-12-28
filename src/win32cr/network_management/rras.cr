@@ -6,9 +6,9 @@ require "./ip_helper.cr"
 module Win32cr::NetworkManagement::Rras
   extend self
   alias HRASCONN = Void*
-  alias RASDIALFUNC = Proc(UInt32, Win32cr::NetworkManagement::Rras::RASCONNSTATE, UInt32, Void)
+  alias RASDIALFUNC = Proc(UInt32, Win32cr::NetworkManagement::Rras::RASCONNSTATE, UInt32, Nil)
 
-  alias RASDIALFUNC1 = Proc(Win32cr::NetworkManagement::Rras::HRASCONN, UInt32, Win32cr::NetworkManagement::Rras::RASCONNSTATE, UInt32, UInt32, Void)
+  alias RASDIALFUNC1 = Proc(Win32cr::NetworkManagement::Rras::HRASCONN, UInt32, Win32cr::NetworkManagement::Rras::RASCONNSTATE, UInt32, UInt32, Nil)
 
   alias RASDIALFUNC2 = Proc(LibC::UIntPtrT, UInt32, Win32cr::NetworkManagement::Rras::HRASCONN, UInt32, Win32cr::NetworkManagement::Rras::RASCONNSTATE, UInt32, UInt32, UInt32)
 
@@ -38,9 +38,9 @@ module Win32cr::NetworkManagement::Rras
 
   alias RasCustomDeleteEntryNotifyFn = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32)
 
-  alias RASPBDLGFUNCW = Proc(LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Void*, Void)
+  alias RASPBDLGFUNCW = Proc(LibC::UIntPtrT, UInt32, Win32cr::Foundation::PWSTR, Void*, Nil)
 
-  alias RASPBDLGFUNCA = Proc(LibC::UIntPtrT, UInt32, Win32cr::Foundation::PSTR, Void*, Void)
+  alias RASPBDLGFUNCA = Proc(LibC::UIntPtrT, UInt32, Win32cr::Foundation::PSTR, Void*, Nil)
 
   alias RasCustomDialDlgFn = Proc(Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::Rras::RASDIALDLG*, Void*, Win32cr::Foundation::BOOL)
 
@@ -48,11 +48,11 @@ module Win32cr::NetworkManagement::Rras
 
   alias PMPRADMINGETIPADDRESSFORUSER = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::BOOL*, UInt32)
 
-  alias PMPRADMINRELEASEIPADRESS = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Void)
+  alias PMPRADMINRELEASEIPADRESS = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Nil)
 
   alias PMPRADMINGETIPV6ADDRESSFORUSER = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Networking::WinSock::IN6_ADDR*, Win32cr::Foundation::BOOL*, UInt32)
 
-  alias PMPRADMINRELEASEIPV6ADDRESSFORUSER = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Networking::WinSock::IN6_ADDR*, Void)
+  alias PMPRADMINRELEASEIPV6ADDRESSFORUSER = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Networking::WinSock::IN6_ADDR*, Nil)
 
   alias PMPRADMINACCEPTNEWCONNECTION = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_0*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_1*, Win32cr::Foundation::BOOL)
 
@@ -62,13 +62,13 @@ module Win32cr::NetworkManagement::Rras
 
   alias PMPRADMINACCEPTNEWLINK = Proc(Win32cr::NetworkManagement::Rras::RAS_PORT_0*, Win32cr::NetworkManagement::Rras::RAS_PORT_1*, Win32cr::Foundation::BOOL)
 
-  alias PMPRADMINCONNECTIONHANGUPNOTIFICATION = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_0*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_1*, Void)
+  alias PMPRADMINCONNECTIONHANGUPNOTIFICATION = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_0*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_1*, Nil)
 
-  alias PMPRADMINCONNECTIONHANGUPNOTIFICATION2 = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_0*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_1*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_2*, Void)
+  alias PMPRADMINCONNECTIONHANGUPNOTIFICATION2 = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_0*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_1*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_2*, Nil)
 
-  alias PMPRADMINCONNECTIONHANGUPNOTIFICATION3 = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_0*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_1*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_2*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_3*, Void)
+  alias PMPRADMINCONNECTIONHANGUPNOTIFICATION3 = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_0*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_1*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_2*, Win32cr::NetworkManagement::Rras::RAS_CONNECTION_3*, Nil)
 
-  alias PMPRADMINLINKHANGUPNOTIFICATION = Proc(Win32cr::NetworkManagement::Rras::RAS_PORT_0*, Win32cr::NetworkManagement::Rras::RAS_PORT_1*, Void)
+  alias PMPRADMINLINKHANGUPNOTIFICATION = Proc(Win32cr::NetworkManagement::Rras::RAS_PORT_0*, Win32cr::NetworkManagement::Rras::RAS_PORT_1*, Nil)
 
   alias PMPRADMINTERMINATEDLL = Proc(UInt32)
 
@@ -80,7 +80,7 @@ module Win32cr::NetworkManagement::Rras
 
   alias PMPRADMINACCEPTTUNNELENDPOINTCHANGEEX = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_EX*, Win32cr::Foundation::BOOL)
 
-  alias PMPRADMINCONNECTIONHANGUPNOTIFICATIONEX = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_EX*, Void)
+  alias PMPRADMINCONNECTIONHANGUPNOTIFICATIONEX = Proc(Win32cr::NetworkManagement::Rras::RAS_CONNECTION_EX*, Nil)
 
   alias PMPRADMINRASVALIDATEPREAUTHENTICATEDCONNECTIONEX = Proc(Win32cr::NetworkManagement::Rras::AUTH_VALIDATION_EX*, UInt32)
 
@@ -106,7 +106,7 @@ module Win32cr::NetworkManagement::Rras
 
   alias RTM_EVENT_CALLBACK = Proc(LibC::IntPtrT, Win32cr::NetworkManagement::Rras::RTM_EVENT_TYPE, Void*, Void*, UInt32)
 
-  alias RTM_ENTITY_EXPORT_METHOD = Proc(LibC::IntPtrT, LibC::IntPtrT, Win32cr::NetworkManagement::Rras::RTM_ENTITY_METHOD_INPUT*, Win32cr::NetworkManagement::Rras::RTM_ENTITY_METHOD_OUTPUT*, Void)
+  alias RTM_ENTITY_EXPORT_METHOD = Proc(LibC::IntPtrT, LibC::IntPtrT, Win32cr::NetworkManagement::Rras::RTM_ENTITY_METHOD_INPUT*, Win32cr::NetworkManagement::Rras::RTM_ENTITY_METHOD_OUTPUT*, Nil)
 
   RASNAP_ProbationTime = 1_u32
   RASTUNNELENDPOINT_UNKNOWN = 0_u32
@@ -1026,7 +1026,7 @@ module Win32cr::NetworkManagement::Rras
     RTM_CHANGE_NOTIFICATION = 3_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASCONNW
     property dwSize : UInt32
@@ -1045,7 +1045,7 @@ module Win32cr::NetworkManagement::Rras
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASCONNA
     property dwSize : UInt32
@@ -1064,7 +1064,7 @@ module Win32cr::NetworkManagement::Rras
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASDIALPARAMSW
     property dwSize : UInt32
@@ -1083,7 +1083,7 @@ module Win32cr::NetworkManagement::Rras
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASDIALPARAMSA
     property dwSize : UInt32
@@ -1102,7 +1102,7 @@ module Win32cr::NetworkManagement::Rras
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASDEVSPECIFICINFO
     property dwSize : UInt32
@@ -1112,7 +1112,7 @@ module Win32cr::NetworkManagement::Rras
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASIKEV2_PROJECTION_INFO
     property dwIPv4NegotiationError : UInt32
@@ -1135,7 +1135,7 @@ module Win32cr::NetworkManagement::Rras
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASPBDLGW
     property dwSize : UInt32
@@ -1153,7 +1153,7 @@ module Win32cr::NetworkManagement::Rras
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASPBDLGA
     property dwSize : UInt32
@@ -1171,7 +1171,7 @@ module Win32cr::NetworkManagement::Rras
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASENTRYDLGW
     property dwSize : UInt32
@@ -1188,7 +1188,7 @@ module Win32cr::NetworkManagement::Rras
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RASENTRYDLGA
     property dwSize : UInt32

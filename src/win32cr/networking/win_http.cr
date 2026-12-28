@@ -5,9 +5,9 @@ require "./../system/variant.cr"
 
 module Win32cr::Networking::WinHttp
   extend self
-  alias WINHTTP_STATUS_CALLBACK = Proc(Void*, LibC::UIntPtrT, UInt32, Void*, UInt32, Void)
+  alias WINHTTP_STATUS_CALLBACK = Proc(Void*, LibC::UIntPtrT, UInt32, Void*, UInt32, Nil)
 
-  alias WINHTTP_PROXY_CHANGE_CALLBACK = Proc(UInt64, Void*, Void)
+  alias WINHTTP_PROXY_CHANGE_CALLBACK = Proc(UInt64, Void*, Nil)
 
   HTTPREQUEST_PROXYSETTING_DEFAULT = 0_u32
   HTTPREQUEST_PROXYSETTING_PRECONFIG = 0_u32
@@ -793,7 +793,7 @@ module Win32cr::Networking::WinHttp
     SecureProtocol_ALL = 168_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WINHTTP_CONNECTION_INFO
     property cbSize : UInt32
@@ -804,7 +804,7 @@ module Win32cr::Networking::WinHttp
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WINHTTP_REQUEST_TIMES
     property cTimes : UInt32
@@ -814,7 +814,7 @@ module Win32cr::Networking::WinHttp
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WINHTTP_REQUEST_STATS
     property ullFlags : UInt64
@@ -826,7 +826,7 @@ module Win32cr::Networking::WinHttp
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WINHTTP_MATCH_CONNECTION_GUID
     property connection_guid : LibC::GUID
@@ -836,7 +836,7 @@ module Win32cr::Networking::WinHttp
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WINHTTP_RESOLVER_CACHE_CONFIG
     property ulMaxResolverCacheEntries : UInt32
@@ -850,7 +850,7 @@ module Win32cr::Networking::WinHttp
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WINHTTP_PROXY_SETTINGS_EX
     property ullGenerationId : UInt64
@@ -867,7 +867,7 @@ module Win32cr::Networking::WinHttp
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WINHTTP_PROXY_SETTINGS_PARAM
     property ullFlags : UInt64
@@ -878,7 +878,7 @@ module Win32cr::Networking::WinHttp
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WINHTTP_FAST_FORWARDING_STATUS
     property transfer_state : Win32cr::Networking::WinHttp::WINHTTP_FAST_FORWARDING_STATE
@@ -1254,39 +1254,43 @@ module Win32cr::Networking::WinHttp
   {% end %}
 
   @[Extern]
-
-  record IWinHttpRequestVtable,
-    query_interface : Proc(IWinHttpRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinHttpRequest*, UInt32),
-    release : Proc(IWinHttpRequest*, UInt32),
-    get_type_info_count : Proc(IWinHttpRequest*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWinHttpRequest*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWinHttpRequest*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWinHttpRequest*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_proxy : Proc(IWinHttpRequest*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    open : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    set_request_header : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_response_header : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_all_response_headers : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    send : Proc(IWinHttpRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IWinHttpRequest*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ResponseText : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ResponseBody : Proc(IWinHttpRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ResponseStream : Proc(IWinHttpRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Option : Proc(IWinHttpRequest*, Win32cr::Networking::WinHttp::WinHttpRequestOption, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Option : Proc(IWinHttpRequest*, Win32cr::Networking::WinHttp::WinHttpRequestOption, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    wait_for_response : Proc(IWinHttpRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IWinHttpRequest*, Win32cr::Foundation::HRESULT),
-    set_timeouts : Proc(IWinHttpRequest*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_client_certificate : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_auto_logon_policy : Proc(IWinHttpRequest*, Win32cr::Networking::WinHttp::WinHttpRequestAutoLogonPolicy, Win32cr::Foundation::HRESULT)
-
+  struct IWinHttpRequestVtable
+    getter query_interface : Proc(IWinHttpRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinHttpRequest*, UInt32)
+    getter release : Proc(IWinHttpRequest*, UInt32)
+    getter get_type_info_count : Proc(IWinHttpRequest*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWinHttpRequest*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWinHttpRequest*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWinHttpRequest*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_proxy : Proc(IWinHttpRequest*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter set_request_header : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_response_header : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_all_response_headers : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IWinHttpRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IWinHttpRequest*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseText : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseBody : Proc(IWinHttpRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseStream : Proc(IWinHttpRequest*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Option : Proc(IWinHttpRequest*, Win32cr::Networking::WinHttp::WinHttpRequestOption, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Option : Proc(IWinHttpRequest*, Win32cr::Networking::WinHttp::WinHttpRequestOption, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter wait_for_response : Proc(IWinHttpRequest*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IWinHttpRequest*, Win32cr::Foundation::HRESULT)
+    getter set_timeouts : Proc(IWinHttpRequest*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_client_certificate : Proc(IWinHttpRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_auto_logon_policy : Proc(IWinHttpRequest*, Win32cr::Networking::WinHttp::WinHttpRequestAutoLogonPolicy, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @set_proxy, @set_credentials, @open, @set_request_header, @get_response_header, @get_all_response_headers, @send, @get_Status, @get_StatusText, @get_ResponseText, @get_ResponseBody, @get_ResponseStream, @get_Option, @put_Option, @wait_for_response, @abort, @set_timeouts, @set_client_certificate, @set_auto_logon_policy)
+    end
+  end
 
   @[Extern]
-  record IWinHttpRequest, lpVtbl : IWinHttpRequestVtable* do
+  struct IWinHttpRequest
     GUID = LibC::GUID.new(0x16fe2ec_u32, 0xb2c8_u16, 0x45f8_u16, StaticArray[0xb2_u8, 0x3b_u8, 0x39_u8, 0xe5_u8, 0x3a_u8, 0x75_u8, 0x39_u8, 0x6b_u8])
+    getter lpVtbl : IWinHttpRequestVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinHttpRequest*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1369,20 +1373,24 @@ module Win32cr::Networking::WinHttp
   end
 
   @[Extern]
-
-  record IWinHttpRequestEventsVtable,
-    query_interface : Proc(IWinHttpRequestEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinHttpRequestEvents*, UInt32),
-    release : Proc(IWinHttpRequestEvents*, UInt32),
-    on_response_start : Proc(IWinHttpRequestEvents*, Int32, Win32cr::Foundation::BSTR, Void),
-    on_response_data_available : Proc(IWinHttpRequestEvents*, Win32cr::System::Com::SAFEARRAY**, Void),
-    on_response_finished : Proc(IWinHttpRequestEvents*, Void),
-    on_error : Proc(IWinHttpRequestEvents*, Int32, Win32cr::Foundation::BSTR, Void)
-
+  struct IWinHttpRequestEventsVtable
+    getter query_interface : Proc(IWinHttpRequestEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinHttpRequestEvents*, UInt32)
+    getter release : Proc(IWinHttpRequestEvents*, UInt32)
+    getter on_response_start : Proc(IWinHttpRequestEvents*, Int32, Win32cr::Foundation::BSTR, Void)
+    getter on_response_data_available : Proc(IWinHttpRequestEvents*, Win32cr::System::Com::SAFEARRAY**, Void)
+    getter on_response_finished : Proc(IWinHttpRequestEvents*, Void)
+    getter on_error : Proc(IWinHttpRequestEvents*, Int32, Win32cr::Foundation::BSTR, Void)
+    def initialize(@query_interface, @add_ref, @release, @on_response_start, @on_response_data_available, @on_response_finished, @on_error)
+    end
+  end
 
   @[Extern]
-  record IWinHttpRequestEvents, lpVtbl : IWinHttpRequestEventsVtable* do
+  struct IWinHttpRequestEvents
     GUID = LibC::GUID.new(0xf97f4e15_u32, 0xb787_u16, 0x4212_u16, StaticArray[0x80_u8, 0xd1_u8, 0xd3_u8, 0x80_u8, 0xcb_u8, 0xbf_u8, 0x98_u8, 0x2e_u8])
+    getter lpVtbl : IWinHttpRequestEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinHttpRequestEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -17,15 +17,15 @@ module Win32cr::Devices::Tapi
   alias HTAPILINE = Void*
   alias HTAPIPHONE = Void*
   alias HPROVIDER = Void*
-  alias LINECALLBACK = Proc(UInt32, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias LINECALLBACK = Proc(UInt32, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
-  alias PHONECALLBACK = Proc(UInt32, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias PHONECALLBACK = Proc(UInt32, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
-  alias ASYNC_COMPLETION = Proc(UInt32, Int32, Void)
+  alias ASYNC_COMPLETION = Proc(UInt32, Int32, Nil)
 
-  alias LINEEVENT = Proc(Win32cr::Devices::Tapi::HTAPILINE, Win32cr::Devices::Tapi::HTAPICALL, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias LINEEVENT = Proc(Win32cr::Devices::Tapi::HTAPILINE, Win32cr::Devices::Tapi::HTAPICALL, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
-  alias PHONEEVENT = Proc(Win32cr::Devices::Tapi::HTAPIPHONE, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias PHONEEVENT = Proc(Win32cr::Devices::Tapi::HTAPIPHONE, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
   alias TUISPIDLLCALLBACK = Proc(LibC::UIntPtrT, UInt32, Void*, UInt32, Int32)
 
@@ -3290,36 +3290,40 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTAPIVtable,
-    query_interface : Proc(ITTAPI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTAPI*, UInt32),
-    release : Proc(ITTAPI*, UInt32),
-    get_type_info_count : Proc(ITTAPI*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTAPI*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTAPI*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTAPI*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(ITTAPI*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ITTAPI*, Win32cr::Foundation::HRESULT),
-    get_Addresses : Proc(ITTAPI*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_addresses : Proc(ITTAPI*, Void**, Win32cr::Foundation::HRESULT),
-    register_call_notifications : Proc(ITTAPI*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    unregister_notifications : Proc(ITTAPI*, Int32, Win32cr::Foundation::HRESULT),
-    get_CallHubs : Proc(ITTAPI*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_call_hubs : Proc(ITTAPI*, Void**, Win32cr::Foundation::HRESULT),
-    set_call_hub_tracking : Proc(ITTAPI*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    enumerate_private_tapi_objects : Proc(ITTAPI*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateTAPIObjects : Proc(ITTAPI*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    register_request_recipient : Proc(ITTAPI*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_assisted_telephony_priority : Proc(ITTAPI*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_application_priority : Proc(ITTAPI*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_EventFilter : Proc(ITTAPI*, Int32, Win32cr::Foundation::HRESULT),
-    get_EventFilter : Proc(ITTAPI*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITTAPIVtable
+    getter query_interface : Proc(ITTAPI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTAPI*, UInt32)
+    getter release : Proc(ITTAPI*, UInt32)
+    getter get_type_info_count : Proc(ITTAPI*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTAPI*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTAPI*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTAPI*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(ITTAPI*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ITTAPI*, Win32cr::Foundation::HRESULT)
+    getter get_Addresses : Proc(ITTAPI*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_addresses : Proc(ITTAPI*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_call_notifications : Proc(ITTAPI*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter unregister_notifications : Proc(ITTAPI*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CallHubs : Proc(ITTAPI*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_call_hubs : Proc(ITTAPI*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_call_hub_tracking : Proc(ITTAPI*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter enumerate_private_tapi_objects : Proc(ITTAPI*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateTAPIObjects : Proc(ITTAPI*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter register_request_recipient : Proc(ITTAPI*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_assisted_telephony_priority : Proc(ITTAPI*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_application_priority : Proc(ITTAPI*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_EventFilter : Proc(ITTAPI*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EventFilter : Proc(ITTAPI*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @initialize__, @shutdown, @get_Addresses, @enumerate_addresses, @register_call_notifications, @unregister_notifications, @get_CallHubs, @enumerate_call_hubs, @set_call_hub_tracking, @enumerate_private_tapi_objects, @get_PrivateTAPIObjects, @register_request_recipient, @set_assisted_telephony_priority, @set_application_priority, @put_EventFilter, @get_EventFilter)
+    end
+  end
 
   @[Extern]
-  record ITTAPI, lpVtbl : ITTAPIVtable* do
+  struct ITTAPI
     GUID = LibC::GUID.new(0xb1efc382_u32, 0x9355_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : ITTAPIVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTAPI*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3393,39 +3397,43 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTAPI2Vtable,
-    query_interface : Proc(ITTAPI2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTAPI2*, UInt32),
-    release : Proc(ITTAPI2*, UInt32),
-    get_type_info_count : Proc(ITTAPI2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTAPI2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTAPI2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTAPI2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(ITTAPI2*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ITTAPI2*, Win32cr::Foundation::HRESULT),
-    get_Addresses : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_addresses : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT),
-    register_call_notifications : Proc(ITTAPI2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    unregister_notifications : Proc(ITTAPI2*, Int32, Win32cr::Foundation::HRESULT),
-    get_CallHubs : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_call_hubs : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT),
-    set_call_hub_tracking : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    enumerate_private_tapi_objects : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateTAPIObjects : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    register_request_recipient : Proc(ITTAPI2*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_assisted_telephony_priority : Proc(ITTAPI2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_application_priority : Proc(ITTAPI2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_EventFilter : Proc(ITTAPI2*, Int32, Win32cr::Foundation::HRESULT),
-    get_EventFilter : Proc(ITTAPI2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Phones : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_phones : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT),
-    create_empty_collection_object : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITTAPI2Vtable
+    getter query_interface : Proc(ITTAPI2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTAPI2*, UInt32)
+    getter release : Proc(ITTAPI2*, UInt32)
+    getter get_type_info_count : Proc(ITTAPI2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTAPI2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTAPI2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTAPI2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(ITTAPI2*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ITTAPI2*, Win32cr::Foundation::HRESULT)
+    getter get_Addresses : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_addresses : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_call_notifications : Proc(ITTAPI2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter unregister_notifications : Proc(ITTAPI2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CallHubs : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_call_hubs : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_call_hub_tracking : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter enumerate_private_tapi_objects : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateTAPIObjects : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter register_request_recipient : Proc(ITTAPI2*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_assisted_telephony_priority : Proc(ITTAPI2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_application_priority : Proc(ITTAPI2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_EventFilter : Proc(ITTAPI2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EventFilter : Proc(ITTAPI2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Phones : Proc(ITTAPI2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_phones : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_empty_collection_object : Proc(ITTAPI2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @initialize__, @shutdown, @get_Addresses, @enumerate_addresses, @register_call_notifications, @unregister_notifications, @get_CallHubs, @enumerate_call_hubs, @set_call_hub_tracking, @enumerate_private_tapi_objects, @get_PrivateTAPIObjects, @register_request_recipient, @set_assisted_telephony_priority, @set_application_priority, @put_EventFilter, @get_EventFilter, @get_Phones, @enumerate_phones, @create_empty_collection_object)
+    end
+  end
 
   @[Extern]
-  record ITTAPI2, lpVtbl : ITTAPI2Vtable* do
+  struct ITTAPI2
     GUID = LibC::GUID.new(0x54fbdc8c_u32, 0xd90f_u16, 0x4dad_u16, StaticArray[0x96_u8, 0x95_u8, 0xb3_u8, 0x73_u8, 0x9_u8, 0x7f_u8, 0x9_u8, 0x4b_u8])
+    getter lpVtbl : ITTAPI2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTAPI2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3508,22 +3516,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITMediaSupportVtable,
-    query_interface : Proc(ITMediaSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITMediaSupport*, UInt32),
-    release : Proc(ITMediaSupport*, UInt32),
-    get_type_info_count : Proc(ITMediaSupport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITMediaSupport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITMediaSupport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITMediaSupport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MediaTypes : Proc(ITMediaSupport*, Int32*, Win32cr::Foundation::HRESULT),
-    query_media_type : Proc(ITMediaSupport*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITMediaSupportVtable
+    getter query_interface : Proc(ITMediaSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITMediaSupport*, UInt32)
+    getter release : Proc(ITMediaSupport*, UInt32)
+    getter get_type_info_count : Proc(ITMediaSupport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITMediaSupport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITMediaSupport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITMediaSupport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MediaTypes : Proc(ITMediaSupport*, Int32*, Win32cr::Foundation::HRESULT)
+    getter query_media_type : Proc(ITMediaSupport*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_MediaTypes, @query_media_type)
+    end
+  end
 
   @[Extern]
-  record ITMediaSupport, lpVtbl : ITMediaSupportVtable* do
+  struct ITMediaSupport
     GUID = LibC::GUID.new(0xb1efc384_u32, 0x9355_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : ITMediaSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITMediaSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3555,27 +3567,31 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITPluggableTerminalClassInfoVtable,
-    query_interface : Proc(ITPluggableTerminalClassInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITPluggableTerminalClassInfo*, UInt32),
-    release : Proc(ITPluggableTerminalClassInfo*, UInt32),
-    get_type_info_count : Proc(ITPluggableTerminalClassInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITPluggableTerminalClassInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITPluggableTerminalClassInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITPluggableTerminalClassInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Company : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TerminalClass : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CLSID : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Direction : Proc(ITPluggableTerminalClassInfo*, Win32cr::Devices::Tapi::TERMINAL_DIRECTION*, Win32cr::Foundation::HRESULT),
-    get_MediaTypes : Proc(ITPluggableTerminalClassInfo*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITPluggableTerminalClassInfoVtable
+    getter query_interface : Proc(ITPluggableTerminalClassInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITPluggableTerminalClassInfo*, UInt32)
+    getter release : Proc(ITPluggableTerminalClassInfo*, UInt32)
+    getter get_type_info_count : Proc(ITPluggableTerminalClassInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITPluggableTerminalClassInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITPluggableTerminalClassInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITPluggableTerminalClassInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Company : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TerminalClass : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CLSID : Proc(ITPluggableTerminalClassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Direction : Proc(ITPluggableTerminalClassInfo*, Win32cr::Devices::Tapi::TERMINAL_DIRECTION*, Win32cr::Foundation::HRESULT)
+    getter get_MediaTypes : Proc(ITPluggableTerminalClassInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Company, @get_Version, @get_TerminalClass, @get_CLSID, @get_Direction, @get_MediaTypes)
+    end
+  end
 
   @[Extern]
-  record ITPluggableTerminalClassInfo, lpVtbl : ITPluggableTerminalClassInfoVtable* do
+  struct ITPluggableTerminalClassInfo
     GUID = LibC::GUID.new(0x41757f4a_u32, 0xcf09_u16, 0x4b34_u16, StaticArray[0xbc_u8, 0x96_u8, 0xa_u8, 0x79_u8, 0xd2_u8, 0x39_u8, 0x0_u8, 0x76_u8])
+    getter lpVtbl : ITPluggableTerminalClassInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITPluggableTerminalClassInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3622,22 +3638,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITPluggableTerminalSuperclassInfoVtable,
-    query_interface : Proc(ITPluggableTerminalSuperclassInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITPluggableTerminalSuperclassInfo*, UInt32),
-    release : Proc(ITPluggableTerminalSuperclassInfo*, UInt32),
-    get_type_info_count : Proc(ITPluggableTerminalSuperclassInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITPluggableTerminalSuperclassInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITPluggableTerminalSuperclassInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITPluggableTerminalSuperclassInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITPluggableTerminalSuperclassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CLSID : Proc(ITPluggableTerminalSuperclassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITPluggableTerminalSuperclassInfoVtable
+    getter query_interface : Proc(ITPluggableTerminalSuperclassInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITPluggableTerminalSuperclassInfo*, UInt32)
+    getter release : Proc(ITPluggableTerminalSuperclassInfo*, UInt32)
+    getter get_type_info_count : Proc(ITPluggableTerminalSuperclassInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITPluggableTerminalSuperclassInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITPluggableTerminalSuperclassInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITPluggableTerminalSuperclassInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITPluggableTerminalSuperclassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CLSID : Proc(ITPluggableTerminalSuperclassInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_CLSID)
+    end
+  end
 
   @[Extern]
-  record ITPluggableTerminalSuperclassInfo, lpVtbl : ITPluggableTerminalSuperclassInfoVtable* do
+  struct ITPluggableTerminalSuperclassInfo
     GUID = LibC::GUID.new(0x6d54e42c_u32, 0x4625_u16, 0x4359_u16, StaticArray[0xa6_u8, 0xf7_u8, 0x63_u8, 0x19_u8, 0x99_u8, 0x10_u8, 0x7e_u8, 0x5_u8])
+    getter lpVtbl : ITPluggableTerminalSuperclassInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITPluggableTerminalSuperclassInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3669,26 +3689,30 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTerminalSupportVtable,
-    query_interface : Proc(ITTerminalSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTerminalSupport*, UInt32),
-    release : Proc(ITTerminalSupport*, UInt32),
-    get_type_info_count : Proc(ITTerminalSupport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTerminalSupport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTerminalSupport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTerminalSupport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StaticTerminals : Proc(ITTerminalSupport*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_static_terminals : Proc(ITTerminalSupport*, Void**, Win32cr::Foundation::HRESULT),
-    get_DynamicTerminalClasses : Proc(ITTerminalSupport*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_dynamic_terminal_classes : Proc(ITTerminalSupport*, Void**, Win32cr::Foundation::HRESULT),
-    create_terminal : Proc(ITTerminalSupport*, Win32cr::Foundation::BSTR, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT),
-    get_default_static_terminal : Proc(ITTerminalSupport*, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITTerminalSupportVtable
+    getter query_interface : Proc(ITTerminalSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTerminalSupport*, UInt32)
+    getter release : Proc(ITTerminalSupport*, UInt32)
+    getter get_type_info_count : Proc(ITTerminalSupport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTerminalSupport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTerminalSupport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTerminalSupport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StaticTerminals : Proc(ITTerminalSupport*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_static_terminals : Proc(ITTerminalSupport*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DynamicTerminalClasses : Proc(ITTerminalSupport*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_dynamic_terminal_classes : Proc(ITTerminalSupport*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_terminal : Proc(ITTerminalSupport*, Win32cr::Foundation::BSTR, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_static_terminal : Proc(ITTerminalSupport*, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StaticTerminals, @enumerate_static_terminals, @get_DynamicTerminalClasses, @enumerate_dynamic_terminal_classes, @create_terminal, @get_default_static_terminal)
+    end
+  end
 
   @[Extern]
-  record ITTerminalSupport, lpVtbl : ITTerminalSupportVtable* do
+  struct ITTerminalSupport
     GUID = LibC::GUID.new(0xb1efc385_u32, 0x9355_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : ITTerminalSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTerminalSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3732,30 +3756,34 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTerminalSupport2Vtable,
-    query_interface : Proc(ITTerminalSupport2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTerminalSupport2*, UInt32),
-    release : Proc(ITTerminalSupport2*, UInt32),
-    get_type_info_count : Proc(ITTerminalSupport2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTerminalSupport2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTerminalSupport2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTerminalSupport2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StaticTerminals : Proc(ITTerminalSupport2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_static_terminals : Proc(ITTerminalSupport2*, Void**, Win32cr::Foundation::HRESULT),
-    get_DynamicTerminalClasses : Proc(ITTerminalSupport2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_dynamic_terminal_classes : Proc(ITTerminalSupport2*, Void**, Win32cr::Foundation::HRESULT),
-    create_terminal : Proc(ITTerminalSupport2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT),
-    get_default_static_terminal : Proc(ITTerminalSupport2*, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT),
-    get_PluggableSuperclasses : Proc(ITTerminalSupport2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_pluggable_superclasses : Proc(ITTerminalSupport2*, Void**, Win32cr::Foundation::HRESULT),
-    get_PluggableTerminalClasses : Proc(ITTerminalSupport2*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_pluggable_terminal_classes : Proc(ITTerminalSupport2*, LibC::GUID, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITTerminalSupport2Vtable
+    getter query_interface : Proc(ITTerminalSupport2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTerminalSupport2*, UInt32)
+    getter release : Proc(ITTerminalSupport2*, UInt32)
+    getter get_type_info_count : Proc(ITTerminalSupport2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTerminalSupport2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTerminalSupport2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTerminalSupport2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StaticTerminals : Proc(ITTerminalSupport2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_static_terminals : Proc(ITTerminalSupport2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DynamicTerminalClasses : Proc(ITTerminalSupport2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_dynamic_terminal_classes : Proc(ITTerminalSupport2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_terminal : Proc(ITTerminalSupport2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_static_terminal : Proc(ITTerminalSupport2*, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PluggableSuperclasses : Proc(ITTerminalSupport2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_pluggable_superclasses : Proc(ITTerminalSupport2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PluggableTerminalClasses : Proc(ITTerminalSupport2*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_pluggable_terminal_classes : Proc(ITTerminalSupport2*, LibC::GUID, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StaticTerminals, @enumerate_static_terminals, @get_DynamicTerminalClasses, @enumerate_dynamic_terminal_classes, @create_terminal, @get_default_static_terminal, @get_PluggableSuperclasses, @enumerate_pluggable_superclasses, @get_PluggableTerminalClasses, @enumerate_pluggable_terminal_classes)
+    end
+  end
 
   @[Extern]
-  record ITTerminalSupport2, lpVtbl : ITTerminalSupport2Vtable* do
+  struct ITTerminalSupport2
     GUID = LibC::GUID.new(0xf3eb39bc_u32, 0x1b1f_u16, 0x4e99_u16, StaticArray[0xa0_u8, 0xc0_u8, 0x56_u8, 0x30_u8, 0x5c_u8, 0x4d_u8, 0xd5_u8, 0x91_u8])
+    getter lpVtbl : ITTerminalSupport2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTerminalSupport2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3811,35 +3839,39 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAddressVtable,
-    query_interface : Proc(ITAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAddress*, UInt32),
-    release : Proc(ITAddress*, UInt32),
-    get_type_info_count : Proc(ITAddress*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAddress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAddress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAddress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ITAddress*, Win32cr::Devices::Tapi::ADDRESS_STATE*, Win32cr::Foundation::HRESULT),
-    get_AddressName : Proc(ITAddress*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ServiceProviderName : Proc(ITAddress*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TAPIObject : Proc(ITAddress*, Void**, Win32cr::Foundation::HRESULT),
-    create_call : Proc(ITAddress*, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Calls : Proc(ITAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_calls : Proc(ITAddress*, Void**, Win32cr::Foundation::HRESULT),
-    get_DialableAddress : Proc(ITAddress*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_forward_info_object : Proc(ITAddress*, Void**, Win32cr::Foundation::HRESULT),
-    forward : Proc(ITAddress*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_CurrentForwardInfo : Proc(ITAddress*, Void**, Win32cr::Foundation::HRESULT),
-    put_MessageWaiting : Proc(ITAddress*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MessageWaiting : Proc(ITAddress*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DoNotDisturb : Proc(ITAddress*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DoNotDisturb : Proc(ITAddress*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITAddressVtable
+    getter query_interface : Proc(ITAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAddress*, UInt32)
+    getter release : Proc(ITAddress*, UInt32)
+    getter get_type_info_count : Proc(ITAddress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAddress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAddress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAddress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ITAddress*, Win32cr::Devices::Tapi::ADDRESS_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_AddressName : Proc(ITAddress*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceProviderName : Proc(ITAddress*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TAPIObject : Proc(ITAddress*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_call : Proc(ITAddress*, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Calls : Proc(ITAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_calls : Proc(ITAddress*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DialableAddress : Proc(ITAddress*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_forward_info_object : Proc(ITAddress*, Void**, Win32cr::Foundation::HRESULT)
+    getter forward : Proc(ITAddress*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentForwardInfo : Proc(ITAddress*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_MessageWaiting : Proc(ITAddress*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MessageWaiting : Proc(ITAddress*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DoNotDisturb : Proc(ITAddress*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DoNotDisturb : Proc(ITAddress*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_State, @get_AddressName, @get_ServiceProviderName, @get_TAPIObject, @create_call, @get_Calls, @enumerate_calls, @get_DialableAddress, @create_forward_info_object, @forward, @get_CurrentForwardInfo, @put_MessageWaiting, @get_MessageWaiting, @put_DoNotDisturb, @get_DoNotDisturb)
+    end
+  end
 
   @[Extern]
-  record ITAddress, lpVtbl : ITAddressVtable* do
+  struct ITAddress
     GUID = LibC::GUID.new(0xb1efc386_u32, 0x9355_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : ITAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3910,45 +3942,49 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAddress2Vtable,
-    query_interface : Proc(ITAddress2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAddress2*, UInt32),
-    release : Proc(ITAddress2*, UInt32),
-    get_type_info_count : Proc(ITAddress2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAddress2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAddress2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAddress2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ITAddress2*, Win32cr::Devices::Tapi::ADDRESS_STATE*, Win32cr::Foundation::HRESULT),
-    get_AddressName : Proc(ITAddress2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ServiceProviderName : Proc(ITAddress2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TAPIObject : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT),
-    create_call : Proc(ITAddress2*, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Calls : Proc(ITAddress2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_calls : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT),
-    get_DialableAddress : Proc(ITAddress2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_forward_info_object : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT),
-    forward : Proc(ITAddress2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_CurrentForwardInfo : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT),
-    put_MessageWaiting : Proc(ITAddress2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MessageWaiting : Proc(ITAddress2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DoNotDisturb : Proc(ITAddress2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DoNotDisturb : Proc(ITAddress2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Phones : Proc(ITAddress2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_phones : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT),
-    get_phone_from_terminal : Proc(ITAddress2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_PreferredPhones : Proc(ITAddress2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_preferred_phones : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT),
-    get_EventFilter : Proc(ITAddress2*, Win32cr::Devices::Tapi::TAPI_EVENT, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EventFilter : Proc(ITAddress2*, Win32cr::Devices::Tapi::TAPI_EVENT, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    device_specific : Proc(ITAddress2*, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    device_specific_variant : Proc(ITAddress2*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    negotiate_ext_version : Proc(ITAddress2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITAddress2Vtable
+    getter query_interface : Proc(ITAddress2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAddress2*, UInt32)
+    getter release : Proc(ITAddress2*, UInt32)
+    getter get_type_info_count : Proc(ITAddress2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAddress2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAddress2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAddress2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ITAddress2*, Win32cr::Devices::Tapi::ADDRESS_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_AddressName : Proc(ITAddress2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceProviderName : Proc(ITAddress2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TAPIObject : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_call : Proc(ITAddress2*, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Calls : Proc(ITAddress2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_calls : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DialableAddress : Proc(ITAddress2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_forward_info_object : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT)
+    getter forward : Proc(ITAddress2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentForwardInfo : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_MessageWaiting : Proc(ITAddress2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MessageWaiting : Proc(ITAddress2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DoNotDisturb : Proc(ITAddress2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DoNotDisturb : Proc(ITAddress2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Phones : Proc(ITAddress2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_phones : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_phone_from_terminal : Proc(ITAddress2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PreferredPhones : Proc(ITAddress2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_preferred_phones : Proc(ITAddress2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_EventFilter : Proc(ITAddress2*, Win32cr::Devices::Tapi::TAPI_EVENT, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EventFilter : Proc(ITAddress2*, Win32cr::Devices::Tapi::TAPI_EVENT, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter device_specific : Proc(ITAddress2*, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter device_specific_variant : Proc(ITAddress2*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter negotiate_ext_version : Proc(ITAddress2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_State, @get_AddressName, @get_ServiceProviderName, @get_TAPIObject, @create_call, @get_Calls, @enumerate_calls, @get_DialableAddress, @create_forward_info_object, @forward, @get_CurrentForwardInfo, @put_MessageWaiting, @get_MessageWaiting, @put_DoNotDisturb, @get_DoNotDisturb, @get_Phones, @enumerate_phones, @get_phone_from_terminal, @get_PreferredPhones, @enumerate_preferred_phones, @get_EventFilter, @put_EventFilter, @device_specific, @device_specific_variant, @negotiate_ext_version)
+    end
+  end
 
   @[Extern]
-  record ITAddress2, lpVtbl : ITAddress2Vtable* do
+  struct ITAddress2
     GUID = LibC::GUID.new(0xb0ae5d9b_u32, 0xbe51_u16, 0x46c9_u16, StaticArray[0xb0_u8, 0xf7_u8, 0xdf_u8, 0xa8_u8, 0xa2_u8, 0x2a_u8, 0x8b_u8, 0xc4_u8])
+    getter lpVtbl : ITAddress2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAddress2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4049,28 +4085,32 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAddressCapabilitiesVtable,
-    query_interface : Proc(ITAddressCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAddressCapabilities*, UInt32),
-    release : Proc(ITAddressCapabilities*, UInt32),
-    get_type_info_count : Proc(ITAddressCapabilities*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAddressCapabilities*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAddressCapabilities*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAddressCapabilities*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AddressCapability : Proc(ITAddressCapabilities*, Win32cr::Devices::Tapi::ADDRESS_CAPABILITY, Int32*, Win32cr::Foundation::HRESULT),
-    get_AddressCapabilityString : Proc(ITAddressCapabilities*, Win32cr::Devices::Tapi::ADDRESS_CAPABILITY_STRING, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CallTreatments : Proc(ITAddressCapabilities*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_call_treatments : Proc(ITAddressCapabilities*, Void**, Win32cr::Foundation::HRESULT),
-    get_CompletionMessages : Proc(ITAddressCapabilities*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_completion_messages : Proc(ITAddressCapabilities*, Void**, Win32cr::Foundation::HRESULT),
-    get_DeviceClasses : Proc(ITAddressCapabilities*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_device_classes : Proc(ITAddressCapabilities*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITAddressCapabilitiesVtable
+    getter query_interface : Proc(ITAddressCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAddressCapabilities*, UInt32)
+    getter release : Proc(ITAddressCapabilities*, UInt32)
+    getter get_type_info_count : Proc(ITAddressCapabilities*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAddressCapabilities*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAddressCapabilities*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAddressCapabilities*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AddressCapability : Proc(ITAddressCapabilities*, Win32cr::Devices::Tapi::ADDRESS_CAPABILITY, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AddressCapabilityString : Proc(ITAddressCapabilities*, Win32cr::Devices::Tapi::ADDRESS_CAPABILITY_STRING, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CallTreatments : Proc(ITAddressCapabilities*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_call_treatments : Proc(ITAddressCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CompletionMessages : Proc(ITAddressCapabilities*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_completion_messages : Proc(ITAddressCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DeviceClasses : Proc(ITAddressCapabilities*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_device_classes : Proc(ITAddressCapabilities*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AddressCapability, @get_AddressCapabilityString, @get_CallTreatments, @enumerate_call_treatments, @get_CompletionMessages, @enumerate_completion_messages, @get_DeviceClasses, @enumerate_device_classes)
+    end
+  end
 
   @[Extern]
-  record ITAddressCapabilities, lpVtbl : ITAddressCapabilitiesVtable* do
+  struct ITAddressCapabilities
     GUID = LibC::GUID.new(0x8df232f5_u32, 0x821b_u16, 0x11d1_u16, StaticArray[0xbb_u8, 0x5c_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITAddressCapabilitiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAddressCapabilities*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4120,53 +4160,57 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITPhoneVtable,
-    query_interface : Proc(ITPhone*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITPhone*, UInt32),
-    release : Proc(ITPhone*, UInt32),
-    get_type_info_count : Proc(ITPhone*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITPhone*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITPhone*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITPhone*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    open : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONE_PRIVILEGE, Win32cr::Foundation::HRESULT),
-    close : Proc(ITPhone*, Win32cr::Foundation::HRESULT),
-    get_Addresses : Proc(ITPhone*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_addresses : Proc(ITPhone*, Void**, Win32cr::Foundation::HRESULT),
-    get_PhoneCapsLong : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONECAPS_LONG, Int32*, Win32cr::Foundation::HRESULT),
-    get_PhoneCapsString : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONECAPS_STRING, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Terminals : Proc(ITPhone*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_terminals : Proc(ITPhone*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ButtonMode : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_MODE*, Win32cr::Foundation::HRESULT),
-    put_ButtonMode : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_MODE, Win32cr::Foundation::HRESULT),
-    get_ButtonFunction : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_FUNCTION*, Win32cr::Foundation::HRESULT),
-    put_ButtonFunction : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_FUNCTION, Win32cr::Foundation::HRESULT),
-    get_ButtonText : Proc(ITPhone*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ButtonText : Proc(ITPhone*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ButtonState : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_STATE*, Win32cr::Foundation::HRESULT),
-    get_HookSwitchState : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_DEVICE, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_STATE*, Win32cr::Foundation::HRESULT),
-    put_HookSwitchState : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_DEVICE, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_STATE, Win32cr::Foundation::HRESULT),
-    put_RingMode : Proc(ITPhone*, Int32, Win32cr::Foundation::HRESULT),
-    get_RingMode : Proc(ITPhone*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RingVolume : Proc(ITPhone*, Int32, Win32cr::Foundation::HRESULT),
-    get_RingVolume : Proc(ITPhone*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Privilege : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONE_PRIVILEGE*, Win32cr::Foundation::HRESULT),
-    get_phone_caps_buffer : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONECAPS_BUFFER, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_PhoneCapsBuffer : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONECAPS_BUFFER, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_LampMode : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_LAMP_MODE*, Win32cr::Foundation::HRESULT),
-    put_LampMode : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_LAMP_MODE, Win32cr::Foundation::HRESULT),
-    get_Display : Proc(ITPhone*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_display : Proc(ITPhone*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PreferredAddresses : Proc(ITPhone*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_preferred_addresses : Proc(ITPhone*, Void**, Win32cr::Foundation::HRESULT),
-    device_specific : Proc(ITPhone*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    device_specific_variant : Proc(ITPhone*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    negotiate_ext_version : Proc(ITPhone*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITPhoneVtable
+    getter query_interface : Proc(ITPhone*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITPhone*, UInt32)
+    getter release : Proc(ITPhone*, UInt32)
+    getter get_type_info_count : Proc(ITPhone*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITPhone*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITPhone*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITPhone*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONE_PRIVILEGE, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ITPhone*, Win32cr::Foundation::HRESULT)
+    getter get_Addresses : Proc(ITPhone*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_addresses : Proc(ITPhone*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PhoneCapsLong : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONECAPS_LONG, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PhoneCapsString : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONECAPS_STRING, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Terminals : Proc(ITPhone*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_terminals : Proc(ITPhone*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ButtonMode : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_MODE*, Win32cr::Foundation::HRESULT)
+    getter put_ButtonMode : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_MODE, Win32cr::Foundation::HRESULT)
+    getter get_ButtonFunction : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_FUNCTION*, Win32cr::Foundation::HRESULT)
+    getter put_ButtonFunction : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_FUNCTION, Win32cr::Foundation::HRESULT)
+    getter get_ButtonText : Proc(ITPhone*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ButtonText : Proc(ITPhone*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ButtonState : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_BUTTON_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_HookSwitchState : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_DEVICE, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_STATE*, Win32cr::Foundation::HRESULT)
+    getter put_HookSwitchState : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_DEVICE, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_STATE, Win32cr::Foundation::HRESULT)
+    getter put_RingMode : Proc(ITPhone*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_RingMode : Proc(ITPhone*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RingVolume : Proc(ITPhone*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_RingVolume : Proc(ITPhone*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Privilege : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONE_PRIVILEGE*, Win32cr::Foundation::HRESULT)
+    getter get_phone_caps_buffer : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONECAPS_BUFFER, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_PhoneCapsBuffer : Proc(ITPhone*, Win32cr::Devices::Tapi::PHONECAPS_BUFFER, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_LampMode : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_LAMP_MODE*, Win32cr::Foundation::HRESULT)
+    getter put_LampMode : Proc(ITPhone*, Int32, Win32cr::Devices::Tapi::PHONE_LAMP_MODE, Win32cr::Foundation::HRESULT)
+    getter get_Display : Proc(ITPhone*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_display : Proc(ITPhone*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PreferredAddresses : Proc(ITPhone*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_preferred_addresses : Proc(ITPhone*, Void**, Win32cr::Foundation::HRESULT)
+    getter device_specific : Proc(ITPhone*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter device_specific_variant : Proc(ITPhone*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter negotiate_ext_version : Proc(ITPhone*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @open, @close, @get_Addresses, @enumerate_addresses, @get_PhoneCapsLong, @get_PhoneCapsString, @get_Terminals, @enumerate_terminals, @get_ButtonMode, @put_ButtonMode, @get_ButtonFunction, @put_ButtonFunction, @get_ButtonText, @put_ButtonText, @get_ButtonState, @get_HookSwitchState, @put_HookSwitchState, @put_RingMode, @get_RingMode, @put_RingVolume, @get_RingVolume, @get_Privilege, @get_phone_caps_buffer, @get_PhoneCapsBuffer, @get_LampMode, @put_LampMode, @get_Display, @set_display, @get_PreferredAddresses, @enumerate_preferred_addresses, @device_specific, @device_specific_variant, @negotiate_ext_version)
+    end
+  end
 
   @[Extern]
-  record ITPhone, lpVtbl : ITPhoneVtable* do
+  struct ITPhone
     GUID = LibC::GUID.new(0x9d48db4_u32, 0x10cc_u16, 0x4388_u16, StaticArray[0x9d_u8, 0xe7_u8, 0xa8_u8, 0x46_u8, 0x56_u8, 0x18_u8, 0x97_u8, 0x5a_u8])
+    getter lpVtbl : ITPhoneVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITPhone*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4291,52 +4335,56 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAutomatedPhoneControlVtable,
-    query_interface : Proc(ITAutomatedPhoneControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAutomatedPhoneControl*, UInt32),
-    release : Proc(ITAutomatedPhoneControl*, UInt32),
-    get_type_info_count : Proc(ITAutomatedPhoneControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAutomatedPhoneControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAutomatedPhoneControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAutomatedPhoneControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    start_tone : Proc(ITAutomatedPhoneControl*, Win32cr::Devices::Tapi::PHONE_TONE, Int32, Win32cr::Foundation::HRESULT),
-    stop_tone : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::HRESULT),
-    get_Tone : Proc(ITAutomatedPhoneControl*, Win32cr::Devices::Tapi::PHONE_TONE*, Win32cr::Foundation::HRESULT),
-    start_ringer : Proc(ITAutomatedPhoneControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    stop_ringer : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::HRESULT),
-    get_Ringer : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_PhoneHandlingEnabled : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_PhoneHandlingEnabled : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoEndOfNumberTimeout : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT),
-    get_AutoEndOfNumberTimeout : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AutoDialtone : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AutoDialtone : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoStopTonesOnOnHook : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AutoStopTonesOnOnHook : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoStopRingOnOffHook : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AutoStopRingOnOffHook : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoKeypadTones : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AutoKeypadTones : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoKeypadTonesMinimumDuration : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT),
-    get_AutoKeypadTonesMinimumDuration : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AutoVolumeControl : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AutoVolumeControl : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoVolumeControlStep : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT),
-    get_AutoVolumeControlStep : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AutoVolumeControlRepeatDelay : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT),
-    get_AutoVolumeControlRepeatDelay : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AutoVolumeControlRepeatPeriod : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT),
-    get_AutoVolumeControlRepeatPeriod : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT),
-    select_call : Proc(ITAutomatedPhoneControl*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    unselect_call : Proc(ITAutomatedPhoneControl*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_selected_calls : Proc(ITAutomatedPhoneControl*, Void**, Win32cr::Foundation::HRESULT),
-    get_SelectedCalls : Proc(ITAutomatedPhoneControl*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITAutomatedPhoneControlVtable
+    getter query_interface : Proc(ITAutomatedPhoneControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAutomatedPhoneControl*, UInt32)
+    getter release : Proc(ITAutomatedPhoneControl*, UInt32)
+    getter get_type_info_count : Proc(ITAutomatedPhoneControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAutomatedPhoneControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAutomatedPhoneControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAutomatedPhoneControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter start_tone : Proc(ITAutomatedPhoneControl*, Win32cr::Devices::Tapi::PHONE_TONE, Int32, Win32cr::Foundation::HRESULT)
+    getter stop_tone : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::HRESULT)
+    getter get_Tone : Proc(ITAutomatedPhoneControl*, Win32cr::Devices::Tapi::PHONE_TONE*, Win32cr::Foundation::HRESULT)
+    getter start_ringer : Proc(ITAutomatedPhoneControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter stop_ringer : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::HRESULT)
+    getter get_Ringer : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PhoneHandlingEnabled : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PhoneHandlingEnabled : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoEndOfNumberTimeout : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AutoEndOfNumberTimeout : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AutoDialtone : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AutoDialtone : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoStopTonesOnOnHook : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AutoStopTonesOnOnHook : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoStopRingOnOffHook : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AutoStopRingOnOffHook : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoKeypadTones : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AutoKeypadTones : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoKeypadTonesMinimumDuration : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AutoKeypadTonesMinimumDuration : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AutoVolumeControl : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AutoVolumeControl : Proc(ITAutomatedPhoneControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoVolumeControlStep : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AutoVolumeControlStep : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AutoVolumeControlRepeatDelay : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AutoVolumeControlRepeatDelay : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AutoVolumeControlRepeatPeriod : Proc(ITAutomatedPhoneControl*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AutoVolumeControlRepeatPeriod : Proc(ITAutomatedPhoneControl*, Int32*, Win32cr::Foundation::HRESULT)
+    getter select_call : Proc(ITAutomatedPhoneControl*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter unselect_call : Proc(ITAutomatedPhoneControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_selected_calls : Proc(ITAutomatedPhoneControl*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SelectedCalls : Proc(ITAutomatedPhoneControl*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @start_tone, @stop_tone, @get_Tone, @start_ringer, @stop_ringer, @get_Ringer, @put_PhoneHandlingEnabled, @get_PhoneHandlingEnabled, @put_AutoEndOfNumberTimeout, @get_AutoEndOfNumberTimeout, @put_AutoDialtone, @get_AutoDialtone, @put_AutoStopTonesOnOnHook, @get_AutoStopTonesOnOnHook, @put_AutoStopRingOnOffHook, @get_AutoStopRingOnOffHook, @put_AutoKeypadTones, @get_AutoKeypadTones, @put_AutoKeypadTonesMinimumDuration, @get_AutoKeypadTonesMinimumDuration, @put_AutoVolumeControl, @get_AutoVolumeControl, @put_AutoVolumeControlStep, @get_AutoVolumeControlStep, @put_AutoVolumeControlRepeatDelay, @get_AutoVolumeControlRepeatDelay, @put_AutoVolumeControlRepeatPeriod, @get_AutoVolumeControlRepeatPeriod, @select_call, @unselect_call, @enumerate_selected_calls, @get_SelectedCalls)
+    end
+  end
 
   @[Extern]
-  record ITAutomatedPhoneControl, lpVtbl : ITAutomatedPhoneControlVtable* do
+  struct ITAutomatedPhoneControl
     GUID = LibC::GUID.new(0x1ee1af0e_u32, 0x6159_u16, 0x4a61_u16, StaticArray[0xb7_u8, 0x9b_u8, 0x6a_u8, 0x4b_u8, 0xa3_u8, 0xfc_u8, 0x9d_u8, 0xfc_u8])
+    getter lpVtbl : ITAutomatedPhoneControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAutomatedPhoneControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4458,38 +4506,42 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITBasicCallControlVtable,
-    query_interface : Proc(ITBasicCallControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITBasicCallControl*, UInt32),
-    release : Proc(ITBasicCallControl*, UInt32),
-    get_type_info_count : Proc(ITBasicCallControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITBasicCallControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITBasicCallControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITBasicCallControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    connect : Proc(ITBasicCallControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    answer : Proc(ITBasicCallControl*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(ITBasicCallControl*, Win32cr::Devices::Tapi::DISCONNECT_CODE, Win32cr::Foundation::HRESULT),
-    hold : Proc(ITBasicCallControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    handoff_direct : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    handoff_indirect : Proc(ITBasicCallControl*, Int32, Win32cr::Foundation::HRESULT),
-    conference : Proc(ITBasicCallControl*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    transfer : Proc(ITBasicCallControl*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    blind_transfer : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    swap_hold : Proc(ITBasicCallControl*, Void*, Win32cr::Foundation::HRESULT),
-    park_direct : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    park_indirect : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    unpark : Proc(ITBasicCallControl*, Win32cr::Foundation::HRESULT),
-    set_qos : Proc(ITBasicCallControl*, Int32, Win32cr::Devices::Tapi::QOS_SERVICE_LEVEL, Win32cr::Foundation::HRESULT),
-    pickup : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    dial : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    finish : Proc(ITBasicCallControl*, Win32cr::Devices::Tapi::FINISH_MODE, Win32cr::Foundation::HRESULT),
-    remove_from_conference : Proc(ITBasicCallControl*, Win32cr::Foundation::HRESULT)
-
+  struct ITBasicCallControlVtable
+    getter query_interface : Proc(ITBasicCallControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITBasicCallControl*, UInt32)
+    getter release : Proc(ITBasicCallControl*, UInt32)
+    getter get_type_info_count : Proc(ITBasicCallControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITBasicCallControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITBasicCallControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITBasicCallControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(ITBasicCallControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter answer : Proc(ITBasicCallControl*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(ITBasicCallControl*, Win32cr::Devices::Tapi::DISCONNECT_CODE, Win32cr::Foundation::HRESULT)
+    getter hold : Proc(ITBasicCallControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter handoff_direct : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter handoff_indirect : Proc(ITBasicCallControl*, Int32, Win32cr::Foundation::HRESULT)
+    getter conference : Proc(ITBasicCallControl*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter transfer : Proc(ITBasicCallControl*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter blind_transfer : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter swap_hold : Proc(ITBasicCallControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter park_direct : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter park_indirect : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter unpark : Proc(ITBasicCallControl*, Win32cr::Foundation::HRESULT)
+    getter set_qos : Proc(ITBasicCallControl*, Int32, Win32cr::Devices::Tapi::QOS_SERVICE_LEVEL, Win32cr::Foundation::HRESULT)
+    getter pickup : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter dial : Proc(ITBasicCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter finish : Proc(ITBasicCallControl*, Win32cr::Devices::Tapi::FINISH_MODE, Win32cr::Foundation::HRESULT)
+    getter remove_from_conference : Proc(ITBasicCallControl*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @connect, @answer, @disconnect, @hold, @handoff_direct, @handoff_indirect, @conference, @transfer, @blind_transfer, @swap_hold, @park_direct, @park_indirect, @unpark, @set_qos, @pickup, @dial, @finish, @remove_from_conference)
+    end
+  end
 
   @[Extern]
-  record ITBasicCallControl, lpVtbl : ITBasicCallControlVtable* do
+  struct ITBasicCallControl
     GUID = LibC::GUID.new(0xb1efc389_u32, 0x9355_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : ITBasicCallControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITBasicCallControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4569,33 +4621,37 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCallInfoVtable,
-    query_interface : Proc(ITCallInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCallInfo*, UInt32),
-    release : Proc(ITCallInfo*, UInt32),
-    get_type_info_count : Proc(ITCallInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCallInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCallInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCallInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(ITCallInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_CallState : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALL_STATE*, Win32cr::Foundation::HRESULT),
-    get_Privilege : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALL_PRIVILEGE*, Win32cr::Foundation::HRESULT),
-    get_CallHub : Proc(ITCallInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_CallInfoLong : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_LONG, Int32*, Win32cr::Foundation::HRESULT),
-    put_CallInfoLong : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_LONG, Int32, Win32cr::Foundation::HRESULT),
-    get_CallInfoString : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_STRING, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CallInfoString : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_STRING, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CallInfoBuffer : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_CallInfoBuffer : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_call_info_buffer : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_call_info_buffer : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    release_user_user_info : Proc(ITCallInfo*, Win32cr::Foundation::HRESULT)
-
+  struct ITCallInfoVtable
+    getter query_interface : Proc(ITCallInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCallInfo*, UInt32)
+    getter release : Proc(ITCallInfo*, UInt32)
+    getter get_type_info_count : Proc(ITCallInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCallInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCallInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCallInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(ITCallInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CallState : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALL_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Privilege : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALL_PRIVILEGE*, Win32cr::Foundation::HRESULT)
+    getter get_CallHub : Proc(ITCallInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CallInfoLong : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_LONG, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CallInfoLong : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_LONG, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CallInfoString : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_STRING, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CallInfoString : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_STRING, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CallInfoBuffer : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_CallInfoBuffer : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_call_info_buffer : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_call_info_buffer : Proc(ITCallInfo*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter release_user_user_info : Proc(ITCallInfo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Address, @get_CallState, @get_Privilege, @get_CallHub, @get_CallInfoLong, @put_CallInfoLong, @get_CallInfoString, @put_CallInfoString, @get_CallInfoBuffer, @put_CallInfoBuffer, @get_call_info_buffer, @set_call_info_buffer, @release_user_user_info)
+    end
+  end
 
   @[Extern]
-  record ITCallInfo, lpVtbl : ITCallInfoVtable* do
+  struct ITCallInfo
     GUID = LibC::GUID.new(0x350f85d1_u32, 0x1227_u16, 0x11d3_u16, StaticArray[0x83_u8, 0xd4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITCallInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCallInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4660,35 +4716,39 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCallInfo2Vtable,
-    query_interface : Proc(ITCallInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCallInfo2*, UInt32),
-    release : Proc(ITCallInfo2*, UInt32),
-    get_type_info_count : Proc(ITCallInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCallInfo2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCallInfo2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCallInfo2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(ITCallInfo2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CallState : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALL_STATE*, Win32cr::Foundation::HRESULT),
-    get_Privilege : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALL_PRIVILEGE*, Win32cr::Foundation::HRESULT),
-    get_CallHub : Proc(ITCallInfo2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CallInfoLong : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_LONG, Int32*, Win32cr::Foundation::HRESULT),
-    put_CallInfoLong : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_LONG, Int32, Win32cr::Foundation::HRESULT),
-    get_CallInfoString : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_STRING, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CallInfoString : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_STRING, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CallInfoBuffer : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_CallInfoBuffer : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_call_info_buffer : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_call_info_buffer : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    release_user_user_info : Proc(ITCallInfo2*, Win32cr::Foundation::HRESULT),
-    get_EventFilter : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::TAPI_EVENT, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EventFilter : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::TAPI_EVENT, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ITCallInfo2Vtable
+    getter query_interface : Proc(ITCallInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCallInfo2*, UInt32)
+    getter release : Proc(ITCallInfo2*, UInt32)
+    getter get_type_info_count : Proc(ITCallInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCallInfo2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCallInfo2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCallInfo2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(ITCallInfo2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CallState : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALL_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Privilege : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALL_PRIVILEGE*, Win32cr::Foundation::HRESULT)
+    getter get_CallHub : Proc(ITCallInfo2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CallInfoLong : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_LONG, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CallInfoLong : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_LONG, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CallInfoString : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_STRING, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CallInfoString : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_STRING, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CallInfoBuffer : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_CallInfoBuffer : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_call_info_buffer : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_call_info_buffer : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::CALLINFO_BUFFER, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter release_user_user_info : Proc(ITCallInfo2*, Win32cr::Foundation::HRESULT)
+    getter get_EventFilter : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::TAPI_EVENT, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EventFilter : Proc(ITCallInfo2*, Win32cr::Devices::Tapi::TAPI_EVENT, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Address, @get_CallState, @get_Privilege, @get_CallHub, @get_CallInfoLong, @put_CallInfoLong, @get_CallInfoString, @put_CallInfoString, @get_CallInfoBuffer, @put_CallInfoBuffer, @get_call_info_buffer, @set_call_info_buffer, @release_user_user_info, @get_EventFilter, @put_EventFilter)
+    end
+  end
 
   @[Extern]
-  record ITCallInfo2, lpVtbl : ITCallInfo2Vtable* do
+  struct ITCallInfo2
     GUID = LibC::GUID.new(0x94d70ca6_u32, 0x7ab0_u16, 0x4daa_u16, StaticArray[0x81_u8, 0xca_u8, 0xb8_u8, 0xf8_u8, 0x64_u8, 0x3f_u8, 0xae_u8, 0xc1_u8])
+    getter lpVtbl : ITCallInfo2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCallInfo2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4759,26 +4819,30 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTerminalVtable,
-    query_interface : Proc(ITTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTerminal*, UInt32),
-    release : Proc(ITTerminal*, UInt32),
-    get_type_info_count : Proc(ITTerminal*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTerminal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTerminal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTerminal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITTerminal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ITTerminal*, Win32cr::Devices::Tapi::TERMINAL_STATE*, Win32cr::Foundation::HRESULT),
-    get_TerminalType : Proc(ITTerminal*, Win32cr::Devices::Tapi::TERMINAL_TYPE*, Win32cr::Foundation::HRESULT),
-    get_TerminalClass : Proc(ITTerminal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MediaType : Proc(ITTerminal*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Direction : Proc(ITTerminal*, Win32cr::Devices::Tapi::TERMINAL_DIRECTION*, Win32cr::Foundation::HRESULT)
-
+  struct ITTerminalVtable
+    getter query_interface : Proc(ITTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTerminal*, UInt32)
+    getter release : Proc(ITTerminal*, UInt32)
+    getter get_type_info_count : Proc(ITTerminal*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTerminal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTerminal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTerminal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITTerminal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ITTerminal*, Win32cr::Devices::Tapi::TERMINAL_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_TerminalType : Proc(ITTerminal*, Win32cr::Devices::Tapi::TERMINAL_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_TerminalClass : Proc(ITTerminal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MediaType : Proc(ITTerminal*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Direction : Proc(ITTerminal*, Win32cr::Devices::Tapi::TERMINAL_DIRECTION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_State, @get_TerminalType, @get_TerminalClass, @get_MediaType, @get_Direction)
+    end
+  end
 
   @[Extern]
-  record ITTerminal, lpVtbl : ITTerminalVtable* do
+  struct ITTerminal
     GUID = LibC::GUID.new(0xb1efc38a_u32, 0x9355_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : ITTerminalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTerminal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4822,26 +4886,30 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITMultiTrackTerminalVtable,
-    query_interface : Proc(ITMultiTrackTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITMultiTrackTerminal*, UInt32),
-    release : Proc(ITMultiTrackTerminal*, UInt32),
-    get_type_info_count : Proc(ITMultiTrackTerminal*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITMultiTrackTerminal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITMultiTrackTerminal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITMultiTrackTerminal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_TrackTerminals : Proc(ITMultiTrackTerminal*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_track_terminals : Proc(ITMultiTrackTerminal*, Void**, Win32cr::Foundation::HRESULT),
-    create_track_terminal : Proc(ITMultiTrackTerminal*, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT),
-    get_MediaTypesInUse : Proc(ITMultiTrackTerminal*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DirectionsInUse : Proc(ITMultiTrackTerminal*, Win32cr::Devices::Tapi::TERMINAL_DIRECTION*, Win32cr::Foundation::HRESULT),
-    remove_track_terminal : Proc(ITMultiTrackTerminal*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITMultiTrackTerminalVtable
+    getter query_interface : Proc(ITMultiTrackTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITMultiTrackTerminal*, UInt32)
+    getter release : Proc(ITMultiTrackTerminal*, UInt32)
+    getter get_type_info_count : Proc(ITMultiTrackTerminal*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITMultiTrackTerminal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITMultiTrackTerminal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITMultiTrackTerminal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_TrackTerminals : Proc(ITMultiTrackTerminal*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_track_terminals : Proc(ITMultiTrackTerminal*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_track_terminal : Proc(ITMultiTrackTerminal*, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MediaTypesInUse : Proc(ITMultiTrackTerminal*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DirectionsInUse : Proc(ITMultiTrackTerminal*, Win32cr::Devices::Tapi::TERMINAL_DIRECTION*, Win32cr::Foundation::HRESULT)
+    getter remove_track_terminal : Proc(ITMultiTrackTerminal*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_TrackTerminals, @enumerate_track_terminals, @create_track_terminal, @get_MediaTypesInUse, @get_DirectionsInUse, @remove_track_terminal)
+    end
+  end
 
   @[Extern]
-  record ITMultiTrackTerminal, lpVtbl : ITMultiTrackTerminalVtable* do
+  struct ITMultiTrackTerminal
     GUID = LibC::GUID.new(0xfe040091_u32, 0xade8_u16, 0x4072_u16, StaticArray[0x95_u8, 0xc9_u8, 0xbf_u8, 0x7d_u8, 0xe8_u8, 0xc5_u8, 0x4b_u8, 0x44_u8])
+    getter lpVtbl : ITMultiTrackTerminalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITMultiTrackTerminal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4885,26 +4953,30 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITFileTrackVtable,
-    query_interface : Proc(ITFileTrack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITFileTrack*, UInt32),
-    release : Proc(ITFileTrack*, UInt32),
-    get_type_info_count : Proc(ITFileTrack*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITFileTrack*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITFileTrack*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITFileTrack*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Format : Proc(ITFileTrack*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT),
-    put_Format : Proc(ITFileTrack*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    get_ControllingTerminal : Proc(ITFileTrack*, Void**, Win32cr::Foundation::HRESULT),
-    get_AudioFormatForScripting : Proc(ITFileTrack*, Void**, Win32cr::Foundation::HRESULT),
-    put_AudioFormatForScripting : Proc(ITFileTrack*, Void*, Win32cr::Foundation::HRESULT),
-    get_EmptyAudioFormatForScripting : Proc(ITFileTrack*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITFileTrackVtable
+    getter query_interface : Proc(ITFileTrack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITFileTrack*, UInt32)
+    getter release : Proc(ITFileTrack*, UInt32)
+    getter get_type_info_count : Proc(ITFileTrack*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITFileTrack*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITFileTrack*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITFileTrack*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Format : Proc(ITFileTrack*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT)
+    getter put_Format : Proc(ITFileTrack*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_ControllingTerminal : Proc(ITFileTrack*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AudioFormatForScripting : Proc(ITFileTrack*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_AudioFormatForScripting : Proc(ITFileTrack*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_EmptyAudioFormatForScripting : Proc(ITFileTrack*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Format, @put_Format, @get_ControllingTerminal, @get_AudioFormatForScripting, @put_AudioFormatForScripting, @get_EmptyAudioFormatForScripting)
+    end
+  end
 
   @[Extern]
-  record ITFileTrack, lpVtbl : ITFileTrackVtable* do
+  struct ITFileTrack
     GUID = LibC::GUID.new(0x31ca6ea9_u32, 0xc08a_u16, 0x4bea_u16, StaticArray[0x88_u8, 0x11_u8, 0x8e_u8, 0x9c_u8, 0x1b_u8, 0xa3_u8, 0xea_u8, 0x3a_u8])
+    getter lpVtbl : ITFileTrackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITFileTrack*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4948,22 +5020,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITMediaPlaybackVtable,
-    query_interface : Proc(ITMediaPlayback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITMediaPlayback*, UInt32),
-    release : Proc(ITMediaPlayback*, UInt32),
-    get_type_info_count : Proc(ITMediaPlayback*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITMediaPlayback*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITMediaPlayback*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITMediaPlayback*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_PlayList : Proc(ITMediaPlayback*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PlayList : Proc(ITMediaPlayback*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITMediaPlaybackVtable
+    getter query_interface : Proc(ITMediaPlayback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITMediaPlayback*, UInt32)
+    getter release : Proc(ITMediaPlayback*, UInt32)
+    getter get_type_info_count : Proc(ITMediaPlayback*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITMediaPlayback*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITMediaPlayback*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITMediaPlayback*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_PlayList : Proc(ITMediaPlayback*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PlayList : Proc(ITMediaPlayback*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_PlayList, @get_PlayList)
+    end
+  end
 
   @[Extern]
-  record ITMediaPlayback, lpVtbl : ITMediaPlaybackVtable* do
+  struct ITMediaPlayback
     GUID = LibC::GUID.new(0x627e8ae6_u32, 0xae4c_u16, 0x4a69_u16, StaticArray[0xbb_u8, 0x63_u8, 0x2a_u8, 0xd6_u8, 0x25_u8, 0x40_u8, 0x4b_u8, 0x77_u8])
+    getter lpVtbl : ITMediaPlaybackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITMediaPlayback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4995,22 +5071,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITMediaRecordVtable,
-    query_interface : Proc(ITMediaRecord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITMediaRecord*, UInt32),
-    release : Proc(ITMediaRecord*, UInt32),
-    get_type_info_count : Proc(ITMediaRecord*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITMediaRecord*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITMediaRecord*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITMediaRecord*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FileName : Proc(ITMediaRecord*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FileName : Proc(ITMediaRecord*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITMediaRecordVtable
+    getter query_interface : Proc(ITMediaRecord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITMediaRecord*, UInt32)
+    getter release : Proc(ITMediaRecord*, UInt32)
+    getter get_type_info_count : Proc(ITMediaRecord*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITMediaRecord*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITMediaRecord*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITMediaRecord*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FileName : Proc(ITMediaRecord*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FileName : Proc(ITMediaRecord*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_FileName, @get_FileName)
+    end
+  end
 
   @[Extern]
-  record ITMediaRecord, lpVtbl : ITMediaRecordVtable* do
+  struct ITMediaRecord
     GUID = LibC::GUID.new(0xf5dd4592_u32, 0x5476_u16, 0x4cc1_u16, StaticArray[0x9d_u8, 0x4d_u8, 0xfa_u8, 0xd3_u8, 0xee_u8, 0xfe_u8, 0x7d_u8, 0xb2_u8])
+    getter lpVtbl : ITMediaRecordVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITMediaRecord*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5042,24 +5122,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITMediaControlVtable,
-    query_interface : Proc(ITMediaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITMediaControl*, UInt32),
-    release : Proc(ITMediaControl*, UInt32),
-    get_type_info_count : Proc(ITMediaControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITMediaControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITMediaControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITMediaControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    start : Proc(ITMediaControl*, Win32cr::Foundation::HRESULT),
-    stop : Proc(ITMediaControl*, Win32cr::Foundation::HRESULT),
-    pause : Proc(ITMediaControl*, Win32cr::Foundation::HRESULT),
-    get_MediaState : Proc(ITMediaControl*, Win32cr::Devices::Tapi::TERMINAL_MEDIA_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct ITMediaControlVtable
+    getter query_interface : Proc(ITMediaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITMediaControl*, UInt32)
+    getter release : Proc(ITMediaControl*, UInt32)
+    getter get_type_info_count : Proc(ITMediaControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITMediaControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITMediaControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITMediaControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(ITMediaControl*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(ITMediaControl*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(ITMediaControl*, Win32cr::Foundation::HRESULT)
+    getter get_MediaState : Proc(ITMediaControl*, Win32cr::Devices::Tapi::TERMINAL_MEDIA_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @start, @stop, @pause, @get_MediaState)
+    end
+  end
 
   @[Extern]
-  record ITMediaControl, lpVtbl : ITMediaControlVtable* do
+  struct ITMediaControl
     GUID = LibC::GUID.new(0xc445dde8_u32, 0x5199_u16, 0x4bc7_u16, StaticArray[0x98_u8, 0x7_u8, 0x5f_u8, 0xfb_u8, 0x92_u8, 0xe4_u8, 0x2e_u8, 0x9_u8])
+    getter lpVtbl : ITMediaControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITMediaControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5097,24 +5181,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITBasicAudioTerminalVtable,
-    query_interface : Proc(ITBasicAudioTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITBasicAudioTerminal*, UInt32),
-    release : Proc(ITBasicAudioTerminal*, UInt32),
-    get_type_info_count : Proc(ITBasicAudioTerminal*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITBasicAudioTerminal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITBasicAudioTerminal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITBasicAudioTerminal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Volume : Proc(ITBasicAudioTerminal*, Int32, Win32cr::Foundation::HRESULT),
-    get_Volume : Proc(ITBasicAudioTerminal*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Balance : Proc(ITBasicAudioTerminal*, Int32, Win32cr::Foundation::HRESULT),
-    get_Balance : Proc(ITBasicAudioTerminal*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITBasicAudioTerminalVtable
+    getter query_interface : Proc(ITBasicAudioTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITBasicAudioTerminal*, UInt32)
+    getter release : Proc(ITBasicAudioTerminal*, UInt32)
+    getter get_type_info_count : Proc(ITBasicAudioTerminal*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITBasicAudioTerminal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITBasicAudioTerminal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITBasicAudioTerminal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Volume : Proc(ITBasicAudioTerminal*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Volume : Proc(ITBasicAudioTerminal*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Balance : Proc(ITBasicAudioTerminal*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Balance : Proc(ITBasicAudioTerminal*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_Volume, @get_Volume, @put_Balance, @get_Balance)
+    end
+  end
 
   @[Extern]
-  record ITBasicAudioTerminal, lpVtbl : ITBasicAudioTerminalVtable* do
+  struct ITBasicAudioTerminal
     GUID = LibC::GUID.new(0xb1efc38d_u32, 0x9355_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : ITBasicAudioTerminalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITBasicAudioTerminal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5152,21 +5240,25 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITStaticAudioTerminalVtable,
-    query_interface : Proc(ITStaticAudioTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITStaticAudioTerminal*, UInt32),
-    release : Proc(ITStaticAudioTerminal*, UInt32),
-    get_type_info_count : Proc(ITStaticAudioTerminal*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITStaticAudioTerminal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITStaticAudioTerminal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITStaticAudioTerminal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_WaveId : Proc(ITStaticAudioTerminal*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITStaticAudioTerminalVtable
+    getter query_interface : Proc(ITStaticAudioTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITStaticAudioTerminal*, UInt32)
+    getter release : Proc(ITStaticAudioTerminal*, UInt32)
+    getter get_type_info_count : Proc(ITStaticAudioTerminal*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITStaticAudioTerminal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITStaticAudioTerminal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITStaticAudioTerminal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_WaveId : Proc(ITStaticAudioTerminal*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_WaveId)
+    end
+  end
 
   @[Extern]
-  record ITStaticAudioTerminal, lpVtbl : ITStaticAudioTerminalVtable* do
+  struct ITStaticAudioTerminal
     GUID = LibC::GUID.new(0xa86b7871_u32, 0xd14c_u16, 0x48e6_u16, StaticArray[0x92_u8, 0x2e_u8, 0xa8_u8, 0xd1_u8, 0x5f_u8, 0x98_u8, 0x48_u8, 0x0_u8])
+    getter lpVtbl : ITStaticAudioTerminalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITStaticAudioTerminal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5195,25 +5287,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCallHubVtable,
-    query_interface : Proc(ITCallHub*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCallHub*, UInt32),
-    release : Proc(ITCallHub*, UInt32),
-    get_type_info_count : Proc(ITCallHub*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCallHub*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCallHub*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCallHub*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    clear : Proc(ITCallHub*, Win32cr::Foundation::HRESULT),
-    enumerate_calls : Proc(ITCallHub*, Void**, Win32cr::Foundation::HRESULT),
-    get_Calls : Proc(ITCallHub*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_NumCalls : Proc(ITCallHub*, Int32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ITCallHub*, Win32cr::Devices::Tapi::CALLHUB_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct ITCallHubVtable
+    getter query_interface : Proc(ITCallHub*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCallHub*, UInt32)
+    getter release : Proc(ITCallHub*, UInt32)
+    getter get_type_info_count : Proc(ITCallHub*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCallHub*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCallHub*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCallHub*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ITCallHub*, Win32cr::Foundation::HRESULT)
+    getter enumerate_calls : Proc(ITCallHub*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Calls : Proc(ITCallHub*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_NumCalls : Proc(ITCallHub*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ITCallHub*, Win32cr::Devices::Tapi::CALLHUB_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @clear, @enumerate_calls, @get_Calls, @get_NumCalls, @get_State)
+    end
+  end
 
   @[Extern]
-  record ITCallHub, lpVtbl : ITCallHubVtable* do
+  struct ITCallHub
     GUID = LibC::GUID.new(0xa3c1544e_u32, 0x5b92_u16, 0x11d1_u16, StaticArray[0x8f_u8, 0x4e_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITCallHubVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCallHub*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5254,19 +5350,23 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITLegacyAddressMediaControlVtable,
-    query_interface : Proc(ITLegacyAddressMediaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITLegacyAddressMediaControl*, UInt32),
-    release : Proc(ITLegacyAddressMediaControl*, UInt32),
-    get_id : Proc(ITLegacyAddressMediaControl*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_dev_config : Proc(ITLegacyAddressMediaControl*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_dev_config : Proc(ITLegacyAddressMediaControl*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct ITLegacyAddressMediaControlVtable
+    getter query_interface : Proc(ITLegacyAddressMediaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITLegacyAddressMediaControl*, UInt32)
+    getter release : Proc(ITLegacyAddressMediaControl*, UInt32)
+    getter get_id : Proc(ITLegacyAddressMediaControl*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_dev_config : Proc(ITLegacyAddressMediaControl*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_dev_config : Proc(ITLegacyAddressMediaControl*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @get_dev_config, @set_dev_config)
+    end
+  end
 
   @[Extern]
-  record ITLegacyAddressMediaControl, lpVtbl : ITLegacyAddressMediaControlVtable* do
+  struct ITLegacyAddressMediaControl
     GUID = LibC::GUID.new(0xab493640_u32, 0x4c0b_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x46_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITLegacyAddressMediaControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITLegacyAddressMediaControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5289,25 +5389,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITPrivateEventVtable,
-    query_interface : Proc(ITPrivateEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITPrivateEvent*, UInt32),
-    release : Proc(ITPrivateEvent*, UInt32),
-    get_type_info_count : Proc(ITPrivateEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITPrivateEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITPrivateEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITPrivateEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(ITPrivateEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITPrivateEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_CallHub : Proc(ITPrivateEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_EventCode : Proc(ITPrivateEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_EventInterface : Proc(ITPrivateEvent*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITPrivateEventVtable
+    getter query_interface : Proc(ITPrivateEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITPrivateEvent*, UInt32)
+    getter release : Proc(ITPrivateEvent*, UInt32)
+    getter get_type_info_count : Proc(ITPrivateEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITPrivateEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITPrivateEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITPrivateEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(ITPrivateEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITPrivateEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CallHub : Proc(ITPrivateEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_EventCode : Proc(ITPrivateEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_EventInterface : Proc(ITPrivateEvent*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Address, @get_Call, @get_CallHub, @get_EventCode, @get_EventInterface)
+    end
+  end
 
   @[Extern]
-  record ITPrivateEvent, lpVtbl : ITPrivateEventVtable* do
+  struct ITPrivateEvent
     GUID = LibC::GUID.new(0xe269cd0_u32, 0x10d4_u16, 0x4121_u16, StaticArray[0x9c_u8, 0x22_u8, 0x9c_u8, 0x85_u8, 0xd6_u8, 0x25_u8, 0x65_u8, 0xd_u8])
+    getter lpVtbl : ITPrivateEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITPrivateEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5348,21 +5452,25 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITLegacyAddressMediaControl2Vtable,
-    query_interface : Proc(ITLegacyAddressMediaControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITLegacyAddressMediaControl2*, UInt32),
-    release : Proc(ITLegacyAddressMediaControl2*, UInt32),
-    get_id : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_dev_config : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_dev_config : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    config_dialog : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    config_dialog_edit : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
-
+  struct ITLegacyAddressMediaControl2Vtable
+    getter query_interface : Proc(ITLegacyAddressMediaControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITLegacyAddressMediaControl2*, UInt32)
+    getter release : Proc(ITLegacyAddressMediaControl2*, UInt32)
+    getter get_id : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_dev_config : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_dev_config : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter config_dialog : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter config_dialog_edit : Proc(ITLegacyAddressMediaControl2*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @get_dev_config, @set_dev_config, @config_dialog, @config_dialog_edit)
+    end
+  end
 
   @[Extern]
-  record ITLegacyAddressMediaControl2, lpVtbl : ITLegacyAddressMediaControl2Vtable* do
+  struct ITLegacyAddressMediaControl2
     GUID = LibC::GUID.new(0xb0ee512b_u32, 0xa531_u16, 0x409e_u16, StaticArray[0x9d_u8, 0xd9_u8, 0x40_u8, 0x99_u8, 0xfe_u8, 0x86_u8, 0xc7_u8, 0x38_u8])
+    getter lpVtbl : ITLegacyAddressMediaControl2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITLegacyAddressMediaControl2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5391,25 +5499,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITLegacyCallMediaControlVtable,
-    query_interface : Proc(ITLegacyCallMediaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITLegacyCallMediaControl*, UInt32),
-    release : Proc(ITLegacyCallMediaControl*, UInt32),
-    get_type_info_count : Proc(ITLegacyCallMediaControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITLegacyCallMediaControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITLegacyCallMediaControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITLegacyCallMediaControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    detect_digits : Proc(ITLegacyCallMediaControl*, Int32, Win32cr::Foundation::HRESULT),
-    generate_digits : Proc(ITLegacyCallMediaControl*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ITLegacyCallMediaControl*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_media_type : Proc(ITLegacyCallMediaControl*, Int32, Win32cr::Foundation::HRESULT),
-    monitor_media : Proc(ITLegacyCallMediaControl*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITLegacyCallMediaControlVtable
+    getter query_interface : Proc(ITLegacyCallMediaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITLegacyCallMediaControl*, UInt32)
+    getter release : Proc(ITLegacyCallMediaControl*, UInt32)
+    getter get_type_info_count : Proc(ITLegacyCallMediaControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITLegacyCallMediaControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITLegacyCallMediaControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITLegacyCallMediaControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter detect_digits : Proc(ITLegacyCallMediaControl*, Int32, Win32cr::Foundation::HRESULT)
+    getter generate_digits : Proc(ITLegacyCallMediaControl*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ITLegacyCallMediaControl*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_media_type : Proc(ITLegacyCallMediaControl*, Int32, Win32cr::Foundation::HRESULT)
+    getter monitor_media : Proc(ITLegacyCallMediaControl*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @detect_digits, @generate_digits, @get_id, @set_media_type, @monitor_media)
+    end
+  end
 
   @[Extern]
-  record ITLegacyCallMediaControl, lpVtbl : ITLegacyCallMediaControlVtable* do
+  struct ITLegacyCallMediaControl
     GUID = LibC::GUID.new(0xd624582f_u32, 0xcc23_u16, 0x4436_u16, StaticArray[0xb8_u8, 0xa5_u8, 0x47_u8, 0xc6_u8, 0x25_u8, 0xc8_u8, 0x4_u8, 0x5d_u8])
+    getter lpVtbl : ITLegacyCallMediaControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITLegacyCallMediaControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5450,35 +5562,39 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITLegacyCallMediaControl2Vtable,
-    query_interface : Proc(ITLegacyCallMediaControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITLegacyCallMediaControl2*, UInt32),
-    release : Proc(ITLegacyCallMediaControl2*, UInt32),
-    get_type_info_count : Proc(ITLegacyCallMediaControl2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITLegacyCallMediaControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITLegacyCallMediaControl2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITLegacyCallMediaControl2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    detect_digits : Proc(ITLegacyCallMediaControl2*, Int32, Win32cr::Foundation::HRESULT),
-    generate_digits : Proc(ITLegacyCallMediaControl2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ITLegacyCallMediaControl2*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_media_type : Proc(ITLegacyCallMediaControl2*, Int32, Win32cr::Foundation::HRESULT),
-    monitor_media : Proc(ITLegacyCallMediaControl2*, Int32, Win32cr::Foundation::HRESULT),
-    generate_digits2 : Proc(ITLegacyCallMediaControl2*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    gather_digits : Proc(ITLegacyCallMediaControl2*, Int32, Int32, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    detect_tones : Proc(ITLegacyCallMediaControl2*, Win32cr::Devices::Tapi::TAPI_DETECTTONE*, Int32, Win32cr::Foundation::HRESULT),
-    detect_tones_by_collection : Proc(ITLegacyCallMediaControl2*, Void*, Win32cr::Foundation::HRESULT),
-    generate_tone : Proc(ITLegacyCallMediaControl2*, Win32cr::Devices::Tapi::TAPI_TONEMODE, Int32, Win32cr::Foundation::HRESULT),
-    generate_custom_tones : Proc(ITLegacyCallMediaControl2*, Win32cr::Devices::Tapi::TAPI_CUSTOMTONE*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    generate_custom_tones_by_collection : Proc(ITLegacyCallMediaControl2*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    create_detect_tone_object : Proc(ITLegacyCallMediaControl2*, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_tone_object : Proc(ITLegacyCallMediaControl2*, Void**, Win32cr::Foundation::HRESULT),
-    get_id_as_variant : Proc(ITLegacyCallMediaControl2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITLegacyCallMediaControl2Vtable
+    getter query_interface : Proc(ITLegacyCallMediaControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITLegacyCallMediaControl2*, UInt32)
+    getter release : Proc(ITLegacyCallMediaControl2*, UInt32)
+    getter get_type_info_count : Proc(ITLegacyCallMediaControl2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITLegacyCallMediaControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITLegacyCallMediaControl2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITLegacyCallMediaControl2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter detect_digits : Proc(ITLegacyCallMediaControl2*, Int32, Win32cr::Foundation::HRESULT)
+    getter generate_digits : Proc(ITLegacyCallMediaControl2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ITLegacyCallMediaControl2*, Win32cr::Foundation::BSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_media_type : Proc(ITLegacyCallMediaControl2*, Int32, Win32cr::Foundation::HRESULT)
+    getter monitor_media : Proc(ITLegacyCallMediaControl2*, Int32, Win32cr::Foundation::HRESULT)
+    getter generate_digits2 : Proc(ITLegacyCallMediaControl2*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter gather_digits : Proc(ITLegacyCallMediaControl2*, Int32, Int32, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter detect_tones : Proc(ITLegacyCallMediaControl2*, Win32cr::Devices::Tapi::TAPI_DETECTTONE*, Int32, Win32cr::Foundation::HRESULT)
+    getter detect_tones_by_collection : Proc(ITLegacyCallMediaControl2*, Void*, Win32cr::Foundation::HRESULT)
+    getter generate_tone : Proc(ITLegacyCallMediaControl2*, Win32cr::Devices::Tapi::TAPI_TONEMODE, Int32, Win32cr::Foundation::HRESULT)
+    getter generate_custom_tones : Proc(ITLegacyCallMediaControl2*, Win32cr::Devices::Tapi::TAPI_CUSTOMTONE*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter generate_custom_tones_by_collection : Proc(ITLegacyCallMediaControl2*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter create_detect_tone_object : Proc(ITLegacyCallMediaControl2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_tone_object : Proc(ITLegacyCallMediaControl2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id_as_variant : Proc(ITLegacyCallMediaControl2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @detect_digits, @generate_digits, @get_id, @set_media_type, @monitor_media, @generate_digits2, @gather_digits, @detect_tones, @detect_tones_by_collection, @generate_tone, @generate_custom_tones, @generate_custom_tones_by_collection, @create_detect_tone_object, @create_custom_tone_object, @get_id_as_variant)
+    end
+  end
 
   @[Extern]
-  record ITLegacyCallMediaControl2, lpVtbl : ITLegacyCallMediaControl2Vtable* do
+  struct ITLegacyCallMediaControl2
     GUID = LibC::GUID.new(0x57ca332d_u32, 0x7bc2_u16, 0x44f1_u16, StaticArray[0xa6_u8, 0xc_u8, 0x93_u8, 0x6f_u8, 0xe8_u8, 0xd7_u8, 0xce_u8, 0x73_u8])
+    getter lpVtbl : ITLegacyCallMediaControl2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITLegacyCallMediaControl2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5549,26 +5665,30 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITDetectToneVtable,
-    query_interface : Proc(ITDetectTone*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITDetectTone*, UInt32),
-    release : Proc(ITDetectTone*, UInt32),
-    get_type_info_count : Proc(ITDetectTone*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITDetectTone*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITDetectTone*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITDetectTone*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AppSpecific : Proc(ITDetectTone*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AppSpecific : Proc(ITDetectTone*, Int32, Win32cr::Foundation::HRESULT),
-    get_Duration : Proc(ITDetectTone*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Duration : Proc(ITDetectTone*, Int32, Win32cr::Foundation::HRESULT),
-    get_Frequency : Proc(ITDetectTone*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    put_Frequency : Proc(ITDetectTone*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITDetectToneVtable
+    getter query_interface : Proc(ITDetectTone*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITDetectTone*, UInt32)
+    getter release : Proc(ITDetectTone*, UInt32)
+    getter get_type_info_count : Proc(ITDetectTone*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITDetectTone*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITDetectTone*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITDetectTone*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AppSpecific : Proc(ITDetectTone*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AppSpecific : Proc(ITDetectTone*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Duration : Proc(ITDetectTone*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Duration : Proc(ITDetectTone*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Frequency : Proc(ITDetectTone*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Frequency : Proc(ITDetectTone*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AppSpecific, @put_AppSpecific, @get_Duration, @put_Duration, @get_Frequency, @put_Frequency)
+    end
+  end
 
   @[Extern]
-  record ITDetectTone, lpVtbl : ITDetectToneVtable* do
+  struct ITDetectTone
     GUID = LibC::GUID.new(0x961f79bd_u32, 0x3097_u16, 0x49df_u16, StaticArray[0xa1_u8, 0xd6_u8, 0x90_u8, 0x9b_u8, 0x77_u8, 0xe8_u8, 0x9c_u8, 0xa0_u8])
+    getter lpVtbl : ITDetectToneVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITDetectTone*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5612,28 +5732,32 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCustomToneVtable,
-    query_interface : Proc(ITCustomTone*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCustomTone*, UInt32),
-    release : Proc(ITCustomTone*, UInt32),
-    get_type_info_count : Proc(ITCustomTone*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCustomTone*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCustomTone*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCustomTone*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Frequency : Proc(ITCustomTone*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Frequency : Proc(ITCustomTone*, Int32, Win32cr::Foundation::HRESULT),
-    get_CadenceOn : Proc(ITCustomTone*, Int32*, Win32cr::Foundation::HRESULT),
-    put_CadenceOn : Proc(ITCustomTone*, Int32, Win32cr::Foundation::HRESULT),
-    get_CadenceOff : Proc(ITCustomTone*, Int32*, Win32cr::Foundation::HRESULT),
-    put_CadenceOff : Proc(ITCustomTone*, Int32, Win32cr::Foundation::HRESULT),
-    get_Volume : Proc(ITCustomTone*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Volume : Proc(ITCustomTone*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITCustomToneVtable
+    getter query_interface : Proc(ITCustomTone*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCustomTone*, UInt32)
+    getter release : Proc(ITCustomTone*, UInt32)
+    getter get_type_info_count : Proc(ITCustomTone*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCustomTone*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCustomTone*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCustomTone*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Frequency : Proc(ITCustomTone*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Frequency : Proc(ITCustomTone*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CadenceOn : Proc(ITCustomTone*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CadenceOn : Proc(ITCustomTone*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CadenceOff : Proc(ITCustomTone*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CadenceOff : Proc(ITCustomTone*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Volume : Proc(ITCustomTone*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Volume : Proc(ITCustomTone*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Frequency, @put_Frequency, @get_CadenceOn, @put_CadenceOn, @get_CadenceOff, @put_CadenceOff, @get_Volume, @put_Volume)
+    end
+  end
 
   @[Extern]
-  record ITCustomTone, lpVtbl : ITCustomToneVtable* do
+  struct ITCustomTone
     GUID = LibC::GUID.new(0x357ad764_u32, 0xb3c6_u16, 0x4b2a_u16, StaticArray[0x8f_u8, 0xa5_u8, 0x7_u8, 0x22_u8, 0x82_u8, 0x7a_u8, 0x92_u8, 0x54_u8])
+    getter lpVtbl : ITCustomToneVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCustomTone*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5683,20 +5807,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumPhoneVtable,
-    query_interface : Proc(IEnumPhone*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumPhone*, UInt32),
-    release : Proc(IEnumPhone*, UInt32),
-    next__ : Proc(IEnumPhone*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumPhone*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumPhone*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumPhone*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumPhoneVtable
+    getter query_interface : Proc(IEnumPhone*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumPhone*, UInt32)
+    getter release : Proc(IEnumPhone*, UInt32)
+    getter next__ : Proc(IEnumPhone*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumPhone*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumPhone*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumPhone*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumPhone, lpVtbl : IEnumPhoneVtable* do
+  struct IEnumPhone
     GUID = LibC::GUID.new(0xf15b7669_u32, 0x4780_u16, 0x4595_u16, StaticArray[0x8c_u8, 0x89_u8, 0xfb_u8, 0x36_u8, 0x9c_u8, 0x8c_u8, 0xf7_u8, 0xaa_u8])
+    getter lpVtbl : IEnumPhoneVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumPhone*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5722,20 +5850,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumTerminalVtable,
-    query_interface : Proc(IEnumTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTerminal*, UInt32),
-    release : Proc(IEnumTerminal*, UInt32),
-    next__ : Proc(IEnumTerminal*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTerminal*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTerminal*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumTerminal*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTerminalVtable
+    getter query_interface : Proc(IEnumTerminal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTerminal*, UInt32)
+    getter release : Proc(IEnumTerminal*, UInt32)
+    getter next__ : Proc(IEnumTerminal*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTerminal*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTerminal*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumTerminal*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumTerminal, lpVtbl : IEnumTerminalVtable* do
+  struct IEnumTerminal
     GUID = LibC::GUID.new(0xae269cf4_u32, 0x935e_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : IEnumTerminalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTerminal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5761,20 +5893,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumTerminalClassVtable,
-    query_interface : Proc(IEnumTerminalClass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTerminalClass*, UInt32),
-    release : Proc(IEnumTerminalClass*, UInt32),
-    next__ : Proc(IEnumTerminalClass*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTerminalClass*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTerminalClass*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumTerminalClass*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTerminalClassVtable
+    getter query_interface : Proc(IEnumTerminalClass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTerminalClass*, UInt32)
+    getter release : Proc(IEnumTerminalClass*, UInt32)
+    getter next__ : Proc(IEnumTerminalClass*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTerminalClass*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTerminalClass*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumTerminalClass*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumTerminalClass, lpVtbl : IEnumTerminalClassVtable* do
+  struct IEnumTerminalClass
     GUID = LibC::GUID.new(0xae269cf5_u32, 0x935e_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : IEnumTerminalClassVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTerminalClass*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5800,20 +5936,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumCallVtable,
-    query_interface : Proc(IEnumCall*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumCall*, UInt32),
-    release : Proc(IEnumCall*, UInt32),
-    next__ : Proc(IEnumCall*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumCall*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumCall*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumCall*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumCallVtable
+    getter query_interface : Proc(IEnumCall*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumCall*, UInt32)
+    getter release : Proc(IEnumCall*, UInt32)
+    getter next__ : Proc(IEnumCall*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumCall*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumCall*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumCall*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumCall, lpVtbl : IEnumCallVtable* do
+  struct IEnumCall
     GUID = LibC::GUID.new(0xae269cf6_u32, 0x935e_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : IEnumCallVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumCall*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5839,20 +5979,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumAddressVtable,
-    query_interface : Proc(IEnumAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumAddress*, UInt32),
-    release : Proc(IEnumAddress*, UInt32),
-    next__ : Proc(IEnumAddress*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumAddress*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumAddress*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumAddress*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumAddressVtable
+    getter query_interface : Proc(IEnumAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumAddress*, UInt32)
+    getter release : Proc(IEnumAddress*, UInt32)
+    getter next__ : Proc(IEnumAddress*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumAddress*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumAddress*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumAddress*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumAddress, lpVtbl : IEnumAddressVtable* do
+  struct IEnumAddress
     GUID = LibC::GUID.new(0x1666fca1_u32, 0x9363_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : IEnumAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5878,20 +6022,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumCallHubVtable,
-    query_interface : Proc(IEnumCallHub*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumCallHub*, UInt32),
-    release : Proc(IEnumCallHub*, UInt32),
-    next__ : Proc(IEnumCallHub*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumCallHub*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumCallHub*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumCallHub*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumCallHubVtable
+    getter query_interface : Proc(IEnumCallHub*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumCallHub*, UInt32)
+    getter release : Proc(IEnumCallHub*, UInt32)
+    getter next__ : Proc(IEnumCallHub*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumCallHub*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumCallHub*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumCallHub*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumCallHub, lpVtbl : IEnumCallHubVtable* do
+  struct IEnumCallHub
     GUID = LibC::GUID.new(0xa3c15450_u32, 0x5b92_u16, 0x11d1_u16, StaticArray[0x8f_u8, 0x4e_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : IEnumCallHubVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumCallHub*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5917,20 +6065,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumBstrVtable,
-    query_interface : Proc(IEnumBstr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumBstr*, UInt32),
-    release : Proc(IEnumBstr*, UInt32),
-    next__ : Proc(IEnumBstr*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumBstr*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumBstr*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumBstr*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumBstrVtable
+    getter query_interface : Proc(IEnumBstr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumBstr*, UInt32)
+    getter release : Proc(IEnumBstr*, UInt32)
+    getter next__ : Proc(IEnumBstr*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumBstr*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumBstr*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumBstr*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumBstr, lpVtbl : IEnumBstrVtable* do
+  struct IEnumBstr
     GUID = LibC::GUID.new(0x35372049_u32, 0xbc6_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x33_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : IEnumBstrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumBstr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5956,20 +6108,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumPluggableTerminalClassInfoVtable,
-    query_interface : Proc(IEnumPluggableTerminalClassInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumPluggableTerminalClassInfo*, UInt32),
-    release : Proc(IEnumPluggableTerminalClassInfo*, UInt32),
-    next__ : Proc(IEnumPluggableTerminalClassInfo*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumPluggableTerminalClassInfo*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumPluggableTerminalClassInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumPluggableTerminalClassInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumPluggableTerminalClassInfoVtable
+    getter query_interface : Proc(IEnumPluggableTerminalClassInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumPluggableTerminalClassInfo*, UInt32)
+    getter release : Proc(IEnumPluggableTerminalClassInfo*, UInt32)
+    getter next__ : Proc(IEnumPluggableTerminalClassInfo*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumPluggableTerminalClassInfo*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumPluggableTerminalClassInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumPluggableTerminalClassInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumPluggableTerminalClassInfo, lpVtbl : IEnumPluggableTerminalClassInfoVtable* do
+  struct IEnumPluggableTerminalClassInfo
     GUID = LibC::GUID.new(0x4567450c_u32, 0xdbee_u16, 0x4e3f_u16, StaticArray[0xaa_u8, 0xf5_u8, 0x37_u8, 0xbf_u8, 0x9e_u8, 0xbf_u8, 0x5e_u8, 0x29_u8])
+    getter lpVtbl : IEnumPluggableTerminalClassInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumPluggableTerminalClassInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5995,20 +6151,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumPluggableSuperclassInfoVtable,
-    query_interface : Proc(IEnumPluggableSuperclassInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumPluggableSuperclassInfo*, UInt32),
-    release : Proc(IEnumPluggableSuperclassInfo*, UInt32),
-    next__ : Proc(IEnumPluggableSuperclassInfo*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumPluggableSuperclassInfo*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumPluggableSuperclassInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumPluggableSuperclassInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumPluggableSuperclassInfoVtable
+    getter query_interface : Proc(IEnumPluggableSuperclassInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumPluggableSuperclassInfo*, UInt32)
+    getter release : Proc(IEnumPluggableSuperclassInfo*, UInt32)
+    getter next__ : Proc(IEnumPluggableSuperclassInfo*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumPluggableSuperclassInfo*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumPluggableSuperclassInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumPluggableSuperclassInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumPluggableSuperclassInfo, lpVtbl : IEnumPluggableSuperclassInfoVtable* do
+  struct IEnumPluggableSuperclassInfo
     GUID = LibC::GUID.new(0xe9586a80_u32, 0x89e6_u16, 0x4cff_u16, StaticArray[0x93_u8, 0x1d_u8, 0x47_u8, 0x8d_u8, 0x57_u8, 0x51_u8, 0xf4_u8, 0xc0_u8])
+    getter lpVtbl : IEnumPluggableSuperclassInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumPluggableSuperclassInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6034,29 +6194,33 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITPhoneEventVtable,
-    query_interface : Proc(ITPhoneEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITPhoneEvent*, UInt32),
-    release : Proc(ITPhoneEvent*, UInt32),
-    get_type_info_count : Proc(ITPhoneEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITPhoneEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITPhoneEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITPhoneEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Phone : Proc(ITPhoneEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITPhoneEvent*, Win32cr::Devices::Tapi::PHONE_EVENT*, Win32cr::Foundation::HRESULT),
-    get_ButtonState : Proc(ITPhoneEvent*, Win32cr::Devices::Tapi::PHONE_BUTTON_STATE*, Win32cr::Foundation::HRESULT),
-    get_HookSwitchState : Proc(ITPhoneEvent*, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_STATE*, Win32cr::Foundation::HRESULT),
-    get_HookSwitchDevice : Proc(ITPhoneEvent*, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_DEVICE*, Win32cr::Foundation::HRESULT),
-    get_RingMode : Proc(ITPhoneEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ButtonLampId : Proc(ITPhoneEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberGathered : Proc(ITPhoneEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITPhoneEvent*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITPhoneEventVtable
+    getter query_interface : Proc(ITPhoneEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITPhoneEvent*, UInt32)
+    getter release : Proc(ITPhoneEvent*, UInt32)
+    getter get_type_info_count : Proc(ITPhoneEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITPhoneEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITPhoneEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITPhoneEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Phone : Proc(ITPhoneEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITPhoneEvent*, Win32cr::Devices::Tapi::PHONE_EVENT*, Win32cr::Foundation::HRESULT)
+    getter get_ButtonState : Proc(ITPhoneEvent*, Win32cr::Devices::Tapi::PHONE_BUTTON_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_HookSwitchState : Proc(ITPhoneEvent*, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_HookSwitchDevice : Proc(ITPhoneEvent*, Win32cr::Devices::Tapi::PHONE_HOOK_SWITCH_DEVICE*, Win32cr::Foundation::HRESULT)
+    getter get_RingMode : Proc(ITPhoneEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ButtonLampId : Proc(ITPhoneEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberGathered : Proc(ITPhoneEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITPhoneEvent*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Phone, @get_Event, @get_ButtonState, @get_HookSwitchState, @get_HookSwitchDevice, @get_RingMode, @get_ButtonLampId, @get_NumberGathered, @get_Call)
+    end
+  end
 
   @[Extern]
-  record ITPhoneEvent, lpVtbl : ITPhoneEventVtable* do
+  struct ITPhoneEvent
     GUID = LibC::GUID.new(0x8f942dd8_u32, 0x64ed_u16, 0x4aaf_u16, StaticArray[0xa7_u8, 0x7d_u8, 0xb2_u8, 0x3d_u8, 0xb0_u8, 0x83_u8, 0x7e_u8, 0xad_u8])
+    getter lpVtbl : ITPhoneEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITPhoneEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6109,24 +6273,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCallStateEventVtable,
-    query_interface : Proc(ITCallStateEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCallStateEvent*, UInt32),
-    release : Proc(ITCallStateEvent*, UInt32),
-    get_type_info_count : Proc(ITCallStateEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCallStateEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCallStateEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCallStateEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITCallStateEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ITCallStateEvent*, Win32cr::Devices::Tapi::CALL_STATE*, Win32cr::Foundation::HRESULT),
-    get_Cause : Proc(ITCallStateEvent*, Win32cr::Devices::Tapi::CALL_STATE_EVENT_CAUSE*, Win32cr::Foundation::HRESULT),
-    get_CallbackInstance : Proc(ITCallStateEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITCallStateEventVtable
+    getter query_interface : Proc(ITCallStateEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCallStateEvent*, UInt32)
+    getter release : Proc(ITCallStateEvent*, UInt32)
+    getter get_type_info_count : Proc(ITCallStateEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCallStateEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCallStateEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCallStateEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITCallStateEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ITCallStateEvent*, Win32cr::Devices::Tapi::CALL_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Cause : Proc(ITCallStateEvent*, Win32cr::Devices::Tapi::CALL_STATE_EVENT_CAUSE*, Win32cr::Foundation::HRESULT)
+    getter get_CallbackInstance : Proc(ITCallStateEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Call, @get_State, @get_Cause, @get_CallbackInstance)
+    end
+  end
 
   @[Extern]
-  record ITCallStateEvent, lpVtbl : ITCallStateEventVtable* do
+  struct ITCallStateEvent
     GUID = LibC::GUID.new(0x62f47097_u32, 0x95c9_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x5d_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : ITCallStateEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCallStateEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6164,24 +6332,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITPhoneDeviceSpecificEventVtable,
-    query_interface : Proc(ITPhoneDeviceSpecificEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITPhoneDeviceSpecificEvent*, UInt32),
-    release : Proc(ITPhoneDeviceSpecificEvent*, UInt32),
-    get_type_info_count : Proc(ITPhoneDeviceSpecificEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITPhoneDeviceSpecificEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITPhoneDeviceSpecificEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITPhoneDeviceSpecificEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Phone : Proc(ITPhoneDeviceSpecificEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_lParam1 : Proc(ITPhoneDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_lParam2 : Proc(ITPhoneDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_lParam3 : Proc(ITPhoneDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITPhoneDeviceSpecificEventVtable
+    getter query_interface : Proc(ITPhoneDeviceSpecificEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITPhoneDeviceSpecificEvent*, UInt32)
+    getter release : Proc(ITPhoneDeviceSpecificEvent*, UInt32)
+    getter get_type_info_count : Proc(ITPhoneDeviceSpecificEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITPhoneDeviceSpecificEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITPhoneDeviceSpecificEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITPhoneDeviceSpecificEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Phone : Proc(ITPhoneDeviceSpecificEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lParam1 : Proc(ITPhoneDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_lParam2 : Proc(ITPhoneDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_lParam3 : Proc(ITPhoneDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Phone, @get_lParam1, @get_lParam2, @get_lParam3)
+    end
+  end
 
   @[Extern]
-  record ITPhoneDeviceSpecificEvent, lpVtbl : ITPhoneDeviceSpecificEventVtable* do
+  struct ITPhoneDeviceSpecificEvent
     GUID = LibC::GUID.new(0x63ffb2a6_u32, 0x872b_u16, 0x4cd3_u16, StaticArray[0xa5_u8, 0x1_u8, 0x32_u8, 0x6e_u8, 0x8f_u8, 0xb4_u8, 0xa_u8, 0xf7_u8])
+    getter lpVtbl : ITPhoneDeviceSpecificEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITPhoneDeviceSpecificEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6219,26 +6391,30 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCallMediaEventVtable,
-    query_interface : Proc(ITCallMediaEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCallMediaEvent*, UInt32),
-    release : Proc(ITCallMediaEvent*, UInt32),
-    get_type_info_count : Proc(ITCallMediaEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCallMediaEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCallMediaEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCallMediaEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITCallMediaEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITCallMediaEvent*, Win32cr::Devices::Tapi::CALL_MEDIA_EVENT*, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(ITCallMediaEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_Terminal : Proc(ITCallMediaEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Stream : Proc(ITCallMediaEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cause : Proc(ITCallMediaEvent*, Win32cr::Devices::Tapi::CALL_MEDIA_EVENT_CAUSE*, Win32cr::Foundation::HRESULT)
-
+  struct ITCallMediaEventVtable
+    getter query_interface : Proc(ITCallMediaEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCallMediaEvent*, UInt32)
+    getter release : Proc(ITCallMediaEvent*, UInt32)
+    getter get_type_info_count : Proc(ITCallMediaEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCallMediaEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCallMediaEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCallMediaEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITCallMediaEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITCallMediaEvent*, Win32cr::Devices::Tapi::CALL_MEDIA_EVENT*, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(ITCallMediaEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_Terminal : Proc(ITCallMediaEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Stream : Proc(ITCallMediaEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cause : Proc(ITCallMediaEvent*, Win32cr::Devices::Tapi::CALL_MEDIA_EVENT_CAUSE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Call, @get_Event, @get_Error, @get_Terminal, @get_Stream, @get_Cause)
+    end
+  end
 
   @[Extern]
-  record ITCallMediaEvent, lpVtbl : ITCallMediaEventVtable* do
+  struct ITCallMediaEvent
     GUID = LibC::GUID.new(0xff36b87f_u32, 0xec3a_u16, 0x11d0_u16, StaticArray[0x8e_u8, 0xe4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITCallMediaEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCallMediaEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6282,25 +6458,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITDigitDetectionEventVtable,
-    query_interface : Proc(ITDigitDetectionEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITDigitDetectionEvent*, UInt32),
-    release : Proc(ITDigitDetectionEvent*, UInt32),
-    get_type_info_count : Proc(ITDigitDetectionEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITDigitDetectionEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITDigitDetectionEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITDigitDetectionEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITDigitDetectionEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Digit : Proc(ITDigitDetectionEvent*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_DigitMode : Proc(ITDigitDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TickCount : Proc(ITDigitDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CallbackInstance : Proc(ITDigitDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITDigitDetectionEventVtable
+    getter query_interface : Proc(ITDigitDetectionEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITDigitDetectionEvent*, UInt32)
+    getter release : Proc(ITDigitDetectionEvent*, UInt32)
+    getter get_type_info_count : Proc(ITDigitDetectionEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITDigitDetectionEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITDigitDetectionEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITDigitDetectionEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITDigitDetectionEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Digit : Proc(ITDigitDetectionEvent*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_DigitMode : Proc(ITDigitDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TickCount : Proc(ITDigitDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CallbackInstance : Proc(ITDigitDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Call, @get_Digit, @get_DigitMode, @get_TickCount, @get_CallbackInstance)
+    end
+  end
 
   @[Extern]
-  record ITDigitDetectionEvent, lpVtbl : ITDigitDetectionEventVtable* do
+  struct ITDigitDetectionEvent
     GUID = LibC::GUID.new(0x80d3bfac_u32, 0x57d9_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x4a_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITDigitDetectionEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITDigitDetectionEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6341,24 +6521,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITDigitGenerationEventVtable,
-    query_interface : Proc(ITDigitGenerationEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITDigitGenerationEvent*, UInt32),
-    release : Proc(ITDigitGenerationEvent*, UInt32),
-    get_type_info_count : Proc(ITDigitGenerationEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITDigitGenerationEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITDigitGenerationEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITDigitGenerationEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITDigitGenerationEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_GenerationTermination : Proc(ITDigitGenerationEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TickCount : Proc(ITDigitGenerationEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CallbackInstance : Proc(ITDigitGenerationEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITDigitGenerationEventVtable
+    getter query_interface : Proc(ITDigitGenerationEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITDigitGenerationEvent*, UInt32)
+    getter release : Proc(ITDigitGenerationEvent*, UInt32)
+    getter get_type_info_count : Proc(ITDigitGenerationEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITDigitGenerationEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITDigitGenerationEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITDigitGenerationEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITDigitGenerationEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_GenerationTermination : Proc(ITDigitGenerationEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TickCount : Proc(ITDigitGenerationEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CallbackInstance : Proc(ITDigitGenerationEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Call, @get_GenerationTermination, @get_TickCount, @get_CallbackInstance)
+    end
+  end
 
   @[Extern]
-  record ITDigitGenerationEvent, lpVtbl : ITDigitGenerationEventVtable* do
+  struct ITDigitGenerationEvent
     GUID = LibC::GUID.new(0x80d3bfad_u32, 0x57d9_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x4a_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITDigitGenerationEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITDigitGenerationEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6396,25 +6580,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITDigitsGatheredEventVtable,
-    query_interface : Proc(ITDigitsGatheredEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITDigitsGatheredEvent*, UInt32),
-    release : Proc(ITDigitsGatheredEvent*, UInt32),
-    get_type_info_count : Proc(ITDigitsGatheredEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITDigitsGatheredEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITDigitsGatheredEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITDigitsGatheredEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITDigitsGatheredEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Digits : Proc(ITDigitsGatheredEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GatherTermination : Proc(ITDigitsGatheredEvent*, Win32cr::Devices::Tapi::TAPI_GATHERTERM*, Win32cr::Foundation::HRESULT),
-    get_TickCount : Proc(ITDigitsGatheredEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CallbackInstance : Proc(ITDigitsGatheredEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITDigitsGatheredEventVtable
+    getter query_interface : Proc(ITDigitsGatheredEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITDigitsGatheredEvent*, UInt32)
+    getter release : Proc(ITDigitsGatheredEvent*, UInt32)
+    getter get_type_info_count : Proc(ITDigitsGatheredEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITDigitsGatheredEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITDigitsGatheredEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITDigitsGatheredEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITDigitsGatheredEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Digits : Proc(ITDigitsGatheredEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GatherTermination : Proc(ITDigitsGatheredEvent*, Win32cr::Devices::Tapi::TAPI_GATHERTERM*, Win32cr::Foundation::HRESULT)
+    getter get_TickCount : Proc(ITDigitsGatheredEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CallbackInstance : Proc(ITDigitsGatheredEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Call, @get_Digits, @get_GatherTermination, @get_TickCount, @get_CallbackInstance)
+    end
+  end
 
   @[Extern]
-  record ITDigitsGatheredEvent, lpVtbl : ITDigitsGatheredEventVtable* do
+  struct ITDigitsGatheredEvent
     GUID = LibC::GUID.new(0xe52ec4c1_u32, 0xcba3_u16, 0x441a_u16, StaticArray[0x9e_u8, 0x6a_u8, 0x93_u8, 0xcb_u8, 0x90_u8, 0x9e_u8, 0x97_u8, 0x24_u8])
+    getter lpVtbl : ITDigitsGatheredEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITDigitsGatheredEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6455,24 +6643,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITToneDetectionEventVtable,
-    query_interface : Proc(ITToneDetectionEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITToneDetectionEvent*, UInt32),
-    release : Proc(ITToneDetectionEvent*, UInt32),
-    get_type_info_count : Proc(ITToneDetectionEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITToneDetectionEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITToneDetectionEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITToneDetectionEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITToneDetectionEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_AppSpecific : Proc(ITToneDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TickCount : Proc(ITToneDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CallbackInstance : Proc(ITToneDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITToneDetectionEventVtable
+    getter query_interface : Proc(ITToneDetectionEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITToneDetectionEvent*, UInt32)
+    getter release : Proc(ITToneDetectionEvent*, UInt32)
+    getter get_type_info_count : Proc(ITToneDetectionEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITToneDetectionEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITToneDetectionEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITToneDetectionEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITToneDetectionEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AppSpecific : Proc(ITToneDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TickCount : Proc(ITToneDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CallbackInstance : Proc(ITToneDetectionEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Call, @get_AppSpecific, @get_TickCount, @get_CallbackInstance)
+    end
+  end
 
   @[Extern]
-  record ITToneDetectionEvent, lpVtbl : ITToneDetectionEventVtable* do
+  struct ITToneDetectionEvent
     GUID = LibC::GUID.new(0x407e0faf_u32, 0xd047_u16, 0x4753_u16, StaticArray[0xb0_u8, 0xc6_u8, 0x8e_u8, 0x6_u8, 0x3_u8, 0x73_u8, 0xfe_u8, 0xcd_u8])
+    getter lpVtbl : ITToneDetectionEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITToneDetectionEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6510,24 +6702,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTAPIObjectEventVtable,
-    query_interface : Proc(ITTAPIObjectEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTAPIObjectEvent*, UInt32),
-    release : Proc(ITTAPIObjectEvent*, UInt32),
-    get_type_info_count : Proc(ITTAPIObjectEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTAPIObjectEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTAPIObjectEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTAPIObjectEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_TAPIObject : Proc(ITTAPIObjectEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITTAPIObjectEvent*, Win32cr::Devices::Tapi::TAPIOBJECT_EVENT*, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(ITTAPIObjectEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_CallbackInstance : Proc(ITTAPIObjectEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITTAPIObjectEventVtable
+    getter query_interface : Proc(ITTAPIObjectEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTAPIObjectEvent*, UInt32)
+    getter release : Proc(ITTAPIObjectEvent*, UInt32)
+    getter get_type_info_count : Proc(ITTAPIObjectEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTAPIObjectEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTAPIObjectEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTAPIObjectEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_TAPIObject : Proc(ITTAPIObjectEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITTAPIObjectEvent*, Win32cr::Devices::Tapi::TAPIOBJECT_EVENT*, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(ITTAPIObjectEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CallbackInstance : Proc(ITTAPIObjectEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_TAPIObject, @get_Event, @get_Address, @get_CallbackInstance)
+    end
+  end
 
   @[Extern]
-  record ITTAPIObjectEvent, lpVtbl : ITTAPIObjectEventVtable* do
+  struct ITTAPIObjectEvent
     GUID = LibC::GUID.new(0xf4854d48_u32, 0x937a_u16, 0x11d1_u16, StaticArray[0xbb_u8, 0x58_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITTAPIObjectEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTAPIObjectEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6565,25 +6761,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTAPIObjectEvent2Vtable,
-    query_interface : Proc(ITTAPIObjectEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTAPIObjectEvent2*, UInt32),
-    release : Proc(ITTAPIObjectEvent2*, UInt32),
-    get_type_info_count : Proc(ITTAPIObjectEvent2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTAPIObjectEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTAPIObjectEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTAPIObjectEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_TAPIObject : Proc(ITTAPIObjectEvent2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITTAPIObjectEvent2*, Win32cr::Devices::Tapi::TAPIOBJECT_EVENT*, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(ITTAPIObjectEvent2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CallbackInstance : Proc(ITTAPIObjectEvent2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Phone : Proc(ITTAPIObjectEvent2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITTAPIObjectEvent2Vtable
+    getter query_interface : Proc(ITTAPIObjectEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTAPIObjectEvent2*, UInt32)
+    getter release : Proc(ITTAPIObjectEvent2*, UInt32)
+    getter get_type_info_count : Proc(ITTAPIObjectEvent2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTAPIObjectEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTAPIObjectEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTAPIObjectEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_TAPIObject : Proc(ITTAPIObjectEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITTAPIObjectEvent2*, Win32cr::Devices::Tapi::TAPIOBJECT_EVENT*, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(ITTAPIObjectEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CallbackInstance : Proc(ITTAPIObjectEvent2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Phone : Proc(ITTAPIObjectEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_TAPIObject, @get_Event, @get_Address, @get_CallbackInstance, @get_Phone)
+    end
+  end
 
   @[Extern]
-  record ITTAPIObjectEvent2, lpVtbl : ITTAPIObjectEvent2Vtable* do
+  struct ITTAPIObjectEvent2
     GUID = LibC::GUID.new(0x359dda6e_u32, 0x68ce_u16, 0x4383_u16, StaticArray[0xbf_u8, 0xb_u8, 0x16_u8, 0x91_u8, 0x33_u8, 0xc4_u8, 0x1b_u8, 0x46_u8])
+    getter lpVtbl : ITTAPIObjectEvent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTAPIObjectEvent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6624,17 +6824,21 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTAPIEventNotificationVtable,
-    query_interface : Proc(ITTAPIEventNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTAPIEventNotification*, UInt32),
-    release : Proc(ITTAPIEventNotification*, UInt32),
-    event : Proc(ITTAPIEventNotification*, Win32cr::Devices::Tapi::TAPI_EVENT, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITTAPIEventNotificationVtable
+    getter query_interface : Proc(ITTAPIEventNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTAPIEventNotification*, UInt32)
+    getter release : Proc(ITTAPIEventNotification*, UInt32)
+    getter event : Proc(ITTAPIEventNotification*, Win32cr::Devices::Tapi::TAPI_EVENT, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @event)
+    end
+  end
 
   @[Extern]
-  record ITTAPIEventNotification, lpVtbl : ITTAPIEventNotificationVtable* do
+  struct ITTAPIEventNotification
     GUID = LibC::GUID.new(0xeddb9426_u32, 0x3b91_u16, 0x11d1_u16, StaticArray[0x8f_u8, 0x30_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITTAPIEventNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTAPIEventNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6651,23 +6855,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCallHubEventVtable,
-    query_interface : Proc(ITCallHubEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCallHubEvent*, UInt32),
-    release : Proc(ITCallHubEvent*, UInt32),
-    get_type_info_count : Proc(ITCallHubEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCallHubEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCallHubEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCallHubEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITCallHubEvent*, Win32cr::Devices::Tapi::CALLHUB_EVENT*, Win32cr::Foundation::HRESULT),
-    get_CallHub : Proc(ITCallHubEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITCallHubEvent*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITCallHubEventVtable
+    getter query_interface : Proc(ITCallHubEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCallHubEvent*, UInt32)
+    getter release : Proc(ITCallHubEvent*, UInt32)
+    getter get_type_info_count : Proc(ITCallHubEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCallHubEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCallHubEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCallHubEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITCallHubEvent*, Win32cr::Devices::Tapi::CALLHUB_EVENT*, Win32cr::Foundation::HRESULT)
+    getter get_CallHub : Proc(ITCallHubEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITCallHubEvent*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Event, @get_CallHub, @get_Call)
+    end
+  end
 
   @[Extern]
-  record ITCallHubEvent, lpVtbl : ITCallHubEventVtable* do
+  struct ITCallHubEvent
     GUID = LibC::GUID.new(0xa3c15451_u32, 0x5b92_u16, 0x11d1_u16, StaticArray[0x8f_u8, 0x4e_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITCallHubEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCallHubEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6702,23 +6910,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAddressEventVtable,
-    query_interface : Proc(ITAddressEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAddressEvent*, UInt32),
-    release : Proc(ITAddressEvent*, UInt32),
-    get_type_info_count : Proc(ITAddressEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAddressEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAddressEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAddressEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(ITAddressEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITAddressEvent*, Win32cr::Devices::Tapi::ADDRESS_EVENT*, Win32cr::Foundation::HRESULT),
-    get_Terminal : Proc(ITAddressEvent*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITAddressEventVtable
+    getter query_interface : Proc(ITAddressEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAddressEvent*, UInt32)
+    getter release : Proc(ITAddressEvent*, UInt32)
+    getter get_type_info_count : Proc(ITAddressEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAddressEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAddressEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAddressEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(ITAddressEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITAddressEvent*, Win32cr::Devices::Tapi::ADDRESS_EVENT*, Win32cr::Foundation::HRESULT)
+    getter get_Terminal : Proc(ITAddressEvent*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Address, @get_Event, @get_Terminal)
+    end
+  end
 
   @[Extern]
-  record ITAddressEvent, lpVtbl : ITAddressEventVtable* do
+  struct ITAddressEvent
     GUID = LibC::GUID.new(0x831ce2d1_u32, 0x83b5_u16, 0x11d1_u16, StaticArray[0xbb_u8, 0x5c_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITAddressEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAddressEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6753,25 +6965,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAddressDeviceSpecificEventVtable,
-    query_interface : Proc(ITAddressDeviceSpecificEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAddressDeviceSpecificEvent*, UInt32),
-    release : Proc(ITAddressDeviceSpecificEvent*, UInt32),
-    get_type_info_count : Proc(ITAddressDeviceSpecificEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAddressDeviceSpecificEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAddressDeviceSpecificEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAddressDeviceSpecificEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(ITAddressDeviceSpecificEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITAddressDeviceSpecificEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_lParam1 : Proc(ITAddressDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_lParam2 : Proc(ITAddressDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_lParam3 : Proc(ITAddressDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITAddressDeviceSpecificEventVtable
+    getter query_interface : Proc(ITAddressDeviceSpecificEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAddressDeviceSpecificEvent*, UInt32)
+    getter release : Proc(ITAddressDeviceSpecificEvent*, UInt32)
+    getter get_type_info_count : Proc(ITAddressDeviceSpecificEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAddressDeviceSpecificEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAddressDeviceSpecificEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAddressDeviceSpecificEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(ITAddressDeviceSpecificEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITAddressDeviceSpecificEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lParam1 : Proc(ITAddressDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_lParam2 : Proc(ITAddressDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_lParam3 : Proc(ITAddressDeviceSpecificEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Address, @get_Call, @get_lParam1, @get_lParam2, @get_lParam3)
+    end
+  end
 
   @[Extern]
-  record ITAddressDeviceSpecificEvent, lpVtbl : ITAddressDeviceSpecificEventVtable* do
+  struct ITAddressDeviceSpecificEvent
     GUID = LibC::GUID.new(0x3acb216b_u32, 0x40bd_u16, 0x487a_u16, StaticArray[0x86_u8, 0x72_u8, 0x5c_u8, 0xe7_u8, 0x7b_u8, 0xd7_u8, 0xe3_u8, 0xa3_u8])
+    getter lpVtbl : ITAddressDeviceSpecificEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAddressDeviceSpecificEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6812,26 +7028,30 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITFileTerminalEventVtable,
-    query_interface : Proc(ITFileTerminalEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITFileTerminalEvent*, UInt32),
-    release : Proc(ITFileTerminalEvent*, UInt32),
-    get_type_info_count : Proc(ITFileTerminalEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITFileTerminalEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITFileTerminalEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITFileTerminalEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Terminal : Proc(ITFileTerminalEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Track : Proc(ITFileTerminalEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITFileTerminalEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ITFileTerminalEvent*, Win32cr::Devices::Tapi::TERMINAL_MEDIA_STATE*, Win32cr::Foundation::HRESULT),
-    get_Cause : Proc(ITFileTerminalEvent*, Win32cr::Devices::Tapi::FT_STATE_EVENT_CAUSE*, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(ITFileTerminalEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
-
+  struct ITFileTerminalEventVtable
+    getter query_interface : Proc(ITFileTerminalEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITFileTerminalEvent*, UInt32)
+    getter release : Proc(ITFileTerminalEvent*, UInt32)
+    getter get_type_info_count : Proc(ITFileTerminalEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITFileTerminalEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITFileTerminalEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITFileTerminalEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Terminal : Proc(ITFileTerminalEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Track : Proc(ITFileTerminalEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITFileTerminalEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ITFileTerminalEvent*, Win32cr::Devices::Tapi::TERMINAL_MEDIA_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Cause : Proc(ITFileTerminalEvent*, Win32cr::Devices::Tapi::FT_STATE_EVENT_CAUSE*, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(ITFileTerminalEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Terminal, @get_Track, @get_Call, @get_State, @get_Cause, @get_Error)
+    end
+  end
 
   @[Extern]
-  record ITFileTerminalEvent, lpVtbl : ITFileTerminalEventVtable* do
+  struct ITFileTerminalEvent
     GUID = LibC::GUID.new(0xe4a7fbac_u32, 0x8c17_u16, 0x4427_u16, StaticArray[0x9f_u8, 0x55_u8, 0x9f_u8, 0x58_u8, 0x9a_u8, 0xc8_u8, 0xaf_u8, 0x0_u8])
+    getter lpVtbl : ITFileTerminalEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITFileTerminalEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6875,23 +7095,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTTSTerminalEventVtable,
-    query_interface : Proc(ITTTSTerminalEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTTSTerminalEvent*, UInt32),
-    release : Proc(ITTTSTerminalEvent*, UInt32),
-    get_type_info_count : Proc(ITTTSTerminalEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTTSTerminalEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTTSTerminalEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTTSTerminalEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Terminal : Proc(ITTTSTerminalEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITTTSTerminalEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(ITTTSTerminalEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
-
+  struct ITTTSTerminalEventVtable
+    getter query_interface : Proc(ITTTSTerminalEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTTSTerminalEvent*, UInt32)
+    getter release : Proc(ITTTSTerminalEvent*, UInt32)
+    getter get_type_info_count : Proc(ITTTSTerminalEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTTSTerminalEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTTSTerminalEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTTSTerminalEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Terminal : Proc(ITTTSTerminalEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITTTSTerminalEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(ITTTSTerminalEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Terminal, @get_Call, @get_Error)
+    end
+  end
 
   @[Extern]
-  record ITTTSTerminalEvent, lpVtbl : ITTTSTerminalEventVtable* do
+  struct ITTTSTerminalEvent
     GUID = LibC::GUID.new(0xd964788f_u32, 0x95a5_u16, 0x461d_u16, StaticArray[0xab_u8, 0xc_u8, 0xb9_u8, 0x90_u8, 0xa_u8, 0x6c_u8, 0x27_u8, 0x13_u8])
+    getter lpVtbl : ITTTSTerminalEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTTSTerminalEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6926,23 +7150,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITASRTerminalEventVtable,
-    query_interface : Proc(ITASRTerminalEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITASRTerminalEvent*, UInt32),
-    release : Proc(ITASRTerminalEvent*, UInt32),
-    get_type_info_count : Proc(ITASRTerminalEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITASRTerminalEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITASRTerminalEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITASRTerminalEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Terminal : Proc(ITASRTerminalEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITASRTerminalEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(ITASRTerminalEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
-
+  struct ITASRTerminalEventVtable
+    getter query_interface : Proc(ITASRTerminalEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITASRTerminalEvent*, UInt32)
+    getter release : Proc(ITASRTerminalEvent*, UInt32)
+    getter get_type_info_count : Proc(ITASRTerminalEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITASRTerminalEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITASRTerminalEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITASRTerminalEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Terminal : Proc(ITASRTerminalEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITASRTerminalEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(ITASRTerminalEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Terminal, @get_Call, @get_Error)
+    end
+  end
 
   @[Extern]
-  record ITASRTerminalEvent, lpVtbl : ITASRTerminalEventVtable* do
+  struct ITASRTerminalEvent
     GUID = LibC::GUID.new(0xee016a02_u32, 0x4fa9_u16, 0x467c_u16, StaticArray[0x93_u8, 0x3f_u8, 0x5a_u8, 0x15_u8, 0xb1_u8, 0x23_u8, 0x77_u8, 0xd7_u8])
+    getter lpVtbl : ITASRTerminalEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITASRTerminalEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6977,23 +7205,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITToneTerminalEventVtable,
-    query_interface : Proc(ITToneTerminalEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITToneTerminalEvent*, UInt32),
-    release : Proc(ITToneTerminalEvent*, UInt32),
-    get_type_info_count : Proc(ITToneTerminalEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITToneTerminalEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITToneTerminalEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITToneTerminalEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Terminal : Proc(ITToneTerminalEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITToneTerminalEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(ITToneTerminalEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
-
+  struct ITToneTerminalEventVtable
+    getter query_interface : Proc(ITToneTerminalEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITToneTerminalEvent*, UInt32)
+    getter release : Proc(ITToneTerminalEvent*, UInt32)
+    getter get_type_info_count : Proc(ITToneTerminalEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITToneTerminalEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITToneTerminalEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITToneTerminalEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Terminal : Proc(ITToneTerminalEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITToneTerminalEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(ITToneTerminalEvent*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Terminal, @get_Call, @get_Error)
+    end
+  end
 
   @[Extern]
-  record ITToneTerminalEvent, lpVtbl : ITToneTerminalEventVtable* do
+  struct ITToneTerminalEvent
     GUID = LibC::GUID.new(0xe6f56009_u32, 0x611f_u16, 0x4945_u16, StaticArray[0xbb_u8, 0xd2_u8, 0x2d_u8, 0xc_u8, 0xe5_u8, 0x61_u8, 0x20_u8, 0x56_u8])
+    getter lpVtbl : ITToneTerminalEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITToneTerminalEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7028,23 +7260,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITQOSEventVtable,
-    query_interface : Proc(ITQOSEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITQOSEvent*, UInt32),
-    release : Proc(ITQOSEvent*, UInt32),
-    get_type_info_count : Proc(ITQOSEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITQOSEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITQOSEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITQOSEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITQOSEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITQOSEvent*, Win32cr::Devices::Tapi::QOS_EVENT*, Win32cr::Foundation::HRESULT),
-    get_MediaType : Proc(ITQOSEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITQOSEventVtable
+    getter query_interface : Proc(ITQOSEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITQOSEvent*, UInt32)
+    getter release : Proc(ITQOSEvent*, UInt32)
+    getter get_type_info_count : Proc(ITQOSEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITQOSEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITQOSEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITQOSEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITQOSEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITQOSEvent*, Win32cr::Devices::Tapi::QOS_EVENT*, Win32cr::Foundation::HRESULT)
+    getter get_MediaType : Proc(ITQOSEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Call, @get_Event, @get_MediaType)
+    end
+  end
 
   @[Extern]
-  record ITQOSEvent, lpVtbl : ITQOSEventVtable* do
+  struct ITQOSEvent
     GUID = LibC::GUID.new(0xcfa3357c_u32, 0xad77_u16, 0x11d1_u16, StaticArray[0xbb_u8, 0x68_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITQOSEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITQOSEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7079,23 +7315,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCallInfoChangeEventVtable,
-    query_interface : Proc(ITCallInfoChangeEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCallInfoChangeEvent*, UInt32),
-    release : Proc(ITCallInfoChangeEvent*, UInt32),
-    get_type_info_count : Proc(ITCallInfoChangeEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCallInfoChangeEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCallInfoChangeEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCallInfoChangeEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITCallInfoChangeEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cause : Proc(ITCallInfoChangeEvent*, Win32cr::Devices::Tapi::CALLINFOCHANGE_CAUSE*, Win32cr::Foundation::HRESULT),
-    get_CallbackInstance : Proc(ITCallInfoChangeEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITCallInfoChangeEventVtable
+    getter query_interface : Proc(ITCallInfoChangeEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCallInfoChangeEvent*, UInt32)
+    getter release : Proc(ITCallInfoChangeEvent*, UInt32)
+    getter get_type_info_count : Proc(ITCallInfoChangeEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCallInfoChangeEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCallInfoChangeEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCallInfoChangeEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITCallInfoChangeEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cause : Proc(ITCallInfoChangeEvent*, Win32cr::Devices::Tapi::CALLINFOCHANGE_CAUSE*, Win32cr::Foundation::HRESULT)
+    getter get_CallbackInstance : Proc(ITCallInfoChangeEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Call, @get_Cause, @get_CallbackInstance)
+    end
+  end
 
   @[Extern]
-  record ITCallInfoChangeEvent, lpVtbl : ITCallInfoChangeEventVtable* do
+  struct ITCallInfoChangeEvent
     GUID = LibC::GUID.new(0x5d4b65f9_u32, 0xe51c_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x2f_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITCallInfoChangeEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCallInfoChangeEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7130,21 +7370,25 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITRequestVtable,
-    query_interface : Proc(ITRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITRequest*, UInt32),
-    release : Proc(ITRequest*, UInt32),
-    get_type_info_count : Proc(ITRequest*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITRequest*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITRequest*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITRequest*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    make_call : Proc(ITRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITRequestVtable
+    getter query_interface : Proc(ITRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITRequest*, UInt32)
+    getter release : Proc(ITRequest*, UInt32)
+    getter get_type_info_count : Proc(ITRequest*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITRequest*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITRequest*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITRequest*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter make_call : Proc(ITRequest*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @make_call)
+    end
+  end
 
   @[Extern]
-  record ITRequest, lpVtbl : ITRequestVtable* do
+  struct ITRequest
     GUID = LibC::GUID.new(0xac48ffdf_u32, 0xf8c4_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x30_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITRequestVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITRequest*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7173,26 +7417,30 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITRequestEventVtable,
-    query_interface : Proc(ITRequestEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITRequestEvent*, UInt32),
-    release : Proc(ITRequestEvent*, UInt32),
-    get_type_info_count : Proc(ITRequestEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITRequestEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITRequestEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITRequestEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RegistrationInstance : Proc(ITRequestEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RequestMode : Proc(ITRequestEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DestAddress : Proc(ITRequestEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AppName : Proc(ITRequestEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CalledParty : Proc(ITRequestEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Comment : Proc(ITRequestEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITRequestEventVtable
+    getter query_interface : Proc(ITRequestEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITRequestEvent*, UInt32)
+    getter release : Proc(ITRequestEvent*, UInt32)
+    getter get_type_info_count : Proc(ITRequestEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITRequestEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITRequestEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITRequestEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RegistrationInstance : Proc(ITRequestEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RequestMode : Proc(ITRequestEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DestAddress : Proc(ITRequestEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AppName : Proc(ITRequestEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CalledParty : Proc(ITRequestEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Comment : Proc(ITRequestEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RegistrationInstance, @get_RequestMode, @get_DestAddress, @get_AppName, @get_CalledParty, @get_Comment)
+    end
+  end
 
   @[Extern]
-  record ITRequestEvent, lpVtbl : ITRequestEventVtable* do
+  struct ITRequestEvent
     GUID = LibC::GUID.new(0xac48ffde_u32, 0xf8c4_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x30_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITRequestEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITRequestEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7236,23 +7484,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCollectionVtable,
-    query_interface : Proc(ITCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCollection*, UInt32),
-    release : Proc(ITCollection*, UInt32),
-    get_type_info_count : Proc(ITCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ITCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ITCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ITCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITCollectionVtable
+    getter query_interface : Proc(ITCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCollection*, UInt32)
+    getter release : Proc(ITCollection*, UInt32)
+    getter get_type_info_count : Proc(ITCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ITCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ITCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ITCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ITCollection, lpVtbl : ITCollectionVtable* do
+  struct ITCollection
     GUID = LibC::GUID.new(0x5ec5acf2_u32, 0x9c02_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x62_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3c_u8, 0xca_u8, 0xbd_u8])
+    getter lpVtbl : ITCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7287,25 +7539,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCollection2Vtable,
-    query_interface : Proc(ITCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCollection2*, UInt32),
-    release : Proc(ITCollection2*, UInt32),
-    get_type_info_count : Proc(ITCollection2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCollection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCollection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCollection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ITCollection2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ITCollection2*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ITCollection2*, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(ITCollection2*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    remove : Proc(ITCollection2*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITCollection2Vtable
+    getter query_interface : Proc(ITCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCollection2*, UInt32)
+    getter release : Proc(ITCollection2*, UInt32)
+    getter get_type_info_count : Proc(ITCollection2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCollection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCollection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCollection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ITCollection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ITCollection2*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ITCollection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ITCollection2*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ITCollection2*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record ITCollection2, lpVtbl : ITCollection2Vtable* do
+  struct ITCollection2
     GUID = LibC::GUID.new(0xe6dddda5_u32, 0xa6d3_u16, 0x48ff_u16, StaticArray[0x87_u8, 0x37_u8, 0xd3_u8, 0x2f_u8, 0xc4_u8, 0xd9_u8, 0x54_u8, 0x77_u8])
+    getter lpVtbl : ITCollection2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCollection2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7346,27 +7602,31 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITForwardInformationVtable,
-    query_interface : Proc(ITForwardInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITForwardInformation*, UInt32),
-    release : Proc(ITForwardInformation*, UInt32),
-    get_type_info_count : Proc(ITForwardInformation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITForwardInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITForwardInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITForwardInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_NumRingsNoAnswer : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::HRESULT),
-    get_NumRingsNoAnswer : Proc(ITForwardInformation*, Int32*, Win32cr::Foundation::HRESULT),
-    set_forward_type : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ForwardTypeDestination : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ForwardTypeCaller : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_forward_type : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    clear : Proc(ITForwardInformation*, Win32cr::Foundation::HRESULT)
-
+  struct ITForwardInformationVtable
+    getter query_interface : Proc(ITForwardInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITForwardInformation*, UInt32)
+    getter release : Proc(ITForwardInformation*, UInt32)
+    getter get_type_info_count : Proc(ITForwardInformation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITForwardInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITForwardInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITForwardInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_NumRingsNoAnswer : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_NumRingsNoAnswer : Proc(ITForwardInformation*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_forward_type : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ForwardTypeDestination : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ForwardTypeCaller : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_forward_type : Proc(ITForwardInformation*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ITForwardInformation*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_NumRingsNoAnswer, @get_NumRingsNoAnswer, @set_forward_type, @get_ForwardTypeDestination, @get_ForwardTypeCaller, @get_forward_type, @clear)
+    end
+  end
 
   @[Extern]
-  record ITForwardInformation, lpVtbl : ITForwardInformationVtable* do
+  struct ITForwardInformation
     GUID = LibC::GUID.new(0x449f659e_u32, 0x88a3_u16, 0x11d1_u16, StaticArray[0xbb_u8, 0x5d_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITForwardInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITForwardInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7413,31 +7673,35 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITForwardInformation2Vtable,
-    query_interface : Proc(ITForwardInformation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITForwardInformation2*, UInt32),
-    release : Proc(ITForwardInformation2*, UInt32),
-    get_type_info_count : Proc(ITForwardInformation2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITForwardInformation2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITForwardInformation2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITForwardInformation2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_NumRingsNoAnswer : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::HRESULT),
-    get_NumRingsNoAnswer : Proc(ITForwardInformation2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_forward_type : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ForwardTypeDestination : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ForwardTypeCaller : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_forward_type : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    clear : Proc(ITForwardInformation2*, Win32cr::Foundation::HRESULT),
-    set_forward_type2 : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_forward_type2 : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ForwardTypeDestinationAddressType : Proc(ITForwardInformation2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_ForwardTypeCallerAddressType : Proc(ITForwardInformation2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITForwardInformation2Vtable
+    getter query_interface : Proc(ITForwardInformation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITForwardInformation2*, UInt32)
+    getter release : Proc(ITForwardInformation2*, UInt32)
+    getter get_type_info_count : Proc(ITForwardInformation2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITForwardInformation2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITForwardInformation2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITForwardInformation2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_NumRingsNoAnswer : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_NumRingsNoAnswer : Proc(ITForwardInformation2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_forward_type : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ForwardTypeDestination : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ForwardTypeCaller : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_forward_type : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ITForwardInformation2*, Win32cr::Foundation::HRESULT)
+    getter set_forward_type2 : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_forward_type2 : Proc(ITForwardInformation2*, Int32, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ForwardTypeDestinationAddressType : Proc(ITForwardInformation2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ForwardTypeCallerAddressType : Proc(ITForwardInformation2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_NumRingsNoAnswer, @get_NumRingsNoAnswer, @set_forward_type, @get_ForwardTypeDestination, @get_ForwardTypeCaller, @get_forward_type, @clear, @set_forward_type2, @get_forward_type2, @get_ForwardTypeDestinationAddressType, @get_ForwardTypeCallerAddressType)
+    end
+  end
 
   @[Extern]
-  record ITForwardInformation2, lpVtbl : ITForwardInformation2Vtable* do
+  struct ITForwardInformation2
     GUID = LibC::GUID.new(0x5229b4ed_u32, 0xb260_u16, 0x4382_u16, StaticArray[0x8e_u8, 0x1a_u8, 0x5d_u8, 0xf3_u8, 0xa8_u8, 0xa4_u8, 0xcc_u8, 0xc0_u8])
+    getter lpVtbl : ITForwardInformation2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITForwardInformation2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7496,26 +7760,30 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAddressTranslationVtable,
-    query_interface : Proc(ITAddressTranslation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAddressTranslation*, UInt32),
-    release : Proc(ITAddressTranslation*, UInt32),
-    get_type_info_count : Proc(ITAddressTranslation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAddressTranslation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAddressTranslation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAddressTranslation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    translate_address : Proc(ITAddressTranslation*, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    translate_dialog : Proc(ITAddressTranslation*, LibC::IntPtrT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    enumerate_locations : Proc(ITAddressTranslation*, Void**, Win32cr::Foundation::HRESULT),
-    get_Locations : Proc(ITAddressTranslation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_calling_cards : Proc(ITAddressTranslation*, Void**, Win32cr::Foundation::HRESULT),
-    get_CallingCards : Proc(ITAddressTranslation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITAddressTranslationVtable
+    getter query_interface : Proc(ITAddressTranslation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAddressTranslation*, UInt32)
+    getter release : Proc(ITAddressTranslation*, UInt32)
+    getter get_type_info_count : Proc(ITAddressTranslation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAddressTranslation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAddressTranslation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAddressTranslation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter translate_address : Proc(ITAddressTranslation*, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter translate_dialog : Proc(ITAddressTranslation*, LibC::IntPtrT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter enumerate_locations : Proc(ITAddressTranslation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Locations : Proc(ITAddressTranslation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_calling_cards : Proc(ITAddressTranslation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CallingCards : Proc(ITAddressTranslation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @translate_address, @translate_dialog, @enumerate_locations, @get_Locations, @enumerate_calling_cards, @get_CallingCards)
+    end
+  end
 
   @[Extern]
-  record ITAddressTranslation, lpVtbl : ITAddressTranslationVtable* do
+  struct ITAddressTranslation
     GUID = LibC::GUID.new(0xc4d8f03_u32, 0x8ddb_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x9e_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITAddressTranslationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAddressTranslation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7559,25 +7827,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAddressTranslationInfoVtable,
-    query_interface : Proc(ITAddressTranslationInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAddressTranslationInfo*, UInt32),
-    release : Proc(ITAddressTranslationInfo*, UInt32),
-    get_type_info_count : Proc(ITAddressTranslationInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAddressTranslationInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAddressTranslationInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAddressTranslationInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DialableString : Proc(ITAddressTranslationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DisplayableString : Proc(ITAddressTranslationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCountryCode : Proc(ITAddressTranslationInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DestinationCountryCode : Proc(ITAddressTranslationInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TranslationResults : Proc(ITAddressTranslationInfo*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITAddressTranslationInfoVtable
+    getter query_interface : Proc(ITAddressTranslationInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAddressTranslationInfo*, UInt32)
+    getter release : Proc(ITAddressTranslationInfo*, UInt32)
+    getter get_type_info_count : Proc(ITAddressTranslationInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAddressTranslationInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAddressTranslationInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAddressTranslationInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DialableString : Proc(ITAddressTranslationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayableString : Proc(ITAddressTranslationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCountryCode : Proc(ITAddressTranslationInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationCountryCode : Proc(ITAddressTranslationInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TranslationResults : Proc(ITAddressTranslationInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DialableString, @get_DisplayableString, @get_CurrentCountryCode, @get_DestinationCountryCode, @get_TranslationResults)
+    end
+  end
 
   @[Extern]
-  record ITAddressTranslationInfo, lpVtbl : ITAddressTranslationInfoVtable* do
+  struct ITAddressTranslationInfo
     GUID = LibC::GUID.new(0xafc15945_u32, 0x8d40_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x9e_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITAddressTranslationInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAddressTranslationInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7618,31 +7890,35 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITLocationInfoVtable,
-    query_interface : Proc(ITLocationInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITLocationInfo*, UInt32),
-    release : Proc(ITLocationInfo*, UInt32),
-    get_type_info_count : Proc(ITLocationInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITLocationInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITLocationInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITLocationInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PermanentLocationID : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CountryCode : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CountryID : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Options : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PreferredCardID : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LocationName : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CityCode : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LocalAccessCode : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LongDistanceAccessCode : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TollPrefixList : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CancelCallWaitingCode : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITLocationInfoVtable
+    getter query_interface : Proc(ITLocationInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITLocationInfo*, UInt32)
+    getter release : Proc(ITLocationInfo*, UInt32)
+    getter get_type_info_count : Proc(ITLocationInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITLocationInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITLocationInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITLocationInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PermanentLocationID : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CountryCode : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CountryID : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Options : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PreferredCardID : Proc(ITLocationInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LocationName : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CityCode : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LocalAccessCode : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LongDistanceAccessCode : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TollPrefixList : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CancelCallWaitingCode : Proc(ITLocationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_PermanentLocationID, @get_CountryCode, @get_CountryID, @get_Options, @get_PreferredCardID, @get_LocationName, @get_CityCode, @get_LocalAccessCode, @get_LongDistanceAccessCode, @get_TollPrefixList, @get_CancelCallWaitingCode)
+    end
+  end
 
   @[Extern]
-  record ITLocationInfo, lpVtbl : ITLocationInfoVtable* do
+  struct ITLocationInfo
     GUID = LibC::GUID.new(0xc4d8eff_u32, 0x8ddb_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x9e_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITLocationInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITLocationInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7701,20 +7977,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumLocationVtable,
-    query_interface : Proc(IEnumLocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumLocation*, UInt32),
-    release : Proc(IEnumLocation*, UInt32),
-    next__ : Proc(IEnumLocation*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumLocation*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumLocation*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumLocation*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumLocationVtable
+    getter query_interface : Proc(IEnumLocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumLocation*, UInt32)
+    getter release : Proc(IEnumLocation*, UInt32)
+    getter next__ : Proc(IEnumLocation*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumLocation*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumLocation*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumLocation*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumLocation, lpVtbl : IEnumLocationVtable* do
+  struct IEnumLocation
     GUID = LibC::GUID.new(0xc4d8f01_u32, 0x8ddb_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x9e_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : IEnumLocationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumLocation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7740,27 +8020,31 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCallingCardVtable,
-    query_interface : Proc(ITCallingCard*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCallingCard*, UInt32),
-    release : Proc(ITCallingCard*, UInt32),
-    get_type_info_count : Proc(ITCallingCard*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCallingCard*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCallingCard*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCallingCard*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PermanentCardID : Proc(ITCallingCard*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfDigits : Proc(ITCallingCard*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Options : Proc(ITCallingCard*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CardName : Proc(ITCallingCard*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SameAreaDialingRule : Proc(ITCallingCard*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LongDistanceDialingRule : Proc(ITCallingCard*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InternationalDialingRule : Proc(ITCallingCard*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITCallingCardVtable
+    getter query_interface : Proc(ITCallingCard*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCallingCard*, UInt32)
+    getter release : Proc(ITCallingCard*, UInt32)
+    getter get_type_info_count : Proc(ITCallingCard*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCallingCard*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCallingCard*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCallingCard*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PermanentCardID : Proc(ITCallingCard*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfDigits : Proc(ITCallingCard*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Options : Proc(ITCallingCard*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CardName : Proc(ITCallingCard*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SameAreaDialingRule : Proc(ITCallingCard*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LongDistanceDialingRule : Proc(ITCallingCard*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InternationalDialingRule : Proc(ITCallingCard*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_PermanentCardID, @get_NumberOfDigits, @get_Options, @get_CardName, @get_SameAreaDialingRule, @get_LongDistanceDialingRule, @get_InternationalDialingRule)
+    end
+  end
 
   @[Extern]
-  record ITCallingCard, lpVtbl : ITCallingCardVtable* do
+  struct ITCallingCard
     GUID = LibC::GUID.new(0xc4d8f00_u32, 0x8ddb_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x9e_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITCallingCardVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCallingCard*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7807,20 +8091,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumCallingCardVtable,
-    query_interface : Proc(IEnumCallingCard*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumCallingCard*, UInt32),
-    release : Proc(IEnumCallingCard*, UInt32),
-    next__ : Proc(IEnumCallingCard*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumCallingCard*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumCallingCard*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumCallingCard*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumCallingCardVtable
+    getter query_interface : Proc(IEnumCallingCard*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumCallingCard*, UInt32)
+    getter release : Proc(IEnumCallingCard*, UInt32)
+    getter next__ : Proc(IEnumCallingCard*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumCallingCard*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumCallingCard*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumCallingCard*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumCallingCard, lpVtbl : IEnumCallingCardVtable* do
+  struct IEnumCallingCard
     GUID = LibC::GUID.new(0xc4d8f02_u32, 0x8ddb_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x9e_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : IEnumCallingCardVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumCallingCard*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7846,23 +8134,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITCallNotificationEventVtable,
-    query_interface : Proc(ITCallNotificationEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITCallNotificationEvent*, UInt32),
-    release : Proc(ITCallNotificationEvent*, UInt32),
-    get_type_info_count : Proc(ITCallNotificationEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITCallNotificationEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITCallNotificationEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITCallNotificationEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Call : Proc(ITCallNotificationEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITCallNotificationEvent*, Win32cr::Devices::Tapi::CALL_NOTIFICATION_EVENT*, Win32cr::Foundation::HRESULT),
-    get_CallbackInstance : Proc(ITCallNotificationEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITCallNotificationEventVtable
+    getter query_interface : Proc(ITCallNotificationEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITCallNotificationEvent*, UInt32)
+    getter release : Proc(ITCallNotificationEvent*, UInt32)
+    getter get_type_info_count : Proc(ITCallNotificationEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITCallNotificationEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITCallNotificationEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITCallNotificationEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Call : Proc(ITCallNotificationEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITCallNotificationEvent*, Win32cr::Devices::Tapi::CALL_NOTIFICATION_EVENT*, Win32cr::Foundation::HRESULT)
+    getter get_CallbackInstance : Proc(ITCallNotificationEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Call, @get_Event, @get_CallbackInstance)
+    end
+  end
 
   @[Extern]
-  record ITCallNotificationEvent, lpVtbl : ITCallNotificationEventVtable* do
+  struct ITCallNotificationEvent
     GUID = LibC::GUID.new(0x895801df_u32, 0x3dd6_u16, 0x11d1_u16, StaticArray[0x8f_u8, 0x30_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITCallNotificationEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITCallNotificationEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7897,21 +8189,25 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITDispatchMapperVtable,
-    query_interface : Proc(ITDispatchMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITDispatchMapper*, UInt32),
-    release : Proc(ITDispatchMapper*, UInt32),
-    get_type_info_count : Proc(ITDispatchMapper*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITDispatchMapper*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITDispatchMapper*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITDispatchMapper*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    query_dispatch_interface : Proc(ITDispatchMapper*, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITDispatchMapperVtable
+    getter query_interface : Proc(ITDispatchMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITDispatchMapper*, UInt32)
+    getter release : Proc(ITDispatchMapper*, UInt32)
+    getter get_type_info_count : Proc(ITDispatchMapper*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITDispatchMapper*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITDispatchMapper*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITDispatchMapper*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter query_dispatch_interface : Proc(ITDispatchMapper*, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @query_dispatch_interface)
+    end
+  end
 
   @[Extern]
-  record ITDispatchMapper, lpVtbl : ITDispatchMapperVtable* do
+  struct ITDispatchMapper
     GUID = LibC::GUID.new(0xe9225295_u32, 0xc759_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x2b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITDispatchMapperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITDispatchMapper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7940,24 +8236,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITStreamControlVtable,
-    query_interface : Proc(ITStreamControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITStreamControl*, UInt32),
-    release : Proc(ITStreamControl*, UInt32),
-    get_type_info_count : Proc(ITStreamControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITStreamControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITStreamControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITStreamControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_stream : Proc(ITStreamControl*, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT),
-    remove_stream : Proc(ITStreamControl*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_streams : Proc(ITStreamControl*, Void**, Win32cr::Foundation::HRESULT),
-    get_Streams : Proc(ITStreamControl*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITStreamControlVtable
+    getter query_interface : Proc(ITStreamControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITStreamControl*, UInt32)
+    getter release : Proc(ITStreamControl*, UInt32)
+    getter get_type_info_count : Proc(ITStreamControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITStreamControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITStreamControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITStreamControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_stream : Proc(ITStreamControl*, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_stream : Proc(ITStreamControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_streams : Proc(ITStreamControl*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Streams : Proc(ITStreamControl*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_stream, @remove_stream, @enumerate_streams, @get_Streams)
+    end
+  end
 
   @[Extern]
-  record ITStreamControl, lpVtbl : ITStreamControlVtable* do
+  struct ITStreamControl
     GUID = LibC::GUID.new(0xee3bd604_u32, 0x3868_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x45_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITStreamControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITStreamControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7995,30 +8295,34 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITStreamVtable,
-    query_interface : Proc(ITStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITStream*, UInt32),
-    release : Proc(ITStream*, UInt32),
-    get_type_info_count : Proc(ITStream*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MediaType : Proc(ITStream*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Direction : Proc(ITStream*, Win32cr::Devices::Tapi::TERMINAL_DIRECTION*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITStream*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    start_stream : Proc(ITStream*, Win32cr::Foundation::HRESULT),
-    pause_stream : Proc(ITStream*, Win32cr::Foundation::HRESULT),
-    stop_stream : Proc(ITStream*, Win32cr::Foundation::HRESULT),
-    select_terminal : Proc(ITStream*, Void*, Win32cr::Foundation::HRESULT),
-    unselect_terminal : Proc(ITStream*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_terminals : Proc(ITStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_Terminals : Proc(ITStream*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITStreamVtable
+    getter query_interface : Proc(ITStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITStream*, UInt32)
+    getter release : Proc(ITStream*, UInt32)
+    getter get_type_info_count : Proc(ITStream*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MediaType : Proc(ITStream*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Direction : Proc(ITStream*, Win32cr::Devices::Tapi::TERMINAL_DIRECTION*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITStream*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter start_stream : Proc(ITStream*, Win32cr::Foundation::HRESULT)
+    getter pause_stream : Proc(ITStream*, Win32cr::Foundation::HRESULT)
+    getter stop_stream : Proc(ITStream*, Win32cr::Foundation::HRESULT)
+    getter select_terminal : Proc(ITStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter unselect_terminal : Proc(ITStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_terminals : Proc(ITStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Terminals : Proc(ITStream*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_MediaType, @get_Direction, @get_Name, @start_stream, @pause_stream, @stop_stream, @select_terminal, @unselect_terminal, @enumerate_terminals, @get_Terminals)
+    end
+  end
 
   @[Extern]
-  record ITStream, lpVtbl : ITStreamVtable* do
+  struct ITStream
     GUID = LibC::GUID.new(0xee3bd605_u32, 0x3868_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x45_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8074,20 +8378,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumStreamVtable,
-    query_interface : Proc(IEnumStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumStream*, UInt32),
-    release : Proc(IEnumStream*, UInt32),
-    next__ : Proc(IEnumStream*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumStream*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumStream*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumStream*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumStreamVtable
+    getter query_interface : Proc(IEnumStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumStream*, UInt32)
+    getter release : Proc(IEnumStream*, UInt32)
+    getter next__ : Proc(IEnumStream*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumStream*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumStream*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumStream*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumStream, lpVtbl : IEnumStreamVtable* do
+  struct IEnumStream
     GUID = LibC::GUID.new(0xee3bd606_u32, 0x3868_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x45_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : IEnumStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8113,24 +8421,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITSubStreamControlVtable,
-    query_interface : Proc(ITSubStreamControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITSubStreamControl*, UInt32),
-    release : Proc(ITSubStreamControl*, UInt32),
-    get_type_info_count : Proc(ITSubStreamControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITSubStreamControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITSubStreamControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITSubStreamControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_sub_stream : Proc(ITSubStreamControl*, Void**, Win32cr::Foundation::HRESULT),
-    remove_sub_stream : Proc(ITSubStreamControl*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_sub_streams : Proc(ITSubStreamControl*, Void**, Win32cr::Foundation::HRESULT),
-    get_SubStreams : Proc(ITSubStreamControl*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITSubStreamControlVtable
+    getter query_interface : Proc(ITSubStreamControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITSubStreamControl*, UInt32)
+    getter release : Proc(ITSubStreamControl*, UInt32)
+    getter get_type_info_count : Proc(ITSubStreamControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITSubStreamControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITSubStreamControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITSubStreamControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_sub_stream : Proc(ITSubStreamControl*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_sub_stream : Proc(ITSubStreamControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_sub_streams : Proc(ITSubStreamControl*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SubStreams : Proc(ITSubStreamControl*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_sub_stream, @remove_sub_stream, @enumerate_sub_streams, @get_SubStreams)
+    end
+  end
 
   @[Extern]
-  record ITSubStreamControl, lpVtbl : ITSubStreamControlVtable* do
+  struct ITSubStreamControl
     GUID = LibC::GUID.new(0xee3bd607_u32, 0x3868_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x45_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITSubStreamControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITSubStreamControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8168,28 +8480,32 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITSubStreamVtable,
-    query_interface : Proc(ITSubStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITSubStream*, UInt32),
-    release : Proc(ITSubStream*, UInt32),
-    get_type_info_count : Proc(ITSubStream*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITSubStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITSubStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITSubStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    start_sub_stream : Proc(ITSubStream*, Win32cr::Foundation::HRESULT),
-    pause_sub_stream : Proc(ITSubStream*, Win32cr::Foundation::HRESULT),
-    stop_sub_stream : Proc(ITSubStream*, Win32cr::Foundation::HRESULT),
-    select_terminal : Proc(ITSubStream*, Void*, Win32cr::Foundation::HRESULT),
-    unselect_terminal : Proc(ITSubStream*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_terminals : Proc(ITSubStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_Terminals : Proc(ITSubStream*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Stream : Proc(ITSubStream*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITSubStreamVtable
+    getter query_interface : Proc(ITSubStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITSubStream*, UInt32)
+    getter release : Proc(ITSubStream*, UInt32)
+    getter get_type_info_count : Proc(ITSubStream*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITSubStream*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITSubStream*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITSubStream*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter start_sub_stream : Proc(ITSubStream*, Win32cr::Foundation::HRESULT)
+    getter pause_sub_stream : Proc(ITSubStream*, Win32cr::Foundation::HRESULT)
+    getter stop_sub_stream : Proc(ITSubStream*, Win32cr::Foundation::HRESULT)
+    getter select_terminal : Proc(ITSubStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter unselect_terminal : Proc(ITSubStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_terminals : Proc(ITSubStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Terminals : Proc(ITSubStream*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Stream : Proc(ITSubStream*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @start_sub_stream, @pause_sub_stream, @stop_sub_stream, @select_terminal, @unselect_terminal, @enumerate_terminals, @get_Terminals, @get_Stream)
+    end
+  end
 
   @[Extern]
-  record ITSubStream, lpVtbl : ITSubStreamVtable* do
+  struct ITSubStream
     GUID = LibC::GUID.new(0xee3bd608_u32, 0x3868_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x45_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITSubStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITSubStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8239,20 +8555,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumSubStreamVtable,
-    query_interface : Proc(IEnumSubStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumSubStream*, UInt32),
-    release : Proc(IEnumSubStream*, UInt32),
-    next__ : Proc(IEnumSubStream*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumSubStream*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumSubStream*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumSubStream*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumSubStreamVtable
+    getter query_interface : Proc(IEnumSubStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumSubStream*, UInt32)
+    getter release : Proc(IEnumSubStream*, UInt32)
+    getter next__ : Proc(IEnumSubStream*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumSubStream*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumSubStream*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumSubStream*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumSubStream, lpVtbl : IEnumSubStreamVtable* do
+  struct IEnumSubStream
     GUID = LibC::GUID.new(0xee3bd609_u32, 0x3868_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x45_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : IEnumSubStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumSubStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8278,21 +8598,25 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITLegacyWaveSupportVtable,
-    query_interface : Proc(ITLegacyWaveSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITLegacyWaveSupport*, UInt32),
-    release : Proc(ITLegacyWaveSupport*, UInt32),
-    get_type_info_count : Proc(ITLegacyWaveSupport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITLegacyWaveSupport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITLegacyWaveSupport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITLegacyWaveSupport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_full_duplex : Proc(ITLegacyWaveSupport*, Win32cr::Devices::Tapi::FULLDUPLEX_SUPPORT*, Win32cr::Foundation::HRESULT)
-
+  struct ITLegacyWaveSupportVtable
+    getter query_interface : Proc(ITLegacyWaveSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITLegacyWaveSupport*, UInt32)
+    getter release : Proc(ITLegacyWaveSupport*, UInt32)
+    getter get_type_info_count : Proc(ITLegacyWaveSupport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITLegacyWaveSupport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITLegacyWaveSupport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITLegacyWaveSupport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_full_duplex : Proc(ITLegacyWaveSupport*, Win32cr::Devices::Tapi::FULLDUPLEX_SUPPORT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @is_full_duplex)
+    end
+  end
 
   @[Extern]
-  record ITLegacyWaveSupport, lpVtbl : ITLegacyWaveSupportVtable* do
+  struct ITLegacyWaveSupport
     GUID = LibC::GUID.new(0x207823ea_u32, 0xe252_u16, 0x11d2_u16, StaticArray[0xb7_u8, 0x7e_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0x13_u8, 0x53_u8, 0x81_u8])
+    getter lpVtbl : ITLegacyWaveSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITLegacyWaveSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8321,41 +8645,45 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITBasicCallControl2Vtable,
-    query_interface : Proc(ITBasicCallControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITBasicCallControl2*, UInt32),
-    release : Proc(ITBasicCallControl2*, UInt32),
-    get_type_info_count : Proc(ITBasicCallControl2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITBasicCallControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITBasicCallControl2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITBasicCallControl2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    connect : Proc(ITBasicCallControl2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    answer : Proc(ITBasicCallControl2*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(ITBasicCallControl2*, Win32cr::Devices::Tapi::DISCONNECT_CODE, Win32cr::Foundation::HRESULT),
-    hold : Proc(ITBasicCallControl2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    handoff_direct : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    handoff_indirect : Proc(ITBasicCallControl2*, Int32, Win32cr::Foundation::HRESULT),
-    conference : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    transfer : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    blind_transfer : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    swap_hold : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::HRESULT),
-    park_direct : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    park_indirect : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    unpark : Proc(ITBasicCallControl2*, Win32cr::Foundation::HRESULT),
-    set_qos : Proc(ITBasicCallControl2*, Int32, Win32cr::Devices::Tapi::QOS_SERVICE_LEVEL, Win32cr::Foundation::HRESULT),
-    pickup : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    dial : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    finish : Proc(ITBasicCallControl2*, Win32cr::Devices::Tapi::FINISH_MODE, Win32cr::Foundation::HRESULT),
-    remove_from_conference : Proc(ITBasicCallControl2*, Win32cr::Foundation::HRESULT),
-    request_terminal : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT),
-    select_terminal_on_call : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::HRESULT),
-    unselect_terminal_on_call : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITBasicCallControl2Vtable
+    getter query_interface : Proc(ITBasicCallControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITBasicCallControl2*, UInt32)
+    getter release : Proc(ITBasicCallControl2*, UInt32)
+    getter get_type_info_count : Proc(ITBasicCallControl2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITBasicCallControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITBasicCallControl2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITBasicCallControl2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(ITBasicCallControl2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter answer : Proc(ITBasicCallControl2*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(ITBasicCallControl2*, Win32cr::Devices::Tapi::DISCONNECT_CODE, Win32cr::Foundation::HRESULT)
+    getter hold : Proc(ITBasicCallControl2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter handoff_direct : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter handoff_indirect : Proc(ITBasicCallControl2*, Int32, Win32cr::Foundation::HRESULT)
+    getter conference : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter transfer : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter blind_transfer : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter swap_hold : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::HRESULT)
+    getter park_direct : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter park_indirect : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter unpark : Proc(ITBasicCallControl2*, Win32cr::Foundation::HRESULT)
+    getter set_qos : Proc(ITBasicCallControl2*, Int32, Win32cr::Devices::Tapi::QOS_SERVICE_LEVEL, Win32cr::Foundation::HRESULT)
+    getter pickup : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter dial : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter finish : Proc(ITBasicCallControl2*, Win32cr::Devices::Tapi::FINISH_MODE, Win32cr::Foundation::HRESULT)
+    getter remove_from_conference : Proc(ITBasicCallControl2*, Win32cr::Foundation::HRESULT)
+    getter request_terminal : Proc(ITBasicCallControl2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Devices::Tapi::TERMINAL_DIRECTION, Void**, Win32cr::Foundation::HRESULT)
+    getter select_terminal_on_call : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::HRESULT)
+    getter unselect_terminal_on_call : Proc(ITBasicCallControl2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @connect, @answer, @disconnect, @hold, @handoff_direct, @handoff_indirect, @conference, @transfer, @blind_transfer, @swap_hold, @park_direct, @park_indirect, @unpark, @set_qos, @pickup, @dial, @finish, @remove_from_conference, @request_terminal, @select_terminal_on_call, @unselect_terminal_on_call)
+    end
+  end
 
   @[Extern]
-  record ITBasicCallControl2, lpVtbl : ITBasicCallControl2Vtable* do
+  struct ITBasicCallControl2
     GUID = LibC::GUID.new(0x161a4a56_u32, 0x1e99_u16, 0x4b3f_u16, StaticArray[0xa4_u8, 0x6a_u8, 0x16_u8, 0x8f_u8, 0x38_u8, 0xa5_u8, 0xee_u8, 0x4c_u8])
+    getter lpVtbl : ITBasicCallControl2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITBasicCallControl2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8444,32 +8772,36 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITScriptableAudioFormatVtable,
-    query_interface : Proc(ITScriptableAudioFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITScriptableAudioFormat*, UInt32),
-    release : Proc(ITScriptableAudioFormat*, UInt32),
-    get_type_info_count : Proc(ITScriptableAudioFormat*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITScriptableAudioFormat*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITScriptableAudioFormat*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITScriptableAudioFormat*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Channels : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Channels : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT),
-    get_SamplesPerSec : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SamplesPerSec : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT),
-    get_AvgBytesPerSec : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AvgBytesPerSec : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT),
-    get_BlockAlign : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BlockAlign : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT),
-    get_BitsPerSample : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BitsPerSample : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT),
-    get_FormatTag : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FormatTag : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITScriptableAudioFormatVtable
+    getter query_interface : Proc(ITScriptableAudioFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITScriptableAudioFormat*, UInt32)
+    getter release : Proc(ITScriptableAudioFormat*, UInt32)
+    getter get_type_info_count : Proc(ITScriptableAudioFormat*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITScriptableAudioFormat*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITScriptableAudioFormat*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITScriptableAudioFormat*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Channels : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Channels : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SamplesPerSec : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SamplesPerSec : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AvgBytesPerSec : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AvgBytesPerSec : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BlockAlign : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BlockAlign : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BitsPerSample : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BitsPerSample : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_FormatTag : Proc(ITScriptableAudioFormat*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FormatTag : Proc(ITScriptableAudioFormat*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Channels, @put_Channels, @get_SamplesPerSec, @put_SamplesPerSec, @get_AvgBytesPerSec, @put_AvgBytesPerSec, @get_BlockAlign, @put_BlockAlign, @get_BitsPerSample, @put_BitsPerSample, @get_FormatTag, @put_FormatTag)
+    end
+  end
 
   @[Extern]
-  record ITScriptableAudioFormat, lpVtbl : ITScriptableAudioFormatVtable* do
+  struct ITScriptableAudioFormat
     GUID = LibC::GUID.new(0xb87658bd_u32, 0x3c59_u16, 0x4f64_u16, StaticArray[0xbe_u8, 0x74_u8, 0xae_u8, 0xde_u8, 0x3e_u8, 0x86_u8, 0xa8_u8, 0x1e_u8])
+    getter lpVtbl : ITScriptableAudioFormatVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITScriptableAudioFormat*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8531,37 +8863,41 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAgentVtable,
-    query_interface : Proc(ITAgent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAgent*, UInt32),
-    release : Proc(ITAgent*, UInt32),
-    get_type_info_count : Proc(ITAgent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAgent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAgent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAgent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    enumerate_agent_sessions : Proc(ITAgent*, Void**, Win32cr::Foundation::HRESULT),
-    create_session : Proc(ITAgent*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_session_with_pin : Proc(ITAgent*, Void*, Void*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_ID : Proc(ITAgent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_User : Proc(ITAgent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_State : Proc(ITAgent*, Win32cr::Devices::Tapi::AGENT_STATE, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ITAgent*, Win32cr::Devices::Tapi::AGENT_STATE*, Win32cr::Foundation::HRESULT),
-    put_MeasurementPeriod : Proc(ITAgent*, Int32, Win32cr::Foundation::HRESULT),
-    get_MeasurementPeriod : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_OverallCallRate : Proc(ITAgent*, Win32cr::System::Com::CY*, Win32cr::Foundation::HRESULT),
-    get_NumberOfACDCalls : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfIncomingCalls : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfOutgoingCalls : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalACDTalkTime : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalACDCallTime : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalWrapUpTime : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AgentSessions : Proc(ITAgent*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITAgentVtable
+    getter query_interface : Proc(ITAgent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAgent*, UInt32)
+    getter release : Proc(ITAgent*, UInt32)
+    getter get_type_info_count : Proc(ITAgent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAgent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAgent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAgent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enumerate_agent_sessions : Proc(ITAgent*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_session : Proc(ITAgent*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_session_with_pin : Proc(ITAgent*, Void*, Void*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ID : Proc(ITAgent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_User : Proc(ITAgent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_State : Proc(ITAgent*, Win32cr::Devices::Tapi::AGENT_STATE, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ITAgent*, Win32cr::Devices::Tapi::AGENT_STATE*, Win32cr::Foundation::HRESULT)
+    getter put_MeasurementPeriod : Proc(ITAgent*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MeasurementPeriod : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_OverallCallRate : Proc(ITAgent*, Win32cr::System::Com::CY*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfACDCalls : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfIncomingCalls : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfOutgoingCalls : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalACDTalkTime : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalACDCallTime : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalWrapUpTime : Proc(ITAgent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AgentSessions : Proc(ITAgent*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @enumerate_agent_sessions, @create_session, @create_session_with_pin, @get_ID, @get_User, @put_State, @get_State, @put_MeasurementPeriod, @get_MeasurementPeriod, @get_OverallCallRate, @get_NumberOfACDCalls, @get_NumberOfIncomingCalls, @get_NumberOfOutgoingCalls, @get_TotalACDTalkTime, @get_TotalACDCallTime, @get_TotalWrapUpTime, @get_AgentSessions)
+    end
+  end
 
   @[Extern]
-  record ITAgent, lpVtbl : ITAgentVtable* do
+  struct ITAgent
     GUID = LibC::GUID.new(0x5770ece5_u32, 0x4b27_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITAgentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAgent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8638,37 +8974,41 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAgentSessionVtable,
-    query_interface : Proc(ITAgentSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAgentSession*, UInt32),
-    release : Proc(ITAgentSession*, UInt32),
-    get_type_info_count : Proc(ITAgentSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAgentSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAgentSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAgentSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Agent : Proc(ITAgentSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(ITAgentSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_ACDGroup : Proc(ITAgentSession*, Void**, Win32cr::Foundation::HRESULT),
-    put_State : Proc(ITAgentSession*, Win32cr::Devices::Tapi::AGENT_SESSION_STATE, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ITAgentSession*, Win32cr::Devices::Tapi::AGENT_SESSION_STATE*, Win32cr::Foundation::HRESULT),
-    get_SessionStartTime : Proc(ITAgentSession*, Float64*, Win32cr::Foundation::HRESULT),
-    get_SessionDuration : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfCalls : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalTalkTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AverageTalkTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalCallTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AverageCallTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalWrapUpTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AverageWrapUpTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ACDCallRate : Proc(ITAgentSession*, Win32cr::System::Com::CY*, Win32cr::Foundation::HRESULT),
-    get_LongestTimeToAnswer : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AverageTimeToAnswer : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITAgentSessionVtable
+    getter query_interface : Proc(ITAgentSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAgentSession*, UInt32)
+    getter release : Proc(ITAgentSession*, UInt32)
+    getter get_type_info_count : Proc(ITAgentSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAgentSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAgentSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAgentSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Agent : Proc(ITAgentSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(ITAgentSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ACDGroup : Proc(ITAgentSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_State : Proc(ITAgentSession*, Win32cr::Devices::Tapi::AGENT_SESSION_STATE, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ITAgentSession*, Win32cr::Devices::Tapi::AGENT_SESSION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_SessionStartTime : Proc(ITAgentSession*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_SessionDuration : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfCalls : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalTalkTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AverageTalkTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalCallTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AverageCallTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalWrapUpTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AverageWrapUpTime : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ACDCallRate : Proc(ITAgentSession*, Win32cr::System::Com::CY*, Win32cr::Foundation::HRESULT)
+    getter get_LongestTimeToAnswer : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AverageTimeToAnswer : Proc(ITAgentSession*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Agent, @get_Address, @get_ACDGroup, @put_State, @get_State, @get_SessionStartTime, @get_SessionDuration, @get_NumberOfCalls, @get_TotalTalkTime, @get_AverageTalkTime, @get_TotalCallTime, @get_AverageCallTime, @get_TotalWrapUpTime, @get_AverageWrapUpTime, @get_ACDCallRate, @get_LongestTimeToAnswer, @get_AverageTimeToAnswer)
+    end
+  end
 
   @[Extern]
-  record ITAgentSession, lpVtbl : ITAgentSessionVtable* do
+  struct ITAgentSession
     GUID = LibC::GUID.new(0x5afc3147_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITAgentSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAgentSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8745,23 +9085,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITACDGroupVtable,
-    query_interface : Proc(ITACDGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITACDGroup*, UInt32),
-    release : Proc(ITACDGroup*, UInt32),
-    get_type_info_count : Proc(ITACDGroup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITACDGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITACDGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITACDGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITACDGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enumerate_queues : Proc(ITACDGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_Queues : Proc(ITACDGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITACDGroupVtable
+    getter query_interface : Proc(ITACDGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITACDGroup*, UInt32)
+    getter release : Proc(ITACDGroup*, UInt32)
+    getter get_type_info_count : Proc(ITACDGroup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITACDGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITACDGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITACDGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITACDGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enumerate_queues : Proc(ITACDGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Queues : Proc(ITACDGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @enumerate_queues, @get_Queues)
+    end
+  end
 
   @[Extern]
-  record ITACDGroup, lpVtbl : ITACDGroupVtable* do
+  struct ITACDGroup
     GUID = LibC::GUID.new(0x5afc3148_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITACDGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITACDGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8796,32 +9140,36 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITQueueVtable,
-    query_interface : Proc(ITQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITQueue*, UInt32),
-    release : Proc(ITQueue*, UInt32),
-    get_type_info_count : Proc(ITQueue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_MeasurementPeriod : Proc(ITQueue*, Int32, Win32cr::Foundation::HRESULT),
-    get_MeasurementPeriod : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalCallsQueued : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentCallsQueued : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalCallsAbandoned : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalCallsFlowedIn : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalCallsFlowedOut : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LongestEverWaitTime : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentLongestWaitTime : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AverageWaitTime : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FinalDisposition : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITQueueVtable
+    getter query_interface : Proc(ITQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITQueue*, UInt32)
+    getter release : Proc(ITQueue*, UInt32)
+    getter get_type_info_count : Proc(ITQueue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_MeasurementPeriod : Proc(ITQueue*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MeasurementPeriod : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalCallsQueued : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCallsQueued : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalCallsAbandoned : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalCallsFlowedIn : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalCallsFlowedOut : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LongestEverWaitTime : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLongestWaitTime : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AverageWaitTime : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FinalDisposition : Proc(ITQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_MeasurementPeriod, @get_MeasurementPeriod, @get_TotalCallsQueued, @get_CurrentCallsQueued, @get_TotalCallsAbandoned, @get_TotalCallsFlowedIn, @get_TotalCallsFlowedOut, @get_LongestEverWaitTime, @get_CurrentLongestWaitTime, @get_AverageWaitTime, @get_FinalDisposition, @get_Name)
+    end
+  end
 
   @[Extern]
-  record ITQueue, lpVtbl : ITQueueVtable* do
+  struct ITQueue
     GUID = LibC::GUID.new(0x5afc3149_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8883,22 +9231,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAgentEventVtable,
-    query_interface : Proc(ITAgentEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAgentEvent*, UInt32),
-    release : Proc(ITAgentEvent*, UInt32),
-    get_type_info_count : Proc(ITAgentEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAgentEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAgentEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAgentEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Agent : Proc(ITAgentEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITAgentEvent*, Win32cr::Devices::Tapi::AGENT_EVENT*, Win32cr::Foundation::HRESULT)
-
+  struct ITAgentEventVtable
+    getter query_interface : Proc(ITAgentEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAgentEvent*, UInt32)
+    getter release : Proc(ITAgentEvent*, UInt32)
+    getter get_type_info_count : Proc(ITAgentEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAgentEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAgentEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAgentEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Agent : Proc(ITAgentEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITAgentEvent*, Win32cr::Devices::Tapi::AGENT_EVENT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Agent, @get_Event)
+    end
+  end
 
   @[Extern]
-  record ITAgentEvent, lpVtbl : ITAgentEventVtable* do
+  struct ITAgentEvent
     GUID = LibC::GUID.new(0x5afc314a_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITAgentEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAgentEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8930,22 +9282,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAgentSessionEventVtable,
-    query_interface : Proc(ITAgentSessionEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAgentSessionEvent*, UInt32),
-    release : Proc(ITAgentSessionEvent*, UInt32),
-    get_type_info_count : Proc(ITAgentSessionEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAgentSessionEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAgentSessionEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAgentSessionEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(ITAgentSessionEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITAgentSessionEvent*, Win32cr::Devices::Tapi::AGENT_SESSION_EVENT*, Win32cr::Foundation::HRESULT)
-
+  struct ITAgentSessionEventVtable
+    getter query_interface : Proc(ITAgentSessionEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAgentSessionEvent*, UInt32)
+    getter release : Proc(ITAgentSessionEvent*, UInt32)
+    getter get_type_info_count : Proc(ITAgentSessionEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAgentSessionEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAgentSessionEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAgentSessionEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(ITAgentSessionEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITAgentSessionEvent*, Win32cr::Devices::Tapi::AGENT_SESSION_EVENT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_Event)
+    end
+  end
 
   @[Extern]
-  record ITAgentSessionEvent, lpVtbl : ITAgentSessionEventVtable* do
+  struct ITAgentSessionEvent
     GUID = LibC::GUID.new(0x5afc314b_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITAgentSessionEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAgentSessionEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8977,22 +9333,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITACDGroupEventVtable,
-    query_interface : Proc(ITACDGroupEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITACDGroupEvent*, UInt32),
-    release : Proc(ITACDGroupEvent*, UInt32),
-    get_type_info_count : Proc(ITACDGroupEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITACDGroupEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITACDGroupEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITACDGroupEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Group : Proc(ITACDGroupEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITACDGroupEvent*, Win32cr::Devices::Tapi::ACDGROUP_EVENT*, Win32cr::Foundation::HRESULT)
-
+  struct ITACDGroupEventVtable
+    getter query_interface : Proc(ITACDGroupEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITACDGroupEvent*, UInt32)
+    getter release : Proc(ITACDGroupEvent*, UInt32)
+    getter get_type_info_count : Proc(ITACDGroupEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITACDGroupEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITACDGroupEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITACDGroupEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Group : Proc(ITACDGroupEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITACDGroupEvent*, Win32cr::Devices::Tapi::ACDGROUP_EVENT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Group, @get_Event)
+    end
+  end
 
   @[Extern]
-  record ITACDGroupEvent, lpVtbl : ITACDGroupEventVtable* do
+  struct ITACDGroupEvent
     GUID = LibC::GUID.new(0x297f3032_u32, 0xbd11_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0xa7_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITACDGroupEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITACDGroupEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9024,22 +9384,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITQueueEventVtable,
-    query_interface : Proc(ITQueueEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITQueueEvent*, UInt32),
-    release : Proc(ITQueueEvent*, UInt32),
-    get_type_info_count : Proc(ITQueueEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITQueueEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITQueueEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITQueueEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Queue : Proc(ITQueueEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITQueueEvent*, Win32cr::Devices::Tapi::ACDQUEUE_EVENT*, Win32cr::Foundation::HRESULT)
-
+  struct ITQueueEventVtable
+    getter query_interface : Proc(ITQueueEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITQueueEvent*, UInt32)
+    getter release : Proc(ITQueueEvent*, UInt32)
+    getter get_type_info_count : Proc(ITQueueEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITQueueEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITQueueEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITQueueEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Queue : Proc(ITQueueEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITQueueEvent*, Win32cr::Devices::Tapi::ACDQUEUE_EVENT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Queue, @get_Event)
+    end
+  end
 
   @[Extern]
-  record ITQueueEvent, lpVtbl : ITQueueEventVtable* do
+  struct ITQueueEvent
     GUID = LibC::GUID.new(0x297f3033_u32, 0xbd11_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0xa7_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITQueueEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITQueueEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9071,22 +9435,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAgentHandlerEventVtable,
-    query_interface : Proc(ITAgentHandlerEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAgentHandlerEvent*, UInt32),
-    release : Proc(ITAgentHandlerEvent*, UInt32),
-    get_type_info_count : Proc(ITAgentHandlerEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAgentHandlerEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAgentHandlerEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAgentHandlerEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AgentHandler : Proc(ITAgentHandlerEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Event : Proc(ITAgentHandlerEvent*, Win32cr::Devices::Tapi::AGENTHANDLER_EVENT*, Win32cr::Foundation::HRESULT)
-
+  struct ITAgentHandlerEventVtable
+    getter query_interface : Proc(ITAgentHandlerEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAgentHandlerEvent*, UInt32)
+    getter release : Proc(ITAgentHandlerEvent*, UInt32)
+    getter get_type_info_count : Proc(ITAgentHandlerEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAgentHandlerEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAgentHandlerEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAgentHandlerEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AgentHandler : Proc(ITAgentHandlerEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Event : Proc(ITAgentHandlerEvent*, Win32cr::Devices::Tapi::AGENTHANDLER_EVENT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AgentHandler, @get_Event)
+    end
+  end
 
   @[Extern]
-  record ITAgentHandlerEvent, lpVtbl : ITAgentHandlerEventVtable* do
+  struct ITAgentHandlerEvent
     GUID = LibC::GUID.new(0x297f3034_u32, 0xbd11_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0xa7_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITAgentHandlerEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAgentHandlerEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9118,22 +9486,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTAPICallCenterVtable,
-    query_interface : Proc(ITTAPICallCenter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTAPICallCenter*, UInt32),
-    release : Proc(ITTAPICallCenter*, UInt32),
-    get_type_info_count : Proc(ITTAPICallCenter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTAPICallCenter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTAPICallCenter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTAPICallCenter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    enumerate_agent_handlers : Proc(ITTAPICallCenter*, Void**, Win32cr::Foundation::HRESULT),
-    get_AgentHandlers : Proc(ITTAPICallCenter*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITTAPICallCenterVtable
+    getter query_interface : Proc(ITTAPICallCenter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTAPICallCenter*, UInt32)
+    getter release : Proc(ITTAPICallCenter*, UInt32)
+    getter get_type_info_count : Proc(ITTAPICallCenter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTAPICallCenter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTAPICallCenter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTAPICallCenter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enumerate_agent_handlers : Proc(ITTAPICallCenter*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AgentHandlers : Proc(ITTAPICallCenter*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @enumerate_agent_handlers, @get_AgentHandlers)
+    end
+  end
 
   @[Extern]
-  record ITTAPICallCenter, lpVtbl : ITTAPICallCenterVtable* do
+  struct ITTAPICallCenter
     GUID = LibC::GUID.new(0x5afc3154_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITTAPICallCenterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTAPICallCenter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9165,27 +9537,31 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAgentHandlerVtable,
-    query_interface : Proc(ITAgentHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAgentHandler*, UInt32),
-    release : Proc(ITAgentHandler*, UInt32),
-    get_type_info_count : Proc(ITAgentHandler*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITAgentHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITAgentHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITAgentHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITAgentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_agent : Proc(ITAgentHandler*, Void**, Win32cr::Foundation::HRESULT),
-    create_agent_with_id : Proc(ITAgentHandler*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enumerate_acd_groups : Proc(ITAgentHandler*, Void**, Win32cr::Foundation::HRESULT),
-    enumerate_usable_addresses : Proc(ITAgentHandler*, Void**, Win32cr::Foundation::HRESULT),
-    get_ACDGroups : Proc(ITAgentHandler*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_UsableAddresses : Proc(ITAgentHandler*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITAgentHandlerVtable
+    getter query_interface : Proc(ITAgentHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAgentHandler*, UInt32)
+    getter release : Proc(ITAgentHandler*, UInt32)
+    getter get_type_info_count : Proc(ITAgentHandler*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITAgentHandler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITAgentHandler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITAgentHandler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITAgentHandler*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_agent : Proc(ITAgentHandler*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_agent_with_id : Proc(ITAgentHandler*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enumerate_acd_groups : Proc(ITAgentHandler*, Void**, Win32cr::Foundation::HRESULT)
+    getter enumerate_usable_addresses : Proc(ITAgentHandler*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ACDGroups : Proc(ITAgentHandler*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_UsableAddresses : Proc(ITAgentHandler*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @create_agent, @create_agent_with_id, @enumerate_acd_groups, @enumerate_usable_addresses, @get_ACDGroups, @get_UsableAddresses)
+    end
+  end
 
   @[Extern]
-  record ITAgentHandler, lpVtbl : ITAgentHandlerVtable* do
+  struct ITAgentHandler
     GUID = LibC::GUID.new(0x587e8c22_u32, 0x9802_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0xa4_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : ITAgentHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAgentHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9232,20 +9608,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumAgentVtable,
-    query_interface : Proc(IEnumAgent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumAgent*, UInt32),
-    release : Proc(IEnumAgent*, UInt32),
-    next__ : Proc(IEnumAgent*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumAgent*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumAgent*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumAgent*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumAgentVtable
+    getter query_interface : Proc(IEnumAgent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumAgent*, UInt32)
+    getter release : Proc(IEnumAgent*, UInt32)
+    getter next__ : Proc(IEnumAgent*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumAgent*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumAgent*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumAgent*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumAgent, lpVtbl : IEnumAgentVtable* do
+  struct IEnumAgent
     GUID = LibC::GUID.new(0x5afc314d_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : IEnumAgentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumAgent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9271,20 +9651,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumAgentSessionVtable,
-    query_interface : Proc(IEnumAgentSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumAgentSession*, UInt32),
-    release : Proc(IEnumAgentSession*, UInt32),
-    next__ : Proc(IEnumAgentSession*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumAgentSession*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumAgentSession*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumAgentSession*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumAgentSessionVtable
+    getter query_interface : Proc(IEnumAgentSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumAgentSession*, UInt32)
+    getter release : Proc(IEnumAgentSession*, UInt32)
+    getter next__ : Proc(IEnumAgentSession*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumAgentSession*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumAgentSession*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumAgentSession*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumAgentSession, lpVtbl : IEnumAgentSessionVtable* do
+  struct IEnumAgentSession
     GUID = LibC::GUID.new(0x5afc314e_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : IEnumAgentSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumAgentSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9310,20 +9694,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumQueueVtable,
-    query_interface : Proc(IEnumQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumQueue*, UInt32),
-    release : Proc(IEnumQueue*, UInt32),
-    next__ : Proc(IEnumQueue*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumQueue*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumQueue*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumQueue*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumQueueVtable
+    getter query_interface : Proc(IEnumQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumQueue*, UInt32)
+    getter release : Proc(IEnumQueue*, UInt32)
+    getter next__ : Proc(IEnumQueue*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumQueue*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumQueue*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumQueue*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumQueue, lpVtbl : IEnumQueueVtable* do
+  struct IEnumQueue
     GUID = LibC::GUID.new(0x5afc3158_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : IEnumQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9349,20 +9737,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumACDGroupVtable,
-    query_interface : Proc(IEnumACDGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumACDGroup*, UInt32),
-    release : Proc(IEnumACDGroup*, UInt32),
-    next__ : Proc(IEnumACDGroup*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumACDGroup*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumACDGroup*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumACDGroup*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumACDGroupVtable
+    getter query_interface : Proc(IEnumACDGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumACDGroup*, UInt32)
+    getter release : Proc(IEnumACDGroup*, UInt32)
+    getter next__ : Proc(IEnumACDGroup*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumACDGroup*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumACDGroup*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumACDGroup*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumACDGroup, lpVtbl : IEnumACDGroupVtable* do
+  struct IEnumACDGroup
     GUID = LibC::GUID.new(0x5afc3157_u32, 0x4bcc_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x80_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : IEnumACDGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumACDGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9388,20 +9780,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumAgentHandlerVtable,
-    query_interface : Proc(IEnumAgentHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumAgentHandler*, UInt32),
-    release : Proc(IEnumAgentHandler*, UInt32),
-    next__ : Proc(IEnumAgentHandler*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumAgentHandler*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumAgentHandler*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumAgentHandler*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumAgentHandlerVtable
+    getter query_interface : Proc(IEnumAgentHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumAgentHandler*, UInt32)
+    getter release : Proc(IEnumAgentHandler*, UInt32)
+    getter next__ : Proc(IEnumAgentHandler*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumAgentHandler*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumAgentHandler*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumAgentHandler*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumAgentHandler, lpVtbl : IEnumAgentHandlerVtable* do
+  struct IEnumAgentHandler
     GUID = LibC::GUID.new(0x587e8c28_u32, 0x9802_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0xa4_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x47_u8, 0xd3_u8])
+    getter lpVtbl : IEnumAgentHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumAgentHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9427,18 +9823,22 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAMMediaFormatVtable,
-    query_interface : Proc(ITAMMediaFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAMMediaFormat*, UInt32),
-    release : Proc(ITAMMediaFormat*, UInt32),
-    get_MediaFormat : Proc(ITAMMediaFormat*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT),
-    put_MediaFormat : Proc(ITAMMediaFormat*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct ITAMMediaFormatVtable
+    getter query_interface : Proc(ITAMMediaFormat*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAMMediaFormat*, UInt32)
+    getter release : Proc(ITAMMediaFormat*, UInt32)
+    getter get_MediaFormat : Proc(ITAMMediaFormat*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT)
+    getter put_MediaFormat : Proc(ITAMMediaFormat*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_MediaFormat, @put_MediaFormat)
+    end
+  end
 
   @[Extern]
-  record ITAMMediaFormat, lpVtbl : ITAMMediaFormatVtable* do
+  struct ITAMMediaFormat
     GUID = LibC::GUID.new(0x364eb00_u32, 0x4a77_u16, 0x11d1_u16, StaticArray[0xa6_u8, 0x71_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xc9_u8, 0xa2_u8, 0xe8_u8])
+    getter lpVtbl : ITAMMediaFormatVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAMMediaFormat*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9458,22 +9858,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITAllocatorPropertiesVtable,
-    query_interface : Proc(ITAllocatorProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITAllocatorProperties*, UInt32),
-    release : Proc(ITAllocatorProperties*, UInt32),
-    set_allocator_properties : Proc(ITAllocatorProperties*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    get_allocator_properties : Proc(ITAllocatorProperties*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    set_allocate_buffers : Proc(ITAllocatorProperties*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_allocate_buffers : Proc(ITAllocatorProperties*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_buffer_size : Proc(ITAllocatorProperties*, UInt32, Win32cr::Foundation::HRESULT),
-    get_buffer_size : Proc(ITAllocatorProperties*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITAllocatorPropertiesVtable
+    getter query_interface : Proc(ITAllocatorProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITAllocatorProperties*, UInt32)
+    getter release : Proc(ITAllocatorProperties*, UInt32)
+    getter set_allocator_properties : Proc(ITAllocatorProperties*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter get_allocator_properties : Proc(ITAllocatorProperties*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter set_allocate_buffers : Proc(ITAllocatorProperties*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_allocate_buffers : Proc(ITAllocatorProperties*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_buffer_size : Proc(ITAllocatorProperties*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_buffer_size : Proc(ITAllocatorProperties*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_allocator_properties, @get_allocator_properties, @set_allocate_buffers, @get_allocate_buffers, @set_buffer_size, @get_buffer_size)
+    end
+  end
 
   @[Extern]
-  record ITAllocatorProperties, lpVtbl : ITAllocatorPropertiesVtable* do
+  struct ITAllocatorProperties
     GUID = LibC::GUID.new(0xc1bc3c90_u32, 0xbcfe_u16, 0x11d1_u16, StaticArray[0x97_u8, 0x45_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x1a_u8, 0xc0_u8])
+    getter lpVtbl : ITAllocatorPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITAllocatorProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9505,17 +9909,21 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITPluggableTerminalEventSinkVtable,
-    query_interface : Proc(ITPluggableTerminalEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITPluggableTerminalEventSink*, UInt32),
-    release : Proc(ITPluggableTerminalEventSink*, UInt32),
-    fire_event : Proc(ITPluggableTerminalEventSink*, Win32cr::Devices::Tapi::MSP_EVENT_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct ITPluggableTerminalEventSinkVtable
+    getter query_interface : Proc(ITPluggableTerminalEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITPluggableTerminalEventSink*, UInt32)
+    getter release : Proc(ITPluggableTerminalEventSink*, UInt32)
+    getter fire_event : Proc(ITPluggableTerminalEventSink*, Win32cr::Devices::Tapi::MSP_EVENT_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @fire_event)
+    end
+  end
 
   @[Extern]
-  record ITPluggableTerminalEventSink, lpVtbl : ITPluggableTerminalEventSinkVtable* do
+  struct ITPluggableTerminalEventSink
     GUID = LibC::GUID.new(0x6e0887be_u32, 0xba1a_u16, 0x492e_u16, StaticArray[0xbd_u8, 0x10_u8, 0x40_u8, 0x20_u8, 0xec_u8, 0x5e_u8, 0x33_u8, 0xe0_u8])
+    getter lpVtbl : ITPluggableTerminalEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITPluggableTerminalEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9532,18 +9940,22 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITPluggableTerminalEventSinkRegistrationVtable,
-    query_interface : Proc(ITPluggableTerminalEventSinkRegistration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITPluggableTerminalEventSinkRegistration*, UInt32),
-    release : Proc(ITPluggableTerminalEventSinkRegistration*, UInt32),
-    register_sink : Proc(ITPluggableTerminalEventSinkRegistration*, Void*, Win32cr::Foundation::HRESULT),
-    unregister_sink : Proc(ITPluggableTerminalEventSinkRegistration*, Win32cr::Foundation::HRESULT)
-
+  struct ITPluggableTerminalEventSinkRegistrationVtable
+    getter query_interface : Proc(ITPluggableTerminalEventSinkRegistration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITPluggableTerminalEventSinkRegistration*, UInt32)
+    getter release : Proc(ITPluggableTerminalEventSinkRegistration*, UInt32)
+    getter register_sink : Proc(ITPluggableTerminalEventSinkRegistration*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister_sink : Proc(ITPluggableTerminalEventSinkRegistration*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_sink, @unregister_sink)
+    end
+  end
 
   @[Extern]
-  record ITPluggableTerminalEventSinkRegistration, lpVtbl : ITPluggableTerminalEventSinkRegistrationVtable* do
+  struct ITPluggableTerminalEventSinkRegistration
     GUID = LibC::GUID.new(0xf7115709_u32, 0xa216_u16, 0x4957_u16, StaticArray[0xa7_u8, 0x59_u8, 0x6_u8, 0xa_u8, 0xb3_u8, 0x2a_u8, 0x90_u8, 0xd1_u8])
+    getter lpVtbl : ITPluggableTerminalEventSinkRegistrationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITPluggableTerminalEventSinkRegistration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9563,22 +9975,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITMSPAddressVtable,
-    query_interface : Proc(ITMSPAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITMSPAddress*, UInt32),
-    release : Proc(ITMSPAddress*, UInt32),
-    initialize__ : Proc(ITMSPAddress*, Int32*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(ITMSPAddress*, Win32cr::Foundation::HRESULT),
-    create_msp_call : Proc(ITMSPAddress*, Int32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    shutdown_msp_call : Proc(ITMSPAddress*, Void*, Win32cr::Foundation::HRESULT),
-    receive_tsp_data : Proc(ITMSPAddress*, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_event : Proc(ITMSPAddress*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct ITMSPAddressVtable
+    getter query_interface : Proc(ITMSPAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITMSPAddress*, UInt32)
+    getter release : Proc(ITMSPAddress*, UInt32)
+    getter initialize__ : Proc(ITMSPAddress*, Int32*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(ITMSPAddress*, Win32cr::Foundation::HRESULT)
+    getter create_msp_call : Proc(ITMSPAddress*, Int32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter shutdown_msp_call : Proc(ITMSPAddress*, Void*, Win32cr::Foundation::HRESULT)
+    getter receive_tsp_data : Proc(ITMSPAddress*, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_event : Proc(ITMSPAddress*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @create_msp_call, @shutdown_msp_call, @receive_tsp_data, @get_event)
+    end
+  end
 
   @[Extern]
-  record ITMSPAddress, lpVtbl : ITMSPAddressVtable* do
+  struct ITMSPAddress
     GUID = LibC::GUID.new(0xee3bd600_u32, 0x3868_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0x45_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x80_u8, 0x9f_u8])
+    getter lpVtbl : ITMSPAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITMSPAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9610,20 +10026,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITTAPIDispatchEventNotificationVtable,
-    query_interface : Proc(ITTAPIDispatchEventNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITTAPIDispatchEventNotification*, UInt32),
-    release : Proc(ITTAPIDispatchEventNotification*, UInt32),
-    get_type_info_count : Proc(ITTAPIDispatchEventNotification*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITTAPIDispatchEventNotification*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITTAPIDispatchEventNotification*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITTAPIDispatchEventNotification*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITTAPIDispatchEventNotificationVtable
+    getter query_interface : Proc(ITTAPIDispatchEventNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITTAPIDispatchEventNotification*, UInt32)
+    getter release : Proc(ITTAPIDispatchEventNotification*, UInt32)
+    getter get_type_info_count : Proc(ITTAPIDispatchEventNotification*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITTAPIDispatchEventNotification*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITTAPIDispatchEventNotification*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITTAPIDispatchEventNotification*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ITTAPIDispatchEventNotification, lpVtbl : ITTAPIDispatchEventNotificationVtable* do
+  struct ITTAPIDispatchEventNotification
     GUID = LibC::GUID.new(0x9f34325b_u32, 0x7e62_u16, 0x11d2_u16, StaticArray[0x94_u8, 0x57_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xc8_u8, 0x88_u8])
+    getter lpVtbl : ITTAPIDispatchEventNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITTAPIDispatchEventNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9649,35 +10069,39 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITDirectoryObjectConferenceVtable,
-    query_interface : Proc(ITDirectoryObjectConference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITDirectoryObjectConference*, UInt32),
-    release : Proc(ITDirectoryObjectConference*, UInt32),
-    get_type_info_count : Proc(ITDirectoryObjectConference*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITDirectoryObjectConference*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITDirectoryObjectConference*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITDirectoryObjectConference*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Protocol : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Originator : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Originator : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AdvertisingScope : Proc(ITDirectoryObjectConference*, Win32cr::Devices::Tapi::RND_ADVERTISING_SCOPE*, Win32cr::Foundation::HRESULT),
-    put_AdvertisingScope : Proc(ITDirectoryObjectConference*, Win32cr::Devices::Tapi::RND_ADVERTISING_SCOPE, Win32cr::Foundation::HRESULT),
-    get_Url : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Url : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsEncrypted : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsEncrypted : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_StartTime : Proc(ITDirectoryObjectConference*, Float64*, Win32cr::Foundation::HRESULT),
-    put_StartTime : Proc(ITDirectoryObjectConference*, Float64, Win32cr::Foundation::HRESULT),
-    get_StopTime : Proc(ITDirectoryObjectConference*, Float64*, Win32cr::Foundation::HRESULT),
-    put_StopTime : Proc(ITDirectoryObjectConference*, Float64, Win32cr::Foundation::HRESULT)
-
+  struct ITDirectoryObjectConferenceVtable
+    getter query_interface : Proc(ITDirectoryObjectConference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITDirectoryObjectConference*, UInt32)
+    getter release : Proc(ITDirectoryObjectConference*, UInt32)
+    getter get_type_info_count : Proc(ITDirectoryObjectConference*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITDirectoryObjectConference*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITDirectoryObjectConference*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITDirectoryObjectConference*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Protocol : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Originator : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Originator : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AdvertisingScope : Proc(ITDirectoryObjectConference*, Win32cr::Devices::Tapi::RND_ADVERTISING_SCOPE*, Win32cr::Foundation::HRESULT)
+    getter put_AdvertisingScope : Proc(ITDirectoryObjectConference*, Win32cr::Devices::Tapi::RND_ADVERTISING_SCOPE, Win32cr::Foundation::HRESULT)
+    getter get_Url : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Url : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsEncrypted : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsEncrypted : Proc(ITDirectoryObjectConference*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_StartTime : Proc(ITDirectoryObjectConference*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_StartTime : Proc(ITDirectoryObjectConference*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_StopTime : Proc(ITDirectoryObjectConference*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_StopTime : Proc(ITDirectoryObjectConference*, Float64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Protocol, @get_Originator, @put_Originator, @get_AdvertisingScope, @put_AdvertisingScope, @get_Url, @put_Url, @get_Description, @put_Description, @get_IsEncrypted, @put_IsEncrypted, @get_StartTime, @put_StartTime, @get_StopTime, @put_StopTime)
+    end
+  end
 
   @[Extern]
-  record ITDirectoryObjectConference, lpVtbl : ITDirectoryObjectConferenceVtable* do
+  struct ITDirectoryObjectConference
     GUID = LibC::GUID.new(0xf1029e5d_u32, 0xcb5b_u16, 0x11d0_u16, StaticArray[0x8d_u8, 0x59_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x1a_u8, 0xc0_u8])
+    getter lpVtbl : ITDirectoryObjectConferenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITDirectoryObjectConference*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9748,22 +10172,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITDirectoryObjectUserVtable,
-    query_interface : Proc(ITDirectoryObjectUser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITDirectoryObjectUser*, UInt32),
-    release : Proc(ITDirectoryObjectUser*, UInt32),
-    get_type_info_count : Proc(ITDirectoryObjectUser*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITDirectoryObjectUser*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITDirectoryObjectUser*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITDirectoryObjectUser*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IPPhonePrimary : Proc(ITDirectoryObjectUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_IPPhonePrimary : Proc(ITDirectoryObjectUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITDirectoryObjectUserVtable
+    getter query_interface : Proc(ITDirectoryObjectUser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITDirectoryObjectUser*, UInt32)
+    getter release : Proc(ITDirectoryObjectUser*, UInt32)
+    getter get_type_info_count : Proc(ITDirectoryObjectUser*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITDirectoryObjectUser*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITDirectoryObjectUser*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITDirectoryObjectUser*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IPPhonePrimary : Proc(ITDirectoryObjectUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_IPPhonePrimary : Proc(ITDirectoryObjectUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IPPhonePrimary, @put_IPPhonePrimary)
+    end
+  end
 
   @[Extern]
-  record ITDirectoryObjectUser, lpVtbl : ITDirectoryObjectUserVtable* do
+  struct ITDirectoryObjectUser
     GUID = LibC::GUID.new(0x34621d6f_u32, 0x6cff_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xf7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1f_u8, 0xee_u8])
+    getter lpVtbl : ITDirectoryObjectUserVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITDirectoryObjectUser*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9795,20 +10223,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumDialableAddrsVtable,
-    query_interface : Proc(IEnumDialableAddrs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDialableAddrs*, UInt32),
-    release : Proc(IEnumDialableAddrs*, UInt32),
-    next__ : Proc(IEnumDialableAddrs*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDialableAddrs*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDialableAddrs*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDialableAddrs*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDialableAddrsVtable
+    getter query_interface : Proc(IEnumDialableAddrs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDialableAddrs*, UInt32)
+    getter release : Proc(IEnumDialableAddrs*, UInt32)
+    getter next__ : Proc(IEnumDialableAddrs*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDialableAddrs*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDialableAddrs*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDialableAddrs*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDialableAddrs, lpVtbl : IEnumDialableAddrsVtable* do
+  struct IEnumDialableAddrs
     GUID = LibC::GUID.new(0x34621d70_u32, 0x6cff_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xf7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1f_u8, 0xee_u8])
+    getter lpVtbl : IEnumDialableAddrsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDialableAddrs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9834,27 +10266,31 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITDirectoryObjectVtable,
-    query_interface : Proc(ITDirectoryObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITDirectoryObject*, UInt32),
-    release : Proc(ITDirectoryObject*, UInt32),
-    get_type_info_count : Proc(ITDirectoryObject*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITDirectoryObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITDirectoryObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITDirectoryObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ObjectType : Proc(ITDirectoryObject*, Win32cr::Devices::Tapi::DIRECTORY_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ITDirectoryObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(ITDirectoryObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DialableAddrs : Proc(ITDirectoryObject*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_dialable_addrs : Proc(ITDirectoryObject*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_SecurityDescriptor : Proc(ITDirectoryObject*, Void**, Win32cr::Foundation::HRESULT),
-    put_SecurityDescriptor : Proc(ITDirectoryObject*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITDirectoryObjectVtable
+    getter query_interface : Proc(ITDirectoryObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITDirectoryObject*, UInt32)
+    getter release : Proc(ITDirectoryObject*, UInt32)
+    getter get_type_info_count : Proc(ITDirectoryObject*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITDirectoryObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITDirectoryObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITDirectoryObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ObjectType : Proc(ITDirectoryObject*, Win32cr::Devices::Tapi::DIRECTORY_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ITDirectoryObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(ITDirectoryObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DialableAddrs : Proc(ITDirectoryObject*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_dialable_addrs : Proc(ITDirectoryObject*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SecurityDescriptor : Proc(ITDirectoryObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_SecurityDescriptor : Proc(ITDirectoryObject*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ObjectType, @get_Name, @put_Name, @get_DialableAddrs, @enumerate_dialable_addrs, @get_SecurityDescriptor, @put_SecurityDescriptor)
+    end
+  end
 
   @[Extern]
-  record ITDirectoryObject, lpVtbl : ITDirectoryObjectVtable* do
+  struct ITDirectoryObject
     GUID = LibC::GUID.new(0x34621d6e_u32, 0x6cff_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xf7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1f_u8, 0xee_u8])
+    getter lpVtbl : ITDirectoryObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITDirectoryObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9901,20 +10337,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumDirectoryObjectVtable,
-    query_interface : Proc(IEnumDirectoryObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDirectoryObject*, UInt32),
-    release : Proc(IEnumDirectoryObject*, UInt32),
-    next__ : Proc(IEnumDirectoryObject*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDirectoryObject*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDirectoryObject*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDirectoryObject*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDirectoryObjectVtable
+    getter query_interface : Proc(IEnumDirectoryObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDirectoryObject*, UInt32)
+    getter release : Proc(IEnumDirectoryObject*, UInt32)
+    getter next__ : Proc(IEnumDirectoryObject*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDirectoryObject*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDirectoryObject*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDirectoryObject*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDirectoryObject, lpVtbl : IEnumDirectoryObjectVtable* do
+  struct IEnumDirectoryObject
     GUID = LibC::GUID.new(0x6c9b64a_u32, 0x306d_u16, 0x11d1_u16, StaticArray[0x97_u8, 0x74_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x1a_u8, 0xc0_u8])
+    getter lpVtbl : IEnumDirectoryObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDirectoryObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9940,22 +10380,26 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITILSConfigVtable,
-    query_interface : Proc(ITILSConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITILSConfig*, UInt32),
-    release : Proc(ITILSConfig*, UInt32),
-    get_type_info_count : Proc(ITILSConfig*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITILSConfig*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITILSConfig*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITILSConfig*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Port : Proc(ITILSConfig*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Port : Proc(ITILSConfig*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITILSConfigVtable
+    getter query_interface : Proc(ITILSConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITILSConfig*, UInt32)
+    getter release : Proc(ITILSConfig*, UInt32)
+    getter get_type_info_count : Proc(ITILSConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITILSConfig*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITILSConfig*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITILSConfig*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Port : Proc(ITILSConfig*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Port : Proc(ITILSConfig*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Port, @put_Port)
+    end
+  end
 
   @[Extern]
-  record ITILSConfig, lpVtbl : ITILSConfigVtable* do
+  struct ITILSConfig
     GUID = LibC::GUID.new(0x34621d72_u32, 0x6cff_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xf7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1f_u8, 0xee_u8])
+    getter lpVtbl : ITILSConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITILSConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9987,34 +10431,38 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITDirectoryVtable,
-    query_interface : Proc(ITDirectory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITDirectory*, UInt32),
-    release : Proc(ITDirectory*, UInt32),
-    get_type_info_count : Proc(ITDirectory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITDirectory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITDirectory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITDirectory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DirectoryType : Proc(ITDirectory*, Win32cr::Devices::Tapi::DIRECTORY_TYPE*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(ITDirectory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsDynamic : Proc(ITDirectory*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DefaultObjectTTL : Proc(ITDirectory*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DefaultObjectTTL : Proc(ITDirectory*, Int32, Win32cr::Foundation::HRESULT),
-    enable_auto_refresh : Proc(ITDirectory*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    connect : Proc(ITDirectory*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    bind : Proc(ITDirectory*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    add_directory_object : Proc(ITDirectory*, Void*, Win32cr::Foundation::HRESULT),
-    modify_directory_object : Proc(ITDirectory*, Void*, Win32cr::Foundation::HRESULT),
-    refresh_directory_object : Proc(ITDirectory*, Void*, Win32cr::Foundation::HRESULT),
-    delete_directory_object : Proc(ITDirectory*, Void*, Win32cr::Foundation::HRESULT),
-    get_DirectoryObjects : Proc(ITDirectory*, Win32cr::Devices::Tapi::DIRECTORY_OBJECT_TYPE, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_directory_objects : Proc(ITDirectory*, Win32cr::Devices::Tapi::DIRECTORY_OBJECT_TYPE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITDirectoryVtable
+    getter query_interface : Proc(ITDirectory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITDirectory*, UInt32)
+    getter release : Proc(ITDirectory*, UInt32)
+    getter get_type_info_count : Proc(ITDirectory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITDirectory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITDirectory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITDirectory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DirectoryType : Proc(ITDirectory*, Win32cr::Devices::Tapi::DIRECTORY_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(ITDirectory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsDynamic : Proc(ITDirectory*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DefaultObjectTTL : Proc(ITDirectory*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultObjectTTL : Proc(ITDirectory*, Int32, Win32cr::Foundation::HRESULT)
+    getter enable_auto_refresh : Proc(ITDirectory*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(ITDirectory*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter bind : Proc(ITDirectory*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter add_directory_object : Proc(ITDirectory*, Void*, Win32cr::Foundation::HRESULT)
+    getter modify_directory_object : Proc(ITDirectory*, Void*, Win32cr::Foundation::HRESULT)
+    getter refresh_directory_object : Proc(ITDirectory*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_directory_object : Proc(ITDirectory*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DirectoryObjects : Proc(ITDirectory*, Win32cr::Devices::Tapi::DIRECTORY_OBJECT_TYPE, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_directory_objects : Proc(ITDirectory*, Win32cr::Devices::Tapi::DIRECTORY_OBJECT_TYPE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DirectoryType, @get_DisplayName, @get_IsDynamic, @get_DefaultObjectTTL, @put_DefaultObjectTTL, @enable_auto_refresh, @connect, @bind, @add_directory_object, @modify_directory_object, @refresh_directory_object, @delete_directory_object, @get_DirectoryObjects, @enumerate_directory_objects)
+    end
+  end
 
   @[Extern]
-  record ITDirectory, lpVtbl : ITDirectoryVtable* do
+  struct ITDirectory
     GUID = LibC::GUID.new(0x34621d6c_u32, 0x6cff_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xf7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1f_u8, 0xee_u8])
+    getter lpVtbl : ITDirectoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITDirectory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10082,20 +10530,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumDirectoryVtable,
-    query_interface : Proc(IEnumDirectory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDirectory*, UInt32),
-    release : Proc(IEnumDirectory*, UInt32),
-    next__ : Proc(IEnumDirectory*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDirectory*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDirectory*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDirectory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDirectoryVtable
+    getter query_interface : Proc(IEnumDirectory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDirectory*, UInt32)
+    getter release : Proc(IEnumDirectory*, UInt32)
+    getter next__ : Proc(IEnumDirectory*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDirectory*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDirectory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDirectory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDirectory, lpVtbl : IEnumDirectoryVtable* do
+  struct IEnumDirectory
     GUID = LibC::GUID.new(0x34621d6d_u32, 0x6cff_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xf7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1f_u8, 0xee_u8])
+    getter lpVtbl : IEnumDirectoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDirectory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10121,24 +10573,28 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITRendezvousVtable,
-    query_interface : Proc(ITRendezvous*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITRendezvous*, UInt32),
-    release : Proc(ITRendezvous*, UInt32),
-    get_type_info_count : Proc(ITRendezvous*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITRendezvous*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITRendezvous*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITRendezvous*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DefaultDirectories : Proc(ITRendezvous*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_default_directories : Proc(ITRendezvous*, Void**, Win32cr::Foundation::HRESULT),
-    create_directory : Proc(ITRendezvous*, Win32cr::Devices::Tapi::DIRECTORY_TYPE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_directory_object : Proc(ITRendezvous*, Win32cr::Devices::Tapi::DIRECTORY_OBJECT_TYPE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITRendezvousVtable
+    getter query_interface : Proc(ITRendezvous*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITRendezvous*, UInt32)
+    getter release : Proc(ITRendezvous*, UInt32)
+    getter get_type_info_count : Proc(ITRendezvous*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITRendezvous*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITRendezvous*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITRendezvous*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DefaultDirectories : Proc(ITRendezvous*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_default_directories : Proc(ITRendezvous*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_directory : Proc(ITRendezvous*, Win32cr::Devices::Tapi::DIRECTORY_TYPE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_directory_object : Proc(ITRendezvous*, Win32cr::Devices::Tapi::DIRECTORY_OBJECT_TYPE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DefaultDirectories, @enumerate_default_directories, @create_directory, @create_directory_object)
+    end
+  end
 
   @[Extern]
-  record ITRendezvous, lpVtbl : ITRendezvousVtable* do
+  struct ITRendezvous
     GUID = LibC::GUID.new(0x34621d6b_u32, 0x6cff_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xf7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1f_u8, 0xee_u8])
+    getter lpVtbl : ITRendezvousVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITRendezvous*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10176,25 +10632,29 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IMcastScopeVtable,
-    query_interface : Proc(IMcastScope*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMcastScope*, UInt32),
-    release : Proc(IMcastScope*, UInt32),
-    get_type_info_count : Proc(IMcastScope*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMcastScope*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMcastScope*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMcastScope*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ScopeID : Proc(IMcastScope*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ServerID : Proc(IMcastScope*, Int32*, Win32cr::Foundation::HRESULT),
-    get_InterfaceID : Proc(IMcastScope*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ScopeDescription : Proc(IMcastScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TTL : Proc(IMcastScope*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMcastScopeVtable
+    getter query_interface : Proc(IMcastScope*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMcastScope*, UInt32)
+    getter release : Proc(IMcastScope*, UInt32)
+    getter get_type_info_count : Proc(IMcastScope*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMcastScope*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMcastScope*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMcastScope*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ScopeID : Proc(IMcastScope*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ServerID : Proc(IMcastScope*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_InterfaceID : Proc(IMcastScope*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ScopeDescription : Proc(IMcastScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TTL : Proc(IMcastScope*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ScopeID, @get_ServerID, @get_InterfaceID, @get_ScopeDescription, @get_TTL)
+    end
+  end
 
   @[Extern]
-  record IMcastScope, lpVtbl : IMcastScopeVtable* do
+  struct IMcastScope
     GUID = LibC::GUID.new(0xdf0daef4_u32, 0xa289_u16, 0x11d1_u16, StaticArray[0x86_u8, 0x97_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0xb0_u8, 0xe5_u8, 0xd2_u8])
+    getter lpVtbl : IMcastScopeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMcastScope*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10235,30 +10695,34 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IMcastLeaseInfoVtable,
-    query_interface : Proc(IMcastLeaseInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMcastLeaseInfo*, UInt32),
-    release : Proc(IMcastLeaseInfo*, UInt32),
-    get_type_info_count : Proc(IMcastLeaseInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMcastLeaseInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMcastLeaseInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMcastLeaseInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RequestID : Proc(IMcastLeaseInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LeaseStartTime : Proc(IMcastLeaseInfo*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LeaseStartTime : Proc(IMcastLeaseInfo*, Float64, Win32cr::Foundation::HRESULT),
-    get_LeaseStopTime : Proc(IMcastLeaseInfo*, Float64*, Win32cr::Foundation::HRESULT),
-    put_LeaseStopTime : Proc(IMcastLeaseInfo*, Float64, Win32cr::Foundation::HRESULT),
-    get_AddressCount : Proc(IMcastLeaseInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ServerAddress : Proc(IMcastLeaseInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TTL : Proc(IMcastLeaseInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Addresses : Proc(IMcastLeaseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_addresses : Proc(IMcastLeaseInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMcastLeaseInfoVtable
+    getter query_interface : Proc(IMcastLeaseInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMcastLeaseInfo*, UInt32)
+    getter release : Proc(IMcastLeaseInfo*, UInt32)
+    getter get_type_info_count : Proc(IMcastLeaseInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMcastLeaseInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMcastLeaseInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMcastLeaseInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RequestID : Proc(IMcastLeaseInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LeaseStartTime : Proc(IMcastLeaseInfo*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LeaseStartTime : Proc(IMcastLeaseInfo*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_LeaseStopTime : Proc(IMcastLeaseInfo*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_LeaseStopTime : Proc(IMcastLeaseInfo*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_AddressCount : Proc(IMcastLeaseInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ServerAddress : Proc(IMcastLeaseInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TTL : Proc(IMcastLeaseInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Addresses : Proc(IMcastLeaseInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_addresses : Proc(IMcastLeaseInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RequestID, @get_LeaseStartTime, @put_LeaseStartTime, @get_LeaseStopTime, @put_LeaseStopTime, @get_AddressCount, @get_ServerAddress, @get_TTL, @get_Addresses, @enumerate_addresses)
+    end
+  end
 
   @[Extern]
-  record IMcastLeaseInfo, lpVtbl : IMcastLeaseInfoVtable* do
+  struct IMcastLeaseInfo
     GUID = LibC::GUID.new(0xdf0daefd_u32, 0xa289_u16, 0x11d1_u16, StaticArray[0x86_u8, 0x97_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0xb0_u8, 0xe5_u8, 0xd2_u8])
+    getter lpVtbl : IMcastLeaseInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMcastLeaseInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10314,20 +10778,24 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IEnumMcastScopeVtable,
-    query_interface : Proc(IEnumMcastScope*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumMcastScope*, UInt32),
-    release : Proc(IEnumMcastScope*, UInt32),
-    next__ : Proc(IEnumMcastScope*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumMcastScope*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumMcastScope*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumMcastScope*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumMcastScopeVtable
+    getter query_interface : Proc(IEnumMcastScope*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumMcastScope*, UInt32)
+    getter release : Proc(IEnumMcastScope*, UInt32)
+    getter next__ : Proc(IEnumMcastScope*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumMcastScope*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumMcastScope*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumMcastScope*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumMcastScope, lpVtbl : IEnumMcastScopeVtable* do
+  struct IEnumMcastScope
     GUID = LibC::GUID.new(0xdf0daf09_u32, 0xa289_u16, 0x11d1_u16, StaticArray[0x86_u8, 0x97_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0xb0_u8, 0xe5_u8, 0xd2_u8])
+    getter lpVtbl : IEnumMcastScopeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumMcastScope*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10353,27 +10821,31 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record IMcastAddressAllocationVtable,
-    query_interface : Proc(IMcastAddressAllocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMcastAddressAllocation*, UInt32),
-    release : Proc(IMcastAddressAllocation*, UInt32),
-    get_type_info_count : Proc(IMcastAddressAllocation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMcastAddressAllocation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMcastAddressAllocation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMcastAddressAllocation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Scopes : Proc(IMcastAddressAllocation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enumerate_scopes : Proc(IMcastAddressAllocation*, Void**, Win32cr::Foundation::HRESULT),
-    request_address : Proc(IMcastAddressAllocation*, Void*, Float64, Float64, Int32, Void**, Win32cr::Foundation::HRESULT),
-    renew_address : Proc(IMcastAddressAllocation*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    release_address : Proc(IMcastAddressAllocation*, Void*, Win32cr::Foundation::HRESULT),
-    create_lease_info : Proc(IMcastAddressAllocation*, Float64, Float64, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_lease_info_from_variant : Proc(IMcastAddressAllocation*, Float64, Float64, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMcastAddressAllocationVtable
+    getter query_interface : Proc(IMcastAddressAllocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMcastAddressAllocation*, UInt32)
+    getter release : Proc(IMcastAddressAllocation*, UInt32)
+    getter get_type_info_count : Proc(IMcastAddressAllocation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMcastAddressAllocation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMcastAddressAllocation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMcastAddressAllocation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Scopes : Proc(IMcastAddressAllocation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enumerate_scopes : Proc(IMcastAddressAllocation*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_address : Proc(IMcastAddressAllocation*, Void*, Float64, Float64, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter renew_address : Proc(IMcastAddressAllocation*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_address : Proc(IMcastAddressAllocation*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_lease_info : Proc(IMcastAddressAllocation*, Float64, Float64, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_lease_info_from_variant : Proc(IMcastAddressAllocation*, Float64, Float64, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Scopes, @enumerate_scopes, @request_address, @renew_address, @release_address, @create_lease_info, @create_lease_info_from_variant)
+    end
+  end
 
   @[Extern]
-  record IMcastAddressAllocation, lpVtbl : IMcastAddressAllocationVtable* do
+  struct IMcastAddressAllocation
     GUID = LibC::GUID.new(0xdf0daef1_u32, 0xa289_u16, 0x11d1_u16, StaticArray[0x86_u8, 0x97_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0xb0_u8, 0xe5_u8, 0xd2_u8])
+    getter lpVtbl : IMcastAddressAllocationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMcastAddressAllocation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10420,23 +10892,27 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
-
-  record ITnefVtable,
-    query_interface : Proc(ITnef*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITnef*, UInt32),
-    release : Proc(ITnef*, UInt32),
-    add_props : Proc(ITnef*, UInt32, UInt32, Void*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::Foundation::HRESULT),
-    extract_props : Proc(ITnef*, UInt32, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::Devices::Tapi::STnefProblemArray**, Win32cr::Foundation::HRESULT),
-    finish : Proc(ITnef*, UInt32, UInt16*, Win32cr::Devices::Tapi::STnefProblemArray**, Win32cr::Foundation::HRESULT),
-    open_tagged_body : Proc(ITnef*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(ITnef*, UInt32, UInt32, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::Foundation::HRESULT),
-    encode_recips : Proc(ITnef*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    finish_component : Proc(ITnef*, UInt32, UInt32, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::Devices::Tapi::STnefProblemArray**, Win32cr::Foundation::HRESULT)
-
+  struct ITnefVtable
+    getter query_interface : Proc(ITnef*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITnef*, UInt32)
+    getter release : Proc(ITnef*, UInt32)
+    getter add_props : Proc(ITnef*, UInt32, UInt32, Void*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::Foundation::HRESULT)
+    getter extract_props : Proc(ITnef*, UInt32, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::Devices::Tapi::STnefProblemArray**, Win32cr::Foundation::HRESULT)
+    getter finish : Proc(ITnef*, UInt32, UInt16*, Win32cr::Devices::Tapi::STnefProblemArray**, Win32cr::Foundation::HRESULT)
+    getter open_tagged_body : Proc(ITnef*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(ITnef*, UInt32, UInt32, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::Foundation::HRESULT)
+    getter encode_recips : Proc(ITnef*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter finish_component : Proc(ITnef*, UInt32, UInt32, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::Devices::Tapi::STnefProblemArray**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_props, @extract_props, @finish, @open_tagged_body, @set_props, @encode_recips, @finish_component)
+    end
+  end
 
   @[Extern]
-  record ITnef, lpVtbl : ITnefVtable* do
+  struct ITnef
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ITnefVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITnef*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

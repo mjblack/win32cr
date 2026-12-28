@@ -12,22 +12,26 @@ module Win32cr::System::Com::Marshal
   end
 
   @[Extern]
-
-  record IMarshalVtable,
-    query_interface : Proc(IMarshal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMarshal*, UInt32),
-    release : Proc(IMarshal*, UInt32),
-    get_unmarshal_class : Proc(IMarshal*, LibC::GUID*, Void*, UInt32, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_marshal_size_max : Proc(IMarshal*, LibC::GUID*, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    marshal_interface : Proc(IMarshal*, Void*, LibC::GUID*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    unmarshal_interface : Proc(IMarshal*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    release_marshal_data : Proc(IMarshal*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect_object : Proc(IMarshal*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMarshalVtable
+    getter query_interface : Proc(IMarshal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMarshal*, UInt32)
+    getter release : Proc(IMarshal*, UInt32)
+    getter get_unmarshal_class : Proc(IMarshal*, LibC::GUID*, Void*, UInt32, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_marshal_size_max : Proc(IMarshal*, LibC::GUID*, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter marshal_interface : Proc(IMarshal*, Void*, LibC::GUID*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unmarshal_interface : Proc(IMarshal*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_marshal_data : Proc(IMarshal*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect_object : Proc(IMarshal*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_unmarshal_class, @get_marshal_size_max, @marshal_interface, @unmarshal_interface, @release_marshal_data, @disconnect_object)
+    end
+  end
 
   @[Extern]
-  record IMarshal, lpVtbl : IMarshalVtable* do
+  struct IMarshal
     GUID = LibC::GUID.new(0x3_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IMarshalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMarshal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -59,22 +63,26 @@ module Win32cr::System::Com::Marshal
   end
 
   @[Extern]
-
-  record IMarshal2Vtable,
-    query_interface : Proc(IMarshal2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMarshal2*, UInt32),
-    release : Proc(IMarshal2*, UInt32),
-    get_unmarshal_class : Proc(IMarshal2*, LibC::GUID*, Void*, UInt32, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_marshal_size_max : Proc(IMarshal2*, LibC::GUID*, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    marshal_interface : Proc(IMarshal2*, Void*, LibC::GUID*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    unmarshal_interface : Proc(IMarshal2*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    release_marshal_data : Proc(IMarshal2*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect_object : Proc(IMarshal2*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMarshal2Vtable
+    getter query_interface : Proc(IMarshal2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMarshal2*, UInt32)
+    getter release : Proc(IMarshal2*, UInt32)
+    getter get_unmarshal_class : Proc(IMarshal2*, LibC::GUID*, Void*, UInt32, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_marshal_size_max : Proc(IMarshal2*, LibC::GUID*, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter marshal_interface : Proc(IMarshal2*, Void*, LibC::GUID*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unmarshal_interface : Proc(IMarshal2*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_marshal_data : Proc(IMarshal2*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect_object : Proc(IMarshal2*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_unmarshal_class, @get_marshal_size_max, @marshal_interface, @unmarshal_interface, @release_marshal_data, @disconnect_object)
+    end
+  end
 
   @[Extern]
-  record IMarshal2, lpVtbl : IMarshal2Vtable* do
+  struct IMarshal2
     GUID = LibC::GUID.new(0x1cf_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IMarshal2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMarshal2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -106,28 +114,32 @@ module Win32cr::System::Com::Marshal
   end
 
   @[Extern]
-
-  record IMarshalingStreamVtable,
-    query_interface : Proc(IMarshalingStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMarshalingStream*, UInt32),
-    release : Proc(IMarshalingStream*, UInt32),
-    read : Proc(IMarshalingStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    write : Proc(IMarshalingStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IMarshalingStream*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(IMarshalingStream*, UInt64, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IMarshalingStream*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IMarshalingStream*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT),
-    revert : Proc(IMarshalingStream*, Win32cr::Foundation::HRESULT),
-    lock_region : Proc(IMarshalingStream*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT),
-    unlock_region : Proc(IMarshalingStream*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    stat : Proc(IMarshalingStream*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT),
-    clone : Proc(IMarshalingStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_marshaling_context_attribute : Proc(IMarshalingStream*, Win32cr::System::Com::CO_MARSHALING_CONTEXT_ATTRIBUTES, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct IMarshalingStreamVtable
+    getter query_interface : Proc(IMarshalingStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMarshalingStream*, UInt32)
+    getter release : Proc(IMarshalingStream*, UInt32)
+    getter read : Proc(IMarshalingStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IMarshalingStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IMarshalingStream*, Int64, Win32cr::System::Com::STREAM_SEEK, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(IMarshalingStream*, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IMarshalingStream*, Void*, UInt64, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IMarshalingStream*, Win32cr::System::Com::STGC, Win32cr::Foundation::HRESULT)
+    getter revert : Proc(IMarshalingStream*, Win32cr::Foundation::HRESULT)
+    getter lock_region : Proc(IMarshalingStream*, UInt64, UInt64, Win32cr::System::Com::LOCKTYPE, Win32cr::Foundation::HRESULT)
+    getter unlock_region : Proc(IMarshalingStream*, UInt64, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter stat : Proc(IMarshalingStream*, Win32cr::System::Com::STATSTG*, Win32cr::System::Com::STATFLAG, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IMarshalingStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_marshaling_context_attribute : Proc(IMarshalingStream*, Win32cr::System::Com::CO_MARSHALING_CONTEXT_ATTRIBUTES, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @seek, @set_size, @copy_to, @commit, @revert, @lock_region, @unlock_region, @stat, @clone, @get_marshaling_context_attribute)
+    end
+  end
 
   @[Extern]
-  record IMarshalingStream, lpVtbl : IMarshalingStreamVtable* do
+  struct IMarshalingStream
     GUID = LibC::GUID.new(0xd8f2f5e6_u32, 0x6102_u16, 0x4863_u16, StaticArray[0x9f_u8, 0x26_u8, 0x38_u8, 0x9a_u8, 0x46_u8, 0x76_u8, 0xef_u8, 0xde_u8])
+    getter lpVtbl : IMarshalingStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMarshalingStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

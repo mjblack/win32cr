@@ -2,7 +2,7 @@ require "./../foundation.cr"
 
 module Win32cr::System::RestartManager
   extend self
-  alias RM_WRITE_STATUS_CALLBACK = Proc(UInt32, Void)
+  alias RM_WRITE_STATUS_CALLBACK = Proc(UInt32, Nil)
 
   CCH_RM_SESSION_KEY = 32_u32
   CCH_RM_MAX_APP_NAME = 255_u32

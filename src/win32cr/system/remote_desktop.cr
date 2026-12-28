@@ -11,9 +11,9 @@ require "./../ui/windows_and_messaging.cr"
 module Win32cr::System::RemoteDesktop
   extend self
   alias WTS_CLOUD_AUTH_HANDLE = Void*
-  alias PCHANNEL_INIT_EVENT_FN = Proc(Void*, UInt32, Void*, UInt32, Void)
+  alias PCHANNEL_INIT_EVENT_FN = Proc(Void*, UInt32, Void*, UInt32, Nil)
 
-  alias PCHANNEL_OPEN_EVENT_FN = Proc(UInt32, UInt32, Void*, UInt32, UInt32, UInt32, Void)
+  alias PCHANNEL_OPEN_EVENT_FN = Proc(UInt32, UInt32, Void*, UInt32, UInt32, UInt32, Nil)
 
   alias PVIRTUALCHANNELINIT = Proc(Void**, Win32cr::System::RemoteDesktop::CHANNEL_DEF*, Int32, UInt32, Win32cr::System::RemoteDesktop::PCHANNEL_INIT_EVENT_FN, UInt32)
 
@@ -2009,21 +2009,25 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IAudioEndpointVtable,
-    query_interface : Proc(IAudioEndpoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioEndpoint*, UInt32),
-    release : Proc(IAudioEndpoint*, UInt32),
-    get_frame_format : Proc(IAudioEndpoint*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT),
-    get_frames_per_packet : Proc(IAudioEndpoint*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_latency : Proc(IAudioEndpoint*, Int64*, Win32cr::Foundation::HRESULT),
-    set_stream_flags : Proc(IAudioEndpoint*, UInt32, Win32cr::Foundation::HRESULT),
-    set_event_handle : Proc(IAudioEndpoint*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
-
+  struct IAudioEndpointVtable
+    getter query_interface : Proc(IAudioEndpoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioEndpoint*, UInt32)
+    getter release : Proc(IAudioEndpoint*, UInt32)
+    getter get_frame_format : Proc(IAudioEndpoint*, Win32cr::Media::Audio::WAVEFORMATEX**, Win32cr::Foundation::HRESULT)
+    getter get_frames_per_packet : Proc(IAudioEndpoint*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_latency : Proc(IAudioEndpoint*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_stream_flags : Proc(IAudioEndpoint*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_event_handle : Proc(IAudioEndpoint*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_frame_format, @get_frames_per_packet, @get_latency, @set_stream_flags, @set_event_handle)
+    end
+  end
 
   @[Extern]
-  record IAudioEndpoint, lpVtbl : IAudioEndpointVtable* do
+  struct IAudioEndpoint
     GUID = LibC::GUID.new(0x30a99515_u32, 0x1527_u16, 0x4451_u16, StaticArray[0xaf_u8, 0x9f_u8, 0x0_u8, 0xc5_u8, 0xf0_u8, 0x23_u8, 0x4d_u8, 0xaf_u8])
+    getter lpVtbl : IAudioEndpointVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioEndpoint*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2052,20 +2056,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IAudioEndpointRTVtable,
-    query_interface : Proc(IAudioEndpointRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioEndpointRT*, UInt32),
-    release : Proc(IAudioEndpointRT*, UInt32),
-    get_current_padding : Proc(IAudioEndpointRT*, Int64*, Win32cr::System::RemoteDesktop::AE_CURRENT_POSITION*, Void),
-    processing_complete : Proc(IAudioEndpointRT*, Void),
-    set_pin_inactive : Proc(IAudioEndpointRT*, Win32cr::Foundation::HRESULT),
-    set_pin_active : Proc(IAudioEndpointRT*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioEndpointRTVtable
+    getter query_interface : Proc(IAudioEndpointRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioEndpointRT*, UInt32)
+    getter release : Proc(IAudioEndpointRT*, UInt32)
+    getter get_current_padding : Proc(IAudioEndpointRT*, Int64*, Win32cr::System::RemoteDesktop::AE_CURRENT_POSITION*, Void)
+    getter processing_complete : Proc(IAudioEndpointRT*, Void)
+    getter set_pin_inactive : Proc(IAudioEndpointRT*, Win32cr::Foundation::HRESULT)
+    getter set_pin_active : Proc(IAudioEndpointRT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current_padding, @processing_complete, @set_pin_inactive, @set_pin_active)
+    end
+  end
 
   @[Extern]
-  record IAudioEndpointRT, lpVtbl : IAudioEndpointRTVtable* do
+  struct IAudioEndpointRT
     GUID = LibC::GUID.new(0xdfd2005f_u32, 0xa6e5_u16, 0x4d39_u16, StaticArray[0xa2_u8, 0x65_u8, 0x93_u8, 0x9a_u8, 0xda_u8, 0x9f_u8, 0xbb_u8, 0x4d_u8])
+    getter lpVtbl : IAudioEndpointRTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioEndpointRT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2091,19 +2099,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IAudioInputEndpointRTVtable,
-    query_interface : Proc(IAudioInputEndpointRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioInputEndpointRT*, UInt32),
-    release : Proc(IAudioInputEndpointRT*, UInt32),
-    get_input_data_pointer : Proc(IAudioInputEndpointRT*, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY*, Win32cr::System::RemoteDesktop::AE_CURRENT_POSITION*, Void),
-    release_input_data_pointer : Proc(IAudioInputEndpointRT*, UInt32, LibC::UIntPtrT, Void),
-    pulse_endpoint : Proc(IAudioInputEndpointRT*, Void)
-
+  struct IAudioInputEndpointRTVtable
+    getter query_interface : Proc(IAudioInputEndpointRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioInputEndpointRT*, UInt32)
+    getter release : Proc(IAudioInputEndpointRT*, UInt32)
+    getter get_input_data_pointer : Proc(IAudioInputEndpointRT*, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY*, Win32cr::System::RemoteDesktop::AE_CURRENT_POSITION*, Void)
+    getter release_input_data_pointer : Proc(IAudioInputEndpointRT*, UInt32, LibC::UIntPtrT, Void)
+    getter pulse_endpoint : Proc(IAudioInputEndpointRT*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_input_data_pointer, @release_input_data_pointer, @pulse_endpoint)
+    end
+  end
 
   @[Extern]
-  record IAudioInputEndpointRT, lpVtbl : IAudioInputEndpointRTVtable* do
+  struct IAudioInputEndpointRT
     GUID = LibC::GUID.new(0x8026ab61_u32, 0x92b2_u16, 0x43c1_u16, StaticArray[0xa1_u8, 0xdf_u8, 0x5c_u8, 0x37_u8, 0xeb_u8, 0xd0_u8, 0x8d_u8, 0x82_u8])
+    getter lpVtbl : IAudioInputEndpointRTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioInputEndpointRT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2126,19 +2138,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IAudioOutputEndpointRTVtable,
-    query_interface : Proc(IAudioOutputEndpointRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioOutputEndpointRT*, UInt32),
-    release : Proc(IAudioOutputEndpointRT*, UInt32),
-    get_output_data_pointer : Proc(IAudioOutputEndpointRT*, UInt32, Win32cr::System::RemoteDesktop::AE_CURRENT_POSITION*, LibC::UIntPtrT),
-    release_output_data_pointer : Proc(IAudioOutputEndpointRT*, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY*, Void),
-    pulse_endpoint : Proc(IAudioOutputEndpointRT*, Void)
-
+  struct IAudioOutputEndpointRTVtable
+    getter query_interface : Proc(IAudioOutputEndpointRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioOutputEndpointRT*, UInt32)
+    getter release : Proc(IAudioOutputEndpointRT*, UInt32)
+    getter get_output_data_pointer : Proc(IAudioOutputEndpointRT*, UInt32, Win32cr::System::RemoteDesktop::AE_CURRENT_POSITION*, LibC::UIntPtrT)
+    getter release_output_data_pointer : Proc(IAudioOutputEndpointRT*, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY*, Void)
+    getter pulse_endpoint : Proc(IAudioOutputEndpointRT*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_output_data_pointer, @release_output_data_pointer, @pulse_endpoint)
+    end
+  end
 
   @[Extern]
-  record IAudioOutputEndpointRT, lpVtbl : IAudioOutputEndpointRTVtable* do
+  struct IAudioOutputEndpointRT
     GUID = LibC::GUID.new(0x8fa906e4_u32, 0xc31c_u16, 0x4e31_u16, StaticArray[0x93_u8, 0x2e_u8, 0x19_u8, 0xa6_u8, 0x63_u8, 0x85_u8, 0xe9_u8, 0xaa_u8])
+    getter lpVtbl : IAudioOutputEndpointRTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioOutputEndpointRT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2161,20 +2177,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IAudioDeviceEndpointVtable,
-    query_interface : Proc(IAudioDeviceEndpoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioDeviceEndpoint*, UInt32),
-    release : Proc(IAudioDeviceEndpoint*, UInt32),
-    set_buffer : Proc(IAudioDeviceEndpoint*, Int64, UInt32, Win32cr::Foundation::HRESULT),
-    get_rt_caps : Proc(IAudioDeviceEndpoint*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_event_driven_capable : Proc(IAudioDeviceEndpoint*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    write_exclusive_mode_parameters_to_shared_memory : Proc(IAudioDeviceEndpoint*, LibC::UIntPtrT, Int64, Int64, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioDeviceEndpointVtable
+    getter query_interface : Proc(IAudioDeviceEndpoint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioDeviceEndpoint*, UInt32)
+    getter release : Proc(IAudioDeviceEndpoint*, UInt32)
+    getter set_buffer : Proc(IAudioDeviceEndpoint*, Int64, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_rt_caps : Proc(IAudioDeviceEndpoint*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_event_driven_capable : Proc(IAudioDeviceEndpoint*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter write_exclusive_mode_parameters_to_shared_memory : Proc(IAudioDeviceEndpoint*, LibC::UIntPtrT, Int64, Int64, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_buffer, @get_rt_caps, @get_event_driven_capable, @write_exclusive_mode_parameters_to_shared_memory)
+    end
+  end
 
   @[Extern]
-  record IAudioDeviceEndpoint, lpVtbl : IAudioDeviceEndpointVtable* do
+  struct IAudioDeviceEndpoint
     GUID = LibC::GUID.new(0xd4952f5a_u32, 0xa0b2_u16, 0x4cc4_u16, StaticArray[0x8b_u8, 0x82_u8, 0x93_u8, 0x58_u8, 0x48_u8, 0x8d_u8, 0xd8_u8, 0xac_u8])
+    getter lpVtbl : IAudioDeviceEndpointVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioDeviceEndpoint*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2200,19 +2220,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IAudioEndpointControlVtable,
-    query_interface : Proc(IAudioEndpointControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioEndpointControl*, UInt32),
-    release : Proc(IAudioEndpointControl*, UInt32),
-    start : Proc(IAudioEndpointControl*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IAudioEndpointControl*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IAudioEndpointControl*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioEndpointControlVtable
+    getter query_interface : Proc(IAudioEndpointControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioEndpointControl*, UInt32)
+    getter release : Proc(IAudioEndpointControl*, UInt32)
+    getter start : Proc(IAudioEndpointControl*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IAudioEndpointControl*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IAudioEndpointControl*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @reset, @stop)
+    end
+  end
 
   @[Extern]
-  record IAudioEndpointControl, lpVtbl : IAudioEndpointControlVtable* do
+  struct IAudioEndpointControl
     GUID = LibC::GUID.new(0xc684b72a_u32, 0x6df4_u16, 0x4774_u16, StaticArray[0xbd_u8, 0xf9_u8, 0x76_u8, 0xb7_u8, 0x75_u8, 0x9_u8, 0xb6_u8, 0x53_u8])
+    getter lpVtbl : IAudioEndpointControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioEndpointControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2235,50 +2259,54 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IADsTSUserExVtable,
-    query_interface : Proc(IADsTSUserEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsTSUserEx*, UInt32),
-    release : Proc(IADsTSUserEx*, UInt32),
-    get_type_info_count : Proc(IADsTSUserEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsTSUserEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsTSUserEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsTSUserEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_TerminalServicesProfilePath : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TerminalServicesProfilePath : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TerminalServicesHomeDirectory : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TerminalServicesHomeDirectory : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TerminalServicesHomeDrive : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TerminalServicesHomeDrive : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AllowLogon : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AllowLogon : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_EnableRemoteControl : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EnableRemoteControl : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxDisconnectionTime : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxDisconnectionTime : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxConnectionTime : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxConnectionTime : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxIdleTime : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxIdleTime : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_ReconnectionAction : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ReconnectionAction : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_BrokenConnectionAction : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BrokenConnectionAction : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_ConnectClientDrivesAtLogon : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ConnectClientDrivesAtLogon : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_ConnectClientPrintersAtLogon : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ConnectClientPrintersAtLogon : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_DefaultToMainPrinter : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DefaultToMainPrinter : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_TerminalServicesWorkDirectory : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TerminalServicesWorkDirectory : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TerminalServicesInitialProgram : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TerminalServicesInitialProgram : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsTSUserExVtable
+    getter query_interface : Proc(IADsTSUserEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsTSUserEx*, UInt32)
+    getter release : Proc(IADsTSUserEx*, UInt32)
+    getter get_type_info_count : Proc(IADsTSUserEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsTSUserEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsTSUserEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsTSUserEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_TerminalServicesProfilePath : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TerminalServicesProfilePath : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TerminalServicesHomeDirectory : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TerminalServicesHomeDirectory : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TerminalServicesHomeDrive : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TerminalServicesHomeDrive : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AllowLogon : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AllowLogon : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EnableRemoteControl : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EnableRemoteControl : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxDisconnectionTime : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxDisconnectionTime : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxConnectionTime : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxConnectionTime : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxIdleTime : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxIdleTime : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ReconnectionAction : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ReconnectionAction : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BrokenConnectionAction : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BrokenConnectionAction : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ConnectClientDrivesAtLogon : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectClientDrivesAtLogon : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ConnectClientPrintersAtLogon : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectClientPrintersAtLogon : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DefaultToMainPrinter : Proc(IADsTSUserEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultToMainPrinter : Proc(IADsTSUserEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_TerminalServicesWorkDirectory : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TerminalServicesWorkDirectory : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TerminalServicesInitialProgram : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TerminalServicesInitialProgram : Proc(IADsTSUserEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_TerminalServicesProfilePath, @put_TerminalServicesProfilePath, @get_TerminalServicesHomeDirectory, @put_TerminalServicesHomeDirectory, @get_TerminalServicesHomeDrive, @put_TerminalServicesHomeDrive, @get_AllowLogon, @put_AllowLogon, @get_EnableRemoteControl, @put_EnableRemoteControl, @get_MaxDisconnectionTime, @put_MaxDisconnectionTime, @get_MaxConnectionTime, @put_MaxConnectionTime, @get_MaxIdleTime, @put_MaxIdleTime, @get_ReconnectionAction, @put_ReconnectionAction, @get_BrokenConnectionAction, @put_BrokenConnectionAction, @get_ConnectClientDrivesAtLogon, @put_ConnectClientDrivesAtLogon, @get_ConnectClientPrintersAtLogon, @put_ConnectClientPrintersAtLogon, @get_DefaultToMainPrinter, @put_DefaultToMainPrinter, @get_TerminalServicesWorkDirectory, @put_TerminalServicesWorkDirectory, @get_TerminalServicesInitialProgram, @put_TerminalServicesInitialProgram)
+    end
+  end
 
   @[Extern]
-  record IADsTSUserEx, lpVtbl : IADsTSUserExVtable* do
+  struct IADsTSUserEx
     GUID = LibC::GUID.new(0xc4930e79_u32, 0x2989_u16, 0x4462_u16, StaticArray[0x8a_u8, 0x60_u8, 0x2f_u8, 0xcf_u8, 0x2f_u8, 0x29_u8, 0x55_u8, 0xef_u8])
+    getter lpVtbl : IADsTSUserExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsTSUserEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2394,17 +2422,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITSGAuthorizeConnectionSinkVtable,
-    query_interface : Proc(ITSGAuthorizeConnectionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITSGAuthorizeConnectionSink*, UInt32),
-    release : Proc(ITSGAuthorizeConnectionSink*, UInt32),
-    on_connection_authorized : Proc(ITSGAuthorizeConnectionSink*, Win32cr::Foundation::HRESULT, LibC::GUID, UInt32, UInt8*, UInt32, UInt32, Win32cr::System::RemoteDesktop::SESSION_TIMEOUT_ACTION_TYPE, Win32cr::System::RemoteDesktop::AATrustClassID, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITSGAuthorizeConnectionSinkVtable
+    getter query_interface : Proc(ITSGAuthorizeConnectionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITSGAuthorizeConnectionSink*, UInt32)
+    getter release : Proc(ITSGAuthorizeConnectionSink*, UInt32)
+    getter on_connection_authorized : Proc(ITSGAuthorizeConnectionSink*, Win32cr::Foundation::HRESULT, LibC::GUID, UInt32, UInt8*, UInt32, UInt32, Win32cr::System::RemoteDesktop::SESSION_TIMEOUT_ACTION_TYPE, Win32cr::System::RemoteDesktop::AATrustClassID, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_connection_authorized)
+    end
+  end
 
   @[Extern]
-  record ITSGAuthorizeConnectionSink, lpVtbl : ITSGAuthorizeConnectionSinkVtable* do
+  struct ITSGAuthorizeConnectionSink
     GUID = LibC::GUID.new(0xc27ece33_u32, 0x7781_u16, 0x4318_u16, StaticArray[0x98_u8, 0xef_u8, 0x1c_u8, 0xf2_u8, 0xda_u8, 0x7b_u8, 0x70_u8, 0x5_u8])
+    getter lpVtbl : ITSGAuthorizeConnectionSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITSGAuthorizeConnectionSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2421,17 +2453,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITSGAuthorizeResourceSinkVtable,
-    query_interface : Proc(ITSGAuthorizeResourceSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITSGAuthorizeResourceSink*, UInt32),
-    release : Proc(ITSGAuthorizeResourceSink*, UInt32),
-    on_channel_authorized : Proc(ITSGAuthorizeResourceSink*, Win32cr::Foundation::HRESULT, LibC::GUID, Int32, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITSGAuthorizeResourceSinkVtable
+    getter query_interface : Proc(ITSGAuthorizeResourceSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITSGAuthorizeResourceSink*, UInt32)
+    getter release : Proc(ITSGAuthorizeResourceSink*, UInt32)
+    getter on_channel_authorized : Proc(ITSGAuthorizeResourceSink*, Win32cr::Foundation::HRESULT, LibC::GUID, Int32, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_channel_authorized)
+    end
+  end
 
   @[Extern]
-  record ITSGAuthorizeResourceSink, lpVtbl : ITSGAuthorizeResourceSinkVtable* do
+  struct ITSGAuthorizeResourceSink
     GUID = LibC::GUID.new(0xfeddfcd4_u32, 0xfa12_u16, 0x4435_u16, StaticArray[0xae_u8, 0x55_u8, 0x7a_u8, 0xd1_u8, 0xa9_u8, 0x77_u8, 0x9a_u8, 0xf7_u8])
+    getter lpVtbl : ITSGAuthorizeResourceSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITSGAuthorizeResourceSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2448,20 +2484,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITSGPolicyEngineVtable,
-    query_interface : Proc(ITSGPolicyEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITSGPolicyEngine*, UInt32),
-    release : Proc(ITSGPolicyEngine*, UInt32),
-    authorize_connection : Proc(ITSGPolicyEngine*, LibC::GUID, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::AAAuthSchemes, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HANDLE_PTR, Void*, Win32cr::Foundation::HRESULT),
-    authorize_resource : Proc(ITSGPolicyEngine*, LibC::GUID, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::BSTR*, UInt32, UInt32, Win32cr::Foundation::BSTR, UInt8*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ITSGPolicyEngine*, Win32cr::Foundation::HRESULT),
-    is_quarantine_enabled : Proc(ITSGPolicyEngine*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITSGPolicyEngineVtable
+    getter query_interface : Proc(ITSGPolicyEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITSGPolicyEngine*, UInt32)
+    getter release : Proc(ITSGPolicyEngine*, UInt32)
+    getter authorize_connection : Proc(ITSGPolicyEngine*, LibC::GUID, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::AAAuthSchemes, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HANDLE_PTR, Void*, Win32cr::Foundation::HRESULT)
+    getter authorize_resource : Proc(ITSGPolicyEngine*, LibC::GUID, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::BSTR*, UInt32, UInt32, Win32cr::Foundation::BSTR, UInt8*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ITSGPolicyEngine*, Win32cr::Foundation::HRESULT)
+    getter is_quarantine_enabled : Proc(ITSGPolicyEngine*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @authorize_connection, @authorize_resource, @refresh, @is_quarantine_enabled)
+    end
+  end
 
   @[Extern]
-  record ITSGPolicyEngine, lpVtbl : ITSGPolicyEngineVtable* do
+  struct ITSGPolicyEngine
     GUID = LibC::GUID.new(0x8bc24f08_u32, 0x6223_u16, 0x42f4_u16, StaticArray[0xa5_u8, 0xb4_u8, 0x8e_u8, 0x37_u8, 0xcd_u8, 0x13_u8, 0x5b_u8, 0xbd_u8])
+    getter lpVtbl : ITSGPolicyEngineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITSGPolicyEngine*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2487,17 +2527,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITSGAccountingEngineVtable,
-    query_interface : Proc(ITSGAccountingEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITSGAccountingEngine*, UInt32),
-    release : Proc(ITSGAccountingEngine*, UInt32),
-    do_accounting : Proc(ITSGAccountingEngine*, Win32cr::System::RemoteDesktop::AAAccountingDataType, Win32cr::System::RemoteDesktop::AAAccountingData, Win32cr::Foundation::HRESULT)
-
+  struct ITSGAccountingEngineVtable
+    getter query_interface : Proc(ITSGAccountingEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITSGAccountingEngine*, UInt32)
+    getter release : Proc(ITSGAccountingEngine*, UInt32)
+    getter do_accounting : Proc(ITSGAccountingEngine*, Win32cr::System::RemoteDesktop::AAAccountingDataType, Win32cr::System::RemoteDesktop::AAAccountingData, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @do_accounting)
+    end
+  end
 
   @[Extern]
-  record ITSGAccountingEngine, lpVtbl : ITSGAccountingEngineVtable* do
+  struct ITSGAccountingEngine
     GUID = LibC::GUID.new(0x4ce2a0c9_u32, 0xe874_u16, 0x4f1a_u16, StaticArray[0x86_u8, 0xf4_u8, 0x6_u8, 0xbb_u8, 0xb9_u8, 0x11_u8, 0x53_u8, 0x38_u8])
+    getter lpVtbl : ITSGAccountingEngineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITSGAccountingEngine*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2514,20 +2558,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITSGAuthenticateUserSinkVtable,
-    query_interface : Proc(ITSGAuthenticateUserSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITSGAuthenticateUserSink*, UInt32),
-    release : Proc(ITSGAuthenticateUserSink*, UInt32),
-    on_user_authenticated : Proc(ITSGAuthenticateUserSink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::UIntPtrT, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    on_user_authentication_failed : Proc(ITSGAuthenticateUserSink*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    reauthenticate_user : Proc(ITSGAuthenticateUserSink*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    disconnect_user : Proc(ITSGAuthenticateUserSink*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct ITSGAuthenticateUserSinkVtable
+    getter query_interface : Proc(ITSGAuthenticateUserSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITSGAuthenticateUserSink*, UInt32)
+    getter release : Proc(ITSGAuthenticateUserSink*, UInt32)
+    getter on_user_authenticated : Proc(ITSGAuthenticateUserSink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::UIntPtrT, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter on_user_authentication_failed : Proc(ITSGAuthenticateUserSink*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter reauthenticate_user : Proc(ITSGAuthenticateUserSink*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter disconnect_user : Proc(ITSGAuthenticateUserSink*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_user_authenticated, @on_user_authentication_failed, @reauthenticate_user, @disconnect_user)
+    end
+  end
 
   @[Extern]
-  record ITSGAuthenticateUserSink, lpVtbl : ITSGAuthenticateUserSinkVtable* do
+  struct ITSGAuthenticateUserSink
     GUID = LibC::GUID.new(0x2c3e2e73_u32, 0xa782_u16, 0x47f9_u16, StaticArray[0x8d_u8, 0xfb_u8, 0x77_u8, 0xee_u8, 0x1e_u8, 0xd2_u8, 0x7a_u8, 0x3_u8])
+    getter lpVtbl : ITSGAuthenticateUserSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITSGAuthenticateUserSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2553,18 +2601,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITSGAuthenticationEngineVtable,
-    query_interface : Proc(ITSGAuthenticationEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITSGAuthenticationEngine*, UInt32),
-    release : Proc(ITSGAuthenticationEngine*, UInt32),
-    authenticate_user : Proc(ITSGAuthenticationEngine*, LibC::GUID, UInt8*, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    cancel_authentication : Proc(ITSGAuthenticationEngine*, LibC::GUID, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct ITSGAuthenticationEngineVtable
+    getter query_interface : Proc(ITSGAuthenticationEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITSGAuthenticationEngine*, UInt32)
+    getter release : Proc(ITSGAuthenticationEngine*, UInt32)
+    getter authenticate_user : Proc(ITSGAuthenticationEngine*, LibC::GUID, UInt8*, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel_authentication : Proc(ITSGAuthenticationEngine*, LibC::GUID, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @authenticate_user, @cancel_authentication)
+    end
+  end
 
   @[Extern]
-  record ITSGAuthenticationEngine, lpVtbl : ITSGAuthenticationEngineVtable* do
+  struct ITSGAuthenticationEngine
     GUID = LibC::GUID.new(0x9ee3e5bf_u32, 0x4ab_u16, 0x4691_u16, StaticArray[0x99_u8, 0x8c_u8, 0xd7_u8, 0xf6_u8, 0x22_u8, 0x32_u8, 0x1a_u8, 0x56_u8])
+    getter lpVtbl : ITSGAuthenticationEngineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITSGAuthenticationEngine*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2584,22 +2636,26 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSSBPluginVtable,
-    query_interface : Proc(IWTSSBPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSSBPlugin*, UInt32),
-    release : Proc(IWTSSBPlugin*, UInt32),
-    initialize__ : Proc(IWTSSBPlugin*, UInt32*, Win32cr::Foundation::HRESULT),
-    wtssbx_machine_change_notification : Proc(IWTSSBPlugin*, Win32cr::System::RemoteDesktop::WTSSBX_NOTIFICATION_TYPE, Int32, Win32cr::System::RemoteDesktop::WTSSBX_MACHINE_INFO*, Win32cr::Foundation::HRESULT),
-    wtssbx_session_change_notification : Proc(IWTSSBPlugin*, Win32cr::System::RemoteDesktop::WTSSBX_NOTIFICATION_TYPE, Int32, UInt32, Win32cr::System::RemoteDesktop::WTSSBX_SESSION_INFO*, Win32cr::Foundation::HRESULT),
-    wtssbx_get_most_suitable_server : Proc(IWTSSBPlugin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT),
-    terminated : Proc(IWTSSBPlugin*, Win32cr::Foundation::HRESULT),
-    wtssbx_get_user_external_session : Proc(IWTSSBPlugin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTSSBX_IP_ADDRESS*, UInt32*, Win32cr::System::RemoteDesktop::WTSSBX_MACHINE_CONNECT_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSSBPluginVtable
+    getter query_interface : Proc(IWTSSBPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSSBPlugin*, UInt32)
+    getter release : Proc(IWTSSBPlugin*, UInt32)
+    getter initialize__ : Proc(IWTSSBPlugin*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter wtssbx_machine_change_notification : Proc(IWTSSBPlugin*, Win32cr::System::RemoteDesktop::WTSSBX_NOTIFICATION_TYPE, Int32, Win32cr::System::RemoteDesktop::WTSSBX_MACHINE_INFO*, Win32cr::Foundation::HRESULT)
+    getter wtssbx_session_change_notification : Proc(IWTSSBPlugin*, Win32cr::System::RemoteDesktop::WTSSBX_NOTIFICATION_TYPE, Int32, UInt32, Win32cr::System::RemoteDesktop::WTSSBX_SESSION_INFO*, Win32cr::Foundation::HRESULT)
+    getter wtssbx_get_most_suitable_server : Proc(IWTSSBPlugin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter terminated : Proc(IWTSSBPlugin*, Win32cr::Foundation::HRESULT)
+    getter wtssbx_get_user_external_session : Proc(IWTSSBPlugin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTSSBX_IP_ADDRESS*, UInt32*, Win32cr::System::RemoteDesktop::WTSSBX_MACHINE_CONNECT_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @wtssbx_machine_change_notification, @wtssbx_session_change_notification, @wtssbx_get_most_suitable_server, @terminated, @wtssbx_get_user_external_session)
+    end
+  end
 
   @[Extern]
-  record IWTSSBPlugin, lpVtbl : IWTSSBPluginVtable* do
+  struct IWTSSBPlugin
     GUID = LibC::GUID.new(0xdc44be78_u32, 0xb18d_u16, 0x4399_u16, StaticArray[0xb2_u8, 0x10_u8, 0x64_u8, 0x1b_u8, 0xf6_u8, 0x7a_u8, 0x0_u8, 0x2c_u8])
+    getter lpVtbl : IWTSSBPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSSBPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2631,19 +2687,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspaceClientExtVtable,
-    query_interface : Proc(IWorkspaceClientExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspaceClientExt*, UInt32),
-    release : Proc(IWorkspaceClientExt*, UInt32),
-    get_resource_id : Proc(IWorkspaceClientExt*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_resource_display_name : Proc(IWorkspaceClientExt*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    issue_disconnect : Proc(IWorkspaceClientExt*, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspaceClientExtVtable
+    getter query_interface : Proc(IWorkspaceClientExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspaceClientExt*, UInt32)
+    getter release : Proc(IWorkspaceClientExt*, UInt32)
+    getter get_resource_id : Proc(IWorkspaceClientExt*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_resource_display_name : Proc(IWorkspaceClientExt*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter issue_disconnect : Proc(IWorkspaceClientExt*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_resource_id, @get_resource_display_name, @issue_disconnect)
+    end
+  end
 
   @[Extern]
-  record IWorkspaceClientExt, lpVtbl : IWorkspaceClientExtVtable* do
+  struct IWorkspaceClientExt
     GUID = LibC::GUID.new(0x12b952f4_u32, 0x41ca_u16, 0x4f21_u16, StaticArray[0xa8_u8, 0x29_u8, 0xa6_u8, 0xd0_u8, 0x7d_u8, 0x9a_u8, 0x16_u8, 0xe5_u8])
+    getter lpVtbl : IWorkspaceClientExtVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspaceClientExt*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2666,19 +2726,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspaceVtable,
-    query_interface : Proc(IWorkspace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspace*, UInt32),
-    release : Proc(IWorkspace*, UInt32),
-    get_workspace_names : Proc(IWorkspace*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    start_remote_application : Proc(IWorkspace*, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_process_id : Proc(IWorkspace*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspaceVtable
+    getter query_interface : Proc(IWorkspace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspace*, UInt32)
+    getter release : Proc(IWorkspace*, UInt32)
+    getter get_workspace_names : Proc(IWorkspace*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter start_remote_application : Proc(IWorkspace*, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_process_id : Proc(IWorkspace*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_workspace_names, @start_remote_application, @get_process_id)
+    end
+  end
 
   @[Extern]
-  record IWorkspace, lpVtbl : IWorkspaceVtable* do
+  struct IWorkspace
     GUID = LibC::GUID.new(0xb922bbb8_u32, 0x4c55_u16, 0x4fea_u16, StaticArray[0x84_u8, 0x96_u8, 0xbe_u8, 0xb0_u8, 0xb4_u8, 0x42_u8, 0x85_u8, 0xe5_u8])
+    getter lpVtbl : IWorkspaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspace*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2701,20 +2765,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspace2Vtable,
-    query_interface : Proc(IWorkspace2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspace2*, UInt32),
-    release : Proc(IWorkspace2*, UInt32),
-    get_workspace_names : Proc(IWorkspace2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    start_remote_application : Proc(IWorkspace2*, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_process_id : Proc(IWorkspace2*, UInt32*, Win32cr::Foundation::HRESULT),
-    start_remote_application_ex : Proc(IWorkspace2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspace2Vtable
+    getter query_interface : Proc(IWorkspace2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspace2*, UInt32)
+    getter release : Proc(IWorkspace2*, UInt32)
+    getter get_workspace_names : Proc(IWorkspace2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter start_remote_application : Proc(IWorkspace2*, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_process_id : Proc(IWorkspace2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter start_remote_application_ex : Proc(IWorkspace2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_workspace_names, @start_remote_application, @get_process_id, @start_remote_application_ex)
+    end
+  end
 
   @[Extern]
-  record IWorkspace2, lpVtbl : IWorkspace2Vtable* do
+  struct IWorkspace2
     GUID = LibC::GUID.new(0x96d8d7cf_u32, 0x783e_u16, 0x4286_u16, StaticArray[0x83_u8, 0x4c_u8, 0xeb_u8, 0xc0_u8, 0xe9_u8, 0x5f_u8, 0x78_u8, 0x3c_u8])
+    getter lpVtbl : IWorkspace2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspace2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2740,22 +2808,26 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspace3Vtable,
-    query_interface : Proc(IWorkspace3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspace3*, UInt32),
-    release : Proc(IWorkspace3*, UInt32),
-    get_workspace_names : Proc(IWorkspace3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    start_remote_application : Proc(IWorkspace3*, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_process_id : Proc(IWorkspace3*, UInt32*, Win32cr::Foundation::HRESULT),
-    start_remote_application_ex : Proc(IWorkspace3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_claims_token2 : Proc(IWorkspace3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_claims_token : Proc(IWorkspace3*, Win32cr::Foundation::BSTR, UInt64, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspace3Vtable
+    getter query_interface : Proc(IWorkspace3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspace3*, UInt32)
+    getter release : Proc(IWorkspace3*, UInt32)
+    getter get_workspace_names : Proc(IWorkspace3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter start_remote_application : Proc(IWorkspace3*, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_process_id : Proc(IWorkspace3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter start_remote_application_ex : Proc(IWorkspace3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_claims_token2 : Proc(IWorkspace3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_claims_token : Proc(IWorkspace3*, Win32cr::Foundation::BSTR, UInt64, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_workspace_names, @start_remote_application, @get_process_id, @start_remote_application_ex, @get_claims_token2, @set_claims_token)
+    end
+  end
 
   @[Extern]
-  record IWorkspace3, lpVtbl : IWorkspace3Vtable* do
+  struct IWorkspace3
     GUID = LibC::GUID.new(0x1becbe4a_u32, 0xd654_u16, 0x423b_u16, StaticArray[0xaf_u8, 0xeb_u8, 0xbe_u8, 0x8d_u8, 0x53_u8, 0x2c_u8, 0x13_u8, 0xc6_u8])
+    getter lpVtbl : IWorkspace3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspace3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2787,18 +2859,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspaceRegistrationVtable,
-    query_interface : Proc(IWorkspaceRegistration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspaceRegistration*, UInt32),
-    release : Proc(IWorkspaceRegistration*, UInt32),
-    add_resource : Proc(IWorkspaceRegistration*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_resource : Proc(IWorkspaceRegistration*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspaceRegistrationVtable
+    getter query_interface : Proc(IWorkspaceRegistration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspaceRegistration*, UInt32)
+    getter release : Proc(IWorkspaceRegistration*, UInt32)
+    getter add_resource : Proc(IWorkspaceRegistration*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_resource : Proc(IWorkspaceRegistration*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_resource, @remove_resource)
+    end
+  end
 
   @[Extern]
-  record IWorkspaceRegistration, lpVtbl : IWorkspaceRegistrationVtable* do
+  struct IWorkspaceRegistration
     GUID = LibC::GUID.new(0xb922bbb8_u32, 0x4c55_u16, 0x4fea_u16, StaticArray[0x84_u8, 0x96_u8, 0xbe_u8, 0xb0_u8, 0xb4_u8, 0x42_u8, 0x85_u8, 0xe6_u8])
+    getter lpVtbl : IWorkspaceRegistrationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspaceRegistration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2818,20 +2894,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspaceRegistration2Vtable,
-    query_interface : Proc(IWorkspaceRegistration2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspaceRegistration2*, UInt32),
-    release : Proc(IWorkspaceRegistration2*, UInt32),
-    add_resource : Proc(IWorkspaceRegistration2*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_resource : Proc(IWorkspaceRegistration2*, UInt32, Win32cr::Foundation::HRESULT),
-    add_resource_ex : Proc(IWorkspaceRegistration2*, Void*, Win32cr::Foundation::BSTR, UInt32*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    remove_resource_ex : Proc(IWorkspaceRegistration2*, UInt32, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspaceRegistration2Vtable
+    getter query_interface : Proc(IWorkspaceRegistration2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspaceRegistration2*, UInt32)
+    getter release : Proc(IWorkspaceRegistration2*, UInt32)
+    getter add_resource : Proc(IWorkspaceRegistration2*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_resource : Proc(IWorkspaceRegistration2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_resource_ex : Proc(IWorkspaceRegistration2*, Void*, Win32cr::Foundation::BSTR, UInt32*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter remove_resource_ex : Proc(IWorkspaceRegistration2*, UInt32, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_resource, @remove_resource, @add_resource_ex, @remove_resource_ex)
+    end
+  end
 
   @[Extern]
-  record IWorkspaceRegistration2, lpVtbl : IWorkspaceRegistration2Vtable* do
+  struct IWorkspaceRegistration2
     GUID = LibC::GUID.new(0xcf59f654_u32, 0x39bb_u16, 0x44d8_u16, StaticArray[0x94_u8, 0xd0_u8, 0x46_u8, 0x35_u8, 0x72_u8, 0x89_u8, 0x57_u8, 0xe9_u8])
+    getter lpVtbl : IWorkspaceRegistration2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspaceRegistration2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2857,27 +2937,31 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspaceScriptableVtable,
-    query_interface : Proc(IWorkspaceScriptable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspaceScriptable*, UInt32),
-    release : Proc(IWorkspaceScriptable*, UInt32),
-    get_type_info_count : Proc(IWorkspaceScriptable*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWorkspaceScriptable*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWorkspaceScriptable*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWorkspaceScriptable*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    disconnect_workspace : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    start_workspace : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    is_workspace_credential_specified : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_workspace_sso_enabled : Proc(IWorkspaceScriptable*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    clear_workspace_credential : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_authenticated : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    disconnect_workspace_by_friendly_name : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspaceScriptableVtable
+    getter query_interface : Proc(IWorkspaceScriptable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspaceScriptable*, UInt32)
+    getter release : Proc(IWorkspaceScriptable*, UInt32)
+    getter get_type_info_count : Proc(IWorkspaceScriptable*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWorkspaceScriptable*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWorkspaceScriptable*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWorkspaceScriptable*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter disconnect_workspace : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter start_workspace : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter is_workspace_credential_specified : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_workspace_sso_enabled : Proc(IWorkspaceScriptable*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter clear_workspace_credential : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_authenticated : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter disconnect_workspace_by_friendly_name : Proc(IWorkspaceScriptable*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @disconnect_workspace, @start_workspace, @is_workspace_credential_specified, @is_workspace_sso_enabled, @clear_workspace_credential, @on_authenticated, @disconnect_workspace_by_friendly_name)
+    end
+  end
 
   @[Extern]
-  record IWorkspaceScriptable, lpVtbl : IWorkspaceScriptableVtable* do
+  struct IWorkspaceScriptable
     GUID = LibC::GUID.new(0xefea49a2_u32, 0xdda5_u16, 0x429d_u16, StaticArray[0x8f_u8, 0x42_u8, 0xb2_u8, 0x3b_u8, 0x92_u8, 0xc4_u8, 0xc3_u8, 0x47_u8])
+    getter lpVtbl : IWorkspaceScriptableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspaceScriptable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2924,29 +3008,33 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspaceScriptable2Vtable,
-    query_interface : Proc(IWorkspaceScriptable2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspaceScriptable2*, UInt32),
-    release : Proc(IWorkspaceScriptable2*, UInt32),
-    get_type_info_count : Proc(IWorkspaceScriptable2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWorkspaceScriptable2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWorkspaceScriptable2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWorkspaceScriptable2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    disconnect_workspace : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    start_workspace : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    is_workspace_credential_specified : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_workspace_sso_enabled : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    clear_workspace_credential : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_authenticated : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    disconnect_workspace_by_friendly_name : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    start_workspace_ex : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    resource_dismissed : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspaceScriptable2Vtable
+    getter query_interface : Proc(IWorkspaceScriptable2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspaceScriptable2*, UInt32)
+    getter release : Proc(IWorkspaceScriptable2*, UInt32)
+    getter get_type_info_count : Proc(IWorkspaceScriptable2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWorkspaceScriptable2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWorkspaceScriptable2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWorkspaceScriptable2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter disconnect_workspace : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter start_workspace : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter is_workspace_credential_specified : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_workspace_sso_enabled : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter clear_workspace_credential : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_authenticated : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter disconnect_workspace_by_friendly_name : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter start_workspace_ex : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter resource_dismissed : Proc(IWorkspaceScriptable2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @disconnect_workspace, @start_workspace, @is_workspace_credential_specified, @is_workspace_sso_enabled, @clear_workspace_credential, @on_authenticated, @disconnect_workspace_by_friendly_name, @start_workspace_ex, @resource_dismissed)
+    end
+  end
 
   @[Extern]
-  record IWorkspaceScriptable2, lpVtbl : IWorkspaceScriptable2Vtable* do
+  struct IWorkspaceScriptable2
     GUID = LibC::GUID.new(0xefea49a2_u32, 0xdda5_u16, 0x429d_u16, StaticArray[0x8f_u8, 0x42_u8, 0xb3_u8, 0x3b_u8, 0xa2_u8, 0xc4_u8, 0xc3_u8, 0x48_u8])
+    getter lpVtbl : IWorkspaceScriptable2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspaceScriptable2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2999,30 +3087,34 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspaceScriptable3Vtable,
-    query_interface : Proc(IWorkspaceScriptable3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspaceScriptable3*, UInt32),
-    release : Proc(IWorkspaceScriptable3*, UInt32),
-    get_type_info_count : Proc(IWorkspaceScriptable3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWorkspaceScriptable3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWorkspaceScriptable3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWorkspaceScriptable3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    disconnect_workspace : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    start_workspace : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    is_workspace_credential_specified : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_workspace_sso_enabled : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    clear_workspace_credential : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_authenticated : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    disconnect_workspace_by_friendly_name : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    start_workspace_ex : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    resource_dismissed : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    start_workspace_ex2 : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::BSTR, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspaceScriptable3Vtable
+    getter query_interface : Proc(IWorkspaceScriptable3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspaceScriptable3*, UInt32)
+    getter release : Proc(IWorkspaceScriptable3*, UInt32)
+    getter get_type_info_count : Proc(IWorkspaceScriptable3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWorkspaceScriptable3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWorkspaceScriptable3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWorkspaceScriptable3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter disconnect_workspace : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter start_workspace : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter is_workspace_credential_specified : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_workspace_sso_enabled : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter clear_workspace_credential : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_authenticated : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter disconnect_workspace_by_friendly_name : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter start_workspace_ex : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter resource_dismissed : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter start_workspace_ex2 : Proc(IWorkspaceScriptable3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::Foundation::BSTR, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @disconnect_workspace, @start_workspace, @is_workspace_credential_specified, @is_workspace_sso_enabled, @clear_workspace_credential, @on_authenticated, @disconnect_workspace_by_friendly_name, @start_workspace_ex, @resource_dismissed, @start_workspace_ex2)
+    end
+  end
 
   @[Extern]
-  record IWorkspaceScriptable3, lpVtbl : IWorkspaceScriptable3Vtable* do
+  struct IWorkspaceScriptable3
     GUID = LibC::GUID.new(0x531e6512_u32, 0x2cbf_u16, 0x4bd2_u16, StaticArray[0x80_u8, 0xa5_u8, 0xd9_u8, 0xa_u8, 0x71_u8, 0x63_u8, 0x6a_u8, 0x9a_u8])
+    getter lpVtbl : IWorkspaceScriptable3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspaceScriptable3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3078,19 +3170,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspaceReportMessageVtable,
-    query_interface : Proc(IWorkspaceReportMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspaceReportMessage*, UInt32),
-    release : Proc(IWorkspaceReportMessage*, UInt32),
-    register_error_log_message : Proc(IWorkspaceReportMessage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    is_error_message_registered : Proc(IWorkspaceReportMessage*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    register_error_event : Proc(IWorkspaceReportMessage*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspaceReportMessageVtable
+    getter query_interface : Proc(IWorkspaceReportMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspaceReportMessage*, UInt32)
+    getter release : Proc(IWorkspaceReportMessage*, UInt32)
+    getter register_error_log_message : Proc(IWorkspaceReportMessage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter is_error_message_registered : Proc(IWorkspaceReportMessage*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter register_error_event : Proc(IWorkspaceReportMessage*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_error_log_message, @is_error_message_registered, @register_error_event)
+    end
+  end
 
   @[Extern]
-  record IWorkspaceReportMessage, lpVtbl : IWorkspaceReportMessageVtable* do
+  struct IWorkspaceReportMessage
     GUID = LibC::GUID.new(0xa7c06739_u32, 0x500f_u16, 0x4e8c_u16, StaticArray[0x99_u8, 0xa8_u8, 0x2b_u8, 0xd6_u8, 0x95_u8, 0x58_u8, 0x99_u8, 0xeb_u8])
+    getter lpVtbl : IWorkspaceReportMessageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspaceReportMessage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3113,20 +3209,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITSWkspEvents_Vtable,
-    query_interface : Proc(ITSWkspEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITSWkspEvents_*, UInt32),
-    release : Proc(ITSWkspEvents_*, UInt32),
-    get_type_info_count : Proc(ITSWkspEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITSWkspEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITSWkspEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITSWkspEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITSWkspEvents_Vtable
+    getter query_interface : Proc(ITSWkspEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITSWkspEvents_*, UInt32)
+    getter release : Proc(ITSWkspEvents_*, UInt32)
+    getter get_type_info_count : Proc(ITSWkspEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITSWkspEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITSWkspEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITSWkspEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ITSWkspEvents_, lpVtbl : ITSWkspEvents_Vtable* do
+  struct ITSWkspEvents_
     GUID = LibC::GUID.new(0xb922bbb8_u32, 0x4c55_u16, 0x4fea_u16, StaticArray[0x84_u8, 0x96_u8, 0xbe_u8, 0xb0_u8, 0xb4_u8, 0x42_u8, 0x85_u8, 0xe9_u8])
+    getter lpVtbl : ITSWkspEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITSWkspEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3152,18 +3252,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbPluginVtable,
-    query_interface : Proc(ITsSbPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbPlugin*, UInt32),
-    release : Proc(ITsSbPlugin*, UInt32),
-    initialize__ : Proc(ITsSbPlugin*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(ITsSbPlugin*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbPluginVtable
+    getter query_interface : Proc(ITsSbPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbPlugin*, UInt32)
+    getter release : Proc(ITsSbPlugin*, UInt32)
+    getter initialize__ : Proc(ITsSbPlugin*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(ITsSbPlugin*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @terminate)
+    end
+  end
 
   @[Extern]
-  record ITsSbPlugin, lpVtbl : ITsSbPluginVtable* do
+  struct ITsSbPlugin
     GUID = LibC::GUID.new(0x48cd7406_u32, 0xcaab_u16, 0x465f_u16, StaticArray[0xa5_u8, 0xd6_u8, 0xba_u8, 0xa8_u8, 0x63_u8, 0xb9_u8, 0xea_u8, 0x4f_u8])
+    getter lpVtbl : ITsSbPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3183,18 +3287,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbResourcePluginVtable,
-    query_interface : Proc(ITsSbResourcePlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbResourcePlugin*, UInt32),
-    release : Proc(ITsSbResourcePlugin*, UInt32),
-    initialize__ : Proc(ITsSbResourcePlugin*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(ITsSbResourcePlugin*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbResourcePluginVtable
+    getter query_interface : Proc(ITsSbResourcePlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbResourcePlugin*, UInt32)
+    getter release : Proc(ITsSbResourcePlugin*, UInt32)
+    getter initialize__ : Proc(ITsSbResourcePlugin*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(ITsSbResourcePlugin*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @terminate)
+    end
+  end
 
   @[Extern]
-  record ITsSbResourcePlugin, lpVtbl : ITsSbResourcePluginVtable* do
+  struct ITsSbResourcePlugin
     GUID = LibC::GUID.new(0xea8db42c_u32, 0x98ed_u16, 0x4535_u16, StaticArray[0xa8_u8, 0x8b_u8, 0x2a_u8, 0x16_u8, 0x4f_u8, 0x35_u8, 0x49_u8, 0xf_u8])
+    getter lpVtbl : ITsSbResourcePluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbResourcePlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3214,18 +3322,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbServiceNotificationVtable,
-    query_interface : Proc(ITsSbServiceNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbServiceNotification*, UInt32),
-    release : Proc(ITsSbServiceNotification*, UInt32),
-    notify_service_failure : Proc(ITsSbServiceNotification*, Win32cr::Foundation::HRESULT),
-    notify_service_success : Proc(ITsSbServiceNotification*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbServiceNotificationVtable
+    getter query_interface : Proc(ITsSbServiceNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbServiceNotification*, UInt32)
+    getter release : Proc(ITsSbServiceNotification*, UInt32)
+    getter notify_service_failure : Proc(ITsSbServiceNotification*, Win32cr::Foundation::HRESULT)
+    getter notify_service_success : Proc(ITsSbServiceNotification*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify_service_failure, @notify_service_success)
+    end
+  end
 
   @[Extern]
-  record ITsSbServiceNotification, lpVtbl : ITsSbServiceNotificationVtable* do
+  struct ITsSbServiceNotification
     GUID = LibC::GUID.new(0x86cb68ae_u32, 0x86e0_u16, 0x4f57_u16, StaticArray[0x8a_u8, 0x64_u8, 0xbb_u8, 0x74_u8, 0x6_u8, 0xbc_u8, 0x55_u8, 0x50_u8])
+    getter lpVtbl : ITsSbServiceNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbServiceNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3245,19 +3357,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbLoadBalancingVtable,
-    query_interface : Proc(ITsSbLoadBalancing*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbLoadBalancing*, UInt32),
-    release : Proc(ITsSbLoadBalancing*, UInt32),
-    initialize__ : Proc(ITsSbLoadBalancing*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(ITsSbLoadBalancing*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    get_most_suitable_target : Proc(ITsSbLoadBalancing*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbLoadBalancingVtable
+    getter query_interface : Proc(ITsSbLoadBalancing*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbLoadBalancing*, UInt32)
+    getter release : Proc(ITsSbLoadBalancing*, UInt32)
+    getter initialize__ : Proc(ITsSbLoadBalancing*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(ITsSbLoadBalancing*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter get_most_suitable_target : Proc(ITsSbLoadBalancing*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @terminate, @get_most_suitable_target)
+    end
+  end
 
   @[Extern]
-  record ITsSbLoadBalancing, lpVtbl : ITsSbLoadBalancingVtable* do
+  struct ITsSbLoadBalancing
     GUID = LibC::GUID.new(0x24329274_u32, 0x9eb7_u16, 0x11dc_u16, StaticArray[0xae_u8, 0x98_u8, 0xf2_u8, 0xb4_u8, 0x56_u8, 0xd8_u8, 0x95_u8, 0x93_u8])
+    getter lpVtbl : ITsSbLoadBalancingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbLoadBalancing*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3280,19 +3396,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbPlacementVtable,
-    query_interface : Proc(ITsSbPlacement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbPlacement*, UInt32),
-    release : Proc(ITsSbPlacement*, UInt32),
-    initialize__ : Proc(ITsSbPlacement*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(ITsSbPlacement*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    query_environment_for_target : Proc(ITsSbPlacement*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbPlacementVtable
+    getter query_interface : Proc(ITsSbPlacement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbPlacement*, UInt32)
+    getter release : Proc(ITsSbPlacement*, UInt32)
+    getter initialize__ : Proc(ITsSbPlacement*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(ITsSbPlacement*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter query_environment_for_target : Proc(ITsSbPlacement*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @terminate, @query_environment_for_target)
+    end
+  end
 
   @[Extern]
-  record ITsSbPlacement, lpVtbl : ITsSbPlacementVtable* do
+  struct ITsSbPlacement
     GUID = LibC::GUID.new(0xdaadee5f_u32, 0x6d32_u16, 0x480e_u16, StaticArray[0x9e_u8, 0x36_u8, 0xdd_u8, 0xab_u8, 0x23_u8, 0x29_u8, 0xf0_u8, 0x6d_u8])
+    getter lpVtbl : ITsSbPlacementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbPlacement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3315,19 +3435,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbOrchestrationVtable,
-    query_interface : Proc(ITsSbOrchestration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbOrchestration*, UInt32),
-    release : Proc(ITsSbOrchestration*, UInt32),
-    initialize__ : Proc(ITsSbOrchestration*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(ITsSbOrchestration*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    prepare_target_for_connect : Proc(ITsSbOrchestration*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbOrchestrationVtable
+    getter query_interface : Proc(ITsSbOrchestration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbOrchestration*, UInt32)
+    getter release : Proc(ITsSbOrchestration*, UInt32)
+    getter initialize__ : Proc(ITsSbOrchestration*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(ITsSbOrchestration*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter prepare_target_for_connect : Proc(ITsSbOrchestration*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @terminate, @prepare_target_for_connect)
+    end
+  end
 
   @[Extern]
-  record ITsSbOrchestration, lpVtbl : ITsSbOrchestrationVtable* do
+  struct ITsSbOrchestration
     GUID = LibC::GUID.new(0x64fc1172_u32, 0x9eb7_u16, 0x11dc_u16, StaticArray[0x8b_u8, 0x0_u8, 0x3a_u8, 0xba_u8, 0x56_u8, 0xd8_u8, 0x95_u8, 0x93_u8])
+    getter lpVtbl : ITsSbOrchestrationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbOrchestration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3350,20 +3474,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbEnvironmentVtable,
-    query_interface : Proc(ITsSbEnvironment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbEnvironment*, UInt32),
-    release : Proc(ITsSbEnvironment*, UInt32),
-    get_Name : Proc(ITsSbEnvironment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ServerWeight : Proc(ITsSbEnvironment*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_EnvironmentPropertySet : Proc(ITsSbEnvironment*, Void**, Win32cr::Foundation::HRESULT),
-    put_EnvironmentPropertySet : Proc(ITsSbEnvironment*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbEnvironmentVtable
+    getter query_interface : Proc(ITsSbEnvironment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbEnvironment*, UInt32)
+    getter release : Proc(ITsSbEnvironment*, UInt32)
+    getter get_Name : Proc(ITsSbEnvironment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ServerWeight : Proc(ITsSbEnvironment*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_EnvironmentPropertySet : Proc(ITsSbEnvironment*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_EnvironmentPropertySet : Proc(ITsSbEnvironment*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Name, @get_ServerWeight, @get_EnvironmentPropertySet, @put_EnvironmentPropertySet)
+    end
+  end
 
   @[Extern]
-  record ITsSbEnvironment, lpVtbl : ITsSbEnvironmentVtable* do
+  struct ITsSbEnvironment
     GUID = LibC::GUID.new(0x8c87f7f7_u32, 0xbf51_u16, 0x4a5c_u16, StaticArray[0x87_u8, 0xbf_u8, 0x8e_u8, 0x94_u8, 0xfb_u8, 0x6e_u8, 0x22_u8, 0x56_u8])
+    getter lpVtbl : ITsSbEnvironmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbEnvironment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3389,17 +3517,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbLoadBalanceResultVtable,
-    query_interface : Proc(ITsSbLoadBalanceResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbLoadBalanceResult*, UInt32),
-    release : Proc(ITsSbLoadBalanceResult*, UInt32),
-    get_TargetName : Proc(ITsSbLoadBalanceResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbLoadBalanceResultVtable
+    getter query_interface : Proc(ITsSbLoadBalanceResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbLoadBalanceResult*, UInt32)
+    getter release : Proc(ITsSbLoadBalanceResult*, UInt32)
+    getter get_TargetName : Proc(ITsSbLoadBalanceResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_TargetName)
+    end
+  end
 
   @[Extern]
-  record ITsSbLoadBalanceResult, lpVtbl : ITsSbLoadBalanceResultVtable* do
+  struct ITsSbLoadBalanceResult
     GUID = LibC::GUID.new(0x24fdb7ac_u32, 0xfea6_u16, 0x11dc_u16, StaticArray[0x96_u8, 0x72_u8, 0x9a_u8, 0x89_u8, 0x56_u8, 0xd8_u8, 0x95_u8, 0x93_u8])
+    getter lpVtbl : ITsSbLoadBalanceResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbLoadBalanceResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3416,35 +3548,39 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbTargetVtable,
-    query_interface : Proc(ITsSbTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbTarget*, UInt32),
-    release : Proc(ITsSbTarget*, UInt32),
-    get_TargetName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TargetName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FarmName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FarmName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TargetFQDN : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TargetFQDN : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TargetNetbios : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TargetNetbios : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IpAddresses : Proc(ITsSbTarget*, Win32cr::System::RemoteDesktop::TSSD_ConnectionPoint*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_IpAddresses : Proc(ITsSbTarget*, Win32cr::System::RemoteDesktop::TSSD_ConnectionPoint*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TargetState : Proc(ITsSbTarget*, Win32cr::System::RemoteDesktop::TARGET_STATE*, Win32cr::Foundation::HRESULT),
-    put_TargetState : Proc(ITsSbTarget*, Win32cr::System::RemoteDesktop::TARGET_STATE, Win32cr::Foundation::HRESULT),
-    get_TargetPropertySet : Proc(ITsSbTarget*, Void**, Win32cr::Foundation::HRESULT),
-    put_TargetPropertySet : Proc(ITsSbTarget*, Void*, Win32cr::Foundation::HRESULT),
-    get_EnvironmentName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EnvironmentName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NumSessions : Proc(ITsSbTarget*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_NumPendingConnections : Proc(ITsSbTarget*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_TargetLoad : Proc(ITsSbTarget*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbTargetVtable
+    getter query_interface : Proc(ITsSbTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbTarget*, UInt32)
+    getter release : Proc(ITsSbTarget*, UInt32)
+    getter get_TargetName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TargetName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FarmName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FarmName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TargetFQDN : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TargetFQDN : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TargetNetbios : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TargetNetbios : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IpAddresses : Proc(ITsSbTarget*, Win32cr::System::RemoteDesktop::TSSD_ConnectionPoint*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_IpAddresses : Proc(ITsSbTarget*, Win32cr::System::RemoteDesktop::TSSD_ConnectionPoint*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TargetState : Proc(ITsSbTarget*, Win32cr::System::RemoteDesktop::TARGET_STATE*, Win32cr::Foundation::HRESULT)
+    getter put_TargetState : Proc(ITsSbTarget*, Win32cr::System::RemoteDesktop::TARGET_STATE, Win32cr::Foundation::HRESULT)
+    getter get_TargetPropertySet : Proc(ITsSbTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_TargetPropertySet : Proc(ITsSbTarget*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_EnvironmentName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EnvironmentName : Proc(ITsSbTarget*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NumSessions : Proc(ITsSbTarget*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_NumPendingConnections : Proc(ITsSbTarget*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_TargetLoad : Proc(ITsSbTarget*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_TargetName, @put_TargetName, @get_FarmName, @put_FarmName, @get_TargetFQDN, @put_TargetFQDN, @get_TargetNetbios, @put_TargetNetbios, @get_IpAddresses, @put_IpAddresses, @get_TargetState, @put_TargetState, @get_TargetPropertySet, @put_TargetPropertySet, @get_EnvironmentName, @put_EnvironmentName, @get_NumSessions, @get_NumPendingConnections, @get_TargetLoad)
+    end
+  end
 
   @[Extern]
-  record ITsSbTarget, lpVtbl : ITsSbTargetVtable* do
+  struct ITsSbTarget
     GUID = LibC::GUID.new(0x16616ecc_u32, 0x272d_u16, 0x411d_u16, StaticArray[0xb3_u8, 0x24_u8, 0x12_u8, 0x68_u8, 0x93_u8, 0x3_u8, 0x38_u8, 0x56_u8])
+    getter lpVtbl : ITsSbTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3515,33 +3651,37 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbSessionVtable,
-    query_interface : Proc(ITsSbSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbSession*, UInt32),
-    release : Proc(ITsSbSession*, UInt32),
-    get_SessionId : Proc(ITsSbSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_TargetName : Proc(ITsSbSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TargetName : Proc(ITsSbSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Username : Proc(ITsSbSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Domain : Proc(ITsSbSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ITsSbSession*, Win32cr::System::RemoteDesktop::TSSESSION_STATE*, Win32cr::Foundation::HRESULT),
-    put_State : Proc(ITsSbSession*, Win32cr::System::RemoteDesktop::TSSESSION_STATE, Win32cr::Foundation::HRESULT),
-    get_CreateTime : Proc(ITsSbSession*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    put_CreateTime : Proc(ITsSbSession*, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT),
-    get_DisconnectTime : Proc(ITsSbSession*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    put_DisconnectTime : Proc(ITsSbSession*, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT),
-    get_InitialProgram : Proc(ITsSbSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_InitialProgram : Proc(ITsSbSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ClientDisplay : Proc(ITsSbSession*, Win32cr::System::RemoteDesktop::CLIENT_DISPLAY*, Win32cr::Foundation::HRESULT),
-    put_ClientDisplay : Proc(ITsSbSession*, Win32cr::System::RemoteDesktop::CLIENT_DISPLAY, Win32cr::Foundation::HRESULT),
-    get_ProtocolType : Proc(ITsSbSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ProtocolType : Proc(ITsSbSession*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbSessionVtable
+    getter query_interface : Proc(ITsSbSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbSession*, UInt32)
+    getter release : Proc(ITsSbSession*, UInt32)
+    getter get_SessionId : Proc(ITsSbSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_TargetName : Proc(ITsSbSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TargetName : Proc(ITsSbSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Username : Proc(ITsSbSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Domain : Proc(ITsSbSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ITsSbSession*, Win32cr::System::RemoteDesktop::TSSESSION_STATE*, Win32cr::Foundation::HRESULT)
+    getter put_State : Proc(ITsSbSession*, Win32cr::System::RemoteDesktop::TSSESSION_STATE, Win32cr::Foundation::HRESULT)
+    getter get_CreateTime : Proc(ITsSbSession*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter put_CreateTime : Proc(ITsSbSession*, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT)
+    getter get_DisconnectTime : Proc(ITsSbSession*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter put_DisconnectTime : Proc(ITsSbSession*, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT)
+    getter get_InitialProgram : Proc(ITsSbSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_InitialProgram : Proc(ITsSbSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ClientDisplay : Proc(ITsSbSession*, Win32cr::System::RemoteDesktop::CLIENT_DISPLAY*, Win32cr::Foundation::HRESULT)
+    getter put_ClientDisplay : Proc(ITsSbSession*, Win32cr::System::RemoteDesktop::CLIENT_DISPLAY, Win32cr::Foundation::HRESULT)
+    getter get_ProtocolType : Proc(ITsSbSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ProtocolType : Proc(ITsSbSession*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SessionId, @get_TargetName, @put_TargetName, @get_Username, @get_Domain, @get_State, @put_State, @get_CreateTime, @put_CreateTime, @get_DisconnectTime, @put_DisconnectTime, @get_InitialProgram, @put_InitialProgram, @get_ClientDisplay, @put_ClientDisplay, @get_ProtocolType, @put_ProtocolType)
+    end
+  end
 
   @[Extern]
-  record ITsSbSession, lpVtbl : ITsSbSessionVtable* do
+  struct ITsSbSession
     GUID = LibC::GUID.new(0xd453aac7_u32, 0xb1d8_u16, 0x4c5e_u16, StaticArray[0xba_u8, 0x34_u8, 0x9a_u8, 0xfb_u8, 0x4c_u8, 0x8c_u8, 0x55_u8, 0x10_u8])
+    getter lpVtbl : ITsSbSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3606,19 +3746,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbResourceNotificationVtable,
-    query_interface : Proc(ITsSbResourceNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbResourceNotification*, UInt32),
-    release : Proc(ITsSbResourceNotification*, UInt32),
-    notify_session_change : Proc(ITsSbResourceNotification*, Win32cr::System::RemoteDesktop::TSSESSION_STATE, Void*, Win32cr::Foundation::HRESULT),
-    notify_target_change : Proc(ITsSbResourceNotification*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    notify_client_connection_state_change : Proc(ITsSbResourceNotification*, Win32cr::System::RemoteDesktop::CONNECTION_CHANGE_NOTIFICATION, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbResourceNotificationVtable
+    getter query_interface : Proc(ITsSbResourceNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbResourceNotification*, UInt32)
+    getter release : Proc(ITsSbResourceNotification*, UInt32)
+    getter notify_session_change : Proc(ITsSbResourceNotification*, Win32cr::System::RemoteDesktop::TSSESSION_STATE, Void*, Win32cr::Foundation::HRESULT)
+    getter notify_target_change : Proc(ITsSbResourceNotification*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter notify_client_connection_state_change : Proc(ITsSbResourceNotification*, Win32cr::System::RemoteDesktop::CONNECTION_CHANGE_NOTIFICATION, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify_session_change, @notify_target_change, @notify_client_connection_state_change)
+    end
+  end
 
   @[Extern]
-  record ITsSbResourceNotification, lpVtbl : ITsSbResourceNotificationVtable* do
+  struct ITsSbResourceNotification
     GUID = LibC::GUID.new(0x65d3e85a_u32, 0xc39b_u16, 0x11dc_u16, StaticArray[0xb9_u8, 0x2d_u8, 0x3c_u8, 0xd2_u8, 0x55_u8, 0xd8_u8, 0x95_u8, 0x93_u8])
+    getter lpVtbl : ITsSbResourceNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbResourceNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3641,19 +3785,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbResourceNotificationExVtable,
-    query_interface : Proc(ITsSbResourceNotificationEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbResourceNotificationEx*, UInt32),
-    release : Proc(ITsSbResourceNotificationEx*, UInt32),
-    notify_session_change_ex : Proc(ITsSbResourceNotificationEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::System::RemoteDesktop::TSSESSION_STATE, Win32cr::Foundation::HRESULT),
-    notify_target_change_ex : Proc(ITsSbResourceNotificationEx*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    notify_client_connection_state_change_ex : Proc(ITsSbResourceNotificationEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::CONNECTION_CHANGE_NOTIFICATION, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbResourceNotificationExVtable
+    getter query_interface : Proc(ITsSbResourceNotificationEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbResourceNotificationEx*, UInt32)
+    getter release : Proc(ITsSbResourceNotificationEx*, UInt32)
+    getter notify_session_change_ex : Proc(ITsSbResourceNotificationEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::System::RemoteDesktop::TSSESSION_STATE, Win32cr::Foundation::HRESULT)
+    getter notify_target_change_ex : Proc(ITsSbResourceNotificationEx*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter notify_client_connection_state_change_ex : Proc(ITsSbResourceNotificationEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::CONNECTION_CHANGE_NOTIFICATION, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify_session_change_ex, @notify_target_change_ex, @notify_client_connection_state_change_ex)
+    end
+  end
 
   @[Extern]
-  record ITsSbResourceNotificationEx, lpVtbl : ITsSbResourceNotificationExVtable* do
+  struct ITsSbResourceNotificationEx
     GUID = LibC::GUID.new(0xa8a47fde_u32, 0xca91_u16, 0x44d2_u16, StaticArray[0xb8_u8, 0x97_u8, 0x3a_u8, 0xa2_u8, 0x8a_u8, 0x43_u8, 0xb2_u8, 0xb7_u8])
+    getter lpVtbl : ITsSbResourceNotificationExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbResourceNotificationEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3676,25 +3824,29 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbTaskInfoVtable,
-    query_interface : Proc(ITsSbTaskInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbTaskInfo*, UInt32),
-    release : Proc(ITsSbTaskInfo*, UInt32),
-    get_TargetId : Proc(ITsSbTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_StartTime : Proc(ITsSbTaskInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_EndTime : Proc(ITsSbTaskInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(ITsSbTaskInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_Identifier : Proc(ITsSbTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Label : Proc(ITsSbTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Context : Proc(ITsSbTaskInfo*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_Plugin : Proc(ITsSbTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(ITsSbTaskInfo*, Win32cr::System::RemoteDesktop::RDV_TASK_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbTaskInfoVtable
+    getter query_interface : Proc(ITsSbTaskInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbTaskInfo*, UInt32)
+    getter release : Proc(ITsSbTaskInfo*, UInt32)
+    getter get_TargetId : Proc(ITsSbTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_StartTime : Proc(ITsSbTaskInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_EndTime : Proc(ITsSbTaskInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(ITsSbTaskInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_Identifier : Proc(ITsSbTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Label : Proc(ITsSbTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Context : Proc(ITsSbTaskInfo*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_Plugin : Proc(ITsSbTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(ITsSbTaskInfo*, Win32cr::System::RemoteDesktop::RDV_TASK_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_TargetId, @get_StartTime, @get_EndTime, @get_Deadline, @get_Identifier, @get_Label, @get_Context, @get_Plugin, @get_Status)
+    end
+  end
 
   @[Extern]
-  record ITsSbTaskInfo, lpVtbl : ITsSbTaskInfoVtable* do
+  struct ITsSbTaskInfo
     GUID = LibC::GUID.new(0x523d1083_u32, 0x89be_u16, 0x48dd_u16, StaticArray[0x99_u8, 0xea_u8, 0x4_u8, 0xe8_u8, 0x2f_u8, 0xfa_u8, 0x72_u8, 0x65_u8])
+    getter lpVtbl : ITsSbTaskInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbTaskInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3735,20 +3887,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbTaskPluginVtable,
-    query_interface : Proc(ITsSbTaskPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbTaskPlugin*, UInt32),
-    release : Proc(ITsSbTaskPlugin*, UInt32),
-    initialize__ : Proc(ITsSbTaskPlugin*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(ITsSbTaskPlugin*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    initialize_task_plugin : Proc(ITsSbTaskPlugin*, Void*, Win32cr::Foundation::HRESULT),
-    set_task_queue : Proc(ITsSbTaskPlugin*, Win32cr::Foundation::BSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbTaskPluginVtable
+    getter query_interface : Proc(ITsSbTaskPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbTaskPlugin*, UInt32)
+    getter release : Proc(ITsSbTaskPlugin*, UInt32)
+    getter initialize__ : Proc(ITsSbTaskPlugin*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(ITsSbTaskPlugin*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter initialize_task_plugin : Proc(ITsSbTaskPlugin*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_task_queue : Proc(ITsSbTaskPlugin*, Win32cr::Foundation::BSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @terminate, @initialize_task_plugin, @set_task_queue)
+    end
+  end
 
   @[Extern]
-  record ITsSbTaskPlugin, lpVtbl : ITsSbTaskPluginVtable* do
+  struct ITsSbTaskPlugin
     GUID = LibC::GUID.new(0xfa22ef0f_u32, 0x8705_u16, 0x41be_u16, StaticArray[0x93_u8, 0xbc_u8, 0x44_u8, 0xbd_u8, 0xbc_u8, 0xf1_u8, 0xc9_u8, 0xc4_u8])
+    getter lpVtbl : ITsSbTaskPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbTaskPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3774,18 +3930,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbPropertySetVtable,
-    query_interface : Proc(ITsSbPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbPropertySet*, UInt32),
-    release : Proc(ITsSbPropertySet*, UInt32),
-    read : Proc(ITsSbPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(ITsSbPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbPropertySetVtable
+    getter query_interface : Proc(ITsSbPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbPropertySet*, UInt32)
+    getter release : Proc(ITsSbPropertySet*, UInt32)
+    getter read : Proc(ITsSbPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ITsSbPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write)
+    end
+  end
 
   @[Extern]
-  record ITsSbPropertySet, lpVtbl : ITsSbPropertySetVtable* do
+  struct ITsSbPropertySet
     GUID = LibC::GUID.new(0x5c025171_u32, 0xbb1e_u16, 0x4baf_u16, StaticArray[0xa2_u8, 0x12_u8, 0x6d_u8, 0x5e_u8, 0x97_u8, 0x74_u8, 0xb3_u8, 0x3b_u8])
+    getter lpVtbl : ITsSbPropertySetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbPropertySet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3805,18 +3965,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbPluginPropertySetVtable,
-    query_interface : Proc(ITsSbPluginPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbPluginPropertySet*, UInt32),
-    release : Proc(ITsSbPluginPropertySet*, UInt32),
-    read : Proc(ITsSbPluginPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(ITsSbPluginPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbPluginPropertySetVtable
+    getter query_interface : Proc(ITsSbPluginPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbPluginPropertySet*, UInt32)
+    getter release : Proc(ITsSbPluginPropertySet*, UInt32)
+    getter read : Proc(ITsSbPluginPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ITsSbPluginPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write)
+    end
+  end
 
   @[Extern]
-  record ITsSbPluginPropertySet, lpVtbl : ITsSbPluginPropertySetVtable* do
+  struct ITsSbPluginPropertySet
     GUID = LibC::GUID.new(0x95006e34_u32, 0x7eff_u16, 0x4b6c_u16, StaticArray[0xbb_u8, 0x40_u8, 0x49_u8, 0xa4_u8, 0xfd_u8, 0xa7_u8, 0xce_u8, 0xa6_u8])
+    getter lpVtbl : ITsSbPluginPropertySetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbPluginPropertySet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3836,18 +4000,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbClientConnectionPropertySetVtable,
-    query_interface : Proc(ITsSbClientConnectionPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbClientConnectionPropertySet*, UInt32),
-    release : Proc(ITsSbClientConnectionPropertySet*, UInt32),
-    read : Proc(ITsSbClientConnectionPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(ITsSbClientConnectionPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbClientConnectionPropertySetVtable
+    getter query_interface : Proc(ITsSbClientConnectionPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbClientConnectionPropertySet*, UInt32)
+    getter release : Proc(ITsSbClientConnectionPropertySet*, UInt32)
+    getter read : Proc(ITsSbClientConnectionPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ITsSbClientConnectionPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write)
+    end
+  end
 
   @[Extern]
-  record ITsSbClientConnectionPropertySet, lpVtbl : ITsSbClientConnectionPropertySetVtable* do
+  struct ITsSbClientConnectionPropertySet
     GUID = LibC::GUID.new(0xe51995b0_u32, 0x46d6_u16, 0x11dd_u16, StaticArray[0xaa_u8, 0x21_u8, 0xce_u8, 0xdc_u8, 0x55_u8, 0xd8_u8, 0x95_u8, 0x93_u8])
+    getter lpVtbl : ITsSbClientConnectionPropertySetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbClientConnectionPropertySet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3867,18 +4035,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbTargetPropertySetVtable,
-    query_interface : Proc(ITsSbTargetPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbTargetPropertySet*, UInt32),
-    release : Proc(ITsSbTargetPropertySet*, UInt32),
-    read : Proc(ITsSbTargetPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(ITsSbTargetPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbTargetPropertySetVtable
+    getter query_interface : Proc(ITsSbTargetPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbTargetPropertySet*, UInt32)
+    getter release : Proc(ITsSbTargetPropertySet*, UInt32)
+    getter read : Proc(ITsSbTargetPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ITsSbTargetPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write)
+    end
+  end
 
   @[Extern]
-  record ITsSbTargetPropertySet, lpVtbl : ITsSbTargetPropertySetVtable* do
+  struct ITsSbTargetPropertySet
     GUID = LibC::GUID.new(0xf7bda5d6_u32, 0x994c_u16, 0x4e11_u16, StaticArray[0xa0_u8, 0x79_u8, 0x27_u8, 0x63_u8, 0xb6_u8, 0x18_u8, 0x30_u8, 0xac_u8])
+    getter lpVtbl : ITsSbTargetPropertySetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbTargetPropertySet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3898,18 +4070,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbEnvironmentPropertySetVtable,
-    query_interface : Proc(ITsSbEnvironmentPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbEnvironmentPropertySet*, UInt32),
-    release : Proc(ITsSbEnvironmentPropertySet*, UInt32),
-    read : Proc(ITsSbEnvironmentPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(ITsSbEnvironmentPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbEnvironmentPropertySetVtable
+    getter query_interface : Proc(ITsSbEnvironmentPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbEnvironmentPropertySet*, UInt32)
+    getter release : Proc(ITsSbEnvironmentPropertySet*, UInt32)
+    getter read : Proc(ITsSbEnvironmentPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(ITsSbEnvironmentPropertySet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write)
+    end
+  end
 
   @[Extern]
-  record ITsSbEnvironmentPropertySet, lpVtbl : ITsSbEnvironmentPropertySetVtable* do
+  struct ITsSbEnvironmentPropertySet
     GUID = LibC::GUID.new(0xd0d1bf7e_u32, 0x7acf_u16, 0x11dd_u16, StaticArray[0xa2_u8, 0x43_u8, 0xe5_u8, 0x11_u8, 0x56_u8, 0xd8_u8, 0x95_u8, 0x93_u8])
+    getter lpVtbl : ITsSbEnvironmentPropertySetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbEnvironmentPropertySet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3929,18 +4105,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbBaseNotifySinkVtable,
-    query_interface : Proc(ITsSbBaseNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbBaseNotifySink*, UInt32),
-    release : Proc(ITsSbBaseNotifySink*, UInt32),
-    on_error : Proc(ITsSbBaseNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_report_status : Proc(ITsSbBaseNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbBaseNotifySinkVtable
+    getter query_interface : Proc(ITsSbBaseNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbBaseNotifySink*, UInt32)
+    getter release : Proc(ITsSbBaseNotifySink*, UInt32)
+    getter on_error : Proc(ITsSbBaseNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_report_status : Proc(ITsSbBaseNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_error, @on_report_status)
+    end
+  end
 
   @[Extern]
-  record ITsSbBaseNotifySink, lpVtbl : ITsSbBaseNotifySinkVtable* do
+  struct ITsSbBaseNotifySink
     GUID = LibC::GUID.new(0x808a6537_u32, 0x1282_u16, 0x4989_u16, StaticArray[0x9e_u8, 0x9_u8, 0xf4_u8, 0x39_u8, 0x38_u8, 0xb7_u8, 0x17_u8, 0x22_u8])
+    getter lpVtbl : ITsSbBaseNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbBaseNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3960,20 +4140,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbPluginNotifySinkVtable,
-    query_interface : Proc(ITsSbPluginNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbPluginNotifySink*, UInt32),
-    release : Proc(ITsSbPluginNotifySink*, UInt32),
-    on_error : Proc(ITsSbPluginNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_report_status : Proc(ITsSbPluginNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT),
-    on_initialized : Proc(ITsSbPluginNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_terminated : Proc(ITsSbPluginNotifySink*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbPluginNotifySinkVtable
+    getter query_interface : Proc(ITsSbPluginNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbPluginNotifySink*, UInt32)
+    getter release : Proc(ITsSbPluginNotifySink*, UInt32)
+    getter on_error : Proc(ITsSbPluginNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_report_status : Proc(ITsSbPluginNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_initialized : Proc(ITsSbPluginNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_terminated : Proc(ITsSbPluginNotifySink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_error, @on_report_status, @on_initialized, @on_terminated)
+    end
+  end
 
   @[Extern]
-  record ITsSbPluginNotifySink, lpVtbl : ITsSbPluginNotifySinkVtable* do
+  struct ITsSbPluginNotifySink
     GUID = LibC::GUID.new(0x44dfe30b_u32, 0xc3be_u16, 0x40f5_u16, StaticArray[0xbf_u8, 0x82_u8, 0x7a_u8, 0x95_u8, 0xbb_u8, 0x79_u8, 0x5a_u8, 0xdf_u8])
+    getter lpVtbl : ITsSbPluginNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbPluginNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3999,19 +4183,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbLoadBalancingNotifySinkVtable,
-    query_interface : Proc(ITsSbLoadBalancingNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbLoadBalancingNotifySink*, UInt32),
-    release : Proc(ITsSbLoadBalancingNotifySink*, UInt32),
-    on_error : Proc(ITsSbLoadBalancingNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_report_status : Proc(ITsSbLoadBalancingNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT),
-    on_get_most_suitable_target : Proc(ITsSbLoadBalancingNotifySink*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbLoadBalancingNotifySinkVtable
+    getter query_interface : Proc(ITsSbLoadBalancingNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbLoadBalancingNotifySink*, UInt32)
+    getter release : Proc(ITsSbLoadBalancingNotifySink*, UInt32)
+    getter on_error : Proc(ITsSbLoadBalancingNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_report_status : Proc(ITsSbLoadBalancingNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_get_most_suitable_target : Proc(ITsSbLoadBalancingNotifySink*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_error, @on_report_status, @on_get_most_suitable_target)
+    end
+  end
 
   @[Extern]
-  record ITsSbLoadBalancingNotifySink, lpVtbl : ITsSbLoadBalancingNotifySinkVtable* do
+  struct ITsSbLoadBalancingNotifySink
     GUID = LibC::GUID.new(0x5f8a8297_u32, 0x3244_u16, 0x4e6a_u16, StaticArray[0x95_u8, 0x8a_u8, 0x27_u8, 0xc8_u8, 0x22_u8, 0xc1_u8, 0xe1_u8, 0x41_u8])
+    getter lpVtbl : ITsSbLoadBalancingNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbLoadBalancingNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4034,19 +4222,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbPlacementNotifySinkVtable,
-    query_interface : Proc(ITsSbPlacementNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbPlacementNotifySink*, UInt32),
-    release : Proc(ITsSbPlacementNotifySink*, UInt32),
-    on_error : Proc(ITsSbPlacementNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_report_status : Proc(ITsSbPlacementNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT),
-    on_query_environment_completed : Proc(ITsSbPlacementNotifySink*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbPlacementNotifySinkVtable
+    getter query_interface : Proc(ITsSbPlacementNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbPlacementNotifySink*, UInt32)
+    getter release : Proc(ITsSbPlacementNotifySink*, UInt32)
+    getter on_error : Proc(ITsSbPlacementNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_report_status : Proc(ITsSbPlacementNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_query_environment_completed : Proc(ITsSbPlacementNotifySink*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_error, @on_report_status, @on_query_environment_completed)
+    end
+  end
 
   @[Extern]
-  record ITsSbPlacementNotifySink, lpVtbl : ITsSbPlacementNotifySinkVtable* do
+  struct ITsSbPlacementNotifySink
     GUID = LibC::GUID.new(0x68a0c487_u32, 0x2b4f_u16, 0x46c2_u16, StaticArray[0x94_u8, 0xa1_u8, 0x6c_u8, 0xe6_u8, 0x85_u8, 0x18_u8, 0x36_u8, 0x34_u8])
+    getter lpVtbl : ITsSbPlacementNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbPlacementNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4069,19 +4261,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbOrchestrationNotifySinkVtable,
-    query_interface : Proc(ITsSbOrchestrationNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbOrchestrationNotifySink*, UInt32),
-    release : Proc(ITsSbOrchestrationNotifySink*, UInt32),
-    on_error : Proc(ITsSbOrchestrationNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_report_status : Proc(ITsSbOrchestrationNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT),
-    on_ready_to_connect : Proc(ITsSbOrchestrationNotifySink*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbOrchestrationNotifySinkVtable
+    getter query_interface : Proc(ITsSbOrchestrationNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbOrchestrationNotifySink*, UInt32)
+    getter release : Proc(ITsSbOrchestrationNotifySink*, UInt32)
+    getter on_error : Proc(ITsSbOrchestrationNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_report_status : Proc(ITsSbOrchestrationNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_ready_to_connect : Proc(ITsSbOrchestrationNotifySink*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_error, @on_report_status, @on_ready_to_connect)
+    end
+  end
 
   @[Extern]
-  record ITsSbOrchestrationNotifySink, lpVtbl : ITsSbOrchestrationNotifySinkVtable* do
+  struct ITsSbOrchestrationNotifySink
     GUID = LibC::GUID.new(0x36c37d61_u32, 0x926b_u16, 0x442f_u16, StaticArray[0xbc_u8, 0xa5_u8, 0x11_u8, 0x8c_u8, 0x6d_u8, 0x50_u8, 0xdc_u8, 0xf2_u8])
+    getter lpVtbl : ITsSbOrchestrationNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbOrchestrationNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4104,22 +4300,26 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbTaskPluginNotifySinkVtable,
-    query_interface : Proc(ITsSbTaskPluginNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbTaskPluginNotifySink*, UInt32),
-    release : Proc(ITsSbTaskPluginNotifySink*, UInt32),
-    on_error : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_report_status : Proc(ITsSbTaskPluginNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT),
-    on_set_task_time : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::FILETIME, Win32cr::Foundation::FILETIME, Win32cr::Foundation::FILETIME, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    on_delete_task_time : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_update_task_status : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::RDV_TASK_STATUS, Win32cr::Foundation::HRESULT),
-    on_report_tasks : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbTaskPluginNotifySinkVtable
+    getter query_interface : Proc(ITsSbTaskPluginNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbTaskPluginNotifySink*, UInt32)
+    getter release : Proc(ITsSbTaskPluginNotifySink*, UInt32)
+    getter on_error : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_report_status : Proc(ITsSbTaskPluginNotifySink*, Win32cr::System::RemoteDesktop::CLIENT_MESSAGE_TYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_set_task_time : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::FILETIME, Win32cr::Foundation::FILETIME, Win32cr::Foundation::FILETIME, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter on_delete_task_time : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_update_task_status : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::RDV_TASK_STATUS, Win32cr::Foundation::HRESULT)
+    getter on_report_tasks : Proc(ITsSbTaskPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_error, @on_report_status, @on_set_task_time, @on_delete_task_time, @on_update_task_status, @on_report_tasks)
+    end
+  end
 
   @[Extern]
-  record ITsSbTaskPluginNotifySink, lpVtbl : ITsSbTaskPluginNotifySinkVtable* do
+  struct ITsSbTaskPluginNotifySink
     GUID = LibC::GUID.new(0x6aaf899e_u32, 0xc2ec_u16, 0x45ee_u16, StaticArray[0xaa_u8, 0x37_u8, 0x45_u8, 0xe6_u8, 0x8_u8, 0x95_u8, 0x26_u8, 0x1a_u8])
+    getter lpVtbl : ITsSbTaskPluginNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbTaskPluginNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4151,31 +4351,35 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbClientConnectionVtable,
-    query_interface : Proc(ITsSbClientConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbClientConnection*, UInt32),
-    release : Proc(ITsSbClientConnection*, UInt32),
-    get_UserName : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Domain : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InitialProgram : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LoadBalanceResult : Proc(ITsSbClientConnection*, Void**, Win32cr::Foundation::HRESULT),
-    get_FarmName : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_context : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_context : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Environment : Proc(ITsSbClientConnection*, Void**, Win32cr::Foundation::HRESULT),
-    get_ConnectionError : Proc(ITsSbClientConnection*, Win32cr::Foundation::HRESULT),
-    get_SamUserAccount : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientConnectionPropertySet : Proc(ITsSbClientConnection*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsFirstAssignment : Proc(ITsSbClientConnection*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_RdFarmType : Proc(ITsSbClientConnection*, Win32cr::System::RemoteDesktop::RD_FARM_TYPE*, Win32cr::Foundation::HRESULT),
-    get_UserSidString : Proc(ITsSbClientConnection*, Int8**, Win32cr::Foundation::HRESULT),
-    get_disconnected_session : Proc(ITsSbClientConnection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbClientConnectionVtable
+    getter query_interface : Proc(ITsSbClientConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbClientConnection*, UInt32)
+    getter release : Proc(ITsSbClientConnection*, UInt32)
+    getter get_UserName : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Domain : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InitialProgram : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LoadBalanceResult : Proc(ITsSbClientConnection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_FarmName : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_context : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Environment : Proc(ITsSbClientConnection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionError : Proc(ITsSbClientConnection*, Win32cr::Foundation::HRESULT)
+    getter get_SamUserAccount : Proc(ITsSbClientConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientConnectionPropertySet : Proc(ITsSbClientConnection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsFirstAssignment : Proc(ITsSbClientConnection*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_RdFarmType : Proc(ITsSbClientConnection*, Win32cr::System::RemoteDesktop::RD_FARM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_UserSidString : Proc(ITsSbClientConnection*, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_disconnected_session : Proc(ITsSbClientConnection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_UserName, @get_Domain, @get_InitialProgram, @get_LoadBalanceResult, @get_FarmName, @put_context, @get_context, @get_Environment, @get_ConnectionError, @get_SamUserAccount, @get_ClientConnectionPropertySet, @get_IsFirstAssignment, @get_RdFarmType, @get_UserSidString, @get_disconnected_session)
+    end
+  end
 
   @[Extern]
-  record ITsSbClientConnection, lpVtbl : ITsSbClientConnectionVtable* do
+  struct ITsSbClientConnection
     GUID = LibC::GUID.new(0x18857499_u32, 0xad61_u16, 0x4b1b_u16, StaticArray[0xb7_u8, 0xdf_u8, 0xcb_u8, 0xcd_u8, 0x41_u8, 0xfb_u8, 0x83_u8, 0x38_u8])
+    getter lpVtbl : ITsSbClientConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbClientConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4234,28 +4438,32 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbProviderVtable,
-    query_interface : Proc(ITsSbProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbProvider*, UInt32),
-    release : Proc(ITsSbProvider*, UInt32),
-    create_target_object : Proc(ITsSbProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_load_balance_result_object : Proc(ITsSbProvider*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_session_object : Proc(ITsSbProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_plugin_property_set : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT),
-    create_target_property_set_object : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT),
-    create_environment_object : Proc(ITsSbProvider*, Win32cr::Foundation::BSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_resource_plugin_store : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_filter_plugin_store : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT),
-    register_for_notification : Proc(ITsSbProvider*, UInt32, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    un_register_for_notification : Proc(ITsSbProvider*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_instance_of_global_store : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT),
-    create_environment_property_set_object : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbProviderVtable
+    getter query_interface : Proc(ITsSbProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbProvider*, UInt32)
+    getter release : Proc(ITsSbProvider*, UInt32)
+    getter create_target_object : Proc(ITsSbProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_load_balance_result_object : Proc(ITsSbProvider*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_session_object : Proc(ITsSbProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_plugin_property_set : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_target_property_set_object : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_environment_object : Proc(ITsSbProvider*, Win32cr::Foundation::BSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_resource_plugin_store : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filter_plugin_store : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_for_notification : Proc(ITsSbProvider*, UInt32, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter un_register_for_notification : Proc(ITsSbProvider*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_instance_of_global_store : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_environment_property_set_object : Proc(ITsSbProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_target_object, @create_load_balance_result_object, @create_session_object, @create_plugin_property_set, @create_target_property_set_object, @create_environment_object, @get_resource_plugin_store, @get_filter_plugin_store, @register_for_notification, @un_register_for_notification, @get_instance_of_global_store, @create_environment_property_set_object)
+    end
+  end
 
   @[Extern]
-  record ITsSbProvider, lpVtbl : ITsSbProviderVtable* do
+  struct ITsSbProvider
     GUID = LibC::GUID.new(0x87a4098f_u32, 0x6d7b_u16, 0x44dd_u16, StaticArray[0xbc_u8, 0x17_u8, 0x8c_u8, 0xe4_u8, 0x4e_u8, 0x37_u8, 0xd_u8, 0x52_u8])
+    getter lpVtbl : ITsSbProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4305,44 +4513,48 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbResourcePluginStoreVtable,
-    query_interface : Proc(ITsSbResourcePluginStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbResourcePluginStore*, UInt32),
-    release : Proc(ITsSbResourcePluginStore*, UInt32),
-    query_target : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    query_session_by_session_id : Proc(ITsSbResourcePluginStore*, UInt32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    add_target_to_store : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT),
-    add_session_to_store : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT),
-    add_environment_to_store : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT),
-    remove_environment_from_store : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    enumerate_farms : Proc(ITsSbResourcePluginStore*, UInt32*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    query_environment : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enumerate_environments : Proc(ITsSbResourcePluginStore*, UInt32*, Void***, Win32cr::Foundation::HRESULT),
-    save_target : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    save_environment : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    save_session : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT),
-    set_target_property : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_environment_property : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_target_state : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TARGET_STATE, Win32cr::System::RemoteDesktop::TARGET_STATE*, Win32cr::Foundation::HRESULT),
-    set_session_state : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_targets : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TS_SB_SORT_BY, Win32cr::Foundation::BSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT),
-    enumerate_sessions : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TSSESSION_STATE*, UInt32*, Void***, Win32cr::Foundation::HRESULT),
-    get_farm_property : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    delete_target : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_target_property_with_version_check : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_environment_property_with_version_check : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    acquire_target_lock : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    release_target_lock : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT),
-    test_and_set_server_state : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TARGET_STATE, Win32cr::System::RemoteDesktop::TARGET_STATE, Win32cr::System::RemoteDesktop::TARGET_STATE*, Win32cr::Foundation::HRESULT),
-    set_server_waiting_to_start : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_server_state : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TARGET_STATE*, Win32cr::Foundation::HRESULT),
-    set_server_drain_mode : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbResourcePluginStoreVtable
+    getter query_interface : Proc(ITsSbResourcePluginStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbResourcePluginStore*, UInt32)
+    getter release : Proc(ITsSbResourcePluginStore*, UInt32)
+    getter query_target : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter query_session_by_session_id : Proc(ITsSbResourcePluginStore*, UInt32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add_target_to_store : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_session_to_store : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_environment_to_store : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_environment_from_store : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter enumerate_farms : Proc(ITsSbResourcePluginStore*, UInt32*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter query_environment : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enumerate_environments : Proc(ITsSbResourcePluginStore*, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    getter save_target : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter save_environment : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter save_session : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_target_property : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_environment_property : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_target_state : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TARGET_STATE, Win32cr::System::RemoteDesktop::TARGET_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_session_state : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_targets : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TS_SB_SORT_BY, Win32cr::Foundation::BSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    getter enumerate_sessions : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TSSESSION_STATE*, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    getter get_farm_property : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter delete_target : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_target_property_with_version_check : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_environment_property_with_version_check : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter acquire_target_lock : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter release_target_lock : Proc(ITsSbResourcePluginStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter test_and_set_server_state : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TARGET_STATE, Win32cr::System::RemoteDesktop::TARGET_STATE, Win32cr::System::RemoteDesktop::TARGET_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_server_waiting_to_start : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_server_state : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TARGET_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_server_drain_mode : Proc(ITsSbResourcePluginStore*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_target, @query_session_by_session_id, @add_target_to_store, @add_session_to_store, @add_environment_to_store, @remove_environment_from_store, @enumerate_farms, @query_environment, @enumerate_environments, @save_target, @save_environment, @save_session, @set_target_property, @set_environment_property, @set_target_state, @set_session_state, @enumerate_targets, @enumerate_sessions, @get_farm_property, @delete_target, @set_target_property_with_version_check, @set_environment_property_with_version_check, @acquire_target_lock, @release_target_lock, @test_and_set_server_state, @set_server_waiting_to_start, @get_server_state, @set_server_drain_mode)
+    end
+  end
 
   @[Extern]
-  record ITsSbResourcePluginStore, lpVtbl : ITsSbResourcePluginStoreVtable* do
+  struct ITsSbResourcePluginStore
     GUID = LibC::GUID.new(0x5c38f65f_u32, 0xbcf1_u16, 0x4036_u16, StaticArray[0xa6_u8, 0xbf_u8, 0x9e_u8, 0x3c_u8, 0xcc_u8, 0xae_u8, 0xb_u8, 0x63_u8])
+    getter lpVtbl : ITsSbResourcePluginStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbResourcePluginStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4440,19 +4652,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbFilterPluginStoreVtable,
-    query_interface : Proc(ITsSbFilterPluginStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbFilterPluginStore*, UInt32),
-    release : Proc(ITsSbFilterPluginStore*, UInt32),
-    save_properties : Proc(ITsSbFilterPluginStore*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_properties : Proc(ITsSbFilterPluginStore*, Void**, Win32cr::Foundation::HRESULT),
-    delete_properties : Proc(ITsSbFilterPluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbFilterPluginStoreVtable
+    getter query_interface : Proc(ITsSbFilterPluginStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbFilterPluginStore*, UInt32)
+    getter release : Proc(ITsSbFilterPluginStore*, UInt32)
+    getter save_properties : Proc(ITsSbFilterPluginStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_properties : Proc(ITsSbFilterPluginStore*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_properties : Proc(ITsSbFilterPluginStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @save_properties, @enumerate_properties, @delete_properties)
+    end
+  end
 
   @[Extern]
-  record ITsSbFilterPluginStore, lpVtbl : ITsSbFilterPluginStoreVtable* do
+  struct ITsSbFilterPluginStore
     GUID = LibC::GUID.new(0x85b44b0f_u32, 0xed78_u16, 0x413f_u16, StaticArray[0x97_u8, 0x2_u8, 0xfa_u8, 0x6d_u8, 0x3b_u8, 0x5e_u8, 0xe7_u8, 0x55_u8])
+    getter lpVtbl : ITsSbFilterPluginStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbFilterPluginStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4475,23 +4691,27 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbGlobalStoreVtable,
-    query_interface : Proc(ITsSbGlobalStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbGlobalStore*, UInt32),
-    release : Proc(ITsSbGlobalStore*, UInt32),
-    query_target : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    query_session_by_session_id : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enumerate_farms : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, UInt32*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    enumerate_targets : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT),
-    enumerate_environments_by_provider : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT),
-    enumerate_sessions : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TSSESSION_STATE*, UInt32*, Void***, Win32cr::Foundation::HRESULT),
-    get_farm_property : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbGlobalStoreVtable
+    getter query_interface : Proc(ITsSbGlobalStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbGlobalStore*, UInt32)
+    getter release : Proc(ITsSbGlobalStore*, UInt32)
+    getter query_target : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter query_session_by_session_id : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enumerate_farms : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, UInt32*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter enumerate_targets : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    getter enumerate_environments_by_provider : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    getter enumerate_sessions : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::TSSESSION_STATE*, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    getter get_farm_property : Proc(ITsSbGlobalStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_target, @query_session_by_session_id, @enumerate_farms, @enumerate_targets, @enumerate_environments_by_provider, @enumerate_sessions, @get_farm_property)
+    end
+  end
 
   @[Extern]
-  record ITsSbGlobalStore, lpVtbl : ITsSbGlobalStoreVtable* do
+  struct ITsSbGlobalStore
     GUID = LibC::GUID.new(0x9ab60f7b_u32, 0xbd72_u16, 0x4d9f_u16, StaticArray[0x8a_u8, 0x3a_u8, 0xa0_u8, 0xea_u8, 0x55_u8, 0x74_u8, 0xe6_u8, 0x35_u8])
+    getter lpVtbl : ITsSbGlobalStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbGlobalStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4526,22 +4746,26 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbProvisioningPluginNotifySinkVtable,
-    query_interface : Proc(ITsSbProvisioningPluginNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbProvisioningPluginNotifySink*, UInt32),
-    release : Proc(ITsSbProvisioningPluginNotifySink*, UInt32),
-    on_job_created : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::System::RemoteDesktop::VM_NOTIFY_INFO*, Win32cr::Foundation::HRESULT),
-    on_virtual_machine_status_changed : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::System::RemoteDesktop::VM_NOTIFY_ENTRY*, Win32cr::System::RemoteDesktop::VM_NOTIFY_STATUS, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_job_completed : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_job_cancelled : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::Foundation::HRESULT),
-    lock_virtual_machine : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::System::RemoteDesktop::VM_NOTIFY_ENTRY*, Win32cr::Foundation::HRESULT),
-    on_virtual_machine_host_status_changed : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::VM_HOST_NOTIFY_STATUS, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbProvisioningPluginNotifySinkVtable
+    getter query_interface : Proc(ITsSbProvisioningPluginNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbProvisioningPluginNotifySink*, UInt32)
+    getter release : Proc(ITsSbProvisioningPluginNotifySink*, UInt32)
+    getter on_job_created : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::System::RemoteDesktop::VM_NOTIFY_INFO*, Win32cr::Foundation::HRESULT)
+    getter on_virtual_machine_status_changed : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::System::RemoteDesktop::VM_NOTIFY_ENTRY*, Win32cr::System::RemoteDesktop::VM_NOTIFY_STATUS, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_job_completed : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_job_cancelled : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::Foundation::HRESULT)
+    getter lock_virtual_machine : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::System::RemoteDesktop::VM_NOTIFY_ENTRY*, Win32cr::Foundation::HRESULT)
+    getter on_virtual_machine_host_status_changed : Proc(ITsSbProvisioningPluginNotifySink*, Win32cr::Foundation::BSTR, Win32cr::System::RemoteDesktop::VM_HOST_NOTIFY_STATUS, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_job_created, @on_virtual_machine_status_changed, @on_job_completed, @on_job_cancelled, @lock_virtual_machine, @on_virtual_machine_host_status_changed)
+    end
+  end
 
   @[Extern]
-  record ITsSbProvisioningPluginNotifySink, lpVtbl : ITsSbProvisioningPluginNotifySinkVtable* do
+  struct ITsSbProvisioningPluginNotifySink
     GUID = LibC::GUID.new(0xaca87a8e_u32, 0x818b_u16, 0x4581_u16, StaticArray[0xa0_u8, 0x32_u8, 0x49_u8, 0xc3_u8, 0xdf_u8, 0xb9_u8, 0xc7_u8, 0x1_u8])
+    getter lpVtbl : ITsSbProvisioningPluginNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbProvisioningPluginNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4573,22 +4797,26 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbProvisioningVtable,
-    query_interface : Proc(ITsSbProvisioning*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbProvisioning*, UInt32),
-    release : Proc(ITsSbProvisioning*, UInt32),
-    initialize__ : Proc(ITsSbProvisioning*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(ITsSbProvisioning*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    create_virtual_machines : Proc(ITsSbProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    patch_virtual_machines : Proc(ITsSbProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Win32cr::System::RemoteDesktop::VM_PATCH_INFO*, Win32cr::Foundation::HRESULT),
-    delete_virtual_machines : Proc(ITsSbProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    cancel_job : Proc(ITsSbProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbProvisioningVtable
+    getter query_interface : Proc(ITsSbProvisioning*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbProvisioning*, UInt32)
+    getter release : Proc(ITsSbProvisioning*, UInt32)
+    getter initialize__ : Proc(ITsSbProvisioning*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(ITsSbProvisioning*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter create_virtual_machines : Proc(ITsSbProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter patch_virtual_machines : Proc(ITsSbProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Win32cr::System::RemoteDesktop::VM_PATCH_INFO*, Win32cr::Foundation::HRESULT)
+    getter delete_virtual_machines : Proc(ITsSbProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel_job : Proc(ITsSbProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @terminate, @create_virtual_machines, @patch_virtual_machines, @delete_virtual_machines, @cancel_job)
+    end
+  end
 
   @[Extern]
-  record ITsSbProvisioning, lpVtbl : ITsSbProvisioningVtable* do
+  struct ITsSbProvisioning
     GUID = LibC::GUID.new(0x2f6f0dbb_u32, 0x9e4f_u16, 0x462b_u16, StaticArray[0x9c_u8, 0x3f_u8, 0xfc_u8, 0xcc_u8, 0x3d_u8, 0xcb_u8, 0x62_u8, 0x32_u8])
+    getter lpVtbl : ITsSbProvisioningVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbProvisioning*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4620,18 +4848,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ITsSbGenericNotifySinkVtable,
-    query_interface : Proc(ITsSbGenericNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITsSbGenericNotifySink*, UInt32),
-    release : Proc(ITsSbGenericNotifySink*, UInt32),
-    on_completed : Proc(ITsSbGenericNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    get_wait_timeout : Proc(ITsSbGenericNotifySink*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
-
+  struct ITsSbGenericNotifySinkVtable
+    getter query_interface : Proc(ITsSbGenericNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITsSbGenericNotifySink*, UInt32)
+    getter release : Proc(ITsSbGenericNotifySink*, UInt32)
+    getter on_completed : Proc(ITsSbGenericNotifySink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter get_wait_timeout : Proc(ITsSbGenericNotifySink*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_completed, @get_wait_timeout)
+    end
+  end
 
   @[Extern]
-  record ITsSbGenericNotifySink, lpVtbl : ITsSbGenericNotifySinkVtable* do
+  struct ITsSbGenericNotifySink
     GUID = LibC::GUID.new(0x4c4c8c4f_u32, 0x300b_u16, 0x46ad_u16, StaticArray[0x91_u8, 0x64_u8, 0x84_u8, 0x68_u8, 0xa7_u8, 0xe7_u8, 0x56_u8, 0x8c_u8])
+    getter lpVtbl : ITsSbGenericNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITsSbGenericNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4651,22 +4883,26 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ItsPubPluginVtable,
-    query_interface : Proc(ItsPubPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ItsPubPlugin*, UInt32),
-    release : Proc(ItsPubPlugin*, UInt32),
-    get_resource_list : Proc(ItsPubPlugin*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::System::RemoteDesktop::Pluginresource**, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ItsPubPlugin*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::RemoteDesktop::Pluginresource*, Win32cr::Foundation::HRESULT),
-    get_cache_last_update_time : Proc(ItsPubPlugin*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pluginName : Proc(ItsPubPlugin*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_pluginVersion : Proc(ItsPubPlugin*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    resolve_resource : Proc(ItsPubPlugin*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ItsPubPluginVtable
+    getter query_interface : Proc(ItsPubPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ItsPubPlugin*, UInt32)
+    getter release : Proc(ItsPubPlugin*, UInt32)
+    getter get_resource_list : Proc(ItsPubPlugin*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::System::RemoteDesktop::Pluginresource**, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ItsPubPlugin*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::RemoteDesktop::Pluginresource*, Win32cr::Foundation::HRESULT)
+    getter get_cache_last_update_time : Proc(ItsPubPlugin*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pluginName : Proc(ItsPubPlugin*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pluginVersion : Proc(ItsPubPlugin*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter resolve_resource : Proc(ItsPubPlugin*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_resource_list, @get_resource, @get_cache_last_update_time, @get_pluginName, @get_pluginVersion, @resolve_resource)
+    end
+  end
 
   @[Extern]
-  record ItsPubPlugin, lpVtbl : ItsPubPluginVtable* do
+  struct ItsPubPlugin
     GUID = LibC::GUID.new(0x70c04b05_u32, 0xf347_u16, 0x412b_u16, StaticArray[0x82_u8, 0x2f_u8, 0x36_u8, 0xc9_u8, 0x9c_u8, 0x54_u8, 0xca_u8, 0x45_u8])
+    getter lpVtbl : ItsPubPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ItsPubPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4698,26 +4934,30 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record ItsPubPlugin2Vtable,
-    query_interface : Proc(ItsPubPlugin2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ItsPubPlugin2*, UInt32),
-    release : Proc(ItsPubPlugin2*, UInt32),
-    get_resource_list : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::System::RemoteDesktop::Pluginresource**, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::RemoteDesktop::Pluginresource*, Win32cr::Foundation::HRESULT),
-    get_cache_last_update_time : Proc(ItsPubPlugin2*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pluginName : Proc(ItsPubPlugin2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_pluginVersion : Proc(ItsPubPlugin2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    resolve_resource : Proc(ItsPubPlugin2*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_resource2_list : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::System::RemoteDesktop::Pluginresource2**, Win32cr::Foundation::HRESULT),
-    get_resource2 : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::RemoteDesktop::Pluginresource2*, Win32cr::Foundation::HRESULT),
-    resolve_personal_desktop : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::TSPUB_PLUGIN_PD_RESOLUTION_TYPE, Win32cr::System::RemoteDesktop::TSPUB_PLUGIN_PD_ASSIGNMENT_TYPE*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_personal_desktop_assignment : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ItsPubPlugin2Vtable
+    getter query_interface : Proc(ItsPubPlugin2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ItsPubPlugin2*, UInt32)
+    getter release : Proc(ItsPubPlugin2*, UInt32)
+    getter get_resource_list : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::System::RemoteDesktop::Pluginresource**, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::RemoteDesktop::Pluginresource*, Win32cr::Foundation::HRESULT)
+    getter get_cache_last_update_time : Proc(ItsPubPlugin2*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pluginName : Proc(ItsPubPlugin2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pluginVersion : Proc(ItsPubPlugin2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter resolve_resource : Proc(ItsPubPlugin2*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_resource2_list : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::System::RemoteDesktop::Pluginresource2**, Win32cr::Foundation::HRESULT)
+    getter get_resource2 : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::RemoteDesktop::Pluginresource2*, Win32cr::Foundation::HRESULT)
+    getter resolve_personal_desktop : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::TSPUB_PLUGIN_PD_RESOLUTION_TYPE, Win32cr::System::RemoteDesktop::TSPUB_PLUGIN_PD_ASSIGNMENT_TYPE*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_personal_desktop_assignment : Proc(ItsPubPlugin2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_resource_list, @get_resource, @get_cache_last_update_time, @get_pluginName, @get_pluginVersion, @resolve_resource, @get_resource2_list, @get_resource2, @resolve_personal_desktop, @delete_personal_desktop_assignment)
+    end
+  end
 
   @[Extern]
-  record ItsPubPlugin2, lpVtbl : ItsPubPlugin2Vtable* do
+  struct ItsPubPlugin2
     GUID = LibC::GUID.new(0xfa4ce418_u32, 0xaad7_u16, 0x4ec6_u16, StaticArray[0xba_u8, 0xd1_u8, 0xa_u8, 0x32_u8, 0x1b_u8, 0xa4_u8, 0x65_u8, 0xd5_u8])
+    getter lpVtbl : ItsPubPlugin2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ItsPubPlugin2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4761,25 +5001,29 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWorkspaceResTypeRegistryVtable,
-    query_interface : Proc(IWorkspaceResTypeRegistry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWorkspaceResTypeRegistry*, UInt32),
-    release : Proc(IWorkspaceResTypeRegistry*, UInt32),
-    get_type_info_count : Proc(IWorkspaceResTypeRegistry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWorkspaceResTypeRegistry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWorkspaceResTypeRegistry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWorkspaceResTypeRegistry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add_resource_type : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete_resource_type : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_registered_file_extensions : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_resource_type_info : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    modify_resource_type : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWorkspaceResTypeRegistryVtable
+    getter query_interface : Proc(IWorkspaceResTypeRegistry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWorkspaceResTypeRegistry*, UInt32)
+    getter release : Proc(IWorkspaceResTypeRegistry*, UInt32)
+    getter get_type_info_count : Proc(IWorkspaceResTypeRegistry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWorkspaceResTypeRegistry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWorkspaceResTypeRegistry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWorkspaceResTypeRegistry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add_resource_type : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete_resource_type : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_registered_file_extensions : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_resource_type_info : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter modify_resource_type : Proc(IWorkspaceResTypeRegistry*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add_resource_type, @delete_resource_type, @get_registered_file_extensions, @get_resource_type_info, @modify_resource_type)
+    end
+  end
 
   @[Extern]
-  record IWorkspaceResTypeRegistry, lpVtbl : IWorkspaceResTypeRegistryVtable* do
+  struct IWorkspaceResTypeRegistry
     GUID = LibC::GUID.new(0x1d428c79_u32, 0x6e2e_u16, 0x4351_u16, StaticArray[0xa3_u8, 0x61_u8, 0xc0_u8, 0x40_u8, 0x1a_u8, 0x3_u8, 0xa0_u8, 0xba_u8])
+    getter lpVtbl : IWorkspaceResTypeRegistryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWorkspaceResTypeRegistry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4820,20 +5064,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSPluginVtable,
-    query_interface : Proc(IWTSPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSPlugin*, UInt32),
-    release : Proc(IWTSPlugin*, UInt32),
-    initialize__ : Proc(IWTSPlugin*, Void*, Win32cr::Foundation::HRESULT),
-    connected : Proc(IWTSPlugin*, Win32cr::Foundation::HRESULT),
-    disconnected : Proc(IWTSPlugin*, UInt32, Win32cr::Foundation::HRESULT),
-    terminated : Proc(IWTSPlugin*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSPluginVtable
+    getter query_interface : Proc(IWTSPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSPlugin*, UInt32)
+    getter release : Proc(IWTSPlugin*, UInt32)
+    getter initialize__ : Proc(IWTSPlugin*, Void*, Win32cr::Foundation::HRESULT)
+    getter connected : Proc(IWTSPlugin*, Win32cr::Foundation::HRESULT)
+    getter disconnected : Proc(IWTSPlugin*, UInt32, Win32cr::Foundation::HRESULT)
+    getter terminated : Proc(IWTSPlugin*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @connected, @disconnected, @terminated)
+    end
+  end
 
   @[Extern]
-  record IWTSPlugin, lpVtbl : IWTSPluginVtable* do
+  struct IWTSPlugin
     GUID = LibC::GUID.new(0xa1230201_u32, 0x1439_u16, 0x4e62_u16, StaticArray[0xa4_u8, 0x14_u8, 0x19_u8, 0xd_u8, 0xa_u8, 0xc3_u8, 0xd4_u8, 0xe_u8])
+    getter lpVtbl : IWTSPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4859,17 +5107,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSListenerVtable,
-    query_interface : Proc(IWTSListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSListener*, UInt32),
-    release : Proc(IWTSListener*, UInt32),
-    get_configuration : Proc(IWTSListener*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWTSListenerVtable
+    getter query_interface : Proc(IWTSListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSListener*, UInt32)
+    getter release : Proc(IWTSListener*, UInt32)
+    getter get_configuration : Proc(IWTSListener*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_configuration)
+    end
+  end
 
   @[Extern]
-  record IWTSListener, lpVtbl : IWTSListenerVtable* do
+  struct IWTSListener
     GUID = LibC::GUID.new(0xa1230206_u32, 0x9a39_u16, 0x4d58_u16, StaticArray[0x86_u8, 0x74_u8, 0xcd_u8, 0xb4_u8, 0xdf_u8, 0xf4_u8, 0xe7_u8, 0x3b_u8])
+    getter lpVtbl : IWTSListenerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSListener*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4886,17 +5138,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSListenerCallbackVtable,
-    query_interface : Proc(IWTSListenerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSListenerCallback*, UInt32),
-    release : Proc(IWTSListenerCallback*, UInt32),
-    on_new_channel_connection : Proc(IWTSListenerCallback*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWTSListenerCallbackVtable
+    getter query_interface : Proc(IWTSListenerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSListenerCallback*, UInt32)
+    getter release : Proc(IWTSListenerCallback*, UInt32)
+    getter on_new_channel_connection : Proc(IWTSListenerCallback*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_new_channel_connection)
+    end
+  end
 
   @[Extern]
-  record IWTSListenerCallback, lpVtbl : IWTSListenerCallbackVtable* do
+  struct IWTSListenerCallback
     GUID = LibC::GUID.new(0xa1230203_u32, 0xd6a7_u16, 0x11d8_u16, StaticArray[0xb9_u8, 0xfd_u8, 0x0_u8, 0xb_u8, 0xdb_u8, 0xd1_u8, 0xf1_u8, 0x98_u8])
+    getter lpVtbl : IWTSListenerCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSListenerCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4913,18 +5169,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSVirtualChannelCallbackVtable,
-    query_interface : Proc(IWTSVirtualChannelCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSVirtualChannelCallback*, UInt32),
-    release : Proc(IWTSVirtualChannelCallback*, UInt32),
-    on_data_received : Proc(IWTSVirtualChannelCallback*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    on_close : Proc(IWTSVirtualChannelCallback*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSVirtualChannelCallbackVtable
+    getter query_interface : Proc(IWTSVirtualChannelCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSVirtualChannelCallback*, UInt32)
+    getter release : Proc(IWTSVirtualChannelCallback*, UInt32)
+    getter on_data_received : Proc(IWTSVirtualChannelCallback*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter on_close : Proc(IWTSVirtualChannelCallback*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_data_received, @on_close)
+    end
+  end
 
   @[Extern]
-  record IWTSVirtualChannelCallback, lpVtbl : IWTSVirtualChannelCallbackVtable* do
+  struct IWTSVirtualChannelCallback
     GUID = LibC::GUID.new(0xa1230204_u32, 0xd6a7_u16, 0x11d8_u16, StaticArray[0xb9_u8, 0xfd_u8, 0x0_u8, 0xb_u8, 0xdb_u8, 0xd1_u8, 0xf1_u8, 0x98_u8])
+    getter lpVtbl : IWTSVirtualChannelCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSVirtualChannelCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4944,17 +5204,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSVirtualChannelManagerVtable,
-    query_interface : Proc(IWTSVirtualChannelManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSVirtualChannelManager*, UInt32),
-    release : Proc(IWTSVirtualChannelManager*, UInt32),
-    create_listener : Proc(IWTSVirtualChannelManager*, Win32cr::Foundation::PSTR, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWTSVirtualChannelManagerVtable
+    getter query_interface : Proc(IWTSVirtualChannelManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSVirtualChannelManager*, UInt32)
+    getter release : Proc(IWTSVirtualChannelManager*, UInt32)
+    getter create_listener : Proc(IWTSVirtualChannelManager*, Win32cr::Foundation::PSTR, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_listener)
+    end
+  end
 
   @[Extern]
-  record IWTSVirtualChannelManager, lpVtbl : IWTSVirtualChannelManagerVtable* do
+  struct IWTSVirtualChannelManager
     GUID = LibC::GUID.new(0xa1230205_u32, 0xd6a7_u16, 0x11d8_u16, StaticArray[0xb9_u8, 0xfd_u8, 0x0_u8, 0xb_u8, 0xdb_u8, 0xd1_u8, 0xf1_u8, 0x98_u8])
+    getter lpVtbl : IWTSVirtualChannelManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSVirtualChannelManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4971,18 +5235,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSVirtualChannelVtable,
-    query_interface : Proc(IWTSVirtualChannel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSVirtualChannel*, UInt32),
-    release : Proc(IWTSVirtualChannel*, UInt32),
-    write : Proc(IWTSVirtualChannel*, UInt32, UInt8*, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWTSVirtualChannel*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSVirtualChannelVtable
+    getter query_interface : Proc(IWTSVirtualChannel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSVirtualChannel*, UInt32)
+    getter release : Proc(IWTSVirtualChannel*, UInt32)
+    getter write : Proc(IWTSVirtualChannel*, UInt32, UInt8*, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWTSVirtualChannel*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @write, @close)
+    end
+  end
 
   @[Extern]
-  record IWTSVirtualChannel, lpVtbl : IWTSVirtualChannelVtable* do
+  struct IWTSVirtualChannel
     GUID = LibC::GUID.new(0xa1230207_u32, 0xd6a7_u16, 0x11d8_u16, StaticArray[0xb9_u8, 0xfd_u8, 0x0_u8, 0xb_u8, 0xdb_u8, 0xd1_u8, 0xf1_u8, 0x98_u8])
+    getter lpVtbl : IWTSVirtualChannelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSVirtualChannel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5002,17 +5270,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSPluginServiceProviderVtable,
-    query_interface : Proc(IWTSPluginServiceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSPluginServiceProvider*, UInt32),
-    release : Proc(IWTSPluginServiceProvider*, UInt32),
-    get_service : Proc(IWTSPluginServiceProvider*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWTSPluginServiceProviderVtable
+    getter query_interface : Proc(IWTSPluginServiceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSPluginServiceProvider*, UInt32)
+    getter release : Proc(IWTSPluginServiceProvider*, UInt32)
+    getter get_service : Proc(IWTSPluginServiceProvider*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_service)
+    end
+  end
 
   @[Extern]
-  record IWTSPluginServiceProvider, lpVtbl : IWTSPluginServiceProviderVtable* do
+  struct IWTSPluginServiceProvider
     GUID = LibC::GUID.new(0xd3e07363_u32, 0x87c_u16, 0x476c_u16, StaticArray[0x86_u8, 0xa7_u8, 0xdb_u8, 0xb1_u8, 0x5f_u8, 0x46_u8, 0xdd_u8, 0xb4_u8])
+    getter lpVtbl : IWTSPluginServiceProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSPluginServiceProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5029,19 +5301,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSBitmapRendererVtable,
-    query_interface : Proc(IWTSBitmapRenderer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSBitmapRenderer*, UInt32),
-    release : Proc(IWTSBitmapRenderer*, UInt32),
-    render : Proc(IWTSBitmapRenderer*, LibC::GUID, UInt32, UInt32, Int32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_renderer_statistics : Proc(IWTSBitmapRenderer*, Win32cr::System::RemoteDesktop::BITMAP_RENDERER_STATISTICS*, Win32cr::Foundation::HRESULT),
-    remove_mapping : Proc(IWTSBitmapRenderer*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSBitmapRendererVtable
+    getter query_interface : Proc(IWTSBitmapRenderer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSBitmapRenderer*, UInt32)
+    getter release : Proc(IWTSBitmapRenderer*, UInt32)
+    getter render : Proc(IWTSBitmapRenderer*, LibC::GUID, UInt32, UInt32, Int32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_renderer_statistics : Proc(IWTSBitmapRenderer*, Win32cr::System::RemoteDesktop::BITMAP_RENDERER_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter remove_mapping : Proc(IWTSBitmapRenderer*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @render, @get_renderer_statistics, @remove_mapping)
+    end
+  end
 
   @[Extern]
-  record IWTSBitmapRenderer, lpVtbl : IWTSBitmapRendererVtable* do
+  struct IWTSBitmapRenderer
     GUID = LibC::GUID.new(0x5b7acc97_u32, 0xf3c9_u16, 0x46f7_u16, StaticArray[0x8c_u8, 0x5b_u8, 0xfa_u8, 0x68_u8, 0x5d_u8, 0x34_u8, 0x41_u8, 0xb1_u8])
+    getter lpVtbl : IWTSBitmapRendererVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSBitmapRenderer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5064,17 +5340,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSBitmapRendererCallbackVtable,
-    query_interface : Proc(IWTSBitmapRendererCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSBitmapRendererCallback*, UInt32),
-    release : Proc(IWTSBitmapRendererCallback*, UInt32),
-    on_target_size_changed : Proc(IWTSBitmapRendererCallback*, Win32cr::Foundation::RECT, Win32cr::Foundation::HRESULT)
-
+  struct IWTSBitmapRendererCallbackVtable
+    getter query_interface : Proc(IWTSBitmapRendererCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSBitmapRendererCallback*, UInt32)
+    getter release : Proc(IWTSBitmapRendererCallback*, UInt32)
+    getter on_target_size_changed : Proc(IWTSBitmapRendererCallback*, Win32cr::Foundation::RECT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_target_size_changed)
+    end
+  end
 
   @[Extern]
-  record IWTSBitmapRendererCallback, lpVtbl : IWTSBitmapRendererCallbackVtable* do
+  struct IWTSBitmapRendererCallback
     GUID = LibC::GUID.new(0xd782928e_u32, 0xfe4e_u16, 0x4e77_u16, StaticArray[0xae_u8, 0x90_u8, 0x9c_u8, 0xd0_u8, 0xb3_u8, 0xe3_u8, 0xb3_u8, 0x53_u8])
+    getter lpVtbl : IWTSBitmapRendererCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSBitmapRendererCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5091,17 +5371,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSBitmapRenderServiceVtable,
-    query_interface : Proc(IWTSBitmapRenderService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSBitmapRenderService*, UInt32),
-    release : Proc(IWTSBitmapRenderService*, UInt32),
-    get_mapped_renderer : Proc(IWTSBitmapRenderService*, UInt64, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWTSBitmapRenderServiceVtable
+    getter query_interface : Proc(IWTSBitmapRenderService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSBitmapRenderService*, UInt32)
+    getter release : Proc(IWTSBitmapRenderService*, UInt32)
+    getter get_mapped_renderer : Proc(IWTSBitmapRenderService*, UInt64, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_mapped_renderer)
+    end
+  end
 
   @[Extern]
-  record IWTSBitmapRenderService, lpVtbl : IWTSBitmapRenderServiceVtable* do
+  struct IWTSBitmapRenderService
     GUID = LibC::GUID.new(0xea326091_u32, 0x5fe_u16, 0x40c1_u16, StaticArray[0xb4_u8, 0x9c_u8, 0x3d_u8, 0x2e_u8, 0xf4_u8, 0x62_u8, 0x6a_u8, 0xe_u8])
+    getter lpVtbl : IWTSBitmapRenderServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSBitmapRenderService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5118,17 +5402,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSWindowChangedCallbackVtable,
-    query_interface : Proc(IWTSWindowChangedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSWindowChangedCallback*, UInt32),
-    release : Proc(IWTSWindowChangedCallback*, UInt32),
-    window_changed : Proc(IWTSWindowChangedCallback*, Win32cr::System::RemoteDesktop::WTSWindowInfo*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSWindowChangedCallbackVtable
+    getter query_interface : Proc(IWTSWindowChangedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSWindowChangedCallback*, UInt32)
+    getter release : Proc(IWTSWindowChangedCallback*, UInt32)
+    getter window_changed : Proc(IWTSWindowChangedCallback*, Win32cr::System::RemoteDesktop::WTSWindowInfo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @window_changed)
+    end
+  end
 
   @[Extern]
-  record IWTSWindowChangedCallback, lpVtbl : IWTSWindowChangedCallbackVtable* do
+  struct IWTSWindowChangedCallback
     GUID = LibC::GUID.new(0xe8a47fd3_u32, 0x1af6_u16, 0x4d7f_u16, StaticArray[0x8e_u8, 0x15_u8, 0x51_u8, 0x5c_u8, 0xca_u8, 0xe1_u8, 0xc0_u8, 0xc_u8])
+    getter lpVtbl : IWTSWindowChangedCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSWindowChangedCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5145,21 +5433,25 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSWindowInfoServiceVtable,
-    query_interface : Proc(IWTSWindowInfoService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSWindowInfoService*, UInt32),
-    release : Proc(IWTSWindowInfoService*, UInt32),
-    get_window_info : Proc(IWTSWindowInfoService*, Win32cr::Foundation::HWND, Win32cr::System::RemoteDesktop::WTSWindowInfo*, Win32cr::Foundation::HRESULT),
-    get_rdp_client_process_id : Proc(IWTSWindowInfoService*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rdp_session_type : Proc(IWTSWindowInfoService*, Win32cr::System::RemoteDesktop::RdpSessionType*, Win32cr::Foundation::HRESULT),
-    subscribe_window_changed : Proc(IWTSWindowInfoService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT),
-    unsubscribe_window_changed : Proc(IWTSWindowInfoService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSWindowInfoServiceVtable
+    getter query_interface : Proc(IWTSWindowInfoService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSWindowInfoService*, UInt32)
+    getter release : Proc(IWTSWindowInfoService*, UInt32)
+    getter get_window_info : Proc(IWTSWindowInfoService*, Win32cr::Foundation::HWND, Win32cr::System::RemoteDesktop::WTSWindowInfo*, Win32cr::Foundation::HRESULT)
+    getter get_rdp_client_process_id : Proc(IWTSWindowInfoService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rdp_session_type : Proc(IWTSWindowInfoService*, Win32cr::System::RemoteDesktop::RdpSessionType*, Win32cr::Foundation::HRESULT)
+    getter subscribe_window_changed : Proc(IWTSWindowInfoService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT)
+    getter unsubscribe_window_changed : Proc(IWTSWindowInfoService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_window_info, @get_rdp_client_process_id, @get_rdp_session_type, @subscribe_window_changed, @unsubscribe_window_changed)
+    end
+  end
 
   @[Extern]
-  record IWTSWindowInfoService, lpVtbl : IWTSWindowInfoServiceVtable* do
+  struct IWTSWindowInfoService
     GUID = LibC::GUID.new(0x2a002c7b_u32, 0x120_u16, 0x4d04_u16, StaticArray[0xbf_u8, 0xb1_u8, 0x3c_u8, 0x73_u8, 0x11_u8, 0xc_u8, 0x85_u8, 0x81_u8])
+    getter lpVtbl : IWTSWindowInfoServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSWindowInfoService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5188,21 +5480,25 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsGraphicsChannelEventsVtable,
-    query_interface : Proc(IWRdsGraphicsChannelEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsGraphicsChannelEvents*, UInt32),
-    release : Proc(IWRdsGraphicsChannelEvents*, UInt32),
-    on_data_received : Proc(IWRdsGraphicsChannelEvents*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    on_close : Proc(IWRdsGraphicsChannelEvents*, Win32cr::Foundation::HRESULT),
-    on_channel_opened : Proc(IWRdsGraphicsChannelEvents*, Win32cr::Foundation::HRESULT, Void*, Win32cr::Foundation::HRESULT),
-    on_data_sent : Proc(IWRdsGraphicsChannelEvents*, Void*, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    on_metrics_update : Proc(IWRdsGraphicsChannelEvents*, UInt32, UInt32, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsGraphicsChannelEventsVtable
+    getter query_interface : Proc(IWRdsGraphicsChannelEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsGraphicsChannelEvents*, UInt32)
+    getter release : Proc(IWRdsGraphicsChannelEvents*, UInt32)
+    getter on_data_received : Proc(IWRdsGraphicsChannelEvents*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter on_close : Proc(IWRdsGraphicsChannelEvents*, Win32cr::Foundation::HRESULT)
+    getter on_channel_opened : Proc(IWRdsGraphicsChannelEvents*, Win32cr::Foundation::HRESULT, Void*, Win32cr::Foundation::HRESULT)
+    getter on_data_sent : Proc(IWRdsGraphicsChannelEvents*, Void*, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_metrics_update : Proc(IWRdsGraphicsChannelEvents*, UInt32, UInt32, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_data_received, @on_close, @on_channel_opened, @on_data_sent, @on_metrics_update)
+    end
+  end
 
   @[Extern]
-  record IWRdsGraphicsChannelEvents, lpVtbl : IWRdsGraphicsChannelEventsVtable* do
+  struct IWRdsGraphicsChannelEvents
     GUID = LibC::GUID.new(0x67f2368c_u32, 0xd674_u16, 0x4fae_u16, StaticArray[0x66_u8, 0xa5_u8, 0xd2_u8, 0x6_u8, 0x28_u8, 0xa6_u8, 0x40_u8, 0xd2_u8])
+    getter lpVtbl : IWRdsGraphicsChannelEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsGraphicsChannelEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5231,19 +5527,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsGraphicsChannelVtable,
-    query_interface : Proc(IWRdsGraphicsChannel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsGraphicsChannel*, UInt32),
-    release : Proc(IWRdsGraphicsChannel*, UInt32),
-    write : Proc(IWRdsGraphicsChannel*, UInt32, UInt8*, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWRdsGraphicsChannel*, Win32cr::Foundation::HRESULT),
-    open : Proc(IWRdsGraphicsChannel*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsGraphicsChannelVtable
+    getter query_interface : Proc(IWRdsGraphicsChannel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsGraphicsChannel*, UInt32)
+    getter release : Proc(IWRdsGraphicsChannel*, UInt32)
+    getter write : Proc(IWRdsGraphicsChannel*, UInt32, UInt8*, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWRdsGraphicsChannel*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IWRdsGraphicsChannel*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @write, @close, @open)
+    end
+  end
 
   @[Extern]
-  record IWRdsGraphicsChannel, lpVtbl : IWRdsGraphicsChannelVtable* do
+  struct IWRdsGraphicsChannel
     GUID = LibC::GUID.new(0x684b7a0b_u32, 0xedff_u16, 0x43ad_u16, StaticArray[0xd5_u8, 0xa2_u8, 0x4a_u8, 0x8d_u8, 0x53_u8, 0x88_u8, 0xf4_u8, 0x1_u8])
+    getter lpVtbl : IWRdsGraphicsChannelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsGraphicsChannel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5266,17 +5566,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsGraphicsChannelManagerVtable,
-    query_interface : Proc(IWRdsGraphicsChannelManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsGraphicsChannelManager*, UInt32),
-    release : Proc(IWRdsGraphicsChannelManager*, UInt32),
-    create_channel : Proc(IWRdsGraphicsChannelManager*, UInt8*, Win32cr::System::RemoteDesktop::WRdsGraphicsChannelType, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsGraphicsChannelManagerVtable
+    getter query_interface : Proc(IWRdsGraphicsChannelManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsGraphicsChannelManager*, UInt32)
+    getter release : Proc(IWRdsGraphicsChannelManager*, UInt32)
+    getter create_channel : Proc(IWRdsGraphicsChannelManager*, UInt8*, Win32cr::System::RemoteDesktop::WRdsGraphicsChannelType, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_channel)
+    end
+  end
 
   @[Extern]
-  record IWRdsGraphicsChannelManager, lpVtbl : IWRdsGraphicsChannelManagerVtable* do
+  struct IWRdsGraphicsChannelManager
     GUID = LibC::GUID.new(0xfd57159_u32, 0xe83e_u16, 0x476a_u16, StaticArray[0xa8_u8, 0xb9_u8, 0x4a_u8, 0x79_u8, 0x76_u8, 0xe7_u8, 0x1e_u8, 0x18_u8])
+    getter lpVtbl : IWRdsGraphicsChannelManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsGraphicsChannelManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5293,21 +5597,25 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSProtocolManagerVtable,
-    query_interface : Proc(IWTSProtocolManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSProtocolManager*, UInt32),
-    release : Proc(IWTSProtocolManager*, UInt32),
-    create_listener : Proc(IWTSProtocolManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    notify_service_state_change : Proc(IWTSProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SERVICE_STATE*, Win32cr::Foundation::HRESULT),
-    notify_session_of_service_start : Proc(IWTSProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    notify_session_of_service_stop : Proc(IWTSProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    notify_session_state_change : Proc(IWTSProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWTSProtocolManagerVtable
+    getter query_interface : Proc(IWTSProtocolManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSProtocolManager*, UInt32)
+    getter release : Proc(IWTSProtocolManager*, UInt32)
+    getter create_listener : Proc(IWTSProtocolManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter notify_service_state_change : Proc(IWTSProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SERVICE_STATE*, Win32cr::Foundation::HRESULT)
+    getter notify_session_of_service_start : Proc(IWTSProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter notify_session_of_service_stop : Proc(IWTSProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter notify_session_state_change : Proc(IWTSProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_listener, @notify_service_state_change, @notify_session_of_service_start, @notify_session_of_service_stop, @notify_session_state_change)
+    end
+  end
 
   @[Extern]
-  record IWTSProtocolManager, lpVtbl : IWTSProtocolManagerVtable* do
+  struct IWTSProtocolManager
     GUID = LibC::GUID.new(0xf9eaf6cc_u32, 0xed79_u16, 0x4f01_u16, StaticArray[0x82_u8, 0x1d_u8, 0x1f_u8, 0x88_u8, 0x1b_u8, 0x9f_u8, 0x66_u8, 0xcc_u8])
+    getter lpVtbl : IWTSProtocolManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSProtocolManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5336,18 +5644,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSProtocolListenerVtable,
-    query_interface : Proc(IWTSProtocolListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSProtocolListener*, UInt32),
-    release : Proc(IWTSProtocolListener*, UInt32),
-    start_listen : Proc(IWTSProtocolListener*, Void*, Win32cr::Foundation::HRESULT),
-    stop_listen : Proc(IWTSProtocolListener*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSProtocolListenerVtable
+    getter query_interface : Proc(IWTSProtocolListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSProtocolListener*, UInt32)
+    getter release : Proc(IWTSProtocolListener*, UInt32)
+    getter start_listen : Proc(IWTSProtocolListener*, Void*, Win32cr::Foundation::HRESULT)
+    getter stop_listen : Proc(IWTSProtocolListener*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_listen, @stop_listen)
+    end
+  end
 
   @[Extern]
-  record IWTSProtocolListener, lpVtbl : IWTSProtocolListenerVtable* do
+  struct IWTSProtocolListener
     GUID = LibC::GUID.new(0x23083765_u32, 0x45f0_u16, 0x4394_u16, StaticArray[0x8f_u8, 0x69_u8, 0x32_u8, 0xb2_u8, 0xbc_u8, 0xe_u8, 0xf4_u8, 0xca_u8])
+    getter lpVtbl : IWTSProtocolListenerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSProtocolListener*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5367,17 +5679,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSProtocolListenerCallbackVtable,
-    query_interface : Proc(IWTSProtocolListenerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSProtocolListenerCallback*, UInt32),
-    release : Proc(IWTSProtocolListenerCallback*, UInt32),
-    on_connected : Proc(IWTSProtocolListenerCallback*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWTSProtocolListenerCallbackVtable
+    getter query_interface : Proc(IWTSProtocolListenerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSProtocolListenerCallback*, UInt32)
+    getter release : Proc(IWTSProtocolListenerCallback*, UInt32)
+    getter on_connected : Proc(IWTSProtocolListenerCallback*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_connected)
+    end
+  end
 
   @[Extern]
-  record IWTSProtocolListenerCallback, lpVtbl : IWTSProtocolListenerCallbackVtable* do
+  struct IWTSProtocolListenerCallback
     GUID = LibC::GUID.new(0x23083765_u32, 0x1a2d_u16, 0x4de2_u16, StaticArray[0x97_u8, 0xde_u8, 0x4a_u8, 0x35_u8, 0xf2_u8, 0x60_u8, 0xf0_u8, 0xb3_u8])
+    getter lpVtbl : IWTSProtocolListenerCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSProtocolListenerCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5394,39 +5710,43 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSProtocolConnectionVtable,
-    query_interface : Proc(IWTSProtocolConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSProtocolConnection*, UInt32),
-    release : Proc(IWTSProtocolConnection*, UInt32),
-    get_logon_error_redirector : Proc(IWTSProtocolConnection*, Void**, Win32cr::Foundation::HRESULT),
-    send_policy_data : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_POLICY_DATA*, Win32cr::Foundation::HRESULT),
-    accept_connection : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HRESULT),
-    get_client_data : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_CLIENT_DATA*, Win32cr::Foundation::HRESULT),
-    get_user_credentials : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_USER_CREDENTIAL*, Win32cr::Foundation::HRESULT),
-    get_license_connection : Proc(IWTSProtocolConnection*, Void**, Win32cr::Foundation::HRESULT),
-    authenticate_client_to_session : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    notify_session_id : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    get_protocol_handles : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    connect_notify : Proc(IWTSProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT),
-    is_user_allowed_to_logon : Proc(IWTSProtocolConnection*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    session_arbitration_enumeration : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::BOOL, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    logon_notify : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    get_user_data : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_POLICY_DATA*, Win32cr::System::RemoteDesktop::WTS_USER_DATA*, Win32cr::Foundation::HRESULT),
-    disconnect_notify : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HRESULT),
-    get_protocol_status : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_PROTOCOL_STATUS*, Win32cr::Foundation::HRESULT),
-    get_last_input_time : Proc(IWTSProtocolConnection*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_error_info : Proc(IWTSProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT),
-    send_beep : Proc(IWTSProtocolConnection*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    create_virtual_channel : Proc(IWTSProtocolConnection*, Win32cr::Foundation::PSTR, Win32cr::Foundation::BOOL, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    query_property : Proc(IWTSProtocolConnection*, LibC::GUID, UInt32, UInt32, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT),
-    get_shadow_connection : Proc(IWTSProtocolConnection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWTSProtocolConnectionVtable
+    getter query_interface : Proc(IWTSProtocolConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSProtocolConnection*, UInt32)
+    getter release : Proc(IWTSProtocolConnection*, UInt32)
+    getter get_logon_error_redirector : Proc(IWTSProtocolConnection*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_policy_data : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_POLICY_DATA*, Win32cr::Foundation::HRESULT)
+    getter accept_connection : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HRESULT)
+    getter get_client_data : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_CLIENT_DATA*, Win32cr::Foundation::HRESULT)
+    getter get_user_credentials : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_USER_CREDENTIAL*, Win32cr::Foundation::HRESULT)
+    getter get_license_connection : Proc(IWTSProtocolConnection*, Void**, Win32cr::Foundation::HRESULT)
+    getter authenticate_client_to_session : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter notify_session_id : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter get_protocol_handles : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter connect_notify : Proc(IWTSProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_user_allowed_to_logon : Proc(IWTSProtocolConnection*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter session_arbitration_enumeration : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::BOOL, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter logon_notify : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter get_user_data : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_POLICY_DATA*, Win32cr::System::RemoteDesktop::WTS_USER_DATA*, Win32cr::Foundation::HRESULT)
+    getter disconnect_notify : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWTSProtocolConnection*, Win32cr::Foundation::HRESULT)
+    getter get_protocol_status : Proc(IWTSProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_PROTOCOL_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_last_input_time : Proc(IWTSProtocolConnection*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_error_info : Proc(IWTSProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter send_beep : Proc(IWTSProtocolConnection*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_virtual_channel : Proc(IWTSProtocolConnection*, Win32cr::Foundation::PSTR, Win32cr::Foundation::BOOL, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter query_property : Proc(IWTSProtocolConnection*, LibC::GUID, UInt32, UInt32, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
+    getter get_shadow_connection : Proc(IWTSProtocolConnection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_logon_error_redirector, @send_policy_data, @accept_connection, @get_client_data, @get_user_credentials, @get_license_connection, @authenticate_client_to_session, @notify_session_id, @get_protocol_handles, @connect_notify, @is_user_allowed_to_logon, @session_arbitration_enumeration, @logon_notify, @get_user_data, @disconnect_notify, @close, @get_protocol_status, @get_last_input_time, @set_error_info, @send_beep, @create_virtual_channel, @query_property, @get_shadow_connection)
+    end
+  end
 
   @[Extern]
-  record IWTSProtocolConnection, lpVtbl : IWTSProtocolConnectionVtable* do
+  struct IWTSProtocolConnection
     GUID = LibC::GUID.new(0x23083765_u32, 0x9095_u16, 0x4648_u16, StaticArray[0x98_u8, 0xbf_u8, 0xef_u8, 0x81_u8, 0xc9_u8, 0x14_u8, 0x3_u8, 0x2d_u8])
+    getter lpVtbl : IWTSProtocolConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSProtocolConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5509,21 +5829,25 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSProtocolConnectionCallbackVtable,
-    query_interface : Proc(IWTSProtocolConnectionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSProtocolConnectionCallback*, UInt32),
-    release : Proc(IWTSProtocolConnectionCallback*, UInt32),
-    on_ready : Proc(IWTSProtocolConnectionCallback*, Win32cr::Foundation::HRESULT),
-    broken_connection : Proc(IWTSProtocolConnectionCallback*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stop_screen_updates : Proc(IWTSProtocolConnectionCallback*, Win32cr::Foundation::HRESULT),
-    redraw_window : Proc(IWTSProtocolConnectionCallback*, Win32cr::System::RemoteDesktop::WTS_SMALL_RECT*, Win32cr::Foundation::HRESULT),
-    display_io_ctl : Proc(IWTSProtocolConnectionCallback*, Win32cr::System::RemoteDesktop::WTS_DISPLAY_IOCTL*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSProtocolConnectionCallbackVtable
+    getter query_interface : Proc(IWTSProtocolConnectionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSProtocolConnectionCallback*, UInt32)
+    getter release : Proc(IWTSProtocolConnectionCallback*, UInt32)
+    getter on_ready : Proc(IWTSProtocolConnectionCallback*, Win32cr::Foundation::HRESULT)
+    getter broken_connection : Proc(IWTSProtocolConnectionCallback*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_screen_updates : Proc(IWTSProtocolConnectionCallback*, Win32cr::Foundation::HRESULT)
+    getter redraw_window : Proc(IWTSProtocolConnectionCallback*, Win32cr::System::RemoteDesktop::WTS_SMALL_RECT*, Win32cr::Foundation::HRESULT)
+    getter display_io_ctl : Proc(IWTSProtocolConnectionCallback*, Win32cr::System::RemoteDesktop::WTS_DISPLAY_IOCTL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_ready, @broken_connection, @stop_screen_updates, @redraw_window, @display_io_ctl)
+    end
+  end
 
   @[Extern]
-  record IWTSProtocolConnectionCallback, lpVtbl : IWTSProtocolConnectionCallbackVtable* do
+  struct IWTSProtocolConnectionCallback
     GUID = LibC::GUID.new(0x23083765_u32, 0x75eb_u16, 0x41fe_u16, StaticArray[0xb4_u8, 0xfb_u8, 0xe0_u8, 0x86_u8, 0x24_u8, 0x2a_u8, 0xfa_u8, 0xf_u8])
+    getter lpVtbl : IWTSProtocolConnectionCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSProtocolConnectionCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5552,19 +5876,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSProtocolShadowConnectionVtable,
-    query_interface : Proc(IWTSProtocolShadowConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSProtocolShadowConnection*, UInt32),
-    release : Proc(IWTSProtocolShadowConnection*, UInt32),
-    start : Proc(IWTSProtocolShadowConnection*, Win32cr::Foundation::PWSTR, UInt32, UInt8, UInt16, Void*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWTSProtocolShadowConnection*, Win32cr::Foundation::HRESULT),
-    do_target : Proc(IWTSProtocolShadowConnection*, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWTSProtocolShadowConnectionVtable
+    getter query_interface : Proc(IWTSProtocolShadowConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSProtocolShadowConnection*, UInt32)
+    getter release : Proc(IWTSProtocolShadowConnection*, UInt32)
+    getter start : Proc(IWTSProtocolShadowConnection*, Win32cr::Foundation::PWSTR, UInt32, UInt8, UInt16, Void*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWTSProtocolShadowConnection*, Win32cr::Foundation::HRESULT)
+    getter do_target : Proc(IWTSProtocolShadowConnection*, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @stop, @do_target)
+    end
+  end
 
   @[Extern]
-  record IWTSProtocolShadowConnection, lpVtbl : IWTSProtocolShadowConnectionVtable* do
+  struct IWTSProtocolShadowConnection
     GUID = LibC::GUID.new(0xee3b0c14_u32, 0x37fb_u16, 0x456b_u16, StaticArray[0xba_u8, 0xb3_u8, 0x6d_u8, 0x6c_u8, 0xd5_u8, 0x1e_u8, 0x13_u8, 0xbf_u8])
+    getter lpVtbl : IWTSProtocolShadowConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSProtocolShadowConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5587,18 +5915,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSProtocolShadowCallbackVtable,
-    query_interface : Proc(IWTSProtocolShadowCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSProtocolShadowCallback*, UInt32),
-    release : Proc(IWTSProtocolShadowCallback*, UInt32),
-    stop_shadow : Proc(IWTSProtocolShadowCallback*, Win32cr::Foundation::HRESULT),
-    invoke_target_shadow : Proc(IWTSProtocolShadowCallback*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWTSProtocolShadowCallbackVtable
+    getter query_interface : Proc(IWTSProtocolShadowCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSProtocolShadowCallback*, UInt32)
+    getter release : Proc(IWTSProtocolShadowCallback*, UInt32)
+    getter stop_shadow : Proc(IWTSProtocolShadowCallback*, Win32cr::Foundation::HRESULT)
+    getter invoke_target_shadow : Proc(IWTSProtocolShadowCallback*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @stop_shadow, @invoke_target_shadow)
+    end
+  end
 
   @[Extern]
-  record IWTSProtocolShadowCallback, lpVtbl : IWTSProtocolShadowCallbackVtable* do
+  struct IWTSProtocolShadowCallback
     GUID = LibC::GUID.new(0x503a2504_u32, 0xaae5_u16, 0x4ab1_u16, StaticArray[0x93_u8, 0xe0_u8, 0x6d_u8, 0x1c_u8, 0x4b_u8, 0xc6_u8, 0xf7_u8, 0x1a_u8])
+    getter lpVtbl : IWTSProtocolShadowCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSProtocolShadowCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5618,20 +5950,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSProtocolLicenseConnectionVtable,
-    query_interface : Proc(IWTSProtocolLicenseConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSProtocolLicenseConnection*, UInt32),
-    release : Proc(IWTSProtocolLicenseConnection*, UInt32),
-    request_licensing_capabilities : Proc(IWTSProtocolLicenseConnection*, Win32cr::System::RemoteDesktop::WTS_LICENSE_CAPABILITIES*, UInt32*, Win32cr::Foundation::HRESULT),
-    send_client_license : Proc(IWTSProtocolLicenseConnection*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    request_client_license : Proc(IWTSProtocolLicenseConnection*, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    protocol_complete : Proc(IWTSProtocolLicenseConnection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWTSProtocolLicenseConnectionVtable
+    getter query_interface : Proc(IWTSProtocolLicenseConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSProtocolLicenseConnection*, UInt32)
+    getter release : Proc(IWTSProtocolLicenseConnection*, UInt32)
+    getter request_licensing_capabilities : Proc(IWTSProtocolLicenseConnection*, Win32cr::System::RemoteDesktop::WTS_LICENSE_CAPABILITIES*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_client_license : Proc(IWTSProtocolLicenseConnection*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter request_client_license : Proc(IWTSProtocolLicenseConnection*, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter protocol_complete : Proc(IWTSProtocolLicenseConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @request_licensing_capabilities, @send_client_license, @request_client_license, @protocol_complete)
+    end
+  end
 
   @[Extern]
-  record IWTSProtocolLicenseConnection, lpVtbl : IWTSProtocolLicenseConnectionVtable* do
+  struct IWTSProtocolLicenseConnection
     GUID = LibC::GUID.new(0x23083765_u32, 0x178c_u16, 0x4079_u16, StaticArray[0x8e_u8, 0x4a_u8, 0xfe_u8, 0xa6_u8, 0x49_u8, 0x6a_u8, 0x4d_u8, 0x70_u8])
+    getter lpVtbl : IWTSProtocolLicenseConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSProtocolLicenseConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5657,20 +5993,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWTSProtocolLogonErrorRedirectorVtable,
-    query_interface : Proc(IWTSProtocolLogonErrorRedirector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWTSProtocolLogonErrorRedirector*, UInt32),
-    release : Proc(IWTSProtocolLogonErrorRedirector*, UInt32),
-    on_begin_painting : Proc(IWTSProtocolLogonErrorRedirector*, Win32cr::Foundation::HRESULT),
-    redirect_status : Proc(IWTSProtocolLogonErrorRedirector*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT),
-    redirect_message : Proc(IWTSProtocolLogonErrorRedirector*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT),
-    redirect_logon_error : Proc(IWTSProtocolLogonErrorRedirector*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT)
-
+  struct IWTSProtocolLogonErrorRedirectorVtable
+    getter query_interface : Proc(IWTSProtocolLogonErrorRedirector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWTSProtocolLogonErrorRedirector*, UInt32)
+    getter release : Proc(IWTSProtocolLogonErrorRedirector*, UInt32)
+    getter on_begin_painting : Proc(IWTSProtocolLogonErrorRedirector*, Win32cr::Foundation::HRESULT)
+    getter redirect_status : Proc(IWTSProtocolLogonErrorRedirector*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT)
+    getter redirect_message : Proc(IWTSProtocolLogonErrorRedirector*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT)
+    getter redirect_logon_error : Proc(IWTSProtocolLogonErrorRedirector*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_begin_painting, @redirect_status, @redirect_message, @redirect_logon_error)
+    end
+  end
 
   @[Extern]
-  record IWTSProtocolLogonErrorRedirector, lpVtbl : IWTSProtocolLogonErrorRedirectorVtable* do
+  struct IWTSProtocolLogonErrorRedirector
     GUID = LibC::GUID.new(0xfd9b61a7_u32, 0x2916_u16, 0x4627_u16, StaticArray[0x8d_u8, 0xee_u8, 0x43_u8, 0x28_u8, 0x71_u8, 0x1a_u8, 0xd6_u8, 0xcb_u8])
+    getter lpVtbl : IWTSProtocolLogonErrorRedirectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWTSProtocolLogonErrorRedirector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5696,18 +6036,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolSettingsVtable,
-    query_interface : Proc(IWRdsProtocolSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolSettings*, UInt32),
-    release : Proc(IWRdsProtocolSettings*, UInt32),
-    get_settings : Proc(IWRdsProtocolSettings*, Win32cr::System::RemoteDesktop::WRDS_SETTING_TYPE, Win32cr::System::RemoteDesktop::WRDS_SETTING_LEVEL, Win32cr::System::RemoteDesktop::WRDS_SETTINGS*, Win32cr::Foundation::HRESULT),
-    merge_settings : Proc(IWRdsProtocolSettings*, Win32cr::System::RemoteDesktop::WRDS_SETTINGS*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTING_LEVEL, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolSettingsVtable
+    getter query_interface : Proc(IWRdsProtocolSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolSettings*, UInt32)
+    getter release : Proc(IWRdsProtocolSettings*, UInt32)
+    getter get_settings : Proc(IWRdsProtocolSettings*, Win32cr::System::RemoteDesktop::WRDS_SETTING_TYPE, Win32cr::System::RemoteDesktop::WRDS_SETTING_LEVEL, Win32cr::System::RemoteDesktop::WRDS_SETTINGS*, Win32cr::Foundation::HRESULT)
+    getter merge_settings : Proc(IWRdsProtocolSettings*, Win32cr::System::RemoteDesktop::WRDS_SETTINGS*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTING_LEVEL, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_settings, @merge_settings)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolSettings, lpVtbl : IWRdsProtocolSettingsVtable* do
+  struct IWRdsProtocolSettings
     GUID = LibC::GUID.new(0x654a5a6a_u32, 0x2550_u16, 0x47eb_u16, StaticArray[0xb6_u8, 0xf7_u8, 0xeb_u8, 0xd6_u8, 0x37_u8, 0x47_u8, 0x52_u8, 0x65_u8])
+    getter lpVtbl : IWRdsProtocolSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5727,24 +6071,28 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolManagerVtable,
-    query_interface : Proc(IWRdsProtocolManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolManager*, UInt32),
-    release : Proc(IWRdsProtocolManager*, UInt32),
-    initialize__ : Proc(IWRdsProtocolManager*, Void*, Win32cr::System::RemoteDesktop::WRDS_SETTINGS*, Win32cr::Foundation::HRESULT),
-    create_listener : Proc(IWRdsProtocolManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    notify_service_state_change : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SERVICE_STATE*, Win32cr::Foundation::HRESULT),
-    notify_session_of_service_start : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    notify_session_of_service_stop : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    notify_session_state_change : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, UInt32, Win32cr::Foundation::HRESULT),
-    notify_settings_change : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WRDS_SETTINGS*, Win32cr::Foundation::HRESULT),
-    uninitialize : Proc(IWRdsProtocolManager*, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolManagerVtable
+    getter query_interface : Proc(IWRdsProtocolManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolManager*, UInt32)
+    getter release : Proc(IWRdsProtocolManager*, UInt32)
+    getter initialize__ : Proc(IWRdsProtocolManager*, Void*, Win32cr::System::RemoteDesktop::WRDS_SETTINGS*, Win32cr::Foundation::HRESULT)
+    getter create_listener : Proc(IWRdsProtocolManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter notify_service_state_change : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SERVICE_STATE*, Win32cr::Foundation::HRESULT)
+    getter notify_session_of_service_start : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter notify_session_of_service_stop : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter notify_session_state_change : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter notify_settings_change : Proc(IWRdsProtocolManager*, Win32cr::System::RemoteDesktop::WRDS_SETTINGS*, Win32cr::Foundation::HRESULT)
+    getter uninitialize : Proc(IWRdsProtocolManager*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @create_listener, @notify_service_state_change, @notify_session_of_service_start, @notify_session_of_service_stop, @notify_session_state_change, @notify_settings_change, @uninitialize)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolManager, lpVtbl : IWRdsProtocolManagerVtable* do
+  struct IWRdsProtocolManager
     GUID = LibC::GUID.new(0xdc796967_u32, 0x3abb_u16, 0x40cd_u16, StaticArray[0xa4_u8, 0x46_u8, 0x10_u8, 0x52_u8, 0x76_u8, 0xb5_u8, 0x89_u8, 0x50_u8])
+    getter lpVtbl : IWRdsProtocolManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5782,19 +6130,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolListenerVtable,
-    query_interface : Proc(IWRdsProtocolListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolListener*, UInt32),
-    release : Proc(IWRdsProtocolListener*, UInt32),
-    get_settings : Proc(IWRdsProtocolListener*, Win32cr::System::RemoteDesktop::WRDS_LISTENER_SETTING_LEVEL, Win32cr::System::RemoteDesktop::WRDS_LISTENER_SETTINGS*, Win32cr::Foundation::HRESULT),
-    start_listen : Proc(IWRdsProtocolListener*, Void*, Win32cr::Foundation::HRESULT),
-    stop_listen : Proc(IWRdsProtocolListener*, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolListenerVtable
+    getter query_interface : Proc(IWRdsProtocolListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolListener*, UInt32)
+    getter release : Proc(IWRdsProtocolListener*, UInt32)
+    getter get_settings : Proc(IWRdsProtocolListener*, Win32cr::System::RemoteDesktop::WRDS_LISTENER_SETTING_LEVEL, Win32cr::System::RemoteDesktop::WRDS_LISTENER_SETTINGS*, Win32cr::Foundation::HRESULT)
+    getter start_listen : Proc(IWRdsProtocolListener*, Void*, Win32cr::Foundation::HRESULT)
+    getter stop_listen : Proc(IWRdsProtocolListener*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_settings, @start_listen, @stop_listen)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolListener, lpVtbl : IWRdsProtocolListenerVtable* do
+  struct IWRdsProtocolListener
     GUID = LibC::GUID.new(0xfcbc131b_u32, 0xc686_u16, 0x451d_u16, StaticArray[0xa7_u8, 0x73_u8, 0xe2_u8, 0x79_u8, 0xe2_u8, 0x30_u8, 0xf5_u8, 0x40_u8])
+    getter lpVtbl : IWRdsProtocolListenerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolListener*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5817,17 +6169,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolListenerCallbackVtable,
-    query_interface : Proc(IWRdsProtocolListenerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolListenerCallback*, UInt32),
-    release : Proc(IWRdsProtocolListenerCallback*, UInt32),
-    on_connected : Proc(IWRdsProtocolListenerCallback*, Void*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolListenerCallbackVtable
+    getter query_interface : Proc(IWRdsProtocolListenerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolListenerCallback*, UInt32)
+    getter release : Proc(IWRdsProtocolListenerCallback*, UInt32)
+    getter on_connected : Proc(IWRdsProtocolListenerCallback*, Void*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_connected)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolListenerCallback, lpVtbl : IWRdsProtocolListenerCallbackVtable* do
+  struct IWRdsProtocolListenerCallback
     GUID = LibC::GUID.new(0x3ab27e5b_u32, 0x4449_u16, 0x4dc1_u16, StaticArray[0xb7_u8, 0x4a_u8, 0x91_u8, 0x62_u8, 0x1d_u8, 0x4f_u8, 0xe9_u8, 0x84_u8])
+    getter lpVtbl : IWRdsProtocolListenerCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolListenerCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5844,40 +6200,44 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolConnectionVtable,
-    query_interface : Proc(IWRdsProtocolConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolConnection*, UInt32),
-    release : Proc(IWRdsProtocolConnection*, UInt32),
-    get_logon_error_redirector : Proc(IWRdsProtocolConnection*, Void**, Win32cr::Foundation::HRESULT),
-    accept_connection : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HRESULT),
-    get_client_data : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_CLIENT_DATA*, Win32cr::Foundation::HRESULT),
-    get_client_monitor_data : Proc(IWRdsProtocolConnection*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_user_credentials : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_USER_CREDENTIAL*, Win32cr::Foundation::HRESULT),
-    get_license_connection : Proc(IWRdsProtocolConnection*, Void**, Win32cr::Foundation::HRESULT),
-    authenticate_client_to_session : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    notify_session_id : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    get_input_handles : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    get_video_handle : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    connect_notify : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT),
-    is_user_allowed_to_logon : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    session_arbitration_enumeration : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::BOOL, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    logon_notify : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Win32cr::Foundation::HRESULT),
-    pre_disconnect : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT),
-    disconnect_notify : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HRESULT),
-    get_protocol_status : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_PROTOCOL_STATUS*, Win32cr::Foundation::HRESULT),
-    get_last_input_time : Proc(IWRdsProtocolConnection*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_error_info : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT),
-    create_virtual_channel : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::PSTR, Win32cr::Foundation::BOOL, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    query_property : Proc(IWRdsProtocolConnection*, LibC::GUID, UInt32, UInt32, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT),
-    get_shadow_connection : Proc(IWRdsProtocolConnection*, Void**, Win32cr::Foundation::HRESULT),
-    notify_command_process_created : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolConnectionVtable
+    getter query_interface : Proc(IWRdsProtocolConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolConnection*, UInt32)
+    getter release : Proc(IWRdsProtocolConnection*, UInt32)
+    getter get_logon_error_redirector : Proc(IWRdsProtocolConnection*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_connection : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HRESULT)
+    getter get_client_data : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_CLIENT_DATA*, Win32cr::Foundation::HRESULT)
+    getter get_client_monitor_data : Proc(IWRdsProtocolConnection*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_user_credentials : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_USER_CREDENTIAL*, Win32cr::Foundation::HRESULT)
+    getter get_license_connection : Proc(IWRdsProtocolConnection*, Void**, Win32cr::Foundation::HRESULT)
+    getter authenticate_client_to_session : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter notify_session_id : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter get_input_handles : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter get_video_handle : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter connect_notify : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_user_allowed_to_logon : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter session_arbitration_enumeration : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::BOOL, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter logon_notify : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Win32cr::Foundation::HRESULT)
+    getter pre_disconnect : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter disconnect_notify : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::HRESULT)
+    getter get_protocol_status : Proc(IWRdsProtocolConnection*, Win32cr::System::RemoteDesktop::WTS_PROTOCOL_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_last_input_time : Proc(IWRdsProtocolConnection*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_error_info : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_virtual_channel : Proc(IWRdsProtocolConnection*, Win32cr::Foundation::PSTR, Win32cr::Foundation::BOOL, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter query_property : Proc(IWRdsProtocolConnection*, LibC::GUID, UInt32, UInt32, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
+    getter get_shadow_connection : Proc(IWRdsProtocolConnection*, Void**, Win32cr::Foundation::HRESULT)
+    getter notify_command_process_created : Proc(IWRdsProtocolConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_logon_error_redirector, @accept_connection, @get_client_data, @get_client_monitor_data, @get_user_credentials, @get_license_connection, @authenticate_client_to_session, @notify_session_id, @get_input_handles, @get_video_handle, @connect_notify, @is_user_allowed_to_logon, @session_arbitration_enumeration, @logon_notify, @pre_disconnect, @disconnect_notify, @close, @get_protocol_status, @get_last_input_time, @set_error_info, @create_virtual_channel, @query_property, @get_shadow_connection, @notify_command_process_created)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolConnection, lpVtbl : IWRdsProtocolConnectionVtable* do
+  struct IWRdsProtocolConnection
     GUID = LibC::GUID.new(0x324ed94f_u32, 0xfdaf_u16, 0x4ff6_u16, StaticArray[0x81_u8, 0xa8_u8, 0x42_u8, 0xab_u8, 0xe7_u8, 0x55_u8, 0x83_u8, 0xb_u8])
+    getter lpVtbl : IWRdsProtocolConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5963,21 +6323,25 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolConnectionCallbackVtable,
-    query_interface : Proc(IWRdsProtocolConnectionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolConnectionCallback*, UInt32),
-    release : Proc(IWRdsProtocolConnectionCallback*, UInt32),
-    on_ready : Proc(IWRdsProtocolConnectionCallback*, Win32cr::Foundation::HRESULT),
-    broken_connection : Proc(IWRdsProtocolConnectionCallback*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stop_screen_updates : Proc(IWRdsProtocolConnectionCallback*, Win32cr::Foundation::HRESULT),
-    redraw_window : Proc(IWRdsProtocolConnectionCallback*, Win32cr::System::RemoteDesktop::WTS_SMALL_RECT*, Win32cr::Foundation::HRESULT),
-    get_connection_id : Proc(IWRdsProtocolConnectionCallback*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolConnectionCallbackVtable
+    getter query_interface : Proc(IWRdsProtocolConnectionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolConnectionCallback*, UInt32)
+    getter release : Proc(IWRdsProtocolConnectionCallback*, UInt32)
+    getter on_ready : Proc(IWRdsProtocolConnectionCallback*, Win32cr::Foundation::HRESULT)
+    getter broken_connection : Proc(IWRdsProtocolConnectionCallback*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_screen_updates : Proc(IWRdsProtocolConnectionCallback*, Win32cr::Foundation::HRESULT)
+    getter redraw_window : Proc(IWRdsProtocolConnectionCallback*, Win32cr::System::RemoteDesktop::WTS_SMALL_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_connection_id : Proc(IWRdsProtocolConnectionCallback*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_ready, @broken_connection, @stop_screen_updates, @redraw_window, @get_connection_id)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolConnectionCallback, lpVtbl : IWRdsProtocolConnectionCallbackVtable* do
+  struct IWRdsProtocolConnectionCallback
     GUID = LibC::GUID.new(0xf1d70332_u32, 0xd070_u16, 0x4ef1_u16, StaticArray[0xa0_u8, 0x88_u8, 0x78_u8, 0x31_u8, 0x35_u8, 0x36_u8, 0xc2_u8, 0xd6_u8])
+    getter lpVtbl : IWRdsProtocolConnectionCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolConnectionCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6006,19 +6370,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolShadowConnectionVtable,
-    query_interface : Proc(IWRdsProtocolShadowConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolShadowConnection*, UInt32),
-    release : Proc(IWRdsProtocolShadowConnection*, UInt32),
-    start : Proc(IWRdsProtocolShadowConnection*, Win32cr::Foundation::PWSTR, UInt32, UInt8, UInt16, Void*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWRdsProtocolShadowConnection*, Win32cr::Foundation::HRESULT),
-    do_target : Proc(IWRdsProtocolShadowConnection*, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolShadowConnectionVtable
+    getter query_interface : Proc(IWRdsProtocolShadowConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolShadowConnection*, UInt32)
+    getter release : Proc(IWRdsProtocolShadowConnection*, UInt32)
+    getter start : Proc(IWRdsProtocolShadowConnection*, Win32cr::Foundation::PWSTR, UInt32, UInt8, UInt16, Void*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWRdsProtocolShadowConnection*, Win32cr::Foundation::HRESULT)
+    getter do_target : Proc(IWRdsProtocolShadowConnection*, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @stop, @do_target)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolShadowConnection, lpVtbl : IWRdsProtocolShadowConnectionVtable* do
+  struct IWRdsProtocolShadowConnection
     GUID = LibC::GUID.new(0x9ae85ce6_u32, 0xcade_u16, 0x4548_u16, StaticArray[0x8f_u8, 0xeb_u8, 0x99_u8, 0x1_u8, 0x65_u8, 0x97_u8, 0xf6_u8, 0xa_u8])
+    getter lpVtbl : IWRdsProtocolShadowConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolShadowConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6041,18 +6409,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolShadowCallbackVtable,
-    query_interface : Proc(IWRdsProtocolShadowCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolShadowCallback*, UInt32),
-    release : Proc(IWRdsProtocolShadowCallback*, UInt32),
-    stop_shadow : Proc(IWRdsProtocolShadowCallback*, Win32cr::Foundation::HRESULT),
-    invoke_target_shadow : Proc(IWRdsProtocolShadowCallback*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolShadowCallbackVtable
+    getter query_interface : Proc(IWRdsProtocolShadowCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolShadowCallback*, UInt32)
+    getter release : Proc(IWRdsProtocolShadowCallback*, UInt32)
+    getter stop_shadow : Proc(IWRdsProtocolShadowCallback*, Win32cr::Foundation::HRESULT)
+    getter invoke_target_shadow : Proc(IWRdsProtocolShadowCallback*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @stop_shadow, @invoke_target_shadow)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolShadowCallback, lpVtbl : IWRdsProtocolShadowCallbackVtable* do
+  struct IWRdsProtocolShadowCallback
     GUID = LibC::GUID.new(0xe0667ce0_u32, 0x372_u16, 0x40d6_u16, StaticArray[0xad_u8, 0xb2_u8, 0xa0_u8, 0xf3_u8, 0x32_u8, 0x26_u8, 0x74_u8, 0xd6_u8])
+    getter lpVtbl : IWRdsProtocolShadowCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolShadowCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6072,20 +6444,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolLicenseConnectionVtable,
-    query_interface : Proc(IWRdsProtocolLicenseConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolLicenseConnection*, UInt32),
-    release : Proc(IWRdsProtocolLicenseConnection*, UInt32),
-    request_licensing_capabilities : Proc(IWRdsProtocolLicenseConnection*, Win32cr::System::RemoteDesktop::WTS_LICENSE_CAPABILITIES*, UInt32*, Win32cr::Foundation::HRESULT),
-    send_client_license : Proc(IWRdsProtocolLicenseConnection*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    request_client_license : Proc(IWRdsProtocolLicenseConnection*, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    protocol_complete : Proc(IWRdsProtocolLicenseConnection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolLicenseConnectionVtable
+    getter query_interface : Proc(IWRdsProtocolLicenseConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolLicenseConnection*, UInt32)
+    getter release : Proc(IWRdsProtocolLicenseConnection*, UInt32)
+    getter request_licensing_capabilities : Proc(IWRdsProtocolLicenseConnection*, Win32cr::System::RemoteDesktop::WTS_LICENSE_CAPABILITIES*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_client_license : Proc(IWRdsProtocolLicenseConnection*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter request_client_license : Proc(IWRdsProtocolLicenseConnection*, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter protocol_complete : Proc(IWRdsProtocolLicenseConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @request_licensing_capabilities, @send_client_license, @request_client_license, @protocol_complete)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolLicenseConnection, lpVtbl : IWRdsProtocolLicenseConnectionVtable* do
+  struct IWRdsProtocolLicenseConnection
     GUID = LibC::GUID.new(0x1d6a145f_u32, 0xd095_u16, 0x4424_u16, StaticArray[0x95_u8, 0x7a_u8, 0x40_u8, 0x7f_u8, 0xae_u8, 0x82_u8, 0x2d_u8, 0x84_u8])
+    getter lpVtbl : IWRdsProtocolLicenseConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolLicenseConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6111,20 +6487,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolLogonErrorRedirectorVtable,
-    query_interface : Proc(IWRdsProtocolLogonErrorRedirector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolLogonErrorRedirector*, UInt32),
-    release : Proc(IWRdsProtocolLogonErrorRedirector*, UInt32),
-    on_begin_painting : Proc(IWRdsProtocolLogonErrorRedirector*, Win32cr::Foundation::HRESULT),
-    redirect_status : Proc(IWRdsProtocolLogonErrorRedirector*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT),
-    redirect_message : Proc(IWRdsProtocolLogonErrorRedirector*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT),
-    redirect_logon_error : Proc(IWRdsProtocolLogonErrorRedirector*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolLogonErrorRedirectorVtable
+    getter query_interface : Proc(IWRdsProtocolLogonErrorRedirector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolLogonErrorRedirector*, UInt32)
+    getter release : Proc(IWRdsProtocolLogonErrorRedirector*, UInt32)
+    getter on_begin_painting : Proc(IWRdsProtocolLogonErrorRedirector*, Win32cr::Foundation::HRESULT)
+    getter redirect_status : Proc(IWRdsProtocolLogonErrorRedirector*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT)
+    getter redirect_message : Proc(IWRdsProtocolLogonErrorRedirector*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT)
+    getter redirect_logon_error : Proc(IWRdsProtocolLogonErrorRedirector*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::System::RemoteDesktop::WTS_LOGON_ERROR_REDIRECTOR_RESPONSE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_begin_painting, @redirect_status, @redirect_message, @redirect_logon_error)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolLogonErrorRedirector, lpVtbl : IWRdsProtocolLogonErrorRedirectorVtable* do
+  struct IWRdsProtocolLogonErrorRedirector
     GUID = LibC::GUID.new(0x519fe83b_u32, 0x142a_u16, 0x4120_u16, StaticArray[0xa3_u8, 0xd5_u8, 0xa4_u8, 0x5_u8, 0xd3_u8, 0x15_u8, 0x28_u8, 0x1a_u8])
+    getter lpVtbl : IWRdsProtocolLogonErrorRedirectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolLogonErrorRedirector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6150,20 +6530,24 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsWddmIddPropsVtable,
-    query_interface : Proc(IWRdsWddmIddProps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsWddmIddProps*, UInt32),
-    release : Proc(IWRdsWddmIddProps*, UInt32),
-    get_hardware_id : Proc(IWRdsWddmIddProps*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    on_driver_load : Proc(IWRdsWddmIddProps*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    on_driver_unload : Proc(IWRdsWddmIddProps*, UInt32, Win32cr::Foundation::HRESULT),
-    enable_wddm_idd : Proc(IWRdsWddmIddProps*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsWddmIddPropsVtable
+    getter query_interface : Proc(IWRdsWddmIddProps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsWddmIddProps*, UInt32)
+    getter release : Proc(IWRdsWddmIddProps*, UInt32)
+    getter get_hardware_id : Proc(IWRdsWddmIddProps*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_driver_load : Proc(IWRdsWddmIddProps*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter on_driver_unload : Proc(IWRdsWddmIddProps*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enable_wddm_idd : Proc(IWRdsWddmIddProps*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_hardware_id, @on_driver_load, @on_driver_unload, @enable_wddm_idd)
+    end
+  end
 
   @[Extern]
-  record IWRdsWddmIddProps, lpVtbl : IWRdsWddmIddPropsVtable* do
+  struct IWRdsWddmIddProps
     GUID = LibC::GUID.new(0x1382df4d_u32, 0xa289_u16, 0x43d1_u16, StaticArray[0xa1_u8, 0x84_u8, 0x14_u8, 0x47_u8, 0x26_u8, 0xf9_u8, 0xaf_u8, 0x90_u8])
+    getter lpVtbl : IWRdsWddmIddPropsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsWddmIddProps*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6189,19 +6573,23 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsWddmIddProps1Vtable,
-    query_interface : Proc(IWRdsWddmIddProps1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsWddmIddProps1*, UInt32),
-    release : Proc(IWRdsWddmIddProps1*, UInt32),
-    get_hardware_id : Proc(IWRdsWddmIddProps1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    on_driver_load : Proc(IWRdsWddmIddProps1*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_driver_unload : Proc(IWRdsWddmIddProps1*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsWddmIddProps1Vtable
+    getter query_interface : Proc(IWRdsWddmIddProps1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsWddmIddProps1*, UInt32)
+    getter release : Proc(IWRdsWddmIddProps1*, UInt32)
+    getter get_hardware_id : Proc(IWRdsWddmIddProps1*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_driver_load : Proc(IWRdsWddmIddProps1*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_driver_unload : Proc(IWRdsWddmIddProps1*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_hardware_id, @on_driver_load, @on_driver_unload)
+    end
+  end
 
   @[Extern]
-  record IWRdsWddmIddProps1, lpVtbl : IWRdsWddmIddProps1Vtable* do
+  struct IWRdsWddmIddProps1
     GUID = LibC::GUID.new(0x60f71b1a_u32, 0x3682_u16, 0x4bc7_u16, StaticArray[0x99_u8, 0x7e_u8, 0x4e_u8, 0x4f_u8, 0x2_u8, 0xa0_u8, 0x81_u8, 0x48_u8])
+    getter lpVtbl : IWRdsWddmIddProps1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsWddmIddProps1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6224,18 +6612,22 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolConnectionSettingsVtable,
-    query_interface : Proc(IWRdsProtocolConnectionSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolConnectionSettings*, UInt32),
-    release : Proc(IWRdsProtocolConnectionSettings*, UInt32),
-    set_connection_setting : Proc(IWRdsProtocolConnectionSettings*, LibC::GUID, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT),
-    get_connection_setting : Proc(IWRdsProtocolConnectionSettings*, LibC::GUID, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolConnectionSettingsVtable
+    getter query_interface : Proc(IWRdsProtocolConnectionSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolConnectionSettings*, UInt32)
+    getter release : Proc(IWRdsProtocolConnectionSettings*, UInt32)
+    getter set_connection_setting : Proc(IWRdsProtocolConnectionSettings*, LibC::GUID, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
+    getter get_connection_setting : Proc(IWRdsProtocolConnectionSettings*, LibC::GUID, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_connection_setting, @get_connection_setting)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolConnectionSettings, lpVtbl : IWRdsProtocolConnectionSettingsVtable* do
+  struct IWRdsProtocolConnectionSettings
     GUID = LibC::GUID.new(0x83fcf5d3_u32, 0xf6f4_u16, 0xea94_u16, StaticArray[0x9c_u8, 0xd2_u8, 0x32_u8, 0xf2_u8, 0x80_u8, 0xe1_u8, 0xe5_u8, 0x10_u8])
+    getter lpVtbl : IWRdsProtocolConnectionSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolConnectionSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6255,17 +6647,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsEnhancedFastReconnectArbitratorVtable,
-    query_interface : Proc(IWRdsEnhancedFastReconnectArbitrator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsEnhancedFastReconnectArbitrator*, UInt32),
-    release : Proc(IWRdsEnhancedFastReconnectArbitrator*, UInt32),
-    get_session_for_enhanced_fast_reconnect : Proc(IWRdsEnhancedFastReconnectArbitrator*, Int32*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsEnhancedFastReconnectArbitratorVtable
+    getter query_interface : Proc(IWRdsEnhancedFastReconnectArbitrator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsEnhancedFastReconnectArbitrator*, UInt32)
+    getter release : Proc(IWRdsEnhancedFastReconnectArbitrator*, UInt32)
+    getter get_session_for_enhanced_fast_reconnect : Proc(IWRdsEnhancedFastReconnectArbitrator*, Int32*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_session_for_enhanced_fast_reconnect)
+    end
+  end
 
   @[Extern]
-  record IWRdsEnhancedFastReconnectArbitrator, lpVtbl : IWRdsEnhancedFastReconnectArbitratorVtable* do
+  struct IWRdsEnhancedFastReconnectArbitrator
     GUID = LibC::GUID.new(0x5718ae9b_u32, 0x47f2_u16, 0x499f_u16, StaticArray[0xb6_u8, 0x34_u8, 0xd8_u8, 0x17_u8, 0x5b_u8, 0xd5_u8, 0x11_u8, 0x31_u8])
+    getter lpVtbl : IWRdsEnhancedFastReconnectArbitratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsEnhancedFastReconnectArbitrator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6282,41 +6678,45 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolConnection2Vtable,
-    query_interface : Proc(IWRdsProtocolConnection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolConnection2*, UInt32),
-    release : Proc(IWRdsProtocolConnection2*, UInt32),
-    get_logon_error_redirector : Proc(IWRdsProtocolConnection2*, Void**, Win32cr::Foundation::HRESULT),
-    accept_connection : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HRESULT),
-    get_client_data : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_CLIENT_DATA*, Win32cr::Foundation::HRESULT),
-    get_client_monitor_data : Proc(IWRdsProtocolConnection2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_user_credentials : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_USER_CREDENTIAL*, Win32cr::Foundation::HRESULT),
-    get_license_connection : Proc(IWRdsProtocolConnection2*, Void**, Win32cr::Foundation::HRESULT),
-    authenticate_client_to_session : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    notify_session_id : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    get_input_handles : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    get_video_handle : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    connect_notify : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HRESULT),
-    is_user_allowed_to_logon : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    session_arbitration_enumeration : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::BOOL, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    logon_notify : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Win32cr::Foundation::HRESULT),
-    pre_disconnect : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HRESULT),
-    disconnect_notify : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HRESULT),
-    get_protocol_status : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_PROTOCOL_STATUS*, Win32cr::Foundation::HRESULT),
-    get_last_input_time : Proc(IWRdsProtocolConnection2*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_error_info : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HRESULT),
-    create_virtual_channel : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::PSTR, Win32cr::Foundation::BOOL, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    query_property : Proc(IWRdsProtocolConnection2*, LibC::GUID, UInt32, UInt32, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT),
-    get_shadow_connection : Proc(IWRdsProtocolConnection2*, Void**, Win32cr::Foundation::HRESULT),
-    notify_command_process_created : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_serialized_user_credential : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL**, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolConnection2Vtable
+    getter query_interface : Proc(IWRdsProtocolConnection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolConnection2*, UInt32)
+    getter release : Proc(IWRdsProtocolConnection2*, UInt32)
+    getter get_logon_error_redirector : Proc(IWRdsProtocolConnection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_connection : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HRESULT)
+    getter get_client_data : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_CLIENT_DATA*, Win32cr::Foundation::HRESULT)
+    getter get_client_monitor_data : Proc(IWRdsProtocolConnection2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_user_credentials : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_USER_CREDENTIAL*, Win32cr::Foundation::HRESULT)
+    getter get_license_connection : Proc(IWRdsProtocolConnection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter authenticate_client_to_session : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter notify_session_id : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter get_input_handles : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter get_video_handle : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter connect_notify : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_user_allowed_to_logon : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter session_arbitration_enumeration : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::BOOL, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter logon_notify : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Win32cr::Foundation::HRESULT)
+    getter pre_disconnect : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter disconnect_notify : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::HRESULT)
+    getter get_protocol_status : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_PROTOCOL_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_last_input_time : Proc(IWRdsProtocolConnection2*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_error_info : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_virtual_channel : Proc(IWRdsProtocolConnection2*, Win32cr::Foundation::PSTR, Win32cr::Foundation::BOOL, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter query_property : Proc(IWRdsProtocolConnection2*, LibC::GUID, UInt32, UInt32, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
+    getter get_shadow_connection : Proc(IWRdsProtocolConnection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter notify_command_process_created : Proc(IWRdsProtocolConnection2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_serialized_user_credential : Proc(IWRdsProtocolConnection2*, Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_logon_error_redirector, @accept_connection, @get_client_data, @get_client_monitor_data, @get_user_credentials, @get_license_connection, @authenticate_client_to_session, @notify_session_id, @get_input_handles, @get_video_handle, @connect_notify, @is_user_allowed_to_logon, @session_arbitration_enumeration, @logon_notify, @pre_disconnect, @disconnect_notify, @close, @get_protocol_status, @get_last_input_time, @set_error_info, @create_virtual_channel, @query_property, @get_shadow_connection, @notify_command_process_created, @get_serialized_user_credential)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolConnection2, lpVtbl : IWRdsProtocolConnection2Vtable* do
+  struct IWRdsProtocolConnection2
     GUID = LibC::GUID.new(0xc2bd9b66_u32, 0x4a76_u16, 0x4701_u16, StaticArray[0xb6_u8, 0xa3_u8, 0xbf_u8, 0xaf_u8, 0xc1_u8, 0x48_u8, 0x21_u8, 0x69_u8])
+    getter lpVtbl : IWRdsProtocolConnection2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolConnection2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6405,42 +6805,46 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IWRdsProtocolConnection3_ExperimentalVtable,
-    query_interface : Proc(IWRdsProtocolConnection3_Experimental*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWRdsProtocolConnection3_Experimental*, UInt32),
-    release : Proc(IWRdsProtocolConnection3_Experimental*, UInt32),
-    get_logon_error_redirector : Proc(IWRdsProtocolConnection3_Experimental*, Void**, Win32cr::Foundation::HRESULT),
-    accept_connection : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HRESULT),
-    get_client_data : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_CLIENT_DATA*, Win32cr::Foundation::HRESULT),
-    get_client_monitor_data : Proc(IWRdsProtocolConnection3_Experimental*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_user_credentials : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_USER_CREDENTIAL*, Win32cr::Foundation::HRESULT),
-    get_license_connection : Proc(IWRdsProtocolConnection3_Experimental*, Void**, Win32cr::Foundation::HRESULT),
-    authenticate_client_to_session : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT),
-    notify_session_id : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    get_input_handles : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    get_video_handle : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    connect_notify : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HRESULT),
-    is_user_allowed_to_logon : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    session_arbitration_enumeration : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::BOOL, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    logon_notify : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Win32cr::Foundation::HRESULT),
-    pre_disconnect : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HRESULT),
-    disconnect_notify : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HRESULT),
-    get_protocol_status : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_PROTOCOL_STATUS*, Win32cr::Foundation::HRESULT),
-    get_last_input_time : Proc(IWRdsProtocolConnection3_Experimental*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_error_info : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HRESULT),
-    create_virtual_channel : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::PSTR, Win32cr::Foundation::BOOL, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    query_property : Proc(IWRdsProtocolConnection3_Experimental*, LibC::GUID, UInt32, UInt32, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT),
-    get_shadow_connection : Proc(IWRdsProtocolConnection3_Experimental*, Void**, Win32cr::Foundation::HRESULT),
-    notify_command_process_created : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HRESULT),
-    get_serialized_user_credential : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL**, Win32cr::Foundation::HRESULT),
-    get_serialized_user_credential_interactively : Proc(IWRdsProtocolConnection3_Experimental*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL**, Win32cr::Foundation::HRESULT)
-
+  struct IWRdsProtocolConnection3_ExperimentalVtable
+    getter query_interface : Proc(IWRdsProtocolConnection3_Experimental*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWRdsProtocolConnection3_Experimental*, UInt32)
+    getter release : Proc(IWRdsProtocolConnection3_Experimental*, UInt32)
+    getter get_logon_error_redirector : Proc(IWRdsProtocolConnection3_Experimental*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_connection : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HRESULT)
+    getter get_client_data : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_CLIENT_DATA*, Win32cr::Foundation::HRESULT)
+    getter get_client_monitor_data : Proc(IWRdsProtocolConnection3_Experimental*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_user_credentials : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_USER_CREDENTIAL*, Win32cr::Foundation::HRESULT)
+    getter get_license_connection : Proc(IWRdsProtocolConnection3_Experimental*, Void**, Win32cr::Foundation::HRESULT)
+    getter authenticate_client_to_session : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HRESULT)
+    getter notify_session_id : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter get_input_handles : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter get_video_handle : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter connect_notify : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_user_allowed_to_logon : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter session_arbitration_enumeration : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::BOOL, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter logon_notify : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SESSION_ID*, Win32cr::System::RemoteDesktop::WRDS_CONNECTION_SETTINGS*, Win32cr::Foundation::HRESULT)
+    getter pre_disconnect : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HRESULT)
+    getter disconnect_notify : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::HRESULT)
+    getter get_protocol_status : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_PROTOCOL_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_last_input_time : Proc(IWRdsProtocolConnection3_Experimental*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_error_info : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_virtual_channel : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::Foundation::PSTR, Win32cr::Foundation::BOOL, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter query_property : Proc(IWRdsProtocolConnection3_Experimental*, LibC::GUID, UInt32, UInt32, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::System::RemoteDesktop::WTS_PROPERTY_VALUE*, Win32cr::Foundation::HRESULT)
+    getter get_shadow_connection : Proc(IWRdsProtocolConnection3_Experimental*, Void**, Win32cr::Foundation::HRESULT)
+    getter notify_command_process_created : Proc(IWRdsProtocolConnection3_Experimental*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_serialized_user_credential : Proc(IWRdsProtocolConnection3_Experimental*, Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL**, Win32cr::Foundation::HRESULT)
+    getter get_serialized_user_credential_interactively : Proc(IWRdsProtocolConnection3_Experimental*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_logon_error_redirector, @accept_connection, @get_client_data, @get_client_monitor_data, @get_user_credentials, @get_license_connection, @authenticate_client_to_session, @notify_session_id, @get_input_handles, @get_video_handle, @connect_notify, @is_user_allowed_to_logon, @session_arbitration_enumeration, @logon_notify, @pre_disconnect, @disconnect_notify, @close, @get_protocol_status, @get_last_input_time, @set_error_info, @create_virtual_channel, @query_property, @get_shadow_connection, @notify_command_process_created, @get_serialized_user_credential, @get_serialized_user_credential_interactively)
+    end
+  end
 
   @[Extern]
-  record IWRdsProtocolConnection3_Experimental, lpVtbl : IWRdsProtocolConnection3_ExperimentalVtable* do
+  struct IWRdsProtocolConnection3_Experimental
     GUID = LibC::GUID.new(0x3aa87da3_u32, 0xf60b_u16, 0x4280_u16, StaticArray[0xb3_u8, 0x85_u8, 0xf1_u8, 0xcc_u8, 0x22_u8, 0xad_u8, 0x5d_u8, 0x9f_u8])
+    getter lpVtbl : IWRdsProtocolConnection3_ExperimentalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWRdsProtocolConnection3_Experimental*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6532,24 +6936,28 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IRemoteDesktopClientSettingsVtable,
-    query_interface : Proc(IRemoteDesktopClientSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDesktopClientSettings*, UInt32),
-    release : Proc(IRemoteDesktopClientSettings*, UInt32),
-    get_type_info_count : Proc(IRemoteDesktopClientSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRemoteDesktopClientSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRemoteDesktopClientSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRemoteDesktopClientSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    apply_settings : Proc(IRemoteDesktopClientSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    retrieve_settings : Proc(IRemoteDesktopClientSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_rdp_property : Proc(IRemoteDesktopClientSettings*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_rdp_property : Proc(IRemoteDesktopClientSettings*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDesktopClientSettingsVtable
+    getter query_interface : Proc(IRemoteDesktopClientSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDesktopClientSettings*, UInt32)
+    getter release : Proc(IRemoteDesktopClientSettings*, UInt32)
+    getter get_type_info_count : Proc(IRemoteDesktopClientSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRemoteDesktopClientSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRemoteDesktopClientSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRemoteDesktopClientSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter apply_settings : Proc(IRemoteDesktopClientSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter retrieve_settings : Proc(IRemoteDesktopClientSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_rdp_property : Proc(IRemoteDesktopClientSettings*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_rdp_property : Proc(IRemoteDesktopClientSettings*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @apply_settings, @retrieve_settings, @get_rdp_property, @set_rdp_property)
+    end
+  end
 
   @[Extern]
-  record IRemoteDesktopClientSettings, lpVtbl : IRemoteDesktopClientSettingsVtable* do
+  struct IRemoteDesktopClientSettings
     GUID = LibC::GUID.new(0x48a0f2a7_u32, 0x2713_u16, 0x431f_u16, StaticArray[0xbb_u8, 0xac_u8, 0x6f_u8, 0x45_u8, 0x58_u8, 0xe7_u8, 0xd6_u8, 0x4d_u8])
+    getter lpVtbl : IRemoteDesktopClientSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDesktopClientSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6587,24 +6995,28 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IRemoteDesktopClientActionsVtable,
-    query_interface : Proc(IRemoteDesktopClientActions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDesktopClientActions*, UInt32),
-    release : Proc(IRemoteDesktopClientActions*, UInt32),
-    get_type_info_count : Proc(IRemoteDesktopClientActions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRemoteDesktopClientActions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRemoteDesktopClientActions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRemoteDesktopClientActions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend_screen_updates : Proc(IRemoteDesktopClientActions*, Win32cr::Foundation::HRESULT),
-    resume_screen_updates : Proc(IRemoteDesktopClientActions*, Win32cr::Foundation::HRESULT),
-    execute_remote_action : Proc(IRemoteDesktopClientActions*, Win32cr::System::RemoteDesktop::RemoteActionType, Win32cr::Foundation::HRESULT),
-    get_snapshot : Proc(IRemoteDesktopClientActions*, Win32cr::System::RemoteDesktop::SnapshotEncodingType, Win32cr::System::RemoteDesktop::SnapshotFormatType, UInt32, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDesktopClientActionsVtable
+    getter query_interface : Proc(IRemoteDesktopClientActions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDesktopClientActions*, UInt32)
+    getter release : Proc(IRemoteDesktopClientActions*, UInt32)
+    getter get_type_info_count : Proc(IRemoteDesktopClientActions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRemoteDesktopClientActions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRemoteDesktopClientActions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRemoteDesktopClientActions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend_screen_updates : Proc(IRemoteDesktopClientActions*, Win32cr::Foundation::HRESULT)
+    getter resume_screen_updates : Proc(IRemoteDesktopClientActions*, Win32cr::Foundation::HRESULT)
+    getter execute_remote_action : Proc(IRemoteDesktopClientActions*, Win32cr::System::RemoteDesktop::RemoteActionType, Win32cr::Foundation::HRESULT)
+    getter get_snapshot : Proc(IRemoteDesktopClientActions*, Win32cr::System::RemoteDesktop::SnapshotEncodingType, Win32cr::System::RemoteDesktop::SnapshotFormatType, UInt32, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @suspend_screen_updates, @resume_screen_updates, @execute_remote_action, @get_snapshot)
+    end
+  end
 
   @[Extern]
-  record IRemoteDesktopClientActions, lpVtbl : IRemoteDesktopClientActionsVtable* do
+  struct IRemoteDesktopClientActions
     GUID = LibC::GUID.new(0x7d54bc4e_u32, 0x1028_u16, 0x45d4_u16, StaticArray[0x8b_u8, 0xa_u8, 0xb9_u8, 0xb6_u8, 0xbf_u8, 0xfb_u8, 0xa1_u8, 0x76_u8])
+    getter lpVtbl : IRemoteDesktopClientActionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDesktopClientActions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6642,26 +7054,30 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IRemoteDesktopClientTouchPointerVtable,
-    query_interface : Proc(IRemoteDesktopClientTouchPointer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDesktopClientTouchPointer*, UInt32),
-    release : Proc(IRemoteDesktopClientTouchPointer*, UInt32),
-    get_type_info_count : Proc(IRemoteDesktopClientTouchPointer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRemoteDesktopClientTouchPointer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRemoteDesktopClientTouchPointer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRemoteDesktopClientTouchPointer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IRemoteDesktopClientTouchPointer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IRemoteDesktopClientTouchPointer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EventsEnabled : Proc(IRemoteDesktopClientTouchPointer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EventsEnabled : Proc(IRemoteDesktopClientTouchPointer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_PointerSpeed : Proc(IRemoteDesktopClientTouchPointer*, UInt32, Win32cr::Foundation::HRESULT),
-    get_PointerSpeed : Proc(IRemoteDesktopClientTouchPointer*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDesktopClientTouchPointerVtable
+    getter query_interface : Proc(IRemoteDesktopClientTouchPointer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDesktopClientTouchPointer*, UInt32)
+    getter release : Proc(IRemoteDesktopClientTouchPointer*, UInt32)
+    getter get_type_info_count : Proc(IRemoteDesktopClientTouchPointer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRemoteDesktopClientTouchPointer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRemoteDesktopClientTouchPointer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRemoteDesktopClientTouchPointer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IRemoteDesktopClientTouchPointer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IRemoteDesktopClientTouchPointer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EventsEnabled : Proc(IRemoteDesktopClientTouchPointer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EventsEnabled : Proc(IRemoteDesktopClientTouchPointer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PointerSpeed : Proc(IRemoteDesktopClientTouchPointer*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_PointerSpeed : Proc(IRemoteDesktopClientTouchPointer*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_Enabled, @get_Enabled, @put_EventsEnabled, @get_EventsEnabled, @put_PointerSpeed, @get_PointerSpeed)
+    end
+  end
 
   @[Extern]
-  record IRemoteDesktopClientTouchPointer, lpVtbl : IRemoteDesktopClientTouchPointerVtable* do
+  struct IRemoteDesktopClientTouchPointer
     GUID = LibC::GUID.new(0x260ec22d_u32, 0x8cbc_u16, 0x44b5_u16, StaticArray[0x9e_u8, 0x88_u8, 0x2a_u8, 0x37_u8, 0xf6_u8, 0xc9_u8, 0x3a_u8, 0xe9_u8])
+    getter lpVtbl : IRemoteDesktopClientTouchPointerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDesktopClientTouchPointer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6705,30 +7121,34 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IRemoteDesktopClientVtable,
-    query_interface : Proc(IRemoteDesktopClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteDesktopClient*, UInt32),
-    release : Proc(IRemoteDesktopClient*, UInt32),
-    get_type_info_count : Proc(IRemoteDesktopClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRemoteDesktopClient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRemoteDesktopClient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRemoteDesktopClient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IRemoteDesktopClient*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IRemoteDesktopClient*, Win32cr::Foundation::HRESULT),
-    reconnect : Proc(IRemoteDesktopClient*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_Settings : Proc(IRemoteDesktopClient*, Void**, Win32cr::Foundation::HRESULT),
-    get_Actions : Proc(IRemoteDesktopClient*, Void**, Win32cr::Foundation::HRESULT),
-    get_TouchPointer : Proc(IRemoteDesktopClient*, Void**, Win32cr::Foundation::HRESULT),
-    delete_saved_credentials : Proc(IRemoteDesktopClient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    update_session_display_settings : Proc(IRemoteDesktopClient*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    attachEvent : Proc(IRemoteDesktopClient*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    detachEvent : Proc(IRemoteDesktopClient*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteDesktopClientVtable
+    getter query_interface : Proc(IRemoteDesktopClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteDesktopClient*, UInt32)
+    getter release : Proc(IRemoteDesktopClient*, UInt32)
+    getter get_type_info_count : Proc(IRemoteDesktopClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRemoteDesktopClient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRemoteDesktopClient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRemoteDesktopClient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IRemoteDesktopClient*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IRemoteDesktopClient*, Win32cr::Foundation::HRESULT)
+    getter reconnect : Proc(IRemoteDesktopClient*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Settings : Proc(IRemoteDesktopClient*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Actions : Proc(IRemoteDesktopClient*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TouchPointer : Proc(IRemoteDesktopClient*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_saved_credentials : Proc(IRemoteDesktopClient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter update_session_display_settings : Proc(IRemoteDesktopClient*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter attachEvent : Proc(IRemoteDesktopClient*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter detachEvent : Proc(IRemoteDesktopClient*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @connect, @disconnect, @reconnect, @get_Settings, @get_Actions, @get_TouchPointer, @delete_saved_credentials, @update_session_display_settings, @attachEvent, @detachEvent)
+    end
+  end
 
   @[Extern]
-  record IRemoteDesktopClient, lpVtbl : IRemoteDesktopClientVtable* do
+  struct IRemoteDesktopClient
     GUID = LibC::GUID.new(0x57d25668_u32, 0x625a_u16, 0x4905_u16, StaticArray[0xbe_u8, 0x4e_u8, 0x30_u8, 0x4c_u8, 0xaa_u8, 0x13_u8, 0xf8_u8, 0x9c_u8])
+    getter lpVtbl : IRemoteDesktopClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteDesktopClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6784,17 +7204,21 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
-
-  record IRemoteSystemAdditionalInfoProviderVtable,
-    query_interface : Proc(IRemoteSystemAdditionalInfoProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteSystemAdditionalInfoProvider*, UInt32),
-    release : Proc(IRemoteSystemAdditionalInfoProvider*, UInt32),
-    get_additional_info : Proc(IRemoteSystemAdditionalInfoProvider*, Win32cr::System::WinRT::HSTRING*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteSystemAdditionalInfoProviderVtable
+    getter query_interface : Proc(IRemoteSystemAdditionalInfoProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteSystemAdditionalInfoProvider*, UInt32)
+    getter release : Proc(IRemoteSystemAdditionalInfoProvider*, UInt32)
+    getter get_additional_info : Proc(IRemoteSystemAdditionalInfoProvider*, Win32cr::System::WinRT::HSTRING*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_additional_info)
+    end
+  end
 
   @[Extern]
-  record IRemoteSystemAdditionalInfoProvider, lpVtbl : IRemoteSystemAdditionalInfoProviderVtable* do
+  struct IRemoteSystemAdditionalInfoProvider
     GUID = LibC::GUID.new(0xeeaa3d5f_u32, 0xec63_u16, 0x4d27_u16, StaticArray[0xaf_u8, 0x38_u8, 0xe8_u8, 0x6b_u8, 0x1d_u8, 0x72_u8, 0x92_u8, 0xcb_u8])
+    getter lpVtbl : IRemoteSystemAdditionalInfoProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteSystemAdditionalInfoProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

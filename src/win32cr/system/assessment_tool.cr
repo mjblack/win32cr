@@ -48,23 +48,27 @@ module Win32cr::System::AssessmentTool
   end
 
   @[Extern]
-
-  record IProvideWinSATAssessmentInfoVtable,
-    query_interface : Proc(IProvideWinSATAssessmentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProvideWinSATAssessmentInfo*, UInt32),
-    release : Proc(IProvideWinSATAssessmentInfo*, UInt32),
-    get_type_info_count : Proc(IProvideWinSATAssessmentInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IProvideWinSATAssessmentInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IProvideWinSATAssessmentInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IProvideWinSATAssessmentInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Score : Proc(IProvideWinSATAssessmentInfo*, Float32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IProvideWinSATAssessmentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IProvideWinSATAssessmentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IProvideWinSATAssessmentInfoVtable
+    getter query_interface : Proc(IProvideWinSATAssessmentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProvideWinSATAssessmentInfo*, UInt32)
+    getter release : Proc(IProvideWinSATAssessmentInfo*, UInt32)
+    getter get_type_info_count : Proc(IProvideWinSATAssessmentInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IProvideWinSATAssessmentInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IProvideWinSATAssessmentInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IProvideWinSATAssessmentInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Score : Proc(IProvideWinSATAssessmentInfo*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IProvideWinSATAssessmentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IProvideWinSATAssessmentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Score, @get_Title, @get_Description)
+    end
+  end
 
   @[Extern]
-  record IProvideWinSATAssessmentInfo, lpVtbl : IProvideWinSATAssessmentInfoVtable* do
+  struct IProvideWinSATAssessmentInfo
     GUID = LibC::GUID.new(0xcd1c380_u32, 0x52d3_u16, 0x4678_u16, StaticArray[0xac_u8, 0x6f_u8, 0xe9_u8, 0x29_u8, 0xe4_u8, 0x80_u8, 0xbe_u8, 0x9e_u8])
+    getter lpVtbl : IProvideWinSATAssessmentInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProvideWinSATAssessmentInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -99,25 +103,29 @@ module Win32cr::System::AssessmentTool
   end
 
   @[Extern]
-
-  record IProvideWinSATResultsInfoVtable,
-    query_interface : Proc(IProvideWinSATResultsInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProvideWinSATResultsInfo*, UInt32),
-    release : Proc(IProvideWinSATResultsInfo*, UInt32),
-    get_type_info_count : Proc(IProvideWinSATResultsInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IProvideWinSATResultsInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IProvideWinSATResultsInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IProvideWinSATResultsInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_assessment_info : Proc(IProvideWinSATResultsInfo*, Win32cr::System::AssessmentTool::WINSAT_ASSESSMENT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_AssessmentState : Proc(IProvideWinSATResultsInfo*, Win32cr::System::AssessmentTool::WINSAT_ASSESSMENT_STATE*, Win32cr::Foundation::HRESULT),
-    get_AssessmentDateTime : Proc(IProvideWinSATResultsInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SystemRating : Proc(IProvideWinSATResultsInfo*, Float32*, Win32cr::Foundation::HRESULT),
-    get_RatingStateDesc : Proc(IProvideWinSATResultsInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IProvideWinSATResultsInfoVtable
+    getter query_interface : Proc(IProvideWinSATResultsInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProvideWinSATResultsInfo*, UInt32)
+    getter release : Proc(IProvideWinSATResultsInfo*, UInt32)
+    getter get_type_info_count : Proc(IProvideWinSATResultsInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IProvideWinSATResultsInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IProvideWinSATResultsInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IProvideWinSATResultsInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_assessment_info : Proc(IProvideWinSATResultsInfo*, Win32cr::System::AssessmentTool::WINSAT_ASSESSMENT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AssessmentState : Proc(IProvideWinSATResultsInfo*, Win32cr::System::AssessmentTool::WINSAT_ASSESSMENT_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_AssessmentDateTime : Proc(IProvideWinSATResultsInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SystemRating : Proc(IProvideWinSATResultsInfo*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_RatingStateDesc : Proc(IProvideWinSATResultsInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_assessment_info, @get_AssessmentState, @get_AssessmentDateTime, @get_SystemRating, @get_RatingStateDesc)
+    end
+  end
 
   @[Extern]
-  record IProvideWinSATResultsInfo, lpVtbl : IProvideWinSATResultsInfoVtable* do
+  struct IProvideWinSATResultsInfo
     GUID = LibC::GUID.new(0xf8334d5d_u32, 0x568e_u16, 0x4075_u16, StaticArray[0x87_u8, 0x5f_u8, 0x9d_u8, 0xf3_u8, 0x41_u8, 0x50_u8, 0x66_u8, 0x40_u8])
+    getter lpVtbl : IProvideWinSATResultsInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProvideWinSATResultsInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -158,22 +166,26 @@ module Win32cr::System::AssessmentTool
   end
 
   @[Extern]
-
-  record IQueryRecentWinSATAssessmentVtable,
-    query_interface : Proc(IQueryRecentWinSATAssessment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IQueryRecentWinSATAssessment*, UInt32),
-    release : Proc(IQueryRecentWinSATAssessment*, UInt32),
-    get_type_info_count : Proc(IQueryRecentWinSATAssessment*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IQueryRecentWinSATAssessment*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IQueryRecentWinSATAssessment*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IQueryRecentWinSATAssessment*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_XML : Proc(IQueryRecentWinSATAssessment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Info : Proc(IQueryRecentWinSATAssessment*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IQueryRecentWinSATAssessmentVtable
+    getter query_interface : Proc(IQueryRecentWinSATAssessment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IQueryRecentWinSATAssessment*, UInt32)
+    getter release : Proc(IQueryRecentWinSATAssessment*, UInt32)
+    getter get_type_info_count : Proc(IQueryRecentWinSATAssessment*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IQueryRecentWinSATAssessment*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IQueryRecentWinSATAssessment*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IQueryRecentWinSATAssessment*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_XML : Proc(IQueryRecentWinSATAssessment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Info : Proc(IQueryRecentWinSATAssessment*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_XML, @get_Info)
+    end
+  end
 
   @[Extern]
-  record IQueryRecentWinSATAssessment, lpVtbl : IQueryRecentWinSATAssessmentVtable* do
+  struct IQueryRecentWinSATAssessment
     GUID = LibC::GUID.new(0xf8ad5d1f_u32, 0x3b47_u16, 0x4bdc_u16, StaticArray[0x93_u8, 0x75_u8, 0x7c_u8, 0x6b_u8, 0x1d_u8, 0xa4_u8, 0xec_u8, 0xa7_u8])
+    getter lpVtbl : IQueryRecentWinSATAssessmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IQueryRecentWinSATAssessment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -205,17 +217,21 @@ module Win32cr::System::AssessmentTool
   end
 
   @[Extern]
-
-  record IProvideWinSATVisualsVtable,
-    query_interface : Proc(IProvideWinSATVisuals*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProvideWinSATVisuals*, UInt32),
-    release : Proc(IProvideWinSATVisuals*, UInt32),
-    get_Bitmap : Proc(IProvideWinSATVisuals*, Win32cr::System::AssessmentTool::WINSAT_BITMAP_SIZE, Win32cr::System::AssessmentTool::WINSAT_ASSESSMENT_STATE, Float32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
-
+  struct IProvideWinSATVisualsVtable
+    getter query_interface : Proc(IProvideWinSATVisuals*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProvideWinSATVisuals*, UInt32)
+    getter release : Proc(IProvideWinSATVisuals*, UInt32)
+    getter get_Bitmap : Proc(IProvideWinSATVisuals*, Win32cr::System::AssessmentTool::WINSAT_BITMAP_SIZE, Win32cr::System::AssessmentTool::WINSAT_ASSESSMENT_STATE, Float32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Bitmap)
+    end
+  end
 
   @[Extern]
-  record IProvideWinSATVisuals, lpVtbl : IProvideWinSATVisualsVtable* do
+  struct IProvideWinSATVisuals
     GUID = LibC::GUID.new(0xa9f4ade0_u32, 0x871a_u16, 0x42a3_u16, StaticArray[0xb8_u8, 0x13_u8, 0x30_u8, 0x78_u8, 0xd2_u8, 0x51_u8, 0x62_u8, 0xc9_u8])
+    getter lpVtbl : IProvideWinSATVisualsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProvideWinSATVisuals*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -232,21 +248,25 @@ module Win32cr::System::AssessmentTool
   end
 
   @[Extern]
-
-  record IQueryAllWinSATAssessmentsVtable,
-    query_interface : Proc(IQueryAllWinSATAssessments*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IQueryAllWinSATAssessments*, UInt32),
-    release : Proc(IQueryAllWinSATAssessments*, UInt32),
-    get_type_info_count : Proc(IQueryAllWinSATAssessments*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IQueryAllWinSATAssessments*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IQueryAllWinSATAssessments*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IQueryAllWinSATAssessments*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AllXML : Proc(IQueryAllWinSATAssessments*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IQueryAllWinSATAssessmentsVtable
+    getter query_interface : Proc(IQueryAllWinSATAssessments*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IQueryAllWinSATAssessments*, UInt32)
+    getter release : Proc(IQueryAllWinSATAssessments*, UInt32)
+    getter get_type_info_count : Proc(IQueryAllWinSATAssessments*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IQueryAllWinSATAssessments*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IQueryAllWinSATAssessments*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IQueryAllWinSATAssessments*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AllXML : Proc(IQueryAllWinSATAssessments*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AllXML)
+    end
+  end
 
   @[Extern]
-  record IQueryAllWinSATAssessments, lpVtbl : IQueryAllWinSATAssessmentsVtable* do
+  struct IQueryAllWinSATAssessments
     GUID = LibC::GUID.new(0xb89ed1d_u32, 0x6398_u16, 0x4fea_u16, StaticArray[0x87_u8, 0xfc_u8, 0x56_u8, 0x7d_u8, 0x8d_u8, 0x19_u8, 0x17_u8, 0x6f_u8])
+    getter lpVtbl : IQueryAllWinSATAssessmentsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IQueryAllWinSATAssessments*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -275,18 +295,22 @@ module Win32cr::System::AssessmentTool
   end
 
   @[Extern]
-
-  record IWinSATInitiateEventsVtable,
-    query_interface : Proc(IWinSATInitiateEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinSATInitiateEvents*, UInt32),
-    release : Proc(IWinSATInitiateEvents*, UInt32),
-    win_sat_complete : Proc(IWinSATInitiateEvents*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    win_sat_update : Proc(IWinSATInitiateEvents*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWinSATInitiateEventsVtable
+    getter query_interface : Proc(IWinSATInitiateEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinSATInitiateEvents*, UInt32)
+    getter release : Proc(IWinSATInitiateEvents*, UInt32)
+    getter win_sat_complete : Proc(IWinSATInitiateEvents*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter win_sat_update : Proc(IWinSATInitiateEvents*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @win_sat_complete, @win_sat_update)
+    end
+  end
 
   @[Extern]
-  record IWinSATInitiateEvents, lpVtbl : IWinSATInitiateEventsVtable* do
+  struct IWinSATInitiateEvents
     GUID = LibC::GUID.new(0x262a1918_u32, 0xba0d_u16, 0x41d5_u16, StaticArray[0x92_u8, 0xc2_u8, 0xfa_u8, 0xb4_u8, 0x63_u8, 0x3e_u8, 0xe7_u8, 0x4f_u8])
+    getter lpVtbl : IWinSATInitiateEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinSATInitiateEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -306,19 +330,23 @@ module Win32cr::System::AssessmentTool
   end
 
   @[Extern]
-
-  record IInitiateWinSATAssessmentVtable,
-    query_interface : Proc(IInitiateWinSATAssessment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInitiateWinSATAssessment*, UInt32),
-    release : Proc(IInitiateWinSATAssessment*, UInt32),
-    initiate_assessment : Proc(IInitiateWinSATAssessment*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    initiate_formal_assessment : Proc(IInitiateWinSATAssessment*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    cancel_assessment : Proc(IInitiateWinSATAssessment*, Win32cr::Foundation::HRESULT)
-
+  struct IInitiateWinSATAssessmentVtable
+    getter query_interface : Proc(IInitiateWinSATAssessment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInitiateWinSATAssessment*, UInt32)
+    getter release : Proc(IInitiateWinSATAssessment*, UInt32)
+    getter initiate_assessment : Proc(IInitiateWinSATAssessment*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter initiate_formal_assessment : Proc(IInitiateWinSATAssessment*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter cancel_assessment : Proc(IInitiateWinSATAssessment*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initiate_assessment, @initiate_formal_assessment, @cancel_assessment)
+    end
+  end
 
   @[Extern]
-  record IInitiateWinSATAssessment, lpVtbl : IInitiateWinSATAssessmentVtable* do
+  struct IInitiateWinSATAssessment
     GUID = LibC::GUID.new(0xd983fc50_u32, 0xf5bf_u16, 0x49d5_u16, StaticArray[0xb5_u8, 0xed_u8, 0xcc_u8, 0xcb_u8, 0x18_u8, 0xaa_u8, 0x7f_u8, 0xc1_u8])
+    getter lpVtbl : IInitiateWinSATAssessmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInitiateWinSATAssessment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -341,42 +369,46 @@ module Win32cr::System::AssessmentTool
   end
 
   @[Extern]
-
-  record IAccessibleWinSATVtable,
-    query_interface : Proc(IAccessibleWinSAT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccessibleWinSAT*, UInt32),
-    release : Proc(IAccessibleWinSAT*, UInt32),
-    get_type_info_count : Proc(IAccessibleWinSAT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAccessibleWinSAT*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAccessibleWinSAT*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAccessibleWinSAT*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_accParent : Proc(IAccessibleWinSAT*, Void**, Win32cr::Foundation::HRESULT),
-    get_accChildCount : Proc(IAccessibleWinSAT*, Int32*, Win32cr::Foundation::HRESULT),
-    get_accChild : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_accName : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accValue : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accDescription : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accRole : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_accState : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_accHelp : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accHelpTopic : Proc(IAccessibleWinSAT*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT),
-    get_accKeyboardShortcut : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accFocus : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_accSelection : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_accDefaultAction : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    accSelect : Proc(IAccessibleWinSAT*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    accLocation : Proc(IAccessibleWinSAT*, Int32*, Int32*, Int32*, Int32*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    accNavigate : Proc(IAccessibleWinSAT*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    accHitTest : Proc(IAccessibleWinSAT*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    accDoDefaultAction : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_accName : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_accValue : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_accessiblity_data : Proc(IAccessibleWinSAT*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAccessibleWinSATVtable
+    getter query_interface : Proc(IAccessibleWinSAT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccessibleWinSAT*, UInt32)
+    getter release : Proc(IAccessibleWinSAT*, UInt32)
+    getter get_type_info_count : Proc(IAccessibleWinSAT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAccessibleWinSAT*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAccessibleWinSAT*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAccessibleWinSAT*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_accParent : Proc(IAccessibleWinSAT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_accChildCount : Proc(IAccessibleWinSAT*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_accChild : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_accName : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accValue : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accDescription : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accRole : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_accState : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_accHelp : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accHelpTopic : Proc(IAccessibleWinSAT*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_accKeyboardShortcut : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accFocus : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_accSelection : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_accDefaultAction : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter accSelect : Proc(IAccessibleWinSAT*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter accLocation : Proc(IAccessibleWinSAT*, Int32*, Int32*, Int32*, Int32*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter accNavigate : Proc(IAccessibleWinSAT*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter accHitTest : Proc(IAccessibleWinSAT*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter accDoDefaultAction : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_accName : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_accValue : Proc(IAccessibleWinSAT*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_accessiblity_data : Proc(IAccessibleWinSAT*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_accParent, @get_accChildCount, @get_accChild, @get_accName, @get_accValue, @get_accDescription, @get_accRole, @get_accState, @get_accHelp, @get_accHelpTopic, @get_accKeyboardShortcut, @get_accFocus, @get_accSelection, @get_accDefaultAction, @accSelect, @accLocation, @accNavigate, @accHitTest, @accDoDefaultAction, @put_accName, @put_accValue, @set_accessiblity_data)
+    end
+  end
 
   @[Extern]
-  record IAccessibleWinSAT, lpVtbl : IAccessibleWinSATVtable* do
+  struct IAccessibleWinSAT
     GUID = LibC::GUID.new(0x30e6018a_u32, 0x94a8_u16, 0x4ff8_u16, StaticArray[0xa6_u8, 0x9a_u8, 0x71_u8, 0xb6_u8, 0x74_u8, 0x13_u8, 0xf0_u8, 0x7b_u8])
+    getter lpVtbl : IAccessibleWinSATVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccessibleWinSAT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -468,17 +500,21 @@ module Win32cr::System::AssessmentTool
   end
 
   @[Extern]
-
-  record IQueryOEMWinSATCustomizationVtable,
-    query_interface : Proc(IQueryOEMWinSATCustomization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IQueryOEMWinSATCustomization*, UInt32),
-    release : Proc(IQueryOEMWinSATCustomization*, UInt32),
-    get_oem_pre_population_info : Proc(IQueryOEMWinSATCustomization*, Win32cr::System::AssessmentTool::WINSAT_OEM_CUSTOMIZATION_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct IQueryOEMWinSATCustomizationVtable
+    getter query_interface : Proc(IQueryOEMWinSATCustomization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IQueryOEMWinSATCustomization*, UInt32)
+    getter release : Proc(IQueryOEMWinSATCustomization*, UInt32)
+    getter get_oem_pre_population_info : Proc(IQueryOEMWinSATCustomization*, Win32cr::System::AssessmentTool::WINSAT_OEM_CUSTOMIZATION_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_oem_pre_population_info)
+    end
+  end
 
   @[Extern]
-  record IQueryOEMWinSATCustomization, lpVtbl : IQueryOEMWinSATCustomizationVtable* do
+  struct IQueryOEMWinSATCustomization
     GUID = LibC::GUID.new(0xbc9a6a9f_u32, 0xad4e_u16, 0x420e_u16, StaticArray[0x99_u8, 0x53_u8, 0xb3_u8, 0x46_u8, 0x71_u8, 0xe9_u8, 0xdf_u8, 0x22_u8])
+    getter lpVtbl : IQueryOEMWinSATCustomizationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IQueryOEMWinSATCustomization*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

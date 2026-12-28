@@ -8,19 +8,19 @@ require "./../libc_bridge.cr"
 module Win32cr::NetworkManagement::IpHelper
   extend self
   alias HIFTIMESTAMPCHANGE = Void*
-  alias PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK = Proc(Void*, Void)
+  alias PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK = Proc(Void*, Nil)
 
-  alias PIPINTERFACE_CHANGE_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::IpHelper::MIB_IPINTERFACE_ROW*, Win32cr::NetworkManagement::IpHelper::MIB_NOTIFICATION_TYPE, Void)
+  alias PIPINTERFACE_CHANGE_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::IpHelper::MIB_IPINTERFACE_ROW*, Win32cr::NetworkManagement::IpHelper::MIB_NOTIFICATION_TYPE, Nil)
 
-  alias PUNICAST_IPADDRESS_CHANGE_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_ROW*, Win32cr::NetworkManagement::IpHelper::MIB_NOTIFICATION_TYPE, Void)
+  alias PUNICAST_IPADDRESS_CHANGE_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_ROW*, Win32cr::NetworkManagement::IpHelper::MIB_NOTIFICATION_TYPE, Nil)
 
-  alias PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_TABLE*, Void)
+  alias PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_TABLE*, Nil)
 
-  alias PIPFORWARD_CHANGE_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARD_ROW2*, Win32cr::NetworkManagement::IpHelper::MIB_NOTIFICATION_TYPE, Void)
+  alias PIPFORWARD_CHANGE_CALLBACK = Proc(Void*, Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARD_ROW2*, Win32cr::NetworkManagement::IpHelper::MIB_NOTIFICATION_TYPE, Nil)
 
-  alias PTEREDO_PORT_CHANGE_CALLBACK = Proc(Void*, UInt16, Win32cr::NetworkManagement::IpHelper::MIB_NOTIFICATION_TYPE, Void)
+  alias PTEREDO_PORT_CHANGE_CALLBACK = Proc(Void*, UInt16, Win32cr::NetworkManagement::IpHelper::MIB_NOTIFICATION_TYPE, Nil)
 
-  alias PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK = Proc(Void*, Win32cr::Networking::WinSock::NL_NETWORK_CONNECTIVITY_HINT, Void)
+  alias PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK = Proc(Void*, Win32cr::Networking::WinSock::NL_NETWORK_CONNECTIVITY_HINT, Nil)
 
   ANY_SIZE = 1_u32
   MAXLEN_PHYSADDR = 8_u32
@@ -711,7 +711,7 @@ module Win32cr::NetworkManagement::IpHelper
     PFFT_SPOOF = 3_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct IP_OPTION_INFORMATION32
     property ttl : UInt8
@@ -724,7 +724,7 @@ module Win32cr::NetworkManagement::IpHelper
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ICMP_ECHO_REPLY32
     property address : UInt32

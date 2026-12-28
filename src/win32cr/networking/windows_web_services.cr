@@ -30,13 +30,13 @@ module Win32cr::Networking::WindowsWebServices
 
   alias WS_DYNAMIC_STRING_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, Win32cr::Foundation::BOOL*, UInt32*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
-  alias WS_ASYNC_CALLBACK = Proc(Win32cr::Foundation::HRESULT, Win32cr::Networking::WindowsWebServices::WS_CALLBACK_MODEL, Void*, Void)
+  alias WS_ASYNC_CALLBACK = Proc(Win32cr::Foundation::HRESULT, Win32cr::Networking::WindowsWebServices::WS_CALLBACK_MODEL, Void*, Nil)
 
   alias WS_ASYNC_FUNCTION = Proc(Win32cr::Foundation::HRESULT, Win32cr::Networking::WindowsWebServices::WS_CALLBACK_MODEL, Void*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_OPERATION*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
   alias WS_CREATE_CHANNEL_CALLBACK = Proc(Win32cr::Networking::WindowsWebServices::WS_CHANNEL_TYPE, Void*, UInt32, Void**, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
-  alias WS_FREE_CHANNEL_CALLBACK = Proc(Void*, Void)
+  alias WS_FREE_CHANNEL_CALLBACK = Proc(Void*, Nil)
 
   alias WS_RESET_CHANNEL_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
@@ -72,7 +72,7 @@ module Win32cr::Networking::WindowsWebServices
 
   alias WS_ENCODER_END_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
-  alias WS_FREE_ENCODER_CALLBACK = Proc(Void*, Void)
+  alias WS_FREE_ENCODER_CALLBACK = Proc(Void*, Nil)
 
   alias WS_CREATE_DECODER_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_READ_CALLBACK, Void*, Void**, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
@@ -84,13 +84,13 @@ module Win32cr::Networking::WindowsWebServices
 
   alias WS_DECODER_END_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
-  alias WS_FREE_DECODER_CALLBACK = Proc(Void*, Void)
+  alias WS_FREE_DECODER_CALLBACK = Proc(Void*, Nil)
 
   alias WS_HTTP_REDIRECT_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_STRING*, Win32cr::Networking::WindowsWebServices::WS_STRING*, Win32cr::Foundation::HRESULT)
 
   alias WS_CREATE_LISTENER_CALLBACK = Proc(Win32cr::Networking::WindowsWebServices::WS_CHANNEL_TYPE, Void*, UInt32, Void**, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
-  alias WS_FREE_LISTENER_CALLBACK = Proc(Void*, Void)
+  alias WS_FREE_LISTENER_CALLBACK = Proc(Void*, Nil)
 
   alias WS_RESET_LISTENER_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
@@ -108,7 +108,7 @@ module Win32cr::Networking::WindowsWebServices
 
   alias WS_CREATE_CHANNEL_FOR_LISTENER_CALLBACK = Proc(Void*, Void*, UInt32, Void**, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
-  alias WS_MESSAGE_DONE_CALLBACK = Proc(Void*, Void)
+  alias WS_MESSAGE_DONE_CALLBACK = Proc(Void*, Nil)
 
   alias WS_CERTIFICATE_VALIDATION_CALLBACK = Proc(Win32cr::Security::Cryptography::CERT_CONTEXT*, Void*, Win32cr::Foundation::HRESULT)
 
@@ -130,9 +130,9 @@ module Win32cr::Networking::WindowsWebServices
 
   alias WS_SERVICE_MESSAGE_RECEIVE_CALLBACK = Proc(Win32cr::Networking::WindowsWebServices::WS_OPERATION_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
-  alias WS_OPERATION_CANCEL_CALLBACK = Proc(Win32cr::Networking::WindowsWebServices::WS_SERVICE_CANCEL_REASON, Void*, Void)
+  alias WS_OPERATION_CANCEL_CALLBACK = Proc(Win32cr::Networking::WindowsWebServices::WS_SERVICE_CANCEL_REASON, Void*, Nil)
 
-  alias WS_OPERATION_FREE_STATE_CALLBACK = Proc(Void*, Void)
+  alias WS_OPERATION_FREE_STATE_CALLBACK = Proc(Void*, Nil)
 
   alias WS_SERVICE_STUB_CALLBACK = Proc(Win32cr::Networking::WindowsWebServices::WS_OPERATION_CONTEXT*, Void*, Void*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
@@ -3585,21 +3585,25 @@ alias WS_SECURITY_ALGORITHM_PROPERTY_ID = LibC::Int
   end
 
   @[Extern]
-
-  record IContentPrefetcherTaskTriggerVtable,
-    query_interface : Proc(IContentPrefetcherTaskTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContentPrefetcherTaskTrigger*, UInt32),
-    release : Proc(IContentPrefetcherTaskTrigger*, UInt32),
-    get_iids : Proc(IContentPrefetcherTaskTrigger*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IContentPrefetcherTaskTrigger*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IContentPrefetcherTaskTrigger*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    trigger_content_prefetcher_task : Proc(IContentPrefetcherTaskTrigger*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    is_registered_for_content_prefetch : Proc(IContentPrefetcherTaskTrigger*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IContentPrefetcherTaskTriggerVtable
+    getter query_interface : Proc(IContentPrefetcherTaskTrigger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContentPrefetcherTaskTrigger*, UInt32)
+    getter release : Proc(IContentPrefetcherTaskTrigger*, UInt32)
+    getter get_iids : Proc(IContentPrefetcherTaskTrigger*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IContentPrefetcherTaskTrigger*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IContentPrefetcherTaskTrigger*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter trigger_content_prefetcher_task : Proc(IContentPrefetcherTaskTrigger*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter is_registered_for_content_prefetch : Proc(IContentPrefetcherTaskTrigger*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @trigger_content_prefetcher_task, @is_registered_for_content_prefetch)
+    end
+  end
 
   @[Extern]
-  record IContentPrefetcherTaskTrigger, lpVtbl : IContentPrefetcherTaskTriggerVtable* do
+  struct IContentPrefetcherTaskTrigger
     GUID = LibC::GUID.new(0x1b35a14a_u32, 0x6094_u16, 0x4799_u16, StaticArray[0xa6_u8, 0xe_u8, 0xe4_u8, 0x74_u8, 0xe1_u8, 0x5d_u8, 0x4d_u8, 0xc9_u8])
+    getter lpVtbl : IContentPrefetcherTaskTriggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContentPrefetcherTaskTrigger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

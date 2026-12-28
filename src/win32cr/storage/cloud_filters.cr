@@ -6,7 +6,7 @@ require "./../system/io.cr"
 module Win32cr::Storage::CloudFilters
   extend self
   alias CF_CONNECTION_KEY = Int64
-  alias CF_CALLBACK = Proc(Win32cr::Storage::CloudFilters::CF_CALLBACK_INFO*, Win32cr::Storage::CloudFilters::CF_CALLBACK_PARAMETERS*, Void)
+  alias CF_CALLBACK = Proc(Win32cr::Storage::CloudFilters::CF_CALLBACK_INFO*, Win32cr::Storage::CloudFilters::CF_CALLBACK_PARAMETERS*, Nil)
 
   CF_REQUEST_KEY_DEFAULT = 0_u32
   CF_PLACEHOLDER_MAX_FILE_IDENTITY_LENGTH = 4096_u32

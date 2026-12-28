@@ -6,11 +6,11 @@ module Win32cr::System::HostComputeSystem
   alias HCS_OPERATION = Void*
   alias HCS_SYSTEM = Void*
   alias HCS_PROCESS = Void*
-  alias HCS_OPERATION_COMPLETION = Proc(Win32cr::System::HostComputeSystem::HCS_OPERATION, Void*, Void)
+  alias HCS_OPERATION_COMPLETION = Proc(Win32cr::System::HostComputeSystem::HCS_OPERATION, Void*, Nil)
 
-  alias HCS_EVENT_CALLBACK = Proc(Win32cr::System::HostComputeSystem::HCS_EVENT*, Void*, Void)
+  alias HCS_EVENT_CALLBACK = Proc(Win32cr::System::HostComputeSystem::HCS_EVENT*, Void*, Nil)
 
-  alias HCS_NOTIFICATION_CALLBACK = Proc(UInt32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Void)
+  alias HCS_NOTIFICATION_CALLBACK = Proc(UInt32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Nil)
 
 
   enum HCS_OPERATION_TYPE

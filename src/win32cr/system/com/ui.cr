@@ -9,18 +9,22 @@ module Win32cr::System::Com::UI
 
 
   @[Extern]
-
-  record IThumbnailExtractorVtable,
-    query_interface : Proc(IThumbnailExtractor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IThumbnailExtractor*, UInt32),
-    release : Proc(IThumbnailExtractor*, UInt32),
-    extract_thumbnail : Proc(IThumbnailExtractor*, Void*, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT),
-    on_file_updated : Proc(IThumbnailExtractor*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IThumbnailExtractorVtable
+    getter query_interface : Proc(IThumbnailExtractor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IThumbnailExtractor*, UInt32)
+    getter release : Proc(IThumbnailExtractor*, UInt32)
+    getter extract_thumbnail : Proc(IThumbnailExtractor*, Void*, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
+    getter on_file_updated : Proc(IThumbnailExtractor*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @extract_thumbnail, @on_file_updated)
+    end
+  end
 
   @[Extern]
-  record IThumbnailExtractor, lpVtbl : IThumbnailExtractorVtable* do
+  struct IThumbnailExtractor
     GUID = LibC::GUID.new(0x969dc708_u32, 0x5c76_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0x86_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x4_u8, 0xb0_u8, 0x57_u8])
+    getter lpVtbl : IThumbnailExtractorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IThumbnailExtractor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -40,17 +44,21 @@ module Win32cr::System::Com::UI
   end
 
   @[Extern]
-
-  record IDummyHICONIncluderVtable,
-    query_interface : Proc(IDummyHICONIncluder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDummyHICONIncluder*, UInt32),
-    release : Proc(IDummyHICONIncluder*, UInt32),
-    dummy : Proc(IDummyHICONIncluder*, Win32cr::UI::WindowsAndMessaging::HICON, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
-
+  struct IDummyHICONIncluderVtable
+    getter query_interface : Proc(IDummyHICONIncluder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDummyHICONIncluder*, UInt32)
+    getter release : Proc(IDummyHICONIncluder*, UInt32)
+    getter dummy : Proc(IDummyHICONIncluder*, Win32cr::UI::WindowsAndMessaging::HICON, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @dummy)
+    end
+  end
 
   @[Extern]
-  record IDummyHICONIncluder, lpVtbl : IDummyHICONIncluderVtable* do
+  struct IDummyHICONIncluder
     GUID = LibC::GUID.new(0x947990de_u32, 0xcc28_u16, 0x11d2_u16, StaticArray[0xa0_u8, 0xf7_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x85_u8, 0x8f_u8, 0xb1_u8])
+    getter lpVtbl : IDummyHICONIncluderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDummyHICONIncluder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

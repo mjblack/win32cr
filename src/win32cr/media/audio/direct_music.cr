@@ -830,25 +830,29 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicVtable,
-    query_interface : Proc(IDirectMusic*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusic*, UInt32),
-    release : Proc(IDirectMusic*, UInt32),
-    enum_port : Proc(IDirectMusic*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT),
-    create_music_buffer : Proc(IDirectMusic*, Win32cr::Media::Audio::DirectMusic::DMUS_BUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_port : Proc(IDirectMusic*, LibC::GUID*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTPARAMS8*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    enum_master_clock : Proc(IDirectMusic*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_CLOCKINFO8*, Win32cr::Foundation::HRESULT),
-    get_master_clock : Proc(IDirectMusic*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_master_clock : Proc(IDirectMusic*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    activate : Proc(IDirectMusic*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_default_port : Proc(IDirectMusic*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_direct_sound : Proc(IDirectMusic*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicVtable
+    getter query_interface : Proc(IDirectMusic*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusic*, UInt32)
+    getter release : Proc(IDirectMusic*, UInt32)
+    getter enum_port : Proc(IDirectMusic*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT)
+    getter create_music_buffer : Proc(IDirectMusic*, Win32cr::Media::Audio::DirectMusic::DMUS_BUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_port : Proc(IDirectMusic*, LibC::GUID*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTPARAMS8*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_master_clock : Proc(IDirectMusic*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_CLOCKINFO8*, Win32cr::Foundation::HRESULT)
+    getter get_master_clock : Proc(IDirectMusic*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_master_clock : Proc(IDirectMusic*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IDirectMusic*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_default_port : Proc(IDirectMusic*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_direct_sound : Proc(IDirectMusic*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_port, @create_music_buffer, @create_port, @enum_master_clock, @get_master_clock, @set_master_clock, @activate, @get_default_port, @set_direct_sound)
+    end
+  end
 
   @[Extern]
-  record IDirectMusic, lpVtbl : IDirectMusicVtable* do
+  struct IDirectMusic
     GUID = LibC::GUID.new(0x6536115a_u32, 0x7b2d_u16, 0x11d2_u16, StaticArray[0xba_u8, 0x18_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0xac_u8, 0x12_u8])
+    getter lpVtbl : IDirectMusicVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusic*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -889,26 +893,30 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusic8Vtable,
-    query_interface : Proc(IDirectMusic8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusic8*, UInt32),
-    release : Proc(IDirectMusic8*, UInt32),
-    enum_port : Proc(IDirectMusic8*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT),
-    create_music_buffer : Proc(IDirectMusic8*, Win32cr::Media::Audio::DirectMusic::DMUS_BUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_port : Proc(IDirectMusic8*, LibC::GUID*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTPARAMS8*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    enum_master_clock : Proc(IDirectMusic8*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_CLOCKINFO8*, Win32cr::Foundation::HRESULT),
-    get_master_clock : Proc(IDirectMusic8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_master_clock : Proc(IDirectMusic8*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    activate : Proc(IDirectMusic8*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_default_port : Proc(IDirectMusic8*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_direct_sound : Proc(IDirectMusic8*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    set_external_master_clock : Proc(IDirectMusic8*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusic8Vtable
+    getter query_interface : Proc(IDirectMusic8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusic8*, UInt32)
+    getter release : Proc(IDirectMusic8*, UInt32)
+    getter enum_port : Proc(IDirectMusic8*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT)
+    getter create_music_buffer : Proc(IDirectMusic8*, Win32cr::Media::Audio::DirectMusic::DMUS_BUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_port : Proc(IDirectMusic8*, LibC::GUID*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTPARAMS8*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_master_clock : Proc(IDirectMusic8*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_CLOCKINFO8*, Win32cr::Foundation::HRESULT)
+    getter get_master_clock : Proc(IDirectMusic8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_master_clock : Proc(IDirectMusic8*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IDirectMusic8*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_default_port : Proc(IDirectMusic8*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_direct_sound : Proc(IDirectMusic8*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter set_external_master_clock : Proc(IDirectMusic8*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_port, @create_music_buffer, @create_port, @enum_master_clock, @get_master_clock, @set_master_clock, @activate, @get_default_port, @set_direct_sound, @set_external_master_clock)
+    end
+  end
 
   @[Extern]
-  record IDirectMusic8, lpVtbl : IDirectMusic8Vtable* do
+  struct IDirectMusic8
     GUID = LibC::GUID.new(0x2d3629f7_u32, 0x813d_u16, 0x4939_u16, StaticArray[0x85_u8, 0x8_u8, 0xf0_u8, 0x5c_u8, 0x6b_u8, 0x75_u8, 0xfd_u8, 0x97_u8])
+    getter lpVtbl : IDirectMusic8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusic8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -952,29 +960,33 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicBufferVtable,
-    query_interface : Proc(IDirectMusicBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicBuffer*, UInt32),
-    release : Proc(IDirectMusicBuffer*, UInt32),
-    flush : Proc(IDirectMusicBuffer*, Win32cr::Foundation::HRESULT),
-    total_time : Proc(IDirectMusicBuffer*, Int64*, Win32cr::Foundation::HRESULT),
-    pack_structured : Proc(IDirectMusicBuffer*, Int64, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    pack_unstructured : Proc(IDirectMusicBuffer*, Int64, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    reset_read_ptr : Proc(IDirectMusicBuffer*, Win32cr::Foundation::HRESULT),
-    get_next_event : Proc(IDirectMusicBuffer*, Int64*, UInt32*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_raw_buffer_ptr : Proc(IDirectMusicBuffer*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_start_time : Proc(IDirectMusicBuffer*, Int64*, Win32cr::Foundation::HRESULT),
-    get_used_bytes : Proc(IDirectMusicBuffer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_max_bytes : Proc(IDirectMusicBuffer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_buffer_format : Proc(IDirectMusicBuffer*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_start_time : Proc(IDirectMusicBuffer*, Int64, Win32cr::Foundation::HRESULT),
-    set_used_bytes : Proc(IDirectMusicBuffer*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicBufferVtable
+    getter query_interface : Proc(IDirectMusicBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicBuffer*, UInt32)
+    getter release : Proc(IDirectMusicBuffer*, UInt32)
+    getter flush : Proc(IDirectMusicBuffer*, Win32cr::Foundation::HRESULT)
+    getter total_time : Proc(IDirectMusicBuffer*, Int64*, Win32cr::Foundation::HRESULT)
+    getter pack_structured : Proc(IDirectMusicBuffer*, Int64, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter pack_unstructured : Proc(IDirectMusicBuffer*, Int64, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter reset_read_ptr : Proc(IDirectMusicBuffer*, Win32cr::Foundation::HRESULT)
+    getter get_next_event : Proc(IDirectMusicBuffer*, Int64*, UInt32*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_raw_buffer_ptr : Proc(IDirectMusicBuffer*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_start_time : Proc(IDirectMusicBuffer*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_used_bytes : Proc(IDirectMusicBuffer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_max_bytes : Proc(IDirectMusicBuffer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_buffer_format : Proc(IDirectMusicBuffer*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_start_time : Proc(IDirectMusicBuffer*, Int64, Win32cr::Foundation::HRESULT)
+    getter set_used_bytes : Proc(IDirectMusicBuffer*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @flush, @total_time, @pack_structured, @pack_unstructured, @reset_read_ptr, @get_next_event, @get_raw_buffer_ptr, @get_start_time, @get_used_bytes, @get_max_bytes, @get_buffer_format, @set_start_time, @set_used_bytes)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicBuffer, lpVtbl : IDirectMusicBufferVtable* do
+  struct IDirectMusicBuffer
     GUID = LibC::GUID.new(0xd2ac2878_u32, 0xb39b_u16, 0x11d1_u16, StaticArray[0x87_u8, 0x4_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x93_u8, 0xb1_u8, 0xbd_u8])
+    getter lpVtbl : IDirectMusicBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1027,18 +1039,22 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicInstrumentVtable,
-    query_interface : Proc(IDirectMusicInstrument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicInstrument*, UInt32),
-    release : Proc(IDirectMusicInstrument*, UInt32),
-    get_patch : Proc(IDirectMusicInstrument*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_patch : Proc(IDirectMusicInstrument*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicInstrumentVtable
+    getter query_interface : Proc(IDirectMusicInstrument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicInstrument*, UInt32)
+    getter release : Proc(IDirectMusicInstrument*, UInt32)
+    getter get_patch : Proc(IDirectMusicInstrument*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_patch : Proc(IDirectMusicInstrument*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_patch, @set_patch)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicInstrument, lpVtbl : IDirectMusicInstrumentVtable* do
+  struct IDirectMusicInstrument
     GUID = LibC::GUID.new(0xd2ac287d_u32, 0xb39b_u16, 0x11d1_u16, StaticArray[0x87_u8, 0x4_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x93_u8, 0xb1_u8, 0xbd_u8])
+    getter lpVtbl : IDirectMusicInstrumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicInstrument*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1058,16 +1074,20 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicDownloadedInstrumentVtable,
-    query_interface : Proc(IDirectMusicDownloadedInstrument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicDownloadedInstrument*, UInt32),
-    release : Proc(IDirectMusicDownloadedInstrument*, UInt32)
-
+  struct IDirectMusicDownloadedInstrumentVtable
+    getter query_interface : Proc(IDirectMusicDownloadedInstrument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicDownloadedInstrument*, UInt32)
+    getter release : Proc(IDirectMusicDownloadedInstrument*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicDownloadedInstrument, lpVtbl : IDirectMusicDownloadedInstrumentVtable* do
+  struct IDirectMusicDownloadedInstrument
     GUID = LibC::GUID.new(0xd2ac287e_u32, 0xb39b_u16, 0x11d1_u16, StaticArray[0x87_u8, 0x4_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x93_u8, 0xb1_u8, 0xbd_u8])
+    getter lpVtbl : IDirectMusicDownloadedInstrumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicDownloadedInstrument*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1081,18 +1101,22 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicCollectionVtable,
-    query_interface : Proc(IDirectMusicCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicCollection*, UInt32),
-    release : Proc(IDirectMusicCollection*, UInt32),
-    get_instrument : Proc(IDirectMusicCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    enum_instrument : Proc(IDirectMusicCollection*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicCollectionVtable
+    getter query_interface : Proc(IDirectMusicCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicCollection*, UInt32)
+    getter release : Proc(IDirectMusicCollection*, UInt32)
+    getter get_instrument : Proc(IDirectMusicCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_instrument : Proc(IDirectMusicCollection*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_instrument, @enum_instrument)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicCollection, lpVtbl : IDirectMusicCollectionVtable* do
+  struct IDirectMusicCollection
     GUID = LibC::GUID.new(0xd2ac287c_u32, 0xb39b_u16, 0x11d1_u16, StaticArray[0x87_u8, 0x4_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x93_u8, 0xb1_u8, 0xbd_u8])
+    getter lpVtbl : IDirectMusicCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1112,17 +1136,21 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicDownloadVtable,
-    query_interface : Proc(IDirectMusicDownload*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicDownload*, UInt32),
-    release : Proc(IDirectMusicDownload*, UInt32),
-    get_buffer : Proc(IDirectMusicDownload*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicDownloadVtable
+    getter query_interface : Proc(IDirectMusicDownload*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicDownload*, UInt32)
+    getter release : Proc(IDirectMusicDownload*, UInt32)
+    getter get_buffer : Proc(IDirectMusicDownload*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicDownload, lpVtbl : IDirectMusicDownloadVtable* do
+  struct IDirectMusicDownload
     GUID = LibC::GUID.new(0xd2ac287b_u32, 0xb39b_u16, 0x11d1_u16, StaticArray[0x87_u8, 0x4_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x93_u8, 0xb1_u8, 0xbd_u8])
+    getter lpVtbl : IDirectMusicDownloadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicDownload*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1139,22 +1167,26 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicPortDownloadVtable,
-    query_interface : Proc(IDirectMusicPortDownload*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicPortDownload*, UInt32),
-    release : Proc(IDirectMusicPortDownload*, UInt32),
-    get_buffer : Proc(IDirectMusicPortDownload*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    allocate_buffer : Proc(IDirectMusicPortDownload*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_dl_id : Proc(IDirectMusicPortDownload*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_append : Proc(IDirectMusicPortDownload*, UInt32*, Win32cr::Foundation::HRESULT),
-    download : Proc(IDirectMusicPortDownload*, Void*, Win32cr::Foundation::HRESULT),
-    unload : Proc(IDirectMusicPortDownload*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicPortDownloadVtable
+    getter query_interface : Proc(IDirectMusicPortDownload*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicPortDownload*, UInt32)
+    getter release : Proc(IDirectMusicPortDownload*, UInt32)
+    getter get_buffer : Proc(IDirectMusicPortDownload*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter allocate_buffer : Proc(IDirectMusicPortDownload*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_dl_id : Proc(IDirectMusicPortDownload*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_append : Proc(IDirectMusicPortDownload*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IDirectMusicPortDownload*, Void*, Win32cr::Foundation::HRESULT)
+    getter unload : Proc(IDirectMusicPortDownload*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffer, @allocate_buffer, @get_dl_id, @get_append, @download, @unload)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicPortDownload, lpVtbl : IDirectMusicPortDownloadVtable* do
+  struct IDirectMusicPortDownload
     GUID = LibC::GUID.new(0xd2ac287a_u32, 0xb39b_u16, 0x11d1_u16, StaticArray[0x87_u8, 0x4_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x93_u8, 0xb1_u8, 0xbd_u8])
+    getter lpVtbl : IDirectMusicPortDownloadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicPortDownload*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1186,33 +1218,37 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicPortVtable,
-    query_interface : Proc(IDirectMusicPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicPort*, UInt32),
-    release : Proc(IDirectMusicPort*, UInt32),
-    play_buffer : Proc(IDirectMusicPort*, Void*, Win32cr::Foundation::HRESULT),
-    set_read_notification_handle : Proc(IDirectMusicPort*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    read : Proc(IDirectMusicPort*, Void*, Win32cr::Foundation::HRESULT),
-    download_instrument : Proc(IDirectMusicPort*, Void*, Void**, Win32cr::Media::Audio::DirectMusic::DMUS_NOTERANGE*, UInt32, Win32cr::Foundation::HRESULT),
-    unload_instrument : Proc(IDirectMusicPort*, Void*, Win32cr::Foundation::HRESULT),
-    get_latency_clock : Proc(IDirectMusicPort*, Void**, Win32cr::Foundation::HRESULT),
-    get_running_stats : Proc(IDirectMusicPort*, Win32cr::Media::Audio::DirectMusic::DMUS_SYNTHSTATS*, Win32cr::Foundation::HRESULT),
-    compact : Proc(IDirectMusicPort*, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectMusicPort*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT),
-    device_io_control : Proc(IDirectMusicPort*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    set_num_channel_groups : Proc(IDirectMusicPort*, UInt32, Win32cr::Foundation::HRESULT),
-    get_num_channel_groups : Proc(IDirectMusicPort*, UInt32*, Win32cr::Foundation::HRESULT),
-    activate : Proc(IDirectMusicPort*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_channel_priority : Proc(IDirectMusicPort*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_channel_priority : Proc(IDirectMusicPort*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_direct_sound : Proc(IDirectMusicPort*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IDirectMusicPort*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicPortVtable
+    getter query_interface : Proc(IDirectMusicPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicPort*, UInt32)
+    getter release : Proc(IDirectMusicPort*, UInt32)
+    getter play_buffer : Proc(IDirectMusicPort*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_read_notification_handle : Proc(IDirectMusicPort*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IDirectMusicPort*, Void*, Win32cr::Foundation::HRESULT)
+    getter download_instrument : Proc(IDirectMusicPort*, Void*, Void**, Win32cr::Media::Audio::DirectMusic::DMUS_NOTERANGE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unload_instrument : Proc(IDirectMusicPort*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_latency_clock : Proc(IDirectMusicPort*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_running_stats : Proc(IDirectMusicPort*, Win32cr::Media::Audio::DirectMusic::DMUS_SYNTHSTATS*, Win32cr::Foundation::HRESULT)
+    getter compact : Proc(IDirectMusicPort*, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectMusicPort*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT)
+    getter device_io_control : Proc(IDirectMusicPort*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter set_num_channel_groups : Proc(IDirectMusicPort*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_num_channel_groups : Proc(IDirectMusicPort*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IDirectMusicPort*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_channel_priority : Proc(IDirectMusicPort*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_channel_priority : Proc(IDirectMusicPort*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_direct_sound : Proc(IDirectMusicPort*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IDirectMusicPort*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @play_buffer, @set_read_notification_handle, @read, @download_instrument, @unload_instrument, @get_latency_clock, @get_running_stats, @compact, @get_caps, @device_io_control, @set_num_channel_groups, @get_num_channel_groups, @activate, @set_channel_priority, @get_channel_priority, @set_direct_sound, @get_format)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicPort, lpVtbl : IDirectMusicPortVtable* do
+  struct IDirectMusicPort
     GUID = LibC::GUID.new(0x8f2d8c9_u32, 0x37c2_u16, 0x11d2_u16, StaticArray[0xb9_u8, 0xf9_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0xac_u8, 0x12_u8])
+    getter lpVtbl : IDirectMusicPortVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicPort*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1277,17 +1313,21 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicThruVtable,
-    query_interface : Proc(IDirectMusicThru*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicThru*, UInt32),
-    release : Proc(IDirectMusicThru*, UInt32),
-    thru_channel : Proc(IDirectMusicThru*, UInt32, UInt32, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicThruVtable
+    getter query_interface : Proc(IDirectMusicThru*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicThru*, UInt32)
+    getter release : Proc(IDirectMusicThru*, UInt32)
+    getter thru_channel : Proc(IDirectMusicThru*, UInt32, UInt32, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @thru_channel)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicThru, lpVtbl : IDirectMusicThruVtable* do
+  struct IDirectMusicThru
     GUID = LibC::GUID.new(0xced153e7_u32, 0x3606_u16, 0x11d2_u16, StaticArray[0xb9_u8, 0xf9_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0xac_u8, 0x12_u8])
+    getter lpVtbl : IDirectMusicThruVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicThru*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1304,33 +1344,37 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicSynthVtable,
-    query_interface : Proc(IDirectMusicSynth*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicSynth*, UInt32),
-    release : Proc(IDirectMusicSynth*, UInt32),
-    open : Proc(IDirectMusicSynth*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTPARAMS8*, Win32cr::Foundation::HRESULT),
-    close : Proc(IDirectMusicSynth*, Win32cr::Foundation::HRESULT),
-    set_num_channel_groups : Proc(IDirectMusicSynth*, UInt32, Win32cr::Foundation::HRESULT),
-    download : Proc(IDirectMusicSynth*, Win32cr::Foundation::HANDLE*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    unload : Proc(IDirectMusicSynth*, Win32cr::Foundation::HANDLE, LibC::IntPtrT, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    play_buffer : Proc(IDirectMusicSynth*, Int64, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_running_stats : Proc(IDirectMusicSynth*, Win32cr::Media::Audio::DirectMusic::DMUS_SYNTHSTATS*, Win32cr::Foundation::HRESULT),
-    get_port_caps : Proc(IDirectMusicSynth*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT),
-    set_master_clock : Proc(IDirectMusicSynth*, Void*, Win32cr::Foundation::HRESULT),
-    get_latency_clock : Proc(IDirectMusicSynth*, Void**, Win32cr::Foundation::HRESULT),
-    activate : Proc(IDirectMusicSynth*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_synth_sink : Proc(IDirectMusicSynth*, Void*, Win32cr::Foundation::HRESULT),
-    render : Proc(IDirectMusicSynth*, Int16*, UInt32, Int64, Win32cr::Foundation::HRESULT),
-    set_channel_priority : Proc(IDirectMusicSynth*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_channel_priority : Proc(IDirectMusicSynth*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IDirectMusicSynth*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_append : Proc(IDirectMusicSynth*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicSynthVtable
+    getter query_interface : Proc(IDirectMusicSynth*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicSynth*, UInt32)
+    getter release : Proc(IDirectMusicSynth*, UInt32)
+    getter open : Proc(IDirectMusicSynth*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTPARAMS8*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IDirectMusicSynth*, Win32cr::Foundation::HRESULT)
+    getter set_num_channel_groups : Proc(IDirectMusicSynth*, UInt32, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IDirectMusicSynth*, Win32cr::Foundation::HANDLE*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter unload : Proc(IDirectMusicSynth*, Win32cr::Foundation::HANDLE, LibC::IntPtrT, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter play_buffer : Proc(IDirectMusicSynth*, Int64, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_running_stats : Proc(IDirectMusicSynth*, Win32cr::Media::Audio::DirectMusic::DMUS_SYNTHSTATS*, Win32cr::Foundation::HRESULT)
+    getter get_port_caps : Proc(IDirectMusicSynth*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT)
+    getter set_master_clock : Proc(IDirectMusicSynth*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_latency_clock : Proc(IDirectMusicSynth*, Void**, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IDirectMusicSynth*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_synth_sink : Proc(IDirectMusicSynth*, Void*, Win32cr::Foundation::HRESULT)
+    getter render : Proc(IDirectMusicSynth*, Int16*, UInt32, Int64, Win32cr::Foundation::HRESULT)
+    getter set_channel_priority : Proc(IDirectMusicSynth*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_channel_priority : Proc(IDirectMusicSynth*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IDirectMusicSynth*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_append : Proc(IDirectMusicSynth*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @close, @set_num_channel_groups, @download, @unload, @play_buffer, @get_running_stats, @get_port_caps, @set_master_clock, @get_latency_clock, @activate, @set_synth_sink, @render, @set_channel_priority, @get_channel_priority, @get_format, @get_append)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicSynth, lpVtbl : IDirectMusicSynthVtable* do
+  struct IDirectMusicSynth
     GUID = LibC::GUID.new(0x9823661_u32, 0x5c85_u16, 0x11d2_u16, StaticArray[0xaf_u8, 0xa6_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x24_u8, 0xd8_u8, 0xb6_u8])
+    getter lpVtbl : IDirectMusicSynthVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicSynth*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1395,38 +1439,42 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicSynth8Vtable,
-    query_interface : Proc(IDirectMusicSynth8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicSynth8*, UInt32),
-    release : Proc(IDirectMusicSynth8*, UInt32),
-    open : Proc(IDirectMusicSynth8*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTPARAMS8*, Win32cr::Foundation::HRESULT),
-    close : Proc(IDirectMusicSynth8*, Win32cr::Foundation::HRESULT),
-    set_num_channel_groups : Proc(IDirectMusicSynth8*, UInt32, Win32cr::Foundation::HRESULT),
-    download : Proc(IDirectMusicSynth8*, Win32cr::Foundation::HANDLE*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    unload : Proc(IDirectMusicSynth8*, Win32cr::Foundation::HANDLE, LibC::IntPtrT, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    play_buffer : Proc(IDirectMusicSynth8*, Int64, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_running_stats : Proc(IDirectMusicSynth8*, Win32cr::Media::Audio::DirectMusic::DMUS_SYNTHSTATS*, Win32cr::Foundation::HRESULT),
-    get_port_caps : Proc(IDirectMusicSynth8*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT),
-    set_master_clock : Proc(IDirectMusicSynth8*, Void*, Win32cr::Foundation::HRESULT),
-    get_latency_clock : Proc(IDirectMusicSynth8*, Void**, Win32cr::Foundation::HRESULT),
-    activate : Proc(IDirectMusicSynth8*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_synth_sink : Proc(IDirectMusicSynth8*, Void*, Win32cr::Foundation::HRESULT),
-    render : Proc(IDirectMusicSynth8*, Int16*, UInt32, Int64, Win32cr::Foundation::HRESULT),
-    set_channel_priority : Proc(IDirectMusicSynth8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_channel_priority : Proc(IDirectMusicSynth8*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IDirectMusicSynth8*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_append : Proc(IDirectMusicSynth8*, UInt32*, Win32cr::Foundation::HRESULT),
-    play_voice : Proc(IDirectMusicSynth8*, Int64, UInt32, UInt32, UInt32, UInt32, Int32, Int32, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    stop_voice : Proc(IDirectMusicSynth8*, Int64, UInt32, Win32cr::Foundation::HRESULT),
-    get_voice_state : Proc(IDirectMusicSynth8*, UInt32*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_VOICE_STATE*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IDirectMusicSynth8*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    assign_channel_to_buses : Proc(IDirectMusicSynth8*, UInt32, UInt32, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicSynth8Vtable
+    getter query_interface : Proc(IDirectMusicSynth8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicSynth8*, UInt32)
+    getter release : Proc(IDirectMusicSynth8*, UInt32)
+    getter open : Proc(IDirectMusicSynth8*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTPARAMS8*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IDirectMusicSynth8*, Win32cr::Foundation::HRESULT)
+    getter set_num_channel_groups : Proc(IDirectMusicSynth8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IDirectMusicSynth8*, Win32cr::Foundation::HANDLE*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter unload : Proc(IDirectMusicSynth8*, Win32cr::Foundation::HANDLE, LibC::IntPtrT, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter play_buffer : Proc(IDirectMusicSynth8*, Int64, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_running_stats : Proc(IDirectMusicSynth8*, Win32cr::Media::Audio::DirectMusic::DMUS_SYNTHSTATS*, Win32cr::Foundation::HRESULT)
+    getter get_port_caps : Proc(IDirectMusicSynth8*, Win32cr::Media::Audio::DirectMusic::DMUS_PORTCAPS*, Win32cr::Foundation::HRESULT)
+    getter set_master_clock : Proc(IDirectMusicSynth8*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_latency_clock : Proc(IDirectMusicSynth8*, Void**, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IDirectMusicSynth8*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_synth_sink : Proc(IDirectMusicSynth8*, Void*, Win32cr::Foundation::HRESULT)
+    getter render : Proc(IDirectMusicSynth8*, Int16*, UInt32, Int64, Win32cr::Foundation::HRESULT)
+    getter set_channel_priority : Proc(IDirectMusicSynth8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_channel_priority : Proc(IDirectMusicSynth8*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IDirectMusicSynth8*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_append : Proc(IDirectMusicSynth8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter play_voice : Proc(IDirectMusicSynth8*, Int64, UInt32, UInt32, UInt32, UInt32, Int32, Int32, UInt64, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter stop_voice : Proc(IDirectMusicSynth8*, Int64, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_voice_state : Proc(IDirectMusicSynth8*, UInt32*, UInt32, Win32cr::Media::Audio::DirectMusic::DMUS_VOICE_STATE*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IDirectMusicSynth8*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter assign_channel_to_buses : Proc(IDirectMusicSynth8*, UInt32, UInt32, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @close, @set_num_channel_groups, @download, @unload, @play_buffer, @get_running_stats, @get_port_caps, @set_master_clock, @get_latency_clock, @activate, @set_synth_sink, @render, @set_channel_priority, @get_channel_priority, @get_format, @get_append, @play_voice, @stop_voice, @get_voice_state, @refresh, @assign_channel_to_buses)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicSynth8, lpVtbl : IDirectMusicSynth8Vtable* do
+  struct IDirectMusicSynth8
     GUID = LibC::GUID.new(0x53cab625_u32, 0x2711_u16, 0x4c9f_u16, StaticArray[0x9d_u8, 0xe7_u8, 0x1b_u8, 0x7f_u8, 0x92_u8, 0x5f_u8, 0x6f_u8, 0xc8_u8])
+    getter lpVtbl : IDirectMusicSynth8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicSynth8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1506,24 +1554,28 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
-
-  record IDirectMusicSynthSinkVtable,
-    query_interface : Proc(IDirectMusicSynthSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectMusicSynthSink*, UInt32),
-    release : Proc(IDirectMusicSynthSink*, UInt32),
-    init : Proc(IDirectMusicSynthSink*, Void*, Win32cr::Foundation::HRESULT),
-    set_master_clock : Proc(IDirectMusicSynthSink*, Void*, Win32cr::Foundation::HRESULT),
-    get_latency_clock : Proc(IDirectMusicSynthSink*, Void**, Win32cr::Foundation::HRESULT),
-    activate : Proc(IDirectMusicSynthSink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    sample_to_ref_time : Proc(IDirectMusicSynthSink*, Int64, Int64*, Win32cr::Foundation::HRESULT),
-    ref_time_to_sample : Proc(IDirectMusicSynthSink*, Int64, Int64*, Win32cr::Foundation::HRESULT),
-    set_direct_sound : Proc(IDirectMusicSynthSink*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_desired_buffer_size : Proc(IDirectMusicSynthSink*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectMusicSynthSinkVtable
+    getter query_interface : Proc(IDirectMusicSynthSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectMusicSynthSink*, UInt32)
+    getter release : Proc(IDirectMusicSynthSink*, UInt32)
+    getter init : Proc(IDirectMusicSynthSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_master_clock : Proc(IDirectMusicSynthSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_latency_clock : Proc(IDirectMusicSynthSink*, Void**, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IDirectMusicSynthSink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter sample_to_ref_time : Proc(IDirectMusicSynthSink*, Int64, Int64*, Win32cr::Foundation::HRESULT)
+    getter ref_time_to_sample : Proc(IDirectMusicSynthSink*, Int64, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_direct_sound : Proc(IDirectMusicSynthSink*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desired_buffer_size : Proc(IDirectMusicSynthSink*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init, @set_master_clock, @get_latency_clock, @activate, @sample_to_ref_time, @ref_time_to_sample, @set_direct_sound, @get_desired_buffer_size)
+    end
+  end
 
   @[Extern]
-  record IDirectMusicSynthSink, lpVtbl : IDirectMusicSynthSinkVtable* do
+  struct IDirectMusicSynthSink
     GUID = LibC::GUID.new(0x9823663_u32, 0x5c85_u16, 0x11d2_u16, StaticArray[0xaf_u8, 0xa6_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x24_u8, 0xd8_u8, 0xb6_u8])
+    getter lpVtbl : IDirectMusicSynthSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectMusicSynthSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

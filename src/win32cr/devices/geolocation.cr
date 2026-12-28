@@ -905,19 +905,23 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ILocationReportVtable,
-    query_interface : Proc(ILocationReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILocationReport*, UInt32),
-    release : Proc(ILocationReport*, UInt32),
-    get_sensor_id : Proc(ILocationReport*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_timestamp : Proc(ILocationReport*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ILocationReport*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ILocationReportVtable
+    getter query_interface : Proc(ILocationReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILocationReport*, UInt32)
+    getter release : Proc(ILocationReport*, UInt32)
+    getter get_sensor_id : Proc(ILocationReport*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_timestamp : Proc(ILocationReport*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ILocationReport*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_sensor_id, @get_timestamp, @get_value)
+    end
+  end
 
   @[Extern]
-  record ILocationReport, lpVtbl : ILocationReportVtable* do
+  struct ILocationReport
     GUID = LibC::GUID.new(0xc8b7f7ee_u32, 0x75d0_u16, 0x4db9_u16, StaticArray[0xb6_u8, 0x2d_u8, 0x7a_u8, 0xf_u8, 0x36_u8, 0x9c_u8, 0xa4_u8, 0x56_u8])
+    getter lpVtbl : ILocationReportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILocationReport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -940,24 +944,28 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ILatLongReportVtable,
-    query_interface : Proc(ILatLongReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILatLongReport*, UInt32),
-    release : Proc(ILatLongReport*, UInt32),
-    get_sensor_id : Proc(ILatLongReport*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_timestamp : Proc(ILatLongReport*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ILatLongReport*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_latitude : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_longitude : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_error_radius : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_altitude : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_altitude_error : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct ILatLongReportVtable
+    getter query_interface : Proc(ILatLongReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILatLongReport*, UInt32)
+    getter release : Proc(ILatLongReport*, UInt32)
+    getter get_sensor_id : Proc(ILatLongReport*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_timestamp : Proc(ILatLongReport*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ILatLongReport*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_latitude : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_longitude : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_error_radius : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_altitude : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_altitude_error : Proc(ILatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_sensor_id, @get_timestamp, @get_value, @get_latitude, @get_longitude, @get_error_radius, @get_altitude, @get_altitude_error)
+    end
+  end
 
   @[Extern]
-  record ILatLongReport, lpVtbl : ILatLongReportVtable* do
+  struct ILatLongReport
     GUID = LibC::GUID.new(0x7fed806d_u32, 0xef8_u16, 0x4f07_u16, StaticArray[0x80_u8, 0xac_u8, 0x36_u8, 0xa0_u8, 0xbe_u8, 0xae_u8, 0x31_u8, 0x34_u8])
+    getter lpVtbl : ILatLongReportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILatLongReport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -995,26 +1003,30 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ICivicAddressReportVtable,
-    query_interface : Proc(ICivicAddressReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICivicAddressReport*, UInt32),
-    release : Proc(ICivicAddressReport*, UInt32),
-    get_sensor_id : Proc(ICivicAddressReport*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_timestamp : Proc(ICivicAddressReport*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ICivicAddressReport*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_address_line1 : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_address_line2 : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_city : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_state_province : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_postal_code : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_country_region : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_detail_level : Proc(ICivicAddressReport*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ICivicAddressReportVtable
+    getter query_interface : Proc(ICivicAddressReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICivicAddressReport*, UInt32)
+    getter release : Proc(ICivicAddressReport*, UInt32)
+    getter get_sensor_id : Proc(ICivicAddressReport*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_timestamp : Proc(ICivicAddressReport*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ICivicAddressReport*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_address_line1 : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_address_line2 : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_city : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_state_province : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_postal_code : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_country_region : Proc(ICivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_detail_level : Proc(ICivicAddressReport*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_sensor_id, @get_timestamp, @get_value, @get_address_line1, @get_address_line2, @get_city, @get_state_province, @get_postal_code, @get_country_region, @get_detail_level)
+    end
+  end
 
   @[Extern]
-  record ICivicAddressReport, lpVtbl : ICivicAddressReportVtable* do
+  struct ICivicAddressReport
     GUID = LibC::GUID.new(0xc0b19f70_u32, 0x4adf_u16, 0x445d_u16, StaticArray[0x87_u8, 0xf2_u8, 0xca_u8, 0xd8_u8, 0xfd_u8, 0x71_u8, 0x17_u8, 0x92_u8])
+    getter lpVtbl : ICivicAddressReportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICivicAddressReport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1058,25 +1070,29 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ILocationVtable,
-    query_interface : Proc(ILocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILocation*, UInt32),
-    release : Proc(ILocation*, UInt32),
-    register_for_report : Proc(ILocation*, Void*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    unregister_for_report : Proc(ILocation*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_report : Proc(ILocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_report_status : Proc(ILocation*, LibC::GUID*, Win32cr::Devices::Geolocation::LOCATION_REPORT_STATUS*, Win32cr::Foundation::HRESULT),
-    get_report_interval : Proc(ILocation*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_report_interval : Proc(ILocation*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    get_desired_accuracy : Proc(ILocation*, LibC::GUID*, Win32cr::Devices::Sensors::LOCATION_DESIRED_ACCURACY*, Win32cr::Foundation::HRESULT),
-    set_desired_accuracy : Proc(ILocation*, LibC::GUID*, Win32cr::Devices::Sensors::LOCATION_DESIRED_ACCURACY, Win32cr::Foundation::HRESULT),
-    request_permissions : Proc(ILocation*, Win32cr::Foundation::HWND, LibC::GUID*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ILocationVtable
+    getter query_interface : Proc(ILocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILocation*, UInt32)
+    getter release : Proc(ILocation*, UInt32)
+    getter register_for_report : Proc(ILocation*, Void*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unregister_for_report : Proc(ILocation*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_report : Proc(ILocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_report_status : Proc(ILocation*, LibC::GUID*, Win32cr::Devices::Geolocation::LOCATION_REPORT_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_report_interval : Proc(ILocation*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_report_interval : Proc(ILocation*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_desired_accuracy : Proc(ILocation*, LibC::GUID*, Win32cr::Devices::Sensors::LOCATION_DESIRED_ACCURACY*, Win32cr::Foundation::HRESULT)
+    getter set_desired_accuracy : Proc(ILocation*, LibC::GUID*, Win32cr::Devices::Sensors::LOCATION_DESIRED_ACCURACY, Win32cr::Foundation::HRESULT)
+    getter request_permissions : Proc(ILocation*, Win32cr::Foundation::HWND, LibC::GUID*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_for_report, @unregister_for_report, @get_report, @get_report_status, @get_report_interval, @set_report_interval, @get_desired_accuracy, @set_desired_accuracy, @request_permissions)
+    end
+  end
 
   @[Extern]
-  record ILocation, lpVtbl : ILocationVtable* do
+  struct ILocation
     GUID = LibC::GUID.new(0xab2ece69_u32, 0x56d9_u16, 0x4f28_u16, StaticArray[0xb5_u8, 0x25_u8, 0xde_u8, 0x1b_u8, 0xe_u8, 0xe4_u8, 0x42_u8, 0x37_u8])
+    getter lpVtbl : ILocationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILocation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1117,18 +1133,22 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ILocationPowerVtable,
-    query_interface : Proc(ILocationPower*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILocationPower*, UInt32),
-    release : Proc(ILocationPower*, UInt32),
-    connect : Proc(ILocationPower*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(ILocationPower*, Win32cr::Foundation::HRESULT)
-
+  struct ILocationPowerVtable
+    getter query_interface : Proc(ILocationPower*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILocationPower*, UInt32)
+    getter release : Proc(ILocationPower*, UInt32)
+    getter connect : Proc(ILocationPower*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(ILocationPower*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect, @disconnect)
+    end
+  end
 
   @[Extern]
-  record ILocationPower, lpVtbl : ILocationPowerVtable* do
+  struct ILocationPower
     GUID = LibC::GUID.new(0x193e7729_u32, 0xab6b_u16, 0x4b12_u16, StaticArray[0x86_u8, 0x17_u8, 0x75_u8, 0x96_u8, 0xe1_u8, 0xbb_u8, 0x19_u8, 0x1c_u8])
+    getter lpVtbl : ILocationPowerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILocationPower*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1148,18 +1168,22 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record IDefaultLocationVtable,
-    query_interface : Proc(IDefaultLocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDefaultLocation*, UInt32),
-    release : Proc(IDefaultLocation*, UInt32),
-    set_report : Proc(IDefaultLocation*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_report : Proc(IDefaultLocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDefaultLocationVtable
+    getter query_interface : Proc(IDefaultLocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDefaultLocation*, UInt32)
+    getter release : Proc(IDefaultLocation*, UInt32)
+    getter set_report : Proc(IDefaultLocation*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_report : Proc(IDefaultLocation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_report, @get_report)
+    end
+  end
 
   @[Extern]
-  record IDefaultLocation, lpVtbl : IDefaultLocationVtable* do
+  struct IDefaultLocation
     GUID = LibC::GUID.new(0xa65af77e_u32, 0x969a_u16, 0x4a2e_u16, StaticArray[0x8a_u8, 0xca_u8, 0x33_u8, 0xbb_u8, 0x7c_u8, 0xbb_u8, 0x12_u8, 0x35_u8])
+    getter lpVtbl : IDefaultLocationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDefaultLocation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1179,18 +1203,22 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ILocationEventsVtable,
-    query_interface : Proc(ILocationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILocationEvents*, UInt32),
-    release : Proc(ILocationEvents*, UInt32),
-    on_location_changed : Proc(ILocationEvents*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    on_status_changed : Proc(ILocationEvents*, LibC::GUID*, Win32cr::Devices::Geolocation::LOCATION_REPORT_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct ILocationEventsVtable
+    getter query_interface : Proc(ILocationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILocationEvents*, UInt32)
+    getter release : Proc(ILocationEvents*, UInt32)
+    getter on_location_changed : Proc(ILocationEvents*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_status_changed : Proc(ILocationEvents*, LibC::GUID*, Win32cr::Devices::Geolocation::LOCATION_REPORT_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_location_changed, @on_status_changed)
+    end
+  end
 
   @[Extern]
-  record ILocationEvents, lpVtbl : ILocationEventsVtable* do
+  struct ILocationEvents
     GUID = LibC::GUID.new(0xcae02bbf_u32, 0x798b_u16, 0x4508_u16, StaticArray[0xa2_u8, 0x7_u8, 0x35_u8, 0xa7_u8, 0x90_u8, 0x6d_u8, 0xc7_u8, 0x3d_u8])
+    getter lpVtbl : ILocationEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILocationEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1210,26 +1238,30 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record IDispLatLongReportVtable,
-    query_interface : Proc(IDispLatLongReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDispLatLongReport*, UInt32),
-    release : Proc(IDispLatLongReport*, UInt32),
-    get_type_info_count : Proc(IDispLatLongReport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDispLatLongReport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDispLatLongReport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDispLatLongReport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Latitude : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Longitude : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ErrorRadius : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Altitude : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_AltitudeError : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Timestamp : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IDispLatLongReportVtable
+    getter query_interface : Proc(IDispLatLongReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDispLatLongReport*, UInt32)
+    getter release : Proc(IDispLatLongReport*, UInt32)
+    getter get_type_info_count : Proc(IDispLatLongReport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDispLatLongReport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDispLatLongReport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDispLatLongReport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Latitude : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Longitude : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ErrorRadius : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Altitude : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_AltitudeError : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Timestamp : Proc(IDispLatLongReport*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Latitude, @get_Longitude, @get_ErrorRadius, @get_Altitude, @get_AltitudeError, @get_Timestamp)
+    end
+  end
 
   @[Extern]
-  record IDispLatLongReport, lpVtbl : IDispLatLongReportVtable* do
+  struct IDispLatLongReport
     GUID = LibC::GUID.new(0x8ae32723_u32, 0x389b_u16, 0x4a11_u16, StaticArray[0x99_u8, 0x57_u8, 0x5b_u8, 0xdd_u8, 0x48_u8, 0xfc_u8, 0x96_u8, 0x17_u8])
+    getter lpVtbl : IDispLatLongReportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDispLatLongReport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1273,28 +1305,32 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record IDispCivicAddressReportVtable,
-    query_interface : Proc(IDispCivicAddressReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDispCivicAddressReport*, UInt32),
-    release : Proc(IDispCivicAddressReport*, UInt32),
-    get_type_info_count : Proc(IDispCivicAddressReport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDispCivicAddressReport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDispCivicAddressReport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDispCivicAddressReport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AddressLine1 : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AddressLine2 : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_City : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_StateProvince : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PostalCode : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CountryRegion : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DetailLevel : Proc(IDispCivicAddressReport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Timestamp : Proc(IDispCivicAddressReport*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IDispCivicAddressReportVtable
+    getter query_interface : Proc(IDispCivicAddressReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDispCivicAddressReport*, UInt32)
+    getter release : Proc(IDispCivicAddressReport*, UInt32)
+    getter get_type_info_count : Proc(IDispCivicAddressReport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDispCivicAddressReport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDispCivicAddressReport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDispCivicAddressReport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AddressLine1 : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AddressLine2 : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_City : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_StateProvince : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PostalCode : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CountryRegion : Proc(IDispCivicAddressReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DetailLevel : Proc(IDispCivicAddressReport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Timestamp : Proc(IDispCivicAddressReport*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AddressLine1, @get_AddressLine2, @get_City, @get_StateProvince, @get_PostalCode, @get_CountryRegion, @get_DetailLevel, @get_Timestamp)
+    end
+  end
 
   @[Extern]
-  record IDispCivicAddressReport, lpVtbl : IDispCivicAddressReportVtable* do
+  struct IDispCivicAddressReport
     GUID = LibC::GUID.new(0x16ff1a34_u32, 0x9e30_u16, 0x42c3_u16, StaticArray[0xb4_u8, 0x4d_u8, 0xe2_u8, 0x25_u8, 0x13_u8, 0xb5_u8, 0x76_u8, 0x7a_u8])
+    getter lpVtbl : IDispCivicAddressReportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDispCivicAddressReport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1344,28 +1380,32 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ILocationReportFactoryVtable,
-    query_interface : Proc(ILocationReportFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILocationReportFactory*, UInt32),
-    release : Proc(ILocationReportFactory*, UInt32),
-    get_type_info_count : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ILocationReportFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ILocationReportFactory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ILocationReportFactory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    listen_for_reports : Proc(ILocationReportFactory*, UInt32, Win32cr::Foundation::HRESULT),
-    stop_listening_for_reports : Proc(ILocationReportFactory*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ReportInterval : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ReportInterval : Proc(ILocationReportFactory*, UInt32, Win32cr::Foundation::HRESULT),
-    get_DesiredAccuracy : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_DesiredAccuracy : Proc(ILocationReportFactory*, UInt32, Win32cr::Foundation::HRESULT),
-    request_permissions : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ILocationReportFactoryVtable
+    getter query_interface : Proc(ILocationReportFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILocationReportFactory*, UInt32)
+    getter release : Proc(ILocationReportFactory*, UInt32)
+    getter get_type_info_count : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ILocationReportFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ILocationReportFactory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ILocationReportFactory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter listen_for_reports : Proc(ILocationReportFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_listening_for_reports : Proc(ILocationReportFactory*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ReportInterval : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ReportInterval : Proc(ILocationReportFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_DesiredAccuracy : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredAccuracy : Proc(ILocationReportFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter request_permissions : Proc(ILocationReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @listen_for_reports, @stop_listening_for_reports, @get_Status, @get_ReportInterval, @put_ReportInterval, @get_DesiredAccuracy, @put_DesiredAccuracy, @request_permissions)
+    end
+  end
 
   @[Extern]
-  record ILocationReportFactory, lpVtbl : ILocationReportFactoryVtable* do
+  struct ILocationReportFactory
     GUID = LibC::GUID.new(0x2daec322_u32, 0x90b2_u16, 0x47e4_u16, StaticArray[0xbb_u8, 0x8_u8, 0xd_u8, 0xa8_u8, 0x41_u8, 0x93_u8, 0x5a_u8, 0x6b_u8])
+    getter lpVtbl : ILocationReportFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILocationReportFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1415,29 +1455,33 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ILatLongReportFactoryVtable,
-    query_interface : Proc(ILatLongReportFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILatLongReportFactory*, UInt32),
-    release : Proc(ILatLongReportFactory*, UInt32),
-    get_type_info_count : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ILatLongReportFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ILatLongReportFactory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ILatLongReportFactory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    listen_for_reports : Proc(ILatLongReportFactory*, UInt32, Win32cr::Foundation::HRESULT),
-    stop_listening_for_reports : Proc(ILatLongReportFactory*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ReportInterval : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ReportInterval : Proc(ILatLongReportFactory*, UInt32, Win32cr::Foundation::HRESULT),
-    get_DesiredAccuracy : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_DesiredAccuracy : Proc(ILatLongReportFactory*, UInt32, Win32cr::Foundation::HRESULT),
-    request_permissions : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_LatLongReport : Proc(ILatLongReportFactory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ILatLongReportFactoryVtable
+    getter query_interface : Proc(ILatLongReportFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILatLongReportFactory*, UInt32)
+    getter release : Proc(ILatLongReportFactory*, UInt32)
+    getter get_type_info_count : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ILatLongReportFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ILatLongReportFactory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ILatLongReportFactory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter listen_for_reports : Proc(ILatLongReportFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_listening_for_reports : Proc(ILatLongReportFactory*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ReportInterval : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ReportInterval : Proc(ILatLongReportFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_DesiredAccuracy : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredAccuracy : Proc(ILatLongReportFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter request_permissions : Proc(ILatLongReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_LatLongReport : Proc(ILatLongReportFactory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @listen_for_reports, @stop_listening_for_reports, @get_Status, @get_ReportInterval, @put_ReportInterval, @get_DesiredAccuracy, @put_DesiredAccuracy, @request_permissions, @get_LatLongReport)
+    end
+  end
 
   @[Extern]
-  record ILatLongReportFactory, lpVtbl : ILatLongReportFactoryVtable* do
+  struct ILatLongReportFactory
     GUID = LibC::GUID.new(0x3f0804cb_u32, 0xb114_u16, 0x447d_u16, StaticArray[0x83_u8, 0xdd_u8, 0x39_u8, 0x1_u8, 0x74_u8, 0xeb_u8, 0xb0_u8, 0x82_u8])
+    getter lpVtbl : ILatLongReportFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILatLongReportFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1490,29 +1534,33 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ICivicAddressReportFactoryVtable,
-    query_interface : Proc(ICivicAddressReportFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICivicAddressReportFactory*, UInt32),
-    release : Proc(ICivicAddressReportFactory*, UInt32),
-    get_type_info_count : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICivicAddressReportFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICivicAddressReportFactory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICivicAddressReportFactory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    listen_for_reports : Proc(ICivicAddressReportFactory*, UInt32, Win32cr::Foundation::HRESULT),
-    stop_listening_for_reports : Proc(ICivicAddressReportFactory*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ReportInterval : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ReportInterval : Proc(ICivicAddressReportFactory*, UInt32, Win32cr::Foundation::HRESULT),
-    get_DesiredAccuracy : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_DesiredAccuracy : Proc(ICivicAddressReportFactory*, UInt32, Win32cr::Foundation::HRESULT),
-    request_permissions : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CivicAddressReport : Proc(ICivicAddressReportFactory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICivicAddressReportFactoryVtable
+    getter query_interface : Proc(ICivicAddressReportFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICivicAddressReportFactory*, UInt32)
+    getter release : Proc(ICivicAddressReportFactory*, UInt32)
+    getter get_type_info_count : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICivicAddressReportFactory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICivicAddressReportFactory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICivicAddressReportFactory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter listen_for_reports : Proc(ICivicAddressReportFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_listening_for_reports : Proc(ICivicAddressReportFactory*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ReportInterval : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ReportInterval : Proc(ICivicAddressReportFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_DesiredAccuracy : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredAccuracy : Proc(ICivicAddressReportFactory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter request_permissions : Proc(ICivicAddressReportFactory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CivicAddressReport : Proc(ICivicAddressReportFactory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @listen_for_reports, @stop_listening_for_reports, @get_Status, @get_ReportInterval, @put_ReportInterval, @get_DesiredAccuracy, @put_DesiredAccuracy, @request_permissions, @get_CivicAddressReport)
+    end
+  end
 
   @[Extern]
-  record ICivicAddressReportFactory, lpVtbl : ICivicAddressReportFactoryVtable* do
+  struct ICivicAddressReportFactory
     GUID = LibC::GUID.new(0xbf773b93_u32, 0xc64f_u16, 0x4bee_u16, StaticArray[0xbe_u8, 0xb2_u8, 0x67_u8, 0xc0_u8, 0xb8_u8, 0xdf_u8, 0x66_u8, 0xe0_u8])
+    getter lpVtbl : ICivicAddressReportFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICivicAddressReportFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1565,20 +1613,24 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ILatLongReportFactoryEvents_Vtable,
-    query_interface : Proc(ILatLongReportFactoryEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILatLongReportFactoryEvents_*, UInt32),
-    release : Proc(ILatLongReportFactoryEvents_*, UInt32),
-    get_type_info_count : Proc(ILatLongReportFactoryEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ILatLongReportFactoryEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ILatLongReportFactoryEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ILatLongReportFactoryEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ILatLongReportFactoryEvents_Vtable
+    getter query_interface : Proc(ILatLongReportFactoryEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILatLongReportFactoryEvents_*, UInt32)
+    getter release : Proc(ILatLongReportFactoryEvents_*, UInt32)
+    getter get_type_info_count : Proc(ILatLongReportFactoryEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ILatLongReportFactoryEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ILatLongReportFactoryEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ILatLongReportFactoryEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ILatLongReportFactoryEvents_, lpVtbl : ILatLongReportFactoryEvents_Vtable* do
+  struct ILatLongReportFactoryEvents_
     GUID = LibC::GUID.new(0x16ee6cb7_u32, 0xab3c_u16, 0x424b_u16, StaticArray[0x84_u8, 0x9f_u8, 0x26_u8, 0x9b_u8, 0xe5_u8, 0x51_u8, 0xfc_u8, 0xbc_u8])
+    getter lpVtbl : ILatLongReportFactoryEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILatLongReportFactoryEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1604,20 +1656,24 @@ module Win32cr::Devices::Geolocation
   end
 
   @[Extern]
-
-  record ICivicAddressReportFactoryEvents_Vtable,
-    query_interface : Proc(ICivicAddressReportFactoryEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICivicAddressReportFactoryEvents_*, UInt32),
-    release : Proc(ICivicAddressReportFactoryEvents_*, UInt32),
-    get_type_info_count : Proc(ICivicAddressReportFactoryEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICivicAddressReportFactoryEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICivicAddressReportFactoryEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICivicAddressReportFactoryEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ICivicAddressReportFactoryEvents_Vtable
+    getter query_interface : Proc(ICivicAddressReportFactoryEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICivicAddressReportFactoryEvents_*, UInt32)
+    getter release : Proc(ICivicAddressReportFactoryEvents_*, UInt32)
+    getter get_type_info_count : Proc(ICivicAddressReportFactoryEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICivicAddressReportFactoryEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICivicAddressReportFactoryEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICivicAddressReportFactoryEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ICivicAddressReportFactoryEvents_, lpVtbl : ICivicAddressReportFactoryEvents_Vtable* do
+  struct ICivicAddressReportFactoryEvents_
     GUID = LibC::GUID.new(0xc96039ff_u32, 0x72ec_u16, 0x4617_u16, StaticArray[0x89_u8, 0xbd_u8, 0x84_u8, 0xd8_u8, 0x8b_u8, 0xed_u8, 0xc7_u8, 0x22_u8])
+    getter lpVtbl : ICivicAddressReportFactoryEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICivicAddressReportFactoryEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

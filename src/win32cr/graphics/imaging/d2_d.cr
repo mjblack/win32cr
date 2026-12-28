@@ -8,19 +8,23 @@ module Win32cr::Graphics::Imaging::D2D
 
 
   @[Extern]
-
-  record IWICImageEncoderVtable,
-    query_interface : Proc(IWICImageEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICImageEncoder*, UInt32),
-    release : Proc(IWICImageEncoder*, UInt32),
-    write_frame : Proc(IWICImageEncoder*, Void*, Void*, Win32cr::Graphics::Imaging::WICImageParameters*, Win32cr::Foundation::HRESULT),
-    write_frame_thumbnail : Proc(IWICImageEncoder*, Void*, Void*, Win32cr::Graphics::Imaging::WICImageParameters*, Win32cr::Foundation::HRESULT),
-    write_thumbnail : Proc(IWICImageEncoder*, Void*, Void*, Win32cr::Graphics::Imaging::WICImageParameters*, Win32cr::Foundation::HRESULT)
-
+  struct IWICImageEncoderVtable
+    getter query_interface : Proc(IWICImageEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICImageEncoder*, UInt32)
+    getter release : Proc(IWICImageEncoder*, UInt32)
+    getter write_frame : Proc(IWICImageEncoder*, Void*, Void*, Win32cr::Graphics::Imaging::WICImageParameters*, Win32cr::Foundation::HRESULT)
+    getter write_frame_thumbnail : Proc(IWICImageEncoder*, Void*, Void*, Win32cr::Graphics::Imaging::WICImageParameters*, Win32cr::Foundation::HRESULT)
+    getter write_thumbnail : Proc(IWICImageEncoder*, Void*, Void*, Win32cr::Graphics::Imaging::WICImageParameters*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @write_frame, @write_frame_thumbnail, @write_thumbnail)
+    end
+  end
 
   @[Extern]
-  record IWICImageEncoder, lpVtbl : IWICImageEncoderVtable* do
+  struct IWICImageEncoder
     GUID = LibC::GUID.new(0x4c75bf8_u32, 0x3ce1_u16, 0x473b_u16, StaticArray[0xac_u8, 0xc5_u8, 0x3c_u8, 0xc4_u8, 0xf5_u8, 0xe9_u8, 0x49_u8, 0x99_u8])
+    getter lpVtbl : IWICImageEncoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICImageEncoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -43,42 +47,46 @@ module Win32cr::Graphics::Imaging::D2D
   end
 
   @[Extern]
-
-  record IWICImagingFactory2Vtable,
-    query_interface : Proc(IWICImagingFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICImagingFactory2*, UInt32),
-    release : Proc(IWICImagingFactory2*, UInt32),
-    create_decoder_from_filename : Proc(IWICImagingFactory2*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::GENERIC_ACCESS_RIGHTS, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder_from_stream : Proc(IWICImagingFactory2*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder_from_file_handle : Proc(IWICImagingFactory2*, LibC::UIntPtrT, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_component_info : Proc(IWICImagingFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder : Proc(IWICImagingFactory2*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_encoder : Proc(IWICImagingFactory2*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_palette : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_format_converter : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_scaler : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_clipper : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_flip_rotator : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_stream : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_transformer : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap : Proc(IWICImagingFactory2*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_source : Proc(IWICImagingFactory2*, Void*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_source_rect : Proc(IWICImagingFactory2*, Void*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_memory : Proc(IWICImagingFactory2*, UInt32, UInt32, LibC::GUID*, UInt32, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_hbitmap : Proc(IWICImagingFactory2*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HPALETTE, Win32cr::Graphics::Imaging::WICBitmapAlphaChannelOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_hicon : Proc(IWICImagingFactory2*, Win32cr::UI::WindowsAndMessaging::HICON, Void**, Win32cr::Foundation::HRESULT),
-    create_component_enumerator : Proc(IWICImagingFactory2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_fast_metadata_encoder_from_decoder : Proc(IWICImagingFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_fast_metadata_encoder_from_frame_decode : Proc(IWICImagingFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_writer : Proc(IWICImagingFactory2*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_writer_from_reader : Proc(IWICImagingFactory2*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_encoder : Proc(IWICImagingFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICImagingFactory2Vtable
+    getter query_interface : Proc(IWICImagingFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICImagingFactory2*, UInt32)
+    getter release : Proc(IWICImagingFactory2*, UInt32)
+    getter create_decoder_from_filename : Proc(IWICImagingFactory2*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::GENERIC_ACCESS_RIGHTS, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder_from_stream : Proc(IWICImagingFactory2*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder_from_file_handle : Proc(IWICImagingFactory2*, LibC::UIntPtrT, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_component_info : Proc(IWICImagingFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder : Proc(IWICImagingFactory2*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_encoder : Proc(IWICImagingFactory2*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_palette : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_format_converter : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_scaler : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_clipper : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_flip_rotator : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stream : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_transformer : Proc(IWICImagingFactory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap : Proc(IWICImagingFactory2*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_source : Proc(IWICImagingFactory2*, Void*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_source_rect : Proc(IWICImagingFactory2*, Void*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_memory : Proc(IWICImagingFactory2*, UInt32, UInt32, LibC::GUID*, UInt32, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_hbitmap : Proc(IWICImagingFactory2*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HPALETTE, Win32cr::Graphics::Imaging::WICBitmapAlphaChannelOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_hicon : Proc(IWICImagingFactory2*, Win32cr::UI::WindowsAndMessaging::HICON, Void**, Win32cr::Foundation::HRESULT)
+    getter create_component_enumerator : Proc(IWICImagingFactory2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_fast_metadata_encoder_from_decoder : Proc(IWICImagingFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_fast_metadata_encoder_from_frame_decode : Proc(IWICImagingFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_writer : Proc(IWICImagingFactory2*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_writer_from_reader : Proc(IWICImagingFactory2*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_encoder : Proc(IWICImagingFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_decoder_from_filename, @create_decoder_from_stream, @create_decoder_from_file_handle, @create_component_info, @create_decoder, @create_encoder, @create_palette, @create_format_converter, @create_bitmap_scaler, @create_bitmap_clipper, @create_bitmap_flip_rotator, @create_stream, @create_color_context, @create_color_transformer, @create_bitmap, @create_bitmap_from_source, @create_bitmap_from_source_rect, @create_bitmap_from_memory, @create_bitmap_from_hbitmap, @create_bitmap_from_hicon, @create_component_enumerator, @create_fast_metadata_encoder_from_decoder, @create_fast_metadata_encoder_from_frame_decode, @create_query_writer, @create_query_writer_from_reader, @create_image_encoder)
+    end
+  end
 
   @[Extern]
-  record IWICImagingFactory2, lpVtbl : IWICImagingFactory2Vtable* do
+  struct IWICImagingFactory2
     GUID = LibC::GUID.new(0x7b816b45_u32, 0x1996_u16, 0x4476_u16, StaticArray[0xb1_u8, 0x32_u8, 0xde_u8, 0x9e_u8, 0x24_u8, 0x7c_u8, 0x8a_u8, 0xf0_u8])
+    getter lpVtbl : IWICImagingFactory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICImagingFactory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -170,43 +178,47 @@ module Win32cr::Graphics::Imaging::D2D
   end
 
   @[Extern]
-
-  record IWICImagingFactory3Vtable,
-    query_interface : Proc(IWICImagingFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWICImagingFactory3*, UInt32),
-    release : Proc(IWICImagingFactory3*, UInt32),
-    create_decoder_from_filename : Proc(IWICImagingFactory3*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::GENERIC_ACCESS_RIGHTS, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder_from_stream : Proc(IWICImagingFactory3*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder_from_file_handle : Proc(IWICImagingFactory3*, LibC::UIntPtrT, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_component_info : Proc(IWICImagingFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_decoder : Proc(IWICImagingFactory3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_encoder : Proc(IWICImagingFactory3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_palette : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_format_converter : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_scaler : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_clipper : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_flip_rotator : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_stream : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_transformer : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap : Proc(IWICImagingFactory3*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_source : Proc(IWICImagingFactory3*, Void*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_source_rect : Proc(IWICImagingFactory3*, Void*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_memory : Proc(IWICImagingFactory3*, UInt32, UInt32, LibC::GUID*, UInt32, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_hbitmap : Proc(IWICImagingFactory3*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HPALETTE, Win32cr::Graphics::Imaging::WICBitmapAlphaChannelOption, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_hicon : Proc(IWICImagingFactory3*, Win32cr::UI::WindowsAndMessaging::HICON, Void**, Win32cr::Foundation::HRESULT),
-    create_component_enumerator : Proc(IWICImagingFactory3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_fast_metadata_encoder_from_decoder : Proc(IWICImagingFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_fast_metadata_encoder_from_frame_decode : Proc(IWICImagingFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_writer : Proc(IWICImagingFactory3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_query_writer_from_reader : Proc(IWICImagingFactory3*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_encoder : Proc(IWICImagingFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_tone_mapper : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWICImagingFactory3Vtable
+    getter query_interface : Proc(IWICImagingFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWICImagingFactory3*, UInt32)
+    getter release : Proc(IWICImagingFactory3*, UInt32)
+    getter create_decoder_from_filename : Proc(IWICImagingFactory3*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::GENERIC_ACCESS_RIGHTS, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder_from_stream : Proc(IWICImagingFactory3*, Void*, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder_from_file_handle : Proc(IWICImagingFactory3*, LibC::UIntPtrT, LibC::GUID*, Win32cr::Graphics::Imaging::WICDecodeOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_component_info : Proc(IWICImagingFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decoder : Proc(IWICImagingFactory3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_encoder : Proc(IWICImagingFactory3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_palette : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_format_converter : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_scaler : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_clipper : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_flip_rotator : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stream : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_transformer : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap : Proc(IWICImagingFactory3*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_source : Proc(IWICImagingFactory3*, Void*, Win32cr::Graphics::Imaging::WICBitmapCreateCacheOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_source_rect : Proc(IWICImagingFactory3*, Void*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_memory : Proc(IWICImagingFactory3*, UInt32, UInt32, LibC::GUID*, UInt32, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_hbitmap : Proc(IWICImagingFactory3*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HPALETTE, Win32cr::Graphics::Imaging::WICBitmapAlphaChannelOption, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_hicon : Proc(IWICImagingFactory3*, Win32cr::UI::WindowsAndMessaging::HICON, Void**, Win32cr::Foundation::HRESULT)
+    getter create_component_enumerator : Proc(IWICImagingFactory3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_fast_metadata_encoder_from_decoder : Proc(IWICImagingFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_fast_metadata_encoder_from_frame_decode : Proc(IWICImagingFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_writer : Proc(IWICImagingFactory3*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query_writer_from_reader : Proc(IWICImagingFactory3*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_encoder : Proc(IWICImagingFactory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_tone_mapper : Proc(IWICImagingFactory3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_decoder_from_filename, @create_decoder_from_stream, @create_decoder_from_file_handle, @create_component_info, @create_decoder, @create_encoder, @create_palette, @create_format_converter, @create_bitmap_scaler, @create_bitmap_clipper, @create_bitmap_flip_rotator, @create_stream, @create_color_context, @create_color_transformer, @create_bitmap, @create_bitmap_from_source, @create_bitmap_from_source_rect, @create_bitmap_from_memory, @create_bitmap_from_hbitmap, @create_bitmap_from_hicon, @create_component_enumerator, @create_fast_metadata_encoder_from_decoder, @create_fast_metadata_encoder_from_frame_decode, @create_query_writer, @create_query_writer_from_reader, @create_image_encoder, @create_bitmap_tone_mapper)
+    end
+  end
 
   @[Extern]
-  record IWICImagingFactory3, lpVtbl : IWICImagingFactory3Vtable* do
+  struct IWICImagingFactory3
     GUID = LibC::GUID.new(0x489b3d8b_u32, 0x624a_u16, 0x4258_u16, StaticArray[0xb6_u8, 0x78_u8, 0x7e_u8, 0xec_u8, 0xe7_u8, 0xf_u8, 0x29_u8, 0x9d_u8])
+    getter lpVtbl : IWICImagingFactory3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWICImagingFactory3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

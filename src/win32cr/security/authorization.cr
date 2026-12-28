@@ -19,13 +19,13 @@ module Win32cr::Security::Authorization
 
   alias PFN_AUTHZ_COMPUTE_DYNAMIC_GROUPS = Proc(Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, Void*, Win32cr::Security::SID_AND_ATTRIBUTES**, UInt32*, Win32cr::Security::SID_AND_ATTRIBUTES**, UInt32*, Win32cr::Foundation::BOOL)
 
-  alias PFN_AUTHZ_FREE_DYNAMIC_GROUPS = Proc(Win32cr::Security::SID_AND_ATTRIBUTES*, Void)
+  alias PFN_AUTHZ_FREE_DYNAMIC_GROUPS = Proc(Win32cr::Security::SID_AND_ATTRIBUTES*, Nil)
 
   alias PFN_AUTHZ_GET_CENTRAL_ACCESS_POLICY = Proc(Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, Win32cr::Security::PSID, Void*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::BOOL)
 
-  alias PFN_AUTHZ_FREE_CENTRAL_ACCESS_POLICY = Proc(Void*, Void)
+  alias PFN_AUTHZ_FREE_CENTRAL_ACCESS_POLICY = Proc(Void*, Nil)
 
-  alias FN_PROGRESS = Proc(Win32cr::Foundation::PWSTR, UInt32, Win32cr::Security::Authorization::PROG_INVOKE_SETTING*, Void*, Win32cr::Foundation::BOOL, Void)
+  alias FN_PROGRESS = Proc(Win32cr::Foundation::PWSTR, UInt32, Win32cr::Security::Authorization::PROG_INVOKE_SETTING*, Void*, Win32cr::Foundation::BOOL, Nil)
 
   SDDL_REVISION_1 = 1_u32
   SDDL_REVISION = 1_u32
@@ -1047,71 +1047,75 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzAuthorizationStoreVtable,
-    query_interface : Proc(IAzAuthorizationStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzAuthorizationStore*, UInt32),
-    release : Proc(IAzAuthorizationStore*, UInt32),
-    get_type_info_count : Proc(IAzAuthorizationStore*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzAuthorizationStore*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzAuthorizationStore*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzAuthorizationStore*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DomainTimeout : Proc(IAzAuthorizationStore*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DomainTimeout : Proc(IAzAuthorizationStore*, Int32, Win32cr::Foundation::HRESULT),
-    get_ScriptEngineTimeout : Proc(IAzAuthorizationStore*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScriptEngineTimeout : Proc(IAzAuthorizationStore*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxScriptEngines : Proc(IAzAuthorizationStore*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxScriptEngines : Proc(IAzAuthorizationStore*, Int32, Win32cr::Foundation::HRESULT),
-    get_GenerateAudits : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_GenerateAudits : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzAuthorizationStore*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzAuthorizationStore*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzAuthorizationStore*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzAuthorizationStore*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministrators : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReaders : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IAzAuthorizationStore*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    update_cache : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Applications : Proc(IAzAuthorizationStore*, Void**, Win32cr::Foundation::HRESULT),
-    open_application : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ApplicationGroups : Proc(IAzAuthorizationStore*, Void**, Win32cr::Foundation::HRESULT),
-    create_application_group : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    open_application_group : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application_group : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzAuthorizationStore*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsers : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_TargetMachine : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ApplyStoreSacl : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_ApplyStoreSacl : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministratorsName : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReadersName : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsersName : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    close_application : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAzAuthorizationStoreVtable
+    getter query_interface : Proc(IAzAuthorizationStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzAuthorizationStore*, UInt32)
+    getter release : Proc(IAzAuthorizationStore*, UInt32)
+    getter get_type_info_count : Proc(IAzAuthorizationStore*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzAuthorizationStore*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzAuthorizationStore*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzAuthorizationStore*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DomainTimeout : Proc(IAzAuthorizationStore*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DomainTimeout : Proc(IAzAuthorizationStore*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ScriptEngineTimeout : Proc(IAzAuthorizationStore*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScriptEngineTimeout : Proc(IAzAuthorizationStore*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxScriptEngines : Proc(IAzAuthorizationStore*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxScriptEngines : Proc(IAzAuthorizationStore*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_GenerateAudits : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GenerateAudits : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzAuthorizationStore*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzAuthorizationStore*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzAuthorizationStore*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzAuthorizationStore*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministrators : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReaders : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IAzAuthorizationStore*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter update_cache : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Applications : Proc(IAzAuthorizationStore*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationGroups : Proc(IAzAuthorizationStore*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application_group : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application_group : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application_group : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzAuthorizationStore*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsers : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_TargetMachine : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ApplyStoreSacl : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ApplyStoreSacl : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministratorsName : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReadersName : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsersName : Proc(IAzAuthorizationStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user_name : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter close_application : Proc(IAzAuthorizationStore*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_DomainTimeout, @put_DomainTimeout, @get_ScriptEngineTimeout, @put_ScriptEngineTimeout, @get_MaxScriptEngines, @put_MaxScriptEngines, @get_GenerateAudits, @put_GenerateAudits, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @get_PolicyAdministrators, @get_PolicyReaders, @add_policy_administrator, @delete_policy_administrator, @add_policy_reader, @delete_policy_reader, @initialize__, @update_cache, @delete, @get_Applications, @open_application, @create_application, @delete_application, @get_ApplicationGroups, @create_application_group, @open_application_group, @delete_application_group, @submit, @get_DelegatedPolicyUsers, @add_delegated_policy_user, @delete_delegated_policy_user, @get_TargetMachine, @get_ApplyStoreSacl, @put_ApplyStoreSacl, @get_PolicyAdministratorsName, @get_PolicyReadersName, @add_policy_administrator_name, @delete_policy_administrator_name, @add_policy_reader_name, @delete_policy_reader_name, @get_DelegatedPolicyUsersName, @add_delegated_policy_user_name, @delete_delegated_policy_user_name, @close_application)
+    end
+  end
 
   @[Extern]
-  record IAzAuthorizationStore, lpVtbl : IAzAuthorizationStoreVtable* do
+  struct IAzAuthorizationStore
     GUID = LibC::GUID.new(0xedbd9ca9_u32, 0x9b82_u16, 0x4f6a_u16, StaticArray[0x9e_u8, 0x8b_u8, 0x98_u8, 0x30_u8, 0x1e_u8, 0x45_u8, 0xf_u8, 0x14_u8])
+    getter lpVtbl : IAzAuthorizationStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzAuthorizationStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1290,73 +1294,77 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzAuthorizationStore2Vtable,
-    query_interface : Proc(IAzAuthorizationStore2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzAuthorizationStore2*, UInt32),
-    release : Proc(IAzAuthorizationStore2*, UInt32),
-    get_type_info_count : Proc(IAzAuthorizationStore2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzAuthorizationStore2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzAuthorizationStore2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzAuthorizationStore2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DomainTimeout : Proc(IAzAuthorizationStore2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DomainTimeout : Proc(IAzAuthorizationStore2*, Int32, Win32cr::Foundation::HRESULT),
-    get_ScriptEngineTimeout : Proc(IAzAuthorizationStore2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScriptEngineTimeout : Proc(IAzAuthorizationStore2*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxScriptEngines : Proc(IAzAuthorizationStore2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxScriptEngines : Proc(IAzAuthorizationStore2*, Int32, Win32cr::Foundation::HRESULT),
-    get_GenerateAudits : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_GenerateAudits : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzAuthorizationStore2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzAuthorizationStore2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzAuthorizationStore2*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzAuthorizationStore2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministrators : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReaders : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IAzAuthorizationStore2*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    update_cache : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Applications : Proc(IAzAuthorizationStore2*, Void**, Win32cr::Foundation::HRESULT),
-    open_application : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ApplicationGroups : Proc(IAzAuthorizationStore2*, Void**, Win32cr::Foundation::HRESULT),
-    create_application_group : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    open_application_group : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application_group : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzAuthorizationStore2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsers : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_TargetMachine : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ApplyStoreSacl : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_ApplyStoreSacl : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministratorsName : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReadersName : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsersName : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    close_application : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    open_application2 : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application2 : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzAuthorizationStore2Vtable
+    getter query_interface : Proc(IAzAuthorizationStore2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzAuthorizationStore2*, UInt32)
+    getter release : Proc(IAzAuthorizationStore2*, UInt32)
+    getter get_type_info_count : Proc(IAzAuthorizationStore2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzAuthorizationStore2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzAuthorizationStore2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzAuthorizationStore2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DomainTimeout : Proc(IAzAuthorizationStore2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DomainTimeout : Proc(IAzAuthorizationStore2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ScriptEngineTimeout : Proc(IAzAuthorizationStore2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScriptEngineTimeout : Proc(IAzAuthorizationStore2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxScriptEngines : Proc(IAzAuthorizationStore2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxScriptEngines : Proc(IAzAuthorizationStore2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_GenerateAudits : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GenerateAudits : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzAuthorizationStore2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzAuthorizationStore2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzAuthorizationStore2*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzAuthorizationStore2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministrators : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReaders : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IAzAuthorizationStore2*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter update_cache : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Applications : Proc(IAzAuthorizationStore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationGroups : Proc(IAzAuthorizationStore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application_group : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application_group : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application_group : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzAuthorizationStore2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsers : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_TargetMachine : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ApplyStoreSacl : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ApplyStoreSacl : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministratorsName : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReadersName : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsersName : Proc(IAzAuthorizationStore2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user_name : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter close_application : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter open_application2 : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application2 : Proc(IAzAuthorizationStore2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_DomainTimeout, @put_DomainTimeout, @get_ScriptEngineTimeout, @put_ScriptEngineTimeout, @get_MaxScriptEngines, @put_MaxScriptEngines, @get_GenerateAudits, @put_GenerateAudits, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @get_PolicyAdministrators, @get_PolicyReaders, @add_policy_administrator, @delete_policy_administrator, @add_policy_reader, @delete_policy_reader, @initialize__, @update_cache, @delete, @get_Applications, @open_application, @create_application, @delete_application, @get_ApplicationGroups, @create_application_group, @open_application_group, @delete_application_group, @submit, @get_DelegatedPolicyUsers, @add_delegated_policy_user, @delete_delegated_policy_user, @get_TargetMachine, @get_ApplyStoreSacl, @put_ApplyStoreSacl, @get_PolicyAdministratorsName, @get_PolicyReadersName, @add_policy_administrator_name, @delete_policy_administrator_name, @add_policy_reader_name, @delete_policy_reader_name, @get_DelegatedPolicyUsersName, @add_delegated_policy_user_name, @delete_delegated_policy_user_name, @close_application, @open_application2, @create_application2)
+    end
+  end
 
   @[Extern]
-  record IAzAuthorizationStore2, lpVtbl : IAzAuthorizationStore2Vtable* do
+  struct IAzAuthorizationStore2
     GUID = LibC::GUID.new(0xb11e5584_u32, 0xd577_u16, 0x4273_u16, StaticArray[0xb6_u8, 0xc5_u8, 0x9_u8, 0x73_u8, 0xe0_u8, 0xf8_u8, 0xe8_u8, 0xd_u8])
+    getter lpVtbl : IAzAuthorizationStore2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzAuthorizationStore2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1541,78 +1549,82 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzAuthorizationStore3Vtable,
-    query_interface : Proc(IAzAuthorizationStore3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzAuthorizationStore3*, UInt32),
-    release : Proc(IAzAuthorizationStore3*, UInt32),
-    get_type_info_count : Proc(IAzAuthorizationStore3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzAuthorizationStore3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzAuthorizationStore3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzAuthorizationStore3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DomainTimeout : Proc(IAzAuthorizationStore3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DomainTimeout : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::HRESULT),
-    get_ScriptEngineTimeout : Proc(IAzAuthorizationStore3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScriptEngineTimeout : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxScriptEngines : Proc(IAzAuthorizationStore3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxScriptEngines : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::HRESULT),
-    get_GenerateAudits : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_GenerateAudits : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzAuthorizationStore3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzAuthorizationStore3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzAuthorizationStore3*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzAuthorizationStore3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministrators : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReaders : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IAzAuthorizationStore3*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    update_cache : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Applications : Proc(IAzAuthorizationStore3*, Void**, Win32cr::Foundation::HRESULT),
-    open_application : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ApplicationGroups : Proc(IAzAuthorizationStore3*, Void**, Win32cr::Foundation::HRESULT),
-    create_application_group : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    open_application_group : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application_group : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzAuthorizationStore3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsers : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_TargetMachine : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ApplyStoreSacl : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_ApplyStoreSacl : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministratorsName : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReadersName : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsersName : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    close_application : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    open_application2 : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application2 : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    is_update_needed : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    bizrule_group_supported : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    upgrade_stores_functional_level : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::HRESULT),
-    is_functional_level_upgrade_supported : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_schema_version : Proc(IAzAuthorizationStore3*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAzAuthorizationStore3Vtable
+    getter query_interface : Proc(IAzAuthorizationStore3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzAuthorizationStore3*, UInt32)
+    getter release : Proc(IAzAuthorizationStore3*, UInt32)
+    getter get_type_info_count : Proc(IAzAuthorizationStore3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzAuthorizationStore3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzAuthorizationStore3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzAuthorizationStore3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DomainTimeout : Proc(IAzAuthorizationStore3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DomainTimeout : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ScriptEngineTimeout : Proc(IAzAuthorizationStore3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScriptEngineTimeout : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxScriptEngines : Proc(IAzAuthorizationStore3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxScriptEngines : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_GenerateAudits : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GenerateAudits : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzAuthorizationStore3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzAuthorizationStore3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzAuthorizationStore3*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzAuthorizationStore3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministrators : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReaders : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IAzAuthorizationStore3*, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter update_cache : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Applications : Proc(IAzAuthorizationStore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationGroups : Proc(IAzAuthorizationStore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application_group : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application_group : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application_group : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzAuthorizationStore3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsers : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_TargetMachine : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ApplyStoreSacl : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ApplyStoreSacl : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministratorsName : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReadersName : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsersName : Proc(IAzAuthorizationStore3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user_name : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter close_application : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter open_application2 : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application2 : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter is_update_needed : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter bizrule_group_supported : Proc(IAzAuthorizationStore3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter upgrade_stores_functional_level : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::HRESULT)
+    getter is_functional_level_upgrade_supported : Proc(IAzAuthorizationStore3*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_schema_version : Proc(IAzAuthorizationStore3*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_DomainTimeout, @put_DomainTimeout, @get_ScriptEngineTimeout, @put_ScriptEngineTimeout, @get_MaxScriptEngines, @put_MaxScriptEngines, @get_GenerateAudits, @put_GenerateAudits, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @get_PolicyAdministrators, @get_PolicyReaders, @add_policy_administrator, @delete_policy_administrator, @add_policy_reader, @delete_policy_reader, @initialize__, @update_cache, @delete, @get_Applications, @open_application, @create_application, @delete_application, @get_ApplicationGroups, @create_application_group, @open_application_group, @delete_application_group, @submit, @get_DelegatedPolicyUsers, @add_delegated_policy_user, @delete_delegated_policy_user, @get_TargetMachine, @get_ApplyStoreSacl, @put_ApplyStoreSacl, @get_PolicyAdministratorsName, @get_PolicyReadersName, @add_policy_administrator_name, @delete_policy_administrator_name, @add_policy_reader_name, @delete_policy_reader_name, @get_DelegatedPolicyUsersName, @add_delegated_policy_user_name, @delete_delegated_policy_user_name, @close_application, @open_application2, @create_application2, @is_update_needed, @bizrule_group_supported, @upgrade_stores_functional_level, @is_functional_level_upgrade_supported, @get_schema_version)
+    end
+  end
 
   @[Extern]
-  record IAzAuthorizationStore3, lpVtbl : IAzAuthorizationStore3Vtable* do
+  struct IAzAuthorizationStore3
     GUID = LibC::GUID.new(0xabc08425_u32, 0xc86_u16, 0x4fa0_u16, StaticArray[0x9b_u8, 0xe3_u8, 0x71_u8, 0x89_u8, 0x95_u8, 0x6c_u8, 0x92_u8, 0x6e_u8])
+    getter lpVtbl : IAzAuthorizationStore3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzAuthorizationStore3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1812,81 +1824,85 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzApplicationVtable,
-    query_interface : Proc(IAzApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzApplication*, UInt32),
-    release : Proc(IAzApplication*, UInt32),
-    get_type_info_count : Proc(IAzApplication*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AuthzInterfaceClsid : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_AuthzInterfaceClsid : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Version : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_GenerateAudits : Proc(IAzApplication*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_GenerateAudits : Proc(IAzApplication*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_ApplyStoreSacl : Proc(IAzApplication*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_ApplyStoreSacl : Proc(IAzApplication*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzApplication*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministrators : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReaders : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Scopes : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT),
-    open_scope : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_scope : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_scope : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Operations : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT),
-    open_operation : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_operation : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_operation : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT),
-    open_task : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_task : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ApplicationGroups : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT),
-    open_application_group : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application_group : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application_group : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Roles : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT),
-    open_role : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_role : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_role : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_token : Proc(IAzApplication*, UInt64, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsers : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_string_sid : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministratorsName : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReadersName : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsersName : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IAzApplicationVtable
+    getter query_interface : Proc(IAzApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzApplication*, UInt32)
+    getter release : Proc(IAzApplication*, UInt32)
+    getter get_type_info_count : Proc(IAzApplication*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AuthzInterfaceClsid : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AuthzInterfaceClsid : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IAzApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Version : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_GenerateAudits : Proc(IAzApplication*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GenerateAudits : Proc(IAzApplication*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ApplyStoreSacl : Proc(IAzApplication*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ApplyStoreSacl : Proc(IAzApplication*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzApplication*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministrators : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReaders : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Scopes : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_scope : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scope : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_scope : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Operations : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_operation : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_operation : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_operation : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_task : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_task : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationGroups : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application_group : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application_group : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application_group : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Roles : Proc(IAzApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_role : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_role : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_role : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_token : Proc(IAzApplication*, UInt64, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzApplication*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsers : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_string_sid : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministratorsName : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReadersName : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsersName : Proc(IAzApplication*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user_name : Proc(IAzApplication*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_AuthzInterfaceClsid, @put_AuthzInterfaceClsid, @get_Version, @put_Version, @get_GenerateAudits, @put_GenerateAudits, @get_ApplyStoreSacl, @put_ApplyStoreSacl, @get_Writable, @get_property, @set_property, @get_PolicyAdministrators, @get_PolicyReaders, @add_policy_administrator, @delete_policy_administrator, @add_policy_reader, @delete_policy_reader, @get_Scopes, @open_scope, @create_scope, @delete_scope, @get_Operations, @open_operation, @create_operation, @delete_operation, @get_Tasks, @open_task, @create_task, @delete_task, @get_ApplicationGroups, @open_application_group, @create_application_group, @delete_application_group, @get_Roles, @open_role, @create_role, @delete_role, @initialize_client_context_from_token, @add_property_item, @delete_property_item, @submit, @initialize_client_context_from_name, @get_DelegatedPolicyUsers, @add_delegated_policy_user, @delete_delegated_policy_user, @initialize_client_context_from_string_sid, @get_PolicyAdministratorsName, @get_PolicyReadersName, @add_policy_administrator_name, @delete_policy_administrator_name, @add_policy_reader_name, @delete_policy_reader_name, @get_DelegatedPolicyUsersName, @add_delegated_policy_user_name, @delete_delegated_policy_user_name)
+    end
+  end
 
   @[Extern]
-  record IAzApplication, lpVtbl : IAzApplicationVtable* do
+  struct IAzApplication
     GUID = LibC::GUID.new(0x987bc7c7_u32, 0xb813_u16, 0x4d27_u16, StaticArray[0xbe_u8, 0xde_u8, 0x6b_u8, 0xa5_u8, 0xae_u8, 0x86_u8, 0x7e_u8, 0x95_u8])
+    getter lpVtbl : IAzApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2095,83 +2111,87 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzApplication2Vtable,
-    query_interface : Proc(IAzApplication2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzApplication2*, UInt32),
-    release : Proc(IAzApplication2*, UInt32),
-    get_type_info_count : Proc(IAzApplication2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzApplication2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzApplication2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzApplication2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AuthzInterfaceClsid : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_AuthzInterfaceClsid : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Version : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_GenerateAudits : Proc(IAzApplication2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_GenerateAudits : Proc(IAzApplication2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_ApplyStoreSacl : Proc(IAzApplication2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_ApplyStoreSacl : Proc(IAzApplication2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzApplication2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministrators : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReaders : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Scopes : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT),
-    open_scope : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_scope : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_scope : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Operations : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT),
-    open_operation : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_operation : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_operation : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT),
-    open_task : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_task : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ApplicationGroups : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT),
-    open_application_group : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application_group : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application_group : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Roles : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT),
-    open_role : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_role : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_role : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_token : Proc(IAzApplication2*, UInt64, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsers : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_string_sid : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministratorsName : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReadersName : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsersName : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_token2 : Proc(IAzApplication2*, UInt32, UInt32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    initialize_client_context2 : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzApplication2Vtable
+    getter query_interface : Proc(IAzApplication2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzApplication2*, UInt32)
+    getter release : Proc(IAzApplication2*, UInt32)
+    getter get_type_info_count : Proc(IAzApplication2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzApplication2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzApplication2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzApplication2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AuthzInterfaceClsid : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AuthzInterfaceClsid : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IAzApplication2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Version : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_GenerateAudits : Proc(IAzApplication2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GenerateAudits : Proc(IAzApplication2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ApplyStoreSacl : Proc(IAzApplication2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ApplyStoreSacl : Proc(IAzApplication2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzApplication2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministrators : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReaders : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Scopes : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_scope : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scope : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_scope : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Operations : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_operation : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_operation : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_operation : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_task : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_task : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationGroups : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application_group : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application_group : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application_group : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Roles : Proc(IAzApplication2*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_role : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_role : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_role : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_token : Proc(IAzApplication2*, UInt64, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzApplication2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsers : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_string_sid : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministratorsName : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReadersName : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsersName : Proc(IAzApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user_name : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_token2 : Proc(IAzApplication2*, UInt32, UInt32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context2 : Proc(IAzApplication2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_AuthzInterfaceClsid, @put_AuthzInterfaceClsid, @get_Version, @put_Version, @get_GenerateAudits, @put_GenerateAudits, @get_ApplyStoreSacl, @put_ApplyStoreSacl, @get_Writable, @get_property, @set_property, @get_PolicyAdministrators, @get_PolicyReaders, @add_policy_administrator, @delete_policy_administrator, @add_policy_reader, @delete_policy_reader, @get_Scopes, @open_scope, @create_scope, @delete_scope, @get_Operations, @open_operation, @create_operation, @delete_operation, @get_Tasks, @open_task, @create_task, @delete_task, @get_ApplicationGroups, @open_application_group, @create_application_group, @delete_application_group, @get_Roles, @open_role, @create_role, @delete_role, @initialize_client_context_from_token, @add_property_item, @delete_property_item, @submit, @initialize_client_context_from_name, @get_DelegatedPolicyUsers, @add_delegated_policy_user, @delete_delegated_policy_user, @initialize_client_context_from_string_sid, @get_PolicyAdministratorsName, @get_PolicyReadersName, @add_policy_administrator_name, @delete_policy_administrator_name, @add_policy_reader_name, @delete_policy_reader_name, @get_DelegatedPolicyUsersName, @add_delegated_policy_user_name, @delete_delegated_policy_user_name, @initialize_client_context_from_token2, @initialize_client_context2)
+    end
+  end
 
   @[Extern]
-  record IAzApplication2, lpVtbl : IAzApplication2Vtable* do
+  struct IAzApplication2
     GUID = LibC::GUID.new(0x86a68af_u32, 0xa249_u16, 0x437c_u16, StaticArray[0xb1_u8, 0x8d_u8, 0xd4_u8, 0xd8_u8, 0x6d_u8, 0x6a_u8, 0x96_u8, 0x60_u8])
+    getter lpVtbl : IAzApplication2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzApplication2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2386,23 +2406,27 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzApplicationsVtable,
-    query_interface : Proc(IAzApplications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzApplications*, UInt32),
-    release : Proc(IAzApplications*, UInt32),
-    get_type_info_count : Proc(IAzApplications*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzApplications*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzApplications*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzApplications*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IAzApplications*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzApplications*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IAzApplications*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzApplicationsVtable
+    getter query_interface : Proc(IAzApplications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzApplications*, UInt32)
+    getter release : Proc(IAzApplications*, UInt32)
+    getter get_type_info_count : Proc(IAzApplications*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzApplications*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzApplications*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzApplications*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IAzApplications*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzApplications*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IAzApplications*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IAzApplications, lpVtbl : IAzApplicationsVtable* do
+  struct IAzApplications
     GUID = LibC::GUID.new(0x929b11a9_u32, 0x95c5_u16, 0x4a84_u16, StaticArray[0xa2_u8, 0x9a_u8, 0x20_u8, 0xad_u8, 0x42_u8, 0xc2_u8, 0xf1_u8, 0x6c_u8])
+    getter lpVtbl : IAzApplicationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzApplications*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2437,32 +2461,36 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzOperationVtable,
-    query_interface : Proc(IAzOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzOperation*, UInt32),
-    release : Proc(IAzOperation*, UInt32),
-    get_type_info_count : Proc(IAzOperation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzOperation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzOperation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzOperation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzOperation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzOperation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzOperation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzOperation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzOperation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzOperation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OperationID : Proc(IAzOperation*, Int32*, Win32cr::Foundation::HRESULT),
-    put_OperationID : Proc(IAzOperation*, Int32, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzOperation*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzOperation*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzOperation*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzOperation*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IAzOperationVtable
+    getter query_interface : Proc(IAzOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzOperation*, UInt32)
+    getter release : Proc(IAzOperation*, UInt32)
+    getter get_type_info_count : Proc(IAzOperation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzOperation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzOperation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzOperation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzOperation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzOperation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzOperation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzOperation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzOperation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzOperation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OperationID : Proc(IAzOperation*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_OperationID : Proc(IAzOperation*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzOperation*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzOperation*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzOperation*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzOperation*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_OperationID, @put_OperationID, @get_Writable, @get_property, @set_property, @submit)
+    end
+  end
 
   @[Extern]
-  record IAzOperation, lpVtbl : IAzOperationVtable* do
+  struct IAzOperation
     GUID = LibC::GUID.new(0x5e56b24f_u32, 0xea01_u16, 0x4d61_u16, StaticArray[0xbe_u8, 0x44_u8, 0xc4_u8, 0x9b_u8, 0x5e_u8, 0x4e_u8, 0xaf_u8, 0x74_u8])
+    getter lpVtbl : IAzOperationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzOperation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2524,23 +2552,27 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzOperationsVtable,
-    query_interface : Proc(IAzOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzOperations*, UInt32),
-    release : Proc(IAzOperations*, UInt32),
-    get_type_info_count : Proc(IAzOperations*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IAzOperations*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzOperations*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IAzOperations*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzOperationsVtable
+    getter query_interface : Proc(IAzOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzOperations*, UInt32)
+    getter release : Proc(IAzOperations*, UInt32)
+    getter get_type_info_count : Proc(IAzOperations*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IAzOperations*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzOperations*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IAzOperations*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IAzOperations, lpVtbl : IAzOperationsVtable* do
+  struct IAzOperations
     GUID = LibC::GUID.new(0x90ef9c07_u32, 0x9706_u16, 0x49d9_u16, StaticArray[0xaf_u8, 0x80_u8, 0x4_u8, 0x38_u8, 0xa5_u8, 0xf3_u8, 0xec_u8, 0x35_u8])
+    getter lpVtbl : IAzOperationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzOperations*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2575,46 +2607,50 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzTaskVtable,
-    query_interface : Proc(IAzTask*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzTask*, UInt32),
-    release : Proc(IAzTask*, UInt32),
-    get_type_info_count : Proc(IAzTask*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzTask*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzTask*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzTask*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRule : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRule : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRuleLanguage : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRuleLanguage : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRuleImportedPath : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRuleImportedPath : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsRoleDefinition : Proc(IAzTask*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsRoleDefinition : Proc(IAzTask*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Operations : Proc(IAzTask*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzTask*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_operation : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_operation : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_task : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzTask*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IAzTaskVtable
+    getter query_interface : Proc(IAzTask*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzTask*, UInt32)
+    getter release : Proc(IAzTask*, UInt32)
+    getter get_type_info_count : Proc(IAzTask*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzTask*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzTask*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzTask*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRule : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRule : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleLanguage : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRuleLanguage : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleImportedPath : Proc(IAzTask*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRuleImportedPath : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsRoleDefinition : Proc(IAzTask*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsRoleDefinition : Proc(IAzTask*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Operations : Proc(IAzTask*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzTask*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_operation : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_operation : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_task : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzTask*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzTask*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzTask*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_BizRule, @put_BizRule, @get_BizRuleLanguage, @put_BizRuleLanguage, @get_BizRuleImportedPath, @put_BizRuleImportedPath, @get_IsRoleDefinition, @put_IsRoleDefinition, @get_Operations, @get_Tasks, @add_operation, @delete_operation, @add_task, @delete_task, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @submit)
+    end
+  end
 
   @[Extern]
-  record IAzTask, lpVtbl : IAzTaskVtable* do
+  struct IAzTask
     GUID = LibC::GUID.new(0xcb94e592_u32, 0x2e0e_u16, 0x4a6c_u16, StaticArray[0xa3_u8, 0x36_u8, 0xb8_u8, 0x9a_u8, 0x6d_u8, 0xc1_u8, 0xe3_u8, 0x88_u8])
+    getter lpVtbl : IAzTaskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzTask*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2718,23 +2754,27 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzTasksVtable,
-    query_interface : Proc(IAzTasks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzTasks*, UInt32),
-    release : Proc(IAzTasks*, UInt32),
-    get_type_info_count : Proc(IAzTasks*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzTasks*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzTasks*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzTasks*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IAzTasks*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzTasks*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IAzTasks*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzTasksVtable
+    getter query_interface : Proc(IAzTasks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzTasks*, UInt32)
+    getter release : Proc(IAzTasks*, UInt32)
+    getter get_type_info_count : Proc(IAzTasks*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzTasks*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzTasks*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzTasks*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IAzTasks*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzTasks*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IAzTasks*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IAzTasks, lpVtbl : IAzTasksVtable* do
+  struct IAzTasks
     GUID = LibC::GUID.new(0xb338ccab_u32, 0x4c85_u16, 0x4388_u16, StaticArray[0x8c_u8, 0xa_u8, 0xc5_u8, 0x85_u8, 0x92_u8, 0xba_u8, 0xd3_u8, 0x98_u8])
+    getter lpVtbl : IAzTasksVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzTasks*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2769,58 +2809,62 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzScopeVtable,
-    query_interface : Proc(IAzScope*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzScope*, UInt32),
-    release : Proc(IAzScope*, UInt32),
-    get_type_info_count : Proc(IAzScope*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzScope*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzScope*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzScope*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzScope*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministrators : Proc(IAzScope*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReaders : Proc(IAzScope*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ApplicationGroups : Proc(IAzScope*, Void**, Win32cr::Foundation::HRESULT),
-    open_application_group : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application_group : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application_group : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Roles : Proc(IAzScope*, Void**, Win32cr::Foundation::HRESULT),
-    open_role : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_role : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_role : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzScope*, Void**, Win32cr::Foundation::HRESULT),
-    open_task : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_task : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_CanBeDelegated : Proc(IAzScope*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_BizrulesWritable : Proc(IAzScope*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministratorsName : Proc(IAzScope*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReadersName : Proc(IAzScope*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator_name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator_name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader_name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader_name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IAzScopeVtable
+    getter query_interface : Proc(IAzScope*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzScope*, UInt32)
+    getter release : Proc(IAzScope*, UInt32)
+    getter get_type_info_count : Proc(IAzScope*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzScope*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzScope*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzScope*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzScope*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministrators : Proc(IAzScope*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReaders : Proc(IAzScope*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationGroups : Proc(IAzScope*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application_group : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application_group : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application_group : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Roles : Proc(IAzScope*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_role : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_role : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_role : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzScope*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_task : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_task : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzScope*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_CanBeDelegated : Proc(IAzScope*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BizrulesWritable : Proc(IAzScope*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministratorsName : Proc(IAzScope*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReadersName : Proc(IAzScope*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator_name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator_name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader_name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader_name : Proc(IAzScope*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @get_PolicyAdministrators, @get_PolicyReaders, @add_policy_administrator, @delete_policy_administrator, @add_policy_reader, @delete_policy_reader, @get_ApplicationGroups, @open_application_group, @create_application_group, @delete_application_group, @get_Roles, @open_role, @create_role, @delete_role, @get_Tasks, @open_task, @create_task, @delete_task, @submit, @get_CanBeDelegated, @get_BizrulesWritable, @get_PolicyAdministratorsName, @get_PolicyReadersName, @add_policy_administrator_name, @delete_policy_administrator_name, @add_policy_reader_name, @delete_policy_reader_name)
+    end
+  end
 
   @[Extern]
-  record IAzScope, lpVtbl : IAzScopeVtable* do
+  struct IAzScope
     GUID = LibC::GUID.new(0xe52487_u32, 0xe08d_u16, 0x4514_u16, StaticArray[0xb6_u8, 0x2e_u8, 0x87_u8, 0x7d_u8, 0x56_u8, 0x45_u8, 0xf5_u8, 0xab_u8])
+    getter lpVtbl : IAzScopeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzScope*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2960,23 +3004,27 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzScopesVtable,
-    query_interface : Proc(IAzScopes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzScopes*, UInt32),
-    release : Proc(IAzScopes*, UInt32),
-    get_type_info_count : Proc(IAzScopes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzScopes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzScopes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzScopes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IAzScopes*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzScopes*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IAzScopes*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzScopesVtable
+    getter query_interface : Proc(IAzScopes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzScopes*, UInt32)
+    getter release : Proc(IAzScopes*, UInt32)
+    getter get_type_info_count : Proc(IAzScopes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzScopes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzScopes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzScopes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IAzScopes*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzScopes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IAzScopes*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IAzScopes, lpVtbl : IAzScopesVtable* do
+  struct IAzScopes
     GUID = LibC::GUID.new(0x78e14853_u32, 0x9f5e_u16, 0x406d_u16, StaticArray[0x9b_u8, 0x91_u8, 0x6b_u8, 0xdb_u8, 0xa6_u8, 0x97_u8, 0x35_u8, 0x10_u8])
+    getter lpVtbl : IAzScopesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzScopes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3011,52 +3059,56 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzApplicationGroupVtable,
-    query_interface : Proc(IAzApplicationGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzApplicationGroup*, UInt32),
-    release : Proc(IAzApplicationGroup*, UInt32),
-    get_type_info_count : Proc(IAzApplicationGroup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzApplicationGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzApplicationGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzApplicationGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IAzApplicationGroup*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(IAzApplicationGroup*, Int32, Win32cr::Foundation::HRESULT),
-    get_LdapQuery : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LdapQuery : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AppMembers : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_AppNonMembers : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Members : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_NonMembers : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_app_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_app_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_app_non_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_app_non_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_non_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_non_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzApplicationGroup*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_member_name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_member_name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_non_member_name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_non_member_name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MembersName : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_NonMembersName : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IAzApplicationGroupVtable
+    getter query_interface : Proc(IAzApplicationGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzApplicationGroup*, UInt32)
+    getter release : Proc(IAzApplicationGroup*, UInt32)
+    getter get_type_info_count : Proc(IAzApplicationGroup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzApplicationGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzApplicationGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzApplicationGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IAzApplicationGroup*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(IAzApplicationGroup*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LdapQuery : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LdapQuery : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AppMembers : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_AppNonMembers : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Members : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_NonMembers : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_app_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_app_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_app_non_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_app_non_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_non_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_non_member : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzApplicationGroup*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzApplicationGroup*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_member_name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_member_name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_non_member_name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_non_member_name : Proc(IAzApplicationGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MembersName : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_NonMembersName : Proc(IAzApplicationGroup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Type, @put_Type, @get_LdapQuery, @put_LdapQuery, @get_AppMembers, @get_AppNonMembers, @get_Members, @get_NonMembers, @get_Description, @put_Description, @add_app_member, @delete_app_member, @add_app_non_member, @delete_app_non_member, @add_member, @delete_member, @add_non_member, @delete_non_member, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @submit, @add_member_name, @delete_member_name, @add_non_member_name, @delete_non_member_name, @get_MembersName, @get_NonMembersName)
+    end
+  end
 
   @[Extern]
-  record IAzApplicationGroup, lpVtbl : IAzApplicationGroupVtable* do
+  struct IAzApplicationGroup
     GUID = LibC::GUID.new(0xf1b744cd_u32, 0x58a6_u16, 0x4e06_u16, StaticArray[0x9f_u8, 0xbf_u8, 0x36_u8, 0xf6_u8, 0xd7_u8, 0x79_u8, 0xe2_u8, 0x1e_u8])
+    getter lpVtbl : IAzApplicationGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzApplicationGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3178,23 +3230,27 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzApplicationGroupsVtable,
-    query_interface : Proc(IAzApplicationGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzApplicationGroups*, UInt32),
-    release : Proc(IAzApplicationGroups*, UInt32),
-    get_type_info_count : Proc(IAzApplicationGroups*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzApplicationGroups*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzApplicationGroups*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzApplicationGroups*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IAzApplicationGroups*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzApplicationGroups*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IAzApplicationGroups*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzApplicationGroupsVtable
+    getter query_interface : Proc(IAzApplicationGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzApplicationGroups*, UInt32)
+    getter release : Proc(IAzApplicationGroups*, UInt32)
+    getter get_type_info_count : Proc(IAzApplicationGroups*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzApplicationGroups*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzApplicationGroups*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzApplicationGroups*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IAzApplicationGroups*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzApplicationGroups*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IAzApplicationGroups*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IAzApplicationGroups, lpVtbl : IAzApplicationGroupsVtable* do
+  struct IAzApplicationGroups
     GUID = LibC::GUID.new(0x4ce66ad5_u32, 0x9f3c_u16, 0x469d_u16, StaticArray[0xa9_u8, 0x11_u8, 0xb9_u8, 0x98_u8, 0x87_u8, 0xa7_u8, 0xe6_u8, 0x85_u8])
+    getter lpVtbl : IAzApplicationGroupsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzApplicationGroups*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3229,47 +3285,51 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzRoleVtable,
-    query_interface : Proc(IAzRole*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzRole*, UInt32),
-    release : Proc(IAzRole*, UInt32),
-    get_type_info_count : Proc(IAzRole*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzRole*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzRole*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzRole*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzRole*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzRole*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzRole*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_app_member : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_app_member : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_task : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_operation : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_operation : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_member : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_member : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzRole*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AppMembers : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Members : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Operations : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_member_name : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_member_name : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MembersName : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IAzRoleVtable
+    getter query_interface : Proc(IAzRole*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzRole*, UInt32)
+    getter release : Proc(IAzRole*, UInt32)
+    getter get_type_info_count : Proc(IAzRole*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzRole*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzRole*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzRole*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzRole*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzRole*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzRole*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_app_member : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_app_member : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_task : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_operation : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_operation : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_member : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_member : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzRole*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AppMembers : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Members : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Operations : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzRole*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_member_name : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_member_name : Proc(IAzRole*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MembersName : Proc(IAzRole*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @add_app_member, @delete_app_member, @add_task, @delete_task, @add_operation, @delete_operation, @add_member, @delete_member, @get_Writable, @get_property, @set_property, @get_AppMembers, @get_Members, @get_Operations, @get_Tasks, @add_property_item, @delete_property_item, @submit, @add_member_name, @delete_member_name, @get_MembersName)
+    end
+  end
 
   @[Extern]
-  record IAzRole, lpVtbl : IAzRoleVtable* do
+  struct IAzRole
     GUID = LibC::GUID.new(0x859e0d8d_u32, 0x62d7_u16, 0x41d8_u16, StaticArray[0xa0_u8, 0x34_u8, 0xc0_u8, 0xcd_u8, 0x5d_u8, 0x43_u8, 0xfd_u8, 0xfa_u8])
+    getter lpVtbl : IAzRoleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzRole*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3376,23 +3436,27 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzRolesVtable,
-    query_interface : Proc(IAzRoles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzRoles*, UInt32),
-    release : Proc(IAzRoles*, UInt32),
-    get_type_info_count : Proc(IAzRoles*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzRoles*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzRoles*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzRoles*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IAzRoles*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzRoles*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IAzRoles*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzRolesVtable
+    getter query_interface : Proc(IAzRoles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzRoles*, UInt32)
+    getter release : Proc(IAzRoles*, UInt32)
+    getter get_type_info_count : Proc(IAzRoles*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzRoles*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzRoles*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzRoles*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IAzRoles*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzRoles*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IAzRoles*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IAzRoles, lpVtbl : IAzRolesVtable* do
+  struct IAzRoles
     GUID = LibC::GUID.new(0x95e0f119_u32, 0x13b4_u16, 0x4dae_u16, StaticArray[0xb6_u8, 0x5f_u8, 0x2f_u8, 0x7d_u8, 0x60_u8, 0xd8_u8, 0x22_u8, 0xe4_u8])
+    getter lpVtbl : IAzRolesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzRoles*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3427,33 +3491,37 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzClientContextVtable,
-    query_interface : Proc(IAzClientContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzClientContext*, UInt32),
-    release : Proc(IAzClientContext*, UInt32),
-    get_type_info_count : Proc(IAzClientContext*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzClientContext*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzClientContext*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzClientContext*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    access_check : Proc(IAzClientContext*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_business_rule_string : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserDn : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserSamCompat : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserDisplay : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserGuid : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserCanonical : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserUpn : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserDnsSamCompat : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzClientContext*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_roles : Proc(IAzClientContext*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_RoleForAccessCheck : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RoleForAccessCheck : Proc(IAzClientContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAzClientContextVtable
+    getter query_interface : Proc(IAzClientContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzClientContext*, UInt32)
+    getter release : Proc(IAzClientContext*, UInt32)
+    getter get_type_info_count : Proc(IAzClientContext*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzClientContext*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzClientContext*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzClientContext*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter access_check : Proc(IAzClientContext*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_business_rule_string : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserDn : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserSamCompat : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserDisplay : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserGuid : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserCanonical : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserUpn : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserDnsSamCompat : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzClientContext*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_roles : Proc(IAzClientContext*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_RoleForAccessCheck : Proc(IAzClientContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RoleForAccessCheck : Proc(IAzClientContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @access_check, @get_business_rule_string, @get_UserDn, @get_UserSamCompat, @get_UserDisplay, @get_UserGuid, @get_UserCanonical, @get_UserUpn, @get_UserDnsSamCompat, @get_property, @get_roles, @get_RoleForAccessCheck, @put_RoleForAccessCheck)
+    end
+  end
 
   @[Extern]
-  record IAzClientContext, lpVtbl : IAzClientContextVtable* do
+  struct IAzClientContext
     GUID = LibC::GUID.new(0xeff1f00b_u32, 0x488a_u16, 0x466d_u16, StaticArray[0xaf_u8, 0xd9_u8, 0xa4_u8, 0x1_u8, 0xc5_u8, 0xf9_u8, 0xee_u8, 0xf5_u8])
+    getter lpVtbl : IAzClientContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzClientContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3518,39 +3586,43 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzClientContext2Vtable,
-    query_interface : Proc(IAzClientContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzClientContext2*, UInt32),
-    release : Proc(IAzClientContext2*, UInt32),
-    get_type_info_count : Proc(IAzClientContext2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzClientContext2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzClientContext2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzClientContext2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    access_check : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_business_rule_string : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserDn : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserSamCompat : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserDisplay : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserGuid : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserCanonical : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserUpn : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserDnsSamCompat : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzClientContext2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_roles : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_RoleForAccessCheck : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RoleForAccessCheck : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_assigned_scopes_page : Proc(IAzClientContext2*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_roles : Proc(IAzClientContext2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_application_groups : Proc(IAzClientContext2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_string_sids : Proc(IAzClientContext2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_LDAPQueryDN : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LDAPQueryDN : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAzClientContext2Vtable
+    getter query_interface : Proc(IAzClientContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzClientContext2*, UInt32)
+    getter release : Proc(IAzClientContext2*, UInt32)
+    getter get_type_info_count : Proc(IAzClientContext2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzClientContext2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzClientContext2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzClientContext2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter access_check : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_business_rule_string : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserDn : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserSamCompat : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserDisplay : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserGuid : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserCanonical : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserUpn : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserDnsSamCompat : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzClientContext2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_roles : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_RoleForAccessCheck : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RoleForAccessCheck : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_assigned_scopes_page : Proc(IAzClientContext2*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_roles : Proc(IAzClientContext2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_application_groups : Proc(IAzClientContext2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_string_sids : Proc(IAzClientContext2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_LDAPQueryDN : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LDAPQueryDN : Proc(IAzClientContext2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @access_check, @get_business_rule_string, @get_UserDn, @get_UserSamCompat, @get_UserDisplay, @get_UserGuid, @get_UserCanonical, @get_UserUpn, @get_UserDnsSamCompat, @get_property, @get_roles, @get_RoleForAccessCheck, @put_RoleForAccessCheck, @get_assigned_scopes_page, @add_roles, @add_application_groups, @add_string_sids, @put_LDAPQueryDN, @get_LDAPQueryDN)
+    end
+  end
 
   @[Extern]
-  record IAzClientContext2, lpVtbl : IAzClientContext2Vtable* do
+  struct IAzClientContext2
     GUID = LibC::GUID.new(0x2b0c92b8_u32, 0x208a_u16, 0x488a_u16, StaticArray[0x8f_u8, 0x81_u8, 0xe4_u8, 0xed_u8, 0xb2_u8, 0x21_u8, 0x11_u8, 0xcd_u8])
+    getter lpVtbl : IAzClientContext2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzClientContext2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3633,24 +3705,28 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzBizRuleContextVtable,
-    query_interface : Proc(IAzBizRuleContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzBizRuleContext*, UInt32),
-    release : Proc(IAzBizRuleContext*, UInt32),
-    get_type_info_count : Proc(IAzBizRuleContext*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzBizRuleContext*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzBizRuleContext*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzBizRuleContext*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_BusinessRuleResult : Proc(IAzBizRuleContext*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    put_BusinessRuleString : Proc(IAzBizRuleContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BusinessRuleString : Proc(IAzBizRuleContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_parameter : Proc(IAzBizRuleContext*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IAzBizRuleContextVtable
+    getter query_interface : Proc(IAzBizRuleContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzBizRuleContext*, UInt32)
+    getter release : Proc(IAzBizRuleContext*, UInt32)
+    getter get_type_info_count : Proc(IAzBizRuleContext*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzBizRuleContext*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzBizRuleContext*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzBizRuleContext*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_BusinessRuleResult : Proc(IAzBizRuleContext*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter put_BusinessRuleString : Proc(IAzBizRuleContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BusinessRuleString : Proc(IAzBizRuleContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_parameter : Proc(IAzBizRuleContext*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_BusinessRuleResult, @put_BusinessRuleString, @get_BusinessRuleString, @get_parameter)
+    end
+  end
 
   @[Extern]
-  record IAzBizRuleContext, lpVtbl : IAzBizRuleContextVtable* do
+  struct IAzBizRuleContext
     GUID = LibC::GUID.new(0xe192f17d_u32, 0xd59f_u16, 0x455e_u16, StaticArray[0xa1_u8, 0x52_u8, 0x94_u8, 0x3_u8, 0x16_u8, 0xcd_u8, 0x77_u8, 0xb2_u8])
+    getter lpVtbl : IAzBizRuleContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzBizRuleContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3688,26 +3764,30 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzBizRuleParametersVtable,
-    query_interface : Proc(IAzBizRuleParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzBizRuleParameters*, UInt32),
-    release : Proc(IAzBizRuleParameters*, UInt32),
-    get_type_info_count : Proc(IAzBizRuleParameters*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzBizRuleParameters*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzBizRuleParameters*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzBizRuleParameters*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add_parameter : Proc(IAzBizRuleParameters*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_parameters : Proc(IAzBizRuleParameters*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_parameter_value : Proc(IAzBizRuleParameters*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IAzBizRuleParameters*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_all : Proc(IAzBizRuleParameters*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzBizRuleParameters*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAzBizRuleParametersVtable
+    getter query_interface : Proc(IAzBizRuleParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzBizRuleParameters*, UInt32)
+    getter release : Proc(IAzBizRuleParameters*, UInt32)
+    getter get_type_info_count : Proc(IAzBizRuleParameters*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzBizRuleParameters*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzBizRuleParameters*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzBizRuleParameters*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add_parameter : Proc(IAzBizRuleParameters*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_parameters : Proc(IAzBizRuleParameters*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_parameter_value : Proc(IAzBizRuleParameters*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IAzBizRuleParameters*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_all : Proc(IAzBizRuleParameters*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzBizRuleParameters*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add_parameter, @add_parameters, @get_parameter_value, @remove, @remove_all, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IAzBizRuleParameters, lpVtbl : IAzBizRuleParametersVtable* do
+  struct IAzBizRuleParameters
     GUID = LibC::GUID.new(0xfc17685f_u32, 0xe25d_u16, 0x4dcd_u16, StaticArray[0xba_u8, 0xe1_u8, 0x27_u8, 0x6e_u8, 0xc9_u8, 0x53_u8, 0x3c_u8, 0xb5_u8])
+    getter lpVtbl : IAzBizRuleParametersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzBizRuleParameters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3751,26 +3831,30 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzBizRuleInterfacesVtable,
-    query_interface : Proc(IAzBizRuleInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzBizRuleInterfaces*, UInt32),
-    release : Proc(IAzBizRuleInterfaces*, UInt32),
-    get_type_info_count : Proc(IAzBizRuleInterfaces*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzBizRuleInterfaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzBizRuleInterfaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzBizRuleInterfaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add_interface : Proc(IAzBizRuleInterfaces*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_interfaces : Proc(IAzBizRuleInterfaces*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_interface_value : Proc(IAzBizRuleInterfaces*, Win32cr::Foundation::BSTR, Int32*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IAzBizRuleInterfaces*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_all : Proc(IAzBizRuleInterfaces*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzBizRuleInterfaces*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAzBizRuleInterfacesVtable
+    getter query_interface : Proc(IAzBizRuleInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzBizRuleInterfaces*, UInt32)
+    getter release : Proc(IAzBizRuleInterfaces*, UInt32)
+    getter get_type_info_count : Proc(IAzBizRuleInterfaces*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzBizRuleInterfaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzBizRuleInterfaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzBizRuleInterfaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add_interface : Proc(IAzBizRuleInterfaces*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_interfaces : Proc(IAzBizRuleInterfaces*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_interface_value : Proc(IAzBizRuleInterfaces*, Win32cr::Foundation::BSTR, Int32*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IAzBizRuleInterfaces*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_all : Proc(IAzBizRuleInterfaces*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzBizRuleInterfaces*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add_interface, @add_interfaces, @get_interface_value, @remove, @remove_all, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IAzBizRuleInterfaces, lpVtbl : IAzBizRuleInterfacesVtable* do
+  struct IAzBizRuleInterfaces
     GUID = LibC::GUID.new(0xe94128c7_u32, 0xe9da_u16, 0x44cc_u16, StaticArray[0xb0_u8, 0xbd_u8, 0x53_u8, 0x3_u8, 0x6f_u8, 0x3a_u8, 0xab_u8, 0x3d_u8])
+    getter lpVtbl : IAzBizRuleInterfacesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzBizRuleInterfaces*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3814,47 +3898,51 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzClientContext3Vtable,
-    query_interface : Proc(IAzClientContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzClientContext3*, UInt32),
-    release : Proc(IAzClientContext3*, UInt32),
-    get_type_info_count : Proc(IAzClientContext3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzClientContext3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzClientContext3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzClientContext3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    access_check : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_business_rule_string : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserDn : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserSamCompat : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserDisplay : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserGuid : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserCanonical : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserUpn : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserDnsSamCompat : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzClientContext3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_roles : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_RoleForAccessCheck : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RoleForAccessCheck : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_assigned_scopes_page : Proc(IAzClientContext3*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_roles : Proc(IAzClientContext3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_application_groups : Proc(IAzClientContext3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_string_sids : Proc(IAzClientContext3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_LDAPQueryDN : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LDAPQueryDN : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    access_check2 : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_in_role_assignment : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_operations : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_tasks : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_BizRuleParameters : Proc(IAzClientContext3*, Void**, Win32cr::Foundation::HRESULT),
-    get_BizRuleInterfaces : Proc(IAzClientContext3*, Void**, Win32cr::Foundation::HRESULT),
-    get_groups : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Sids : Proc(IAzClientContext3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IAzClientContext3Vtable
+    getter query_interface : Proc(IAzClientContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzClientContext3*, UInt32)
+    getter release : Proc(IAzClientContext3*, UInt32)
+    getter get_type_info_count : Proc(IAzClientContext3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzClientContext3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzClientContext3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzClientContext3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter access_check : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_business_rule_string : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserDn : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserSamCompat : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserDisplay : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserGuid : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserCanonical : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserUpn : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserDnsSamCompat : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzClientContext3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_roles : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_RoleForAccessCheck : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RoleForAccessCheck : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_assigned_scopes_page : Proc(IAzClientContext3*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_roles : Proc(IAzClientContext3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_application_groups : Proc(IAzClientContext3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_string_sids : Proc(IAzClientContext3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_LDAPQueryDN : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LDAPQueryDN : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter access_check2 : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_in_role_assignment : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_operations : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_tasks : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleParameters : Proc(IAzClientContext3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleInterfaces : Proc(IAzClientContext3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_groups : Proc(IAzClientContext3*, Win32cr::Foundation::BSTR, Win32cr::Security::Authorization::AZ_PROP_CONSTANTS, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Sids : Proc(IAzClientContext3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @access_check, @get_business_rule_string, @get_UserDn, @get_UserSamCompat, @get_UserDisplay, @get_UserGuid, @get_UserCanonical, @get_UserUpn, @get_UserDnsSamCompat, @get_property, @get_roles, @get_RoleForAccessCheck, @put_RoleForAccessCheck, @get_assigned_scopes_page, @add_roles, @add_application_groups, @add_string_sids, @put_LDAPQueryDN, @get_LDAPQueryDN, @access_check2, @is_in_role_assignment, @get_operations, @get_tasks, @get_BizRuleParameters, @get_BizRuleInterfaces, @get_groups, @get_Sids)
+    end
+  end
 
   @[Extern]
-  record IAzClientContext3, lpVtbl : IAzClientContext3Vtable* do
+  struct IAzClientContext3
     GUID = LibC::GUID.new(0x11894fde_u32, 0x1deb_u16, 0x4b4b_u16, StaticArray[0x89_u8, 0x7_u8, 0x6d_u8, 0x1c_u8, 0xda_u8, 0x1f_u8, 0x5d_u8, 0x4f_u8])
+    getter lpVtbl : IAzClientContext3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzClientContext3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3961,66 +4049,70 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzScope2Vtable,
-    query_interface : Proc(IAzScope2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzScope2*, UInt32),
-    release : Proc(IAzScope2*, UInt32),
-    get_type_info_count : Proc(IAzScope2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzScope2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzScope2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzScope2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzScope2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministrators : Proc(IAzScope2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReaders : Proc(IAzScope2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ApplicationGroups : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT),
-    open_application_group : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application_group : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application_group : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Roles : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT),
-    open_role : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_role : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_role : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT),
-    open_task : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_task : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_CanBeDelegated : Proc(IAzScope2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_BizrulesWritable : Proc(IAzScope2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministratorsName : Proc(IAzScope2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReadersName : Proc(IAzScope2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator_name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator_name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader_name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader_name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_RoleDefinitions : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT),
-    create_role_definition : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    open_role_definition : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_role_definition : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RoleAssignments : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT),
-    create_role_assignment : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    open_role_assignment : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_role_assignment : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAzScope2Vtable
+    getter query_interface : Proc(IAzScope2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzScope2*, UInt32)
+    getter release : Proc(IAzScope2*, UInt32)
+    getter get_type_info_count : Proc(IAzScope2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzScope2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzScope2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzScope2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzScope2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministrators : Proc(IAzScope2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReaders : Proc(IAzScope2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationGroups : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application_group : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application_group : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application_group : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Roles : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_role : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_role : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_role : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_task : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_task : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzScope2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_CanBeDelegated : Proc(IAzScope2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BizrulesWritable : Proc(IAzScope2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministratorsName : Proc(IAzScope2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReadersName : Proc(IAzScope2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator_name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator_name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader_name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader_name : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_RoleDefinitions : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_role_definition : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter open_role_definition : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_role_definition : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RoleAssignments : Proc(IAzScope2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_role_assignment : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter open_role_assignment : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_role_assignment : Proc(IAzScope2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @get_PolicyAdministrators, @get_PolicyReaders, @add_policy_administrator, @delete_policy_administrator, @add_policy_reader, @delete_policy_reader, @get_ApplicationGroups, @open_application_group, @create_application_group, @delete_application_group, @get_Roles, @open_role, @create_role, @delete_role, @get_Tasks, @open_task, @create_task, @delete_task, @submit, @get_CanBeDelegated, @get_BizrulesWritable, @get_PolicyAdministratorsName, @get_PolicyReadersName, @add_policy_administrator_name, @delete_policy_administrator_name, @add_policy_reader_name, @delete_policy_reader_name, @get_RoleDefinitions, @create_role_definition, @open_role_definition, @delete_role_definition, @get_RoleAssignments, @create_role_assignment, @open_role_assignment, @delete_role_assignment)
+    end
+  end
 
   @[Extern]
-  record IAzScope2, lpVtbl : IAzScope2Vtable* do
+  struct IAzScope2
     GUID = LibC::GUID.new(0xee9fe8c9_u32, 0xc9f3_u16, 0x40e2_u16, StaticArray[0xaa_u8, 0x12_u8, 0xd1_u8, 0xd8_u8, 0x59_u8, 0x97_u8, 0x27_u8, 0xfd_u8])
+    getter lpVtbl : IAzScope2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzScope2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4184,97 +4276,101 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzApplication3Vtable,
-    query_interface : Proc(IAzApplication3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzApplication3*, UInt32),
-    release : Proc(IAzApplication3*, UInt32),
-    get_type_info_count : Proc(IAzApplication3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzApplication3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzApplication3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzApplication3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AuthzInterfaceClsid : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_AuthzInterfaceClsid : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Version : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_GenerateAudits : Proc(IAzApplication3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_GenerateAudits : Proc(IAzApplication3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_ApplyStoreSacl : Proc(IAzApplication3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_ApplyStoreSacl : Proc(IAzApplication3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzApplication3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministrators : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReaders : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Scopes : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT),
-    open_scope : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_scope : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_scope : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Operations : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT),
-    open_operation : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_operation : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_operation : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT),
-    open_task : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_task : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ApplicationGroups : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT),
-    open_application_group : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_application_group : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_application_group : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Roles : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT),
-    open_role : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_role : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    delete_role : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_token : Proc(IAzApplication3*, UInt64, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsers : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_string_sid : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_PolicyAdministratorsName : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PolicyReadersName : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_policy_administrator_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_administrator_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_policy_reader_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_policy_reader_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DelegatedPolicyUsersName : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_delegated_policy_user_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_delegated_policy_user_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    initialize_client_context_from_token2 : Proc(IAzApplication3*, UInt32, UInt32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    initialize_client_context2 : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    scope_exists : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    open_scope2 : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_scope2 : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_scope2 : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RoleDefinitions : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT),
-    create_role_definition : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    open_role_definition : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_role_definition : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RoleAssignments : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT),
-    create_role_assignment : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    open_role_assignment : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_role_assignment : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRulesEnabled : Proc(IAzApplication3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_BizRulesEnabled : Proc(IAzApplication3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IAzApplication3Vtable
+    getter query_interface : Proc(IAzApplication3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzApplication3*, UInt32)
+    getter release : Proc(IAzApplication3*, UInt32)
+    getter get_type_info_count : Proc(IAzApplication3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzApplication3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzApplication3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzApplication3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AuthzInterfaceClsid : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AuthzInterfaceClsid : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IAzApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Version : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_GenerateAudits : Proc(IAzApplication3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GenerateAudits : Proc(IAzApplication3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ApplyStoreSacl : Proc(IAzApplication3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ApplyStoreSacl : Proc(IAzApplication3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzApplication3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministrators : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReaders : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Scopes : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_scope : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scope : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_scope : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Operations : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_operation : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_operation : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_operation : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_task : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_task : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationGroups : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_application_group : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_application_group : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_application_group : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Roles : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_role : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_role : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_role : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_token : Proc(IAzApplication3*, UInt64, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzApplication3*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsers : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_string_sid : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PolicyAdministratorsName : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PolicyReadersName : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_policy_administrator_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_administrator_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_policy_reader_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_policy_reader_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DelegatedPolicyUsersName : Proc(IAzApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_delegated_policy_user_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_delegated_policy_user_name : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context_from_token2 : Proc(IAzApplication3*, UInt32, UInt32, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_client_context2 : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter scope_exists : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter open_scope2 : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scope2 : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_scope2 : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RoleDefinitions : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_role_definition : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter open_role_definition : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_role_definition : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RoleAssignments : Proc(IAzApplication3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_role_assignment : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter open_role_assignment : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_role_assignment : Proc(IAzApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRulesEnabled : Proc(IAzApplication3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_BizRulesEnabled : Proc(IAzApplication3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_AuthzInterfaceClsid, @put_AuthzInterfaceClsid, @get_Version, @put_Version, @get_GenerateAudits, @put_GenerateAudits, @get_ApplyStoreSacl, @put_ApplyStoreSacl, @get_Writable, @get_property, @set_property, @get_PolicyAdministrators, @get_PolicyReaders, @add_policy_administrator, @delete_policy_administrator, @add_policy_reader, @delete_policy_reader, @get_Scopes, @open_scope, @create_scope, @delete_scope, @get_Operations, @open_operation, @create_operation, @delete_operation, @get_Tasks, @open_task, @create_task, @delete_task, @get_ApplicationGroups, @open_application_group, @create_application_group, @delete_application_group, @get_Roles, @open_role, @create_role, @delete_role, @initialize_client_context_from_token, @add_property_item, @delete_property_item, @submit, @initialize_client_context_from_name, @get_DelegatedPolicyUsers, @add_delegated_policy_user, @delete_delegated_policy_user, @initialize_client_context_from_string_sid, @get_PolicyAdministratorsName, @get_PolicyReadersName, @add_policy_administrator_name, @delete_policy_administrator_name, @add_policy_reader_name, @delete_policy_reader_name, @get_DelegatedPolicyUsersName, @add_delegated_policy_user_name, @delete_delegated_policy_user_name, @initialize_client_context_from_token2, @initialize_client_context2, @scope_exists, @open_scope2, @create_scope2, @delete_scope2, @get_RoleDefinitions, @create_role_definition, @open_role_definition, @delete_role_definition, @get_RoleAssignments, @create_role_assignment, @open_role_assignment, @delete_role_assignment, @get_BizRulesEnabled, @put_BizRulesEnabled)
+    end
+  end
 
   @[Extern]
-  record IAzApplication3, lpVtbl : IAzApplication3Vtable* do
+  struct IAzApplication3
     GUID = LibC::GUID.new(0x181c845e_u32, 0x7196_u16, 0x4a7d_u16, StaticArray[0xac_u8, 0x2e_u8, 0x2_u8, 0xc_u8, 0xb_u8, 0xb7_u8, 0xa3_u8, 0x3_u8])
+    getter lpVtbl : IAzApplication3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzApplication3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4531,33 +4627,37 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzOperation2Vtable,
-    query_interface : Proc(IAzOperation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzOperation2*, UInt32),
-    release : Proc(IAzOperation2*, UInt32),
-    get_type_info_count : Proc(IAzOperation2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzOperation2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzOperation2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzOperation2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzOperation2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzOperation2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzOperation2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzOperation2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzOperation2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzOperation2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OperationID : Proc(IAzOperation2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_OperationID : Proc(IAzOperation2*, Int32, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzOperation2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzOperation2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzOperation2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzOperation2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    role_assignments : Proc(IAzOperation2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzOperation2Vtable
+    getter query_interface : Proc(IAzOperation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzOperation2*, UInt32)
+    getter release : Proc(IAzOperation2*, UInt32)
+    getter get_type_info_count : Proc(IAzOperation2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzOperation2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzOperation2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzOperation2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzOperation2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzOperation2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzOperation2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzOperation2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzOperation2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzOperation2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OperationID : Proc(IAzOperation2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_OperationID : Proc(IAzOperation2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzOperation2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzOperation2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzOperation2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzOperation2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter role_assignments : Proc(IAzOperation2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_OperationID, @put_OperationID, @get_Writable, @get_property, @set_property, @submit, @role_assignments)
+    end
+  end
 
   @[Extern]
-  record IAzOperation2, lpVtbl : IAzOperation2Vtable* do
+  struct IAzOperation2
     GUID = LibC::GUID.new(0x1f5ea01f_u32, 0x44a2_u16, 0x4184_u16, StaticArray[0x9c_u8, 0x48_u8, 0xa7_u8, 0x5b_u8, 0x4d_u8, 0xcc_u8, 0x8c_u8, 0xcc_u8])
+    getter lpVtbl : IAzOperation2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzOperation2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4622,23 +4722,27 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzRoleDefinitionsVtable,
-    query_interface : Proc(IAzRoleDefinitions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzRoleDefinitions*, UInt32),
-    release : Proc(IAzRoleDefinitions*, UInt32),
-    get_type_info_count : Proc(IAzRoleDefinitions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzRoleDefinitions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzRoleDefinitions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzRoleDefinitions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IAzRoleDefinitions*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzRoleDefinitions*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IAzRoleDefinitions*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzRoleDefinitionsVtable
+    getter query_interface : Proc(IAzRoleDefinitions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzRoleDefinitions*, UInt32)
+    getter release : Proc(IAzRoleDefinitions*, UInt32)
+    getter get_type_info_count : Proc(IAzRoleDefinitions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzRoleDefinitions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzRoleDefinitions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzRoleDefinitions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IAzRoleDefinitions*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzRoleDefinitions*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IAzRoleDefinitions*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IAzRoleDefinitions, lpVtbl : IAzRoleDefinitionsVtable* do
+  struct IAzRoleDefinitions
     GUID = LibC::GUID.new(0x881f25a5_u32, 0xd755_u16, 0x4550_u16, StaticArray[0x95_u8, 0x7a_u8, 0xd5_u8, 0x3_u8, 0xa3_u8, 0xb3_u8, 0x40_u8, 0x1_u8])
+    getter lpVtbl : IAzRoleDefinitionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzRoleDefinitions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4673,50 +4777,54 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzRoleDefinitionVtable,
-    query_interface : Proc(IAzRoleDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzRoleDefinition*, UInt32),
-    release : Proc(IAzRoleDefinition*, UInt32),
-    get_type_info_count : Proc(IAzRoleDefinition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzRoleDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzRoleDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzRoleDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRule : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRule : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRuleLanguage : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRuleLanguage : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRuleImportedPath : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRuleImportedPath : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsRoleDefinition : Proc(IAzRoleDefinition*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsRoleDefinition : Proc(IAzRoleDefinition*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Operations : Proc(IAzRoleDefinition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzRoleDefinition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_operation : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_operation : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_task : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzRoleDefinition*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    role_assignments : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    add_role_definition : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete_role_definition : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RoleDefinitions : Proc(IAzRoleDefinition*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzRoleDefinitionVtable
+    getter query_interface : Proc(IAzRoleDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzRoleDefinition*, UInt32)
+    getter release : Proc(IAzRoleDefinition*, UInt32)
+    getter get_type_info_count : Proc(IAzRoleDefinition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzRoleDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzRoleDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzRoleDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRule : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRule : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleLanguage : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRuleLanguage : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleImportedPath : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRuleImportedPath : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsRoleDefinition : Proc(IAzRoleDefinition*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsRoleDefinition : Proc(IAzRoleDefinition*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Operations : Proc(IAzRoleDefinition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzRoleDefinition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_operation : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_operation : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_task : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzRoleDefinition*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzRoleDefinition*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter role_assignments : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter add_role_definition : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete_role_definition : Proc(IAzRoleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RoleDefinitions : Proc(IAzRoleDefinition*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_BizRule, @put_BizRule, @get_BizRuleLanguage, @put_BizRuleLanguage, @get_BizRuleImportedPath, @put_BizRuleImportedPath, @get_IsRoleDefinition, @put_IsRoleDefinition, @get_Operations, @get_Tasks, @add_operation, @delete_operation, @add_task, @delete_task, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @submit, @role_assignments, @add_role_definition, @delete_role_definition, @get_RoleDefinitions)
+    end
+  end
 
   @[Extern]
-  record IAzRoleDefinition, lpVtbl : IAzRoleDefinitionVtable* do
+  struct IAzRoleDefinition
     GUID = LibC::GUID.new(0xd97fcea1_u32, 0x2599_u16, 0x44f1_u16, StaticArray[0x9f_u8, 0xc3_u8, 0x58_u8, 0xe9_u8, 0xfb_u8, 0xe0_u8, 0x94_u8, 0x66_u8])
+    getter lpVtbl : IAzRoleDefinitionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzRoleDefinition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4832,51 +4940,55 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzRoleAssignmentVtable,
-    query_interface : Proc(IAzRoleAssignment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzRoleAssignment*, UInt32),
-    release : Proc(IAzRoleAssignment*, UInt32),
-    get_type_info_count : Proc(IAzRoleAssignment*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzRoleAssignment*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzRoleAssignment*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzRoleAssignment*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_app_member : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_app_member : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_task : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_operation : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_operation : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_member : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_member : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzRoleAssignment*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AppMembers : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Members : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Operations : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_member_name : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_member_name : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MembersName : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_role_definition : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete_role_definition : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RoleDefinitions : Proc(IAzRoleAssignment*, Void**, Win32cr::Foundation::HRESULT),
-    get_Scope : Proc(IAzRoleAssignment*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzRoleAssignmentVtable
+    getter query_interface : Proc(IAzRoleAssignment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzRoleAssignment*, UInt32)
+    getter release : Proc(IAzRoleAssignment*, UInt32)
+    getter get_type_info_count : Proc(IAzRoleAssignment*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzRoleAssignment*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzRoleAssignment*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzRoleAssignment*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_app_member : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_app_member : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_task : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_operation : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_operation : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_member : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_member : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzRoleAssignment*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AppMembers : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Members : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Operations : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzRoleAssignment*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_member_name : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_member_name : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MembersName : Proc(IAzRoleAssignment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_role_definition : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete_role_definition : Proc(IAzRoleAssignment*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RoleDefinitions : Proc(IAzRoleAssignment*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Scope : Proc(IAzRoleAssignment*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @add_app_member, @delete_app_member, @add_task, @delete_task, @add_operation, @delete_operation, @add_member, @delete_member, @get_Writable, @get_property, @set_property, @get_AppMembers, @get_Members, @get_Operations, @get_Tasks, @add_property_item, @delete_property_item, @submit, @add_member_name, @delete_member_name, @get_MembersName, @add_role_definition, @delete_role_definition, @get_RoleDefinitions, @get_Scope)
+    end
+  end
 
   @[Extern]
-  record IAzRoleAssignment, lpVtbl : IAzRoleAssignmentVtable* do
+  struct IAzRoleAssignment
     GUID = LibC::GUID.new(0x55647d31_u32, 0xd5a_u16, 0x4fa3_u16, StaticArray[0xb4_u8, 0xac_u8, 0x2b_u8, 0x5f_u8, 0x9a_u8, 0xd5_u8, 0xab_u8, 0x76_u8])
+    getter lpVtbl : IAzRoleAssignmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzRoleAssignment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4995,23 +5107,27 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzRoleAssignmentsVtable,
-    query_interface : Proc(IAzRoleAssignments*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzRoleAssignments*, UInt32),
-    release : Proc(IAzRoleAssignments*, UInt32),
-    get_type_info_count : Proc(IAzRoleAssignments*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzRoleAssignments*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzRoleAssignments*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzRoleAssignments*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IAzRoleAssignments*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAzRoleAssignments*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IAzRoleAssignments*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzRoleAssignmentsVtable
+    getter query_interface : Proc(IAzRoleAssignments*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzRoleAssignments*, UInt32)
+    getter release : Proc(IAzRoleAssignments*, UInt32)
+    getter get_type_info_count : Proc(IAzRoleAssignments*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzRoleAssignments*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzRoleAssignments*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzRoleAssignments*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IAzRoleAssignments*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAzRoleAssignments*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IAzRoleAssignments*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IAzRoleAssignments, lpVtbl : IAzRoleAssignmentsVtable* do
+  struct IAzRoleAssignments
     GUID = LibC::GUID.new(0x9c80b900_u32, 0xfceb_u16, 0x4d73_u16, StaticArray[0xa0_u8, 0xf4_u8, 0xc8_u8, 0x3b_u8, 0xb_u8, 0xbf_u8, 0x24_u8, 0x81_u8])
+    getter lpVtbl : IAzRoleAssignmentsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzRoleAssignments*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5046,22 +5162,26 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzPrincipalLocatorVtable,
-    query_interface : Proc(IAzPrincipalLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzPrincipalLocator*, UInt32),
-    release : Proc(IAzPrincipalLocator*, UInt32),
-    get_type_info_count : Proc(IAzPrincipalLocator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzPrincipalLocator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzPrincipalLocator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzPrincipalLocator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_NameResolver : Proc(IAzPrincipalLocator*, Void**, Win32cr::Foundation::HRESULT),
-    get_ObjectPicker : Proc(IAzPrincipalLocator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzPrincipalLocatorVtable
+    getter query_interface : Proc(IAzPrincipalLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzPrincipalLocator*, UInt32)
+    getter release : Proc(IAzPrincipalLocator*, UInt32)
+    getter get_type_info_count : Proc(IAzPrincipalLocator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzPrincipalLocator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzPrincipalLocator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzPrincipalLocator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_NameResolver : Proc(IAzPrincipalLocator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ObjectPicker : Proc(IAzPrincipalLocator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_NameResolver, @get_ObjectPicker)
+    end
+  end
 
   @[Extern]
-  record IAzPrincipalLocator, lpVtbl : IAzPrincipalLocatorVtable* do
+  struct IAzPrincipalLocator
     GUID = LibC::GUID.new(0xe5c3507d_u32, 0xad6a_u16, 0x4992_u16, StaticArray[0x9c_u8, 0x7f_u8, 0x74_u8, 0xab_u8, 0x48_u8, 0xb_u8, 0x44_u8, 0xcc_u8])
+    getter lpVtbl : IAzPrincipalLocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzPrincipalLocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5093,22 +5213,26 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzNameResolverVtable,
-    query_interface : Proc(IAzNameResolver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzNameResolver*, UInt32),
-    release : Proc(IAzNameResolver*, UInt32),
-    get_type_info_count : Proc(IAzNameResolver*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzNameResolver*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzNameResolver*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzNameResolver*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    name_from_sid : Proc(IAzNameResolver*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    names_from_sids : Proc(IAzNameResolver*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IAzNameResolverVtable
+    getter query_interface : Proc(IAzNameResolver*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzNameResolver*, UInt32)
+    getter release : Proc(IAzNameResolver*, UInt32)
+    getter get_type_info_count : Proc(IAzNameResolver*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzNameResolver*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzNameResolver*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzNameResolver*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter name_from_sid : Proc(IAzNameResolver*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter names_from_sids : Proc(IAzNameResolver*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @name_from_sid, @names_from_sids)
+    end
+  end
 
   @[Extern]
-  record IAzNameResolver, lpVtbl : IAzNameResolverVtable* do
+  struct IAzNameResolver
     GUID = LibC::GUID.new(0x504d0f15_u32, 0x73e2_u16, 0x43df_u16, StaticArray[0xa8_u8, 0x70_u8, 0xa6_u8, 0x4f_u8, 0x40_u8, 0x71_u8, 0x4f_u8, 0x53_u8])
+    getter lpVtbl : IAzNameResolverVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzNameResolver*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5140,22 +5264,26 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzObjectPickerVtable,
-    query_interface : Proc(IAzObjectPicker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzObjectPicker*, UInt32),
-    release : Proc(IAzObjectPicker*, UInt32),
-    get_type_info_count : Proc(IAzObjectPicker*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzObjectPicker*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzObjectPicker*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzObjectPicker*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_principals : Proc(IAzObjectPicker*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzObjectPicker*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAzObjectPickerVtable
+    getter query_interface : Proc(IAzObjectPicker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzObjectPicker*, UInt32)
+    getter release : Proc(IAzObjectPicker*, UInt32)
+    getter get_type_info_count : Proc(IAzObjectPicker*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzObjectPicker*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzObjectPicker*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzObjectPicker*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_principals : Proc(IAzObjectPicker*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzObjectPicker*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_principals, @get_Name)
+    end
+  end
 
   @[Extern]
-  record IAzObjectPicker, lpVtbl : IAzObjectPickerVtable* do
+  struct IAzObjectPicker
     GUID = LibC::GUID.new(0x63130a48_u32, 0x699a_u16, 0x42d8_u16, StaticArray[0xbf_u8, 0x1_u8, 0xc6_u8, 0x2a_u8, 0xc3_u8, 0xfb_u8, 0x79_u8, 0xf9_u8])
+    getter lpVtbl : IAzObjectPickerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzObjectPicker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5187,59 +5315,63 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzApplicationGroup2Vtable,
-    query_interface : Proc(IAzApplicationGroup2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzApplicationGroup2*, UInt32),
-    release : Proc(IAzApplicationGroup2*, UInt32),
-    get_type_info_count : Proc(IAzApplicationGroup2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzApplicationGroup2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzApplicationGroup2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzApplicationGroup2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IAzApplicationGroup2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(IAzApplicationGroup2*, Int32, Win32cr::Foundation::HRESULT),
-    get_LdapQuery : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LdapQuery : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AppMembers : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_AppNonMembers : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Members : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_NonMembers : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_app_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_app_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_app_non_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_app_non_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_non_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_non_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_member_name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_member_name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_non_member_name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_non_member_name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MembersName : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_NonMembersName : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_BizRule : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRule : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRuleLanguage : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRuleLanguage : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRuleImportedPath : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRuleImportedPath : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    role_assignments : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzApplicationGroup2Vtable
+    getter query_interface : Proc(IAzApplicationGroup2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzApplicationGroup2*, UInt32)
+    getter release : Proc(IAzApplicationGroup2*, UInt32)
+    getter get_type_info_count : Proc(IAzApplicationGroup2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzApplicationGroup2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzApplicationGroup2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzApplicationGroup2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IAzApplicationGroup2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(IAzApplicationGroup2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LdapQuery : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LdapQuery : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AppMembers : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_AppNonMembers : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Members : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_NonMembers : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_app_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_app_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_app_non_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_app_non_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_non_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_non_member : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzApplicationGroup2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_member_name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_member_name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_non_member_name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_non_member_name : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MembersName : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_NonMembersName : Proc(IAzApplicationGroup2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_BizRule : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRule : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleLanguage : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRuleLanguage : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleImportedPath : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRuleImportedPath : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter role_assignments : Proc(IAzApplicationGroup2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Type, @put_Type, @get_LdapQuery, @put_LdapQuery, @get_AppMembers, @get_AppNonMembers, @get_Members, @get_NonMembers, @get_Description, @put_Description, @add_app_member, @delete_app_member, @add_app_non_member, @delete_app_non_member, @add_member, @delete_member, @add_non_member, @delete_non_member, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @submit, @add_member_name, @delete_member_name, @add_non_member_name, @delete_non_member_name, @get_MembersName, @get_NonMembersName, @get_BizRule, @put_BizRule, @get_BizRuleLanguage, @put_BizRuleLanguage, @get_BizRuleImportedPath, @put_BizRuleImportedPath, @role_assignments)
+    end
+  end
 
   @[Extern]
-  record IAzApplicationGroup2, lpVtbl : IAzApplicationGroup2Vtable* do
+  struct IAzApplicationGroup2
     GUID = LibC::GUID.new(0x3f0613fc_u32, 0xb71a_u16, 0x464e_u16, StaticArray[0xa1_u8, 0x1d_u8, 0x5b_u8, 0x88_u8, 0x1a_u8, 0x56_u8, 0xce_u8, 0xfa_u8])
+    getter lpVtbl : IAzApplicationGroup2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzApplicationGroup2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5382,47 +5514,51 @@ module Win32cr::Security::Authorization
   end
 
   @[Extern]
-
-  record IAzTask2Vtable,
-    query_interface : Proc(IAzTask2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAzTask2*, UInt32),
-    release : Proc(IAzTask2*, UInt32),
-    get_type_info_count : Proc(IAzTask2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAzTask2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAzTask2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAzTask2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationData : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationData : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRule : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRule : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRuleLanguage : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRuleLanguage : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BizRuleImportedPath : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BizRuleImportedPath : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsRoleDefinition : Proc(IAzTask2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsRoleDefinition : Proc(IAzTask2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Operations : Proc(IAzTask2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Tasks : Proc(IAzTask2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add_operation : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_operation : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_task : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_task : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Writable : Proc(IAzTask2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_property_item : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete_property_item : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    role_assignments : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAzTask2Vtable
+    getter query_interface : Proc(IAzTask2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAzTask2*, UInt32)
+    getter release : Proc(IAzTask2*, UInt32)
+    getter get_type_info_count : Proc(IAzTask2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAzTask2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAzTask2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAzTask2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationData : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationData : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRule : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRule : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleLanguage : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRuleLanguage : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BizRuleImportedPath : Proc(IAzTask2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BizRuleImportedPath : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsRoleDefinition : Proc(IAzTask2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsRoleDefinition : Proc(IAzTask2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Operations : Proc(IAzTask2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Tasks : Proc(IAzTask2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add_operation : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_operation : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_task : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_task : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Writable : Proc(IAzTask2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_property_item : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete_property_item : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IAzTask2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter role_assignments : Proc(IAzTask2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationData, @put_ApplicationData, @get_BizRule, @put_BizRule, @get_BizRuleLanguage, @put_BizRuleLanguage, @get_BizRuleImportedPath, @put_BizRuleImportedPath, @get_IsRoleDefinition, @put_IsRoleDefinition, @get_Operations, @get_Tasks, @add_operation, @delete_operation, @add_task, @delete_task, @get_Writable, @get_property, @set_property, @add_property_item, @delete_property_item, @submit, @role_assignments)
+    end
+  end
 
   @[Extern]
-  record IAzTask2, lpVtbl : IAzTask2Vtable* do
+  struct IAzTask2
     GUID = LibC::GUID.new(0x3a9a5ee_u32, 0x48c8_u16, 0x4832_u16, StaticArray[0x90_u8, 0x25_u8, 0xaa_u8, 0xd5_u8, 0x3_u8, 0xc4_u8, 0x65_u8, 0x26_u8])
+    getter lpVtbl : IAzTask2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAzTask2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

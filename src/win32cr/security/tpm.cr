@@ -53,18 +53,22 @@ module Win32cr::Security::Tpm
   end
 
   @[Extern]
-
-  record ITpmVirtualSmartCardManagerStatusCallbackVtable,
-    query_interface : Proc(ITpmVirtualSmartCardManagerStatusCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITpmVirtualSmartCardManagerStatusCallback*, UInt32),
-    release : Proc(ITpmVirtualSmartCardManagerStatusCallback*, UInt32),
-    report_progress : Proc(ITpmVirtualSmartCardManagerStatusCallback*, Win32cr::Security::Tpm::TPMVSCMGR_STATUS, Win32cr::Foundation::HRESULT),
-    report_error : Proc(ITpmVirtualSmartCardManagerStatusCallback*, Win32cr::Security::Tpm::TPMVSCMGR_ERROR, Win32cr::Foundation::HRESULT)
-
+  struct ITpmVirtualSmartCardManagerStatusCallbackVtable
+    getter query_interface : Proc(ITpmVirtualSmartCardManagerStatusCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITpmVirtualSmartCardManagerStatusCallback*, UInt32)
+    getter release : Proc(ITpmVirtualSmartCardManagerStatusCallback*, UInt32)
+    getter report_progress : Proc(ITpmVirtualSmartCardManagerStatusCallback*, Win32cr::Security::Tpm::TPMVSCMGR_STATUS, Win32cr::Foundation::HRESULT)
+    getter report_error : Proc(ITpmVirtualSmartCardManagerStatusCallback*, Win32cr::Security::Tpm::TPMVSCMGR_ERROR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @report_progress, @report_error)
+    end
+  end
 
   @[Extern]
-  record ITpmVirtualSmartCardManagerStatusCallback, lpVtbl : ITpmVirtualSmartCardManagerStatusCallbackVtable* do
+  struct ITpmVirtualSmartCardManagerStatusCallback
     GUID = LibC::GUID.new(0x1a1bb35f_u32, 0xabb8_u16, 0x451c_u16, StaticArray[0xa1_u8, 0xae_u8, 0x33_u8, 0xd9_u8, 0x8f_u8, 0x1b_u8, 0xef_u8, 0x4a_u8])
+    getter lpVtbl : ITpmVirtualSmartCardManagerStatusCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITpmVirtualSmartCardManagerStatusCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -84,18 +88,22 @@ module Win32cr::Security::Tpm
   end
 
   @[Extern]
-
-  record ITpmVirtualSmartCardManagerVtable,
-    query_interface : Proc(ITpmVirtualSmartCardManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITpmVirtualSmartCardManager*, UInt32),
-    release : Proc(ITpmVirtualSmartCardManager*, UInt32),
-    create_virtual_smart_card : Proc(ITpmVirtualSmartCardManager*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    destroy_virtual_smart_card : Proc(ITpmVirtualSmartCardManager*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITpmVirtualSmartCardManagerVtable
+    getter query_interface : Proc(ITpmVirtualSmartCardManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITpmVirtualSmartCardManager*, UInt32)
+    getter release : Proc(ITpmVirtualSmartCardManager*, UInt32)
+    getter create_virtual_smart_card : Proc(ITpmVirtualSmartCardManager*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter destroy_virtual_smart_card : Proc(ITpmVirtualSmartCardManager*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_virtual_smart_card, @destroy_virtual_smart_card)
+    end
+  end
 
   @[Extern]
-  record ITpmVirtualSmartCardManager, lpVtbl : ITpmVirtualSmartCardManagerVtable* do
+  struct ITpmVirtualSmartCardManager
     GUID = LibC::GUID.new(0x112b1dff_u32, 0xd9dc_u16, 0x41f7_u16, StaticArray[0x86_u8, 0x9f_u8, 0xd6_u8, 0x7f_u8, 0xee_u8, 0x7c_u8, 0xb5_u8, 0x91_u8])
+    getter lpVtbl : ITpmVirtualSmartCardManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITpmVirtualSmartCardManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -115,19 +123,23 @@ module Win32cr::Security::Tpm
   end
 
   @[Extern]
-
-  record ITpmVirtualSmartCardManager2Vtable,
-    query_interface : Proc(ITpmVirtualSmartCardManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITpmVirtualSmartCardManager2*, UInt32),
-    release : Proc(ITpmVirtualSmartCardManager2*, UInt32),
-    create_virtual_smart_card : Proc(ITpmVirtualSmartCardManager2*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    destroy_virtual_smart_card : Proc(ITpmVirtualSmartCardManager2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_virtual_smart_card_with_pin_policy : Proc(ITpmVirtualSmartCardManager2*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITpmVirtualSmartCardManager2Vtable
+    getter query_interface : Proc(ITpmVirtualSmartCardManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITpmVirtualSmartCardManager2*, UInt32)
+    getter release : Proc(ITpmVirtualSmartCardManager2*, UInt32)
+    getter create_virtual_smart_card : Proc(ITpmVirtualSmartCardManager2*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter destroy_virtual_smart_card : Proc(ITpmVirtualSmartCardManager2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_virtual_smart_card_with_pin_policy : Proc(ITpmVirtualSmartCardManager2*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_virtual_smart_card, @destroy_virtual_smart_card, @create_virtual_smart_card_with_pin_policy)
+    end
+  end
 
   @[Extern]
-  record ITpmVirtualSmartCardManager2, lpVtbl : ITpmVirtualSmartCardManager2Vtable* do
+  struct ITpmVirtualSmartCardManager2
     GUID = LibC::GUID.new(0xfdf8a2b9_u32, 0x2de_u16, 0x47f4_u16, StaticArray[0xbc_u8, 0x26_u8, 0xaa_u8, 0x85_u8, 0xab_u8, 0x5e_u8, 0x52_u8, 0x67_u8])
+    getter lpVtbl : ITpmVirtualSmartCardManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITpmVirtualSmartCardManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -150,20 +162,24 @@ module Win32cr::Security::Tpm
   end
 
   @[Extern]
-
-  record ITpmVirtualSmartCardManager3Vtable,
-    query_interface : Proc(ITpmVirtualSmartCardManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITpmVirtualSmartCardManager3*, UInt32),
-    release : Proc(ITpmVirtualSmartCardManager3*, UInt32),
-    create_virtual_smart_card : Proc(ITpmVirtualSmartCardManager3*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    destroy_virtual_smart_card : Proc(ITpmVirtualSmartCardManager3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_virtual_smart_card_with_pin_policy : Proc(ITpmVirtualSmartCardManager3*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_virtual_smart_card_with_attestation : Proc(ITpmVirtualSmartCardManager3*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Security::Tpm::TPMVSC_ATTESTATION_TYPE, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITpmVirtualSmartCardManager3Vtable
+    getter query_interface : Proc(ITpmVirtualSmartCardManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITpmVirtualSmartCardManager3*, UInt32)
+    getter release : Proc(ITpmVirtualSmartCardManager3*, UInt32)
+    getter create_virtual_smart_card : Proc(ITpmVirtualSmartCardManager3*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter destroy_virtual_smart_card : Proc(ITpmVirtualSmartCardManager3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_virtual_smart_card_with_pin_policy : Proc(ITpmVirtualSmartCardManager3*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_virtual_smart_card_with_attestation : Proc(ITpmVirtualSmartCardManager3*, Win32cr::Foundation::PWSTR, UInt8, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Security::Tpm::TPMVSC_ATTESTATION_TYPE, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_virtual_smart_card, @destroy_virtual_smart_card, @create_virtual_smart_card_with_pin_policy, @create_virtual_smart_card_with_attestation)
+    end
+  end
 
   @[Extern]
-  record ITpmVirtualSmartCardManager3, lpVtbl : ITpmVirtualSmartCardManager3Vtable* do
+  struct ITpmVirtualSmartCardManager3
     GUID = LibC::GUID.new(0x3c745a97_u32, 0xf375_u16, 0x4150_u16, StaticArray[0xbe_u8, 0x17_u8, 0x59_u8, 0x50_u8, 0xf6_u8, 0x94_u8, 0xc6_u8, 0x99_u8])
+    getter lpVtbl : ITpmVirtualSmartCardManager3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITpmVirtualSmartCardManager3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

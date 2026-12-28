@@ -549,19 +549,19 @@ module Win32cr::Networking::Clustering
 
   alias PSET_RESOURCE_STATUS_ROUTINE = Proc(LibC::IntPtrT, Win32cr::Networking::Clustering::RESOURCE_STATUS*, UInt32)
 
-  alias PQUORUM_RESOURCE_LOST = Proc(LibC::IntPtrT, Void)
+  alias PQUORUM_RESOURCE_LOST = Proc(LibC::IntPtrT, Nil)
 
-  alias PLOG_EVENT_ROUTINE = Proc(LibC::IntPtrT, Win32cr::Networking::Clustering::LOG_LEVEL, Win32cr::Foundation::PWSTR, Void)
+  alias PLOG_EVENT_ROUTINE = Proc(LibC::IntPtrT, Win32cr::Networking::Clustering::LOG_LEVEL, Win32cr::Foundation::PWSTR, Nil)
 
   alias POPEN_ROUTINE = Proc(Win32cr::Foundation::PWSTR, Win32cr::System::Registry::HKEY, LibC::IntPtrT, Void*)
 
-  alias PCLOSE_ROUTINE = Proc(Void*, Void)
+  alias PCLOSE_ROUTINE = Proc(Void*, Nil)
 
   alias PONLINE_ROUTINE = Proc(Void*, Win32cr::Foundation::HANDLE*, UInt32)
 
   alias POFFLINE_ROUTINE = Proc(Void*, UInt32)
 
-  alias PTERMINATE_ROUTINE = Proc(Void*, Void)
+  alias PTERMINATE_ROUTINE = Proc(Void*, Nil)
 
   alias PIS_ALIVE_ROUTINE = Proc(Void*, Win32cr::Foundation::BOOL)
 
@@ -671,7 +671,7 @@ module Win32cr::Networking::Clustering
 
   alias PRESUTIL_DUP_PARAMETER_BLOCK = Proc(UInt8*, UInt8*, Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, UInt32)
 
-  alias PRESUTIL_FREE_PARAMETER_BLOCK = Proc(UInt8*, UInt8*, Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, Void)
+  alias PRESUTIL_FREE_PARAMETER_BLOCK = Proc(UInt8*, UInt8*, Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, Nil)
 
   alias PRESUTIL_ADD_UNKNOWN_PROPERTIES = Proc(Win32cr::System::Registry::HKEY, Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, Void*, UInt32, UInt32*, UInt32*, UInt32)
 
@@ -751,7 +751,7 @@ module Win32cr::Networking::Clustering
 
   alias PCLUSAPIClusWorkerCheckTerminate = Proc(Win32cr::Networking::Clustering::CLUS_WORKER*, Win32cr::Foundation::BOOL)
 
-  alias PCLUSAPI_CLUS_WORKER_TERMINATE = Proc(Win32cr::Networking::Clustering::CLUS_WORKER*, Void)
+  alias PCLUSAPI_CLUS_WORKER_TERMINATE = Proc(Win32cr::Networking::Clustering::CLUS_WORKER*, Nil)
 
   alias LPRESOURCE_CALLBACK = Proc(Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Networking::Clustering::HRESOURCE, Void*, UInt32)
 
@@ -4280,20 +4280,24 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IGetClusterUIInfoVtable,
-    query_interface : Proc(IGetClusterUIInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetClusterUIInfo*, UInt32),
-    release : Proc(IGetClusterUIInfo*, UInt32),
-    get_cluster_name : Proc(IGetClusterUIInfo*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    get_locale : Proc(IGetClusterUIInfo*, UInt32),
-    get_font : Proc(IGetClusterUIInfo*, Win32cr::Graphics::Gdi::HFONT),
-    get_icon : Proc(IGetClusterUIInfo*, Win32cr::UI::WindowsAndMessaging::HICON)
-
+  struct IGetClusterUIInfoVtable
+    getter query_interface : Proc(IGetClusterUIInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetClusterUIInfo*, UInt32)
+    getter release : Proc(IGetClusterUIInfo*, UInt32)
+    getter get_cluster_name : Proc(IGetClusterUIInfo*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_locale : Proc(IGetClusterUIInfo*, UInt32)
+    getter get_font : Proc(IGetClusterUIInfo*, Win32cr::Graphics::Gdi::HFONT)
+    getter get_icon : Proc(IGetClusterUIInfo*, Win32cr::UI::WindowsAndMessaging::HICON)
+    def initialize(@query_interface, @add_ref, @release, @get_cluster_name, @get_locale, @get_font, @get_icon)
+    end
+  end
 
   @[Extern]
-  record IGetClusterUIInfo, lpVtbl : IGetClusterUIInfoVtable* do
+  struct IGetClusterUIInfo
     GUID = LibC::GUID.new(0x97dede50_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IGetClusterUIInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetClusterUIInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4319,19 +4323,23 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IGetClusterDataInfoVtable,
-    query_interface : Proc(IGetClusterDataInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetClusterDataInfo*, UInt32),
-    release : Proc(IGetClusterDataInfo*, UInt32),
-    get_cluster_name : Proc(IGetClusterDataInfo*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    get_cluster_handle : Proc(IGetClusterDataInfo*, Win32cr::Networking::Clustering::HCLUSTER),
-    get_object_count : Proc(IGetClusterDataInfo*, Int32)
-
+  struct IGetClusterDataInfoVtable
+    getter query_interface : Proc(IGetClusterDataInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetClusterDataInfo*, UInt32)
+    getter release : Proc(IGetClusterDataInfo*, UInt32)
+    getter get_cluster_name : Proc(IGetClusterDataInfo*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_cluster_handle : Proc(IGetClusterDataInfo*, Win32cr::Networking::Clustering::HCLUSTER)
+    getter get_object_count : Proc(IGetClusterDataInfo*, Int32)
+    def initialize(@query_interface, @add_ref, @release, @get_cluster_name, @get_cluster_handle, @get_object_count)
+    end
+  end
 
   @[Extern]
-  record IGetClusterDataInfo, lpVtbl : IGetClusterDataInfoVtable* do
+  struct IGetClusterDataInfo
     GUID = LibC::GUID.new(0x97dede51_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IGetClusterDataInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetClusterDataInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4354,18 +4362,22 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IGetClusterObjectInfoVtable,
-    query_interface : Proc(IGetClusterObjectInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetClusterObjectInfo*, UInt32),
-    release : Proc(IGetClusterObjectInfo*, UInt32),
-    get_object_name : Proc(IGetClusterObjectInfo*, Int32, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    get_object_type : Proc(IGetClusterObjectInfo*, Int32, Win32cr::Networking::Clustering::CLUADMEX_OBJECT_TYPE)
-
+  struct IGetClusterObjectInfoVtable
+    getter query_interface : Proc(IGetClusterObjectInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetClusterObjectInfo*, UInt32)
+    getter release : Proc(IGetClusterObjectInfo*, UInt32)
+    getter get_object_name : Proc(IGetClusterObjectInfo*, Int32, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_object_type : Proc(IGetClusterObjectInfo*, Int32, Win32cr::Networking::Clustering::CLUADMEX_OBJECT_TYPE)
+    def initialize(@query_interface, @add_ref, @release, @get_object_name, @get_object_type)
+    end
+  end
 
   @[Extern]
-  record IGetClusterObjectInfo, lpVtbl : IGetClusterObjectInfoVtable* do
+  struct IGetClusterObjectInfo
     GUID = LibC::GUID.new(0x97dede52_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IGetClusterObjectInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetClusterObjectInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4385,17 +4397,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IGetClusterNodeInfoVtable,
-    query_interface : Proc(IGetClusterNodeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetClusterNodeInfo*, UInt32),
-    release : Proc(IGetClusterNodeInfo*, UInt32),
-    get_node_handle : Proc(IGetClusterNodeInfo*, Int32, Win32cr::Networking::Clustering::HNODE)
-
+  struct IGetClusterNodeInfoVtable
+    getter query_interface : Proc(IGetClusterNodeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetClusterNodeInfo*, UInt32)
+    getter release : Proc(IGetClusterNodeInfo*, UInt32)
+    getter get_node_handle : Proc(IGetClusterNodeInfo*, Int32, Win32cr::Networking::Clustering::HNODE)
+    def initialize(@query_interface, @add_ref, @release, @get_node_handle)
+    end
+  end
 
   @[Extern]
-  record IGetClusterNodeInfo, lpVtbl : IGetClusterNodeInfoVtable* do
+  struct IGetClusterNodeInfo
     GUID = LibC::GUID.new(0x97dede53_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IGetClusterNodeInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetClusterNodeInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4412,17 +4428,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IGetClusterGroupInfoVtable,
-    query_interface : Proc(IGetClusterGroupInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetClusterGroupInfo*, UInt32),
-    release : Proc(IGetClusterGroupInfo*, UInt32),
-    get_group_handle : Proc(IGetClusterGroupInfo*, Int32, Win32cr::Networking::Clustering::HGROUP)
-
+  struct IGetClusterGroupInfoVtable
+    getter query_interface : Proc(IGetClusterGroupInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetClusterGroupInfo*, UInt32)
+    getter release : Proc(IGetClusterGroupInfo*, UInt32)
+    getter get_group_handle : Proc(IGetClusterGroupInfo*, Int32, Win32cr::Networking::Clustering::HGROUP)
+    def initialize(@query_interface, @add_ref, @release, @get_group_handle)
+    end
+  end
 
   @[Extern]
-  record IGetClusterGroupInfo, lpVtbl : IGetClusterGroupInfoVtable* do
+  struct IGetClusterGroupInfo
     GUID = LibC::GUID.new(0x97dede54_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IGetClusterGroupInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetClusterGroupInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4439,19 +4459,23 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IGetClusterResourceInfoVtable,
-    query_interface : Proc(IGetClusterResourceInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetClusterResourceInfo*, UInt32),
-    release : Proc(IGetClusterResourceInfo*, UInt32),
-    get_resource_handle : Proc(IGetClusterResourceInfo*, Int32, Win32cr::Networking::Clustering::HRESOURCE),
-    get_resource_type_name : Proc(IGetClusterResourceInfo*, Int32, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    get_resource_network_name : Proc(IGetClusterResourceInfo*, Int32, Win32cr::Foundation::BSTR, UInt32*, Win32cr::Foundation::BOOL)
-
+  struct IGetClusterResourceInfoVtable
+    getter query_interface : Proc(IGetClusterResourceInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetClusterResourceInfo*, UInt32)
+    getter release : Proc(IGetClusterResourceInfo*, UInt32)
+    getter get_resource_handle : Proc(IGetClusterResourceInfo*, Int32, Win32cr::Networking::Clustering::HRESOURCE)
+    getter get_resource_type_name : Proc(IGetClusterResourceInfo*, Int32, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_resource_network_name : Proc(IGetClusterResourceInfo*, Int32, Win32cr::Foundation::BSTR, UInt32*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @get_resource_handle, @get_resource_type_name, @get_resource_network_name)
+    end
+  end
 
   @[Extern]
-  record IGetClusterResourceInfo, lpVtbl : IGetClusterResourceInfoVtable* do
+  struct IGetClusterResourceInfo
     GUID = LibC::GUID.new(0x97dede55_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IGetClusterResourceInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetClusterResourceInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4474,17 +4498,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IGetClusterNetworkInfoVtable,
-    query_interface : Proc(IGetClusterNetworkInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetClusterNetworkInfo*, UInt32),
-    release : Proc(IGetClusterNetworkInfo*, UInt32),
-    get_network_handle : Proc(IGetClusterNetworkInfo*, Int32, Win32cr::Networking::Clustering::HNETWORK)
-
+  struct IGetClusterNetworkInfoVtable
+    getter query_interface : Proc(IGetClusterNetworkInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetClusterNetworkInfo*, UInt32)
+    getter release : Proc(IGetClusterNetworkInfo*, UInt32)
+    getter get_network_handle : Proc(IGetClusterNetworkInfo*, Int32, Win32cr::Networking::Clustering::HNETWORK)
+    def initialize(@query_interface, @add_ref, @release, @get_network_handle)
+    end
+  end
 
   @[Extern]
-  record IGetClusterNetworkInfo, lpVtbl : IGetClusterNetworkInfoVtable* do
+  struct IGetClusterNetworkInfo
     GUID = LibC::GUID.new(0x97dede56_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IGetClusterNetworkInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetClusterNetworkInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4501,17 +4529,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IGetClusterNetInterfaceInfoVtable,
-    query_interface : Proc(IGetClusterNetInterfaceInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetClusterNetInterfaceInfo*, UInt32),
-    release : Proc(IGetClusterNetInterfaceInfo*, UInt32),
-    get_net_interface_handle : Proc(IGetClusterNetInterfaceInfo*, Int32, Win32cr::Networking::Clustering::HNETINTERFACE)
-
+  struct IGetClusterNetInterfaceInfoVtable
+    getter query_interface : Proc(IGetClusterNetInterfaceInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetClusterNetInterfaceInfo*, UInt32)
+    getter release : Proc(IGetClusterNetInterfaceInfo*, UInt32)
+    getter get_net_interface_handle : Proc(IGetClusterNetInterfaceInfo*, Int32, Win32cr::Networking::Clustering::HNETINTERFACE)
+    def initialize(@query_interface, @add_ref, @release, @get_net_interface_handle)
+    end
+  end
 
   @[Extern]
-  record IGetClusterNetInterfaceInfo, lpVtbl : IGetClusterNetInterfaceInfoVtable* do
+  struct IGetClusterNetInterfaceInfo
     GUID = LibC::GUID.new(0x97dede57_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IGetClusterNetInterfaceInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetClusterNetInterfaceInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4528,17 +4560,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IWCPropertySheetCallbackVtable,
-    query_interface : Proc(IWCPropertySheetCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWCPropertySheetCallback*, UInt32),
-    release : Proc(IWCPropertySheetCallback*, UInt32),
-    add_property_sheet_page : Proc(IWCPropertySheetCallback*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWCPropertySheetCallbackVtable
+    getter query_interface : Proc(IWCPropertySheetCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWCPropertySheetCallback*, UInt32)
+    getter release : Proc(IWCPropertySheetCallback*, UInt32)
+    getter add_property_sheet_page : Proc(IWCPropertySheetCallback*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_property_sheet_page)
+    end
+  end
 
   @[Extern]
-  record IWCPropertySheetCallback, lpVtbl : IWCPropertySheetCallbackVtable* do
+  struct IWCPropertySheetCallback
     GUID = LibC::GUID.new(0x97dede60_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWCPropertySheetCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWCPropertySheetCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4555,17 +4591,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IWEExtendPropertySheetVtable,
-    query_interface : Proc(IWEExtendPropertySheet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWEExtendPropertySheet*, UInt32),
-    release : Proc(IWEExtendPropertySheet*, UInt32),
-    create_property_sheet_pages : Proc(IWEExtendPropertySheet*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWEExtendPropertySheetVtable
+    getter query_interface : Proc(IWEExtendPropertySheet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWEExtendPropertySheet*, UInt32)
+    getter release : Proc(IWEExtendPropertySheet*, UInt32)
+    getter create_property_sheet_pages : Proc(IWEExtendPropertySheet*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_property_sheet_pages)
+    end
+  end
 
   @[Extern]
-  record IWEExtendPropertySheet, lpVtbl : IWEExtendPropertySheetVtable* do
+  struct IWEExtendPropertySheet
     GUID = LibC::GUID.new(0x97dede61_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWEExtendPropertySheetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWEExtendPropertySheet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4582,18 +4622,22 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IWCWizardCallbackVtable,
-    query_interface : Proc(IWCWizardCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWCWizardCallback*, UInt32),
-    release : Proc(IWCWizardCallback*, UInt32),
-    add_wizard_page : Proc(IWCWizardCallback*, Int32*, Win32cr::Foundation::HRESULT),
-    enable_next : Proc(IWCWizardCallback*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWCWizardCallbackVtable
+    getter query_interface : Proc(IWCWizardCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWCWizardCallback*, UInt32)
+    getter release : Proc(IWCWizardCallback*, UInt32)
+    getter add_wizard_page : Proc(IWCWizardCallback*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enable_next : Proc(IWCWizardCallback*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_wizard_page, @enable_next)
+    end
+  end
 
   @[Extern]
-  record IWCWizardCallback, lpVtbl : IWCWizardCallbackVtable* do
+  struct IWCWizardCallback
     GUID = LibC::GUID.new(0x97dede62_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWCWizardCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWCWizardCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4613,17 +4657,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IWEExtendWizardVtable,
-    query_interface : Proc(IWEExtendWizard*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWEExtendWizard*, UInt32),
-    release : Proc(IWEExtendWizard*, UInt32),
-    create_wizard_pages : Proc(IWEExtendWizard*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWEExtendWizardVtable
+    getter query_interface : Proc(IWEExtendWizard*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWEExtendWizard*, UInt32)
+    getter release : Proc(IWEExtendWizard*, UInt32)
+    getter create_wizard_pages : Proc(IWEExtendWizard*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_wizard_pages)
+    end
+  end
 
   @[Extern]
-  record IWEExtendWizard, lpVtbl : IWEExtendWizardVtable* do
+  struct IWEExtendWizard
     GUID = LibC::GUID.new(0x97dede63_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWEExtendWizardVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWEExtendWizard*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4640,17 +4688,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IWCContextMenuCallbackVtable,
-    query_interface : Proc(IWCContextMenuCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWCContextMenuCallback*, UInt32),
-    release : Proc(IWCContextMenuCallback*, UInt32),
-    add_extension_menu_item : Proc(IWCContextMenuCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWCContextMenuCallbackVtable
+    getter query_interface : Proc(IWCContextMenuCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWCContextMenuCallback*, UInt32)
+    getter release : Proc(IWCContextMenuCallback*, UInt32)
+    getter add_extension_menu_item : Proc(IWCContextMenuCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_extension_menu_item)
+    end
+  end
 
   @[Extern]
-  record IWCContextMenuCallback, lpVtbl : IWCContextMenuCallbackVtable* do
+  struct IWCContextMenuCallback
     GUID = LibC::GUID.new(0x97dede64_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWCContextMenuCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWCContextMenuCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4667,17 +4719,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IWEExtendContextMenuVtable,
-    query_interface : Proc(IWEExtendContextMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWEExtendContextMenu*, UInt32),
-    release : Proc(IWEExtendContextMenu*, UInt32),
-    add_context_menu_items : Proc(IWEExtendContextMenu*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWEExtendContextMenuVtable
+    getter query_interface : Proc(IWEExtendContextMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWEExtendContextMenu*, UInt32)
+    getter release : Proc(IWEExtendContextMenu*, UInt32)
+    getter add_context_menu_items : Proc(IWEExtendContextMenu*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_context_menu_items)
+    end
+  end
 
   @[Extern]
-  record IWEExtendContextMenu, lpVtbl : IWEExtendContextMenuVtable* do
+  struct IWEExtendContextMenu
     GUID = LibC::GUID.new(0x97dede65_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWEExtendContextMenuVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWEExtendContextMenu*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4694,17 +4750,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IWEInvokeCommandVtable,
-    query_interface : Proc(IWEInvokeCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWEInvokeCommand*, UInt32),
-    release : Proc(IWEInvokeCommand*, UInt32),
-    invoke_command : Proc(IWEInvokeCommand*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWEInvokeCommandVtable
+    getter query_interface : Proc(IWEInvokeCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWEInvokeCommand*, UInt32)
+    getter release : Proc(IWEInvokeCommand*, UInt32)
+    getter invoke_command : Proc(IWEInvokeCommand*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke_command)
+    end
+  end
 
   @[Extern]
-  record IWEInvokeCommand, lpVtbl : IWEInvokeCommandVtable* do
+  struct IWEInvokeCommand
     GUID = LibC::GUID.new(0x97dede66_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWEInvokeCommandVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWEInvokeCommand*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4721,18 +4781,22 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IWCWizard97CallbackVtable,
-    query_interface : Proc(IWCWizard97Callback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWCWizard97Callback*, UInt32),
-    release : Proc(IWCWizard97Callback*, UInt32),
-    add_wizard97_page : Proc(IWCWizard97Callback*, Int32*, Win32cr::Foundation::HRESULT),
-    enable_next : Proc(IWCWizard97Callback*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWCWizard97CallbackVtable
+    getter query_interface : Proc(IWCWizard97Callback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWCWizard97Callback*, UInt32)
+    getter release : Proc(IWCWizard97Callback*, UInt32)
+    getter add_wizard97_page : Proc(IWCWizard97Callback*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enable_next : Proc(IWCWizard97Callback*, Int32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_wizard97_page, @enable_next)
+    end
+  end
 
   @[Extern]
-  record IWCWizard97Callback, lpVtbl : IWCWizard97CallbackVtable* do
+  struct IWCWizard97Callback
     GUID = LibC::GUID.new(0x97dede67_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWCWizard97CallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWCWizard97Callback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4752,17 +4816,21 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record IWEExtendWizard97Vtable,
-    query_interface : Proc(IWEExtendWizard97*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWEExtendWizard97*, UInt32),
-    release : Proc(IWEExtendWizard97*, UInt32),
-    create_wizard97_pages : Proc(IWEExtendWizard97*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWEExtendWizard97Vtable
+    getter query_interface : Proc(IWEExtendWizard97*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWEExtendWizard97*, UInt32)
+    getter release : Proc(IWEExtendWizard97*, UInt32)
+    getter create_wizard97_pages : Proc(IWEExtendWizard97*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_wizard97_pages)
+    end
+  end
 
   @[Extern]
-  record IWEExtendWizard97, lpVtbl : IWEExtendWizard97Vtable* do
+  struct IWEExtendWizard97
     GUID = LibC::GUID.new(0x97dede68_u32, 0xfc6b_u16, 0x11cf_u16, StaticArray[0xb5_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa_u8, 0xb5_u8, 0x5_u8])
+    getter lpVtbl : IWEExtendWizard97Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWEExtendWizard97*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4779,23 +4847,27 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusApplicationVtable,
-    query_interface : Proc(ISClusApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusApplication*, UInt32),
-    release : Proc(ISClusApplication*, UInt32),
-    get_type_info_count : Proc(ISClusApplication*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DomainNames : Proc(ISClusApplication*, Void**, Win32cr::Foundation::HRESULT),
-    get_ClusterNames : Proc(ISClusApplication*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    open_cluster : Proc(ISClusApplication*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusApplicationVtable
+    getter query_interface : Proc(ISClusApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusApplication*, UInt32)
+    getter release : Proc(ISClusApplication*, UInt32)
+    getter get_type_info_count : Proc(ISClusApplication*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DomainNames : Proc(ISClusApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ClusterNames : Proc(ISClusApplication*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter open_cluster : Proc(ISClusApplication*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DomainNames, @get_ClusterNames, @open_cluster)
+    end
+  end
 
   @[Extern]
-  record ISClusApplication, lpVtbl : ISClusApplicationVtable* do
+  struct ISClusApplication
     GUID = LibC::GUID.new(0xf2e606e6_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4830,24 +4902,28 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISDomainNamesVtable,
-    query_interface : Proc(ISDomainNames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISDomainNames*, UInt32),
-    release : Proc(ISDomainNames*, UInt32),
-    get_type_info_count : Proc(ISDomainNames*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISDomainNames*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISDomainNames*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISDomainNames*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISDomainNames*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISDomainNames*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISDomainNames*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISDomainNames*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISDomainNamesVtable
+    getter query_interface : Proc(ISDomainNames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISDomainNames*, UInt32)
+    getter release : Proc(ISDomainNames*, UInt32)
+    getter get_type_info_count : Proc(ISDomainNames*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISDomainNames*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISDomainNames*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISDomainNames*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISDomainNames*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISDomainNames*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISDomainNames*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISDomainNames*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item)
+    end
+  end
 
   @[Extern]
-  record ISDomainNames, lpVtbl : ISDomainNamesVtable* do
+  struct ISDomainNames
     GUID = LibC::GUID.new(0xf2e606e2_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISDomainNamesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISDomainNames*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4885,25 +4961,29 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusterNamesVtable,
-    query_interface : Proc(ISClusterNames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusterNames*, UInt32),
-    release : Proc(ISClusterNames*, UInt32),
-    get_type_info_count : Proc(ISClusterNames*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusterNames*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusterNames*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusterNames*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusterNames*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusterNames*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusterNames*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusterNames*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DomainName : Proc(ISClusterNames*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusterNamesVtable
+    getter query_interface : Proc(ISClusterNames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusterNames*, UInt32)
+    getter release : Proc(ISClusterNames*, UInt32)
+    getter get_type_info_count : Proc(ISClusterNames*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusterNames*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusterNames*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusterNames*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusterNames*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusterNames*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusterNames*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusterNames*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DomainName : Proc(ISClusterNames*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @get_DomainName)
+    end
+  end
 
   @[Extern]
-  record ISClusterNames, lpVtbl : ISClusterNamesVtable* do
+  struct ISClusterNames
     GUID = LibC::GUID.new(0xf2e606ec_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusterNamesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusterNames*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4944,21 +5024,25 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusRefObjectVtable,
-    query_interface : Proc(ISClusRefObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusRefObject*, UInt32),
-    release : Proc(ISClusRefObject*, UInt32),
-    get_type_info_count : Proc(ISClusRefObject*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusRefObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusRefObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusRefObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(ISClusRefObject*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusRefObjectVtable
+    getter query_interface : Proc(ISClusRefObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusRefObject*, UInt32)
+    getter release : Proc(ISClusRefObject*, UInt32)
+    getter get_type_info_count : Proc(ISClusRefObject*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusRefObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusRefObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusRefObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(ISClusRefObject*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Handle)
+    end
+  end
 
   @[Extern]
-  record ISClusRefObject, lpVtbl : ISClusRefObjectVtable* do
+  struct ISClusRefObject
     GUID = LibC::GUID.new(0xf2e60702_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusRefObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusRefObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4987,30 +5071,34 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusVersionVtable,
-    query_interface : Proc(ISClusVersion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusVersion*, UInt32),
-    release : Proc(ISClusVersion*, UInt32),
-    get_type_info_count : Proc(ISClusVersion*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusVersion*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusVersion*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusVersion*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISClusVersion*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MajorVersion : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorVersion : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BuildNumber : Proc(ISClusVersion*, Int16*, Win32cr::Foundation::HRESULT),
-    get_VendorId : Proc(ISClusVersion*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CSDVersion : Proc(ISClusVersion*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClusterHighestVersion : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ClusterLowestVersion : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MixedVersion : Proc(ISClusVersion*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusVersionVtable
+    getter query_interface : Proc(ISClusVersion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusVersion*, UInt32)
+    getter release : Proc(ISClusVersion*, UInt32)
+    getter get_type_info_count : Proc(ISClusVersion*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusVersion*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusVersion*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusVersion*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISClusVersion*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MajorVersion : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorVersion : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BuildNumber : Proc(ISClusVersion*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_VendorId : Proc(ISClusVersion*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CSDVersion : Proc(ISClusVersion*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClusterHighestVersion : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ClusterLowestVersion : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(ISClusVersion*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MixedVersion : Proc(ISClusVersion*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_MajorVersion, @get_MinorVersion, @get_BuildNumber, @get_VendorId, @get_CSDVersion, @get_ClusterHighestVersion, @get_ClusterLowestVersion, @get_Flags, @get_MixedVersion)
+    end
+  end
 
   @[Extern]
-  record ISClusVersion, lpVtbl : ISClusVersionVtable* do
+  struct ISClusVersion
     GUID = LibC::GUID.new(0xf2e60716_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusVersionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusVersion*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5066,41 +5154,45 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusterVtable,
-    query_interface : Proc(ISCluster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCluster*, UInt32),
-    release : Proc(ISCluster*, UInt32),
-    get_type_info_count : Proc(ISCluster*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISCluster*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISCluster*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISCluster*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CommonProperties : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateProperties : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommonROProperties : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateROProperties : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(ISCluster*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    open : Proc(ISCluster*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISCluster*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(ISCluster*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    put_QuorumResource : Proc(ISCluster*, Void*, Win32cr::Foundation::HRESULT),
-    get_QuorumResource : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_QuorumLogSize : Proc(ISCluster*, Int32*, Win32cr::Foundation::HRESULT),
-    put_QuorumLogSize : Proc(ISCluster*, Int32, Win32cr::Foundation::HRESULT),
-    get_QuorumPath : Proc(ISCluster*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_QuorumPath : Proc(ISCluster*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Nodes : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_ResourceGroups : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_Resources : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_ResourceTypes : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_Networks : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT),
-    get_NetInterfaces : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusterVtable
+    getter query_interface : Proc(ISCluster*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCluster*, UInt32)
+    getter release : Proc(ISCluster*, UInt32)
+    getter get_type_info_count : Proc(ISCluster*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISCluster*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISCluster*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISCluster*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CommonProperties : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateProperties : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommonROProperties : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateROProperties : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(ISCluster*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(ISCluster*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISCluster*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(ISCluster*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_QuorumResource : Proc(ISCluster*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_QuorumResource : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_QuorumLogSize : Proc(ISCluster*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_QuorumLogSize : Proc(ISCluster*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_QuorumPath : Proc(ISCluster*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_QuorumPath : Proc(ISCluster*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Nodes : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ResourceGroups : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Resources : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ResourceTypes : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Networks : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_NetInterfaces : Proc(ISCluster*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CommonProperties, @get_PrivateProperties, @get_CommonROProperties, @get_PrivateROProperties, @get_Handle, @open, @get_Name, @put_Name, @get_Version, @put_QuorumResource, @get_QuorumResource, @get_QuorumLogSize, @put_QuorumLogSize, @get_QuorumPath, @put_QuorumPath, @get_Nodes, @get_ResourceGroups, @get_Resources, @get_ResourceTypes, @get_Networks, @get_NetInterfaces)
+    end
+  end
 
   @[Extern]
-  record ISCluster, lpVtbl : ISClusterVtable* do
+  struct ISCluster
     GUID = LibC::GUID.new(0xf2e606e4_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCluster*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5189,34 +5281,38 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusNodeVtable,
-    query_interface : Proc(ISClusNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusNode*, UInt32),
-    release : Proc(ISClusNode*, UInt32),
-    get_type_info_count : Proc(ISClusNode*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusNode*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusNode*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusNode*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CommonProperties : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateProperties : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommonROProperties : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateROProperties : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISClusNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(ISClusNode*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_NodeID : Proc(ISClusNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ISClusNode*, Win32cr::Networking::Clustering::CLUSTER_NODE_STATE*, Win32cr::Foundation::HRESULT),
-    pause : Proc(ISClusNode*, Win32cr::Foundation::HRESULT),
-    resume : Proc(ISClusNode*, Win32cr::Foundation::HRESULT),
-    evict : Proc(ISClusNode*, Win32cr::Foundation::HRESULT),
-    get_ResourceGroups : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cluster : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT),
-    get_NetInterfaces : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusNodeVtable
+    getter query_interface : Proc(ISClusNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusNode*, UInt32)
+    getter release : Proc(ISClusNode*, UInt32)
+    getter get_type_info_count : Proc(ISClusNode*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusNode*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusNode*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusNode*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CommonProperties : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateProperties : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommonROProperties : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateROProperties : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISClusNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(ISClusNode*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_NodeID : Proc(ISClusNode*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ISClusNode*, Win32cr::Networking::Clustering::CLUSTER_NODE_STATE*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(ISClusNode*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(ISClusNode*, Win32cr::Foundation::HRESULT)
+    getter evict : Proc(ISClusNode*, Win32cr::Foundation::HRESULT)
+    getter get_ResourceGroups : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cluster : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_NetInterfaces : Proc(ISClusNode*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CommonProperties, @get_PrivateProperties, @get_CommonROProperties, @get_PrivateROProperties, @get_Name, @get_Handle, @get_NodeID, @get_State, @pause, @resume, @evict, @get_ResourceGroups, @get_Cluster, @get_NetInterfaces)
+    end
+  end
 
   @[Extern]
-  record ISClusNode, lpVtbl : ISClusNodeVtable* do
+  struct ISClusNode
     GUID = LibC::GUID.new(0xf2e606f8_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusNodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusNode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5284,24 +5380,28 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusNodesVtable,
-    query_interface : Proc(ISClusNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusNodes*, UInt32),
-    release : Proc(ISClusNodes*, UInt32),
-    get_type_info_count : Proc(ISClusNodes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusNodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusNodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusNodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusNodes*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusNodes*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusNodes*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusNodes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusNodesVtable
+    getter query_interface : Proc(ISClusNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusNodes*, UInt32)
+    getter release : Proc(ISClusNodes*, UInt32)
+    getter get_type_info_count : Proc(ISClusNodes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusNodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusNodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusNodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusNodes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusNodes*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusNodes*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusNodes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item)
+    end
+  end
 
   @[Extern]
-  record ISClusNodes, lpVtbl : ISClusNodesVtable* do
+  struct ISClusNodes
     GUID = LibC::GUID.new(0xf2e606fa_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusNodesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusNodes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5339,31 +5439,35 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusNetworkVtable,
-    query_interface : Proc(ISClusNetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusNetwork*, UInt32),
-    release : Proc(ISClusNetwork*, UInt32),
-    get_type_info_count : Proc(ISClusNetwork*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusNetwork*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusNetwork*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusNetwork*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CommonProperties : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateProperties : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommonROProperties : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateROProperties : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(ISClusNetwork*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISClusNetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(ISClusNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NetworkID : Proc(ISClusNetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ISClusNetwork*, Win32cr::Networking::Clustering::CLUSTER_NETWORK_STATE*, Win32cr::Foundation::HRESULT),
-    get_NetInterfaces : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cluster : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusNetworkVtable
+    getter query_interface : Proc(ISClusNetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusNetwork*, UInt32)
+    getter release : Proc(ISClusNetwork*, UInt32)
+    getter get_type_info_count : Proc(ISClusNetwork*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusNetwork*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusNetwork*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusNetwork*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CommonProperties : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateProperties : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommonROProperties : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateROProperties : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(ISClusNetwork*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISClusNetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(ISClusNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NetworkID : Proc(ISClusNetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ISClusNetwork*, Win32cr::Networking::Clustering::CLUSTER_NETWORK_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_NetInterfaces : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cluster : Proc(ISClusNetwork*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CommonProperties, @get_PrivateProperties, @get_CommonROProperties, @get_PrivateROProperties, @get_Handle, @get_Name, @put_Name, @get_NetworkID, @get_State, @get_NetInterfaces, @get_Cluster)
+    end
+  end
 
   @[Extern]
-  record ISClusNetwork, lpVtbl : ISClusNetworkVtable* do
+  struct ISClusNetwork
     GUID = LibC::GUID.new(0xf2e606f2_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusNetworkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusNetwork*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5422,24 +5526,28 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusNetworksVtable,
-    query_interface : Proc(ISClusNetworks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusNetworks*, UInt32),
-    release : Proc(ISClusNetworks*, UInt32),
-    get_type_info_count : Proc(ISClusNetworks*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusNetworks*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusNetworks*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusNetworks*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusNetworks*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusNetworks*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusNetworks*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusNetworks*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusNetworksVtable
+    getter query_interface : Proc(ISClusNetworks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusNetworks*, UInt32)
+    getter release : Proc(ISClusNetworks*, UInt32)
+    getter get_type_info_count : Proc(ISClusNetworks*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusNetworks*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusNetworks*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusNetworks*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusNetworks*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusNetworks*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusNetworks*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusNetworks*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item)
+    end
+  end
 
   @[Extern]
-  record ISClusNetworks, lpVtbl : ISClusNetworksVtable* do
+  struct ISClusNetworks
     GUID = LibC::GUID.new(0xf2e606f4_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusNetworksVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusNetworks*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5477,28 +5585,32 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusNetInterfaceVtable,
-    query_interface : Proc(ISClusNetInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusNetInterface*, UInt32),
-    release : Proc(ISClusNetInterface*, UInt32),
-    get_type_info_count : Proc(ISClusNetInterface*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusNetInterface*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusNetInterface*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusNetInterface*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CommonProperties : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateProperties : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommonROProperties : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateROProperties : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISClusNetInterface*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(ISClusNetInterface*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ISClusNetInterface*, Win32cr::Networking::Clustering::CLUSTER_NETINTERFACE_STATE*, Win32cr::Foundation::HRESULT),
-    get_Cluster : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusNetInterfaceVtable
+    getter query_interface : Proc(ISClusNetInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusNetInterface*, UInt32)
+    getter release : Proc(ISClusNetInterface*, UInt32)
+    getter get_type_info_count : Proc(ISClusNetInterface*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusNetInterface*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusNetInterface*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusNetInterface*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CommonProperties : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateProperties : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommonROProperties : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateROProperties : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISClusNetInterface*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(ISClusNetInterface*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ISClusNetInterface*, Win32cr::Networking::Clustering::CLUSTER_NETINTERFACE_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Cluster : Proc(ISClusNetInterface*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CommonProperties, @get_PrivateProperties, @get_CommonROProperties, @get_PrivateROProperties, @get_Name, @get_Handle, @get_State, @get_Cluster)
+    end
+  end
 
   @[Extern]
-  record ISClusNetInterface, lpVtbl : ISClusNetInterfaceVtable* do
+  struct ISClusNetInterface
     GUID = LibC::GUID.new(0xf2e606ee_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusNetInterfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusNetInterface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5548,24 +5660,28 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusNetInterfacesVtable,
-    query_interface : Proc(ISClusNetInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusNetInterfaces*, UInt32),
-    release : Proc(ISClusNetInterfaces*, UInt32),
-    get_type_info_count : Proc(ISClusNetInterfaces*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusNetInterfaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusNetInterfaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusNetInterfaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusNetInterfaces*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusNetInterfaces*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusNetInterfaces*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusNetInterfaces*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusNetInterfacesVtable
+    getter query_interface : Proc(ISClusNetInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusNetInterfaces*, UInt32)
+    getter release : Proc(ISClusNetInterfaces*, UInt32)
+    getter get_type_info_count : Proc(ISClusNetInterfaces*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusNetInterfaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusNetInterfaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusNetInterfaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusNetInterfaces*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusNetInterfaces*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusNetInterfaces*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusNetInterfaces*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item)
+    end
+  end
 
   @[Extern]
-  record ISClusNetInterfaces, lpVtbl : ISClusNetInterfacesVtable* do
+  struct ISClusNetInterfaces
     GUID = LibC::GUID.new(0xf2e606f0_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusNetInterfacesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusNetInterfaces*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5603,24 +5719,28 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusNodeNetInterfacesVtable,
-    query_interface : Proc(ISClusNodeNetInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusNodeNetInterfaces*, UInt32),
-    release : Proc(ISClusNodeNetInterfaces*, UInt32),
-    get_type_info_count : Proc(ISClusNodeNetInterfaces*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusNodeNetInterfaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusNodeNetInterfaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusNodeNetInterfaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusNodeNetInterfaces*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusNodeNetInterfaces*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusNodeNetInterfaces*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusNodeNetInterfaces*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusNodeNetInterfacesVtable
+    getter query_interface : Proc(ISClusNodeNetInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusNodeNetInterfaces*, UInt32)
+    getter release : Proc(ISClusNodeNetInterfaces*, UInt32)
+    getter get_type_info_count : Proc(ISClusNodeNetInterfaces*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusNodeNetInterfaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusNodeNetInterfaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusNodeNetInterfaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusNodeNetInterfaces*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusNodeNetInterfaces*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusNodeNetInterfaces*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusNodeNetInterfaces*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item)
+    end
+  end
 
   @[Extern]
-  record ISClusNodeNetInterfaces, lpVtbl : ISClusNodeNetInterfacesVtable* do
+  struct ISClusNodeNetInterfaces
     GUID = LibC::GUID.new(0xf2e606fc_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusNodeNetInterfacesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusNodeNetInterfaces*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5658,24 +5778,28 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusNetworkNetInterfacesVtable,
-    query_interface : Proc(ISClusNetworkNetInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusNetworkNetInterfaces*, UInt32),
-    release : Proc(ISClusNetworkNetInterfaces*, UInt32),
-    get_type_info_count : Proc(ISClusNetworkNetInterfaces*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusNetworkNetInterfaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusNetworkNetInterfaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusNetworkNetInterfaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusNetworkNetInterfaces*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusNetworkNetInterfaces*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusNetworkNetInterfaces*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusNetworkNetInterfaces*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusNetworkNetInterfacesVtable
+    getter query_interface : Proc(ISClusNetworkNetInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusNetworkNetInterfaces*, UInt32)
+    getter release : Proc(ISClusNetworkNetInterfaces*, UInt32)
+    getter get_type_info_count : Proc(ISClusNetworkNetInterfaces*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusNetworkNetInterfaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusNetworkNetInterfaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusNetworkNetInterfaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusNetworkNetInterfaces*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusNetworkNetInterfaces*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusNetworkNetInterfaces*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusNetworkNetInterfaces*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item)
+    end
+  end
 
   @[Extern]
-  record ISClusNetworkNetInterfaces, lpVtbl : ISClusNetworkNetInterfacesVtable* do
+  struct ISClusNetworkNetInterfaces
     GUID = LibC::GUID.new(0xf2e606f6_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusNetworkNetInterfacesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusNetworkNetInterfaces*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5713,36 +5837,40 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResGroupVtable,
-    query_interface : Proc(ISClusResGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResGroup*, UInt32),
-    release : Proc(ISClusResGroup*, UInt32),
-    get_type_info_count : Proc(ISClusResGroup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CommonProperties : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateProperties : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommonROProperties : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateROProperties : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(ISClusResGroup*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISClusResGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(ISClusResGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ISClusResGroup*, Win32cr::Networking::Clustering::CLUSTER_GROUP_STATE*, Win32cr::Foundation::HRESULT),
-    get_OwnerNode : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_Resources : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_PreferredOwnerNodes : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(ISClusResGroup*, Win32cr::Foundation::HRESULT),
-    online : Proc(ISClusResGroup*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    move : Proc(ISClusResGroup*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    offline : Proc(ISClusResGroup*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Cluster : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResGroupVtable
+    getter query_interface : Proc(ISClusResGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResGroup*, UInt32)
+    getter release : Proc(ISClusResGroup*, UInt32)
+    getter get_type_info_count : Proc(ISClusResGroup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CommonProperties : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateProperties : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommonROProperties : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateROProperties : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(ISClusResGroup*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISClusResGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(ISClusResGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ISClusResGroup*, Win32cr::Networking::Clustering::CLUSTER_GROUP_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_OwnerNode : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Resources : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PreferredOwnerNodes : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ISClusResGroup*, Win32cr::Foundation::HRESULT)
+    getter online : Proc(ISClusResGroup*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(ISClusResGroup*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter offline : Proc(ISClusResGroup*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Cluster : Proc(ISClusResGroup*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CommonProperties, @get_PrivateProperties, @get_CommonROProperties, @get_PrivateROProperties, @get_Handle, @get_Name, @put_Name, @get_State, @get_OwnerNode, @get_Resources, @get_PreferredOwnerNodes, @delete, @online, @move, @offline, @get_Cluster)
+    end
+  end
 
   @[Extern]
-  record ISClusResGroup, lpVtbl : ISClusResGroupVtable* do
+  struct ISClusResGroup
     GUID = LibC::GUID.new(0xf2e60706_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5816,26 +5944,30 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResGroupsVtable,
-    query_interface : Proc(ISClusResGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResGroups*, UInt32),
-    release : Proc(ISClusResGroups*, UInt32),
-    get_type_info_count : Proc(ISClusResGroups*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResGroups*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResGroups*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResGroups*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResGroups*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResGroups*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResGroups*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResGroups*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusResGroups*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(ISClusResGroups*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResGroupsVtable
+    getter query_interface : Proc(ISClusResGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResGroups*, UInt32)
+    getter release : Proc(ISClusResGroups*, UInt32)
+    getter get_type_info_count : Proc(ISClusResGroups*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResGroups*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResGroups*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResGroups*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResGroups*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResGroups*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResGroups*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResGroups*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusResGroups*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(ISClusResGroups*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @create_item, @delete_item)
+    end
+  end
 
   @[Extern]
-  record ISClusResGroups, lpVtbl : ISClusResGroupsVtable* do
+  struct ISClusResGroups
     GUID = LibC::GUID.new(0xf2e60708_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResGroupsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResGroups*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5879,52 +6011,56 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResourceVtable,
-    query_interface : Proc(ISClusResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResource*, UInt32),
-    release : Proc(ISClusResource*, UInt32),
-    get_type_info_count : Proc(ISClusResource*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResource*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResource*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResource*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CommonProperties : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateProperties : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommonROProperties : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateROProperties : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(ISClusResource*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISClusResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(ISClusResource*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ISClusResource*, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_STATE*, Win32cr::Foundation::HRESULT),
-    get_CoreFlag : Proc(ISClusResource*, Win32cr::Networking::Clustering::CLUS_FLAGS*, Win32cr::Foundation::HRESULT),
-    become_quorum_resource : Proc(ISClusResource*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(ISClusResource*, Win32cr::Foundation::HRESULT),
-    fail : Proc(ISClusResource*, Win32cr::Foundation::HRESULT),
-    online : Proc(ISClusResource*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    offline : Proc(ISClusResource*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    change_resource_group : Proc(ISClusResource*, Void*, Win32cr::Foundation::HRESULT),
-    add_resource_node : Proc(ISClusResource*, Void*, Win32cr::Foundation::HRESULT),
-    remove_resource_node : Proc(ISClusResource*, Void*, Win32cr::Foundation::HRESULT),
-    can_resource_be_dependent : Proc(ISClusResource*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PossibleOwnerNodes : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_Dependencies : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_Dependents : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_Group : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_OwnerNode : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cluster : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_ClassInfo : Proc(ISClusResource*, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CLASS*, Win32cr::Foundation::HRESULT),
-    get_Disk : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_RegistryKeys : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_CryptoKeys : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_TypeName : Proc(ISClusResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_MaintenanceMode : Proc(ISClusResource*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_MaintenanceMode : Proc(ISClusResource*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResourceVtable
+    getter query_interface : Proc(ISClusResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResource*, UInt32)
+    getter release : Proc(ISClusResource*, UInt32)
+    getter get_type_info_count : Proc(ISClusResource*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResource*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResource*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResource*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CommonProperties : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateProperties : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommonROProperties : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateROProperties : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(ISClusResource*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISClusResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(ISClusResource*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ISClusResource*, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_CoreFlag : Proc(ISClusResource*, Win32cr::Networking::Clustering::CLUS_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter become_quorum_resource : Proc(ISClusResource*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ISClusResource*, Win32cr::Foundation::HRESULT)
+    getter fail : Proc(ISClusResource*, Win32cr::Foundation::HRESULT)
+    getter online : Proc(ISClusResource*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter offline : Proc(ISClusResource*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter change_resource_group : Proc(ISClusResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_resource_node : Proc(ISClusResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_resource_node : Proc(ISClusResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter can_resource_be_dependent : Proc(ISClusResource*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PossibleOwnerNodes : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Dependencies : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Dependents : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Group : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_OwnerNode : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cluster : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ClassInfo : Proc(ISClusResource*, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CLASS*, Win32cr::Foundation::HRESULT)
+    getter get_Disk : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RegistryKeys : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CryptoKeys : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TypeName : Proc(ISClusResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ISClusResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MaintenanceMode : Proc(ISClusResource*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MaintenanceMode : Proc(ISClusResource*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CommonProperties, @get_PrivateProperties, @get_CommonROProperties, @get_PrivateROProperties, @get_Handle, @get_Name, @put_Name, @get_State, @get_CoreFlag, @become_quorum_resource, @delete, @fail, @online, @offline, @change_resource_group, @add_resource_node, @remove_resource_node, @can_resource_be_dependent, @get_PossibleOwnerNodes, @get_Dependencies, @get_Dependents, @get_Group, @get_OwnerNode, @get_Cluster, @get_ClassInfo, @get_Disk, @get_RegistryKeys, @get_CryptoKeys, @get_TypeName, @get_Type, @get_MaintenanceMode, @put_MaintenanceMode)
+    end
+  end
 
   @[Extern]
-  record ISClusResource, lpVtbl : ISClusResourceVtable* do
+  struct ISClusResource
     GUID = LibC::GUID.new(0xf2e6070a_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6046,28 +6182,32 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResDependenciesVtable,
-    query_interface : Proc(ISClusResDependencies*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResDependencies*, UInt32),
-    release : Proc(ISClusResDependencies*, UInt32),
-    get_type_info_count : Proc(ISClusResDependencies*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResDependencies*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResDependencies*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResDependencies*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResDependencies*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResDependencies*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResDependencies*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResDependencies*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusResDependencies*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(ISClusResDependencies*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_item : Proc(ISClusResDependencies*, Void*, Win32cr::Foundation::HRESULT),
-    remove_item : Proc(ISClusResDependencies*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResDependenciesVtable
+    getter query_interface : Proc(ISClusResDependencies*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResDependencies*, UInt32)
+    getter release : Proc(ISClusResDependencies*, UInt32)
+    getter get_type_info_count : Proc(ISClusResDependencies*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResDependencies*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResDependencies*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResDependencies*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResDependencies*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResDependencies*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResDependencies*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResDependencies*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusResDependencies*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(ISClusResDependencies*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_item : Proc(ISClusResDependencies*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_item : Proc(ISClusResDependencies*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @create_item, @delete_item, @add_item, @remove_item)
+    end
+  end
 
   @[Extern]
-  record ISClusResDependencies, lpVtbl : ISClusResDependenciesVtable* do
+  struct ISClusResDependencies
     GUID = LibC::GUID.new(0xf2e60704_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResDependenciesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResDependencies*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6117,26 +6257,30 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResGroupResourcesVtable,
-    query_interface : Proc(ISClusResGroupResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResGroupResources*, UInt32),
-    release : Proc(ISClusResGroupResources*, UInt32),
-    get_type_info_count : Proc(ISClusResGroupResources*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResGroupResources*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResGroupResources*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResGroupResources*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResGroupResources*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResGroupResources*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResGroupResources*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResGroupResources*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusResGroupResources*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(ISClusResGroupResources*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResGroupResourcesVtable
+    getter query_interface : Proc(ISClusResGroupResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResGroupResources*, UInt32)
+    getter release : Proc(ISClusResGroupResources*, UInt32)
+    getter get_type_info_count : Proc(ISClusResGroupResources*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResGroupResources*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResGroupResources*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResGroupResources*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResGroupResources*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResGroupResources*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResGroupResources*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResGroupResources*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusResGroupResources*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(ISClusResGroupResources*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @create_item, @delete_item)
+    end
+  end
 
   @[Extern]
-  record ISClusResGroupResources, lpVtbl : ISClusResGroupResourcesVtable* do
+  struct ISClusResGroupResources
     GUID = LibC::GUID.new(0xf2e606ea_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResGroupResourcesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResGroupResources*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6180,26 +6324,30 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResTypeResourcesVtable,
-    query_interface : Proc(ISClusResTypeResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResTypeResources*, UInt32),
-    release : Proc(ISClusResTypeResources*, UInt32),
-    get_type_info_count : Proc(ISClusResTypeResources*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResTypeResources*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResTypeResources*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResTypeResources*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResTypeResources*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResTypeResources*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResTypeResources*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResTypeResources*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusResTypeResources*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(ISClusResTypeResources*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResTypeResourcesVtable
+    getter query_interface : Proc(ISClusResTypeResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResTypeResources*, UInt32)
+    getter release : Proc(ISClusResTypeResources*, UInt32)
+    getter get_type_info_count : Proc(ISClusResTypeResources*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResTypeResources*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResTypeResources*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResTypeResources*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResTypeResources*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResTypeResources*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResTypeResources*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResTypeResources*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusResTypeResources*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(ISClusResTypeResources*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @create_item, @delete_item)
+    end
+  end
 
   @[Extern]
-  record ISClusResTypeResources, lpVtbl : ISClusResTypeResourcesVtable* do
+  struct ISClusResTypeResources
     GUID = LibC::GUID.new(0xf2e60714_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResTypeResourcesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResTypeResources*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6243,26 +6391,30 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResourcesVtable,
-    query_interface : Proc(ISClusResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResources*, UInt32),
-    release : Proc(ISClusResources*, UInt32),
-    get_type_info_count : Proc(ISClusResources*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResources*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResources*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResources*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResources*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResources*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResources*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResources*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusResources*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(ISClusResources*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResourcesVtable
+    getter query_interface : Proc(ISClusResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResources*, UInt32)
+    getter release : Proc(ISClusResources*, UInt32)
+    getter get_type_info_count : Proc(ISClusResources*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResources*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResources*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResources*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResources*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResources*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResources*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResources*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusResources*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(ISClusResources*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @create_item, @delete_item)
+    end
+  end
 
   @[Extern]
-  record ISClusResources, lpVtbl : ISClusResourcesVtable* do
+  struct ISClusResources
     GUID = LibC::GUID.new(0xf2e6070c_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResourcesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResources*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6306,29 +6458,33 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResGroupPreferredOwnerNodesVtable,
-    query_interface : Proc(ISClusResGroupPreferredOwnerNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResGroupPreferredOwnerNodes*, UInt32),
-    release : Proc(ISClusResGroupPreferredOwnerNodes*, UInt32),
-    get_type_info_count : Proc(ISClusResGroupPreferredOwnerNodes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResGroupPreferredOwnerNodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResGroupPreferredOwnerNodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResGroupPreferredOwnerNodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResGroupPreferredOwnerNodes*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResGroupPreferredOwnerNodes*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    insert_item : Proc(ISClusResGroupPreferredOwnerNodes*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    remove_item : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Modified : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::Foundation::HRESULT),
-    add_item : Proc(ISClusResGroupPreferredOwnerNodes*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResGroupPreferredOwnerNodesVtable
+    getter query_interface : Proc(ISClusResGroupPreferredOwnerNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResGroupPreferredOwnerNodes*, UInt32)
+    getter release : Proc(ISClusResGroupPreferredOwnerNodes*, UInt32)
+    getter get_type_info_count : Proc(ISClusResGroupPreferredOwnerNodes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResGroupPreferredOwnerNodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResGroupPreferredOwnerNodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResGroupPreferredOwnerNodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResGroupPreferredOwnerNodes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResGroupPreferredOwnerNodes*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_item : Proc(ISClusResGroupPreferredOwnerNodes*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter remove_item : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Modified : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(ISClusResGroupPreferredOwnerNodes*, Win32cr::Foundation::HRESULT)
+    getter add_item : Proc(ISClusResGroupPreferredOwnerNodes*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @insert_item, @remove_item, @get_Modified, @save_changes, @add_item)
+    end
+  end
 
   @[Extern]
-  record ISClusResGroupPreferredOwnerNodes, lpVtbl : ISClusResGroupPreferredOwnerNodesVtable* do
+  struct ISClusResGroupPreferredOwnerNodes
     GUID = LibC::GUID.new(0xf2e606e8_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResGroupPreferredOwnerNodesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResGroupPreferredOwnerNodes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6381,27 +6537,31 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResPossibleOwnerNodesVtable,
-    query_interface : Proc(ISClusResPossibleOwnerNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResPossibleOwnerNodes*, UInt32),
-    release : Proc(ISClusResPossibleOwnerNodes*, UInt32),
-    get_type_info_count : Proc(ISClusResPossibleOwnerNodes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResPossibleOwnerNodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResPossibleOwnerNodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResPossibleOwnerNodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResPossibleOwnerNodes*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResPossibleOwnerNodes*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResPossibleOwnerNodes*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResPossibleOwnerNodes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    add_item : Proc(ISClusResPossibleOwnerNodes*, Void*, Win32cr::Foundation::HRESULT),
-    remove_item : Proc(ISClusResPossibleOwnerNodes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Modified : Proc(ISClusResPossibleOwnerNodes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResPossibleOwnerNodesVtable
+    getter query_interface : Proc(ISClusResPossibleOwnerNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResPossibleOwnerNodes*, UInt32)
+    getter release : Proc(ISClusResPossibleOwnerNodes*, UInt32)
+    getter get_type_info_count : Proc(ISClusResPossibleOwnerNodes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResPossibleOwnerNodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResPossibleOwnerNodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResPossibleOwnerNodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResPossibleOwnerNodes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResPossibleOwnerNodes*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResPossibleOwnerNodes*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResPossibleOwnerNodes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter add_item : Proc(ISClusResPossibleOwnerNodes*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_item : Proc(ISClusResPossibleOwnerNodes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Modified : Proc(ISClusResPossibleOwnerNodes*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @add_item, @remove_item, @get_Modified)
+    end
+  end
 
   @[Extern]
-  record ISClusResPossibleOwnerNodes, lpVtbl : ISClusResPossibleOwnerNodesVtable* do
+  struct ISClusResPossibleOwnerNodes
     GUID = LibC::GUID.new(0xf2e6070e_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResPossibleOwnerNodesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResPossibleOwnerNodes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6448,24 +6608,28 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResTypePossibleOwnerNodesVtable,
-    query_interface : Proc(ISClusResTypePossibleOwnerNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResTypePossibleOwnerNodes*, UInt32),
-    release : Proc(ISClusResTypePossibleOwnerNodes*, UInt32),
-    get_type_info_count : Proc(ISClusResTypePossibleOwnerNodes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResTypePossibleOwnerNodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResTypePossibleOwnerNodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResTypePossibleOwnerNodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResTypePossibleOwnerNodes*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResTypePossibleOwnerNodes*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResTypePossibleOwnerNodes*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResTypePossibleOwnerNodes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResTypePossibleOwnerNodesVtable
+    getter query_interface : Proc(ISClusResTypePossibleOwnerNodes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResTypePossibleOwnerNodes*, UInt32)
+    getter release : Proc(ISClusResTypePossibleOwnerNodes*, UInt32)
+    getter get_type_info_count : Proc(ISClusResTypePossibleOwnerNodes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResTypePossibleOwnerNodes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResTypePossibleOwnerNodes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResTypePossibleOwnerNodes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResTypePossibleOwnerNodes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResTypePossibleOwnerNodes*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResTypePossibleOwnerNodes*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResTypePossibleOwnerNodes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item)
+    end
+  end
 
   @[Extern]
-  record ISClusResTypePossibleOwnerNodes, lpVtbl : ISClusResTypePossibleOwnerNodesVtable* do
+  struct ISClusResTypePossibleOwnerNodes
     GUID = LibC::GUID.new(0xf2e60718_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResTypePossibleOwnerNodesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResTypePossibleOwnerNodes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6503,30 +6667,34 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResTypeVtable,
-    query_interface : Proc(ISClusResType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResType*, UInt32),
-    release : Proc(ISClusResType*, UInt32),
-    get_type_info_count : Proc(ISClusResType*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResType*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResType*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResType*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CommonProperties : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateProperties : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommonROProperties : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrivateROProperties : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISClusResType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    delete : Proc(ISClusResType*, Win32cr::Foundation::HRESULT),
-    get_Cluster : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT),
-    get_Resources : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT),
-    get_PossibleOwnerNodes : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT),
-    get_AvailableDisks : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResTypeVtable
+    getter query_interface : Proc(ISClusResType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResType*, UInt32)
+    getter release : Proc(ISClusResType*, UInt32)
+    getter get_type_info_count : Proc(ISClusResType*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResType*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResType*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResType*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CommonProperties : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateProperties : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommonROProperties : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrivateROProperties : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISClusResType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ISClusResType*, Win32cr::Foundation::HRESULT)
+    getter get_Cluster : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Resources : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PossibleOwnerNodes : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AvailableDisks : Proc(ISClusResType*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CommonProperties, @get_PrivateProperties, @get_CommonROProperties, @get_PrivateROProperties, @get_Name, @delete, @get_Cluster, @get_Resources, @get_PossibleOwnerNodes, @get_AvailableDisks)
+    end
+  end
 
   @[Extern]
-  record ISClusResType, lpVtbl : ISClusResTypeVtable* do
+  struct ISClusResType
     GUID = LibC::GUID.new(0xf2e60710_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResType*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6582,26 +6750,30 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResTypesVtable,
-    query_interface : Proc(ISClusResTypes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResTypes*, UInt32),
-    release : Proc(ISClusResTypes*, UInt32),
-    get_type_info_count : Proc(ISClusResTypes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResTypes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResTypes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResTypes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResTypes*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResTypes*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResTypes*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResTypes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusResTypes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(ISClusResTypes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResTypesVtable
+    getter query_interface : Proc(ISClusResTypes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResTypes*, UInt32)
+    getter release : Proc(ISClusResTypes*, UInt32)
+    getter get_type_info_count : Proc(ISClusResTypes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResTypes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResTypes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResTypes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResTypes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResTypes*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResTypes*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResTypes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusResTypes*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(ISClusResTypes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @create_item, @delete_item)
+    end
+  end
 
   @[Extern]
-  record ISClusResTypes, lpVtbl : ISClusResTypesVtable* do
+  struct ISClusResTypes
     GUID = LibC::GUID.new(0xf2e60712_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResTypesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResTypes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6645,35 +6817,39 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusPropertyVtable,
-    query_interface : Proc(ISClusProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusProperty*, UInt32),
-    release : Proc(ISClusProperty*, UInt32),
-    get_type_info_count : Proc(ISClusProperty*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISClusProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Length : Proc(ISClusProperty*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ValueCount : Proc(ISClusProperty*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Values : Proc(ISClusProperty*, Void**, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ISClusProperty*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_TYPE*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(ISClusProperty*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_TYPE, Win32cr::Foundation::HRESULT),
-    get_Format : Proc(ISClusProperty*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_FORMAT*, Win32cr::Foundation::HRESULT),
-    put_Format : Proc(ISClusProperty*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_FORMAT, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Private : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Common : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Modified : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    use_default_value : Proc(ISClusProperty*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusPropertyVtable
+    getter query_interface : Proc(ISClusProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusProperty*, UInt32)
+    getter release : Proc(ISClusProperty*, UInt32)
+    getter get_type_info_count : Proc(ISClusProperty*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISClusProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Length : Proc(ISClusProperty*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ValueCount : Proc(ISClusProperty*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Values : Proc(ISClusProperty*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ISClusProperty*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(ISClusProperty*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_Format : Proc(ISClusProperty*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_FORMAT*, Win32cr::Foundation::HRESULT)
+    getter put_Format : Proc(ISClusProperty*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_FORMAT, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Private : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Common : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Modified : Proc(ISClusProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter use_default_value : Proc(ISClusProperty*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Length, @get_ValueCount, @get_Values, @get_Value, @put_Value, @get_Type, @put_Type, @get_Format, @put_Format, @get_ReadOnly, @get_Private, @get_Common, @get_Modified, @use_default_value)
+    end
+  end
 
   @[Extern]
-  record ISClusProperty, lpVtbl : ISClusPropertyVtable* do
+  struct ISClusProperty
     GUID = LibC::GUID.new(0xf2e606fe_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6744,29 +6920,33 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusPropertyValueVtable,
-    query_interface : Proc(ISClusPropertyValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusPropertyValue*, UInt32),
-    release : Proc(ISClusPropertyValue*, UInt32),
-    get_type_info_count : Proc(ISClusPropertyValue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusPropertyValue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusPropertyValue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusPropertyValue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(ISClusPropertyValue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(ISClusPropertyValue*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ISClusPropertyValue*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_TYPE*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(ISClusPropertyValue*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_TYPE, Win32cr::Foundation::HRESULT),
-    get_Format : Proc(ISClusPropertyValue*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_FORMAT*, Win32cr::Foundation::HRESULT),
-    put_Format : Proc(ISClusPropertyValue*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_FORMAT, Win32cr::Foundation::HRESULT),
-    get_Length : Proc(ISClusPropertyValue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DataCount : Proc(ISClusPropertyValue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(ISClusPropertyValue*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusPropertyValueVtable
+    getter query_interface : Proc(ISClusPropertyValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusPropertyValue*, UInt32)
+    getter release : Proc(ISClusPropertyValue*, UInt32)
+    getter get_type_info_count : Proc(ISClusPropertyValue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusPropertyValue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusPropertyValue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusPropertyValue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(ISClusPropertyValue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(ISClusPropertyValue*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ISClusPropertyValue*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(ISClusPropertyValue*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_Format : Proc(ISClusPropertyValue*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_FORMAT*, Win32cr::Foundation::HRESULT)
+    getter put_Format : Proc(ISClusPropertyValue*, Win32cr::Networking::Clustering::CLUSTER_PROPERTY_FORMAT, Win32cr::Foundation::HRESULT)
+    getter get_Length : Proc(ISClusPropertyValue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DataCount : Proc(ISClusPropertyValue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(ISClusPropertyValue*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Value, @put_Value, @get_Type, @put_Type, @get_Format, @put_Format, @get_Length, @get_DataCount, @get_Data)
+    end
+  end
 
   @[Extern]
-  record ISClusPropertyValue, lpVtbl : ISClusPropertyValueVtable* do
+  struct ISClusPropertyValue
     GUID = LibC::GUID.new(0xf2e6071a_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusPropertyValueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusPropertyValue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6819,25 +6999,29 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusPropertyValuesVtable,
-    query_interface : Proc(ISClusPropertyValues*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusPropertyValues*, UInt32),
-    release : Proc(ISClusPropertyValues*, UInt32),
-    get_type_info_count : Proc(ISClusPropertyValues*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusPropertyValues*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusPropertyValues*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusPropertyValues*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusPropertyValues*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusPropertyValues*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusPropertyValues*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusPropertyValues*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    remove_item : Proc(ISClusPropertyValues*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusPropertyValuesVtable
+    getter query_interface : Proc(ISClusPropertyValues*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusPropertyValues*, UInt32)
+    getter release : Proc(ISClusPropertyValues*, UInt32)
+    getter get_type_info_count : Proc(ISClusPropertyValues*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusPropertyValues*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusPropertyValues*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusPropertyValues*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusPropertyValues*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusPropertyValues*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusPropertyValues*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusPropertyValues*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_item : Proc(ISClusPropertyValues*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Item, @create_item, @remove_item)
+    end
+  end
 
   @[Extern]
-  record ISClusPropertyValues, lpVtbl : ISClusPropertyValuesVtable* do
+  struct ISClusPropertyValues
     GUID = LibC::GUID.new(0xf2e6071c_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusPropertyValuesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusPropertyValues*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6878,31 +7062,35 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusPropertiesVtable,
-    query_interface : Proc(ISClusProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusProperties*, UInt32),
-    release : Proc(ISClusProperties*, UInt32),
-    get_type_info_count : Proc(ISClusProperties*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusProperties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusProperties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusProperties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusProperties*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusProperties*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusProperties*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusProperties*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    use_default_value : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Private : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Common : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Modified : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusPropertiesVtable
+    getter query_interface : Proc(ISClusProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusProperties*, UInt32)
+    getter release : Proc(ISClusProperties*, UInt32)
+    getter get_type_info_count : Proc(ISClusProperties*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusProperties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusProperties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusProperties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusProperties*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusProperties*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusProperties*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusProperties*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter use_default_value : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Private : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Common : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Modified : Proc(ISClusProperties*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @create_item, @use_default_value, @save_changes, @get_ReadOnly, @get_Private, @get_Common, @get_Modified)
+    end
+  end
 
   @[Extern]
-  record ISClusProperties, lpVtbl : ISClusPropertiesVtable* do
+  struct ISClusProperties
     GUID = LibC::GUID.new(0xf2e60700_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6961,25 +7149,29 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusPropertyValueDataVtable,
-    query_interface : Proc(ISClusPropertyValueData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusPropertyValueData*, UInt32),
-    release : Proc(ISClusPropertyValueData*, UInt32),
-    get_type_info_count : Proc(ISClusPropertyValueData*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusPropertyValueData*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusPropertyValueData*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusPropertyValueData*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusPropertyValueData*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusPropertyValueData*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusPropertyValueData*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusPropertyValueData*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    remove_item : Proc(ISClusPropertyValueData*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusPropertyValueDataVtable
+    getter query_interface : Proc(ISClusPropertyValueData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusPropertyValueData*, UInt32)
+    getter release : Proc(ISClusPropertyValueData*, UInt32)
+    getter get_type_info_count : Proc(ISClusPropertyValueData*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusPropertyValueData*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusPropertyValueData*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusPropertyValueData*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusPropertyValueData*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusPropertyValueData*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusPropertyValueData*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusPropertyValueData*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove_item : Proc(ISClusPropertyValueData*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Item, @create_item, @remove_item)
+    end
+  end
 
   @[Extern]
-  record ISClusPropertyValueData, lpVtbl : ISClusPropertyValueDataVtable* do
+  struct ISClusPropertyValueData
     GUID = LibC::GUID.new(0xf2e6071e_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusPropertyValueDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusPropertyValueData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7020,27 +7212,31 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusPartitionVtable,
-    query_interface : Proc(ISClusPartition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusPartition*, UInt32),
-    release : Proc(ISClusPartition*, UInt32),
-    get_type_info_count : Proc(ISClusPartition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusPartition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusPartition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusPartition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(ISClusPartition*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceName : Proc(ISClusPartition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeLabel : Proc(ISClusPartition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SerialNumber : Proc(ISClusPartition*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MaximumComponentLength : Proc(ISClusPartition*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FileSystemFlags : Proc(ISClusPartition*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FileSystem : Proc(ISClusPartition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusPartitionVtable
+    getter query_interface : Proc(ISClusPartition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusPartition*, UInt32)
+    getter release : Proc(ISClusPartition*, UInt32)
+    getter get_type_info_count : Proc(ISClusPartition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusPartition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusPartition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusPartition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(ISClusPartition*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceName : Proc(ISClusPartition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeLabel : Proc(ISClusPartition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SerialNumber : Proc(ISClusPartition*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MaximumComponentLength : Proc(ISClusPartition*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FileSystemFlags : Proc(ISClusPartition*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FileSystem : Proc(ISClusPartition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Flags, @get_DeviceName, @get_VolumeLabel, @get_SerialNumber, @get_MaximumComponentLength, @get_FileSystemFlags, @get_FileSystem)
+    end
+  end
 
   @[Extern]
-  record ISClusPartition, lpVtbl : ISClusPartitionVtable* do
+  struct ISClusPartition
     GUID = LibC::GUID.new(0xf2e60720_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusPartitionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusPartition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7087,32 +7283,36 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusPartitionExVtable,
-    query_interface : Proc(ISClusPartitionEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusPartitionEx*, UInt32),
-    release : Proc(ISClusPartitionEx*, UInt32),
-    get_type_info_count : Proc(ISClusPartitionEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusPartitionEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusPartitionEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusPartitionEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceName : Proc(ISClusPartitionEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeLabel : Proc(ISClusPartitionEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SerialNumber : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MaximumComponentLength : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FileSystemFlags : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FileSystem : Proc(ISClusPartitionEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TotalSize : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FreeSpace : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceNumber : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PartitionNumber : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VolumeGuid : Proc(ISClusPartitionEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusPartitionExVtable
+    getter query_interface : Proc(ISClusPartitionEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusPartitionEx*, UInt32)
+    getter release : Proc(ISClusPartitionEx*, UInt32)
+    getter get_type_info_count : Proc(ISClusPartitionEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusPartitionEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusPartitionEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusPartitionEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceName : Proc(ISClusPartitionEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeLabel : Proc(ISClusPartitionEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SerialNumber : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MaximumComponentLength : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FileSystemFlags : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FileSystem : Proc(ISClusPartitionEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TotalSize : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FreeSpace : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceNumber : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PartitionNumber : Proc(ISClusPartitionEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeGuid : Proc(ISClusPartitionEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Flags, @get_DeviceName, @get_VolumeLabel, @get_SerialNumber, @get_MaximumComponentLength, @get_FileSystemFlags, @get_FileSystem, @get_TotalSize, @get_FreeSpace, @get_DeviceNumber, @get_PartitionNumber, @get_VolumeGuid)
+    end
+  end
 
   @[Extern]
-  record ISClusPartitionEx, lpVtbl : ISClusPartitionExVtable* do
+  struct ISClusPartitionEx
     GUID = LibC::GUID.new(0x8802d4fe_u32, 0xb32e_u16, 0x4ad1_u16, StaticArray[0x9d_u8, 0xbd_u8, 0x64_u8, 0xf1_u8, 0x8e_u8, 0x11_u8, 0x66_u8, 0xce_u8])
+    getter lpVtbl : ISClusPartitionExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusPartitionEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7174,23 +7374,27 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusPartitionsVtable,
-    query_interface : Proc(ISClusPartitions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusPartitions*, UInt32),
-    release : Proc(ISClusPartitions*, UInt32),
-    get_type_info_count : Proc(ISClusPartitions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusPartitions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusPartitions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusPartitions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusPartitions*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusPartitions*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusPartitions*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusPartitionsVtable
+    getter query_interface : Proc(ISClusPartitions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusPartitions*, UInt32)
+    getter release : Proc(ISClusPartitions*, UInt32)
+    getter get_type_info_count : Proc(ISClusPartitions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusPartitions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusPartitions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusPartitions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusPartitions*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusPartitions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusPartitions*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Item)
+    end
+  end
 
   @[Extern]
-  record ISClusPartitions, lpVtbl : ISClusPartitionsVtable* do
+  struct ISClusPartitions
     GUID = LibC::GUID.new(0xf2e60722_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusPartitionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusPartitions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7225,24 +7429,28 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusDiskVtable,
-    query_interface : Proc(ISClusDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusDisk*, UInt32),
-    release : Proc(ISClusDisk*, UInt32),
-    get_type_info_count : Proc(ISClusDisk*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusDisk*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusDisk*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusDisk*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Signature : Proc(ISClusDisk*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ScsiAddress : Proc(ISClusDisk*, Void**, Win32cr::Foundation::HRESULT),
-    get_DiskNumber : Proc(ISClusDisk*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Partitions : Proc(ISClusDisk*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusDiskVtable
+    getter query_interface : Proc(ISClusDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusDisk*, UInt32)
+    getter release : Proc(ISClusDisk*, UInt32)
+    getter get_type_info_count : Proc(ISClusDisk*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusDisk*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusDisk*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusDisk*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Signature : Proc(ISClusDisk*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ScsiAddress : Proc(ISClusDisk*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DiskNumber : Proc(ISClusDisk*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Partitions : Proc(ISClusDisk*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Signature, @get_ScsiAddress, @get_DiskNumber, @get_Partitions)
+    end
+  end
 
   @[Extern]
-  record ISClusDisk, lpVtbl : ISClusDiskVtable* do
+  struct ISClusDisk
     GUID = LibC::GUID.new(0xf2e60724_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusDiskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusDisk*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7280,23 +7488,27 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusDisksVtable,
-    query_interface : Proc(ISClusDisks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusDisks*, UInt32),
-    release : Proc(ISClusDisks*, UInt32),
-    get_type_info_count : Proc(ISClusDisks*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusDisks*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusDisks*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusDisks*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusDisks*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusDisks*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusDisks*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISClusDisksVtable
+    getter query_interface : Proc(ISClusDisks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusDisks*, UInt32)
+    getter release : Proc(ISClusDisks*, UInt32)
+    getter get_type_info_count : Proc(ISClusDisks*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusDisks*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusDisks*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusDisks*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusDisks*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusDisks*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusDisks*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Item)
+    end
+  end
 
   @[Extern]
-  record ISClusDisks, lpVtbl : ISClusDisksVtable* do
+  struct ISClusDisks
     GUID = LibC::GUID.new(0xf2e60726_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusDisksVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusDisks*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7331,24 +7543,28 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusScsiAddressVtable,
-    query_interface : Proc(ISClusScsiAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusScsiAddress*, UInt32),
-    release : Proc(ISClusScsiAddress*, UInt32),
-    get_type_info_count : Proc(ISClusScsiAddress*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusScsiAddress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusScsiAddress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusScsiAddress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PortNumber : Proc(ISClusScsiAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PathId : Proc(ISClusScsiAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_TargetId : Proc(ISClusScsiAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Lun : Proc(ISClusScsiAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISClusScsiAddressVtable
+    getter query_interface : Proc(ISClusScsiAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusScsiAddress*, UInt32)
+    getter release : Proc(ISClusScsiAddress*, UInt32)
+    getter get_type_info_count : Proc(ISClusScsiAddress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusScsiAddress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusScsiAddress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusScsiAddress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PortNumber : Proc(ISClusScsiAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PathId : Proc(ISClusScsiAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_TargetId : Proc(ISClusScsiAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Lun : Proc(ISClusScsiAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_PortNumber, @get_PathId, @get_TargetId, @get_Lun)
+    end
+  end
 
   @[Extern]
-  record ISClusScsiAddress, lpVtbl : ISClusScsiAddressVtable* do
+  struct ISClusScsiAddress
     GUID = LibC::GUID.new(0xf2e60728_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusScsiAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusScsiAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7386,26 +7602,30 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusRegistryKeysVtable,
-    query_interface : Proc(ISClusRegistryKeys*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusRegistryKeys*, UInt32),
-    release : Proc(ISClusRegistryKeys*, UInt32),
-    get_type_info_count : Proc(ISClusRegistryKeys*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusRegistryKeys*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusRegistryKeys*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusRegistryKeys*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusRegistryKeys*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusRegistryKeys*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusRegistryKeys*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusRegistryKeys*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_item : Proc(ISClusRegistryKeys*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_item : Proc(ISClusRegistryKeys*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusRegistryKeysVtable
+    getter query_interface : Proc(ISClusRegistryKeys*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusRegistryKeys*, UInt32)
+    getter release : Proc(ISClusRegistryKeys*, UInt32)
+    getter get_type_info_count : Proc(ISClusRegistryKeys*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusRegistryKeys*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusRegistryKeys*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusRegistryKeys*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusRegistryKeys*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusRegistryKeys*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusRegistryKeys*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusRegistryKeys*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_item : Proc(ISClusRegistryKeys*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_item : Proc(ISClusRegistryKeys*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @add_item, @remove_item)
+    end
+  end
 
   @[Extern]
-  record ISClusRegistryKeys, lpVtbl : ISClusRegistryKeysVtable* do
+  struct ISClusRegistryKeys
     GUID = LibC::GUID.new(0xf2e6072a_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusRegistryKeysVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusRegistryKeys*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7449,26 +7669,30 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusCryptoKeysVtable,
-    query_interface : Proc(ISClusCryptoKeys*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusCryptoKeys*, UInt32),
-    release : Proc(ISClusCryptoKeys*, UInt32),
-    get_type_info_count : Proc(ISClusCryptoKeys*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusCryptoKeys*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusCryptoKeys*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusCryptoKeys*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusCryptoKeys*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusCryptoKeys*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusCryptoKeys*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusCryptoKeys*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_item : Proc(ISClusCryptoKeys*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_item : Proc(ISClusCryptoKeys*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusCryptoKeysVtable
+    getter query_interface : Proc(ISClusCryptoKeys*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusCryptoKeys*, UInt32)
+    getter release : Proc(ISClusCryptoKeys*, UInt32)
+    getter get_type_info_count : Proc(ISClusCryptoKeys*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusCryptoKeys*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusCryptoKeys*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusCryptoKeys*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusCryptoKeys*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusCryptoKeys*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusCryptoKeys*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusCryptoKeys*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_item : Proc(ISClusCryptoKeys*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_item : Proc(ISClusCryptoKeys*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @add_item, @remove_item)
+    end
+  end
 
   @[Extern]
-  record ISClusCryptoKeys, lpVtbl : ISClusCryptoKeysVtable* do
+  struct ISClusCryptoKeys
     GUID = LibC::GUID.new(0xf2e6072c_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusCryptoKeysVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusCryptoKeys*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7512,28 +7736,32 @@ module Win32cr::Networking::Clustering
   end
 
   @[Extern]
-
-  record ISClusResDependentsVtable,
-    query_interface : Proc(ISClusResDependents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISClusResDependents*, UInt32),
-    release : Proc(ISClusResDependents*, UInt32),
-    get_type_info_count : Proc(ISClusResDependents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISClusResDependents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISClusResDependents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISClusResDependents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISClusResDependents*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISClusResDependents*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISClusResDependents*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ISClusResDependents*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_item : Proc(ISClusResDependents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    delete_item : Proc(ISClusResDependents*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_item : Proc(ISClusResDependents*, Void*, Win32cr::Foundation::HRESULT),
-    remove_item : Proc(ISClusResDependents*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ISClusResDependentsVtable
+    getter query_interface : Proc(ISClusResDependents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISClusResDependents*, UInt32)
+    getter release : Proc(ISClusResDependents*, UInt32)
+    getter get_type_info_count : Proc(ISClusResDependents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISClusResDependents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISClusResDependents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISClusResDependents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISClusResDependents*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISClusResDependents*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISClusResDependents*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ISClusResDependents*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_item : Proc(ISClusResDependents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Networking::Clustering::CLUSTER_RESOURCE_CREATE_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_item : Proc(ISClusResDependents*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_item : Proc(ISClusResDependents*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_item : Proc(ISClusResDependents*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @refresh, @get_Item, @create_item, @delete_item, @add_item, @remove_item)
+    end
+  end
 
   @[Extern]
-  record ISClusResDependents, lpVtbl : ISClusResDependentsVtable* do
+  struct ISClusResDependents
     GUID = LibC::GUID.new(0xf2e6072e_u32, 0x2631_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xf1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd_u8, 0x6_u8, 0x1e_u8])
+    getter lpVtbl : ISClusResDependentsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISClusResDependents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

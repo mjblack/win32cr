@@ -174,7 +174,7 @@ module Win32cr::Graphics::DirectDraw
 
   alias LPDDHAL_VIDMEMALLOC = Proc(Win32cr::Graphics::DirectDraw::DDRAWI_DIRECTDRAW_GBL*, Int32, UInt32, UInt32, LibC::UIntPtrT)
 
-  alias LPDDHAL_VIDMEMFREE = Proc(Win32cr::Graphics::DirectDraw::DDRAWI_DIRECTDRAW_GBL*, Int32, LibC::UIntPtrT, Void)
+  alias LPDDHAL_VIDMEMFREE = Proc(Win32cr::Graphics::DirectDraw::DDRAWI_DIRECTDRAW_GBL*, Int32, LibC::UIntPtrT, Nil)
 
   alias PDD_SETCOLORKEY = Proc(Win32cr::Graphics::DirectDraw::DD_DRVSETCOLORKEYDATA*, UInt32)
 
@@ -300,7 +300,7 @@ module Win32cr::Graphics::DirectDraw
 
   alias PDD_MOCOMPCB_DESTROY = Proc(Win32cr::Graphics::DirectDraw::DD_DESTROYMOCOMPDATA*, UInt32)
 
-  alias PDX_IRQCALLBACK = Proc(Win32cr::Graphics::DirectDraw::DX_IRQDATA*, Void)
+  alias PDX_IRQCALLBACK = Proc(Win32cr::Graphics::DirectDraw::DX_IRQDATA*, Nil)
 
   alias PDX_GETIRQINFO = Proc(Void*, Void*, Win32cr::Graphics::DirectDraw::DDGETIRQINFO*, UInt32)
 
@@ -5548,36 +5548,40 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawVtable,
-    query_interface : Proc(IDirectDraw*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDraw*, UInt32),
-    release : Proc(IDirectDraw*, UInt32),
-    compact : Proc(IDirectDraw*, Win32cr::Foundation::HRESULT),
-    create_clipper : Proc(IDirectDraw*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_palette : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDirectDraw*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_surface : Proc(IDirectDraw*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    enum_display_modes : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK, Win32cr::Foundation::HRESULT),
-    enum_surfaces : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT),
-    flip_to_gdi_surface : Proc(IDirectDraw*, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDraw*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT),
-    get_display_mode : Proc(IDirectDraw*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT),
-    get_four_cc_codes : Proc(IDirectDraw*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_gdi_surface : Proc(IDirectDraw*, Void**, Win32cr::Foundation::HRESULT),
-    get_monitor_frequency : Proc(IDirectDraw*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_scan_line : Proc(IDirectDraw*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vertical_blank_status : Proc(IDirectDraw*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDraw*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    restore_display_mode : Proc(IDirectDraw*, Win32cr::Foundation::HRESULT),
-    set_cooperative_level : Proc(IDirectDraw*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    set_display_mode : Proc(IDirectDraw*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    wait_for_vertical_blank : Proc(IDirectDraw*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawVtable
+    getter query_interface : Proc(IDirectDraw*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDraw*, UInt32)
+    getter release : Proc(IDirectDraw*, UInt32)
+    getter compact : Proc(IDirectDraw*, Win32cr::Foundation::HRESULT)
+    getter create_clipper : Proc(IDirectDraw*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_palette : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDirectDraw*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_surface : Proc(IDirectDraw*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_display_modes : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_surfaces : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter flip_to_gdi_surface : Proc(IDirectDraw*, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDraw*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode : Proc(IDirectDraw*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
+    getter get_four_cc_codes : Proc(IDirectDraw*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_surface : Proc(IDirectDraw*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_monitor_frequency : Proc(IDirectDraw*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_scan_line : Proc(IDirectDraw*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_blank_status : Proc(IDirectDraw*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDraw*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter restore_display_mode : Proc(IDirectDraw*, Win32cr::Foundation::HRESULT)
+    getter set_cooperative_level : Proc(IDirectDraw*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_display_mode : Proc(IDirectDraw*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter wait_for_vertical_blank : Proc(IDirectDraw*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compact, @create_clipper, @create_palette, @create_surface, @duplicate_surface, @enum_display_modes, @enum_surfaces, @flip_to_gdi_surface, @get_caps, @get_display_mode, @get_four_cc_codes, @get_gdi_surface, @get_monitor_frequency, @get_scan_line, @get_vertical_blank_status, @initialize__, @restore_display_mode, @set_cooperative_level, @set_display_mode, @wait_for_vertical_blank)
+    end
+  end
 
   @[Extern]
-  record IDirectDraw, lpVtbl : IDirectDrawVtable* do
+  struct IDirectDraw
     GUID = LibC::GUID.new(0x6c14db80_u32, 0xa733_u16, 0x11ce_u16, StaticArray[0xa5_u8, 0x21_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xe5_u8, 0x60_u8])
+    getter lpVtbl : IDirectDrawVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDraw*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5651,37 +5655,41 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDraw2Vtable,
-    query_interface : Proc(IDirectDraw2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDraw2*, UInt32),
-    release : Proc(IDirectDraw2*, UInt32),
-    compact : Proc(IDirectDraw2*, Win32cr::Foundation::HRESULT),
-    create_clipper : Proc(IDirectDraw2*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_palette : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_surface : Proc(IDirectDraw2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    enum_display_modes : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK, Win32cr::Foundation::HRESULT),
-    enum_surfaces : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT),
-    flip_to_gdi_surface : Proc(IDirectDraw2*, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT),
-    get_display_mode : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT),
-    get_four_cc_codes : Proc(IDirectDraw2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_gdi_surface : Proc(IDirectDraw2*, Void**, Win32cr::Foundation::HRESULT),
-    get_monitor_frequency : Proc(IDirectDraw2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_scan_line : Proc(IDirectDraw2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vertical_blank_status : Proc(IDirectDraw2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDraw2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    restore_display_mode : Proc(IDirectDraw2*, Win32cr::Foundation::HRESULT),
-    set_cooperative_level : Proc(IDirectDraw2*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    set_display_mode : Proc(IDirectDraw2*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    wait_for_vertical_blank : Proc(IDirectDraw2*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    get_available_vid_mem : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDSCAPS*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDraw2Vtable
+    getter query_interface : Proc(IDirectDraw2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDraw2*, UInt32)
+    getter release : Proc(IDirectDraw2*, UInt32)
+    getter compact : Proc(IDirectDraw2*, Win32cr::Foundation::HRESULT)
+    getter create_clipper : Proc(IDirectDraw2*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_palette : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_surface : Proc(IDirectDraw2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_display_modes : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_surfaces : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter flip_to_gdi_surface : Proc(IDirectDraw2*, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
+    getter get_four_cc_codes : Proc(IDirectDraw2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_surface : Proc(IDirectDraw2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_monitor_frequency : Proc(IDirectDraw2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_scan_line : Proc(IDirectDraw2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_blank_status : Proc(IDirectDraw2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDraw2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter restore_display_mode : Proc(IDirectDraw2*, Win32cr::Foundation::HRESULT)
+    getter set_cooperative_level : Proc(IDirectDraw2*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_display_mode : Proc(IDirectDraw2*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter wait_for_vertical_blank : Proc(IDirectDraw2*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_available_vid_mem : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDSCAPS*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compact, @create_clipper, @create_palette, @create_surface, @duplicate_surface, @enum_display_modes, @enum_surfaces, @flip_to_gdi_surface, @get_caps, @get_display_mode, @get_four_cc_codes, @get_gdi_surface, @get_monitor_frequency, @get_scan_line, @get_vertical_blank_status, @initialize__, @restore_display_mode, @set_cooperative_level, @set_display_mode, @wait_for_vertical_blank, @get_available_vid_mem)
+    end
+  end
 
   @[Extern]
-  record IDirectDraw2, lpVtbl : IDirectDraw2Vtable* do
+  struct IDirectDraw2
     GUID = LibC::GUID.new(0xb3a6f3e0_u32, 0x2b43_u16, 0x11cf_u16, StaticArray[0xa2_u8, 0xde_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xb9_u8, 0x33_u8, 0x56_u8])
+    getter lpVtbl : IDirectDraw2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDraw2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5758,41 +5766,45 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDraw4Vtable,
-    query_interface : Proc(IDirectDraw4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDraw4*, UInt32),
-    release : Proc(IDirectDraw4*, UInt32),
-    compact : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT),
-    create_clipper : Proc(IDirectDraw4*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_palette : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_surface : Proc(IDirectDraw4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    enum_display_modes : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK2, Win32cr::Foundation::HRESULT),
-    enum_surfaces : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2, Win32cr::Foundation::HRESULT),
-    flip_to_gdi_surface : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT),
-    get_display_mode : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT),
-    get_four_cc_codes : Proc(IDirectDraw4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_gdi_surface : Proc(IDirectDraw4*, Void**, Win32cr::Foundation::HRESULT),
-    get_monitor_frequency : Proc(IDirectDraw4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_scan_line : Proc(IDirectDraw4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vertical_blank_status : Proc(IDirectDraw4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDraw4*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    restore_display_mode : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT),
-    set_cooperative_level : Proc(IDirectDraw4*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    set_display_mode : Proc(IDirectDraw4*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    wait_for_vertical_blank : Proc(IDirectDraw4*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    get_available_vid_mem : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_surface_from_dc : Proc(IDirectDraw4*, Win32cr::Graphics::Gdi::HDC, Void**, Win32cr::Foundation::HRESULT),
-    restore_all_surfaces : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT),
-    test_cooperative_level : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT),
-    get_device_identifier : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDDEVICEIDENTIFIER*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDraw4Vtable
+    getter query_interface : Proc(IDirectDraw4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDraw4*, UInt32)
+    getter release : Proc(IDirectDraw4*, UInt32)
+    getter compact : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT)
+    getter create_clipper : Proc(IDirectDraw4*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_palette : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_surface : Proc(IDirectDraw4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_display_modes : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK2, Win32cr::Foundation::HRESULT)
+    getter enum_surfaces : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2, Win32cr::Foundation::HRESULT)
+    getter flip_to_gdi_surface : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT)
+    getter get_four_cc_codes : Proc(IDirectDraw4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_surface : Proc(IDirectDraw4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_monitor_frequency : Proc(IDirectDraw4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_scan_line : Proc(IDirectDraw4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_blank_status : Proc(IDirectDraw4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDraw4*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter restore_display_mode : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT)
+    getter set_cooperative_level : Proc(IDirectDraw4*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_display_mode : Proc(IDirectDraw4*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter wait_for_vertical_blank : Proc(IDirectDraw4*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_available_vid_mem : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_surface_from_dc : Proc(IDirectDraw4*, Win32cr::Graphics::Gdi::HDC, Void**, Win32cr::Foundation::HRESULT)
+    getter restore_all_surfaces : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT)
+    getter test_cooperative_level : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT)
+    getter get_device_identifier : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDDEVICEIDENTIFIER*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compact, @create_clipper, @create_palette, @create_surface, @duplicate_surface, @enum_display_modes, @enum_surfaces, @flip_to_gdi_surface, @get_caps, @get_display_mode, @get_four_cc_codes, @get_gdi_surface, @get_monitor_frequency, @get_scan_line, @get_vertical_blank_status, @initialize__, @restore_display_mode, @set_cooperative_level, @set_display_mode, @wait_for_vertical_blank, @get_available_vid_mem, @get_surface_from_dc, @restore_all_surfaces, @test_cooperative_level, @get_device_identifier)
+    end
+  end
 
   @[Extern]
-  record IDirectDraw4, lpVtbl : IDirectDraw4Vtable* do
+  struct IDirectDraw4
     GUID = LibC::GUID.new(0x9c59509a_u32, 0x39bd_u16, 0x11d1_u16, StaticArray[0x8c_u8, 0x4a_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x30_u8, 0xc5_u8])
+    getter lpVtbl : IDirectDraw4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDraw4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5881,43 +5893,47 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDraw7Vtable,
-    query_interface : Proc(IDirectDraw7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDraw7*, UInt32),
-    release : Proc(IDirectDraw7*, UInt32),
-    compact : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT),
-    create_clipper : Proc(IDirectDraw7*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_palette : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_surface : Proc(IDirectDraw7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    enum_display_modes : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK2, Win32cr::Foundation::HRESULT),
-    enum_surfaces : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7, Win32cr::Foundation::HRESULT),
-    flip_to_gdi_surface : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT),
-    get_display_mode : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT),
-    get_four_cc_codes : Proc(IDirectDraw7*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_gdi_surface : Proc(IDirectDraw7*, Void**, Win32cr::Foundation::HRESULT),
-    get_monitor_frequency : Proc(IDirectDraw7*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_scan_line : Proc(IDirectDraw7*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_vertical_blank_status : Proc(IDirectDraw7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDraw7*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    restore_display_mode : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT),
-    set_cooperative_level : Proc(IDirectDraw7*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    set_display_mode : Proc(IDirectDraw7*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    wait_for_vertical_blank : Proc(IDirectDraw7*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    get_available_vid_mem : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_surface_from_dc : Proc(IDirectDraw7*, Win32cr::Graphics::Gdi::HDC, Void**, Win32cr::Foundation::HRESULT),
-    restore_all_surfaces : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT),
-    test_cooperative_level : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT),
-    get_device_identifier : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDDEVICEIDENTIFIER2*, UInt32, Win32cr::Foundation::HRESULT),
-    start_mode_test : Proc(IDirectDraw7*, Win32cr::Foundation::SIZE*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    evaluate_mode : Proc(IDirectDraw7*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDraw7Vtable
+    getter query_interface : Proc(IDirectDraw7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDraw7*, UInt32)
+    getter release : Proc(IDirectDraw7*, UInt32)
+    getter compact : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT)
+    getter create_clipper : Proc(IDirectDraw7*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_palette : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_surface : Proc(IDirectDraw7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_display_modes : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK2, Win32cr::Foundation::HRESULT)
+    getter enum_surfaces : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7, Win32cr::Foundation::HRESULT)
+    getter flip_to_gdi_surface : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT)
+    getter get_four_cc_codes : Proc(IDirectDraw7*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_gdi_surface : Proc(IDirectDraw7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_monitor_frequency : Proc(IDirectDraw7*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_scan_line : Proc(IDirectDraw7*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_vertical_blank_status : Proc(IDirectDraw7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDraw7*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter restore_display_mode : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT)
+    getter set_cooperative_level : Proc(IDirectDraw7*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_display_mode : Proc(IDirectDraw7*, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter wait_for_vertical_blank : Proc(IDirectDraw7*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_available_vid_mem : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_surface_from_dc : Proc(IDirectDraw7*, Win32cr::Graphics::Gdi::HDC, Void**, Win32cr::Foundation::HRESULT)
+    getter restore_all_surfaces : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT)
+    getter test_cooperative_level : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT)
+    getter get_device_identifier : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDDEVICEIDENTIFIER2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter start_mode_test : Proc(IDirectDraw7*, Win32cr::Foundation::SIZE*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter evaluate_mode : Proc(IDirectDraw7*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compact, @create_clipper, @create_palette, @create_surface, @duplicate_surface, @enum_display_modes, @enum_surfaces, @flip_to_gdi_surface, @get_caps, @get_display_mode, @get_four_cc_codes, @get_gdi_surface, @get_monitor_frequency, @get_scan_line, @get_vertical_blank_status, @initialize__, @restore_display_mode, @set_cooperative_level, @set_display_mode, @wait_for_vertical_blank, @get_available_vid_mem, @get_surface_from_dc, @restore_all_surfaces, @test_cooperative_level, @get_device_identifier, @start_mode_test, @evaluate_mode)
+    end
+  end
 
   @[Extern]
-  record IDirectDraw7, lpVtbl : IDirectDraw7Vtable* do
+  struct IDirectDraw7
     GUID = LibC::GUID.new(0x15e65ec0_u32, 0x3b9c_u16, 0x11d2_u16, StaticArray[0xb9_u8, 0x2f_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0x97_u8, 0xea_u8, 0x5b_u8])
+    getter lpVtbl : IDirectDraw7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDraw7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6012,20 +6028,24 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawPaletteVtable,
-    query_interface : Proc(IDirectDrawPalette*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawPalette*, UInt32),
-    release : Proc(IDirectDrawPalette*, UInt32),
-    get_caps : Proc(IDirectDrawPalette*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_entries : Proc(IDirectDrawPalette*, UInt32, UInt32, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDrawPalette*, Void*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT),
-    set_entries : Proc(IDirectDrawPalette*, UInt32, UInt32, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawPaletteVtable
+    getter query_interface : Proc(IDirectDrawPalette*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawPalette*, UInt32)
+    getter release : Proc(IDirectDrawPalette*, UInt32)
+    getter get_caps : Proc(IDirectDrawPalette*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_entries : Proc(IDirectDrawPalette*, UInt32, UInt32, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDrawPalette*, Void*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    getter set_entries : Proc(IDirectDrawPalette*, UInt32, UInt32, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_caps, @get_entries, @initialize__, @set_entries)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawPalette, lpVtbl : IDirectDrawPaletteVtable* do
+  struct IDirectDrawPalette
     GUID = LibC::GUID.new(0x6c14db84_u32, 0xa733_u16, 0x11ce_u16, StaticArray[0xa5_u8, 0x21_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xe5_u8, 0x60_u8])
+    getter lpVtbl : IDirectDrawPaletteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawPalette*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6051,22 +6071,26 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawClipperVtable,
-    query_interface : Proc(IDirectDrawClipper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawClipper*, UInt32),
-    release : Proc(IDirectDrawClipper*, UInt32),
-    get_clip_list : Proc(IDirectDrawClipper*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::RGNDATA*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_h_wnd : Proc(IDirectDrawClipper*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDrawClipper*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    is_clip_list_changed : Proc(IDirectDrawClipper*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_clip_list : Proc(IDirectDrawClipper*, Win32cr::Graphics::Gdi::RGNDATA*, UInt32, Win32cr::Foundation::HRESULT),
-    set_h_wnd : Proc(IDirectDrawClipper*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawClipperVtable
+    getter query_interface : Proc(IDirectDrawClipper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawClipper*, UInt32)
+    getter release : Proc(IDirectDrawClipper*, UInt32)
+    getter get_clip_list : Proc(IDirectDrawClipper*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::RGNDATA*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_h_wnd : Proc(IDirectDrawClipper*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDrawClipper*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_clip_list_changed : Proc(IDirectDrawClipper*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_clip_list : Proc(IDirectDrawClipper*, Win32cr::Graphics::Gdi::RGNDATA*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_h_wnd : Proc(IDirectDrawClipper*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_clip_list, @get_h_wnd, @initialize__, @is_clip_list_changed, @set_clip_list, @set_h_wnd)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawClipper, lpVtbl : IDirectDrawClipperVtable* do
+  struct IDirectDrawClipper
     GUID = LibC::GUID.new(0x6c14db85_u32, 0xa733_u16, 0x11ce_u16, StaticArray[0xa5_u8, 0x21_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xe5_u8, 0x60_u8])
+    getter lpVtbl : IDirectDrawClipperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawClipper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6098,49 +6122,53 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawSurfaceVtable,
-    query_interface : Proc(IDirectDrawSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawSurface*, UInt32),
-    release : Proc(IDirectDrawSurface*, UInt32),
-    add_attached_surface : Proc(IDirectDrawSurface*, Void*, Win32cr::Foundation::HRESULT),
-    add_overlay_dirty_rect : Proc(IDirectDrawSurface*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    blt : Proc(IDirectDrawSurface*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT),
-    blt_batch : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    blt_fast : Proc(IDirectDrawSurface*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_attached_surface : Proc(IDirectDrawSurface*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    enum_attached_surfaces : Proc(IDirectDrawSurface*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT),
-    enum_overlay_z_orders : Proc(IDirectDrawSurface*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT),
-    flip : Proc(IDirectDrawSurface*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_attached_surface : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Void**, Win32cr::Foundation::HRESULT),
-    get_blt_status : Proc(IDirectDrawSurface*, UInt32, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Win32cr::Foundation::HRESULT),
-    get_clipper : Proc(IDirectDrawSurface*, Void**, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IDirectDrawSurface*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    get_dc : Proc(IDirectDrawSurface*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT),
-    get_flip_status : Proc(IDirectDrawSurface*, UInt32, Win32cr::Foundation::HRESULT),
-    get_overlay_position : Proc(IDirectDrawSurface*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_palette : Proc(IDirectDrawSurface*, Void**, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    get_surface_desc : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDrawSurface*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT),
-    is_lost : Proc(IDirectDrawSurface*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IDirectDrawSurface*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    release_dc : Proc(IDirectDrawSurface*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT),
-    restore : Proc(IDirectDrawSurface*, Win32cr::Foundation::HRESULT),
-    set_clipper : Proc(IDirectDrawSurface*, Void*, Win32cr::Foundation::HRESULT),
-    set_color_key : Proc(IDirectDrawSurface*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    set_overlay_position : Proc(IDirectDrawSurface*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_palette : Proc(IDirectDrawSurface*, Void*, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirectDrawSurface*, Void*, Win32cr::Foundation::HRESULT),
-    update_overlay : Proc(IDirectDrawSurface*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT),
-    update_overlay_display : Proc(IDirectDrawSurface*, UInt32, Win32cr::Foundation::HRESULT),
-    update_overlay_z_order : Proc(IDirectDrawSurface*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawSurfaceVtable
+    getter query_interface : Proc(IDirectDrawSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawSurface*, UInt32)
+    getter release : Proc(IDirectDrawSurface*, UInt32)
+    getter add_attached_surface : Proc(IDirectDrawSurface*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_overlay_dirty_rect : Proc(IDirectDrawSurface*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter blt : Proc(IDirectDrawSurface*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT)
+    getter blt_batch : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter blt_fast : Proc(IDirectDrawSurface*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_attached_surface : Proc(IDirectDrawSurface*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter flip : Proc(IDirectDrawSurface*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_attached_surface : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_blt_status : Proc(IDirectDrawSurface*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Win32cr::Foundation::HRESULT)
+    getter get_clipper : Proc(IDirectDrawSurface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IDirectDrawSurface*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_dc : Proc(IDirectDrawSurface*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT)
+    getter get_flip_status : Proc(IDirectDrawSurface*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_overlay_position : Proc(IDirectDrawSurface*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_palette : Proc(IDirectDrawSurface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_surface_desc : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDrawSurface*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
+    getter is_lost : Proc(IDirectDrawSurface*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IDirectDrawSurface*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter release_dc : Proc(IDirectDrawSurface*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IDirectDrawSurface*, Win32cr::Foundation::HRESULT)
+    getter set_clipper : Proc(IDirectDrawSurface*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_color_key : Proc(IDirectDrawSurface*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter set_overlay_position : Proc(IDirectDrawSurface*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_palette : Proc(IDirectDrawSurface*, Void*, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirectDrawSurface*, Void*, Win32cr::Foundation::HRESULT)
+    getter update_overlay : Proc(IDirectDrawSurface*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT)
+    getter update_overlay_display : Proc(IDirectDrawSurface*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_overlay_z_order : Proc(IDirectDrawSurface*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_attached_surface, @add_overlay_dirty_rect, @blt, @blt_batch, @blt_fast, @delete_attached_surface, @enum_attached_surfaces, @enum_overlay_z_orders, @flip, @get_attached_surface, @get_blt_status, @get_caps, @get_clipper, @get_color_key, @get_dc, @get_flip_status, @get_overlay_position, @get_palette, @get_pixel_format, @get_surface_desc, @initialize__, @is_lost, @lock, @release_dc, @restore, @set_clipper, @set_color_key, @set_overlay_position, @set_palette, @unlock, @update_overlay, @update_overlay_display, @update_overlay_z_order)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawSurface, lpVtbl : IDirectDrawSurfaceVtable* do
+  struct IDirectDrawSurface
     GUID = LibC::GUID.new(0x6c14db81_u32, 0xa733_u16, 0x11ce_u16, StaticArray[0xa5_u8, 0x21_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xe5_u8, 0x60_u8])
+    getter lpVtbl : IDirectDrawSurfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawSurface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6253,52 +6281,56 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawSurface2Vtable,
-    query_interface : Proc(IDirectDrawSurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawSurface2*, UInt32),
-    release : Proc(IDirectDrawSurface2*, UInt32),
-    add_attached_surface : Proc(IDirectDrawSurface2*, Void*, Win32cr::Foundation::HRESULT),
-    add_overlay_dirty_rect : Proc(IDirectDrawSurface2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    blt : Proc(IDirectDrawSurface2*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT),
-    blt_batch : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    blt_fast : Proc(IDirectDrawSurface2*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_attached_surface : Proc(IDirectDrawSurface2*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    enum_attached_surfaces : Proc(IDirectDrawSurface2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT),
-    enum_overlay_z_orders : Proc(IDirectDrawSurface2*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT),
-    flip : Proc(IDirectDrawSurface2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_attached_surface : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Void**, Win32cr::Foundation::HRESULT),
-    get_blt_status : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Win32cr::Foundation::HRESULT),
-    get_clipper : Proc(IDirectDrawSurface2*, Void**, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    get_dc : Proc(IDirectDrawSurface2*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT),
-    get_flip_status : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_overlay_position : Proc(IDirectDrawSurface2*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_palette : Proc(IDirectDrawSurface2*, Void**, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    get_surface_desc : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDrawSurface2*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT),
-    is_lost : Proc(IDirectDrawSurface2*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IDirectDrawSurface2*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    release_dc : Proc(IDirectDrawSurface2*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT),
-    restore : Proc(IDirectDrawSurface2*, Win32cr::Foundation::HRESULT),
-    set_clipper : Proc(IDirectDrawSurface2*, Void*, Win32cr::Foundation::HRESULT),
-    set_color_key : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    set_overlay_position : Proc(IDirectDrawSurface2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_palette : Proc(IDirectDrawSurface2*, Void*, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirectDrawSurface2*, Void*, Win32cr::Foundation::HRESULT),
-    update_overlay : Proc(IDirectDrawSurface2*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT),
-    update_overlay_display : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT),
-    update_overlay_z_order : Proc(IDirectDrawSurface2*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_dd_interface : Proc(IDirectDrawSurface2*, Void**, Win32cr::Foundation::HRESULT),
-    page_lock : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT),
-    page_unlock : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawSurface2Vtable
+    getter query_interface : Proc(IDirectDrawSurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawSurface2*, UInt32)
+    getter release : Proc(IDirectDrawSurface2*, UInt32)
+    getter add_attached_surface : Proc(IDirectDrawSurface2*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_overlay_dirty_rect : Proc(IDirectDrawSurface2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter blt : Proc(IDirectDrawSurface2*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT)
+    getter blt_batch : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter blt_fast : Proc(IDirectDrawSurface2*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_attached_surface : Proc(IDirectDrawSurface2*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface2*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter flip : Proc(IDirectDrawSurface2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_attached_surface : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_blt_status : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Win32cr::Foundation::HRESULT)
+    getter get_clipper : Proc(IDirectDrawSurface2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_dc : Proc(IDirectDrawSurface2*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT)
+    getter get_flip_status : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_overlay_position : Proc(IDirectDrawSurface2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_palette : Proc(IDirectDrawSurface2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_surface_desc : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDrawSurface2*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
+    getter is_lost : Proc(IDirectDrawSurface2*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IDirectDrawSurface2*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter release_dc : Proc(IDirectDrawSurface2*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IDirectDrawSurface2*, Win32cr::Foundation::HRESULT)
+    getter set_clipper : Proc(IDirectDrawSurface2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_color_key : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter set_overlay_position : Proc(IDirectDrawSurface2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_palette : Proc(IDirectDrawSurface2*, Void*, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirectDrawSurface2*, Void*, Win32cr::Foundation::HRESULT)
+    getter update_overlay : Proc(IDirectDrawSurface2*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT)
+    getter update_overlay_display : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_overlay_z_order : Proc(IDirectDrawSurface2*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dd_interface : Proc(IDirectDrawSurface2*, Void**, Win32cr::Foundation::HRESULT)
+    getter page_lock : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter page_unlock : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_attached_surface, @add_overlay_dirty_rect, @blt, @blt_batch, @blt_fast, @delete_attached_surface, @enum_attached_surfaces, @enum_overlay_z_orders, @flip, @get_attached_surface, @get_blt_status, @get_caps, @get_clipper, @get_color_key, @get_dc, @get_flip_status, @get_overlay_position, @get_palette, @get_pixel_format, @get_surface_desc, @initialize__, @is_lost, @lock, @release_dc, @restore, @set_clipper, @set_color_key, @set_overlay_position, @set_palette, @unlock, @update_overlay, @update_overlay_display, @update_overlay_z_order, @get_dd_interface, @page_lock, @page_unlock)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawSurface2, lpVtbl : IDirectDrawSurface2Vtable* do
+  struct IDirectDrawSurface2
     GUID = LibC::GUID.new(0x57805885_u32, 0x6eec_u16, 0x11cf_u16, StaticArray[0x94_u8, 0x41_u8, 0xa8_u8, 0x23_u8, 0x3_u8, 0xc1_u8, 0xe_u8, 0x27_u8])
+    getter lpVtbl : IDirectDrawSurface2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawSurface2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6420,53 +6452,57 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawSurface3Vtable,
-    query_interface : Proc(IDirectDrawSurface3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawSurface3*, UInt32),
-    release : Proc(IDirectDrawSurface3*, UInt32),
-    add_attached_surface : Proc(IDirectDrawSurface3*, Void*, Win32cr::Foundation::HRESULT),
-    add_overlay_dirty_rect : Proc(IDirectDrawSurface3*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    blt : Proc(IDirectDrawSurface3*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT),
-    blt_batch : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    blt_fast : Proc(IDirectDrawSurface3*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_attached_surface : Proc(IDirectDrawSurface3*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    enum_attached_surfaces : Proc(IDirectDrawSurface3*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT),
-    enum_overlay_z_orders : Proc(IDirectDrawSurface3*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT),
-    flip : Proc(IDirectDrawSurface3*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_attached_surface : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Void**, Win32cr::Foundation::HRESULT),
-    get_blt_status : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Win32cr::Foundation::HRESULT),
-    get_clipper : Proc(IDirectDrawSurface3*, Void**, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    get_dc : Proc(IDirectDrawSurface3*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT),
-    get_flip_status : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_overlay_position : Proc(IDirectDrawSurface3*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_palette : Proc(IDirectDrawSurface3*, Void**, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    get_surface_desc : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDrawSurface3*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT),
-    is_lost : Proc(IDirectDrawSurface3*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IDirectDrawSurface3*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    release_dc : Proc(IDirectDrawSurface3*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT),
-    restore : Proc(IDirectDrawSurface3*, Win32cr::Foundation::HRESULT),
-    set_clipper : Proc(IDirectDrawSurface3*, Void*, Win32cr::Foundation::HRESULT),
-    set_color_key : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    set_overlay_position : Proc(IDirectDrawSurface3*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_palette : Proc(IDirectDrawSurface3*, Void*, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirectDrawSurface3*, Void*, Win32cr::Foundation::HRESULT),
-    update_overlay : Proc(IDirectDrawSurface3*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT),
-    update_overlay_display : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT),
-    update_overlay_z_order : Proc(IDirectDrawSurface3*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_dd_interface : Proc(IDirectDrawSurface3*, Void**, Win32cr::Foundation::HRESULT),
-    page_lock : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT),
-    page_unlock : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT),
-    set_surface_desc : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawSurface3Vtable
+    getter query_interface : Proc(IDirectDrawSurface3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawSurface3*, UInt32)
+    getter release : Proc(IDirectDrawSurface3*, UInt32)
+    getter add_attached_surface : Proc(IDirectDrawSurface3*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_overlay_dirty_rect : Proc(IDirectDrawSurface3*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter blt : Proc(IDirectDrawSurface3*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT)
+    getter blt_batch : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter blt_fast : Proc(IDirectDrawSurface3*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_attached_surface : Proc(IDirectDrawSurface3*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface3*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface3*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter flip : Proc(IDirectDrawSurface3*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_attached_surface : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_blt_status : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Win32cr::Foundation::HRESULT)
+    getter get_clipper : Proc(IDirectDrawSurface3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_dc : Proc(IDirectDrawSurface3*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT)
+    getter get_flip_status : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_overlay_position : Proc(IDirectDrawSurface3*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_palette : Proc(IDirectDrawSurface3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_surface_desc : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDrawSurface3*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
+    getter is_lost : Proc(IDirectDrawSurface3*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IDirectDrawSurface3*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter release_dc : Proc(IDirectDrawSurface3*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IDirectDrawSurface3*, Win32cr::Foundation::HRESULT)
+    getter set_clipper : Proc(IDirectDrawSurface3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_color_key : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter set_overlay_position : Proc(IDirectDrawSurface3*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_palette : Proc(IDirectDrawSurface3*, Void*, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirectDrawSurface3*, Void*, Win32cr::Foundation::HRESULT)
+    getter update_overlay : Proc(IDirectDrawSurface3*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT)
+    getter update_overlay_display : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_overlay_z_order : Proc(IDirectDrawSurface3*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dd_interface : Proc(IDirectDrawSurface3*, Void**, Win32cr::Foundation::HRESULT)
+    getter page_lock : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter page_unlock : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_surface_desc : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_attached_surface, @add_overlay_dirty_rect, @blt, @blt_batch, @blt_fast, @delete_attached_surface, @enum_attached_surfaces, @enum_overlay_z_orders, @flip, @get_attached_surface, @get_blt_status, @get_caps, @get_clipper, @get_color_key, @get_dc, @get_flip_status, @get_overlay_position, @get_palette, @get_pixel_format, @get_surface_desc, @initialize__, @is_lost, @lock, @release_dc, @restore, @set_clipper, @set_color_key, @set_overlay_position, @set_palette, @unlock, @update_overlay, @update_overlay_display, @update_overlay_z_order, @get_dd_interface, @page_lock, @page_unlock, @set_surface_desc)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawSurface3, lpVtbl : IDirectDrawSurface3Vtable* do
+  struct IDirectDrawSurface3
     GUID = LibC::GUID.new(0xda044e00_u32, 0x69b2_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0xd5_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xb8_u8, 0xdf_u8, 0xbb_u8])
+    getter lpVtbl : IDirectDrawSurface3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawSurface3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6591,58 +6627,62 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawSurface4Vtable,
-    query_interface : Proc(IDirectDrawSurface4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawSurface4*, UInt32),
-    release : Proc(IDirectDrawSurface4*, UInt32),
-    add_attached_surface : Proc(IDirectDrawSurface4*, Void*, Win32cr::Foundation::HRESULT),
-    add_overlay_dirty_rect : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    blt : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT),
-    blt_batch : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    blt_fast : Proc(IDirectDrawSurface4*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_attached_surface : Proc(IDirectDrawSurface4*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    enum_attached_surfaces : Proc(IDirectDrawSurface4*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2, Win32cr::Foundation::HRESULT),
-    enum_overlay_z_orders : Proc(IDirectDrawSurface4*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2, Win32cr::Foundation::HRESULT),
-    flip : Proc(IDirectDrawSurface4*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_attached_surface : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Void**, Win32cr::Foundation::HRESULT),
-    get_blt_status : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Win32cr::Foundation::HRESULT),
-    get_clipper : Proc(IDirectDrawSurface4*, Void**, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    get_dc : Proc(IDirectDrawSurface4*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT),
-    get_flip_status : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_overlay_position : Proc(IDirectDrawSurface4*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_palette : Proc(IDirectDrawSurface4*, Void**, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    get_surface_desc : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDrawSurface4*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT),
-    is_lost : Proc(IDirectDrawSurface4*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    release_dc : Proc(IDirectDrawSurface4*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT),
-    restore : Proc(IDirectDrawSurface4*, Win32cr::Foundation::HRESULT),
-    set_clipper : Proc(IDirectDrawSurface4*, Void*, Win32cr::Foundation::HRESULT),
-    set_color_key : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    set_overlay_position : Proc(IDirectDrawSurface4*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_palette : Proc(IDirectDrawSurface4*, Void*, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    update_overlay : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT),
-    update_overlay_display : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT),
-    update_overlay_z_order : Proc(IDirectDrawSurface4*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_dd_interface : Proc(IDirectDrawSurface4*, Void**, Win32cr::Foundation::HRESULT),
-    page_lock : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT),
-    page_unlock : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT),
-    set_surface_desc : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirectDrawSurface4*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirectDrawSurface4*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirectDrawSurface4*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_uniqueness_value : Proc(IDirectDrawSurface4*, UInt32*, Win32cr::Foundation::HRESULT),
-    change_uniqueness_value : Proc(IDirectDrawSurface4*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawSurface4Vtable
+    getter query_interface : Proc(IDirectDrawSurface4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawSurface4*, UInt32)
+    getter release : Proc(IDirectDrawSurface4*, UInt32)
+    getter add_attached_surface : Proc(IDirectDrawSurface4*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_overlay_dirty_rect : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter blt : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT)
+    getter blt_batch : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter blt_fast : Proc(IDirectDrawSurface4*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_attached_surface : Proc(IDirectDrawSurface4*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface4*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface4*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2, Win32cr::Foundation::HRESULT)
+    getter flip : Proc(IDirectDrawSurface4*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_attached_surface : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_blt_status : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Win32cr::Foundation::HRESULT)
+    getter get_clipper : Proc(IDirectDrawSurface4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_dc : Proc(IDirectDrawSurface4*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT)
+    getter get_flip_status : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_overlay_position : Proc(IDirectDrawSurface4*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_palette : Proc(IDirectDrawSurface4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_surface_desc : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDrawSurface4*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT)
+    getter is_lost : Proc(IDirectDrawSurface4*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter release_dc : Proc(IDirectDrawSurface4*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IDirectDrawSurface4*, Win32cr::Foundation::HRESULT)
+    getter set_clipper : Proc(IDirectDrawSurface4*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_color_key : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter set_overlay_position : Proc(IDirectDrawSurface4*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_palette : Proc(IDirectDrawSurface4*, Void*, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter update_overlay : Proc(IDirectDrawSurface4*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT)
+    getter update_overlay_display : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_overlay_z_order : Proc(IDirectDrawSurface4*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dd_interface : Proc(IDirectDrawSurface4*, Void**, Win32cr::Foundation::HRESULT)
+    getter page_lock : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter page_unlock : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_surface_desc : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirectDrawSurface4*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirectDrawSurface4*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirectDrawSurface4*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_uniqueness_value : Proc(IDirectDrawSurface4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter change_uniqueness_value : Proc(IDirectDrawSurface4*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_attached_surface, @add_overlay_dirty_rect, @blt, @blt_batch, @blt_fast, @delete_attached_surface, @enum_attached_surfaces, @enum_overlay_z_orders, @flip, @get_attached_surface, @get_blt_status, @get_caps, @get_clipper, @get_color_key, @get_dc, @get_flip_status, @get_overlay_position, @get_palette, @get_pixel_format, @get_surface_desc, @initialize__, @is_lost, @lock, @release_dc, @restore, @set_clipper, @set_color_key, @set_overlay_position, @set_palette, @unlock, @update_overlay, @update_overlay_display, @update_overlay_z_order, @get_dd_interface, @page_lock, @page_unlock, @set_surface_desc, @set_private_data, @get_private_data, @free_private_data, @get_uniqueness_value, @change_uniqueness_value)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawSurface4, lpVtbl : IDirectDrawSurface4Vtable* do
+  struct IDirectDrawSurface4
     GUID = LibC::GUID.new(0xb2b8630_u32, 0xad35_u16, 0x11d0_u16, StaticArray[0x8e_u8, 0xa6_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0x97_u8, 0xea_u8, 0x5b_u8])
+    getter lpVtbl : IDirectDrawSurface4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawSurface4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6782,62 +6822,66 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawSurface7Vtable,
-    query_interface : Proc(IDirectDrawSurface7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawSurface7*, UInt32),
-    release : Proc(IDirectDrawSurface7*, UInt32),
-    add_attached_surface : Proc(IDirectDrawSurface7*, Void*, Win32cr::Foundation::HRESULT),
-    add_overlay_dirty_rect : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    blt : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT),
-    blt_batch : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    blt_fast : Proc(IDirectDrawSurface7*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_attached_surface : Proc(IDirectDrawSurface7*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    enum_attached_surfaces : Proc(IDirectDrawSurface7*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7, Win32cr::Foundation::HRESULT),
-    enum_overlay_z_orders : Proc(IDirectDrawSurface7*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7, Win32cr::Foundation::HRESULT),
-    flip : Proc(IDirectDrawSurface7*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_attached_surface : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Void**, Win32cr::Foundation::HRESULT),
-    get_blt_status : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Win32cr::Foundation::HRESULT),
-    get_clipper : Proc(IDirectDrawSurface7*, Void**, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    get_dc : Proc(IDirectDrawSurface7*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT),
-    get_flip_status : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT),
-    get_overlay_position : Proc(IDirectDrawSurface7*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_palette : Proc(IDirectDrawSurface7*, Void**, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    get_surface_desc : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectDrawSurface7*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT),
-    is_lost : Proc(IDirectDrawSurface7*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    release_dc : Proc(IDirectDrawSurface7*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT),
-    restore : Proc(IDirectDrawSurface7*, Win32cr::Foundation::HRESULT),
-    set_clipper : Proc(IDirectDrawSurface7*, Void*, Win32cr::Foundation::HRESULT),
-    set_color_key : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    set_overlay_position : Proc(IDirectDrawSurface7*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_palette : Proc(IDirectDrawSurface7*, Void*, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    update_overlay : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT),
-    update_overlay_display : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT),
-    update_overlay_z_order : Proc(IDirectDrawSurface7*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_dd_interface : Proc(IDirectDrawSurface7*, Void**, Win32cr::Foundation::HRESULT),
-    page_lock : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT),
-    page_unlock : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT),
-    set_surface_desc : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDirectDrawSurface7*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDirectDrawSurface7*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_private_data : Proc(IDirectDrawSurface7*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_uniqueness_value : Proc(IDirectDrawSurface7*, UInt32*, Win32cr::Foundation::HRESULT),
-    change_uniqueness_value : Proc(IDirectDrawSurface7*, Win32cr::Foundation::HRESULT),
-    set_priority : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT),
-    get_priority : Proc(IDirectDrawSurface7*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_lod : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT),
-    get_lod : Proc(IDirectDrawSurface7*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawSurface7Vtable
+    getter query_interface : Proc(IDirectDrawSurface7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawSurface7*, UInt32)
+    getter release : Proc(IDirectDrawSurface7*, UInt32)
+    getter add_attached_surface : Proc(IDirectDrawSurface7*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_overlay_dirty_rect : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter blt : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDBLTFX*, Win32cr::Foundation::HRESULT)
+    getter blt_batch : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter blt_fast : Proc(IDirectDrawSurface7*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_attached_surface : Proc(IDirectDrawSurface7*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface7*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface7*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7, Win32cr::Foundation::HRESULT)
+    getter flip : Proc(IDirectDrawSurface7*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_attached_surface : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_blt_status : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Win32cr::Foundation::HRESULT)
+    getter get_clipper : Proc(IDirectDrawSurface7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_dc : Proc(IDirectDrawSurface7*, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT)
+    getter get_flip_status : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_overlay_position : Proc(IDirectDrawSurface7*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_palette : Proc(IDirectDrawSurface7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_surface_desc : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectDrawSurface7*, Void*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT)
+    getter is_lost : Proc(IDirectDrawSurface7*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter release_dc : Proc(IDirectDrawSurface7*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IDirectDrawSurface7*, Win32cr::Foundation::HRESULT)
+    getter set_clipper : Proc(IDirectDrawSurface7*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_color_key : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter set_overlay_position : Proc(IDirectDrawSurface7*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_palette : Proc(IDirectDrawSurface7*, Void*, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter update_overlay : Proc(IDirectDrawSurface7*, Win32cr::Foundation::RECT*, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Graphics::DirectDraw::DDOVERLAYFX*, Win32cr::Foundation::HRESULT)
+    getter update_overlay_display : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_overlay_z_order : Proc(IDirectDrawSurface7*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dd_interface : Proc(IDirectDrawSurface7*, Void**, Win32cr::Foundation::HRESULT)
+    getter page_lock : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter page_unlock : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_surface_desc : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDirectDrawSurface7*, LibC::GUID*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDirectDrawSurface7*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_private_data : Proc(IDirectDrawSurface7*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_uniqueness_value : Proc(IDirectDrawSurface7*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter change_uniqueness_value : Proc(IDirectDrawSurface7*, Win32cr::Foundation::HRESULT)
+    getter set_priority : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_priority : Proc(IDirectDrawSurface7*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_lod : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_lod : Proc(IDirectDrawSurface7*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_attached_surface, @add_overlay_dirty_rect, @blt, @blt_batch, @blt_fast, @delete_attached_surface, @enum_attached_surfaces, @enum_overlay_z_orders, @flip, @get_attached_surface, @get_blt_status, @get_caps, @get_clipper, @get_color_key, @get_dc, @get_flip_status, @get_overlay_position, @get_palette, @get_pixel_format, @get_surface_desc, @initialize__, @is_lost, @lock, @release_dc, @restore, @set_clipper, @set_color_key, @set_overlay_position, @set_palette, @unlock, @update_overlay, @update_overlay_display, @update_overlay_z_order, @get_dd_interface, @page_lock, @page_unlock, @set_surface_desc, @set_private_data, @get_private_data, @free_private_data, @get_uniqueness_value, @change_uniqueness_value, @set_priority, @get_priority, @set_lod, @get_lod)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawSurface7, lpVtbl : IDirectDrawSurface7Vtable* do
+  struct IDirectDrawSurface7
     GUID = LibC::GUID.new(0x6675a80_u32, 0x3b9b_u16, 0x11d2_u16, StaticArray[0xb9_u8, 0x2f_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0x97_u8, 0xea_u8, 0x5b_u8])
+    getter lpVtbl : IDirectDrawSurface7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawSurface7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6989,18 +7033,22 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawColorControlVtable,
-    query_interface : Proc(IDirectDrawColorControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawColorControl*, UInt32),
-    release : Proc(IDirectDrawColorControl*, UInt32),
-    get_color_controls : Proc(IDirectDrawColorControl*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT),
-    set_color_controls : Proc(IDirectDrawColorControl*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawColorControlVtable
+    getter query_interface : Proc(IDirectDrawColorControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawColorControl*, UInt32)
+    getter release : Proc(IDirectDrawColorControl*, UInt32)
+    getter get_color_controls : Proc(IDirectDrawColorControl*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT)
+    getter set_color_controls : Proc(IDirectDrawColorControl*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_color_controls, @set_color_controls)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawColorControl, lpVtbl : IDirectDrawColorControlVtable* do
+  struct IDirectDrawColorControl
     GUID = LibC::GUID.new(0x4b9f0ee0_u32, 0xd7e_u16, 0x11d0_u16, StaticArray[0x9b_u8, 0x6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x3_u8, 0xa3_u8, 0xb8_u8])
+    getter lpVtbl : IDirectDrawColorControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawColorControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7020,18 +7068,22 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawGammaControlVtable,
-    query_interface : Proc(IDirectDrawGammaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawGammaControl*, UInt32),
-    release : Proc(IDirectDrawGammaControl*, UInt32),
-    get_gamma_ramp : Proc(IDirectDrawGammaControl*, UInt32, Win32cr::Graphics::DirectDraw::DDGAMMARAMP*, Win32cr::Foundation::HRESULT),
-    set_gamma_ramp : Proc(IDirectDrawGammaControl*, UInt32, Win32cr::Graphics::DirectDraw::DDGAMMARAMP*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawGammaControlVtable
+    getter query_interface : Proc(IDirectDrawGammaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawGammaControl*, UInt32)
+    getter release : Proc(IDirectDrawGammaControl*, UInt32)
+    getter get_gamma_ramp : Proc(IDirectDrawGammaControl*, UInt32, Win32cr::Graphics::DirectDraw::DDGAMMARAMP*, Win32cr::Foundation::HRESULT)
+    getter set_gamma_ramp : Proc(IDirectDrawGammaControl*, UInt32, Win32cr::Graphics::DirectDraw::DDGAMMARAMP*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_gamma_ramp, @set_gamma_ramp)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawGammaControl, lpVtbl : IDirectDrawGammaControlVtable* do
+  struct IDirectDrawGammaControl
     GUID = LibC::GUID.new(0x69c11c3e_u32, 0xb46b_u16, 0x11d1_u16, StaticArray[0xad_u8, 0x7a_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0x9b_u8, 0x4e_u8])
+    getter lpVtbl : IDirectDrawGammaControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawGammaControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7051,20 +7103,24 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDDVideoPortContainerVtable,
-    query_interface : Proc(IDDVideoPortContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDDVideoPortContainer*, UInt32),
-    release : Proc(IDDVideoPortContainer*, UInt32),
-    create_video_port : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTDESC*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    enum_video_ports : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCAPS*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMVIDEOCALLBACK, Win32cr::Foundation::HRESULT),
-    get_video_port_connect_info : Proc(IDDVideoPortContainer*, UInt32, UInt32*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*, Win32cr::Foundation::HRESULT),
-    query_video_port_status : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTSTATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IDDVideoPortContainerVtable
+    getter query_interface : Proc(IDDVideoPortContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDDVideoPortContainer*, UInt32)
+    getter release : Proc(IDDVideoPortContainer*, UInt32)
+    getter create_video_port : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_video_ports : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCAPS*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMVIDEOCALLBACK, Win32cr::Foundation::HRESULT)
+    getter get_video_port_connect_info : Proc(IDDVideoPortContainer*, UInt32, UInt32*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*, Win32cr::Foundation::HRESULT)
+    getter query_video_port_status : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTSTATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_video_port, @enum_video_ports, @get_video_port_connect_info, @query_video_port_status)
+    end
+  end
 
   @[Extern]
-  record IDDVideoPortContainer, lpVtbl : IDDVideoPortContainerVtable* do
+  struct IDDVideoPortContainer
     GUID = LibC::GUID.new(0x6c142760_u32, 0xa733_u16, 0x11ce_u16, StaticArray[0xa5_u8, 0x21_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xe5_u8, 0x60_u8])
+    getter lpVtbl : IDDVideoPortContainerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDDVideoPortContainer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7090,30 +7146,34 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawVideoPortVtable,
-    query_interface : Proc(IDirectDrawVideoPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawVideoPort*, UInt32),
-    release : Proc(IDirectDrawVideoPort*, UInt32),
-    flip : Proc(IDirectDrawVideoPort*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_bandwidth_info : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTBANDWIDTH*, Win32cr::Foundation::HRESULT),
-    get_color_controls : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT),
-    get_input_formats : Proc(IDirectDrawVideoPort*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, UInt32, Win32cr::Foundation::HRESULT),
-    get_output_formats : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, UInt32, Win32cr::Foundation::HRESULT),
-    get_field_polarity : Proc(IDirectDrawVideoPort*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_video_line : Proc(IDirectDrawVideoPort*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_video_signal_status : Proc(IDirectDrawVideoPort*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_color_controls : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT),
-    set_target_surface : Proc(IDirectDrawVideoPort*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    start_video : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTINFO*, Win32cr::Foundation::HRESULT),
-    stop_video : Proc(IDirectDrawVideoPort*, Win32cr::Foundation::HRESULT),
-    update_video : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTINFO*, Win32cr::Foundation::HRESULT),
-    wait_for_sync : Proc(IDirectDrawVideoPort*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawVideoPortVtable
+    getter query_interface : Proc(IDirectDrawVideoPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawVideoPort*, UInt32)
+    getter release : Proc(IDirectDrawVideoPort*, UInt32)
+    getter flip : Proc(IDirectDrawVideoPort*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_bandwidth_info : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, UInt32, UInt32, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTBANDWIDTH*, Win32cr::Foundation::HRESULT)
+    getter get_color_controls : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT)
+    getter get_input_formats : Proc(IDirectDrawVideoPort*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_output_formats : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_field_polarity : Proc(IDirectDrawVideoPort*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_video_line : Proc(IDirectDrawVideoPort*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_video_signal_status : Proc(IDirectDrawVideoPort*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_color_controls : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT)
+    getter set_target_surface : Proc(IDirectDrawVideoPort*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter start_video : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTINFO*, Win32cr::Foundation::HRESULT)
+    getter stop_video : Proc(IDirectDrawVideoPort*, Win32cr::Foundation::HRESULT)
+    getter update_video : Proc(IDirectDrawVideoPort*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTINFO*, Win32cr::Foundation::HRESULT)
+    getter wait_for_sync : Proc(IDirectDrawVideoPort*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @flip, @get_bandwidth_info, @get_color_controls, @get_input_formats, @get_output_formats, @get_field_polarity, @get_video_line, @get_video_signal_status, @set_color_controls, @set_target_surface, @start_video, @stop_video, @update_video, @wait_for_sync)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawVideoPort, lpVtbl : IDirectDrawVideoPortVtable* do
+  struct IDirectDrawVideoPort
     GUID = LibC::GUID.new(0xb36d93e0_u32, 0x2b43_u16, 0x11cf_u16, StaticArray[0xa2_u8, 0xde_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xb9_u8, 0x33_u8, 0x56_u8])
+    getter lpVtbl : IDirectDrawVideoPortVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawVideoPort*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7169,18 +7229,22 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawVideoPortNotifyVtable,
-    query_interface : Proc(IDirectDrawVideoPortNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawVideoPortNotify*, UInt32),
-    release : Proc(IDirectDrawVideoPortNotify*, UInt32),
-    acquire_notification : Proc(IDirectDrawVideoPortNotify*, Win32cr::Foundation::HANDLE*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTNOTIFY*, Win32cr::Foundation::HRESULT),
-    release_notification : Proc(IDirectDrawVideoPortNotify*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawVideoPortNotifyVtable
+    getter query_interface : Proc(IDirectDrawVideoPortNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawVideoPortNotify*, UInt32)
+    getter release : Proc(IDirectDrawVideoPortNotify*, UInt32)
+    getter acquire_notification : Proc(IDirectDrawVideoPortNotify*, Win32cr::Foundation::HANDLE*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTNOTIFY*, Win32cr::Foundation::HRESULT)
+    getter release_notification : Proc(IDirectDrawVideoPortNotify*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @acquire_notification, @release_notification)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawVideoPortNotify, lpVtbl : IDirectDrawVideoPortNotifyVtable* do
+  struct IDirectDrawVideoPortNotify
     GUID = LibC::GUID.new(0xa655fb94_u32, 0x589_u16, 0x4e57_u16, StaticArray[0xb3_u8, 0x33_u8, 0x56_u8, 0x7a_u8, 0x89_u8, 0x46_u8, 0x8c_u8, 0x88_u8])
+    getter lpVtbl : IDirectDrawVideoPortNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawVideoPortNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7200,19 +7264,23 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawKernelVtable,
-    query_interface : Proc(IDirectDrawKernel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawKernel*, UInt32),
-    release : Proc(IDirectDrawKernel*, UInt32),
-    get_caps : Proc(IDirectDrawKernel*, Win32cr::Graphics::DirectDraw::DDKERNELCAPS*, Win32cr::Foundation::HRESULT),
-    get_kernel_handle : Proc(IDirectDrawKernel*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    release_kernel_handle : Proc(IDirectDrawKernel*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawKernelVtable
+    getter query_interface : Proc(IDirectDrawKernel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawKernel*, UInt32)
+    getter release : Proc(IDirectDrawKernel*, UInt32)
+    getter get_caps : Proc(IDirectDrawKernel*, Win32cr::Graphics::DirectDraw::DDKERNELCAPS*, Win32cr::Foundation::HRESULT)
+    getter get_kernel_handle : Proc(IDirectDrawKernel*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter release_kernel_handle : Proc(IDirectDrawKernel*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_caps, @get_kernel_handle, @release_kernel_handle)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawKernel, lpVtbl : IDirectDrawKernelVtable* do
+  struct IDirectDrawKernel
     GUID = LibC::GUID.new(0x8d56c120_u32, 0x6a08_u16, 0x11d0_u16, StaticArray[0x9b_u8, 0x6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x3_u8, 0xa3_u8, 0xb8_u8])
+    getter lpVtbl : IDirectDrawKernelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawKernel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7235,18 +7303,22 @@ module Win32cr::Graphics::DirectDraw
   end
 
   @[Extern]
-
-  record IDirectDrawSurfaceKernelVtable,
-    query_interface : Proc(IDirectDrawSurfaceKernel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawSurfaceKernel*, UInt32),
-    release : Proc(IDirectDrawSurfaceKernel*, UInt32),
-    get_kernel_handle : Proc(IDirectDrawSurfaceKernel*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    release_kernel_handle : Proc(IDirectDrawSurfaceKernel*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawSurfaceKernelVtable
+    getter query_interface : Proc(IDirectDrawSurfaceKernel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawSurfaceKernel*, UInt32)
+    getter release : Proc(IDirectDrawSurfaceKernel*, UInt32)
+    getter get_kernel_handle : Proc(IDirectDrawSurfaceKernel*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter release_kernel_handle : Proc(IDirectDrawSurfaceKernel*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_kernel_handle, @release_kernel_handle)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawSurfaceKernel, lpVtbl : IDirectDrawSurfaceKernelVtable* do
+  struct IDirectDrawSurfaceKernel
     GUID = LibC::GUID.new(0x60755da0_u32, 0x6a40_u16, 0x11d0_u16, StaticArray[0x9b_u8, 0x6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x3_u8, 0xa3_u8, 0xb8_u8])
+    getter lpVtbl : IDirectDrawSurfaceKernelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawSurfaceKernel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -24,9 +24,9 @@ module Win32cr::UI::Accessibility
 
   alias UiaProviderCallback = Proc(Win32cr::Foundation::HWND, Win32cr::UI::Accessibility::ProviderType, Win32cr::System::Com::SAFEARRAY*)
 
-  alias UiaEventCallback = Proc(Win32cr::UI::Accessibility::UiaEventArgs*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BSTR, Void)
+  alias UiaEventCallback = Proc(Win32cr::UI::Accessibility::UiaEventArgs*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BSTR, Nil)
 
-  alias WINEVENTPROC = Proc(Win32cr::UI::Accessibility::HWINEVENTHOOK, UInt32, Win32cr::Foundation::HWND, Int32, Int32, UInt32, UInt32, Void)
+  alias WINEVENTPROC = Proc(Win32cr::UI::Accessibility::HWINEVENTHOOK, UInt32, Win32cr::Foundation::HWND, Int32, Int32, UInt32, UInt32, Nil)
 
   LIBID_Accessibility = LibC::GUID.new(0x1ea4dbf0_u32, 0x3c3b_u16, 0x11cf_u16, StaticArray[0x81_u8, 0xc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0x9b_u8, 0x71_u8])
   CLSID_AccPropServices = LibC::GUID.new(0xb5f8350b_u32, 0x548_u16, 0x48b1_u16, StaticArray[0xa6_u8, 0xee_u8, 0x88_u8, 0xbd_u8, 0x0_u8, 0xb4_u8, 0xa5_u8, 0xe7_u8])
@@ -1794,41 +1794,45 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IAccessibleVtable,
-    query_interface : Proc(IAccessible*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccessible*, UInt32),
-    release : Proc(IAccessible*, UInt32),
-    get_type_info_count : Proc(IAccessible*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAccessible*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAccessible*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAccessible*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_accParent : Proc(IAccessible*, Void**, Win32cr::Foundation::HRESULT),
-    get_accChildCount : Proc(IAccessible*, Int32*, Win32cr::Foundation::HRESULT),
-    get_accChild : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_accName : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accValue : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accDescription : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accRole : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_accState : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_accHelp : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accHelpTopic : Proc(IAccessible*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT),
-    get_accKeyboardShortcut : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_accFocus : Proc(IAccessible*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_accSelection : Proc(IAccessible*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_accDefaultAction : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    accSelect : Proc(IAccessible*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    accLocation : Proc(IAccessible*, Int32*, Int32*, Int32*, Int32*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    accNavigate : Proc(IAccessible*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    accHitTest : Proc(IAccessible*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    accDoDefaultAction : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    put_accName : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_accValue : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAccessibleVtable
+    getter query_interface : Proc(IAccessible*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccessible*, UInt32)
+    getter release : Proc(IAccessible*, UInt32)
+    getter get_type_info_count : Proc(IAccessible*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAccessible*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAccessible*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAccessible*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_accParent : Proc(IAccessible*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_accChildCount : Proc(IAccessible*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_accChild : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_accName : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accValue : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accDescription : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accRole : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_accState : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_accHelp : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accHelpTopic : Proc(IAccessible*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_accKeyboardShortcut : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_accFocus : Proc(IAccessible*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_accSelection : Proc(IAccessible*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_accDefaultAction : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter accSelect : Proc(IAccessible*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter accLocation : Proc(IAccessible*, Int32*, Int32*, Int32*, Int32*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter accNavigate : Proc(IAccessible*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter accHitTest : Proc(IAccessible*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter accDoDefaultAction : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter put_accName : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_accValue : Proc(IAccessible*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_accParent, @get_accChildCount, @get_accChild, @get_accName, @get_accValue, @get_accDescription, @get_accRole, @get_accState, @get_accHelp, @get_accHelpTopic, @get_accKeyboardShortcut, @get_accFocus, @get_accSelection, @get_accDefaultAction, @accSelect, @accLocation, @accNavigate, @accHitTest, @accDoDefaultAction, @put_accName, @put_accValue)
+    end
+  end
 
   @[Extern]
-  record IAccessible, lpVtbl : IAccessibleVtable* do
+  struct IAccessible
     GUID = LibC::GUID.new(0x618736e0_u32, 0x3c3d_u16, 0x11cf_u16, StaticArray[0x81_u8, 0xc_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0x9b_u8, 0x71_u8])
+    getter lpVtbl : IAccessibleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccessible*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1917,17 +1921,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IAccessibleHandlerVtable,
-    query_interface : Proc(IAccessibleHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccessibleHandler*, UInt32),
-    release : Proc(IAccessibleHandler*, UInt32),
-    accessible_object_from_id : Proc(IAccessibleHandler*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAccessibleHandlerVtable
+    getter query_interface : Proc(IAccessibleHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccessibleHandler*, UInt32)
+    getter release : Proc(IAccessibleHandler*, UInt32)
+    getter accessible_object_from_id : Proc(IAccessibleHandler*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @accessible_object_from_id)
+    end
+  end
 
   @[Extern]
-  record IAccessibleHandler, lpVtbl : IAccessibleHandlerVtable* do
+  struct IAccessibleHandler
     GUID = LibC::GUID.new(0x3022430_u32, 0xabc4_u16, 0x11d0_u16, StaticArray[0xbd_u8, 0xe2_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x1a_u8, 0x19_u8, 0x53_u8])
+    getter lpVtbl : IAccessibleHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccessibleHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1944,20 +1952,24 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IAccessibleWindowlessSiteVtable,
-    query_interface : Proc(IAccessibleWindowlessSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccessibleWindowlessSite*, UInt32),
-    release : Proc(IAccessibleWindowlessSite*, UInt32),
-    acquire_object_id_range : Proc(IAccessibleWindowlessSite*, Int32, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    release_object_id_range : Proc(IAccessibleWindowlessSite*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    query_object_id_ranges : Proc(IAccessibleWindowlessSite*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_parent_accessible : Proc(IAccessibleWindowlessSite*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAccessibleWindowlessSiteVtable
+    getter query_interface : Proc(IAccessibleWindowlessSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccessibleWindowlessSite*, UInt32)
+    getter release : Proc(IAccessibleWindowlessSite*, UInt32)
+    getter acquire_object_id_range : Proc(IAccessibleWindowlessSite*, Int32, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter release_object_id_range : Proc(IAccessibleWindowlessSite*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter query_object_id_ranges : Proc(IAccessibleWindowlessSite*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_parent_accessible : Proc(IAccessibleWindowlessSite*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @acquire_object_id_range, @release_object_id_range, @query_object_id_ranges, @get_parent_accessible)
+    end
+  end
 
   @[Extern]
-  record IAccessibleWindowlessSite, lpVtbl : IAccessibleWindowlessSiteVtable* do
+  struct IAccessibleWindowlessSite
     GUID = LibC::GUID.new(0xbf3abd9c_u32, 0x76da_u16, 0x4389_u16, StaticArray[0x9e_u8, 0xb6_u8, 0x14_u8, 0x27_u8, 0xd2_u8, 0x5a_u8, 0xba_u8, 0xb7_u8])
+    getter lpVtbl : IAccessibleWindowlessSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccessibleWindowlessSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1983,17 +1995,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IAccIdentityVtable,
-    query_interface : Proc(IAccIdentity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccIdentity*, UInt32),
-    release : Proc(IAccIdentity*, UInt32),
-    get_identity_string : Proc(IAccIdentity*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAccIdentityVtable
+    getter query_interface : Proc(IAccIdentity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccIdentity*, UInt32)
+    getter release : Proc(IAccIdentity*, UInt32)
+    getter get_identity_string : Proc(IAccIdentity*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_identity_string)
+    end
+  end
 
   @[Extern]
-  record IAccIdentity, lpVtbl : IAccIdentityVtable* do
+  struct IAccIdentity
     GUID = LibC::GUID.new(0x7852b78d_u32, 0x1cfd_u16, 0x41c1_u16, StaticArray[0xa6_u8, 0x15_u8, 0x9c_u8, 0xc_u8, 0x85_u8, 0x96_u8, 0xb_u8, 0x5f_u8])
+    getter lpVtbl : IAccIdentityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccIdentity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2010,17 +2026,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IAccPropServerVtable,
-    query_interface : Proc(IAccPropServer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccPropServer*, UInt32),
-    release : Proc(IAccPropServer*, UInt32),
-    get_prop_value : Proc(IAccPropServer*, UInt8*, UInt32, LibC::GUID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAccPropServerVtable
+    getter query_interface : Proc(IAccPropServer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccPropServer*, UInt32)
+    getter release : Proc(IAccPropServer*, UInt32)
+    getter get_prop_value : Proc(IAccPropServer*, UInt8*, UInt32, LibC::GUID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_prop_value)
+    end
+  end
 
   @[Extern]
-  record IAccPropServer, lpVtbl : IAccPropServerVtable* do
+  struct IAccPropServer
     GUID = LibC::GUID.new(0x76c0dbbb_u32, 0x15e0_u16, 0x4e7b_u16, StaticArray[0xb6_u8, 0x1b_u8, 0x20_u8, 0xee_u8, 0xea_u8, 0x20_u8, 0x1_u8, 0xe0_u8])
+    getter lpVtbl : IAccPropServerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccPropServer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2037,31 +2057,35 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IAccPropServicesVtable,
-    query_interface : Proc(IAccPropServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccPropServices*, UInt32),
-    release : Proc(IAccPropServices*, UInt32),
-    set_prop_value : Proc(IAccPropServices*, UInt8*, UInt32, LibC::GUID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    set_prop_server : Proc(IAccPropServices*, UInt8*, UInt32, LibC::GUID*, Int32, Void*, Win32cr::UI::Accessibility::AnnoScope, Win32cr::Foundation::HRESULT),
-    clear_props : Proc(IAccPropServices*, UInt8*, UInt32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT),
-    set_hwnd_prop : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, LibC::GUID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    set_hwnd_prop_str : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_hwnd_prop_server : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, LibC::GUID*, Int32, Void*, Win32cr::UI::Accessibility::AnnoScope, Win32cr::Foundation::HRESULT),
-    clear_hwnd_props : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT),
-    compose_hwnd_identity_string : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    decompose_hwnd_identity_string : Proc(IAccPropServices*, UInt8*, UInt32, Win32cr::Foundation::HWND*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_hmenu_prop : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, LibC::GUID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    set_hmenu_prop_str : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_hmenu_prop_server : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, LibC::GUID*, Int32, Void*, Win32cr::UI::Accessibility::AnnoScope, Win32cr::Foundation::HRESULT),
-    clear_hmenu_props : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT),
-    compose_hmenu_identity_string : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    decompose_hmenu_identity_string : Proc(IAccPropServices*, UInt8*, UInt32, Win32cr::UI::WindowsAndMessaging::HMENU*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAccPropServicesVtable
+    getter query_interface : Proc(IAccPropServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccPropServices*, UInt32)
+    getter release : Proc(IAccPropServices*, UInt32)
+    getter set_prop_value : Proc(IAccPropServices*, UInt8*, UInt32, LibC::GUID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter set_prop_server : Proc(IAccPropServices*, UInt8*, UInt32, LibC::GUID*, Int32, Void*, Win32cr::UI::Accessibility::AnnoScope, Win32cr::Foundation::HRESULT)
+    getter clear_props : Proc(IAccPropServices*, UInt8*, UInt32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_hwnd_prop : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, LibC::GUID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter set_hwnd_prop_str : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_hwnd_prop_server : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, LibC::GUID*, Int32, Void*, Win32cr::UI::Accessibility::AnnoScope, Win32cr::Foundation::HRESULT)
+    getter clear_hwnd_props : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT)
+    getter compose_hwnd_identity_string : Proc(IAccPropServices*, Win32cr::Foundation::HWND, UInt32, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter decompose_hwnd_identity_string : Proc(IAccPropServices*, UInt8*, UInt32, Win32cr::Foundation::HWND*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_hmenu_prop : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, LibC::GUID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter set_hmenu_prop_str : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_hmenu_prop_server : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, LibC::GUID*, Int32, Void*, Win32cr::UI::Accessibility::AnnoScope, Win32cr::Foundation::HRESULT)
+    getter clear_hmenu_props : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT)
+    getter compose_hmenu_identity_string : Proc(IAccPropServices*, Win32cr::UI::WindowsAndMessaging::HMENU, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter decompose_hmenu_identity_string : Proc(IAccPropServices*, UInt8*, UInt32, Win32cr::UI::WindowsAndMessaging::HMENU*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_prop_value, @set_prop_server, @clear_props, @set_hwnd_prop, @set_hwnd_prop_str, @set_hwnd_prop_server, @clear_hwnd_props, @compose_hwnd_identity_string, @decompose_hwnd_identity_string, @set_hmenu_prop, @set_hmenu_prop_str, @set_hmenu_prop_server, @clear_hmenu_props, @compose_hmenu_identity_string, @decompose_hmenu_identity_string)
+    end
+  end
 
   @[Extern]
-  record IAccPropServices, lpVtbl : IAccPropServicesVtable* do
+  struct IAccPropServices
     GUID = LibC::GUID.new(0x6e26e776_u32, 0x4f0_u16, 0x495d_u16, StaticArray[0x80_u8, 0xe4_u8, 0x33_u8, 0x30_u8, 0x35_u8, 0x2e_u8, 0x31_u8, 0x69_u8])
+    getter lpVtbl : IAccPropServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccPropServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2120,20 +2144,24 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRawElementProviderSimpleVtable,
-    query_interface : Proc(IRawElementProviderSimple*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawElementProviderSimple*, UInt32),
-    release : Proc(IRawElementProviderSimple*, UInt32),
-    get_ProviderOptions : Proc(IRawElementProviderSimple*, Win32cr::UI::Accessibility::ProviderOptions*, Win32cr::Foundation::HRESULT),
-    get_pattern_provider : Proc(IRawElementProviderSimple*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_property_value : Proc(IRawElementProviderSimple*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_HostRawElementProvider : Proc(IRawElementProviderSimple*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRawElementProviderSimpleVtable
+    getter query_interface : Proc(IRawElementProviderSimple*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawElementProviderSimple*, UInt32)
+    getter release : Proc(IRawElementProviderSimple*, UInt32)
+    getter get_ProviderOptions : Proc(IRawElementProviderSimple*, Win32cr::UI::Accessibility::ProviderOptions*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_provider : Proc(IRawElementProviderSimple*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_value : Proc(IRawElementProviderSimple*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_HostRawElementProvider : Proc(IRawElementProviderSimple*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProviderOptions, @get_pattern_provider, @get_property_value, @get_HostRawElementProvider)
+    end
+  end
 
   @[Extern]
-  record IRawElementProviderSimple, lpVtbl : IRawElementProviderSimpleVtable* do
+  struct IRawElementProviderSimple
     GUID = LibC::GUID.new(0xd6dd68d1_u32, 0x86fd_u16, 0x4332_u16, StaticArray[0x86_u8, 0x66_u8, 0x9a_u8, 0xbe_u8, 0xde_u8, 0xa2_u8, 0xd2_u8, 0x4c_u8])
+    getter lpVtbl : IRawElementProviderSimpleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawElementProviderSimple*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2159,20 +2187,24 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IAccessibleExVtable,
-    query_interface : Proc(IAccessibleEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccessibleEx*, UInt32),
-    release : Proc(IAccessibleEx*, UInt32),
-    get_object_for_child : Proc(IAccessibleEx*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_accessible_pair : Proc(IAccessibleEx*, Void**, Int32*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IAccessibleEx*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    convert_returned_element : Proc(IAccessibleEx*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAccessibleExVtable
+    getter query_interface : Proc(IAccessibleEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccessibleEx*, UInt32)
+    getter release : Proc(IAccessibleEx*, UInt32)
+    getter get_object_for_child : Proc(IAccessibleEx*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_accessible_pair : Proc(IAccessibleEx*, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IAccessibleEx*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter convert_returned_element : Proc(IAccessibleEx*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_object_for_child, @get_i_accessible_pair, @get_runtime_id, @convert_returned_element)
+    end
+  end
 
   @[Extern]
-  record IAccessibleEx, lpVtbl : IAccessibleExVtable* do
+  struct IAccessibleEx
     GUID = LibC::GUID.new(0xf8b80ada_u32, 0x2c44_u16, 0x48d0_u16, StaticArray[0x89_u8, 0xbe_u8, 0x5f_u8, 0xf2_u8, 0x3c_u8, 0x9c_u8, 0xd8_u8, 0x75_u8])
+    getter lpVtbl : IAccessibleExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccessibleEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2198,21 +2230,25 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRawElementProviderSimple2Vtable,
-    query_interface : Proc(IRawElementProviderSimple2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawElementProviderSimple2*, UInt32),
-    release : Proc(IRawElementProviderSimple2*, UInt32),
-    get_ProviderOptions : Proc(IRawElementProviderSimple2*, Win32cr::UI::Accessibility::ProviderOptions*, Win32cr::Foundation::HRESULT),
-    get_pattern_provider : Proc(IRawElementProviderSimple2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_property_value : Proc(IRawElementProviderSimple2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_HostRawElementProvider : Proc(IRawElementProviderSimple2*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IRawElementProviderSimple2*, Win32cr::Foundation::HRESULT)
-
+  struct IRawElementProviderSimple2Vtable
+    getter query_interface : Proc(IRawElementProviderSimple2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawElementProviderSimple2*, UInt32)
+    getter release : Proc(IRawElementProviderSimple2*, UInt32)
+    getter get_ProviderOptions : Proc(IRawElementProviderSimple2*, Win32cr::UI::Accessibility::ProviderOptions*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_provider : Proc(IRawElementProviderSimple2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_value : Proc(IRawElementProviderSimple2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_HostRawElementProvider : Proc(IRawElementProviderSimple2*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IRawElementProviderSimple2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProviderOptions, @get_pattern_provider, @get_property_value, @get_HostRawElementProvider, @show_context_menu)
+    end
+  end
 
   @[Extern]
-  record IRawElementProviderSimple2, lpVtbl : IRawElementProviderSimple2Vtable* do
+  struct IRawElementProviderSimple2
     GUID = LibC::GUID.new(0xa0a839a9_u32, 0x8da1_u16, 0x4a82_u16, StaticArray[0x80_u8, 0x6a_u8, 0x8e_u8, 0xd_u8, 0x44_u8, 0xe7_u8, 0x9f_u8, 0x56_u8])
+    getter lpVtbl : IRawElementProviderSimple2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawElementProviderSimple2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2241,22 +2277,26 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRawElementProviderSimple3Vtable,
-    query_interface : Proc(IRawElementProviderSimple3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawElementProviderSimple3*, UInt32),
-    release : Proc(IRawElementProviderSimple3*, UInt32),
-    get_ProviderOptions : Proc(IRawElementProviderSimple3*, Win32cr::UI::Accessibility::ProviderOptions*, Win32cr::Foundation::HRESULT),
-    get_pattern_provider : Proc(IRawElementProviderSimple3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_property_value : Proc(IRawElementProviderSimple3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_HostRawElementProvider : Proc(IRawElementProviderSimple3*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IRawElementProviderSimple3*, Win32cr::Foundation::HRESULT),
-    get_metadata_value : Proc(IRawElementProviderSimple3*, Int32, Win32cr::UI::Accessibility::UIA_METADATA_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IRawElementProviderSimple3Vtable
+    getter query_interface : Proc(IRawElementProviderSimple3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawElementProviderSimple3*, UInt32)
+    getter release : Proc(IRawElementProviderSimple3*, UInt32)
+    getter get_ProviderOptions : Proc(IRawElementProviderSimple3*, Win32cr::UI::Accessibility::ProviderOptions*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_provider : Proc(IRawElementProviderSimple3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_value : Proc(IRawElementProviderSimple3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_HostRawElementProvider : Proc(IRawElementProviderSimple3*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IRawElementProviderSimple3*, Win32cr::Foundation::HRESULT)
+    getter get_metadata_value : Proc(IRawElementProviderSimple3*, Int32, Win32cr::UI::Accessibility::UIA_METADATA_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProviderOptions, @get_pattern_provider, @get_property_value, @get_HostRawElementProvider, @show_context_menu, @get_metadata_value)
+    end
+  end
 
   @[Extern]
-  record IRawElementProviderSimple3, lpVtbl : IRawElementProviderSimple3Vtable* do
+  struct IRawElementProviderSimple3
     GUID = LibC::GUID.new(0xfcf5d820_u32, 0xd7ec_u16, 0x4613_u16, StaticArray[0xbd_u8, 0xf6_u8, 0x42_u8, 0xa8_u8, 0x4c_u8, 0xe7_u8, 0xda_u8, 0xaf_u8])
+    getter lpVtbl : IRawElementProviderSimple3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawElementProviderSimple3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2288,18 +2328,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRawElementProviderFragmentRootVtable,
-    query_interface : Proc(IRawElementProviderFragmentRoot*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawElementProviderFragmentRoot*, UInt32),
-    release : Proc(IRawElementProviderFragmentRoot*, UInt32),
-    element_provider_from_point : Proc(IRawElementProviderFragmentRoot*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT),
-    get_focus : Proc(IRawElementProviderFragmentRoot*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRawElementProviderFragmentRootVtable
+    getter query_interface : Proc(IRawElementProviderFragmentRoot*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawElementProviderFragmentRoot*, UInt32)
+    getter release : Proc(IRawElementProviderFragmentRoot*, UInt32)
+    getter element_provider_from_point : Proc(IRawElementProviderFragmentRoot*, Float64, Float64, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focus : Proc(IRawElementProviderFragmentRoot*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @element_provider_from_point, @get_focus)
+    end
+  end
 
   @[Extern]
-  record IRawElementProviderFragmentRoot, lpVtbl : IRawElementProviderFragmentRootVtable* do
+  struct IRawElementProviderFragmentRoot
     GUID = LibC::GUID.new(0x620ce2a5_u32, 0xab8f_u16, 0x40a9_u16, StaticArray[0x86_u8, 0xcb_u8, 0xde_u8, 0x3c_u8, 0x75_u8, 0x59_u8, 0x9b_u8, 0x58_u8])
+    getter lpVtbl : IRawElementProviderFragmentRootVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawElementProviderFragmentRoot*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2319,22 +2363,26 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRawElementProviderFragmentVtable,
-    query_interface : Proc(IRawElementProviderFragment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawElementProviderFragment*, UInt32),
-    release : Proc(IRawElementProviderFragment*, UInt32),
-    navigate : Proc(IRawElementProviderFragment*, Win32cr::UI::Accessibility::NavigateDirection, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IRawElementProviderFragment*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_BoundingRectangle : Proc(IRawElementProviderFragment*, Win32cr::UI::Accessibility::UiaRect*, Win32cr::Foundation::HRESULT),
-    get_embedded_fragment_roots : Proc(IRawElementProviderFragment*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    set_focus : Proc(IRawElementProviderFragment*, Win32cr::Foundation::HRESULT),
-    get_FragmentRoot : Proc(IRawElementProviderFragment*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRawElementProviderFragmentVtable
+    getter query_interface : Proc(IRawElementProviderFragment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawElementProviderFragment*, UInt32)
+    getter release : Proc(IRawElementProviderFragment*, UInt32)
+    getter navigate : Proc(IRawElementProviderFragment*, Win32cr::UI::Accessibility::NavigateDirection, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IRawElementProviderFragment*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_BoundingRectangle : Proc(IRawElementProviderFragment*, Win32cr::UI::Accessibility::UiaRect*, Win32cr::Foundation::HRESULT)
+    getter get_embedded_fragment_roots : Proc(IRawElementProviderFragment*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter set_focus : Proc(IRawElementProviderFragment*, Win32cr::Foundation::HRESULT)
+    getter get_FragmentRoot : Proc(IRawElementProviderFragment*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @navigate, @get_runtime_id, @get_BoundingRectangle, @get_embedded_fragment_roots, @set_focus, @get_FragmentRoot)
+    end
+  end
 
   @[Extern]
-  record IRawElementProviderFragment, lpVtbl : IRawElementProviderFragmentVtable* do
+  struct IRawElementProviderFragment
     GUID = LibC::GUID.new(0xf7063da8_u32, 0x8359_u16, 0x439c_u16, StaticArray[0x92_u8, 0x97_u8, 0xbb_u8, 0xc5_u8, 0x29_u8, 0x9a_u8, 0x7d_u8, 0x87_u8])
+    getter lpVtbl : IRawElementProviderFragmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawElementProviderFragment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2366,18 +2414,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRawElementProviderAdviseEventsVtable,
-    query_interface : Proc(IRawElementProviderAdviseEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawElementProviderAdviseEvents*, UInt32),
-    release : Proc(IRawElementProviderAdviseEvents*, UInt32),
-    advise_event_added : Proc(IRawElementProviderAdviseEvents*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    advise_event_removed : Proc(IRawElementProviderAdviseEvents*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IRawElementProviderAdviseEventsVtable
+    getter query_interface : Proc(IRawElementProviderAdviseEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawElementProviderAdviseEvents*, UInt32)
+    getter release : Proc(IRawElementProviderAdviseEvents*, UInt32)
+    getter advise_event_added : Proc(IRawElementProviderAdviseEvents*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter advise_event_removed : Proc(IRawElementProviderAdviseEvents*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_event_added, @advise_event_removed)
+    end
+  end
 
   @[Extern]
-  record IRawElementProviderAdviseEvents, lpVtbl : IRawElementProviderAdviseEventsVtable* do
+  struct IRawElementProviderAdviseEvents
     GUID = LibC::GUID.new(0xa407b27b_u32, 0xf6d_u16, 0x4427_u16, StaticArray[0x92_u8, 0x92_u8, 0x47_u8, 0x3c_u8, 0x7b_u8, 0xf9_u8, 0x32_u8, 0x58_u8])
+    getter lpVtbl : IRawElementProviderAdviseEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawElementProviderAdviseEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2397,17 +2449,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRawElementProviderHwndOverrideVtable,
-    query_interface : Proc(IRawElementProviderHwndOverride*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawElementProviderHwndOverride*, UInt32),
-    release : Proc(IRawElementProviderHwndOverride*, UInt32),
-    get_override_provider_for_hwnd : Proc(IRawElementProviderHwndOverride*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRawElementProviderHwndOverrideVtable
+    getter query_interface : Proc(IRawElementProviderHwndOverride*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawElementProviderHwndOverride*, UInt32)
+    getter release : Proc(IRawElementProviderHwndOverride*, UInt32)
+    getter get_override_provider_for_hwnd : Proc(IRawElementProviderHwndOverride*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_override_provider_for_hwnd)
+    end
+  end
 
   @[Extern]
-  record IRawElementProviderHwndOverride, lpVtbl : IRawElementProviderHwndOverrideVtable* do
+  struct IRawElementProviderHwndOverride
     GUID = LibC::GUID.new(0x1d5df27c_u32, 0x8947_u16, 0x4425_u16, StaticArray[0xb8_u8, 0xd9_u8, 0x79_u8, 0x78_u8, 0x7b_u8, 0xb4_u8, 0x60_u8, 0xb8_u8])
+    getter lpVtbl : IRawElementProviderHwndOverrideVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawElementProviderHwndOverride*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2424,19 +2480,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IProxyProviderWinEventSinkVtable,
-    query_interface : Proc(IProxyProviderWinEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProxyProviderWinEventSink*, UInt32),
-    release : Proc(IProxyProviderWinEventSink*, UInt32),
-    add_automation_property_changed_event : Proc(IProxyProviderWinEventSink*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    add_automation_event : Proc(IProxyProviderWinEventSink*, Void*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::Foundation::HRESULT),
-    add_structure_changed_event : Proc(IProxyProviderWinEventSink*, Void*, Win32cr::UI::Accessibility::StructureChangeType, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IProxyProviderWinEventSinkVtable
+    getter query_interface : Proc(IProxyProviderWinEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProxyProviderWinEventSink*, UInt32)
+    getter release : Proc(IProxyProviderWinEventSink*, UInt32)
+    getter add_automation_property_changed_event : Proc(IProxyProviderWinEventSink*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter add_automation_event : Proc(IProxyProviderWinEventSink*, Void*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::Foundation::HRESULT)
+    getter add_structure_changed_event : Proc(IProxyProviderWinEventSink*, Void*, Win32cr::UI::Accessibility::StructureChangeType, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_automation_property_changed_event, @add_automation_event, @add_structure_changed_event)
+    end
+  end
 
   @[Extern]
-  record IProxyProviderWinEventSink, lpVtbl : IProxyProviderWinEventSinkVtable* do
+  struct IProxyProviderWinEventSink
     GUID = LibC::GUID.new(0x4fd82b78_u32, 0xa43e_u16, 0x46ac_u16, StaticArray[0x98_u8, 0x3_u8, 0xa_u8, 0x69_u8, 0x69_u8, 0xc7_u8, 0xc1_u8, 0x83_u8])
+    getter lpVtbl : IProxyProviderWinEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProxyProviderWinEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2459,17 +2519,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IProxyProviderWinEventHandlerVtable,
-    query_interface : Proc(IProxyProviderWinEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProxyProviderWinEventHandler*, UInt32),
-    release : Proc(IProxyProviderWinEventHandler*, UInt32),
-    respond_to_win_event : Proc(IProxyProviderWinEventHandler*, UInt32, Win32cr::Foundation::HWND, Int32, Int32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IProxyProviderWinEventHandlerVtable
+    getter query_interface : Proc(IProxyProviderWinEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProxyProviderWinEventHandler*, UInt32)
+    getter release : Proc(IProxyProviderWinEventHandler*, UInt32)
+    getter respond_to_win_event : Proc(IProxyProviderWinEventHandler*, UInt32, Win32cr::Foundation::HWND, Int32, Int32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @respond_to_win_event)
+    end
+  end
 
   @[Extern]
-  record IProxyProviderWinEventHandler, lpVtbl : IProxyProviderWinEventHandlerVtable* do
+  struct IProxyProviderWinEventHandler
     GUID = LibC::GUID.new(0x89592ad4_u32, 0xf4e0_u16, 0x43d5_u16, StaticArray[0xa3_u8, 0xb6_u8, 0xba_u8, 0xd7_u8, 0xe1_u8, 0x11_u8, 0xb4_u8, 0x35_u8])
+    getter lpVtbl : IProxyProviderWinEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProxyProviderWinEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2486,18 +2550,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRawElementProviderWindowlessSiteVtable,
-    query_interface : Proc(IRawElementProviderWindowlessSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawElementProviderWindowlessSite*, UInt32),
-    release : Proc(IRawElementProviderWindowlessSite*, UInt32),
-    get_adjacent_fragment : Proc(IRawElementProviderWindowlessSite*, Win32cr::UI::Accessibility::NavigateDirection, Void**, Win32cr::Foundation::HRESULT),
-    get_runtime_id_prefix : Proc(IRawElementProviderWindowlessSite*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IRawElementProviderWindowlessSiteVtable
+    getter query_interface : Proc(IRawElementProviderWindowlessSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawElementProviderWindowlessSite*, UInt32)
+    getter release : Proc(IRawElementProviderWindowlessSite*, UInt32)
+    getter get_adjacent_fragment : Proc(IRawElementProviderWindowlessSite*, Win32cr::UI::Accessibility::NavigateDirection, Void**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id_prefix : Proc(IRawElementProviderWindowlessSite*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_adjacent_fragment, @get_runtime_id_prefix)
+    end
+  end
 
   @[Extern]
-  record IRawElementProviderWindowlessSite, lpVtbl : IRawElementProviderWindowlessSiteVtable* do
+  struct IRawElementProviderWindowlessSite
     GUID = LibC::GUID.new(0xa2a93cc_u32, 0xbfad_u16, 0x42ac_u16, StaticArray[0x9b_u8, 0x2e_u8, 0x9_u8, 0x91_u8, 0xfb_u8, 0xd_u8, 0x3e_u8, 0xa0_u8])
+    getter lpVtbl : IRawElementProviderWindowlessSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawElementProviderWindowlessSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2517,18 +2585,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IAccessibleHostingElementProvidersVtable,
-    query_interface : Proc(IAccessibleHostingElementProviders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccessibleHostingElementProviders*, UInt32),
-    release : Proc(IAccessibleHostingElementProviders*, UInt32),
-    get_embedded_fragment_roots : Proc(IAccessibleHostingElementProviders*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_object_id_for_provider : Proc(IAccessibleHostingElementProviders*, Void*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAccessibleHostingElementProvidersVtable
+    getter query_interface : Proc(IAccessibleHostingElementProviders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccessibleHostingElementProviders*, UInt32)
+    getter release : Proc(IAccessibleHostingElementProviders*, UInt32)
+    getter get_embedded_fragment_roots : Proc(IAccessibleHostingElementProviders*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_object_id_for_provider : Proc(IAccessibleHostingElementProviders*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_embedded_fragment_roots, @get_object_id_for_provider)
+    end
+  end
 
   @[Extern]
-  record IAccessibleHostingElementProviders, lpVtbl : IAccessibleHostingElementProvidersVtable* do
+  struct IAccessibleHostingElementProviders
     GUID = LibC::GUID.new(0x33ac331b_u32, 0x943e_u16, 0x4020_u16, StaticArray[0xb2_u8, 0x95_u8, 0xdb_u8, 0x37_u8, 0x78_u8, 0x49_u8, 0x74_u8, 0xa3_u8])
+    getter lpVtbl : IAccessibleHostingElementProvidersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccessibleHostingElementProviders*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2548,17 +2620,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRawElementProviderHostingAccessiblesVtable,
-    query_interface : Proc(IRawElementProviderHostingAccessibles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRawElementProviderHostingAccessibles*, UInt32),
-    release : Proc(IRawElementProviderHostingAccessibles*, UInt32),
-    get_embedded_accessibles : Proc(IRawElementProviderHostingAccessibles*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IRawElementProviderHostingAccessiblesVtable
+    getter query_interface : Proc(IRawElementProviderHostingAccessibles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRawElementProviderHostingAccessibles*, UInt32)
+    getter release : Proc(IRawElementProviderHostingAccessibles*, UInt32)
+    getter get_embedded_accessibles : Proc(IRawElementProviderHostingAccessibles*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_embedded_accessibles)
+    end
+  end
 
   @[Extern]
-  record IRawElementProviderHostingAccessibles, lpVtbl : IRawElementProviderHostingAccessiblesVtable* do
+  struct IRawElementProviderHostingAccessibles
     GUID = LibC::GUID.new(0x24be0b07_u32, 0xd37d_u16, 0x487a_u16, StaticArray[0x98_u8, 0xcf_u8, 0xa1_u8, 0x3e_u8, 0xd4_u8, 0x65_u8, 0xe9_u8, 0xb3_u8])
+    getter lpVtbl : IRawElementProviderHostingAccessiblesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRawElementProviderHostingAccessibles*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2575,18 +2651,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IDockProviderVtable,
-    query_interface : Proc(IDockProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDockProvider*, UInt32),
-    release : Proc(IDockProvider*, UInt32),
-    set_dock_position : Proc(IDockProvider*, Win32cr::UI::Accessibility::DockPosition, Win32cr::Foundation::HRESULT),
-    get_DockPosition : Proc(IDockProvider*, Win32cr::UI::Accessibility::DockPosition*, Win32cr::Foundation::HRESULT)
-
+  struct IDockProviderVtable
+    getter query_interface : Proc(IDockProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDockProvider*, UInt32)
+    getter release : Proc(IDockProvider*, UInt32)
+    getter set_dock_position : Proc(IDockProvider*, Win32cr::UI::Accessibility::DockPosition, Win32cr::Foundation::HRESULT)
+    getter get_DockPosition : Proc(IDockProvider*, Win32cr::UI::Accessibility::DockPosition*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_dock_position, @get_DockPosition)
+    end
+  end
 
   @[Extern]
-  record IDockProvider, lpVtbl : IDockProviderVtable* do
+  struct IDockProvider
     GUID = LibC::GUID.new(0x159bc72c_u32, 0x4ad3_u16, 0x485e_u16, StaticArray[0x96_u8, 0x37_u8, 0xd7_u8, 0x5_u8, 0x2e_u8, 0xdf_u8, 0x1_u8, 0x46_u8])
+    getter lpVtbl : IDockProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDockProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2606,19 +2686,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IExpandCollapseProviderVtable,
-    query_interface : Proc(IExpandCollapseProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExpandCollapseProvider*, UInt32),
-    release : Proc(IExpandCollapseProvider*, UInt32),
-    expand : Proc(IExpandCollapseProvider*, Win32cr::Foundation::HRESULT),
-    collapse : Proc(IExpandCollapseProvider*, Win32cr::Foundation::HRESULT),
-    get_ExpandCollapseState : Proc(IExpandCollapseProvider*, Win32cr::UI::Accessibility::ExpandCollapseState*, Win32cr::Foundation::HRESULT)
-
+  struct IExpandCollapseProviderVtable
+    getter query_interface : Proc(IExpandCollapseProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExpandCollapseProvider*, UInt32)
+    getter release : Proc(IExpandCollapseProvider*, UInt32)
+    getter expand : Proc(IExpandCollapseProvider*, Win32cr::Foundation::HRESULT)
+    getter collapse : Proc(IExpandCollapseProvider*, Win32cr::Foundation::HRESULT)
+    getter get_ExpandCollapseState : Proc(IExpandCollapseProvider*, Win32cr::UI::Accessibility::ExpandCollapseState*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @expand, @collapse, @get_ExpandCollapseState)
+    end
+  end
 
   @[Extern]
-  record IExpandCollapseProvider, lpVtbl : IExpandCollapseProviderVtable* do
+  struct IExpandCollapseProvider
     GUID = LibC::GUID.new(0xd847d3a5_u32, 0xcab0_u16, 0x4a98_u16, StaticArray[0x8c_u8, 0x32_u8, 0xec_u8, 0xb4_u8, 0x5c_u8, 0x59_u8, 0xad_u8, 0x24_u8])
+    getter lpVtbl : IExpandCollapseProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExpandCollapseProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2641,19 +2725,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IGridProviderVtable,
-    query_interface : Proc(IGridProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGridProvider*, UInt32),
-    release : Proc(IGridProvider*, UInt32),
-    get_item : Proc(IGridProvider*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_RowCount : Proc(IGridProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ColumnCount : Proc(IGridProvider*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IGridProviderVtable
+    getter query_interface : Proc(IGridProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGridProvider*, UInt32)
+    getter release : Proc(IGridProvider*, UInt32)
+    getter get_item : Proc(IGridProvider*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RowCount : Proc(IGridProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ColumnCount : Proc(IGridProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item, @get_RowCount, @get_ColumnCount)
+    end
+  end
 
   @[Extern]
-  record IGridProvider, lpVtbl : IGridProviderVtable* do
+  struct IGridProvider
     GUID = LibC::GUID.new(0xb17d6187_u32, 0x907_u16, 0x464b_u16, StaticArray[0xa1_u8, 0x68_u8, 0xe_u8, 0xf1_u8, 0x7a_u8, 0x15_u8, 0x72_u8, 0xb1_u8])
+    getter lpVtbl : IGridProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGridProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2676,21 +2764,25 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IGridItemProviderVtable,
-    query_interface : Proc(IGridItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGridItemProvider*, UInt32),
-    release : Proc(IGridItemProvider*, UInt32),
-    get_Row : Proc(IGridItemProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Column : Proc(IGridItemProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RowSpan : Proc(IGridItemProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ColumnSpan : Proc(IGridItemProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ContainingGrid : Proc(IGridItemProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IGridItemProviderVtable
+    getter query_interface : Proc(IGridItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGridItemProvider*, UInt32)
+    getter release : Proc(IGridItemProvider*, UInt32)
+    getter get_Row : Proc(IGridItemProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Column : Proc(IGridItemProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RowSpan : Proc(IGridItemProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ColumnSpan : Proc(IGridItemProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ContainingGrid : Proc(IGridItemProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Row, @get_Column, @get_RowSpan, @get_ColumnSpan, @get_ContainingGrid)
+    end
+  end
 
   @[Extern]
-  record IGridItemProvider, lpVtbl : IGridItemProviderVtable* do
+  struct IGridItemProvider
     GUID = LibC::GUID.new(0xd02541f1_u32, 0xfb81_u16, 0x4d64_u16, StaticArray[0xae_u8, 0x32_u8, 0xf5_u8, 0x20_u8, 0xf8_u8, 0xa6_u8, 0xdb_u8, 0xd1_u8])
+    getter lpVtbl : IGridItemProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGridItemProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2719,17 +2811,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IInvokeProviderVtable,
-    query_interface : Proc(IInvokeProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInvokeProvider*, UInt32),
-    release : Proc(IInvokeProvider*, UInt32),
-    invoke : Proc(IInvokeProvider*, Win32cr::Foundation::HRESULT)
-
+  struct IInvokeProviderVtable
+    getter query_interface : Proc(IInvokeProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInvokeProvider*, UInt32)
+    getter release : Proc(IInvokeProvider*, UInt32)
+    getter invoke : Proc(IInvokeProvider*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInvokeProvider, lpVtbl : IInvokeProviderVtable* do
+  struct IInvokeProvider
     GUID = LibC::GUID.new(0x54fcb24b_u32, 0xe18e_u16, 0x47a2_u16, StaticArray[0xb4_u8, 0xd3_u8, 0xec_u8, 0xcb_u8, 0xe7_u8, 0x75_u8, 0x99_u8, 0xa2_u8])
+    getter lpVtbl : IInvokeProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInvokeProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2746,20 +2842,24 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IMultipleViewProviderVtable,
-    query_interface : Proc(IMultipleViewProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultipleViewProvider*, UInt32),
-    release : Proc(IMultipleViewProvider*, UInt32),
-    get_view_name : Proc(IMultipleViewProvider*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_current_view : Proc(IMultipleViewProvider*, Int32, Win32cr::Foundation::HRESULT),
-    get_CurrentView : Proc(IMultipleViewProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_supported_views : Proc(IMultipleViewProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IMultipleViewProviderVtable
+    getter query_interface : Proc(IMultipleViewProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultipleViewProvider*, UInt32)
+    getter release : Proc(IMultipleViewProvider*, UInt32)
+    getter get_view_name : Proc(IMultipleViewProvider*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_current_view : Proc(IMultipleViewProvider*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CurrentView : Proc(IMultipleViewProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_supported_views : Proc(IMultipleViewProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_view_name, @set_current_view, @get_CurrentView, @get_supported_views)
+    end
+  end
 
   @[Extern]
-  record IMultipleViewProvider, lpVtbl : IMultipleViewProviderVtable* do
+  struct IMultipleViewProvider
     GUID = LibC::GUID.new(0x6278cab1_u32, 0xb556_u16, 0x4a1a_u16, StaticArray[0xb4_u8, 0xe0_u8, 0x41_u8, 0x8a_u8, 0xcc_u8, 0x52_u8, 0x32_u8, 0x1_u8])
+    getter lpVtbl : IMultipleViewProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultipleViewProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2785,23 +2885,27 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRangeValueProviderVtable,
-    query_interface : Proc(IRangeValueProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRangeValueProvider*, UInt32),
-    release : Proc(IRangeValueProvider*, UInt32),
-    set_value : Proc(IRangeValueProvider*, Float64, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT),
-    get_IsReadOnly : Proc(IRangeValueProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_Maximum : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Minimum : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT),
-    get_LargeChange : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT),
-    get_SmallChange : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IRangeValueProviderVtable
+    getter query_interface : Proc(IRangeValueProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRangeValueProvider*, UInt32)
+    getter release : Proc(IRangeValueProvider*, UInt32)
+    getter set_value : Proc(IRangeValueProvider*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_IsReadOnly : Proc(IRangeValueProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Maximum : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Minimum : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_LargeChange : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_SmallChange : Proc(IRangeValueProvider*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_value, @get_Value, @get_IsReadOnly, @get_Maximum, @get_Minimum, @get_LargeChange, @get_SmallChange)
+    end
+  end
 
   @[Extern]
-  record IRangeValueProvider, lpVtbl : IRangeValueProviderVtable* do
+  struct IRangeValueProvider
     GUID = LibC::GUID.new(0x36dc7aef_u32, 0x33e6_u16, 0x4691_u16, StaticArray[0xaf_u8, 0xe1_u8, 0x2b_u8, 0xe7_u8, 0x27_u8, 0x4b_u8, 0x3d_u8, 0x33_u8])
+    getter lpVtbl : IRangeValueProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRangeValueProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2836,17 +2940,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IScrollItemProviderVtable,
-    query_interface : Proc(IScrollItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScrollItemProvider*, UInt32),
-    release : Proc(IScrollItemProvider*, UInt32),
-    scroll_into_view : Proc(IScrollItemProvider*, Win32cr::Foundation::HRESULT)
-
+  struct IScrollItemProviderVtable
+    getter query_interface : Proc(IScrollItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScrollItemProvider*, UInt32)
+    getter release : Proc(IScrollItemProvider*, UInt32)
+    getter scroll_into_view : Proc(IScrollItemProvider*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @scroll_into_view)
+    end
+  end
 
   @[Extern]
-  record IScrollItemProvider, lpVtbl : IScrollItemProviderVtable* do
+  struct IScrollItemProvider
     GUID = LibC::GUID.new(0x2360c714_u32, 0x4bf1_u16, 0x4b26_u16, StaticArray[0xba_u8, 0x65_u8, 0x9b_u8, 0x21_u8, 0x31_u8, 0x61_u8, 0x27_u8, 0xeb_u8])
+    getter lpVtbl : IScrollItemProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScrollItemProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2863,19 +2971,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ISelectionProviderVtable,
-    query_interface : Proc(ISelectionProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISelectionProvider*, UInt32),
-    release : Proc(ISelectionProvider*, UInt32),
-    get_selection : Proc(ISelectionProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CanSelectMultiple : Proc(ISelectionProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsSelectionRequired : Proc(ISelectionProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISelectionProviderVtable
+    getter query_interface : Proc(ISelectionProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISelectionProvider*, UInt32)
+    getter release : Proc(ISelectionProvider*, UInt32)
+    getter get_selection : Proc(ISelectionProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CanSelectMultiple : Proc(ISelectionProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsSelectionRequired : Proc(ISelectionProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_selection, @get_CanSelectMultiple, @get_IsSelectionRequired)
+    end
+  end
 
   @[Extern]
-  record ISelectionProvider, lpVtbl : ISelectionProviderVtable* do
+  struct ISelectionProvider
     GUID = LibC::GUID.new(0xfb8b03af_u32, 0x3bdf_u16, 0x48d4_u16, StaticArray[0xbd_u8, 0x36_u8, 0x1a_u8, 0x65_u8, 0x79_u8, 0x3b_u8, 0xe1_u8, 0x68_u8])
+    getter lpVtbl : ISelectionProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISelectionProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2898,23 +3010,27 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ISelectionProvider2Vtable,
-    query_interface : Proc(ISelectionProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISelectionProvider2*, UInt32),
-    release : Proc(ISelectionProvider2*, UInt32),
-    get_selection : Proc(ISelectionProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CanSelectMultiple : Proc(ISelectionProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsSelectionRequired : Proc(ISelectionProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_FirstSelectedItem : Proc(ISelectionProvider2*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastSelectedItem : Proc(ISelectionProvider2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentSelectedItem : Proc(ISelectionProvider2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ItemCount : Proc(ISelectionProvider2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ISelectionProvider2Vtable
+    getter query_interface : Proc(ISelectionProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISelectionProvider2*, UInt32)
+    getter release : Proc(ISelectionProvider2*, UInt32)
+    getter get_selection : Proc(ISelectionProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CanSelectMultiple : Proc(ISelectionProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsSelectionRequired : Proc(ISelectionProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_FirstSelectedItem : Proc(ISelectionProvider2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastSelectedItem : Proc(ISelectionProvider2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSelectedItem : Proc(ISelectionProvider2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ItemCount : Proc(ISelectionProvider2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_selection, @get_CanSelectMultiple, @get_IsSelectionRequired, @get_FirstSelectedItem, @get_LastSelectedItem, @get_CurrentSelectedItem, @get_ItemCount)
+    end
+  end
 
   @[Extern]
-  record ISelectionProvider2, lpVtbl : ISelectionProvider2Vtable* do
+  struct ISelectionProvider2
     GUID = LibC::GUID.new(0x14f68475_u32, 0xee1c_u16, 0x44f6_u16, StaticArray[0xa8_u8, 0x69_u8, 0xd2_u8, 0x39_u8, 0x38_u8, 0x1f_u8, 0xf_u8, 0xe7_u8])
+    getter lpVtbl : ISelectionProvider2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISelectionProvider2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2949,24 +3065,28 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IScrollProviderVtable,
-    query_interface : Proc(IScrollProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScrollProvider*, UInt32),
-    release : Proc(IScrollProvider*, UInt32),
-    scroll : Proc(IScrollProvider*, Win32cr::UI::Accessibility::ScrollAmount, Win32cr::UI::Accessibility::ScrollAmount, Win32cr::Foundation::HRESULT),
-    set_scroll_percent : Proc(IScrollProvider*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    get_HorizontalScrollPercent : Proc(IScrollProvider*, Float64*, Win32cr::Foundation::HRESULT),
-    get_VerticalScrollPercent : Proc(IScrollProvider*, Float64*, Win32cr::Foundation::HRESULT),
-    get_HorizontalViewSize : Proc(IScrollProvider*, Float64*, Win32cr::Foundation::HRESULT),
-    get_VerticalViewSize : Proc(IScrollProvider*, Float64*, Win32cr::Foundation::HRESULT),
-    get_HorizontallyScrollable : Proc(IScrollProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_VerticallyScrollable : Proc(IScrollProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IScrollProviderVtable
+    getter query_interface : Proc(IScrollProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScrollProvider*, UInt32)
+    getter release : Proc(IScrollProvider*, UInt32)
+    getter scroll : Proc(IScrollProvider*, Win32cr::UI::Accessibility::ScrollAmount, Win32cr::UI::Accessibility::ScrollAmount, Win32cr::Foundation::HRESULT)
+    getter set_scroll_percent : Proc(IScrollProvider*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter get_HorizontalScrollPercent : Proc(IScrollProvider*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_VerticalScrollPercent : Proc(IScrollProvider*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_HorizontalViewSize : Proc(IScrollProvider*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_VerticalViewSize : Proc(IScrollProvider*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_HorizontallyScrollable : Proc(IScrollProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_VerticallyScrollable : Proc(IScrollProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @scroll, @set_scroll_percent, @get_HorizontalScrollPercent, @get_VerticalScrollPercent, @get_HorizontalViewSize, @get_VerticalViewSize, @get_HorizontallyScrollable, @get_VerticallyScrollable)
+    end
+  end
 
   @[Extern]
-  record IScrollProvider, lpVtbl : IScrollProviderVtable* do
+  struct IScrollProvider
     GUID = LibC::GUID.new(0xb38b8077_u32, 0x1fc3_u16, 0x42a5_u16, StaticArray[0x8c_u8, 0xae_u8, 0xd4_u8, 0xc_u8, 0x22_u8, 0x15_u8, 0x5_u8, 0x5a_u8])
+    getter lpVtbl : IScrollProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScrollProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3004,21 +3124,25 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ISelectionItemProviderVtable,
-    query_interface : Proc(ISelectionItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISelectionItemProvider*, UInt32),
-    release : Proc(ISelectionItemProvider*, UInt32),
-    select__ : Proc(ISelectionItemProvider*, Win32cr::Foundation::HRESULT),
-    add_to_selection : Proc(ISelectionItemProvider*, Win32cr::Foundation::HRESULT),
-    remove_from_selection : Proc(ISelectionItemProvider*, Win32cr::Foundation::HRESULT),
-    get_IsSelected : Proc(ISelectionItemProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_SelectionContainer : Proc(ISelectionItemProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISelectionItemProviderVtable
+    getter query_interface : Proc(ISelectionItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISelectionItemProvider*, UInt32)
+    getter release : Proc(ISelectionItemProvider*, UInt32)
+    getter select__ : Proc(ISelectionItemProvider*, Win32cr::Foundation::HRESULT)
+    getter add_to_selection : Proc(ISelectionItemProvider*, Win32cr::Foundation::HRESULT)
+    getter remove_from_selection : Proc(ISelectionItemProvider*, Win32cr::Foundation::HRESULT)
+    getter get_IsSelected : Proc(ISelectionItemProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SelectionContainer : Proc(ISelectionItemProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @select__, @add_to_selection, @remove_from_selection, @get_IsSelected, @get_SelectionContainer)
+    end
+  end
 
   @[Extern]
-  record ISelectionItemProvider, lpVtbl : ISelectionItemProviderVtable* do
+  struct ISelectionItemProvider
     GUID = LibC::GUID.new(0x2acad808_u32, 0xb2d4_u16, 0x452d_u16, StaticArray[0xa4_u8, 0x7_u8, 0x91_u8, 0xff_u8, 0x1a_u8, 0xd1_u8, 0x67_u8, 0xb2_u8])
+    getter lpVtbl : ISelectionItemProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISelectionItemProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3047,18 +3171,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ISynchronizedInputProviderVtable,
-    query_interface : Proc(ISynchronizedInputProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISynchronizedInputProvider*, UInt32),
-    release : Proc(ISynchronizedInputProvider*, UInt32),
-    start_listening : Proc(ISynchronizedInputProvider*, Win32cr::UI::Accessibility::SynchronizedInputType, Win32cr::Foundation::HRESULT),
-    cancel : Proc(ISynchronizedInputProvider*, Win32cr::Foundation::HRESULT)
-
+  struct ISynchronizedInputProviderVtable
+    getter query_interface : Proc(ISynchronizedInputProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISynchronizedInputProvider*, UInt32)
+    getter release : Proc(ISynchronizedInputProvider*, UInt32)
+    getter start_listening : Proc(ISynchronizedInputProvider*, Win32cr::UI::Accessibility::SynchronizedInputType, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(ISynchronizedInputProvider*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_listening, @cancel)
+    end
+  end
 
   @[Extern]
-  record ISynchronizedInputProvider, lpVtbl : ISynchronizedInputProviderVtable* do
+  struct ISynchronizedInputProvider
     GUID = LibC::GUID.new(0x29db1a06_u32, 0x2ce_u16, 0x4cf7_u16, StaticArray[0x9b_u8, 0x42_u8, 0x56_u8, 0x5d_u8, 0x4f_u8, 0xab_u8, 0x20_u8, 0xee_u8])
+    getter lpVtbl : ISynchronizedInputProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISynchronizedInputProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3078,19 +3206,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITableProviderVtable,
-    query_interface : Proc(ITableProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITableProvider*, UInt32),
-    release : Proc(ITableProvider*, UInt32),
-    get_row_headers : Proc(ITableProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_column_headers : Proc(ITableProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_RowOrColumnMajor : Proc(ITableProvider*, Win32cr::UI::Accessibility::RowOrColumnMajor*, Win32cr::Foundation::HRESULT)
-
+  struct ITableProviderVtable
+    getter query_interface : Proc(ITableProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITableProvider*, UInt32)
+    getter release : Proc(ITableProvider*, UInt32)
+    getter get_row_headers : Proc(ITableProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_column_headers : Proc(ITableProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_RowOrColumnMajor : Proc(ITableProvider*, Win32cr::UI::Accessibility::RowOrColumnMajor*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_row_headers, @get_column_headers, @get_RowOrColumnMajor)
+    end
+  end
 
   @[Extern]
-  record ITableProvider, lpVtbl : ITableProviderVtable* do
+  struct ITableProvider
     GUID = LibC::GUID.new(0x9c860395_u32, 0x97b3_u16, 0x490a_u16, StaticArray[0xb5_u8, 0x2a_u8, 0x85_u8, 0x8c_u8, 0xc2_u8, 0x2a_u8, 0xf1_u8, 0x66_u8])
+    getter lpVtbl : ITableProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITableProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3113,18 +3245,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITableItemProviderVtable,
-    query_interface : Proc(ITableItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITableItemProvider*, UInt32),
-    release : Proc(ITableItemProvider*, UInt32),
-    get_row_header_items : Proc(ITableItemProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_column_header_items : Proc(ITableItemProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct ITableItemProviderVtable
+    getter query_interface : Proc(ITableItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITableItemProvider*, UInt32)
+    getter release : Proc(ITableItemProvider*, UInt32)
+    getter get_row_header_items : Proc(ITableItemProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_column_header_items : Proc(ITableItemProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_row_header_items, @get_column_header_items)
+    end
+  end
 
   @[Extern]
-  record ITableItemProvider, lpVtbl : ITableItemProviderVtable* do
+  struct ITableItemProvider
     GUID = LibC::GUID.new(0xb9734fa6_u32, 0x771f_u16, 0x4d78_u16, StaticArray[0x9c_u8, 0x90_u8, 0x25_u8, 0x17_u8, 0x99_u8, 0x93_u8, 0x49_u8, 0xcd_u8])
+    getter lpVtbl : ITableItemProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITableItemProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3144,18 +3280,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IToggleProviderVtable,
-    query_interface : Proc(IToggleProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IToggleProvider*, UInt32),
-    release : Proc(IToggleProvider*, UInt32),
-    toggle : Proc(IToggleProvider*, Win32cr::Foundation::HRESULT),
-    get_ToggleState : Proc(IToggleProvider*, Win32cr::UI::Accessibility::ToggleState*, Win32cr::Foundation::HRESULT)
-
+  struct IToggleProviderVtable
+    getter query_interface : Proc(IToggleProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IToggleProvider*, UInt32)
+    getter release : Proc(IToggleProvider*, UInt32)
+    getter toggle : Proc(IToggleProvider*, Win32cr::Foundation::HRESULT)
+    getter get_ToggleState : Proc(IToggleProvider*, Win32cr::UI::Accessibility::ToggleState*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @toggle, @get_ToggleState)
+    end
+  end
 
   @[Extern]
-  record IToggleProvider, lpVtbl : IToggleProviderVtable* do
+  struct IToggleProvider
     GUID = LibC::GUID.new(0x56d00bd0_u32, 0xc4f4_u16, 0x433c_u16, StaticArray[0xa8_u8, 0x36_u8, 0x1a_u8, 0x52_u8, 0xa5_u8, 0x7e_u8, 0x8_u8, 0x92_u8])
+    getter lpVtbl : IToggleProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IToggleProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3175,22 +3315,26 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITransformProviderVtable,
-    query_interface : Proc(ITransformProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransformProvider*, UInt32),
-    release : Proc(ITransformProvider*, UInt32),
-    move : Proc(ITransformProvider*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    resize : Proc(ITransformProvider*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    rotate : Proc(ITransformProvider*, Float64, Win32cr::Foundation::HRESULT),
-    get_CanMove : Proc(ITransformProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CanResize : Proc(ITransformProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CanRotate : Proc(ITransformProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITransformProviderVtable
+    getter query_interface : Proc(ITransformProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransformProvider*, UInt32)
+    getter release : Proc(ITransformProvider*, UInt32)
+    getter move : Proc(ITransformProvider*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(ITransformProvider*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter rotate : Proc(ITransformProvider*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_CanMove : Proc(ITransformProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CanResize : Proc(ITransformProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CanRotate : Proc(ITransformProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move, @resize, @rotate, @get_CanMove, @get_CanResize, @get_CanRotate)
+    end
+  end
 
   @[Extern]
-  record ITransformProvider, lpVtbl : ITransformProviderVtable* do
+  struct ITransformProvider
     GUID = LibC::GUID.new(0x6829ddc4_u32, 0x4f91_u16, 0x4ffa_u16, StaticArray[0xb8_u8, 0x6f_u8, 0xbd_u8, 0x3e_u8, 0x29_u8, 0x87_u8, 0xcb_u8, 0x4c_u8])
+    getter lpVtbl : ITransformProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransformProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3222,19 +3366,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IValueProviderVtable,
-    query_interface : Proc(IValueProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IValueProvider*, UInt32),
-    release : Proc(IValueProvider*, UInt32),
-    set_value : Proc(IValueProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IValueProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsReadOnly : Proc(IValueProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IValueProviderVtable
+    getter query_interface : Proc(IValueProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IValueProvider*, UInt32)
+    getter release : Proc(IValueProvider*, UInt32)
+    getter set_value : Proc(IValueProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IValueProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsReadOnly : Proc(IValueProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_value, @get_Value, @get_IsReadOnly)
+    end
+  end
 
   @[Extern]
-  record IValueProvider, lpVtbl : IValueProviderVtable* do
+  struct IValueProvider
     GUID = LibC::GUID.new(0xc7935180_u32, 0x6fb3_u16, 0x4201_u16, StaticArray[0xb1_u8, 0x74_u8, 0x7d_u8, 0xf7_u8, 0x3a_u8, 0xdb_u8, 0xf6_u8, 0x4a_u8])
+    getter lpVtbl : IValueProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IValueProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3257,25 +3405,29 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IWindowProviderVtable,
-    query_interface : Proc(IWindowProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowProvider*, UInt32),
-    release : Proc(IWindowProvider*, UInt32),
-    set_visual_state : Proc(IWindowProvider*, Win32cr::UI::Accessibility::WindowVisualState, Win32cr::Foundation::HRESULT),
-    close : Proc(IWindowProvider*, Win32cr::Foundation::HRESULT),
-    wait_for_input_idle : Proc(IWindowProvider*, Int32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CanMaximize : Proc(IWindowProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CanMinimize : Proc(IWindowProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsModal : Proc(IWindowProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_WindowVisualState : Proc(IWindowProvider*, Win32cr::UI::Accessibility::WindowVisualState*, Win32cr::Foundation::HRESULT),
-    get_WindowInteractionState : Proc(IWindowProvider*, Win32cr::UI::Accessibility::WindowInteractionState*, Win32cr::Foundation::HRESULT),
-    get_IsTopmost : Proc(IWindowProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowProviderVtable
+    getter query_interface : Proc(IWindowProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowProvider*, UInt32)
+    getter release : Proc(IWindowProvider*, UInt32)
+    getter set_visual_state : Proc(IWindowProvider*, Win32cr::UI::Accessibility::WindowVisualState, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWindowProvider*, Win32cr::Foundation::HRESULT)
+    getter wait_for_input_idle : Proc(IWindowProvider*, Int32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CanMaximize : Proc(IWindowProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CanMinimize : Proc(IWindowProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsModal : Proc(IWindowProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_WindowVisualState : Proc(IWindowProvider*, Win32cr::UI::Accessibility::WindowVisualState*, Win32cr::Foundation::HRESULT)
+    getter get_WindowInteractionState : Proc(IWindowProvider*, Win32cr::UI::Accessibility::WindowInteractionState*, Win32cr::Foundation::HRESULT)
+    getter get_IsTopmost : Proc(IWindowProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_visual_state, @close, @wait_for_input_idle, @get_CanMaximize, @get_CanMinimize, @get_IsModal, @get_WindowVisualState, @get_WindowInteractionState, @get_IsTopmost)
+    end
+  end
 
   @[Extern]
-  record IWindowProvider, lpVtbl : IWindowProviderVtable* do
+  struct IWindowProvider
     GUID = LibC::GUID.new(0x987df77b_u32, 0xdb06_u16, 0x4d77_u16, StaticArray[0x8f_u8, 0x8a_u8, 0x86_u8, 0xa9_u8, 0xc3_u8, 0xbb_u8, 0x90_u8, 0xb9_u8])
+    getter lpVtbl : IWindowProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3316,30 +3468,34 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ILegacyIAccessibleProviderVtable,
-    query_interface : Proc(ILegacyIAccessibleProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILegacyIAccessibleProvider*, UInt32),
-    release : Proc(ILegacyIAccessibleProvider*, UInt32),
-    select__ : Proc(ILegacyIAccessibleProvider*, Int32, Win32cr::Foundation::HRESULT),
-    do_default_action : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_i_accessible : Proc(ILegacyIAccessibleProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_ChildId : Proc(ILegacyIAccessibleProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Role : Proc(ILegacyIAccessibleProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(ILegacyIAccessibleProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Help : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_KeyboardShortcut : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ILegacyIAccessibleProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_DefaultAction : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ILegacyIAccessibleProviderVtable
+    getter query_interface : Proc(ILegacyIAccessibleProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILegacyIAccessibleProvider*, UInt32)
+    getter release : Proc(ILegacyIAccessibleProvider*, UInt32)
+    getter select__ : Proc(ILegacyIAccessibleProvider*, Int32, Win32cr::Foundation::HRESULT)
+    getter do_default_action : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_i_accessible : Proc(ILegacyIAccessibleProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ChildId : Proc(ILegacyIAccessibleProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Role : Proc(ILegacyIAccessibleProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(ILegacyIAccessibleProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Help : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_KeyboardShortcut : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ILegacyIAccessibleProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_DefaultAction : Proc(ILegacyIAccessibleProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @select__, @do_default_action, @set_value, @get_i_accessible, @get_ChildId, @get_Name, @get_Value, @get_Description, @get_Role, @get_State, @get_Help, @get_KeyboardShortcut, @get_selection, @get_DefaultAction)
+    end
+  end
 
   @[Extern]
-  record ILegacyIAccessibleProvider, lpVtbl : ILegacyIAccessibleProviderVtable* do
+  struct ILegacyIAccessibleProvider
     GUID = LibC::GUID.new(0xe44c3566_u32, 0x915d_u16, 0x4070_u16, StaticArray[0x99_u8, 0xc6_u8, 0x4_u8, 0x7b_u8, 0xff_u8, 0x5a_u8, 0x8_u8, 0xf5_u8])
+    getter lpVtbl : ILegacyIAccessibleProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILegacyIAccessibleProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3395,17 +3551,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IItemContainerProviderVtable,
-    query_interface : Proc(IItemContainerProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IItemContainerProvider*, UInt32),
-    release : Proc(IItemContainerProvider*, UInt32),
-    find_item_by_property : Proc(IItemContainerProvider*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IItemContainerProviderVtable
+    getter query_interface : Proc(IItemContainerProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IItemContainerProvider*, UInt32)
+    getter release : Proc(IItemContainerProvider*, UInt32)
+    getter find_item_by_property : Proc(IItemContainerProvider*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_item_by_property)
+    end
+  end
 
   @[Extern]
-  record IItemContainerProvider, lpVtbl : IItemContainerProviderVtable* do
+  struct IItemContainerProvider
     GUID = LibC::GUID.new(0xe747770b_u32, 0x39ce_u16, 0x4382_u16, StaticArray[0xab_u8, 0x30_u8, 0xd8_u8, 0xfb_u8, 0x3f_u8, 0x33_u8, 0x6f_u8, 0x24_u8])
+    getter lpVtbl : IItemContainerProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IItemContainerProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3422,17 +3582,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IVirtualizedItemProviderVtable,
-    query_interface : Proc(IVirtualizedItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVirtualizedItemProvider*, UInt32),
-    release : Proc(IVirtualizedItemProvider*, UInt32),
-    realize : Proc(IVirtualizedItemProvider*, Win32cr::Foundation::HRESULT)
-
+  struct IVirtualizedItemProviderVtable
+    getter query_interface : Proc(IVirtualizedItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVirtualizedItemProvider*, UInt32)
+    getter release : Proc(IVirtualizedItemProvider*, UInt32)
+    getter realize : Proc(IVirtualizedItemProvider*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @realize)
+    end
+  end
 
   @[Extern]
-  record IVirtualizedItemProvider, lpVtbl : IVirtualizedItemProviderVtable* do
+  struct IVirtualizedItemProvider
     GUID = LibC::GUID.new(0xcb98b665_u32, 0x2d35_u16, 0x4fac_u16, StaticArray[0xad_u8, 0x35_u8, 0xf3_u8, 0xc6_u8, 0xd_u8, 0xc_u8, 0xb_u8, 0x8b_u8])
+    getter lpVtbl : IVirtualizedItemProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVirtualizedItemProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3449,17 +3613,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IObjectModelProviderVtable,
-    query_interface : Proc(IObjectModelProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IObjectModelProvider*, UInt32),
-    release : Proc(IObjectModelProvider*, UInt32),
-    get_underlying_object_model : Proc(IObjectModelProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IObjectModelProviderVtable
+    getter query_interface : Proc(IObjectModelProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IObjectModelProvider*, UInt32)
+    getter release : Proc(IObjectModelProvider*, UInt32)
+    getter get_underlying_object_model : Proc(IObjectModelProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_underlying_object_model)
+    end
+  end
 
   @[Extern]
-  record IObjectModelProvider, lpVtbl : IObjectModelProviderVtable* do
+  struct IObjectModelProvider
     GUID = LibC::GUID.new(0x3ad86ebd_u32, 0xf5ef_u16, 0x483d_u16, StaticArray[0xbb_u8, 0x18_u8, 0xb1_u8, 0x4_u8, 0x2a_u8, 0x47_u8, 0x5d_u8, 0x64_u8])
+    getter lpVtbl : IObjectModelProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IObjectModelProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3476,21 +3644,25 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IAnnotationProviderVtable,
-    query_interface : Proc(IAnnotationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAnnotationProvider*, UInt32),
-    release : Proc(IAnnotationProvider*, UInt32),
-    get_AnnotationTypeId : Proc(IAnnotationProvider*, Win32cr::UI::Accessibility::UIA_ANNOTATIONTYPE*, Win32cr::Foundation::HRESULT),
-    get_AnnotationTypeName : Proc(IAnnotationProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Author : Proc(IAnnotationProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DateTime : Proc(IAnnotationProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Target : Proc(IAnnotationProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAnnotationProviderVtable
+    getter query_interface : Proc(IAnnotationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAnnotationProvider*, UInt32)
+    getter release : Proc(IAnnotationProvider*, UInt32)
+    getter get_AnnotationTypeId : Proc(IAnnotationProvider*, Win32cr::UI::Accessibility::UIA_ANNOTATIONTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_AnnotationTypeName : Proc(IAnnotationProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Author : Proc(IAnnotationProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DateTime : Proc(IAnnotationProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Target : Proc(IAnnotationProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_AnnotationTypeId, @get_AnnotationTypeName, @get_Author, @get_DateTime, @get_Target)
+    end
+  end
 
   @[Extern]
-  record IAnnotationProvider, lpVtbl : IAnnotationProviderVtable* do
+  struct IAnnotationProvider
     GUID = LibC::GUID.new(0xf95c7e80_u32, 0xbd63_u16, 0x4601_u16, StaticArray[0x97_u8, 0x82_u8, 0x44_u8, 0x5e_u8, 0xbf_u8, 0xf0_u8, 0x11_u8, 0xfc_u8])
+    getter lpVtbl : IAnnotationProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAnnotationProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3519,23 +3691,27 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IStylesProviderVtable,
-    query_interface : Proc(IStylesProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStylesProvider*, UInt32),
-    release : Proc(IStylesProvider*, UInt32),
-    get_StyleId : Proc(IStylesProvider*, Win32cr::UI::Accessibility::UIA_STYLE_ID*, Win32cr::Foundation::HRESULT),
-    get_StyleName : Proc(IStylesProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FillColor : Proc(IStylesProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FillPatternStyle : Proc(IStylesProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Shape : Proc(IStylesProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FillPatternColor : Proc(IStylesProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ExtendedProperties : Proc(IStylesProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IStylesProviderVtable
+    getter query_interface : Proc(IStylesProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStylesProvider*, UInt32)
+    getter release : Proc(IStylesProvider*, UInt32)
+    getter get_StyleId : Proc(IStylesProvider*, Win32cr::UI::Accessibility::UIA_STYLE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_StyleName : Proc(IStylesProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FillColor : Proc(IStylesProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FillPatternStyle : Proc(IStylesProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Shape : Proc(IStylesProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FillPatternColor : Proc(IStylesProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedProperties : Proc(IStylesProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_StyleId, @get_StyleName, @get_FillColor, @get_FillPatternStyle, @get_Shape, @get_FillPatternColor, @get_ExtendedProperties)
+    end
+  end
 
   @[Extern]
-  record IStylesProvider, lpVtbl : IStylesProviderVtable* do
+  struct IStylesProvider
     GUID = LibC::GUID.new(0x19b6b649_u32, 0xf5d7_u16, 0x4a6d_u16, StaticArray[0xbd_u8, 0xcb_u8, 0x12_u8, 0x92_u8, 0x52_u8, 0xbe_u8, 0x58_u8, 0x8a_u8])
+    getter lpVtbl : IStylesProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStylesProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3570,17 +3746,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ISpreadsheetProviderVtable,
-    query_interface : Proc(ISpreadsheetProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpreadsheetProvider*, UInt32),
-    release : Proc(ISpreadsheetProvider*, UInt32),
-    get_item_by_name : Proc(ISpreadsheetProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpreadsheetProviderVtable
+    getter query_interface : Proc(ISpreadsheetProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpreadsheetProvider*, UInt32)
+    getter release : Proc(ISpreadsheetProvider*, UInt32)
+    getter get_item_by_name : Proc(ISpreadsheetProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_by_name)
+    end
+  end
 
   @[Extern]
-  record ISpreadsheetProvider, lpVtbl : ISpreadsheetProviderVtable* do
+  struct ISpreadsheetProvider
     GUID = LibC::GUID.new(0x6f6b5d35_u32, 0x5525_u16, 0x4f80_u16, StaticArray[0xb7_u8, 0x58_u8, 0x85_u8, 0x47_u8, 0x38_u8, 0x32_u8, 0xff_u8, 0xc7_u8])
+    getter lpVtbl : ISpreadsheetProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpreadsheetProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3597,19 +3777,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ISpreadsheetItemProviderVtable,
-    query_interface : Proc(ISpreadsheetItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpreadsheetItemProvider*, UInt32),
-    release : Proc(ISpreadsheetItemProvider*, UInt32),
-    get_Formula : Proc(ISpreadsheetItemProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_annotation_objects : Proc(ISpreadsheetItemProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_annotation_types : Proc(ISpreadsheetItemProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct ISpreadsheetItemProviderVtable
+    getter query_interface : Proc(ISpreadsheetItemProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpreadsheetItemProvider*, UInt32)
+    getter release : Proc(ISpreadsheetItemProvider*, UInt32)
+    getter get_Formula : Proc(ISpreadsheetItemProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_objects : Proc(ISpreadsheetItemProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_annotation_types : Proc(ISpreadsheetItemProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Formula, @get_annotation_objects, @get_annotation_types)
+    end
+  end
 
   @[Extern]
-  record ISpreadsheetItemProvider, lpVtbl : ISpreadsheetItemProviderVtable* do
+  struct ISpreadsheetItemProvider
     GUID = LibC::GUID.new(0xeaed4660_u32, 0x7b3d_u16, 0x4879_u16, StaticArray[0xa2_u8, 0xe6_u8, 0x36_u8, 0x5c_u8, 0xe6_u8, 0x3_u8, 0xf3_u8, 0xd0_u8])
+    getter lpVtbl : ISpreadsheetItemProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpreadsheetItemProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3632,28 +3816,32 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITransformProvider2Vtable,
-    query_interface : Proc(ITransformProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransformProvider2*, UInt32),
-    release : Proc(ITransformProvider2*, UInt32),
-    move : Proc(ITransformProvider2*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    resize : Proc(ITransformProvider2*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    rotate : Proc(ITransformProvider2*, Float64, Win32cr::Foundation::HRESULT),
-    get_CanMove : Proc(ITransformProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CanResize : Proc(ITransformProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CanRotate : Proc(ITransformProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    zoom : Proc(ITransformProvider2*, Float64, Win32cr::Foundation::HRESULT),
-    get_CanZoom : Proc(ITransformProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ZoomLevel : Proc(ITransformProvider2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ZoomMinimum : Proc(ITransformProvider2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ZoomMaximum : Proc(ITransformProvider2*, Float64*, Win32cr::Foundation::HRESULT),
-    zoom_by_unit : Proc(ITransformProvider2*, Win32cr::UI::Accessibility::ZoomUnit, Win32cr::Foundation::HRESULT)
-
+  struct ITransformProvider2Vtable
+    getter query_interface : Proc(ITransformProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransformProvider2*, UInt32)
+    getter release : Proc(ITransformProvider2*, UInt32)
+    getter move : Proc(ITransformProvider2*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(ITransformProvider2*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter rotate : Proc(ITransformProvider2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_CanMove : Proc(ITransformProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CanResize : Proc(ITransformProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CanRotate : Proc(ITransformProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter zoom : Proc(ITransformProvider2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_CanZoom : Proc(ITransformProvider2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ZoomLevel : Proc(ITransformProvider2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ZoomMinimum : Proc(ITransformProvider2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ZoomMaximum : Proc(ITransformProvider2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter zoom_by_unit : Proc(ITransformProvider2*, Win32cr::UI::Accessibility::ZoomUnit, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move, @resize, @rotate, @get_CanMove, @get_CanResize, @get_CanRotate, @zoom, @get_CanZoom, @get_ZoomLevel, @get_ZoomMinimum, @get_ZoomMaximum, @zoom_by_unit)
+    end
+  end
 
   @[Extern]
-  record ITransformProvider2, lpVtbl : ITransformProvider2Vtable* do
+  struct ITransformProvider2
     GUID = LibC::GUID.new(0x4758742f_u32, 0x7ac2_u16, 0x460c_u16, StaticArray[0xbc_u8, 0x48_u8, 0x9_u8, 0xfc_u8, 0x9_u8, 0x30_u8, 0x8a_u8, 0x93_u8])
+    getter lpVtbl : ITransformProvider2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransformProvider2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3703,20 +3891,24 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IDragProviderVtable,
-    query_interface : Proc(IDragProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDragProvider*, UInt32),
-    release : Proc(IDragProvider*, UInt32),
-    get_IsGrabbed : Proc(IDragProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_DropEffect : Proc(IDragProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DropEffects : Proc(IDragProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_grabbed_items : Proc(IDragProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IDragProviderVtable
+    getter query_interface : Proc(IDragProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDragProvider*, UInt32)
+    getter release : Proc(IDragProvider*, UInt32)
+    getter get_IsGrabbed : Proc(IDragProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DropEffect : Proc(IDragProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DropEffects : Proc(IDragProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_grabbed_items : Proc(IDragProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_IsGrabbed, @get_DropEffect, @get_DropEffects, @get_grabbed_items)
+    end
+  end
 
   @[Extern]
-  record IDragProvider, lpVtbl : IDragProviderVtable* do
+  struct IDragProvider
     GUID = LibC::GUID.new(0x6aa7bbbb_u32, 0x7ff9_u16, 0x497d_u16, StaticArray[0x90_u8, 0x4f_u8, 0xd2_u8, 0xb_u8, 0x89_u8, 0x79_u8, 0x29_u8, 0xd8_u8])
+    getter lpVtbl : IDragProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDragProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3742,18 +3934,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IDropTargetProviderVtable,
-    query_interface : Proc(IDropTargetProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDropTargetProvider*, UInt32),
-    release : Proc(IDropTargetProvider*, UInt32),
-    get_DropTargetEffect : Proc(IDropTargetProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DropTargetEffects : Proc(IDropTargetProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IDropTargetProviderVtable
+    getter query_interface : Proc(IDropTargetProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDropTargetProvider*, UInt32)
+    getter release : Proc(IDropTargetProvider*, UInt32)
+    getter get_DropTargetEffect : Proc(IDropTargetProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DropTargetEffects : Proc(IDropTargetProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_DropTargetEffect, @get_DropTargetEffects)
+    end
+  end
 
   @[Extern]
-  record IDropTargetProvider, lpVtbl : IDropTargetProviderVtable* do
+  struct IDropTargetProvider
     GUID = LibC::GUID.new(0xbae82bfd_u32, 0x358a_u16, 0x481c_u16, StaticArray[0x85_u8, 0xa0_u8, 0xd8_u8, 0xb4_u8, 0xd9_u8, 0xa_u8, 0x5d_u8, 0x61_u8])
+    getter lpVtbl : IDropTargetProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDropTargetProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3773,34 +3969,38 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITextRangeProviderVtable,
-    query_interface : Proc(ITextRangeProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextRangeProvider*, UInt32),
-    release : Proc(ITextRangeProvider*, UInt32),
-    clone : Proc(ITextRangeProvider*, Void**, Win32cr::Foundation::HRESULT),
-    compare : Proc(ITextRangeProvider*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_endpoints : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT),
-    expand_to_enclosing_unit : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT),
-    find_attribute : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    find_text : Proc(ITextRangeProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_attribute_value : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_bounding_rectangles : Proc(ITextRangeProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_enclosing_element : Proc(ITextRangeProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextRangeProvider*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_unit : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_range : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT),
-    select__ : Proc(ITextRangeProvider*, Win32cr::Foundation::HRESULT),
-    add_to_selection : Proc(ITextRangeProvider*, Win32cr::Foundation::HRESULT),
-    remove_from_selection : Proc(ITextRangeProvider*, Win32cr::Foundation::HRESULT),
-    scroll_into_view : Proc(ITextRangeProvider*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_children : Proc(ITextRangeProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct ITextRangeProviderVtable
+    getter query_interface : Proc(ITextRangeProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextRangeProvider*, UInt32)
+    getter release : Proc(ITextRangeProvider*, UInt32)
+    getter clone : Proc(ITextRangeProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter compare : Proc(ITextRangeProvider*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_endpoints : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT)
+    getter expand_to_enclosing_unit : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT)
+    getter find_attribute : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter find_text : Proc(ITextRangeProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attribute_value : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_bounding_rectangles : Proc(ITextRangeProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_enclosing_element : Proc(ITextRangeProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextRangeProvider*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_unit : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_range : Proc(ITextRangeProvider*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(ITextRangeProvider*, Win32cr::Foundation::HRESULT)
+    getter add_to_selection : Proc(ITextRangeProvider*, Win32cr::Foundation::HRESULT)
+    getter remove_from_selection : Proc(ITextRangeProvider*, Win32cr::Foundation::HRESULT)
+    getter scroll_into_view : Proc(ITextRangeProvider*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(ITextRangeProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @compare, @compare_endpoints, @expand_to_enclosing_unit, @find_attribute, @find_text, @get_attribute_value, @get_bounding_rectangles, @get_enclosing_element, @get_text, @move, @move_endpoint_by_unit, @move_endpoint_by_range, @select__, @add_to_selection, @remove_from_selection, @scroll_into_view, @get_children)
+    end
+  end
 
   @[Extern]
-  record ITextRangeProvider, lpVtbl : ITextRangeProviderVtable* do
+  struct ITextRangeProvider
     GUID = LibC::GUID.new(0x5347ad7b_u32, 0xc355_u16, 0x46f8_u16, StaticArray[0xaf_u8, 0xf5_u8, 0x90_u8, 0x90_u8, 0x33_u8, 0x58_u8, 0x2f_u8, 0x63_u8])
+    getter lpVtbl : ITextRangeProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextRangeProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3868,22 +4068,26 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITextProviderVtable,
-    query_interface : Proc(ITextProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextProvider*, UInt32),
-    release : Proc(ITextProvider*, UInt32),
-    get_selection : Proc(ITextProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_visible_ranges : Proc(ITextProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    range_from_child : Proc(ITextProvider*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    range_from_point : Proc(ITextProvider*, Win32cr::UI::Accessibility::UiaPoint, Void**, Win32cr::Foundation::HRESULT),
-    get_DocumentRange : Proc(ITextProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportedTextSelection : Proc(ITextProvider*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT)
-
+  struct ITextProviderVtable
+    getter query_interface : Proc(ITextProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextProvider*, UInt32)
+    getter release : Proc(ITextProvider*, UInt32)
+    getter get_selection : Proc(ITextProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_visible_ranges : Proc(ITextProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter range_from_child : Proc(ITextProvider*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_point : Proc(ITextProvider*, Win32cr::UI::Accessibility::UiaPoint, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DocumentRange : Proc(ITextProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedTextSelection : Proc(ITextProvider*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_selection, @get_visible_ranges, @range_from_child, @range_from_point, @get_DocumentRange, @get_SupportedTextSelection)
+    end
+  end
 
   @[Extern]
-  record ITextProvider, lpVtbl : ITextProviderVtable* do
+  struct ITextProvider
     GUID = LibC::GUID.new(0x3589c92c_u32, 0x63f3_u16, 0x4367_u16, StaticArray[0x99_u8, 0xbb_u8, 0xad_u8, 0xa6_u8, 0x53_u8, 0xb7_u8, 0x7c_u8, 0xf2_u8])
+    getter lpVtbl : ITextProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3915,24 +4119,28 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITextProvider2Vtable,
-    query_interface : Proc(ITextProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextProvider2*, UInt32),
-    release : Proc(ITextProvider2*, UInt32),
-    get_selection : Proc(ITextProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_visible_ranges : Proc(ITextProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    range_from_child : Proc(ITextProvider2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    range_from_point : Proc(ITextProvider2*, Win32cr::UI::Accessibility::UiaPoint, Void**, Win32cr::Foundation::HRESULT),
-    get_DocumentRange : Proc(ITextProvider2*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportedTextSelection : Proc(ITextProvider2*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT),
-    range_from_annotation : Proc(ITextProvider2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_caret_range : Proc(ITextProvider2*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITextProvider2Vtable
+    getter query_interface : Proc(ITextProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextProvider2*, UInt32)
+    getter release : Proc(ITextProvider2*, UInt32)
+    getter get_selection : Proc(ITextProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_visible_ranges : Proc(ITextProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter range_from_child : Proc(ITextProvider2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_point : Proc(ITextProvider2*, Win32cr::UI::Accessibility::UiaPoint, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DocumentRange : Proc(ITextProvider2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedTextSelection : Proc(ITextProvider2*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT)
+    getter range_from_annotation : Proc(ITextProvider2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_caret_range : Proc(ITextProvider2*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_selection, @get_visible_ranges, @range_from_child, @range_from_point, @get_DocumentRange, @get_SupportedTextSelection, @range_from_annotation, @get_caret_range)
+    end
+  end
 
   @[Extern]
-  record ITextProvider2, lpVtbl : ITextProvider2Vtable* do
+  struct ITextProvider2
     GUID = LibC::GUID.new(0xdc5e6ed_u32, 0x3e16_u16, 0x4bf1_u16, StaticArray[0x8f_u8, 0x9a_u8, 0xa9_u8, 0x79_u8, 0x87_u8, 0x8b_u8, 0xc1_u8, 0x95_u8])
+    getter lpVtbl : ITextProvider2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextProvider2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3970,24 +4178,28 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITextEditProviderVtable,
-    query_interface : Proc(ITextEditProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextEditProvider*, UInt32),
-    release : Proc(ITextEditProvider*, UInt32),
-    get_selection : Proc(ITextEditProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_visible_ranges : Proc(ITextEditProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    range_from_child : Proc(ITextEditProvider*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    range_from_point : Proc(ITextEditProvider*, Win32cr::UI::Accessibility::UiaPoint, Void**, Win32cr::Foundation::HRESULT),
-    get_DocumentRange : Proc(ITextEditProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportedTextSelection : Proc(ITextEditProvider*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT),
-    get_active_composition : Proc(ITextEditProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_conversion_target : Proc(ITextEditProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITextEditProviderVtable
+    getter query_interface : Proc(ITextEditProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextEditProvider*, UInt32)
+    getter release : Proc(ITextEditProvider*, UInt32)
+    getter get_selection : Proc(ITextEditProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_visible_ranges : Proc(ITextEditProvider*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter range_from_child : Proc(ITextEditProvider*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_point : Proc(ITextEditProvider*, Win32cr::UI::Accessibility::UiaPoint, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DocumentRange : Proc(ITextEditProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedTextSelection : Proc(ITextEditProvider*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT)
+    getter get_active_composition : Proc(ITextEditProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_conversion_target : Proc(ITextEditProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_selection, @get_visible_ranges, @range_from_child, @range_from_point, @get_DocumentRange, @get_SupportedTextSelection, @get_active_composition, @get_conversion_target)
+    end
+  end
 
   @[Extern]
-  record ITextEditProvider, lpVtbl : ITextEditProviderVtable* do
+  struct ITextEditProvider
     GUID = LibC::GUID.new(0xea3605b4_u32, 0x3a05_u16, 0x400e_u16, StaticArray[0xb5_u8, 0xf9_u8, 0x4e_u8, 0x91_u8, 0xb4_u8, 0xf_u8, 0x61_u8, 0x76_u8])
+    getter lpVtbl : ITextEditProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextEditProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4025,35 +4237,39 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITextRangeProvider2Vtable,
-    query_interface : Proc(ITextRangeProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextRangeProvider2*, UInt32),
-    release : Proc(ITextRangeProvider2*, UInt32),
-    clone : Proc(ITextRangeProvider2*, Void**, Win32cr::Foundation::HRESULT),
-    compare : Proc(ITextRangeProvider2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_endpoints : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT),
-    expand_to_enclosing_unit : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT),
-    find_attribute : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    find_text : Proc(ITextRangeProvider2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_attribute_value : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_bounding_rectangles : Proc(ITextRangeProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_enclosing_element : Proc(ITextRangeProvider2*, Void**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextRangeProvider2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_unit : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_range : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT),
-    select__ : Proc(ITextRangeProvider2*, Win32cr::Foundation::HRESULT),
-    add_to_selection : Proc(ITextRangeProvider2*, Win32cr::Foundation::HRESULT),
-    remove_from_selection : Proc(ITextRangeProvider2*, Win32cr::Foundation::HRESULT),
-    scroll_into_view : Proc(ITextRangeProvider2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_children : Proc(ITextRangeProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(ITextRangeProvider2*, Win32cr::Foundation::HRESULT)
-
+  struct ITextRangeProvider2Vtable
+    getter query_interface : Proc(ITextRangeProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextRangeProvider2*, UInt32)
+    getter release : Proc(ITextRangeProvider2*, UInt32)
+    getter clone : Proc(ITextRangeProvider2*, Void**, Win32cr::Foundation::HRESULT)
+    getter compare : Proc(ITextRangeProvider2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_endpoints : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT)
+    getter expand_to_enclosing_unit : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT)
+    getter find_attribute : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter find_text : Proc(ITextRangeProvider2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attribute_value : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_bounding_rectangles : Proc(ITextRangeProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_enclosing_element : Proc(ITextRangeProvider2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextRangeProvider2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_unit : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_range : Proc(ITextRangeProvider2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(ITextRangeProvider2*, Win32cr::Foundation::HRESULT)
+    getter add_to_selection : Proc(ITextRangeProvider2*, Win32cr::Foundation::HRESULT)
+    getter remove_from_selection : Proc(ITextRangeProvider2*, Win32cr::Foundation::HRESULT)
+    getter scroll_into_view : Proc(ITextRangeProvider2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(ITextRangeProvider2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(ITextRangeProvider2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @compare, @compare_endpoints, @expand_to_enclosing_unit, @find_attribute, @find_text, @get_attribute_value, @get_bounding_rectangles, @get_enclosing_element, @get_text, @move, @move_endpoint_by_unit, @move_endpoint_by_range, @select__, @add_to_selection, @remove_from_selection, @scroll_into_view, @get_children, @show_context_menu)
+    end
+  end
 
   @[Extern]
-  record ITextRangeProvider2, lpVtbl : ITextRangeProvider2Vtable* do
+  struct ITextRangeProvider2
     GUID = LibC::GUID.new(0x9bbce42c_u32, 0x1921_u16, 0x4f18_u16, StaticArray[0x89_u8, 0xca_u8, 0xdb_u8, 0xa1_u8, 0x91_u8, 0xa_u8, 0x3_u8, 0x86_u8])
+    getter lpVtbl : ITextRangeProvider2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextRangeProvider2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4124,18 +4340,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ITextChildProviderVtable,
-    query_interface : Proc(ITextChildProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextChildProvider*, UInt32),
-    release : Proc(ITextChildProvider*, UInt32),
-    get_TextContainer : Proc(ITextChildProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_TextRange : Proc(ITextChildProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITextChildProviderVtable
+    getter query_interface : Proc(ITextChildProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextChildProvider*, UInt32)
+    getter release : Proc(ITextChildProvider*, UInt32)
+    getter get_TextContainer : Proc(ITextChildProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TextRange : Proc(ITextChildProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_TextContainer, @get_TextRange)
+    end
+  end
 
   @[Extern]
-  record ITextChildProvider, lpVtbl : ITextChildProviderVtable* do
+  struct ITextChildProvider
     GUID = LibC::GUID.new(0x4c2de2b9_u32, 0xc88f_u16, 0x4f88_u16, StaticArray[0xa1_u8, 0x11_u8, 0xf1_u8, 0xd3_u8, 0x36_u8, 0xb7_u8, 0xd1_u8, 0xa9_u8])
+    getter lpVtbl : ITextChildProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextChildProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4155,17 +4375,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record ICustomNavigationProviderVtable,
-    query_interface : Proc(ICustomNavigationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICustomNavigationProvider*, UInt32),
-    release : Proc(ICustomNavigationProvider*, UInt32),
-    navigate : Proc(ICustomNavigationProvider*, Win32cr::UI::Accessibility::NavigateDirection, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICustomNavigationProviderVtable
+    getter query_interface : Proc(ICustomNavigationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICustomNavigationProvider*, UInt32)
+    getter release : Proc(ICustomNavigationProvider*, UInt32)
+    getter navigate : Proc(ICustomNavigationProvider*, Win32cr::UI::Accessibility::NavigateDirection, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @navigate)
+    end
+  end
 
   @[Extern]
-  record ICustomNavigationProvider, lpVtbl : ICustomNavigationProviderVtable* do
+  struct ICustomNavigationProvider
     GUID = LibC::GUID.new(0x2062a28a_u32, 0x8c07_u16, 0x4b94_u16, StaticArray[0x8e_u8, 0x12_u8, 0x70_u8, 0x37_u8, 0xc6_u8, 0x22_u8, 0xae_u8, 0xb8_u8])
+    getter lpVtbl : ICustomNavigationProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICustomNavigationProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4182,18 +4406,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationPatternInstanceVtable,
-    query_interface : Proc(IUIAutomationPatternInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationPatternInstance*, UInt32),
-    release : Proc(IUIAutomationPatternInstance*, UInt32),
-    get_property : Proc(IUIAutomationPatternInstance*, UInt32, Win32cr::Foundation::BOOL, Win32cr::UI::Accessibility::UIAutomationType, Void*, Win32cr::Foundation::HRESULT),
-    call_method : Proc(IUIAutomationPatternInstance*, UInt32, Win32cr::UI::Accessibility::UIAutomationParameter*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationPatternInstanceVtable
+    getter query_interface : Proc(IUIAutomationPatternInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationPatternInstance*, UInt32)
+    getter release : Proc(IUIAutomationPatternInstance*, UInt32)
+    getter get_property : Proc(IUIAutomationPatternInstance*, UInt32, Win32cr::Foundation::BOOL, Win32cr::UI::Accessibility::UIAutomationType, Void*, Win32cr::Foundation::HRESULT)
+    getter call_method : Proc(IUIAutomationPatternInstance*, UInt32, Win32cr::UI::Accessibility::UIAutomationParameter*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property, @call_method)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationPatternInstance, lpVtbl : IUIAutomationPatternInstanceVtable* do
+  struct IUIAutomationPatternInstance
     GUID = LibC::GUID.new(0xc03a7fe4_u32, 0x9431_u16, 0x409f_u16, StaticArray[0xbe_u8, 0xd8_u8, 0xae_u8, 0x7c_u8, 0x22_u8, 0x99_u8, 0xbc_u8, 0x8d_u8])
+    getter lpVtbl : IUIAutomationPatternInstanceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationPatternInstance*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4213,18 +4441,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationPatternHandlerVtable,
-    query_interface : Proc(IUIAutomationPatternHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationPatternHandler*, UInt32),
-    release : Proc(IUIAutomationPatternHandler*, UInt32),
-    create_client_wrapper : Proc(IUIAutomationPatternHandler*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    dispatch : Proc(IUIAutomationPatternHandler*, Void*, UInt32, Win32cr::UI::Accessibility::UIAutomationParameter*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationPatternHandlerVtable
+    getter query_interface : Proc(IUIAutomationPatternHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationPatternHandler*, UInt32)
+    getter release : Proc(IUIAutomationPatternHandler*, UInt32)
+    getter create_client_wrapper : Proc(IUIAutomationPatternHandler*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter dispatch : Proc(IUIAutomationPatternHandler*, Void*, UInt32, Win32cr::UI::Accessibility::UIAutomationParameter*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_client_wrapper, @dispatch)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationPatternHandler, lpVtbl : IUIAutomationPatternHandlerVtable* do
+  struct IUIAutomationPatternHandler
     GUID = LibC::GUID.new(0xd97022f3_u32, 0xa947_u16, 0x465e_u16, StaticArray[0x8b_u8, 0x2a_u8, 0xac_u8, 0x43_u8, 0x15_u8, 0xfa_u8, 0x54_u8, 0xe8_u8])
+    getter lpVtbl : IUIAutomationPatternHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationPatternHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4244,19 +4476,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationRegistrarVtable,
-    query_interface : Proc(IUIAutomationRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationRegistrar*, UInt32),
-    release : Proc(IUIAutomationRegistrar*, UInt32),
-    register_property : Proc(IUIAutomationRegistrar*, Win32cr::UI::Accessibility::UIAutomationPropertyInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    register_event : Proc(IUIAutomationRegistrar*, Win32cr::UI::Accessibility::UIAutomationEventInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    register_pattern : Proc(IUIAutomationRegistrar*, Win32cr::UI::Accessibility::UIAutomationPatternInfo*, Int32*, Int32*, UInt32, Int32*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationRegistrarVtable
+    getter query_interface : Proc(IUIAutomationRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationRegistrar*, UInt32)
+    getter release : Proc(IUIAutomationRegistrar*, UInt32)
+    getter register_property : Proc(IUIAutomationRegistrar*, Win32cr::UI::Accessibility::UIAutomationPropertyInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter register_event : Proc(IUIAutomationRegistrar*, Win32cr::UI::Accessibility::UIAutomationEventInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter register_pattern : Proc(IUIAutomationRegistrar*, Win32cr::UI::Accessibility::UIAutomationPatternInfo*, Int32*, Int32*, UInt32, Int32*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_property, @register_event, @register_pattern)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationRegistrar, lpVtbl : IUIAutomationRegistrarVtable* do
+  struct IUIAutomationRegistrar
     GUID = LibC::GUID.new(0x8609c4ec_u32, 0x4a1a_u16, 0x4d88_u16, StaticArray[0xa3_u8, 0x57_u8, 0x5a_u8, 0x66_u8, 0xe0_u8, 0x60_u8, 0xe1_u8, 0xcf_u8])
+    getter lpVtbl : IUIAutomationRegistrarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationRegistrar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4279,18 +4515,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationClientInfoVtable,
-    query_interface : Proc(IUIAutomationClientInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationClientInfo*, UInt32),
-    release : Proc(IUIAutomationClientInfo*, UInt32),
-    get_ProcessId : Proc(IUIAutomationClientInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ProcessName : Proc(IUIAutomationClientInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationClientInfoVtable
+    getter query_interface : Proc(IUIAutomationClientInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationClientInfo*, UInt32)
+    getter release : Proc(IUIAutomationClientInfo*, UInt32)
+    getter get_ProcessId : Proc(IUIAutomationClientInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ProcessName : Proc(IUIAutomationClientInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProcessId, @get_ProcessName)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationClientInfo, lpVtbl : IUIAutomationClientInfoVtable* do
+  struct IUIAutomationClientInfo
     GUID = LibC::GUID.new(0xb2e8a3f1_u32, 0x4c5d_u16, 0x4e7a_u16, StaticArray[0x8f_u8, 0x6b_u8, 0x3d_u8, 0x2e_u8, 0x1c_u8, 0x9a_u8, 0xb_u8, 0x8f_u8])
+    getter lpVtbl : IUIAutomationClientInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationClientInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4310,18 +4550,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationClientConnectionCallbackVtable,
-    query_interface : Proc(IUIAutomationClientConnectionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationClientConnectionCallback*, UInt32),
-    release : Proc(IUIAutomationClientConnectionCallback*, UInt32),
-    on_connected : Proc(IUIAutomationClientConnectionCallback*, Void*, Win32cr::Foundation::HRESULT),
-    on_disconnected : Proc(IUIAutomationClientConnectionCallback*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationClientConnectionCallbackVtable
+    getter query_interface : Proc(IUIAutomationClientConnectionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationClientConnectionCallback*, UInt32)
+    getter release : Proc(IUIAutomationClientConnectionCallback*, UInt32)
+    getter on_connected : Proc(IUIAutomationClientConnectionCallback*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_disconnected : Proc(IUIAutomationClientConnectionCallback*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_connected, @on_disconnected)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationClientConnectionCallback, lpVtbl : IUIAutomationClientConnectionCallbackVtable* do
+  struct IUIAutomationClientConnectionCallback
     GUID = LibC::GUID.new(0x5b8e8f2a_u32, 0x9c7d_u16, 0x4f3e_u16, StaticArray[0xa1_u8, 0xb2_u8, 0x8d_u8, 0x6e_u8, 0x9f_u8, 0x4c_u8, 0xa_u8, 0x1b_u8])
+    getter lpVtbl : IUIAutomationClientConnectionCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationClientConnectionCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4341,19 +4585,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationClientInfoSourceVtable,
-    query_interface : Proc(IUIAutomationClientInfoSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationClientInfoSource*, UInt32),
-    release : Proc(IUIAutomationClientInfoSource*, UInt32),
-    register_client_connection_callback : Proc(IUIAutomationClientInfoSource*, Void*, UInt64*, Win32cr::Foundation::HRESULT),
-    unregister_client_connection_callback : Proc(IUIAutomationClientInfoSource*, UInt64, Win32cr::Foundation::HRESULT),
-    get_connected_clients : Proc(IUIAutomationClientInfoSource*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationClientInfoSourceVtable
+    getter query_interface : Proc(IUIAutomationClientInfoSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationClientInfoSource*, UInt32)
+    getter release : Proc(IUIAutomationClientInfoSource*, UInt32)
+    getter register_client_connection_callback : Proc(IUIAutomationClientInfoSource*, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter unregister_client_connection_callback : Proc(IUIAutomationClientInfoSource*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_connected_clients : Proc(IUIAutomationClientInfoSource*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_client_connection_callback, @unregister_client_connection_callback, @get_connected_clients)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationClientInfoSource, lpVtbl : IUIAutomationClientInfoSourceVtable* do
+  struct IUIAutomationClientInfoSource
     GUID = LibC::GUID.new(0xf4b8a2e1_u32, 0x9c3d_u16, 0x4a7e_u16, StaticArray[0x8f_u8, 0x6b_u8, 0x2d_u8, 0x5e_u8, 0x4c_u8, 0x1a_u8, 0x9b_u8, 0x8f_u8])
+    getter lpVtbl : IUIAutomationClientInfoSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationClientInfoSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4376,98 +4624,102 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElementVtable,
-    query_interface : Proc(IUIAutomationElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElement*, UInt32),
-    release : Proc(IUIAutomationElement*, UInt32),
-    set_focus : Proc(IUIAutomationElement*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IUIAutomationElement*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    find_first : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_build_cache : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_build_cache : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    build_updated_cache : Proc(IUIAutomationElement*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_property_value : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_property_value_ex : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value_ex : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_pattern_as : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern_as : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_pattern : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_parent : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_children : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProcessId : Proc(IUIAutomationElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentControlType : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedControlType : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAcceleratorKey : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAccessKey : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsEnabled : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentAutomationId : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentClassName : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelpText : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCulture : Proc(IUIAutomationElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsControlElement : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsContentElement : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPassword : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentNativeWindowHandle : Proc(IUIAutomationElement*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemType : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsOffscreen : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOrientation : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CurrentFrameworkId : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsRequiredForForm : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemStatus : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentBoundingRectangle : Proc(IUIAutomationElement*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CurrentLabeledBy : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaRole : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaProperties : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDataValidForForm : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentControllerFor : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDescribedBy : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsTo : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProviderDescription : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedProcessId : Proc(IUIAutomationElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedControlType : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedControlType : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAcceleratorKey : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAccessKey : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHasKeyboardFocus : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsEnabled : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedAutomationId : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedClassName : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHelpText : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedCulture : Proc(IUIAutomationElement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedIsControlElement : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsContentElement : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPassword : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedNativeWindowHandle : Proc(IUIAutomationElement*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CachedItemType : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsOffscreen : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOrientation : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CachedFrameworkId : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsRequiredForForm : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedItemStatus : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedBoundingRectangle : Proc(IUIAutomationElement*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CachedLabeledBy : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAriaRole : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAriaProperties : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDataValidForForm : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedControllerFor : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDescribedBy : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsTo : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedProviderDescription : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_clickable_point : Proc(IUIAutomationElement*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElementVtable
+    getter query_interface : Proc(IUIAutomationElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElement*, UInt32)
+    getter release : Proc(IUIAutomationElement*, UInt32)
+    getter set_focus : Proc(IUIAutomationElement*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IUIAutomationElement*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter find_first : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_build_cache : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_build_cache : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter build_updated_cache : Proc(IUIAutomationElement*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value_ex : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value_ex : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern_as : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern_as : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_parent : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_children : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProcessId : Proc(IUIAutomationElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControlType : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedControlType : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAcceleratorKey : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccessKey : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsEnabled : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAutomationId : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentClassName : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelpText : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCulture : Proc(IUIAutomationElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsControlElement : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsContentElement : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPassword : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentNativeWindowHandle : Proc(IUIAutomationElement*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemType : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsOffscreen : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOrientation : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFrameworkId : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsRequiredForForm : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemStatus : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentBoundingRectangle : Proc(IUIAutomationElement*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLabeledBy : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaRole : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaProperties : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDataValidForForm : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControllerFor : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescribedBy : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsTo : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProviderDescription : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedProcessId : Proc(IUIAutomationElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControlType : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedControlType : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAcceleratorKey : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAccessKey : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHasKeyboardFocus : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsEnabled : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAutomationId : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedClassName : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelpText : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCulture : Proc(IUIAutomationElement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsControlElement : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsContentElement : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPassword : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedNativeWindowHandle : Proc(IUIAutomationElement*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemType : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsOffscreen : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOrientation : Proc(IUIAutomationElement*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFrameworkId : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsRequiredForForm : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemStatus : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedBoundingRectangle : Proc(IUIAutomationElement*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLabeledBy : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaRole : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaProperties : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDataValidForForm : Proc(IUIAutomationElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControllerFor : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescribedBy : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsTo : Proc(IUIAutomationElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedProviderDescription : Proc(IUIAutomationElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_clickable_point : Proc(IUIAutomationElement*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_focus, @get_runtime_id, @find_first, @find_all, @find_first_build_cache, @find_all_build_cache, @build_updated_cache, @get_current_property_value, @get_current_property_value_ex, @get_cached_property_value, @get_cached_property_value_ex, @get_current_pattern_as, @get_cached_pattern_as, @get_current_pattern, @get_cached_pattern, @get_cached_parent, @get_cached_children, @get_CurrentProcessId, @get_CurrentControlType, @get_CurrentLocalizedControlType, @get_CurrentName, @get_CurrentAcceleratorKey, @get_CurrentAccessKey, @get_CurrentHasKeyboardFocus, @get_CurrentIsKeyboardFocusable, @get_CurrentIsEnabled, @get_CurrentAutomationId, @get_CurrentClassName, @get_CurrentHelpText, @get_CurrentCulture, @get_CurrentIsControlElement, @get_CurrentIsContentElement, @get_CurrentIsPassword, @get_CurrentNativeWindowHandle, @get_CurrentItemType, @get_CurrentIsOffscreen, @get_CurrentOrientation, @get_CurrentFrameworkId, @get_CurrentIsRequiredForForm, @get_CurrentItemStatus, @get_CurrentBoundingRectangle, @get_CurrentLabeledBy, @get_CurrentAriaRole, @get_CurrentAriaProperties, @get_CurrentIsDataValidForForm, @get_CurrentControllerFor, @get_CurrentDescribedBy, @get_CurrentFlowsTo, @get_CurrentProviderDescription, @get_CachedProcessId, @get_CachedControlType, @get_CachedLocalizedControlType, @get_CachedName, @get_CachedAcceleratorKey, @get_CachedAccessKey, @get_CachedHasKeyboardFocus, @get_CachedIsKeyboardFocusable, @get_CachedIsEnabled, @get_CachedAutomationId, @get_CachedClassName, @get_CachedHelpText, @get_CachedCulture, @get_CachedIsControlElement, @get_CachedIsContentElement, @get_CachedIsPassword, @get_CachedNativeWindowHandle, @get_CachedItemType, @get_CachedIsOffscreen, @get_CachedOrientation, @get_CachedFrameworkId, @get_CachedIsRequiredForForm, @get_CachedItemStatus, @get_CachedBoundingRectangle, @get_CachedLabeledBy, @get_CachedAriaRole, @get_CachedAriaProperties, @get_CachedIsDataValidForForm, @get_CachedControllerFor, @get_CachedDescribedBy, @get_CachedFlowsTo, @get_CachedProviderDescription, @get_clickable_point)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElement, lpVtbl : IUIAutomationElementVtable* do
+  struct IUIAutomationElement
     GUID = LibC::GUID.new(0xd22108aa_u32, 0x8ac5_u16, 0x49a5_u16, StaticArray[0x83_u8, 0x7b_u8, 0x37_u8, 0xbb_u8, 0xb3_u8, 0xd7_u8, 0x59_u8, 0x1e_u8])
+    getter lpVtbl : IUIAutomationElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4727,18 +4979,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElementArrayVtable,
-    query_interface : Proc(IUIAutomationElementArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElementArray*, UInt32),
-    release : Proc(IUIAutomationElementArray*, UInt32),
-    get_Length : Proc(IUIAutomationElementArray*, Int32*, Win32cr::Foundation::HRESULT),
-    get_element : Proc(IUIAutomationElementArray*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElementArrayVtable
+    getter query_interface : Proc(IUIAutomationElementArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElementArray*, UInt32)
+    getter release : Proc(IUIAutomationElementArray*, UInt32)
+    getter get_Length : Proc(IUIAutomationElementArray*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_element : Proc(IUIAutomationElementArray*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Length, @get_element)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElementArray, lpVtbl : IUIAutomationElementArrayVtable* do
+  struct IUIAutomationElementArray
     GUID = LibC::GUID.new(0x14314595_u32, 0xb4bc_u16, 0x4055_u16, StaticArray[0x95_u8, 0xf2_u8, 0x58_u8, 0xf2_u8, 0xe4_u8, 0x2c_u8, 0x98_u8, 0x55_u8])
+    getter lpVtbl : IUIAutomationElementArrayVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElementArray*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4758,16 +5014,20 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationConditionVtable,
-    query_interface : Proc(IUIAutomationCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationCondition*, UInt32),
-    release : Proc(IUIAutomationCondition*, UInt32)
-
+  struct IUIAutomationConditionVtable
+    getter query_interface : Proc(IUIAutomationCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationCondition*, UInt32)
+    getter release : Proc(IUIAutomationCondition*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationCondition, lpVtbl : IUIAutomationConditionVtable* do
+  struct IUIAutomationCondition
     GUID = LibC::GUID.new(0x352ffba8_u32, 0x973_u16, 0x437c_u16, StaticArray[0xa6_u8, 0x1f_u8, 0xf6_u8, 0x4c_u8, 0xaf_u8, 0xd8_u8, 0x1d_u8, 0xf9_u8])
+    getter lpVtbl : IUIAutomationConditionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationCondition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4781,17 +5041,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationBoolConditionVtable,
-    query_interface : Proc(IUIAutomationBoolCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationBoolCondition*, UInt32),
-    release : Proc(IUIAutomationBoolCondition*, UInt32),
-    get_BooleanValue : Proc(IUIAutomationBoolCondition*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationBoolConditionVtable
+    getter query_interface : Proc(IUIAutomationBoolCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationBoolCondition*, UInt32)
+    getter release : Proc(IUIAutomationBoolCondition*, UInt32)
+    getter get_BooleanValue : Proc(IUIAutomationBoolCondition*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_BooleanValue)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationBoolCondition, lpVtbl : IUIAutomationBoolConditionVtable* do
+  struct IUIAutomationBoolCondition
     GUID = LibC::GUID.new(0x1b4e1f2e_u32, 0x75eb_u16, 0x4d0b_u16, StaticArray[0x89_u8, 0x52_u8, 0x5a_u8, 0x69_u8, 0x98_u8, 0x8e_u8, 0x23_u8, 0x7_u8])
+    getter lpVtbl : IUIAutomationBoolConditionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationBoolCondition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4808,19 +5072,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationPropertyConditionVtable,
-    query_interface : Proc(IUIAutomationPropertyCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationPropertyCondition*, UInt32),
-    release : Proc(IUIAutomationPropertyCondition*, UInt32),
-    get_PropertyId : Proc(IUIAutomationPropertyCondition*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Win32cr::Foundation::HRESULT),
-    get_PropertyValue : Proc(IUIAutomationPropertyCondition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PropertyConditionFlags : Proc(IUIAutomationPropertyCondition*, Win32cr::UI::Accessibility::PropertyConditionFlags*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationPropertyConditionVtable
+    getter query_interface : Proc(IUIAutomationPropertyCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationPropertyCondition*, UInt32)
+    getter release : Proc(IUIAutomationPropertyCondition*, UInt32)
+    getter get_PropertyId : Proc(IUIAutomationPropertyCondition*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyValue : Proc(IUIAutomationPropertyCondition*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyConditionFlags : Proc(IUIAutomationPropertyCondition*, Win32cr::UI::Accessibility::PropertyConditionFlags*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PropertyId, @get_PropertyValue, @get_PropertyConditionFlags)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationPropertyCondition, lpVtbl : IUIAutomationPropertyConditionVtable* do
+  struct IUIAutomationPropertyCondition
     GUID = LibC::GUID.new(0x99ebf2cb_u32, 0x5578_u16, 0x4267_u16, StaticArray[0x9a_u8, 0xd4_u8, 0xaf_u8, 0xd6_u8, 0xea_u8, 0x77_u8, 0xe9_u8, 0x4b_u8])
+    getter lpVtbl : IUIAutomationPropertyConditionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationPropertyCondition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4843,19 +5111,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationAndConditionVtable,
-    query_interface : Proc(IUIAutomationAndCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationAndCondition*, UInt32),
-    release : Proc(IUIAutomationAndCondition*, UInt32),
-    get_ChildCount : Proc(IUIAutomationAndCondition*, Int32*, Win32cr::Foundation::HRESULT),
-    get_children_as_native_array : Proc(IUIAutomationAndCondition*, Void***, Int32*, Win32cr::Foundation::HRESULT),
-    get_children : Proc(IUIAutomationAndCondition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationAndConditionVtable
+    getter query_interface : Proc(IUIAutomationAndCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationAndCondition*, UInt32)
+    getter release : Proc(IUIAutomationAndCondition*, UInt32)
+    getter get_ChildCount : Proc(IUIAutomationAndCondition*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_children_as_native_array : Proc(IUIAutomationAndCondition*, Void***, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(IUIAutomationAndCondition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ChildCount, @get_children_as_native_array, @get_children)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationAndCondition, lpVtbl : IUIAutomationAndConditionVtable* do
+  struct IUIAutomationAndCondition
     GUID = LibC::GUID.new(0xa7d0af36_u32, 0xb912_u16, 0x45fe_u16, StaticArray[0x98_u8, 0x55_u8, 0x9_u8, 0x1d_u8, 0xdc_u8, 0x17_u8, 0x4a_u8, 0xec_u8])
+    getter lpVtbl : IUIAutomationAndConditionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationAndCondition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4878,19 +5150,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationOrConditionVtable,
-    query_interface : Proc(IUIAutomationOrCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationOrCondition*, UInt32),
-    release : Proc(IUIAutomationOrCondition*, UInt32),
-    get_ChildCount : Proc(IUIAutomationOrCondition*, Int32*, Win32cr::Foundation::HRESULT),
-    get_children_as_native_array : Proc(IUIAutomationOrCondition*, Void***, Int32*, Win32cr::Foundation::HRESULT),
-    get_children : Proc(IUIAutomationOrCondition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationOrConditionVtable
+    getter query_interface : Proc(IUIAutomationOrCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationOrCondition*, UInt32)
+    getter release : Proc(IUIAutomationOrCondition*, UInt32)
+    getter get_ChildCount : Proc(IUIAutomationOrCondition*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_children_as_native_array : Proc(IUIAutomationOrCondition*, Void***, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(IUIAutomationOrCondition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ChildCount, @get_children_as_native_array, @get_children)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationOrCondition, lpVtbl : IUIAutomationOrConditionVtable* do
+  struct IUIAutomationOrCondition
     GUID = LibC::GUID.new(0x8753f032_u32, 0x3db1_u16, 0x47b5_u16, StaticArray[0xa1_u8, 0xfc_u8, 0x6e_u8, 0x34_u8, 0xa2_u8, 0x66_u8, 0xc7_u8, 0x12_u8])
+    getter lpVtbl : IUIAutomationOrConditionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationOrCondition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4913,17 +5189,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationNotConditionVtable,
-    query_interface : Proc(IUIAutomationNotCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationNotCondition*, UInt32),
-    release : Proc(IUIAutomationNotCondition*, UInt32),
-    get_child : Proc(IUIAutomationNotCondition*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationNotConditionVtable
+    getter query_interface : Proc(IUIAutomationNotCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationNotCondition*, UInt32)
+    getter release : Proc(IUIAutomationNotCondition*, UInt32)
+    getter get_child : Proc(IUIAutomationNotCondition*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_child)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationNotCondition, lpVtbl : IUIAutomationNotConditionVtable* do
+  struct IUIAutomationNotCondition
     GUID = LibC::GUID.new(0xf528b657_u32, 0x847b_u16, 0x498c_u16, StaticArray[0x88_u8, 0x96_u8, 0xd5_u8, 0x2b_u8, 0x56_u8, 0x54_u8, 0x7_u8, 0xa1_u8])
+    getter lpVtbl : IUIAutomationNotConditionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationNotCondition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4940,25 +5220,29 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationCacheRequestVtable,
-    query_interface : Proc(IUIAutomationCacheRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationCacheRequest*, UInt32),
-    release : Proc(IUIAutomationCacheRequest*, UInt32),
-    add_property : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::HRESULT),
-    add_pattern : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::HRESULT),
-    clone : Proc(IUIAutomationCacheRequest*, Void**, Win32cr::Foundation::HRESULT),
-    get_TreeScope : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::TreeScope*, Win32cr::Foundation::HRESULT),
-    put_TreeScope : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::TreeScope, Win32cr::Foundation::HRESULT),
-    get_TreeFilter : Proc(IUIAutomationCacheRequest*, Void**, Win32cr::Foundation::HRESULT),
-    put_TreeFilter : Proc(IUIAutomationCacheRequest*, Void*, Win32cr::Foundation::HRESULT),
-    get_AutomationElementMode : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::AutomationElementMode*, Win32cr::Foundation::HRESULT),
-    put_AutomationElementMode : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::AutomationElementMode, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationCacheRequestVtable
+    getter query_interface : Proc(IUIAutomationCacheRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationCacheRequest*, UInt32)
+    getter release : Proc(IUIAutomationCacheRequest*, UInt32)
+    getter add_property : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::HRESULT)
+    getter add_pattern : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IUIAutomationCacheRequest*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TreeScope : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::TreeScope*, Win32cr::Foundation::HRESULT)
+    getter put_TreeScope : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::TreeScope, Win32cr::Foundation::HRESULT)
+    getter get_TreeFilter : Proc(IUIAutomationCacheRequest*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_TreeFilter : Proc(IUIAutomationCacheRequest*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AutomationElementMode : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::AutomationElementMode*, Win32cr::Foundation::HRESULT)
+    getter put_AutomationElementMode : Proc(IUIAutomationCacheRequest*, Win32cr::UI::Accessibility::AutomationElementMode, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_property, @add_pattern, @clone, @get_TreeScope, @put_TreeScope, @get_TreeFilter, @put_TreeFilter, @get_AutomationElementMode, @put_AutomationElementMode)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationCacheRequest, lpVtbl : IUIAutomationCacheRequestVtable* do
+  struct IUIAutomationCacheRequest
     GUID = LibC::GUID.new(0xb32a92b5_u32, 0xbc25_u16, 0x4078_u16, StaticArray[0x9c_u8, 0x8_u8, 0xd7_u8, 0xee_u8, 0x95_u8, 0xc4_u8, 0x8e_u8, 0x3_u8])
+    getter lpVtbl : IUIAutomationCacheRequestVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationCacheRequest*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4999,29 +5283,33 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTreeWalkerVtable,
-    query_interface : Proc(IUIAutomationTreeWalker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTreeWalker*, UInt32),
-    release : Proc(IUIAutomationTreeWalker*, UInt32),
-    get_parent_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_first_child_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_last_child_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_next_sibling_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_previous_sibling_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    normalize_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_parent_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_first_child_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_last_child_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_next_sibling_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_previous_sibling_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    normalize_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_Condition : Proc(IUIAutomationTreeWalker*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTreeWalkerVtable
+    getter query_interface : Proc(IUIAutomationTreeWalker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTreeWalker*, UInt32)
+    getter release : Proc(IUIAutomationTreeWalker*, UInt32)
+    getter get_parent_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_child_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_last_child_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_next_sibling_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previous_sibling_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter normalize_element : Proc(IUIAutomationTreeWalker*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parent_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_first_child_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_last_child_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_next_sibling_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_previous_sibling_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter normalize_element_build_cache : Proc(IUIAutomationTreeWalker*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Condition : Proc(IUIAutomationTreeWalker*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_parent_element, @get_first_child_element, @get_last_child_element, @get_next_sibling_element, @get_previous_sibling_element, @normalize_element, @get_parent_element_build_cache, @get_first_child_element_build_cache, @get_last_child_element_build_cache, @get_next_sibling_element_build_cache, @get_previous_sibling_element_build_cache, @normalize_element_build_cache, @get_Condition)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTreeWalker, lpVtbl : IUIAutomationTreeWalkerVtable* do
+  struct IUIAutomationTreeWalker
     GUID = LibC::GUID.new(0x4042c624_u32, 0x389c_u16, 0x4afc_u16, StaticArray[0xa6_u8, 0x30_u8, 0x9d_u8, 0xf8_u8, 0x54_u8, 0xa5_u8, 0x41_u8, 0xfc_u8])
+    getter lpVtbl : IUIAutomationTreeWalkerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTreeWalker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5074,17 +5362,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationEventHandlerVtable,
-    query_interface : Proc(IUIAutomationEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationEventHandler*, UInt32),
-    release : Proc(IUIAutomationEventHandler*, UInt32),
-    handle_automation_event : Proc(IUIAutomationEventHandler*, Void*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationEventHandlerVtable
+    getter query_interface : Proc(IUIAutomationEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationEventHandler*, UInt32)
+    getter release : Proc(IUIAutomationEventHandler*, UInt32)
+    getter handle_automation_event : Proc(IUIAutomationEventHandler*, Void*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_automation_event)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationEventHandler, lpVtbl : IUIAutomationEventHandlerVtable* do
+  struct IUIAutomationEventHandler
     GUID = LibC::GUID.new(0x146c3c17_u32, 0xf12e_u16, 0x4e22_u16, StaticArray[0x8c_u8, 0x27_u8, 0xf8_u8, 0x94_u8, 0xb9_u8, 0xb7_u8, 0x9c_u8, 0x69_u8])
+    getter lpVtbl : IUIAutomationEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5101,17 +5393,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationPropertyChangedEventHandlerVtable,
-    query_interface : Proc(IUIAutomationPropertyChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationPropertyChangedEventHandler*, UInt32),
-    release : Proc(IUIAutomationPropertyChangedEventHandler*, UInt32),
-    handle_property_changed_event : Proc(IUIAutomationPropertyChangedEventHandler*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationPropertyChangedEventHandlerVtable
+    getter query_interface : Proc(IUIAutomationPropertyChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationPropertyChangedEventHandler*, UInt32)
+    getter release : Proc(IUIAutomationPropertyChangedEventHandler*, UInt32)
+    getter handle_property_changed_event : Proc(IUIAutomationPropertyChangedEventHandler*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_property_changed_event)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationPropertyChangedEventHandler, lpVtbl : IUIAutomationPropertyChangedEventHandlerVtable* do
+  struct IUIAutomationPropertyChangedEventHandler
     GUID = LibC::GUID.new(0x40cd37d4_u32, 0xc756_u16, 0x4b0c_u16, StaticArray[0x8c_u8, 0x6f_u8, 0xbd_u8, 0xdf_u8, 0xee_u8, 0xb1_u8, 0x3b_u8, 0x50_u8])
+    getter lpVtbl : IUIAutomationPropertyChangedEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationPropertyChangedEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5128,17 +5424,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationStructureChangedEventHandlerVtable,
-    query_interface : Proc(IUIAutomationStructureChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationStructureChangedEventHandler*, UInt32),
-    release : Proc(IUIAutomationStructureChangedEventHandler*, UInt32),
-    handle_structure_changed_event : Proc(IUIAutomationStructureChangedEventHandler*, Void*, Win32cr::UI::Accessibility::StructureChangeType, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationStructureChangedEventHandlerVtable
+    getter query_interface : Proc(IUIAutomationStructureChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationStructureChangedEventHandler*, UInt32)
+    getter release : Proc(IUIAutomationStructureChangedEventHandler*, UInt32)
+    getter handle_structure_changed_event : Proc(IUIAutomationStructureChangedEventHandler*, Void*, Win32cr::UI::Accessibility::StructureChangeType, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_structure_changed_event)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationStructureChangedEventHandler, lpVtbl : IUIAutomationStructureChangedEventHandlerVtable* do
+  struct IUIAutomationStructureChangedEventHandler
     GUID = LibC::GUID.new(0xe81d1b4e_u32, 0x11c5_u16, 0x42f8_u16, StaticArray[0x97_u8, 0x54_u8, 0xe7_u8, 0x3_u8, 0x6c_u8, 0x79_u8, 0xf0_u8, 0x54_u8])
+    getter lpVtbl : IUIAutomationStructureChangedEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationStructureChangedEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5155,17 +5455,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationFocusChangedEventHandlerVtable,
-    query_interface : Proc(IUIAutomationFocusChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationFocusChangedEventHandler*, UInt32),
-    release : Proc(IUIAutomationFocusChangedEventHandler*, UInt32),
-    handle_focus_changed_event : Proc(IUIAutomationFocusChangedEventHandler*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationFocusChangedEventHandlerVtable
+    getter query_interface : Proc(IUIAutomationFocusChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationFocusChangedEventHandler*, UInt32)
+    getter release : Proc(IUIAutomationFocusChangedEventHandler*, UInt32)
+    getter handle_focus_changed_event : Proc(IUIAutomationFocusChangedEventHandler*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_focus_changed_event)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationFocusChangedEventHandler, lpVtbl : IUIAutomationFocusChangedEventHandlerVtable* do
+  struct IUIAutomationFocusChangedEventHandler
     GUID = LibC::GUID.new(0xc270f6b5_u32, 0x5c69_u16, 0x4290_u16, StaticArray[0x97_u8, 0x45_u8, 0x7a_u8, 0x7f_u8, 0x97_u8, 0x16_u8, 0x94_u8, 0x68_u8])
+    getter lpVtbl : IUIAutomationFocusChangedEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationFocusChangedEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5182,17 +5486,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTextEditTextChangedEventHandlerVtable,
-    query_interface : Proc(IUIAutomationTextEditTextChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTextEditTextChangedEventHandler*, UInt32),
-    release : Proc(IUIAutomationTextEditTextChangedEventHandler*, UInt32),
-    handle_text_edit_text_changed_event : Proc(IUIAutomationTextEditTextChangedEventHandler*, Void*, Win32cr::UI::Accessibility::TextEditChangeType, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTextEditTextChangedEventHandlerVtable
+    getter query_interface : Proc(IUIAutomationTextEditTextChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTextEditTextChangedEventHandler*, UInt32)
+    getter release : Proc(IUIAutomationTextEditTextChangedEventHandler*, UInt32)
+    getter handle_text_edit_text_changed_event : Proc(IUIAutomationTextEditTextChangedEventHandler*, Void*, Win32cr::UI::Accessibility::TextEditChangeType, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_text_edit_text_changed_event)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTextEditTextChangedEventHandler, lpVtbl : IUIAutomationTextEditTextChangedEventHandlerVtable* do
+  struct IUIAutomationTextEditTextChangedEventHandler
     GUID = LibC::GUID.new(0x92faa680_u32, 0xe704_u16, 0x4156_u16, StaticArray[0x93_u8, 0x1a_u8, 0xe3_u8, 0x2d_u8, 0x5b_u8, 0xb3_u8, 0x8f_u8, 0x3f_u8])
+    getter lpVtbl : IUIAutomationTextEditTextChangedEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTextEditTextChangedEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5209,17 +5517,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationChangesEventHandlerVtable,
-    query_interface : Proc(IUIAutomationChangesEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationChangesEventHandler*, UInt32),
-    release : Proc(IUIAutomationChangesEventHandler*, UInt32),
-    handle_changes_event : Proc(IUIAutomationChangesEventHandler*, Void*, Win32cr::UI::Accessibility::UiaChangeInfo*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationChangesEventHandlerVtable
+    getter query_interface : Proc(IUIAutomationChangesEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationChangesEventHandler*, UInt32)
+    getter release : Proc(IUIAutomationChangesEventHandler*, UInt32)
+    getter handle_changes_event : Proc(IUIAutomationChangesEventHandler*, Void*, Win32cr::UI::Accessibility::UiaChangeInfo*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_changes_event)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationChangesEventHandler, lpVtbl : IUIAutomationChangesEventHandlerVtable* do
+  struct IUIAutomationChangesEventHandler
     GUID = LibC::GUID.new(0x58edca55_u32, 0x2c3e_u16, 0x4980_u16, StaticArray[0xb1_u8, 0xb9_u8, 0x56_u8, 0xc1_u8, 0x7f_u8, 0x27_u8, 0xa2_u8, 0xa0_u8])
+    getter lpVtbl : IUIAutomationChangesEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationChangesEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5236,17 +5548,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationNotificationEventHandlerVtable,
-    query_interface : Proc(IUIAutomationNotificationEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationNotificationEventHandler*, UInt32),
-    release : Proc(IUIAutomationNotificationEventHandler*, UInt32),
-    handle_notification_event : Proc(IUIAutomationNotificationEventHandler*, Void*, Win32cr::UI::Accessibility::NotificationKind, Win32cr::UI::Accessibility::NotificationProcessing, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationNotificationEventHandlerVtable
+    getter query_interface : Proc(IUIAutomationNotificationEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationNotificationEventHandler*, UInt32)
+    getter release : Proc(IUIAutomationNotificationEventHandler*, UInt32)
+    getter handle_notification_event : Proc(IUIAutomationNotificationEventHandler*, Void*, Win32cr::UI::Accessibility::NotificationKind, Win32cr::UI::Accessibility::NotificationProcessing, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_notification_event)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationNotificationEventHandler, lpVtbl : IUIAutomationNotificationEventHandlerVtable* do
+  struct IUIAutomationNotificationEventHandler
     GUID = LibC::GUID.new(0xc7cb2637_u32, 0xe6c2_u16, 0x4d0c_u16, StaticArray[0x85_u8, 0xde_u8, 0x49_u8, 0x48_u8, 0xc0_u8, 0x21_u8, 0x75_u8, 0xc7_u8])
+    getter lpVtbl : IUIAutomationNotificationEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationNotificationEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5263,17 +5579,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationInvokePatternVtable,
-    query_interface : Proc(IUIAutomationInvokePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationInvokePattern*, UInt32),
-    release : Proc(IUIAutomationInvokePattern*, UInt32),
-    invoke : Proc(IUIAutomationInvokePattern*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationInvokePatternVtable
+    getter query_interface : Proc(IUIAutomationInvokePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationInvokePattern*, UInt32)
+    getter release : Proc(IUIAutomationInvokePattern*, UInt32)
+    getter invoke : Proc(IUIAutomationInvokePattern*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationInvokePattern, lpVtbl : IUIAutomationInvokePatternVtable* do
+  struct IUIAutomationInvokePattern
     GUID = LibC::GUID.new(0xfb377fbe_u32, 0x8ea6_u16, 0x46d5_u16, StaticArray[0x9c_u8, 0x73_u8, 0x64_u8, 0x99_u8, 0x64_u8, 0x2d_u8, 0x30_u8, 0x59_u8])
+    getter lpVtbl : IUIAutomationInvokePatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationInvokePattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5290,19 +5610,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationDockPatternVtable,
-    query_interface : Proc(IUIAutomationDockPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationDockPattern*, UInt32),
-    release : Proc(IUIAutomationDockPattern*, UInt32),
-    set_dock_position : Proc(IUIAutomationDockPattern*, Win32cr::UI::Accessibility::DockPosition, Win32cr::Foundation::HRESULT),
-    get_CurrentDockPosition : Proc(IUIAutomationDockPattern*, Win32cr::UI::Accessibility::DockPosition*, Win32cr::Foundation::HRESULT),
-    get_CachedDockPosition : Proc(IUIAutomationDockPattern*, Win32cr::UI::Accessibility::DockPosition*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationDockPatternVtable
+    getter query_interface : Proc(IUIAutomationDockPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationDockPattern*, UInt32)
+    getter release : Proc(IUIAutomationDockPattern*, UInt32)
+    getter set_dock_position : Proc(IUIAutomationDockPattern*, Win32cr::UI::Accessibility::DockPosition, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDockPosition : Proc(IUIAutomationDockPattern*, Win32cr::UI::Accessibility::DockPosition*, Win32cr::Foundation::HRESULT)
+    getter get_CachedDockPosition : Proc(IUIAutomationDockPattern*, Win32cr::UI::Accessibility::DockPosition*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_dock_position, @get_CurrentDockPosition, @get_CachedDockPosition)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationDockPattern, lpVtbl : IUIAutomationDockPatternVtable* do
+  struct IUIAutomationDockPattern
     GUID = LibC::GUID.new(0xfde5ef97_u32, 0x1464_u16, 0x48f6_u16, StaticArray[0x90_u8, 0xbf_u8, 0x43_u8, 0xd0_u8, 0x94_u8, 0x8e_u8, 0x86_u8, 0xec_u8])
+    getter lpVtbl : IUIAutomationDockPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationDockPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5325,20 +5649,24 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationExpandCollapsePatternVtable,
-    query_interface : Proc(IUIAutomationExpandCollapsePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationExpandCollapsePattern*, UInt32),
-    release : Proc(IUIAutomationExpandCollapsePattern*, UInt32),
-    expand : Proc(IUIAutomationExpandCollapsePattern*, Win32cr::Foundation::HRESULT),
-    collapse : Proc(IUIAutomationExpandCollapsePattern*, Win32cr::Foundation::HRESULT),
-    get_CurrentExpandCollapseState : Proc(IUIAutomationExpandCollapsePattern*, Win32cr::UI::Accessibility::ExpandCollapseState*, Win32cr::Foundation::HRESULT),
-    get_CachedExpandCollapseState : Proc(IUIAutomationExpandCollapsePattern*, Win32cr::UI::Accessibility::ExpandCollapseState*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationExpandCollapsePatternVtable
+    getter query_interface : Proc(IUIAutomationExpandCollapsePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationExpandCollapsePattern*, UInt32)
+    getter release : Proc(IUIAutomationExpandCollapsePattern*, UInt32)
+    getter expand : Proc(IUIAutomationExpandCollapsePattern*, Win32cr::Foundation::HRESULT)
+    getter collapse : Proc(IUIAutomationExpandCollapsePattern*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentExpandCollapseState : Proc(IUIAutomationExpandCollapsePattern*, Win32cr::UI::Accessibility::ExpandCollapseState*, Win32cr::Foundation::HRESULT)
+    getter get_CachedExpandCollapseState : Proc(IUIAutomationExpandCollapsePattern*, Win32cr::UI::Accessibility::ExpandCollapseState*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @expand, @collapse, @get_CurrentExpandCollapseState, @get_CachedExpandCollapseState)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationExpandCollapsePattern, lpVtbl : IUIAutomationExpandCollapsePatternVtable* do
+  struct IUIAutomationExpandCollapsePattern
     GUID = LibC::GUID.new(0x619be086_u32, 0x1f4e_u16, 0x4ee4_u16, StaticArray[0xba_u8, 0xfa_u8, 0x21_u8, 0x1_u8, 0x28_u8, 0x73_u8, 0x87_u8, 0x30_u8])
+    getter lpVtbl : IUIAutomationExpandCollapsePatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationExpandCollapsePattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5364,21 +5692,25 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationGridPatternVtable,
-    query_interface : Proc(IUIAutomationGridPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationGridPattern*, UInt32),
-    release : Proc(IUIAutomationGridPattern*, UInt32),
-    get_item : Proc(IUIAutomationGridPattern*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentRowCount : Proc(IUIAutomationGridPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentColumnCount : Proc(IUIAutomationGridPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedRowCount : Proc(IUIAutomationGridPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedColumnCount : Proc(IUIAutomationGridPattern*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationGridPatternVtable
+    getter query_interface : Proc(IUIAutomationGridPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationGridPattern*, UInt32)
+    getter release : Proc(IUIAutomationGridPattern*, UInt32)
+    getter get_item : Proc(IUIAutomationGridPattern*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentRowCount : Proc(IUIAutomationGridPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentColumnCount : Proc(IUIAutomationGridPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedRowCount : Proc(IUIAutomationGridPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedColumnCount : Proc(IUIAutomationGridPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item, @get_CurrentRowCount, @get_CurrentColumnCount, @get_CachedRowCount, @get_CachedColumnCount)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationGridPattern, lpVtbl : IUIAutomationGridPatternVtable* do
+  struct IUIAutomationGridPattern
     GUID = LibC::GUID.new(0x414c3cdc_u32, 0x856b_u16, 0x4f5b_u16, StaticArray[0x85_u8, 0x38_u8, 0x31_u8, 0x31_u8, 0xc6_u8, 0x30_u8, 0x25_u8, 0x50_u8])
+    getter lpVtbl : IUIAutomationGridPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationGridPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5407,26 +5739,30 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationGridItemPatternVtable,
-    query_interface : Proc(IUIAutomationGridItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationGridItemPattern*, UInt32),
-    release : Proc(IUIAutomationGridItemPattern*, UInt32),
-    get_CurrentContainingGrid : Proc(IUIAutomationGridItemPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentRow : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentColumn : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentRowSpan : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentColumnSpan : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedContainingGrid : Proc(IUIAutomationGridItemPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedRow : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedColumn : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedRowSpan : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedColumnSpan : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationGridItemPatternVtable
+    getter query_interface : Proc(IUIAutomationGridItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationGridItemPattern*, UInt32)
+    getter release : Proc(IUIAutomationGridItemPattern*, UInt32)
+    getter get_CurrentContainingGrid : Proc(IUIAutomationGridItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentRow : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentColumn : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentRowSpan : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentColumnSpan : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedContainingGrid : Proc(IUIAutomationGridItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedRow : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedColumn : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedRowSpan : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedColumnSpan : Proc(IUIAutomationGridItemPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_CurrentContainingGrid, @get_CurrentRow, @get_CurrentColumn, @get_CurrentRowSpan, @get_CurrentColumnSpan, @get_CachedContainingGrid, @get_CachedRow, @get_CachedColumn, @get_CachedRowSpan, @get_CachedColumnSpan)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationGridItemPattern, lpVtbl : IUIAutomationGridItemPatternVtable* do
+  struct IUIAutomationGridItemPattern
     GUID = LibC::GUID.new(0x78f8ef57_u32, 0x66c3_u16, 0x4e09_u16, StaticArray[0xbd_u8, 0x7c_u8, 0xe7_u8, 0x9b_u8, 0x20_u8, 0x4_u8, 0x89_u8, 0x4d_u8])
+    getter lpVtbl : IUIAutomationGridItemPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationGridItemPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5470,22 +5806,26 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationMultipleViewPatternVtable,
-    query_interface : Proc(IUIAutomationMultipleViewPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationMultipleViewPattern*, UInt32),
-    release : Proc(IUIAutomationMultipleViewPattern*, UInt32),
-    get_view_name : Proc(IUIAutomationMultipleViewPattern*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_current_view : Proc(IUIAutomationMultipleViewPattern*, Int32, Win32cr::Foundation::HRESULT),
-    get_CurrentCurrentView : Proc(IUIAutomationMultipleViewPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_current_supported_views : Proc(IUIAutomationMultipleViewPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedCurrentView : Proc(IUIAutomationMultipleViewPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_cached_supported_views : Proc(IUIAutomationMultipleViewPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationMultipleViewPatternVtable
+    getter query_interface : Proc(IUIAutomationMultipleViewPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationMultipleViewPattern*, UInt32)
+    getter release : Proc(IUIAutomationMultipleViewPattern*, UInt32)
+    getter get_view_name : Proc(IUIAutomationMultipleViewPattern*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_current_view : Proc(IUIAutomationMultipleViewPattern*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCurrentView : Proc(IUIAutomationMultipleViewPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_current_supported_views : Proc(IUIAutomationMultipleViewPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedCurrentView : Proc(IUIAutomationMultipleViewPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_cached_supported_views : Proc(IUIAutomationMultipleViewPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_view_name, @set_current_view, @get_CurrentCurrentView, @get_current_supported_views, @get_CachedCurrentView, @get_cached_supported_views)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationMultipleViewPattern, lpVtbl : IUIAutomationMultipleViewPatternVtable* do
+  struct IUIAutomationMultipleViewPattern
     GUID = LibC::GUID.new(0x8d253c91_u32, 0x1dc5_u16, 0x4bb5_u16, StaticArray[0xb1_u8, 0x8f_u8, 0xad_u8, 0xe1_u8, 0x6f_u8, 0xa4_u8, 0x95_u8, 0xe8_u8])
+    getter lpVtbl : IUIAutomationMultipleViewPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationMultipleViewPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5517,17 +5857,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationObjectModelPatternVtable,
-    query_interface : Proc(IUIAutomationObjectModelPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationObjectModelPattern*, UInt32),
-    release : Proc(IUIAutomationObjectModelPattern*, UInt32),
-    get_underlying_object_model : Proc(IUIAutomationObjectModelPattern*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationObjectModelPatternVtable
+    getter query_interface : Proc(IUIAutomationObjectModelPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationObjectModelPattern*, UInt32)
+    getter release : Proc(IUIAutomationObjectModelPattern*, UInt32)
+    getter get_underlying_object_model : Proc(IUIAutomationObjectModelPattern*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_underlying_object_model)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationObjectModelPattern, lpVtbl : IUIAutomationObjectModelPatternVtable* do
+  struct IUIAutomationObjectModelPattern
     GUID = LibC::GUID.new(0x71c284b3_u32, 0xc14d_u16, 0x4d14_u16, StaticArray[0x98_u8, 0x1e_u8, 0x19_u8, 0x75_u8, 0x1b_u8, 0xd_u8, 0x75_u8, 0x6d_u8])
+    getter lpVtbl : IUIAutomationObjectModelPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationObjectModelPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5544,29 +5888,33 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationRangeValuePatternVtable,
-    query_interface : Proc(IUIAutomationRangeValuePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationRangeValuePattern*, UInt32),
-    release : Proc(IUIAutomationRangeValuePattern*, UInt32),
-    set_value : Proc(IUIAutomationRangeValuePattern*, Float64, Win32cr::Foundation::HRESULT),
-    get_CurrentValue : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsReadOnly : Proc(IUIAutomationRangeValuePattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentMaximum : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentMinimum : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentLargeChange : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentSmallChange : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedValue : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedIsReadOnly : Proc(IUIAutomationRangeValuePattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedMaximum : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedMinimum : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedLargeChange : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedSmallChange : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationRangeValuePatternVtable
+    getter query_interface : Proc(IUIAutomationRangeValuePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationRangeValuePattern*, UInt32)
+    getter release : Proc(IUIAutomationRangeValuePattern*, UInt32)
+    getter set_value : Proc(IUIAutomationRangeValuePattern*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_CurrentValue : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsReadOnly : Proc(IUIAutomationRangeValuePattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentMaximum : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentMinimum : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLargeChange : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSmallChange : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedValue : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsReadOnly : Proc(IUIAutomationRangeValuePattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedMaximum : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedMinimum : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLargeChange : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedSmallChange : Proc(IUIAutomationRangeValuePattern*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_value, @get_CurrentValue, @get_CurrentIsReadOnly, @get_CurrentMaximum, @get_CurrentMinimum, @get_CurrentLargeChange, @get_CurrentSmallChange, @get_CachedValue, @get_CachedIsReadOnly, @get_CachedMaximum, @get_CachedMinimum, @get_CachedLargeChange, @get_CachedSmallChange)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationRangeValuePattern, lpVtbl : IUIAutomationRangeValuePatternVtable* do
+  struct IUIAutomationRangeValuePattern
     GUID = LibC::GUID.new(0x59213f4f_u32, 0x7346_u16, 0x49e5_u16, StaticArray[0xb1_u8, 0x20_u8, 0x80_u8, 0x55_u8, 0x59_u8, 0x87_u8, 0xa1_u8, 0x48_u8])
+    getter lpVtbl : IUIAutomationRangeValuePatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationRangeValuePattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5619,30 +5967,34 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationScrollPatternVtable,
-    query_interface : Proc(IUIAutomationScrollPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationScrollPattern*, UInt32),
-    release : Proc(IUIAutomationScrollPattern*, UInt32),
-    scroll : Proc(IUIAutomationScrollPattern*, Win32cr::UI::Accessibility::ScrollAmount, Win32cr::UI::Accessibility::ScrollAmount, Win32cr::Foundation::HRESULT),
-    set_scroll_percent : Proc(IUIAutomationScrollPattern*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    get_CurrentHorizontalScrollPercent : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentVerticalScrollPercent : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentHorizontalViewSize : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentVerticalViewSize : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentHorizontallyScrollable : Proc(IUIAutomationScrollPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentVerticallyScrollable : Proc(IUIAutomationScrollPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedHorizontalScrollPercent : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedVerticalScrollPercent : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedHorizontalViewSize : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedVerticalViewSize : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedHorizontallyScrollable : Proc(IUIAutomationScrollPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedVerticallyScrollable : Proc(IUIAutomationScrollPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationScrollPatternVtable
+    getter query_interface : Proc(IUIAutomationScrollPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationScrollPattern*, UInt32)
+    getter release : Proc(IUIAutomationScrollPattern*, UInt32)
+    getter scroll : Proc(IUIAutomationScrollPattern*, Win32cr::UI::Accessibility::ScrollAmount, Win32cr::UI::Accessibility::ScrollAmount, Win32cr::Foundation::HRESULT)
+    getter set_scroll_percent : Proc(IUIAutomationScrollPattern*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHorizontalScrollPercent : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentVerticalScrollPercent : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHorizontalViewSize : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentVerticalViewSize : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHorizontallyScrollable : Proc(IUIAutomationScrollPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentVerticallyScrollable : Proc(IUIAutomationScrollPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHorizontalScrollPercent : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedVerticalScrollPercent : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHorizontalViewSize : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedVerticalViewSize : Proc(IUIAutomationScrollPattern*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHorizontallyScrollable : Proc(IUIAutomationScrollPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedVerticallyScrollable : Proc(IUIAutomationScrollPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @scroll, @set_scroll_percent, @get_CurrentHorizontalScrollPercent, @get_CurrentVerticalScrollPercent, @get_CurrentHorizontalViewSize, @get_CurrentVerticalViewSize, @get_CurrentHorizontallyScrollable, @get_CurrentVerticallyScrollable, @get_CachedHorizontalScrollPercent, @get_CachedVerticalScrollPercent, @get_CachedHorizontalViewSize, @get_CachedVerticalViewSize, @get_CachedHorizontallyScrollable, @get_CachedVerticallyScrollable)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationScrollPattern, lpVtbl : IUIAutomationScrollPatternVtable* do
+  struct IUIAutomationScrollPattern
     GUID = LibC::GUID.new(0x88f4d42a_u32, 0xe881_u16, 0x459d_u16, StaticArray[0xa7_u8, 0x7c_u8, 0x73_u8, 0xbb_u8, 0xbb_u8, 0x7e_u8, 0x2_u8, 0xdc_u8])
+    getter lpVtbl : IUIAutomationScrollPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationScrollPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5698,17 +6050,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationScrollItemPatternVtable,
-    query_interface : Proc(IUIAutomationScrollItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationScrollItemPattern*, UInt32),
-    release : Proc(IUIAutomationScrollItemPattern*, UInt32),
-    scroll_into_view : Proc(IUIAutomationScrollItemPattern*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationScrollItemPatternVtable
+    getter query_interface : Proc(IUIAutomationScrollItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationScrollItemPattern*, UInt32)
+    getter release : Proc(IUIAutomationScrollItemPattern*, UInt32)
+    getter scroll_into_view : Proc(IUIAutomationScrollItemPattern*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @scroll_into_view)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationScrollItemPattern, lpVtbl : IUIAutomationScrollItemPatternVtable* do
+  struct IUIAutomationScrollItemPattern
     GUID = LibC::GUID.new(0xb488300f_u32, 0xd015_u16, 0x4f19_u16, StaticArray[0x9c_u8, 0x29_u8, 0xbb_u8, 0x59_u8, 0x5e_u8, 0x36_u8, 0x45_u8, 0xef_u8])
+    getter lpVtbl : IUIAutomationScrollItemPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationScrollItemPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5725,22 +6081,26 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationSelectionPatternVtable,
-    query_interface : Proc(IUIAutomationSelectionPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationSelectionPattern*, UInt32),
-    release : Proc(IUIAutomationSelectionPattern*, UInt32),
-    get_current_selection : Proc(IUIAutomationSelectionPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentCanSelectMultiple : Proc(IUIAutomationSelectionPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsSelectionRequired : Proc(IUIAutomationSelectionPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_cached_selection : Proc(IUIAutomationSelectionPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedCanSelectMultiple : Proc(IUIAutomationSelectionPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsSelectionRequired : Proc(IUIAutomationSelectionPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationSelectionPatternVtable
+    getter query_interface : Proc(IUIAutomationSelectionPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationSelectionPattern*, UInt32)
+    getter release : Proc(IUIAutomationSelectionPattern*, UInt32)
+    getter get_current_selection : Proc(IUIAutomationSelectionPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanSelectMultiple : Proc(IUIAutomationSelectionPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsSelectionRequired : Proc(IUIAutomationSelectionPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_cached_selection : Proc(IUIAutomationSelectionPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanSelectMultiple : Proc(IUIAutomationSelectionPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsSelectionRequired : Proc(IUIAutomationSelectionPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current_selection, @get_CurrentCanSelectMultiple, @get_CurrentIsSelectionRequired, @get_cached_selection, @get_CachedCanSelectMultiple, @get_CachedIsSelectionRequired)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationSelectionPattern, lpVtbl : IUIAutomationSelectionPatternVtable* do
+  struct IUIAutomationSelectionPattern
     GUID = LibC::GUID.new(0x5ed5202e_u32, 0xb2ac_u16, 0x47a6_u16, StaticArray[0xb6_u8, 0x38_u8, 0x4b_u8, 0xb_u8, 0xf1_u8, 0x40_u8, 0xd7_u8, 0x8e_u8])
+    getter lpVtbl : IUIAutomationSelectionPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationSelectionPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5772,30 +6132,34 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationSelectionPattern2Vtable,
-    query_interface : Proc(IUIAutomationSelectionPattern2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationSelectionPattern2*, UInt32),
-    release : Proc(IUIAutomationSelectionPattern2*, UInt32),
-    get_current_selection : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentCanSelectMultiple : Proc(IUIAutomationSelectionPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsSelectionRequired : Proc(IUIAutomationSelectionPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_cached_selection : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedCanSelectMultiple : Proc(IUIAutomationSelectionPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsSelectionRequired : Proc(IUIAutomationSelectionPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentFirstSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentLastSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentCurrentSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentItemCount : Proc(IUIAutomationSelectionPattern2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedFirstSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedLastSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedCurrentSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedItemCount : Proc(IUIAutomationSelectionPattern2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationSelectionPattern2Vtable
+    getter query_interface : Proc(IUIAutomationSelectionPattern2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationSelectionPattern2*, UInt32)
+    getter release : Proc(IUIAutomationSelectionPattern2*, UInt32)
+    getter get_current_selection : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanSelectMultiple : Proc(IUIAutomationSelectionPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsSelectionRequired : Proc(IUIAutomationSelectionPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_cached_selection : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanSelectMultiple : Proc(IUIAutomationSelectionPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsSelectionRequired : Proc(IUIAutomationSelectionPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFirstSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLastSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCurrentSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemCount : Proc(IUIAutomationSelectionPattern2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFirstSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedLastSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedCurrentSelectedItem : Proc(IUIAutomationSelectionPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemCount : Proc(IUIAutomationSelectionPattern2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current_selection, @get_CurrentCanSelectMultiple, @get_CurrentIsSelectionRequired, @get_cached_selection, @get_CachedCanSelectMultiple, @get_CachedIsSelectionRequired, @get_CurrentFirstSelectedItem, @get_CurrentLastSelectedItem, @get_CurrentCurrentSelectedItem, @get_CurrentItemCount, @get_CachedFirstSelectedItem, @get_CachedLastSelectedItem, @get_CachedCurrentSelectedItem, @get_CachedItemCount)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationSelectionPattern2, lpVtbl : IUIAutomationSelectionPattern2Vtable* do
+  struct IUIAutomationSelectionPattern2
     GUID = LibC::GUID.new(0x532bfae_u32, 0xc011_u16, 0x4e32_u16, StaticArray[0xa3_u8, 0x43_u8, 0x6d_u8, 0x64_u8, 0x2d_u8, 0x79_u8, 0x85_u8, 0x55_u8])
+    getter lpVtbl : IUIAutomationSelectionPattern2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationSelectionPattern2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5851,23 +6215,27 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationSelectionItemPatternVtable,
-    query_interface : Proc(IUIAutomationSelectionItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationSelectionItemPattern*, UInt32),
-    release : Proc(IUIAutomationSelectionItemPattern*, UInt32),
-    select__ : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::HRESULT),
-    add_to_selection : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::HRESULT),
-    remove_from_selection : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsSelected : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentSelectionContainer : Proc(IUIAutomationSelectionItemPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedIsSelected : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedSelectionContainer : Proc(IUIAutomationSelectionItemPattern*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationSelectionItemPatternVtable
+    getter query_interface : Proc(IUIAutomationSelectionItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationSelectionItemPattern*, UInt32)
+    getter release : Proc(IUIAutomationSelectionItemPattern*, UInt32)
+    getter select__ : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::HRESULT)
+    getter add_to_selection : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::HRESULT)
+    getter remove_from_selection : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsSelected : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSelectionContainer : Proc(IUIAutomationSelectionItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsSelected : Proc(IUIAutomationSelectionItemPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedSelectionContainer : Proc(IUIAutomationSelectionItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @select__, @add_to_selection, @remove_from_selection, @get_CurrentIsSelected, @get_CurrentSelectionContainer, @get_CachedIsSelected, @get_CachedSelectionContainer)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationSelectionItemPattern, lpVtbl : IUIAutomationSelectionItemPatternVtable* do
+  struct IUIAutomationSelectionItemPattern
     GUID = LibC::GUID.new(0xa8efa66a_u32, 0xfda_u16, 0x421a_u16, StaticArray[0x91_u8, 0x94_u8, 0x38_u8, 0x2_u8, 0x1f_u8, 0x35_u8, 0x78_u8, 0xea_u8])
+    getter lpVtbl : IUIAutomationSelectionItemPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationSelectionItemPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5902,18 +6270,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationSynchronizedInputPatternVtable,
-    query_interface : Proc(IUIAutomationSynchronizedInputPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationSynchronizedInputPattern*, UInt32),
-    release : Proc(IUIAutomationSynchronizedInputPattern*, UInt32),
-    start_listening : Proc(IUIAutomationSynchronizedInputPattern*, Win32cr::UI::Accessibility::SynchronizedInputType, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IUIAutomationSynchronizedInputPattern*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationSynchronizedInputPatternVtable
+    getter query_interface : Proc(IUIAutomationSynchronizedInputPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationSynchronizedInputPattern*, UInt32)
+    getter release : Proc(IUIAutomationSynchronizedInputPattern*, UInt32)
+    getter start_listening : Proc(IUIAutomationSynchronizedInputPattern*, Win32cr::UI::Accessibility::SynchronizedInputType, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IUIAutomationSynchronizedInputPattern*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_listening, @cancel)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationSynchronizedInputPattern, lpVtbl : IUIAutomationSynchronizedInputPatternVtable* do
+  struct IUIAutomationSynchronizedInputPattern
     GUID = LibC::GUID.new(0x2233be0b_u32, 0xafb7_u16, 0x448b_u16, StaticArray[0x9f_u8, 0xda_u8, 0x3b_u8, 0x37_u8, 0x8a_u8, 0xa5_u8, 0xea_u8, 0xe1_u8])
+    getter lpVtbl : IUIAutomationSynchronizedInputPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationSynchronizedInputPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5933,22 +6305,26 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTablePatternVtable,
-    query_interface : Proc(IUIAutomationTablePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTablePattern*, UInt32),
-    release : Proc(IUIAutomationTablePattern*, UInt32),
-    get_current_row_headers : Proc(IUIAutomationTablePattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_column_headers : Proc(IUIAutomationTablePattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentRowOrColumnMajor : Proc(IUIAutomationTablePattern*, Win32cr::UI::Accessibility::RowOrColumnMajor*, Win32cr::Foundation::HRESULT),
-    get_cached_row_headers : Proc(IUIAutomationTablePattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_column_headers : Proc(IUIAutomationTablePattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedRowOrColumnMajor : Proc(IUIAutomationTablePattern*, Win32cr::UI::Accessibility::RowOrColumnMajor*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTablePatternVtable
+    getter query_interface : Proc(IUIAutomationTablePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTablePattern*, UInt32)
+    getter release : Proc(IUIAutomationTablePattern*, UInt32)
+    getter get_current_row_headers : Proc(IUIAutomationTablePattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_column_headers : Proc(IUIAutomationTablePattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentRowOrColumnMajor : Proc(IUIAutomationTablePattern*, Win32cr::UI::Accessibility::RowOrColumnMajor*, Win32cr::Foundation::HRESULT)
+    getter get_cached_row_headers : Proc(IUIAutomationTablePattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_column_headers : Proc(IUIAutomationTablePattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedRowOrColumnMajor : Proc(IUIAutomationTablePattern*, Win32cr::UI::Accessibility::RowOrColumnMajor*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current_row_headers, @get_current_column_headers, @get_CurrentRowOrColumnMajor, @get_cached_row_headers, @get_cached_column_headers, @get_CachedRowOrColumnMajor)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTablePattern, lpVtbl : IUIAutomationTablePatternVtable* do
+  struct IUIAutomationTablePattern
     GUID = LibC::GUID.new(0x620e691c_u32, 0xea96_u16, 0x4710_u16, StaticArray[0xa8_u8, 0x50_u8, 0x75_u8, 0x4b_u8, 0x24_u8, 0xce_u8, 0x24_u8, 0x17_u8])
+    getter lpVtbl : IUIAutomationTablePatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTablePattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5980,20 +6356,24 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTableItemPatternVtable,
-    query_interface : Proc(IUIAutomationTableItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTableItemPattern*, UInt32),
-    release : Proc(IUIAutomationTableItemPattern*, UInt32),
-    get_current_row_header_items : Proc(IUIAutomationTableItemPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_column_header_items : Proc(IUIAutomationTableItemPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_row_header_items : Proc(IUIAutomationTableItemPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_column_header_items : Proc(IUIAutomationTableItemPattern*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTableItemPatternVtable
+    getter query_interface : Proc(IUIAutomationTableItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTableItemPattern*, UInt32)
+    getter release : Proc(IUIAutomationTableItemPattern*, UInt32)
+    getter get_current_row_header_items : Proc(IUIAutomationTableItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_column_header_items : Proc(IUIAutomationTableItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_row_header_items : Proc(IUIAutomationTableItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_column_header_items : Proc(IUIAutomationTableItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current_row_header_items, @get_current_column_header_items, @get_cached_row_header_items, @get_cached_column_header_items)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTableItemPattern, lpVtbl : IUIAutomationTableItemPatternVtable* do
+  struct IUIAutomationTableItemPattern
     GUID = LibC::GUID.new(0xb964eb3_u32, 0xef2e_u16, 0x4464_u16, StaticArray[0x9c_u8, 0x79_u8, 0x61_u8, 0xd6_u8, 0x17_u8, 0x37_u8, 0xa2_u8, 0x7e_u8])
+    getter lpVtbl : IUIAutomationTableItemPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTableItemPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6019,19 +6399,23 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTogglePatternVtable,
-    query_interface : Proc(IUIAutomationTogglePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTogglePattern*, UInt32),
-    release : Proc(IUIAutomationTogglePattern*, UInt32),
-    toggle : Proc(IUIAutomationTogglePattern*, Win32cr::Foundation::HRESULT),
-    get_CurrentToggleState : Proc(IUIAutomationTogglePattern*, Win32cr::UI::Accessibility::ToggleState*, Win32cr::Foundation::HRESULT),
-    get_CachedToggleState : Proc(IUIAutomationTogglePattern*, Win32cr::UI::Accessibility::ToggleState*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTogglePatternVtable
+    getter query_interface : Proc(IUIAutomationTogglePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTogglePattern*, UInt32)
+    getter release : Proc(IUIAutomationTogglePattern*, UInt32)
+    getter toggle : Proc(IUIAutomationTogglePattern*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentToggleState : Proc(IUIAutomationTogglePattern*, Win32cr::UI::Accessibility::ToggleState*, Win32cr::Foundation::HRESULT)
+    getter get_CachedToggleState : Proc(IUIAutomationTogglePattern*, Win32cr::UI::Accessibility::ToggleState*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @toggle, @get_CurrentToggleState, @get_CachedToggleState)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTogglePattern, lpVtbl : IUIAutomationTogglePatternVtable* do
+  struct IUIAutomationTogglePattern
     GUID = LibC::GUID.new(0x94cf8058_u32, 0x9b8d_u16, 0x4ab9_u16, StaticArray[0x8b_u8, 0xfd_u8, 0x4c_u8, 0xd0_u8, 0xa3_u8, 0x3c_u8, 0x8c_u8, 0x70_u8])
+    getter lpVtbl : IUIAutomationTogglePatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTogglePattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6054,25 +6438,29 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTransformPatternVtable,
-    query_interface : Proc(IUIAutomationTransformPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTransformPattern*, UInt32),
-    release : Proc(IUIAutomationTransformPattern*, UInt32),
-    move : Proc(IUIAutomationTransformPattern*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    resize : Proc(IUIAutomationTransformPattern*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    rotate : Proc(IUIAutomationTransformPattern*, Float64, Win32cr::Foundation::HRESULT),
-    get_CurrentCanMove : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentCanResize : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentCanRotate : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedCanMove : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedCanResize : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedCanRotate : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTransformPatternVtable
+    getter query_interface : Proc(IUIAutomationTransformPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTransformPattern*, UInt32)
+    getter release : Proc(IUIAutomationTransformPattern*, UInt32)
+    getter move : Proc(IUIAutomationTransformPattern*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(IUIAutomationTransformPattern*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter rotate : Proc(IUIAutomationTransformPattern*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanMove : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanResize : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanRotate : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanMove : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanResize : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanRotate : Proc(IUIAutomationTransformPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move, @resize, @rotate, @get_CurrentCanMove, @get_CurrentCanResize, @get_CurrentCanRotate, @get_CachedCanMove, @get_CachedCanResize, @get_CachedCanRotate)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTransformPattern, lpVtbl : IUIAutomationTransformPatternVtable* do
+  struct IUIAutomationTransformPattern
     GUID = LibC::GUID.new(0xa9b55844_u32, 0xa55d_u16, 0x4ef0_u16, StaticArray[0x92_u8, 0x6d_u8, 0x56_u8, 0x9c_u8, 0x16_u8, 0xff_u8, 0x89_u8, 0xbb_u8])
+    getter lpVtbl : IUIAutomationTransformPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTransformPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6113,21 +6501,25 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationValuePatternVtable,
-    query_interface : Proc(IUIAutomationValuePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationValuePattern*, UInt32),
-    release : Proc(IUIAutomationValuePattern*, UInt32),
-    set_value : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CurrentValue : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsReadOnly : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedValue : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsReadOnly : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationValuePatternVtable
+    getter query_interface : Proc(IUIAutomationValuePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationValuePattern*, UInt32)
+    getter release : Proc(IUIAutomationValuePattern*, UInt32)
+    getter set_value : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CurrentValue : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsReadOnly : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedValue : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsReadOnly : Proc(IUIAutomationValuePattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_value, @get_CurrentValue, @get_CurrentIsReadOnly, @get_CachedValue, @get_CachedIsReadOnly)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationValuePattern, lpVtbl : IUIAutomationValuePatternVtable* do
+  struct IUIAutomationValuePattern
     GUID = LibC::GUID.new(0xa94cd8b1_u32, 0x844_u16, 0x4cd6_u16, StaticArray[0x9d_u8, 0x2d_u8, 0x64_u8, 0x5_u8, 0x37_u8, 0xab_u8, 0x39_u8, 0xe9_u8])
+    getter lpVtbl : IUIAutomationValuePatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationValuePattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6156,31 +6548,35 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationWindowPatternVtable,
-    query_interface : Proc(IUIAutomationWindowPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationWindowPattern*, UInt32),
-    release : Proc(IUIAutomationWindowPattern*, UInt32),
-    close : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::HRESULT),
-    wait_for_input_idle : Proc(IUIAutomationWindowPattern*, Int32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_window_visual_state : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowVisualState, Win32cr::Foundation::HRESULT),
-    get_CurrentCanMaximize : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentCanMinimize : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsModal : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsTopmost : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentWindowVisualState : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowVisualState*, Win32cr::Foundation::HRESULT),
-    get_CurrentWindowInteractionState : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowInteractionState*, Win32cr::Foundation::HRESULT),
-    get_CachedCanMaximize : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedCanMinimize : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsModal : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsTopmost : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedWindowVisualState : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowVisualState*, Win32cr::Foundation::HRESULT),
-    get_CachedWindowInteractionState : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowInteractionState*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationWindowPatternVtable
+    getter query_interface : Proc(IUIAutomationWindowPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationWindowPattern*, UInt32)
+    getter release : Proc(IUIAutomationWindowPattern*, UInt32)
+    getter close : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::HRESULT)
+    getter wait_for_input_idle : Proc(IUIAutomationWindowPattern*, Int32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_window_visual_state : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowVisualState, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanMaximize : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanMinimize : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsModal : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsTopmost : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentWindowVisualState : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowVisualState*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentWindowInteractionState : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowInteractionState*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanMaximize : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanMinimize : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsModal : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsTopmost : Proc(IUIAutomationWindowPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedWindowVisualState : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowVisualState*, Win32cr::Foundation::HRESULT)
+    getter get_CachedWindowInteractionState : Proc(IUIAutomationWindowPattern*, Win32cr::UI::Accessibility::WindowInteractionState*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @close, @wait_for_input_idle, @set_window_visual_state, @get_CurrentCanMaximize, @get_CurrentCanMinimize, @get_CurrentIsModal, @get_CurrentIsTopmost, @get_CurrentWindowVisualState, @get_CurrentWindowInteractionState, @get_CachedCanMaximize, @get_CachedCanMinimize, @get_CachedIsModal, @get_CachedIsTopmost, @get_CachedWindowVisualState, @get_CachedWindowInteractionState)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationWindowPattern, lpVtbl : IUIAutomationWindowPatternVtable* do
+  struct IUIAutomationWindowPattern
     GUID = LibC::GUID.new(0xfaef453_u32, 0x9208_u16, 0x43ef_u16, StaticArray[0xbb_u8, 0xb2_u8, 0x3b_u8, 0x48_u8, 0x51_u8, 0x77_u8, 0x86_u8, 0x4f_u8])
+    getter lpVtbl : IUIAutomationWindowPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationWindowPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6239,34 +6635,38 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTextRangeVtable,
-    query_interface : Proc(IUIAutomationTextRange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTextRange*, UInt32),
-    release : Proc(IUIAutomationTextRange*, UInt32),
-    clone : Proc(IUIAutomationTextRange*, Void**, Win32cr::Foundation::HRESULT),
-    compare : Proc(IUIAutomationTextRange*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_endpoints : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT),
-    expand_to_enclosing_unit : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT),
-    find_attribute : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    find_text : Proc(IUIAutomationTextRange*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_attribute_value : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_bounding_rectangles : Proc(IUIAutomationTextRange*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_enclosing_element : Proc(IUIAutomationTextRange*, Void**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IUIAutomationTextRange*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_unit : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_range : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT),
-    select__ : Proc(IUIAutomationTextRange*, Win32cr::Foundation::HRESULT),
-    add_to_selection : Proc(IUIAutomationTextRange*, Win32cr::Foundation::HRESULT),
-    remove_from_selection : Proc(IUIAutomationTextRange*, Win32cr::Foundation::HRESULT),
-    scroll_into_view : Proc(IUIAutomationTextRange*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_children : Proc(IUIAutomationTextRange*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTextRangeVtable
+    getter query_interface : Proc(IUIAutomationTextRange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTextRange*, UInt32)
+    getter release : Proc(IUIAutomationTextRange*, UInt32)
+    getter clone : Proc(IUIAutomationTextRange*, Void**, Win32cr::Foundation::HRESULT)
+    getter compare : Proc(IUIAutomationTextRange*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_endpoints : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT)
+    getter expand_to_enclosing_unit : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT)
+    getter find_attribute : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter find_text : Proc(IUIAutomationTextRange*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attribute_value : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_bounding_rectangles : Proc(IUIAutomationTextRange*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_enclosing_element : Proc(IUIAutomationTextRange*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IUIAutomationTextRange*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_unit : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_range : Proc(IUIAutomationTextRange*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(IUIAutomationTextRange*, Win32cr::Foundation::HRESULT)
+    getter add_to_selection : Proc(IUIAutomationTextRange*, Win32cr::Foundation::HRESULT)
+    getter remove_from_selection : Proc(IUIAutomationTextRange*, Win32cr::Foundation::HRESULT)
+    getter scroll_into_view : Proc(IUIAutomationTextRange*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(IUIAutomationTextRange*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @compare, @compare_endpoints, @expand_to_enclosing_unit, @find_attribute, @find_text, @get_attribute_value, @get_bounding_rectangles, @get_enclosing_element, @get_text, @move, @move_endpoint_by_unit, @move_endpoint_by_range, @select__, @add_to_selection, @remove_from_selection, @scroll_into_view, @get_children)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTextRange, lpVtbl : IUIAutomationTextRangeVtable* do
+  struct IUIAutomationTextRange
     GUID = LibC::GUID.new(0xa543cc6a_u32, 0xf4ae_u16, 0x494b_u16, StaticArray[0x82_u8, 0x39_u8, 0xc8_u8, 0x14_u8, 0x48_u8, 0x11_u8, 0x87_u8, 0xa8_u8])
+    getter lpVtbl : IUIAutomationTextRangeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTextRange*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6334,35 +6734,39 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTextRange2Vtable,
-    query_interface : Proc(IUIAutomationTextRange2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTextRange2*, UInt32),
-    release : Proc(IUIAutomationTextRange2*, UInt32),
-    clone : Proc(IUIAutomationTextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    compare : Proc(IUIAutomationTextRange2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_endpoints : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT),
-    expand_to_enclosing_unit : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT),
-    find_attribute : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    find_text : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_attribute_value : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_bounding_rectangles : Proc(IUIAutomationTextRange2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_enclosing_element : Proc(IUIAutomationTextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IUIAutomationTextRange2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_unit : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_range : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT),
-    select__ : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::HRESULT),
-    add_to_selection : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::HRESULT),
-    remove_from_selection : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::HRESULT),
-    scroll_into_view : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_children : Proc(IUIAutomationTextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTextRange2Vtable
+    getter query_interface : Proc(IUIAutomationTextRange2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTextRange2*, UInt32)
+    getter release : Proc(IUIAutomationTextRange2*, UInt32)
+    getter clone : Proc(IUIAutomationTextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter compare : Proc(IUIAutomationTextRange2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_endpoints : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT)
+    getter expand_to_enclosing_unit : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT)
+    getter find_attribute : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter find_text : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attribute_value : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_bounding_rectangles : Proc(IUIAutomationTextRange2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_enclosing_element : Proc(IUIAutomationTextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IUIAutomationTextRange2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_unit : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_range : Proc(IUIAutomationTextRange2*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::HRESULT)
+    getter add_to_selection : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::HRESULT)
+    getter remove_from_selection : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::HRESULT)
+    getter scroll_into_view : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(IUIAutomationTextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IUIAutomationTextRange2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @compare, @compare_endpoints, @expand_to_enclosing_unit, @find_attribute, @find_text, @get_attribute_value, @get_bounding_rectangles, @get_enclosing_element, @get_text, @move, @move_endpoint_by_unit, @move_endpoint_by_range, @select__, @add_to_selection, @remove_from_selection, @scroll_into_view, @get_children, @show_context_menu)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTextRange2, lpVtbl : IUIAutomationTextRange2Vtable* do
+  struct IUIAutomationTextRange2
     GUID = LibC::GUID.new(0xbb9b40e0_u32, 0x5e04_u16, 0x46bd_u16, StaticArray[0x9b_u8, 0xe0_u8, 0x4b_u8, 0x60_u8, 0x1b_u8, 0x9a_u8, 0xfa_u8, 0xd4_u8])
+    getter lpVtbl : IUIAutomationTextRange2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTextRange2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6433,38 +6837,42 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTextRange3Vtable,
-    query_interface : Proc(IUIAutomationTextRange3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTextRange3*, UInt32),
-    release : Proc(IUIAutomationTextRange3*, UInt32),
-    clone : Proc(IUIAutomationTextRange3*, Void**, Win32cr::Foundation::HRESULT),
-    compare : Proc(IUIAutomationTextRange3*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_endpoints : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT),
-    expand_to_enclosing_unit : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT),
-    find_attribute : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    find_text : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_attribute_value : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_bounding_rectangles : Proc(IUIAutomationTextRange3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_enclosing_element : Proc(IUIAutomationTextRange3*, Void**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IUIAutomationTextRange3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_unit : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_endpoint_by_range : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT),
-    select__ : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::HRESULT),
-    add_to_selection : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::HRESULT),
-    remove_from_selection : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::HRESULT),
-    scroll_into_view : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_children : Proc(IUIAutomationTextRange3*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::HRESULT),
-    get_enclosing_element_build_cache : Proc(IUIAutomationTextRange3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_children_build_cache : Proc(IUIAutomationTextRange3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_attribute_values : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTextRange3Vtable
+    getter query_interface : Proc(IUIAutomationTextRange3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTextRange3*, UInt32)
+    getter release : Proc(IUIAutomationTextRange3*, UInt32)
+    getter clone : Proc(IUIAutomationTextRange3*, Void**, Win32cr::Foundation::HRESULT)
+    getter compare : Proc(IUIAutomationTextRange3*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_endpoints : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Int32*, Win32cr::Foundation::HRESULT)
+    getter expand_to_enclosing_unit : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextUnit, Win32cr::Foundation::HRESULT)
+    getter find_attribute : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter find_text : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attribute_value : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_bounding_rectangles : Proc(IUIAutomationTextRange3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_enclosing_element : Proc(IUIAutomationTextRange3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IUIAutomationTextRange3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_unit : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::UI::Accessibility::TextUnit, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_endpoint_by_range : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Void*, Win32cr::UI::Accessibility::TextPatternRangeEndpoint, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::HRESULT)
+    getter add_to_selection : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::HRESULT)
+    getter remove_from_selection : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::HRESULT)
+    getter scroll_into_view : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(IUIAutomationTextRange3*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IUIAutomationTextRange3*, Win32cr::Foundation::HRESULT)
+    getter get_enclosing_element_build_cache : Proc(IUIAutomationTextRange3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_children_build_cache : Proc(IUIAutomationTextRange3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attribute_values : Proc(IUIAutomationTextRange3*, Win32cr::UI::Accessibility::UIA_TEXTATTRIBUTE_ID*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @compare, @compare_endpoints, @expand_to_enclosing_unit, @find_attribute, @find_text, @get_attribute_value, @get_bounding_rectangles, @get_enclosing_element, @get_text, @move, @move_endpoint_by_unit, @move_endpoint_by_range, @select__, @add_to_selection, @remove_from_selection, @scroll_into_view, @get_children, @show_context_menu, @get_enclosing_element_build_cache, @get_children_build_cache, @get_attribute_values)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTextRange3, lpVtbl : IUIAutomationTextRange3Vtable* do
+  struct IUIAutomationTextRange3
     GUID = LibC::GUID.new(0x6a315d69_u32, 0x5512_u16, 0x4c2e_u16, StaticArray[0x85_u8, 0xf0_u8, 0x53_u8, 0xfc_u8, 0xe6_u8, 0xdd_u8, 0x4b_u8, 0xc2_u8])
+    getter lpVtbl : IUIAutomationTextRange3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTextRange3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6544,18 +6952,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTextRangeArrayVtable,
-    query_interface : Proc(IUIAutomationTextRangeArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTextRangeArray*, UInt32),
-    release : Proc(IUIAutomationTextRangeArray*, UInt32),
-    get_Length : Proc(IUIAutomationTextRangeArray*, Int32*, Win32cr::Foundation::HRESULT),
-    get_element : Proc(IUIAutomationTextRangeArray*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTextRangeArrayVtable
+    getter query_interface : Proc(IUIAutomationTextRangeArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTextRangeArray*, UInt32)
+    getter release : Proc(IUIAutomationTextRangeArray*, UInt32)
+    getter get_Length : Proc(IUIAutomationTextRangeArray*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_element : Proc(IUIAutomationTextRangeArray*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Length, @get_element)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTextRangeArray, lpVtbl : IUIAutomationTextRangeArrayVtable* do
+  struct IUIAutomationTextRangeArray
     GUID = LibC::GUID.new(0xce4ae76a_u32, 0xe717_u16, 0x4c98_u16, StaticArray[0x81_u8, 0xea_u8, 0x47_u8, 0x37_u8, 0x1d_u8, 0x2_u8, 0x8e_u8, 0xb6_u8])
+    getter lpVtbl : IUIAutomationTextRangeArrayVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTextRangeArray*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6575,22 +6987,26 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTextPatternVtable,
-    query_interface : Proc(IUIAutomationTextPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTextPattern*, UInt32),
-    release : Proc(IUIAutomationTextPattern*, UInt32),
-    range_from_point : Proc(IUIAutomationTextPattern*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    range_from_child : Proc(IUIAutomationTextPattern*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(IUIAutomationTextPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_visible_ranges : Proc(IUIAutomationTextPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_DocumentRange : Proc(IUIAutomationTextPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportedTextSelection : Proc(IUIAutomationTextPattern*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTextPatternVtable
+    getter query_interface : Proc(IUIAutomationTextPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTextPattern*, UInt32)
+    getter release : Proc(IUIAutomationTextPattern*, UInt32)
+    getter range_from_point : Proc(IUIAutomationTextPattern*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_child : Proc(IUIAutomationTextPattern*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(IUIAutomationTextPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_visible_ranges : Proc(IUIAutomationTextPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DocumentRange : Proc(IUIAutomationTextPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedTextSelection : Proc(IUIAutomationTextPattern*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @range_from_point, @range_from_child, @get_selection, @get_visible_ranges, @get_DocumentRange, @get_SupportedTextSelection)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTextPattern, lpVtbl : IUIAutomationTextPatternVtable* do
+  struct IUIAutomationTextPattern
     GUID = LibC::GUID.new(0x32eba289_u32, 0x3583_u16, 0x42c9_u16, StaticArray[0x9c_u8, 0x59_u8, 0x3b_u8, 0x6d_u8, 0x9a_u8, 0x1e_u8, 0x9b_u8, 0x6a_u8])
+    getter lpVtbl : IUIAutomationTextPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTextPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6622,24 +7038,28 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTextPattern2Vtable,
-    query_interface : Proc(IUIAutomationTextPattern2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTextPattern2*, UInt32),
-    release : Proc(IUIAutomationTextPattern2*, UInt32),
-    range_from_point : Proc(IUIAutomationTextPattern2*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    range_from_child : Proc(IUIAutomationTextPattern2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(IUIAutomationTextPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_visible_ranges : Proc(IUIAutomationTextPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_DocumentRange : Proc(IUIAutomationTextPattern2*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportedTextSelection : Proc(IUIAutomationTextPattern2*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT),
-    range_from_annotation : Proc(IUIAutomationTextPattern2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_caret_range : Proc(IUIAutomationTextPattern2*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTextPattern2Vtable
+    getter query_interface : Proc(IUIAutomationTextPattern2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTextPattern2*, UInt32)
+    getter release : Proc(IUIAutomationTextPattern2*, UInt32)
+    getter range_from_point : Proc(IUIAutomationTextPattern2*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_child : Proc(IUIAutomationTextPattern2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(IUIAutomationTextPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_visible_ranges : Proc(IUIAutomationTextPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DocumentRange : Proc(IUIAutomationTextPattern2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedTextSelection : Proc(IUIAutomationTextPattern2*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT)
+    getter range_from_annotation : Proc(IUIAutomationTextPattern2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_caret_range : Proc(IUIAutomationTextPattern2*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @range_from_point, @range_from_child, @get_selection, @get_visible_ranges, @get_DocumentRange, @get_SupportedTextSelection, @range_from_annotation, @get_caret_range)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTextPattern2, lpVtbl : IUIAutomationTextPattern2Vtable* do
+  struct IUIAutomationTextPattern2
     GUID = LibC::GUID.new(0x506a921a_u32, 0xfcc9_u16, 0x409f_u16, StaticArray[0xb2_u8, 0x3b_u8, 0x37_u8, 0xeb_u8, 0x74_u8, 0x10_u8, 0x68_u8, 0x72_u8])
+    getter lpVtbl : IUIAutomationTextPattern2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTextPattern2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6677,24 +7097,28 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTextEditPatternVtable,
-    query_interface : Proc(IUIAutomationTextEditPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTextEditPattern*, UInt32),
-    release : Proc(IUIAutomationTextEditPattern*, UInt32),
-    range_from_point : Proc(IUIAutomationTextEditPattern*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    range_from_child : Proc(IUIAutomationTextEditPattern*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_visible_ranges : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_DocumentRange : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportedTextSelection : Proc(IUIAutomationTextEditPattern*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT),
-    get_active_composition : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_conversion_target : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTextEditPatternVtable
+    getter query_interface : Proc(IUIAutomationTextEditPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTextEditPattern*, UInt32)
+    getter release : Proc(IUIAutomationTextEditPattern*, UInt32)
+    getter range_from_point : Proc(IUIAutomationTextEditPattern*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_child : Proc(IUIAutomationTextEditPattern*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_visible_ranges : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DocumentRange : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportedTextSelection : Proc(IUIAutomationTextEditPattern*, Win32cr::UI::Accessibility::SupportedTextSelection*, Win32cr::Foundation::HRESULT)
+    getter get_active_composition : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_conversion_target : Proc(IUIAutomationTextEditPattern*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @range_from_point, @range_from_child, @get_selection, @get_visible_ranges, @get_DocumentRange, @get_SupportedTextSelection, @get_active_composition, @get_conversion_target)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTextEditPattern, lpVtbl : IUIAutomationTextEditPatternVtable* do
+  struct IUIAutomationTextEditPattern
     GUID = LibC::GUID.new(0x17e21576_u32, 0x996c_u16, 0x4870_u16, StaticArray[0x99_u8, 0xd9_u8, 0xbf_u8, 0xf3_u8, 0x23_u8, 0x38_u8, 0xc_u8, 0x6_u8])
+    getter lpVtbl : IUIAutomationTextEditPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTextEditPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6732,17 +7156,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationCustomNavigationPatternVtable,
-    query_interface : Proc(IUIAutomationCustomNavigationPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationCustomNavigationPattern*, UInt32),
-    release : Proc(IUIAutomationCustomNavigationPattern*, UInt32),
-    navigate : Proc(IUIAutomationCustomNavigationPattern*, Win32cr::UI::Accessibility::NavigateDirection, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationCustomNavigationPatternVtable
+    getter query_interface : Proc(IUIAutomationCustomNavigationPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationCustomNavigationPattern*, UInt32)
+    getter release : Proc(IUIAutomationCustomNavigationPattern*, UInt32)
+    getter navigate : Proc(IUIAutomationCustomNavigationPattern*, Win32cr::UI::Accessibility::NavigateDirection, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @navigate)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationCustomNavigationPattern, lpVtbl : IUIAutomationCustomNavigationPatternVtable* do
+  struct IUIAutomationCustomNavigationPattern
     GUID = LibC::GUID.new(0x1ea217a_u32, 0x1766_u16, 0x47ed_u16, StaticArray[0xa6_u8, 0xcc_u8, 0xac_u8, 0xf4_u8, 0x92_u8, 0x85_u8, 0x4b_u8, 0x1f_u8])
+    getter lpVtbl : IUIAutomationCustomNavigationPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationCustomNavigationPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6759,17 +7187,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationActiveTextPositionChangedEventHandlerVtable,
-    query_interface : Proc(IUIAutomationActiveTextPositionChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationActiveTextPositionChangedEventHandler*, UInt32),
-    release : Proc(IUIAutomationActiveTextPositionChangedEventHandler*, UInt32),
-    handle_active_text_position_changed_event : Proc(IUIAutomationActiveTextPositionChangedEventHandler*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationActiveTextPositionChangedEventHandlerVtable
+    getter query_interface : Proc(IUIAutomationActiveTextPositionChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationActiveTextPositionChangedEventHandler*, UInt32)
+    getter release : Proc(IUIAutomationActiveTextPositionChangedEventHandler*, UInt32)
+    getter handle_active_text_position_changed_event : Proc(IUIAutomationActiveTextPositionChangedEventHandler*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_active_text_position_changed_event)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationActiveTextPositionChangedEventHandler, lpVtbl : IUIAutomationActiveTextPositionChangedEventHandlerVtable* do
+  struct IUIAutomationActiveTextPositionChangedEventHandler
     GUID = LibC::GUID.new(0xf97933b0_u32, 0x8dae_u16, 0x4496_u16, StaticArray[0x89_u8, 0x97_u8, 0x5b_u8, 0xa0_u8, 0x15_u8, 0xfe_u8, 0xd_u8, 0x82_u8])
+    getter lpVtbl : IUIAutomationActiveTextPositionChangedEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationActiveTextPositionChangedEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6786,40 +7218,44 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationLegacyIAccessiblePatternVtable,
-    query_interface : Proc(IUIAutomationLegacyIAccessiblePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32),
-    release : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32),
-    select__ : Proc(IUIAutomationLegacyIAccessiblePattern*, Int32, Win32cr::Foundation::HRESULT),
-    do_default_action : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_CurrentChildId : Proc(IUIAutomationLegacyIAccessiblePattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentValue : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentDescription : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentRole : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CurrentState : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelp : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentKeyboardShortcut : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_current_selection : Proc(IUIAutomationLegacyIAccessiblePattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDefaultAction : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedChildId : Proc(IUIAutomationLegacyIAccessiblePattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedValue : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedDescription : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedRole : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CachedState : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CachedHelp : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedKeyboardShortcut : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_cached_selection : Proc(IUIAutomationLegacyIAccessiblePattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDefaultAction : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_i_accessible : Proc(IUIAutomationLegacyIAccessiblePattern*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationLegacyIAccessiblePatternVtable
+    getter query_interface : Proc(IUIAutomationLegacyIAccessiblePattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32)
+    getter release : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32)
+    getter select__ : Proc(IUIAutomationLegacyIAccessiblePattern*, Int32, Win32cr::Foundation::HRESULT)
+    getter do_default_action : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_CurrentChildId : Proc(IUIAutomationLegacyIAccessiblePattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentValue : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescription : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentRole : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentState : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelp : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentKeyboardShortcut : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_current_selection : Proc(IUIAutomationLegacyIAccessiblePattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDefaultAction : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedChildId : Proc(IUIAutomationLegacyIAccessiblePattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedValue : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescription : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedRole : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedState : Proc(IUIAutomationLegacyIAccessiblePattern*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelp : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedKeyboardShortcut : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_cached_selection : Proc(IUIAutomationLegacyIAccessiblePattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDefaultAction : Proc(IUIAutomationLegacyIAccessiblePattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_i_accessible : Proc(IUIAutomationLegacyIAccessiblePattern*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @select__, @do_default_action, @set_value, @get_CurrentChildId, @get_CurrentName, @get_CurrentValue, @get_CurrentDescription, @get_CurrentRole, @get_CurrentState, @get_CurrentHelp, @get_CurrentKeyboardShortcut, @get_current_selection, @get_CurrentDefaultAction, @get_CachedChildId, @get_CachedName, @get_CachedValue, @get_CachedDescription, @get_CachedRole, @get_CachedState, @get_CachedHelp, @get_CachedKeyboardShortcut, @get_cached_selection, @get_CachedDefaultAction, @get_i_accessible)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationLegacyIAccessiblePattern, lpVtbl : IUIAutomationLegacyIAccessiblePatternVtable* do
+  struct IUIAutomationLegacyIAccessiblePattern
     GUID = LibC::GUID.new(0x828055ad_u32, 0x355b_u16, 0x4435_u16, StaticArray[0x86_u8, 0xd5_u8, 0x3b_u8, 0x51_u8, 0xc1_u8, 0x4a_u8, 0x9b_u8, 0x1b_u8])
+    getter lpVtbl : IUIAutomationLegacyIAccessiblePatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationLegacyIAccessiblePattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6905,17 +7341,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationItemContainerPatternVtable,
-    query_interface : Proc(IUIAutomationItemContainerPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationItemContainerPattern*, UInt32),
-    release : Proc(IUIAutomationItemContainerPattern*, UInt32),
-    find_item_by_property : Proc(IUIAutomationItemContainerPattern*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationItemContainerPatternVtable
+    getter query_interface : Proc(IUIAutomationItemContainerPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationItemContainerPattern*, UInt32)
+    getter release : Proc(IUIAutomationItemContainerPattern*, UInt32)
+    getter find_item_by_property : Proc(IUIAutomationItemContainerPattern*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_item_by_property)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationItemContainerPattern, lpVtbl : IUIAutomationItemContainerPatternVtable* do
+  struct IUIAutomationItemContainerPattern
     GUID = LibC::GUID.new(0xc690fdb2_u32, 0x27a8_u16, 0x423c_u16, StaticArray[0x81_u8, 0x2d_u8, 0x42_u8, 0x97_u8, 0x73_u8, 0xc9_u8, 0x8_u8, 0x4e_u8])
+    getter lpVtbl : IUIAutomationItemContainerPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationItemContainerPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6932,17 +7372,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationVirtualizedItemPatternVtable,
-    query_interface : Proc(IUIAutomationVirtualizedItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationVirtualizedItemPattern*, UInt32),
-    release : Proc(IUIAutomationVirtualizedItemPattern*, UInt32),
-    realize : Proc(IUIAutomationVirtualizedItemPattern*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationVirtualizedItemPatternVtable
+    getter query_interface : Proc(IUIAutomationVirtualizedItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationVirtualizedItemPattern*, UInt32)
+    getter release : Proc(IUIAutomationVirtualizedItemPattern*, UInt32)
+    getter realize : Proc(IUIAutomationVirtualizedItemPattern*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @realize)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationVirtualizedItemPattern, lpVtbl : IUIAutomationVirtualizedItemPatternVtable* do
+  struct IUIAutomationVirtualizedItemPattern
     GUID = LibC::GUID.new(0x6ba3d7a6_u32, 0x4cf_u16, 0x4f11_u16, StaticArray[0x87_u8, 0x93_u8, 0xa8_u8, 0xd1_u8, 0xcd_u8, 0xe9_u8, 0x96_u8, 0x9f_u8])
+    getter lpVtbl : IUIAutomationVirtualizedItemPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationVirtualizedItemPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6959,26 +7403,30 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationAnnotationPatternVtable,
-    query_interface : Proc(IUIAutomationAnnotationPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationAnnotationPattern*, UInt32),
-    release : Proc(IUIAutomationAnnotationPattern*, UInt32),
-    get_CurrentAnnotationTypeId : Proc(IUIAutomationAnnotationPattern*, Win32cr::UI::Accessibility::UIA_ANNOTATIONTYPE*, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationTypeName : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAuthor : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentDateTime : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentTarget : Proc(IUIAutomationAnnotationPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationTypeId : Proc(IUIAutomationAnnotationPattern*, Win32cr::UI::Accessibility::UIA_ANNOTATIONTYPE*, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationTypeName : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAuthor : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedDateTime : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedTarget : Proc(IUIAutomationAnnotationPattern*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationAnnotationPatternVtable
+    getter query_interface : Proc(IUIAutomationAnnotationPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationAnnotationPattern*, UInt32)
+    getter release : Proc(IUIAutomationAnnotationPattern*, UInt32)
+    getter get_CurrentAnnotationTypeId : Proc(IUIAutomationAnnotationPattern*, Win32cr::UI::Accessibility::UIA_ANNOTATIONTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationTypeName : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAuthor : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDateTime : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentTarget : Proc(IUIAutomationAnnotationPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationTypeId : Proc(IUIAutomationAnnotationPattern*, Win32cr::UI::Accessibility::UIA_ANNOTATIONTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationTypeName : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAuthor : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedDateTime : Proc(IUIAutomationAnnotationPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedTarget : Proc(IUIAutomationAnnotationPattern*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_CurrentAnnotationTypeId, @get_CurrentAnnotationTypeName, @get_CurrentAuthor, @get_CurrentDateTime, @get_CurrentTarget, @get_CachedAnnotationTypeId, @get_CachedAnnotationTypeName, @get_CachedAuthor, @get_CachedDateTime, @get_CachedTarget)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationAnnotationPattern, lpVtbl : IUIAutomationAnnotationPatternVtable* do
+  struct IUIAutomationAnnotationPattern
     GUID = LibC::GUID.new(0x9a175b21_u32, 0x339e_u16, 0x41b1_u16, StaticArray[0x8e_u8, 0x8b_u8, 0x62_u8, 0x3f_u8, 0x6b_u8, 0x68_u8, 0x10_u8, 0x98_u8])
+    getter lpVtbl : IUIAutomationAnnotationPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationAnnotationPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7022,32 +7470,36 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationStylesPatternVtable,
-    query_interface : Proc(IUIAutomationStylesPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationStylesPattern*, UInt32),
-    release : Proc(IUIAutomationStylesPattern*, UInt32),
-    get_CurrentStyleId : Proc(IUIAutomationStylesPattern*, Win32cr::UI::Accessibility::UIA_STYLE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentStyleName : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentFillColor : Proc(IUIAutomationStylesPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentFillPatternStyle : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentShape : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentFillPatternColor : Proc(IUIAutomationStylesPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentExtendedProperties : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_current_extended_properties_as_array : Proc(IUIAutomationStylesPattern*, Win32cr::UI::Accessibility::ExtendedProperty**, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedStyleId : Proc(IUIAutomationStylesPattern*, Win32cr::UI::Accessibility::UIA_STYLE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedStyleName : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedFillColor : Proc(IUIAutomationStylesPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedFillPatternStyle : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedShape : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedFillPatternColor : Proc(IUIAutomationStylesPattern*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedExtendedProperties : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_cached_extended_properties_as_array : Proc(IUIAutomationStylesPattern*, Win32cr::UI::Accessibility::ExtendedProperty**, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationStylesPatternVtable
+    getter query_interface : Proc(IUIAutomationStylesPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationStylesPattern*, UInt32)
+    getter release : Proc(IUIAutomationStylesPattern*, UInt32)
+    getter get_CurrentStyleId : Proc(IUIAutomationStylesPattern*, Win32cr::UI::Accessibility::UIA_STYLE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentStyleName : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFillColor : Proc(IUIAutomationStylesPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFillPatternStyle : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentShape : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFillPatternColor : Proc(IUIAutomationStylesPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentExtendedProperties : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_current_extended_properties_as_array : Proc(IUIAutomationStylesPattern*, Win32cr::UI::Accessibility::ExtendedProperty**, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedStyleId : Proc(IUIAutomationStylesPattern*, Win32cr::UI::Accessibility::UIA_STYLE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedStyleName : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFillColor : Proc(IUIAutomationStylesPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFillPatternStyle : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedShape : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFillPatternColor : Proc(IUIAutomationStylesPattern*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedExtendedProperties : Proc(IUIAutomationStylesPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_cached_extended_properties_as_array : Proc(IUIAutomationStylesPattern*, Win32cr::UI::Accessibility::ExtendedProperty**, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_CurrentStyleId, @get_CurrentStyleName, @get_CurrentFillColor, @get_CurrentFillPatternStyle, @get_CurrentShape, @get_CurrentFillPatternColor, @get_CurrentExtendedProperties, @get_current_extended_properties_as_array, @get_CachedStyleId, @get_CachedStyleName, @get_CachedFillColor, @get_CachedFillPatternStyle, @get_CachedShape, @get_CachedFillPatternColor, @get_CachedExtendedProperties, @get_cached_extended_properties_as_array)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationStylesPattern, lpVtbl : IUIAutomationStylesPatternVtable* do
+  struct IUIAutomationStylesPattern
     GUID = LibC::GUID.new(0x85b5f0a2_u32, 0xbd79_u16, 0x484a_u16, StaticArray[0xad_u8, 0x2b_u8, 0x38_u8, 0x8c_u8, 0x98_u8, 0x38_u8, 0xd5_u8, 0xfb_u8])
+    getter lpVtbl : IUIAutomationStylesPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationStylesPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7109,17 +7561,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationSpreadsheetPatternVtable,
-    query_interface : Proc(IUIAutomationSpreadsheetPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationSpreadsheetPattern*, UInt32),
-    release : Proc(IUIAutomationSpreadsheetPattern*, UInt32),
-    get_item_by_name : Proc(IUIAutomationSpreadsheetPattern*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationSpreadsheetPatternVtable
+    getter query_interface : Proc(IUIAutomationSpreadsheetPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationSpreadsheetPattern*, UInt32)
+    getter release : Proc(IUIAutomationSpreadsheetPattern*, UInt32)
+    getter get_item_by_name : Proc(IUIAutomationSpreadsheetPattern*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_item_by_name)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationSpreadsheetPattern, lpVtbl : IUIAutomationSpreadsheetPatternVtable* do
+  struct IUIAutomationSpreadsheetPattern
     GUID = LibC::GUID.new(0x7517a7c8_u32, 0xfaae_u16, 0x4de9_u16, StaticArray[0x9f_u8, 0x8_u8, 0x29_u8, 0xb9_u8, 0x1e_u8, 0x85_u8, 0x95_u8, 0xc1_u8])
+    getter lpVtbl : IUIAutomationSpreadsheetPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationSpreadsheetPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7136,22 +7592,26 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationSpreadsheetItemPatternVtable,
-    query_interface : Proc(IUIAutomationSpreadsheetItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationSpreadsheetItemPattern*, UInt32),
-    release : Proc(IUIAutomationSpreadsheetItemPattern*, UInt32),
-    get_CurrentFormula : Proc(IUIAutomationSpreadsheetItemPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_current_annotation_objects : Proc(IUIAutomationSpreadsheetItemPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_annotation_types : Proc(IUIAutomationSpreadsheetItemPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedFormula : Proc(IUIAutomationSpreadsheetItemPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_cached_annotation_objects : Proc(IUIAutomationSpreadsheetItemPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_annotation_types : Proc(IUIAutomationSpreadsheetItemPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationSpreadsheetItemPatternVtable
+    getter query_interface : Proc(IUIAutomationSpreadsheetItemPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationSpreadsheetItemPattern*, UInt32)
+    getter release : Proc(IUIAutomationSpreadsheetItemPattern*, UInt32)
+    getter get_CurrentFormula : Proc(IUIAutomationSpreadsheetItemPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_current_annotation_objects : Proc(IUIAutomationSpreadsheetItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_annotation_types : Proc(IUIAutomationSpreadsheetItemPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFormula : Proc(IUIAutomationSpreadsheetItemPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_cached_annotation_objects : Proc(IUIAutomationSpreadsheetItemPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_annotation_types : Proc(IUIAutomationSpreadsheetItemPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_CurrentFormula, @get_current_annotation_objects, @get_current_annotation_types, @get_CachedFormula, @get_cached_annotation_objects, @get_cached_annotation_types)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationSpreadsheetItemPattern, lpVtbl : IUIAutomationSpreadsheetItemPatternVtable* do
+  struct IUIAutomationSpreadsheetItemPattern
     GUID = LibC::GUID.new(0x7d4fb86c_u32, 0x8d34_u16, 0x40e1_u16, StaticArray[0x8e_u8, 0x83_u8, 0x62_u8, 0xc1_u8, 0x52_u8, 0x4_u8, 0xe3_u8, 0x35_u8])
+    getter lpVtbl : IUIAutomationSpreadsheetItemPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationSpreadsheetItemPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7183,35 +7643,39 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTransformPattern2Vtable,
-    query_interface : Proc(IUIAutomationTransformPattern2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTransformPattern2*, UInt32),
-    release : Proc(IUIAutomationTransformPattern2*, UInt32),
-    move : Proc(IUIAutomationTransformPattern2*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    resize : Proc(IUIAutomationTransformPattern2*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    rotate : Proc(IUIAutomationTransformPattern2*, Float64, Win32cr::Foundation::HRESULT),
-    get_CurrentCanMove : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentCanResize : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentCanRotate : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedCanMove : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedCanResize : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedCanRotate : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    zoom : Proc(IUIAutomationTransformPattern2*, Float64, Win32cr::Foundation::HRESULT),
-    zoom_by_unit : Proc(IUIAutomationTransformPattern2*, Win32cr::UI::Accessibility::ZoomUnit, Win32cr::Foundation::HRESULT),
-    get_CurrentCanZoom : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedCanZoom : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentZoomLevel : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedZoomLevel : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentZoomMinimum : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedZoomMinimum : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CurrentZoomMaximum : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CachedZoomMaximum : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTransformPattern2Vtable
+    getter query_interface : Proc(IUIAutomationTransformPattern2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTransformPattern2*, UInt32)
+    getter release : Proc(IUIAutomationTransformPattern2*, UInt32)
+    getter move : Proc(IUIAutomationTransformPattern2*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(IUIAutomationTransformPattern2*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter rotate : Proc(IUIAutomationTransformPattern2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanMove : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanResize : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanRotate : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanMove : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanResize : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanRotate : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter zoom : Proc(IUIAutomationTransformPattern2*, Float64, Win32cr::Foundation::HRESULT)
+    getter zoom_by_unit : Proc(IUIAutomationTransformPattern2*, Win32cr::UI::Accessibility::ZoomUnit, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCanZoom : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCanZoom : Proc(IUIAutomationTransformPattern2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentZoomLevel : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedZoomLevel : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentZoomMinimum : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedZoomMinimum : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentZoomMaximum : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CachedZoomMaximum : Proc(IUIAutomationTransformPattern2*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move, @resize, @rotate, @get_CurrentCanMove, @get_CurrentCanResize, @get_CurrentCanRotate, @get_CachedCanMove, @get_CachedCanResize, @get_CachedCanRotate, @zoom, @zoom_by_unit, @get_CurrentCanZoom, @get_CachedCanZoom, @get_CurrentZoomLevel, @get_CachedZoomLevel, @get_CurrentZoomMinimum, @get_CachedZoomMinimum, @get_CurrentZoomMaximum, @get_CachedZoomMaximum)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTransformPattern2, lpVtbl : IUIAutomationTransformPattern2Vtable* do
+  struct IUIAutomationTransformPattern2
     GUID = LibC::GUID.new(0x6d74d017_u32, 0x6ecb_u16, 0x4381_u16, StaticArray[0xb3_u8, 0x8b_u8, 0x3c_u8, 0x17_u8, 0xa4_u8, 0x8f_u8, 0xf1_u8, 0xc2_u8])
+    getter lpVtbl : IUIAutomationTransformPattern2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTransformPattern2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7282,18 +7746,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationTextChildPatternVtable,
-    query_interface : Proc(IUIAutomationTextChildPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationTextChildPattern*, UInt32),
-    release : Proc(IUIAutomationTextChildPattern*, UInt32),
-    get_TextContainer : Proc(IUIAutomationTextChildPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_TextRange : Proc(IUIAutomationTextChildPattern*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationTextChildPatternVtable
+    getter query_interface : Proc(IUIAutomationTextChildPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationTextChildPattern*, UInt32)
+    getter release : Proc(IUIAutomationTextChildPattern*, UInt32)
+    getter get_TextContainer : Proc(IUIAutomationTextChildPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TextRange : Proc(IUIAutomationTextChildPattern*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_TextContainer, @get_TextRange)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationTextChildPattern, lpVtbl : IUIAutomationTextChildPatternVtable* do
+  struct IUIAutomationTextChildPattern
     GUID = LibC::GUID.new(0x6552b038_u32, 0xae05_u16, 0x40c8_u16, StaticArray[0xab_u8, 0xfd_u8, 0xaa_u8, 0x8_u8, 0x35_u8, 0x2a_u8, 0xab_u8, 0x86_u8])
+    getter lpVtbl : IUIAutomationTextChildPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationTextChildPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7313,24 +7781,28 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationDragPatternVtable,
-    query_interface : Proc(IUIAutomationDragPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationDragPattern*, UInt32),
-    release : Proc(IUIAutomationDragPattern*, UInt32),
-    get_CurrentIsGrabbed : Proc(IUIAutomationDragPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsGrabbed : Proc(IUIAutomationDragPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentDropEffect : Proc(IUIAutomationDragPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedDropEffect : Proc(IUIAutomationDragPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentDropEffects : Proc(IUIAutomationDragPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedDropEffects : Proc(IUIAutomationDragPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_current_grabbed_items : Proc(IUIAutomationDragPattern*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_grabbed_items : Proc(IUIAutomationDragPattern*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationDragPatternVtable
+    getter query_interface : Proc(IUIAutomationDragPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationDragPattern*, UInt32)
+    getter release : Proc(IUIAutomationDragPattern*, UInt32)
+    getter get_CurrentIsGrabbed : Proc(IUIAutomationDragPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsGrabbed : Proc(IUIAutomationDragPattern*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDropEffect : Proc(IUIAutomationDragPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedDropEffect : Proc(IUIAutomationDragPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDropEffects : Proc(IUIAutomationDragPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDropEffects : Proc(IUIAutomationDragPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_current_grabbed_items : Proc(IUIAutomationDragPattern*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_grabbed_items : Proc(IUIAutomationDragPattern*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_CurrentIsGrabbed, @get_CachedIsGrabbed, @get_CurrentDropEffect, @get_CachedDropEffect, @get_CurrentDropEffects, @get_CachedDropEffects, @get_current_grabbed_items, @get_cached_grabbed_items)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationDragPattern, lpVtbl : IUIAutomationDragPatternVtable* do
+  struct IUIAutomationDragPattern
     GUID = LibC::GUID.new(0x1dc7b570_u32, 0x1f54_u16, 0x4bad_u16, StaticArray[0xbc_u8, 0xda_u8, 0xd3_u8, 0x6a_u8, 0x72_u8, 0x2f_u8, 0xb7_u8, 0xbd_u8])
+    getter lpVtbl : IUIAutomationDragPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationDragPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7368,20 +7840,24 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationDropTargetPatternVtable,
-    query_interface : Proc(IUIAutomationDropTargetPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationDropTargetPattern*, UInt32),
-    release : Proc(IUIAutomationDropTargetPattern*, UInt32),
-    get_CurrentDropTargetEffect : Proc(IUIAutomationDropTargetPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedDropTargetEffect : Proc(IUIAutomationDropTargetPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentDropTargetEffects : Proc(IUIAutomationDropTargetPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedDropTargetEffects : Proc(IUIAutomationDropTargetPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationDropTargetPatternVtable
+    getter query_interface : Proc(IUIAutomationDropTargetPattern*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationDropTargetPattern*, UInt32)
+    getter release : Proc(IUIAutomationDropTargetPattern*, UInt32)
+    getter get_CurrentDropTargetEffect : Proc(IUIAutomationDropTargetPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedDropTargetEffect : Proc(IUIAutomationDropTargetPattern*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDropTargetEffects : Proc(IUIAutomationDropTargetPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDropTargetEffects : Proc(IUIAutomationDropTargetPattern*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_CurrentDropTargetEffect, @get_CachedDropTargetEffect, @get_CurrentDropTargetEffects, @get_CachedDropTargetEffects)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationDropTargetPattern, lpVtbl : IUIAutomationDropTargetPatternVtable* do
+  struct IUIAutomationDropTargetPattern
     GUID = LibC::GUID.new(0x69a095f7_u32, 0xeee4_u16, 0x430e_u16, StaticArray[0xa4_u8, 0x6b_u8, 0xfb_u8, 0x73_u8, 0xb1_u8, 0xae_u8, 0x39_u8, 0xa5_u8])
+    getter lpVtbl : IUIAutomationDropTargetPatternVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationDropTargetPattern*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7407,104 +7883,108 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElement2Vtable,
-    query_interface : Proc(IUIAutomationElement2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElement2*, UInt32),
-    release : Proc(IUIAutomationElement2*, UInt32),
-    set_focus : Proc(IUIAutomationElement2*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IUIAutomationElement2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    find_first : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_build_cache : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_build_cache : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    build_updated_cache : Proc(IUIAutomationElement2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_property_value : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_property_value_ex : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value_ex : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_pattern_as : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern_as : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_pattern : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_parent : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_children : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProcessId : Proc(IUIAutomationElement2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentControlType : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedControlType : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAcceleratorKey : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAccessKey : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsEnabled : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentAutomationId : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentClassName : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelpText : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCulture : Proc(IUIAutomationElement2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsControlElement : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsContentElement : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPassword : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentNativeWindowHandle : Proc(IUIAutomationElement2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemType : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsOffscreen : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOrientation : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CurrentFrameworkId : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsRequiredForForm : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemStatus : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentBoundingRectangle : Proc(IUIAutomationElement2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CurrentLabeledBy : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaRole : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaProperties : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDataValidForForm : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentControllerFor : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDescribedBy : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsTo : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProviderDescription : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedProcessId : Proc(IUIAutomationElement2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedControlType : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedControlType : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAcceleratorKey : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAccessKey : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHasKeyboardFocus : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsEnabled : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedAutomationId : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedClassName : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHelpText : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedCulture : Proc(IUIAutomationElement2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedIsControlElement : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsContentElement : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPassword : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedNativeWindowHandle : Proc(IUIAutomationElement2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CachedItemType : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsOffscreen : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOrientation : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CachedFrameworkId : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsRequiredForForm : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedItemStatus : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedBoundingRectangle : Proc(IUIAutomationElement2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CachedLabeledBy : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAriaRole : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAriaProperties : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDataValidForForm : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedControllerFor : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDescribedBy : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsTo : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedProviderDescription : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_clickable_point : Proc(IUIAutomationElement2*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentLiveSetting : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CachedLiveSetting : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsFrom : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsFrom : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElement2Vtable
+    getter query_interface : Proc(IUIAutomationElement2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElement2*, UInt32)
+    getter release : Proc(IUIAutomationElement2*, UInt32)
+    getter set_focus : Proc(IUIAutomationElement2*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IUIAutomationElement2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter find_first : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_build_cache : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_build_cache : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter build_updated_cache : Proc(IUIAutomationElement2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value_ex : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value_ex : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern_as : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern_as : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_parent : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_children : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProcessId : Proc(IUIAutomationElement2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControlType : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedControlType : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAcceleratorKey : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccessKey : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsEnabled : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAutomationId : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentClassName : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelpText : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCulture : Proc(IUIAutomationElement2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsControlElement : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsContentElement : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPassword : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentNativeWindowHandle : Proc(IUIAutomationElement2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemType : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsOffscreen : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOrientation : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFrameworkId : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsRequiredForForm : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemStatus : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentBoundingRectangle : Proc(IUIAutomationElement2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLabeledBy : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaRole : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaProperties : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDataValidForForm : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControllerFor : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescribedBy : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsTo : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProviderDescription : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedProcessId : Proc(IUIAutomationElement2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControlType : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedControlType : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAcceleratorKey : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAccessKey : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHasKeyboardFocus : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsEnabled : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAutomationId : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedClassName : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelpText : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCulture : Proc(IUIAutomationElement2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsControlElement : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsContentElement : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPassword : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedNativeWindowHandle : Proc(IUIAutomationElement2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemType : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsOffscreen : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOrientation : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFrameworkId : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsRequiredForForm : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemStatus : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedBoundingRectangle : Proc(IUIAutomationElement2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLabeledBy : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaRole : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaProperties : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDataValidForForm : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControllerFor : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescribedBy : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsTo : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedProviderDescription : Proc(IUIAutomationElement2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_clickable_point : Proc(IUIAutomationElement2*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLiveSetting : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLiveSetting : Proc(IUIAutomationElement2*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsFrom : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsFrom : Proc(IUIAutomationElement2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_focus, @get_runtime_id, @find_first, @find_all, @find_first_build_cache, @find_all_build_cache, @build_updated_cache, @get_current_property_value, @get_current_property_value_ex, @get_cached_property_value, @get_cached_property_value_ex, @get_current_pattern_as, @get_cached_pattern_as, @get_current_pattern, @get_cached_pattern, @get_cached_parent, @get_cached_children, @get_CurrentProcessId, @get_CurrentControlType, @get_CurrentLocalizedControlType, @get_CurrentName, @get_CurrentAcceleratorKey, @get_CurrentAccessKey, @get_CurrentHasKeyboardFocus, @get_CurrentIsKeyboardFocusable, @get_CurrentIsEnabled, @get_CurrentAutomationId, @get_CurrentClassName, @get_CurrentHelpText, @get_CurrentCulture, @get_CurrentIsControlElement, @get_CurrentIsContentElement, @get_CurrentIsPassword, @get_CurrentNativeWindowHandle, @get_CurrentItemType, @get_CurrentIsOffscreen, @get_CurrentOrientation, @get_CurrentFrameworkId, @get_CurrentIsRequiredForForm, @get_CurrentItemStatus, @get_CurrentBoundingRectangle, @get_CurrentLabeledBy, @get_CurrentAriaRole, @get_CurrentAriaProperties, @get_CurrentIsDataValidForForm, @get_CurrentControllerFor, @get_CurrentDescribedBy, @get_CurrentFlowsTo, @get_CurrentProviderDescription, @get_CachedProcessId, @get_CachedControlType, @get_CachedLocalizedControlType, @get_CachedName, @get_CachedAcceleratorKey, @get_CachedAccessKey, @get_CachedHasKeyboardFocus, @get_CachedIsKeyboardFocusable, @get_CachedIsEnabled, @get_CachedAutomationId, @get_CachedClassName, @get_CachedHelpText, @get_CachedCulture, @get_CachedIsControlElement, @get_CachedIsContentElement, @get_CachedIsPassword, @get_CachedNativeWindowHandle, @get_CachedItemType, @get_CachedIsOffscreen, @get_CachedOrientation, @get_CachedFrameworkId, @get_CachedIsRequiredForForm, @get_CachedItemStatus, @get_CachedBoundingRectangle, @get_CachedLabeledBy, @get_CachedAriaRole, @get_CachedAriaProperties, @get_CachedIsDataValidForForm, @get_CachedControllerFor, @get_CachedDescribedBy, @get_CachedFlowsTo, @get_CachedProviderDescription, @get_clickable_point, @get_CurrentOptimizeForVisualContent, @get_CachedOptimizeForVisualContent, @get_CurrentLiveSetting, @get_CachedLiveSetting, @get_CurrentFlowsFrom, @get_CachedFlowsFrom)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElement2, lpVtbl : IUIAutomationElement2Vtable* do
+  struct IUIAutomationElement2
     GUID = LibC::GUID.new(0x6749c683_u32, 0xf70d_u16, 0x4487_u16, StaticArray[0xa6_u8, 0x98_u8, 0x5f_u8, 0x79_u8, 0xd5_u8, 0x52_u8, 0x90_u8, 0xd6_u8])
+    getter lpVtbl : IUIAutomationElement2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElement2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7782,107 +8262,111 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElement3Vtable,
-    query_interface : Proc(IUIAutomationElement3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElement3*, UInt32),
-    release : Proc(IUIAutomationElement3*, UInt32),
-    set_focus : Proc(IUIAutomationElement3*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IUIAutomationElement3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    find_first : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_build_cache : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_build_cache : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    build_updated_cache : Proc(IUIAutomationElement3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_property_value : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_property_value_ex : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value_ex : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_pattern_as : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern_as : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_pattern : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_parent : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_children : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProcessId : Proc(IUIAutomationElement3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentControlType : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedControlType : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAcceleratorKey : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAccessKey : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsEnabled : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentAutomationId : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentClassName : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelpText : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCulture : Proc(IUIAutomationElement3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsControlElement : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsContentElement : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPassword : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentNativeWindowHandle : Proc(IUIAutomationElement3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemType : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsOffscreen : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOrientation : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CurrentFrameworkId : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsRequiredForForm : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemStatus : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentBoundingRectangle : Proc(IUIAutomationElement3*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CurrentLabeledBy : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaRole : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaProperties : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDataValidForForm : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentControllerFor : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDescribedBy : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsTo : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProviderDescription : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedProcessId : Proc(IUIAutomationElement3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedControlType : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedControlType : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAcceleratorKey : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAccessKey : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHasKeyboardFocus : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsEnabled : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedAutomationId : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedClassName : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHelpText : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedCulture : Proc(IUIAutomationElement3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedIsControlElement : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsContentElement : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPassword : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedNativeWindowHandle : Proc(IUIAutomationElement3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CachedItemType : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsOffscreen : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOrientation : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CachedFrameworkId : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsRequiredForForm : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedItemStatus : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedBoundingRectangle : Proc(IUIAutomationElement3*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CachedLabeledBy : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAriaRole : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAriaProperties : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDataValidForForm : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedControllerFor : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDescribedBy : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsTo : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedProviderDescription : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_clickable_point : Proc(IUIAutomationElement3*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentLiveSetting : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CachedLiveSetting : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsFrom : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsFrom : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IUIAutomationElement3*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPeripheral : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPeripheral : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElement3Vtable
+    getter query_interface : Proc(IUIAutomationElement3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElement3*, UInt32)
+    getter release : Proc(IUIAutomationElement3*, UInt32)
+    getter set_focus : Proc(IUIAutomationElement3*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IUIAutomationElement3*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter find_first : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_build_cache : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_build_cache : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter build_updated_cache : Proc(IUIAutomationElement3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value_ex : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value_ex : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern_as : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern_as : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_parent : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_children : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProcessId : Proc(IUIAutomationElement3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControlType : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedControlType : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAcceleratorKey : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccessKey : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsEnabled : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAutomationId : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentClassName : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelpText : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCulture : Proc(IUIAutomationElement3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsControlElement : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsContentElement : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPassword : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentNativeWindowHandle : Proc(IUIAutomationElement3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemType : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsOffscreen : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOrientation : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFrameworkId : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsRequiredForForm : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemStatus : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentBoundingRectangle : Proc(IUIAutomationElement3*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLabeledBy : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaRole : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaProperties : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDataValidForForm : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControllerFor : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescribedBy : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsTo : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProviderDescription : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedProcessId : Proc(IUIAutomationElement3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControlType : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedControlType : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAcceleratorKey : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAccessKey : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHasKeyboardFocus : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsEnabled : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAutomationId : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedClassName : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelpText : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCulture : Proc(IUIAutomationElement3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsControlElement : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsContentElement : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPassword : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedNativeWindowHandle : Proc(IUIAutomationElement3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemType : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsOffscreen : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOrientation : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFrameworkId : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsRequiredForForm : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemStatus : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedBoundingRectangle : Proc(IUIAutomationElement3*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLabeledBy : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaRole : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaProperties : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDataValidForForm : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControllerFor : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescribedBy : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsTo : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedProviderDescription : Proc(IUIAutomationElement3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_clickable_point : Proc(IUIAutomationElement3*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLiveSetting : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLiveSetting : Proc(IUIAutomationElement3*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsFrom : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsFrom : Proc(IUIAutomationElement3*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IUIAutomationElement3*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPeripheral : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPeripheral : Proc(IUIAutomationElement3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_focus, @get_runtime_id, @find_first, @find_all, @find_first_build_cache, @find_all_build_cache, @build_updated_cache, @get_current_property_value, @get_current_property_value_ex, @get_cached_property_value, @get_cached_property_value_ex, @get_current_pattern_as, @get_cached_pattern_as, @get_current_pattern, @get_cached_pattern, @get_cached_parent, @get_cached_children, @get_CurrentProcessId, @get_CurrentControlType, @get_CurrentLocalizedControlType, @get_CurrentName, @get_CurrentAcceleratorKey, @get_CurrentAccessKey, @get_CurrentHasKeyboardFocus, @get_CurrentIsKeyboardFocusable, @get_CurrentIsEnabled, @get_CurrentAutomationId, @get_CurrentClassName, @get_CurrentHelpText, @get_CurrentCulture, @get_CurrentIsControlElement, @get_CurrentIsContentElement, @get_CurrentIsPassword, @get_CurrentNativeWindowHandle, @get_CurrentItemType, @get_CurrentIsOffscreen, @get_CurrentOrientation, @get_CurrentFrameworkId, @get_CurrentIsRequiredForForm, @get_CurrentItemStatus, @get_CurrentBoundingRectangle, @get_CurrentLabeledBy, @get_CurrentAriaRole, @get_CurrentAriaProperties, @get_CurrentIsDataValidForForm, @get_CurrentControllerFor, @get_CurrentDescribedBy, @get_CurrentFlowsTo, @get_CurrentProviderDescription, @get_CachedProcessId, @get_CachedControlType, @get_CachedLocalizedControlType, @get_CachedName, @get_CachedAcceleratorKey, @get_CachedAccessKey, @get_CachedHasKeyboardFocus, @get_CachedIsKeyboardFocusable, @get_CachedIsEnabled, @get_CachedAutomationId, @get_CachedClassName, @get_CachedHelpText, @get_CachedCulture, @get_CachedIsControlElement, @get_CachedIsContentElement, @get_CachedIsPassword, @get_CachedNativeWindowHandle, @get_CachedItemType, @get_CachedIsOffscreen, @get_CachedOrientation, @get_CachedFrameworkId, @get_CachedIsRequiredForForm, @get_CachedItemStatus, @get_CachedBoundingRectangle, @get_CachedLabeledBy, @get_CachedAriaRole, @get_CachedAriaProperties, @get_CachedIsDataValidForForm, @get_CachedControllerFor, @get_CachedDescribedBy, @get_CachedFlowsTo, @get_CachedProviderDescription, @get_clickable_point, @get_CurrentOptimizeForVisualContent, @get_CachedOptimizeForVisualContent, @get_CurrentLiveSetting, @get_CachedLiveSetting, @get_CurrentFlowsFrom, @get_CachedFlowsFrom, @show_context_menu, @get_CurrentIsPeripheral, @get_CachedIsPeripheral)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElement3, lpVtbl : IUIAutomationElement3Vtable* do
+  struct IUIAutomationElement3
     GUID = LibC::GUID.new(0x8471df34_u32, 0xaee0_u16, 0x4a01_u16, StaticArray[0xa7_u8, 0xde_u8, 0x7d_u8, 0xb9_u8, 0xaf_u8, 0x12_u8, 0xc2_u8, 0x96_u8])
+    getter lpVtbl : IUIAutomationElement3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElement3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8169,117 +8653,121 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElement4Vtable,
-    query_interface : Proc(IUIAutomationElement4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElement4*, UInt32),
-    release : Proc(IUIAutomationElement4*, UInt32),
-    set_focus : Proc(IUIAutomationElement4*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IUIAutomationElement4*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    find_first : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_build_cache : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_build_cache : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    build_updated_cache : Proc(IUIAutomationElement4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_property_value : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_property_value_ex : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value_ex : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_pattern_as : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern_as : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_pattern : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_parent : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_children : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProcessId : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentControlType : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedControlType : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAcceleratorKey : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAccessKey : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsEnabled : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentAutomationId : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentClassName : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelpText : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCulture : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsControlElement : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsContentElement : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPassword : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentNativeWindowHandle : Proc(IUIAutomationElement4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemType : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsOffscreen : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOrientation : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CurrentFrameworkId : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsRequiredForForm : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemStatus : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentBoundingRectangle : Proc(IUIAutomationElement4*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CurrentLabeledBy : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaRole : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaProperties : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDataValidForForm : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentControllerFor : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDescribedBy : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsTo : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProviderDescription : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedProcessId : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedControlType : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedControlType : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAcceleratorKey : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAccessKey : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHasKeyboardFocus : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsEnabled : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedAutomationId : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedClassName : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHelpText : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedCulture : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedIsControlElement : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsContentElement : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPassword : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedNativeWindowHandle : Proc(IUIAutomationElement4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CachedItemType : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsOffscreen : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOrientation : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CachedFrameworkId : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsRequiredForForm : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedItemStatus : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedBoundingRectangle : Proc(IUIAutomationElement4*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CachedLabeledBy : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAriaRole : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAriaProperties : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDataValidForForm : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedControllerFor : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDescribedBy : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsTo : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedProviderDescription : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_clickable_point : Proc(IUIAutomationElement4*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentLiveSetting : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CachedLiveSetting : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsFrom : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsFrom : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IUIAutomationElement4*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPeripheral : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPeripheral : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentPositionInSet : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentSizeOfSet : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentLevel : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationTypes : Proc(IUIAutomationElement4*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationObjects : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedPositionInSet : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedSizeOfSet : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedLevel : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationTypes : Proc(IUIAutomationElement4*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationObjects : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElement4Vtable
+    getter query_interface : Proc(IUIAutomationElement4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElement4*, UInt32)
+    getter release : Proc(IUIAutomationElement4*, UInt32)
+    getter set_focus : Proc(IUIAutomationElement4*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IUIAutomationElement4*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter find_first : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_build_cache : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_build_cache : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter build_updated_cache : Proc(IUIAutomationElement4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value_ex : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value_ex : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern_as : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern_as : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_parent : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_children : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProcessId : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControlType : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedControlType : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAcceleratorKey : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccessKey : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsEnabled : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAutomationId : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentClassName : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelpText : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCulture : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsControlElement : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsContentElement : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPassword : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentNativeWindowHandle : Proc(IUIAutomationElement4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemType : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsOffscreen : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOrientation : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFrameworkId : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsRequiredForForm : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemStatus : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentBoundingRectangle : Proc(IUIAutomationElement4*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLabeledBy : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaRole : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaProperties : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDataValidForForm : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControllerFor : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescribedBy : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsTo : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProviderDescription : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedProcessId : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControlType : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedControlType : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAcceleratorKey : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAccessKey : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHasKeyboardFocus : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsEnabled : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAutomationId : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedClassName : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelpText : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCulture : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsControlElement : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsContentElement : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPassword : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedNativeWindowHandle : Proc(IUIAutomationElement4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemType : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsOffscreen : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOrientation : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFrameworkId : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsRequiredForForm : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemStatus : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedBoundingRectangle : Proc(IUIAutomationElement4*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLabeledBy : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaRole : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaProperties : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDataValidForForm : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControllerFor : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescribedBy : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsTo : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedProviderDescription : Proc(IUIAutomationElement4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_clickable_point : Proc(IUIAutomationElement4*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLiveSetting : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLiveSetting : Proc(IUIAutomationElement4*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsFrom : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsFrom : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IUIAutomationElement4*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPeripheral : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPeripheral : Proc(IUIAutomationElement4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPositionInSet : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSizeOfSet : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLevel : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationTypes : Proc(IUIAutomationElement4*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationObjects : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedPositionInSet : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedSizeOfSet : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLevel : Proc(IUIAutomationElement4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationTypes : Proc(IUIAutomationElement4*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationObjects : Proc(IUIAutomationElement4*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_focus, @get_runtime_id, @find_first, @find_all, @find_first_build_cache, @find_all_build_cache, @build_updated_cache, @get_current_property_value, @get_current_property_value_ex, @get_cached_property_value, @get_cached_property_value_ex, @get_current_pattern_as, @get_cached_pattern_as, @get_current_pattern, @get_cached_pattern, @get_cached_parent, @get_cached_children, @get_CurrentProcessId, @get_CurrentControlType, @get_CurrentLocalizedControlType, @get_CurrentName, @get_CurrentAcceleratorKey, @get_CurrentAccessKey, @get_CurrentHasKeyboardFocus, @get_CurrentIsKeyboardFocusable, @get_CurrentIsEnabled, @get_CurrentAutomationId, @get_CurrentClassName, @get_CurrentHelpText, @get_CurrentCulture, @get_CurrentIsControlElement, @get_CurrentIsContentElement, @get_CurrentIsPassword, @get_CurrentNativeWindowHandle, @get_CurrentItemType, @get_CurrentIsOffscreen, @get_CurrentOrientation, @get_CurrentFrameworkId, @get_CurrentIsRequiredForForm, @get_CurrentItemStatus, @get_CurrentBoundingRectangle, @get_CurrentLabeledBy, @get_CurrentAriaRole, @get_CurrentAriaProperties, @get_CurrentIsDataValidForForm, @get_CurrentControllerFor, @get_CurrentDescribedBy, @get_CurrentFlowsTo, @get_CurrentProviderDescription, @get_CachedProcessId, @get_CachedControlType, @get_CachedLocalizedControlType, @get_CachedName, @get_CachedAcceleratorKey, @get_CachedAccessKey, @get_CachedHasKeyboardFocus, @get_CachedIsKeyboardFocusable, @get_CachedIsEnabled, @get_CachedAutomationId, @get_CachedClassName, @get_CachedHelpText, @get_CachedCulture, @get_CachedIsControlElement, @get_CachedIsContentElement, @get_CachedIsPassword, @get_CachedNativeWindowHandle, @get_CachedItemType, @get_CachedIsOffscreen, @get_CachedOrientation, @get_CachedFrameworkId, @get_CachedIsRequiredForForm, @get_CachedItemStatus, @get_CachedBoundingRectangle, @get_CachedLabeledBy, @get_CachedAriaRole, @get_CachedAriaProperties, @get_CachedIsDataValidForForm, @get_CachedControllerFor, @get_CachedDescribedBy, @get_CachedFlowsTo, @get_CachedProviderDescription, @get_clickable_point, @get_CurrentOptimizeForVisualContent, @get_CachedOptimizeForVisualContent, @get_CurrentLiveSetting, @get_CachedLiveSetting, @get_CurrentFlowsFrom, @get_CachedFlowsFrom, @show_context_menu, @get_CurrentIsPeripheral, @get_CachedIsPeripheral, @get_CurrentPositionInSet, @get_CurrentSizeOfSet, @get_CurrentLevel, @get_CurrentAnnotationTypes, @get_CurrentAnnotationObjects, @get_CachedPositionInSet, @get_CachedSizeOfSet, @get_CachedLevel, @get_CachedAnnotationTypes, @get_CachedAnnotationObjects)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElement4, lpVtbl : IUIAutomationElement4Vtable* do
+  struct IUIAutomationElement4
     GUID = LibC::GUID.new(0x3b6e233c_u32, 0x52fb_u16, 0x4063_u16, StaticArray[0xa4_u8, 0xc9_u8, 0x77_u8, 0xc0_u8, 0x75_u8, 0xc2_u8, 0xa0_u8, 0x6b_u8])
+    getter lpVtbl : IUIAutomationElement4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElement4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8596,121 +9084,125 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElement5Vtable,
-    query_interface : Proc(IUIAutomationElement5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElement5*, UInt32),
-    release : Proc(IUIAutomationElement5*, UInt32),
-    set_focus : Proc(IUIAutomationElement5*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IUIAutomationElement5*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    find_first : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_build_cache : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_build_cache : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    build_updated_cache : Proc(IUIAutomationElement5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_property_value : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_property_value_ex : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value_ex : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_pattern_as : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern_as : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_pattern : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_parent : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_children : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProcessId : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentControlType : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedControlType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAcceleratorKey : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAccessKey : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsEnabled : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentAutomationId : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentClassName : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelpText : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCulture : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsControlElement : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsContentElement : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPassword : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentNativeWindowHandle : Proc(IUIAutomationElement5*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsOffscreen : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOrientation : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CurrentFrameworkId : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsRequiredForForm : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemStatus : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentBoundingRectangle : Proc(IUIAutomationElement5*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CurrentLabeledBy : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaRole : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaProperties : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDataValidForForm : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentControllerFor : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDescribedBy : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsTo : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProviderDescription : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedProcessId : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedControlType : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedControlType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAcceleratorKey : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAccessKey : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHasKeyboardFocus : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsEnabled : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedAutomationId : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedClassName : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHelpText : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedCulture : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedIsControlElement : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsContentElement : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPassword : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedNativeWindowHandle : Proc(IUIAutomationElement5*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CachedItemType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsOffscreen : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOrientation : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CachedFrameworkId : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsRequiredForForm : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedItemStatus : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedBoundingRectangle : Proc(IUIAutomationElement5*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CachedLabeledBy : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAriaRole : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAriaProperties : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDataValidForForm : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedControllerFor : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDescribedBy : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsTo : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedProviderDescription : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_clickable_point : Proc(IUIAutomationElement5*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentLiveSetting : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CachedLiveSetting : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsFrom : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsFrom : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IUIAutomationElement5*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPeripheral : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPeripheral : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentPositionInSet : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentSizeOfSet : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentLevel : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationTypes : Proc(IUIAutomationElement5*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationObjects : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedPositionInSet : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedSizeOfSet : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedLevel : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationTypes : Proc(IUIAutomationElement5*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationObjects : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentLandmarkType : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedLandmarkType : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElement5Vtable
+    getter query_interface : Proc(IUIAutomationElement5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElement5*, UInt32)
+    getter release : Proc(IUIAutomationElement5*, UInt32)
+    getter set_focus : Proc(IUIAutomationElement5*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IUIAutomationElement5*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter find_first : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_build_cache : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_build_cache : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter build_updated_cache : Proc(IUIAutomationElement5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value_ex : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value_ex : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern_as : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern_as : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_parent : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_children : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProcessId : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControlType : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedControlType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAcceleratorKey : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccessKey : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsEnabled : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAutomationId : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentClassName : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelpText : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCulture : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsControlElement : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsContentElement : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPassword : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentNativeWindowHandle : Proc(IUIAutomationElement5*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsOffscreen : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOrientation : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFrameworkId : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsRequiredForForm : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemStatus : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentBoundingRectangle : Proc(IUIAutomationElement5*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLabeledBy : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaRole : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaProperties : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDataValidForForm : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControllerFor : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescribedBy : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsTo : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProviderDescription : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedProcessId : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControlType : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedControlType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAcceleratorKey : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAccessKey : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHasKeyboardFocus : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsEnabled : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAutomationId : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedClassName : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelpText : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCulture : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsControlElement : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsContentElement : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPassword : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedNativeWindowHandle : Proc(IUIAutomationElement5*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsOffscreen : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOrientation : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFrameworkId : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsRequiredForForm : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemStatus : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedBoundingRectangle : Proc(IUIAutomationElement5*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLabeledBy : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaRole : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaProperties : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDataValidForForm : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControllerFor : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescribedBy : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsTo : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedProviderDescription : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_clickable_point : Proc(IUIAutomationElement5*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLiveSetting : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLiveSetting : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsFrom : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsFrom : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IUIAutomationElement5*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPeripheral : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPeripheral : Proc(IUIAutomationElement5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPositionInSet : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSizeOfSet : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLevel : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationTypes : Proc(IUIAutomationElement5*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationObjects : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedPositionInSet : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedSizeOfSet : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLevel : Proc(IUIAutomationElement5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationTypes : Proc(IUIAutomationElement5*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationObjects : Proc(IUIAutomationElement5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLandmarkType : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLandmarkType : Proc(IUIAutomationElement5*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_focus, @get_runtime_id, @find_first, @find_all, @find_first_build_cache, @find_all_build_cache, @build_updated_cache, @get_current_property_value, @get_current_property_value_ex, @get_cached_property_value, @get_cached_property_value_ex, @get_current_pattern_as, @get_cached_pattern_as, @get_current_pattern, @get_cached_pattern, @get_cached_parent, @get_cached_children, @get_CurrentProcessId, @get_CurrentControlType, @get_CurrentLocalizedControlType, @get_CurrentName, @get_CurrentAcceleratorKey, @get_CurrentAccessKey, @get_CurrentHasKeyboardFocus, @get_CurrentIsKeyboardFocusable, @get_CurrentIsEnabled, @get_CurrentAutomationId, @get_CurrentClassName, @get_CurrentHelpText, @get_CurrentCulture, @get_CurrentIsControlElement, @get_CurrentIsContentElement, @get_CurrentIsPassword, @get_CurrentNativeWindowHandle, @get_CurrentItemType, @get_CurrentIsOffscreen, @get_CurrentOrientation, @get_CurrentFrameworkId, @get_CurrentIsRequiredForForm, @get_CurrentItemStatus, @get_CurrentBoundingRectangle, @get_CurrentLabeledBy, @get_CurrentAriaRole, @get_CurrentAriaProperties, @get_CurrentIsDataValidForForm, @get_CurrentControllerFor, @get_CurrentDescribedBy, @get_CurrentFlowsTo, @get_CurrentProviderDescription, @get_CachedProcessId, @get_CachedControlType, @get_CachedLocalizedControlType, @get_CachedName, @get_CachedAcceleratorKey, @get_CachedAccessKey, @get_CachedHasKeyboardFocus, @get_CachedIsKeyboardFocusable, @get_CachedIsEnabled, @get_CachedAutomationId, @get_CachedClassName, @get_CachedHelpText, @get_CachedCulture, @get_CachedIsControlElement, @get_CachedIsContentElement, @get_CachedIsPassword, @get_CachedNativeWindowHandle, @get_CachedItemType, @get_CachedIsOffscreen, @get_CachedOrientation, @get_CachedFrameworkId, @get_CachedIsRequiredForForm, @get_CachedItemStatus, @get_CachedBoundingRectangle, @get_CachedLabeledBy, @get_CachedAriaRole, @get_CachedAriaProperties, @get_CachedIsDataValidForForm, @get_CachedControllerFor, @get_CachedDescribedBy, @get_CachedFlowsTo, @get_CachedProviderDescription, @get_clickable_point, @get_CurrentOptimizeForVisualContent, @get_CachedOptimizeForVisualContent, @get_CurrentLiveSetting, @get_CachedLiveSetting, @get_CurrentFlowsFrom, @get_CachedFlowsFrom, @show_context_menu, @get_CurrentIsPeripheral, @get_CachedIsPeripheral, @get_CurrentPositionInSet, @get_CurrentSizeOfSet, @get_CurrentLevel, @get_CurrentAnnotationTypes, @get_CurrentAnnotationObjects, @get_CachedPositionInSet, @get_CachedSizeOfSet, @get_CachedLevel, @get_CachedAnnotationTypes, @get_CachedAnnotationObjects, @get_CurrentLandmarkType, @get_CurrentLocalizedLandmarkType, @get_CachedLandmarkType, @get_CachedLocalizedLandmarkType)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElement5, lpVtbl : IUIAutomationElement5Vtable* do
+  struct IUIAutomationElement5
     GUID = LibC::GUID.new(0x98141c1d_u32, 0xd0e_u16, 0x4175_u16, StaticArray[0xbb_u8, 0xe2_u8, 0x6b_u8, 0xff_u8, 0x45_u8, 0x58_u8, 0x42_u8, 0xa7_u8])
+    getter lpVtbl : IUIAutomationElement5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElement5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9039,123 +9531,127 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElement6Vtable,
-    query_interface : Proc(IUIAutomationElement6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElement6*, UInt32),
-    release : Proc(IUIAutomationElement6*, UInt32),
-    set_focus : Proc(IUIAutomationElement6*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IUIAutomationElement6*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    find_first : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_build_cache : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_build_cache : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    build_updated_cache : Proc(IUIAutomationElement6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_property_value : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_property_value_ex : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value_ex : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_pattern_as : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern_as : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_pattern : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_parent : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_children : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProcessId : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentControlType : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedControlType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAcceleratorKey : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAccessKey : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsEnabled : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentAutomationId : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentClassName : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelpText : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCulture : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsControlElement : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsContentElement : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPassword : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentNativeWindowHandle : Proc(IUIAutomationElement6*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsOffscreen : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOrientation : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CurrentFrameworkId : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsRequiredForForm : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemStatus : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentBoundingRectangle : Proc(IUIAutomationElement6*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CurrentLabeledBy : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaRole : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaProperties : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDataValidForForm : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentControllerFor : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDescribedBy : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsTo : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProviderDescription : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedProcessId : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedControlType : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedControlType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAcceleratorKey : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAccessKey : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHasKeyboardFocus : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsEnabled : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedAutomationId : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedClassName : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHelpText : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedCulture : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedIsControlElement : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsContentElement : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPassword : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedNativeWindowHandle : Proc(IUIAutomationElement6*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CachedItemType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsOffscreen : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOrientation : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CachedFrameworkId : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsRequiredForForm : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedItemStatus : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedBoundingRectangle : Proc(IUIAutomationElement6*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CachedLabeledBy : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAriaRole : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAriaProperties : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDataValidForForm : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedControllerFor : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDescribedBy : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsTo : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedProviderDescription : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_clickable_point : Proc(IUIAutomationElement6*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentLiveSetting : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CachedLiveSetting : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsFrom : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsFrom : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IUIAutomationElement6*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPeripheral : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPeripheral : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentPositionInSet : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentSizeOfSet : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentLevel : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationTypes : Proc(IUIAutomationElement6*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationObjects : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedPositionInSet : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedSizeOfSet : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedLevel : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationTypes : Proc(IUIAutomationElement6*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationObjects : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentLandmarkType : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedLandmarkType : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentFullDescription : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedFullDescription : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElement6Vtable
+    getter query_interface : Proc(IUIAutomationElement6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElement6*, UInt32)
+    getter release : Proc(IUIAutomationElement6*, UInt32)
+    getter set_focus : Proc(IUIAutomationElement6*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IUIAutomationElement6*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter find_first : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_build_cache : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_build_cache : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter build_updated_cache : Proc(IUIAutomationElement6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value_ex : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value_ex : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern_as : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern_as : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_parent : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_children : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProcessId : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControlType : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedControlType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAcceleratorKey : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccessKey : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsEnabled : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAutomationId : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentClassName : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelpText : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCulture : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsControlElement : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsContentElement : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPassword : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentNativeWindowHandle : Proc(IUIAutomationElement6*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsOffscreen : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOrientation : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFrameworkId : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsRequiredForForm : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemStatus : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentBoundingRectangle : Proc(IUIAutomationElement6*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLabeledBy : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaRole : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaProperties : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDataValidForForm : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControllerFor : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescribedBy : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsTo : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProviderDescription : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedProcessId : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControlType : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedControlType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAcceleratorKey : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAccessKey : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHasKeyboardFocus : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsEnabled : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAutomationId : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedClassName : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelpText : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCulture : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsControlElement : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsContentElement : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPassword : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedNativeWindowHandle : Proc(IUIAutomationElement6*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsOffscreen : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOrientation : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFrameworkId : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsRequiredForForm : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemStatus : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedBoundingRectangle : Proc(IUIAutomationElement6*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLabeledBy : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaRole : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaProperties : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDataValidForForm : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControllerFor : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescribedBy : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsTo : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedProviderDescription : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_clickable_point : Proc(IUIAutomationElement6*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLiveSetting : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLiveSetting : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsFrom : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsFrom : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IUIAutomationElement6*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPeripheral : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPeripheral : Proc(IUIAutomationElement6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPositionInSet : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSizeOfSet : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLevel : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationTypes : Proc(IUIAutomationElement6*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationObjects : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedPositionInSet : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedSizeOfSet : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLevel : Proc(IUIAutomationElement6*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationTypes : Proc(IUIAutomationElement6*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationObjects : Proc(IUIAutomationElement6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLandmarkType : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLandmarkType : Proc(IUIAutomationElement6*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFullDescription : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFullDescription : Proc(IUIAutomationElement6*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_focus, @get_runtime_id, @find_first, @find_all, @find_first_build_cache, @find_all_build_cache, @build_updated_cache, @get_current_property_value, @get_current_property_value_ex, @get_cached_property_value, @get_cached_property_value_ex, @get_current_pattern_as, @get_cached_pattern_as, @get_current_pattern, @get_cached_pattern, @get_cached_parent, @get_cached_children, @get_CurrentProcessId, @get_CurrentControlType, @get_CurrentLocalizedControlType, @get_CurrentName, @get_CurrentAcceleratorKey, @get_CurrentAccessKey, @get_CurrentHasKeyboardFocus, @get_CurrentIsKeyboardFocusable, @get_CurrentIsEnabled, @get_CurrentAutomationId, @get_CurrentClassName, @get_CurrentHelpText, @get_CurrentCulture, @get_CurrentIsControlElement, @get_CurrentIsContentElement, @get_CurrentIsPassword, @get_CurrentNativeWindowHandle, @get_CurrentItemType, @get_CurrentIsOffscreen, @get_CurrentOrientation, @get_CurrentFrameworkId, @get_CurrentIsRequiredForForm, @get_CurrentItemStatus, @get_CurrentBoundingRectangle, @get_CurrentLabeledBy, @get_CurrentAriaRole, @get_CurrentAriaProperties, @get_CurrentIsDataValidForForm, @get_CurrentControllerFor, @get_CurrentDescribedBy, @get_CurrentFlowsTo, @get_CurrentProviderDescription, @get_CachedProcessId, @get_CachedControlType, @get_CachedLocalizedControlType, @get_CachedName, @get_CachedAcceleratorKey, @get_CachedAccessKey, @get_CachedHasKeyboardFocus, @get_CachedIsKeyboardFocusable, @get_CachedIsEnabled, @get_CachedAutomationId, @get_CachedClassName, @get_CachedHelpText, @get_CachedCulture, @get_CachedIsControlElement, @get_CachedIsContentElement, @get_CachedIsPassword, @get_CachedNativeWindowHandle, @get_CachedItemType, @get_CachedIsOffscreen, @get_CachedOrientation, @get_CachedFrameworkId, @get_CachedIsRequiredForForm, @get_CachedItemStatus, @get_CachedBoundingRectangle, @get_CachedLabeledBy, @get_CachedAriaRole, @get_CachedAriaProperties, @get_CachedIsDataValidForForm, @get_CachedControllerFor, @get_CachedDescribedBy, @get_CachedFlowsTo, @get_CachedProviderDescription, @get_clickable_point, @get_CurrentOptimizeForVisualContent, @get_CachedOptimizeForVisualContent, @get_CurrentLiveSetting, @get_CachedLiveSetting, @get_CurrentFlowsFrom, @get_CachedFlowsFrom, @show_context_menu, @get_CurrentIsPeripheral, @get_CachedIsPeripheral, @get_CurrentPositionInSet, @get_CurrentSizeOfSet, @get_CurrentLevel, @get_CurrentAnnotationTypes, @get_CurrentAnnotationObjects, @get_CachedPositionInSet, @get_CachedSizeOfSet, @get_CachedLevel, @get_CachedAnnotationTypes, @get_CachedAnnotationObjects, @get_CurrentLandmarkType, @get_CurrentLocalizedLandmarkType, @get_CachedLandmarkType, @get_CachedLocalizedLandmarkType, @get_CurrentFullDescription, @get_CachedFullDescription)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElement6, lpVtbl : IUIAutomationElement6Vtable* do
+  struct IUIAutomationElement6
     GUID = LibC::GUID.new(0x4780d450_u32, 0x8bca_u16, 0x4977_u16, StaticArray[0xaf_u8, 0xa5_u8, 0xa4_u8, 0xa5_u8, 0x17_u8, 0xf5_u8, 0x55_u8, 0xe3_u8])
+    getter lpVtbl : IUIAutomationElement6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElement6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9490,128 +9986,132 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElement7Vtable,
-    query_interface : Proc(IUIAutomationElement7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElement7*, UInt32),
-    release : Proc(IUIAutomationElement7*, UInt32),
-    set_focus : Proc(IUIAutomationElement7*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IUIAutomationElement7*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    find_first : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_build_cache : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_build_cache : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    build_updated_cache : Proc(IUIAutomationElement7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_property_value : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_property_value_ex : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value_ex : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_pattern_as : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern_as : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_pattern : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_parent : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_children : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProcessId : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentControlType : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedControlType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAcceleratorKey : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAccessKey : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsEnabled : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentAutomationId : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentClassName : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelpText : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCulture : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsControlElement : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsContentElement : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPassword : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentNativeWindowHandle : Proc(IUIAutomationElement7*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsOffscreen : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOrientation : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CurrentFrameworkId : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsRequiredForForm : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemStatus : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentBoundingRectangle : Proc(IUIAutomationElement7*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CurrentLabeledBy : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaRole : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaProperties : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDataValidForForm : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentControllerFor : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDescribedBy : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsTo : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProviderDescription : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedProcessId : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedControlType : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedControlType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAcceleratorKey : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAccessKey : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHasKeyboardFocus : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsEnabled : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedAutomationId : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedClassName : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHelpText : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedCulture : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedIsControlElement : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsContentElement : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPassword : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedNativeWindowHandle : Proc(IUIAutomationElement7*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CachedItemType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsOffscreen : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOrientation : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CachedFrameworkId : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsRequiredForForm : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedItemStatus : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedBoundingRectangle : Proc(IUIAutomationElement7*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CachedLabeledBy : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAriaRole : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAriaProperties : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDataValidForForm : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedControllerFor : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDescribedBy : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsTo : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedProviderDescription : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_clickable_point : Proc(IUIAutomationElement7*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentLiveSetting : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CachedLiveSetting : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsFrom : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsFrom : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IUIAutomationElement7*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPeripheral : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPeripheral : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentPositionInSet : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentSizeOfSet : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentLevel : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationTypes : Proc(IUIAutomationElement7*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationObjects : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedPositionInSet : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedSizeOfSet : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedLevel : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationTypes : Proc(IUIAutomationElement7*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationObjects : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentLandmarkType : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedLandmarkType : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentFullDescription : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedFullDescription : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    find_first_with_options : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_with_options : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_with_options_build_cache : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_with_options_build_cache : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_metadata_value : Proc(IUIAutomationElement7*, Int32, Win32cr::UI::Accessibility::UIA_METADATA_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElement7Vtable
+    getter query_interface : Proc(IUIAutomationElement7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElement7*, UInt32)
+    getter release : Proc(IUIAutomationElement7*, UInt32)
+    getter set_focus : Proc(IUIAutomationElement7*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IUIAutomationElement7*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter find_first : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_build_cache : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_build_cache : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter build_updated_cache : Proc(IUIAutomationElement7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value_ex : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value_ex : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern_as : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern_as : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_parent : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_children : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProcessId : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControlType : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedControlType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAcceleratorKey : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccessKey : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsEnabled : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAutomationId : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentClassName : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelpText : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCulture : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsControlElement : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsContentElement : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPassword : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentNativeWindowHandle : Proc(IUIAutomationElement7*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsOffscreen : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOrientation : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFrameworkId : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsRequiredForForm : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemStatus : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentBoundingRectangle : Proc(IUIAutomationElement7*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLabeledBy : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaRole : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaProperties : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDataValidForForm : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControllerFor : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescribedBy : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsTo : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProviderDescription : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedProcessId : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControlType : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedControlType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAcceleratorKey : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAccessKey : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHasKeyboardFocus : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsEnabled : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAutomationId : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedClassName : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelpText : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCulture : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsControlElement : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsContentElement : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPassword : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedNativeWindowHandle : Proc(IUIAutomationElement7*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsOffscreen : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOrientation : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFrameworkId : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsRequiredForForm : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemStatus : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedBoundingRectangle : Proc(IUIAutomationElement7*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLabeledBy : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaRole : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaProperties : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDataValidForForm : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControllerFor : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescribedBy : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsTo : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedProviderDescription : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_clickable_point : Proc(IUIAutomationElement7*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLiveSetting : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLiveSetting : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsFrom : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsFrom : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IUIAutomationElement7*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPeripheral : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPeripheral : Proc(IUIAutomationElement7*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPositionInSet : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSizeOfSet : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLevel : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationTypes : Proc(IUIAutomationElement7*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationObjects : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedPositionInSet : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedSizeOfSet : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLevel : Proc(IUIAutomationElement7*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationTypes : Proc(IUIAutomationElement7*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationObjects : Proc(IUIAutomationElement7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLandmarkType : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLandmarkType : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFullDescription : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFullDescription : Proc(IUIAutomationElement7*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter find_first_with_options : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_with_options : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_with_options_build_cache : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_with_options_build_cache : Proc(IUIAutomationElement7*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_metadata_value : Proc(IUIAutomationElement7*, Int32, Win32cr::UI::Accessibility::UIA_METADATA_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_focus, @get_runtime_id, @find_first, @find_all, @find_first_build_cache, @find_all_build_cache, @build_updated_cache, @get_current_property_value, @get_current_property_value_ex, @get_cached_property_value, @get_cached_property_value_ex, @get_current_pattern_as, @get_cached_pattern_as, @get_current_pattern, @get_cached_pattern, @get_cached_parent, @get_cached_children, @get_CurrentProcessId, @get_CurrentControlType, @get_CurrentLocalizedControlType, @get_CurrentName, @get_CurrentAcceleratorKey, @get_CurrentAccessKey, @get_CurrentHasKeyboardFocus, @get_CurrentIsKeyboardFocusable, @get_CurrentIsEnabled, @get_CurrentAutomationId, @get_CurrentClassName, @get_CurrentHelpText, @get_CurrentCulture, @get_CurrentIsControlElement, @get_CurrentIsContentElement, @get_CurrentIsPassword, @get_CurrentNativeWindowHandle, @get_CurrentItemType, @get_CurrentIsOffscreen, @get_CurrentOrientation, @get_CurrentFrameworkId, @get_CurrentIsRequiredForForm, @get_CurrentItemStatus, @get_CurrentBoundingRectangle, @get_CurrentLabeledBy, @get_CurrentAriaRole, @get_CurrentAriaProperties, @get_CurrentIsDataValidForForm, @get_CurrentControllerFor, @get_CurrentDescribedBy, @get_CurrentFlowsTo, @get_CurrentProviderDescription, @get_CachedProcessId, @get_CachedControlType, @get_CachedLocalizedControlType, @get_CachedName, @get_CachedAcceleratorKey, @get_CachedAccessKey, @get_CachedHasKeyboardFocus, @get_CachedIsKeyboardFocusable, @get_CachedIsEnabled, @get_CachedAutomationId, @get_CachedClassName, @get_CachedHelpText, @get_CachedCulture, @get_CachedIsControlElement, @get_CachedIsContentElement, @get_CachedIsPassword, @get_CachedNativeWindowHandle, @get_CachedItemType, @get_CachedIsOffscreen, @get_CachedOrientation, @get_CachedFrameworkId, @get_CachedIsRequiredForForm, @get_CachedItemStatus, @get_CachedBoundingRectangle, @get_CachedLabeledBy, @get_CachedAriaRole, @get_CachedAriaProperties, @get_CachedIsDataValidForForm, @get_CachedControllerFor, @get_CachedDescribedBy, @get_CachedFlowsTo, @get_CachedProviderDescription, @get_clickable_point, @get_CurrentOptimizeForVisualContent, @get_CachedOptimizeForVisualContent, @get_CurrentLiveSetting, @get_CachedLiveSetting, @get_CurrentFlowsFrom, @get_CachedFlowsFrom, @show_context_menu, @get_CurrentIsPeripheral, @get_CachedIsPeripheral, @get_CurrentPositionInSet, @get_CurrentSizeOfSet, @get_CurrentLevel, @get_CurrentAnnotationTypes, @get_CurrentAnnotationObjects, @get_CachedPositionInSet, @get_CachedSizeOfSet, @get_CachedLevel, @get_CachedAnnotationTypes, @get_CachedAnnotationObjects, @get_CurrentLandmarkType, @get_CurrentLocalizedLandmarkType, @get_CachedLandmarkType, @get_CachedLocalizedLandmarkType, @get_CurrentFullDescription, @get_CachedFullDescription, @find_first_with_options, @find_all_with_options, @find_first_with_options_build_cache, @find_all_with_options_build_cache, @get_current_metadata_value)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElement7, lpVtbl : IUIAutomationElement7Vtable* do
+  struct IUIAutomationElement7
     GUID = LibC::GUID.new(0x204e8572_u32, 0xcfc3_u16, 0x4c11_u16, StaticArray[0xb0_u8, 0xc8_u8, 0x7d_u8, 0xa7_u8, 0x42_u8, 0x7_u8, 0x50_u8, 0xb7_u8])
+    getter lpVtbl : IUIAutomationElement7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElement7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9961,130 +10461,134 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElement8Vtable,
-    query_interface : Proc(IUIAutomationElement8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElement8*, UInt32),
-    release : Proc(IUIAutomationElement8*, UInt32),
-    set_focus : Proc(IUIAutomationElement8*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IUIAutomationElement8*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    find_first : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_build_cache : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_build_cache : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    build_updated_cache : Proc(IUIAutomationElement8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_property_value : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_property_value_ex : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value_ex : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_pattern_as : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern_as : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_pattern : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_parent : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_children : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProcessId : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentControlType : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedControlType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAcceleratorKey : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAccessKey : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsEnabled : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentAutomationId : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentClassName : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelpText : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCulture : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsControlElement : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsContentElement : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPassword : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentNativeWindowHandle : Proc(IUIAutomationElement8*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsOffscreen : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOrientation : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CurrentFrameworkId : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsRequiredForForm : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemStatus : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentBoundingRectangle : Proc(IUIAutomationElement8*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CurrentLabeledBy : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaRole : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaProperties : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDataValidForForm : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentControllerFor : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDescribedBy : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsTo : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProviderDescription : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedProcessId : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedControlType : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedControlType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAcceleratorKey : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAccessKey : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHasKeyboardFocus : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsEnabled : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedAutomationId : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedClassName : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHelpText : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedCulture : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedIsControlElement : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsContentElement : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPassword : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedNativeWindowHandle : Proc(IUIAutomationElement8*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CachedItemType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsOffscreen : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOrientation : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CachedFrameworkId : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsRequiredForForm : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedItemStatus : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedBoundingRectangle : Proc(IUIAutomationElement8*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CachedLabeledBy : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAriaRole : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAriaProperties : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDataValidForForm : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedControllerFor : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDescribedBy : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsTo : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedProviderDescription : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_clickable_point : Proc(IUIAutomationElement8*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentLiveSetting : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CachedLiveSetting : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsFrom : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsFrom : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IUIAutomationElement8*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPeripheral : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPeripheral : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentPositionInSet : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentSizeOfSet : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentLevel : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationTypes : Proc(IUIAutomationElement8*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationObjects : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedPositionInSet : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedSizeOfSet : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedLevel : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationTypes : Proc(IUIAutomationElement8*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationObjects : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentLandmarkType : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedLandmarkType : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentFullDescription : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedFullDescription : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    find_first_with_options : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_with_options : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_with_options_build_cache : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_with_options_build_cache : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_metadata_value : Proc(IUIAutomationElement8*, Int32, Win32cr::UI::Accessibility::UIA_METADATA_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CurrentHeadingLevel : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_HEADINGLEVEL_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedHeadingLevel : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_HEADINGLEVEL_ID*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElement8Vtable
+    getter query_interface : Proc(IUIAutomationElement8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElement8*, UInt32)
+    getter release : Proc(IUIAutomationElement8*, UInt32)
+    getter set_focus : Proc(IUIAutomationElement8*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IUIAutomationElement8*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter find_first : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_build_cache : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_build_cache : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter build_updated_cache : Proc(IUIAutomationElement8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value_ex : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value_ex : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern_as : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern_as : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_parent : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_children : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProcessId : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControlType : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedControlType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAcceleratorKey : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccessKey : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsEnabled : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAutomationId : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentClassName : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelpText : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCulture : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsControlElement : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsContentElement : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPassword : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentNativeWindowHandle : Proc(IUIAutomationElement8*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsOffscreen : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOrientation : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFrameworkId : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsRequiredForForm : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemStatus : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentBoundingRectangle : Proc(IUIAutomationElement8*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLabeledBy : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaRole : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaProperties : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDataValidForForm : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControllerFor : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescribedBy : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsTo : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProviderDescription : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedProcessId : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControlType : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedControlType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAcceleratorKey : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAccessKey : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHasKeyboardFocus : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsEnabled : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAutomationId : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedClassName : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelpText : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCulture : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsControlElement : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsContentElement : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPassword : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedNativeWindowHandle : Proc(IUIAutomationElement8*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsOffscreen : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOrientation : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFrameworkId : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsRequiredForForm : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemStatus : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedBoundingRectangle : Proc(IUIAutomationElement8*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLabeledBy : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaRole : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaProperties : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDataValidForForm : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControllerFor : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescribedBy : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsTo : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedProviderDescription : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_clickable_point : Proc(IUIAutomationElement8*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLiveSetting : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLiveSetting : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsFrom : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsFrom : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IUIAutomationElement8*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPeripheral : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPeripheral : Proc(IUIAutomationElement8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPositionInSet : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSizeOfSet : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLevel : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationTypes : Proc(IUIAutomationElement8*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationObjects : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedPositionInSet : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedSizeOfSet : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLevel : Proc(IUIAutomationElement8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationTypes : Proc(IUIAutomationElement8*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationObjects : Proc(IUIAutomationElement8*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLandmarkType : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLandmarkType : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFullDescription : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFullDescription : Proc(IUIAutomationElement8*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter find_first_with_options : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_with_options : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_with_options_build_cache : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_with_options_build_cache : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_metadata_value : Proc(IUIAutomationElement8*, Int32, Win32cr::UI::Accessibility::UIA_METADATA_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHeadingLevel : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_HEADINGLEVEL_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHeadingLevel : Proc(IUIAutomationElement8*, Win32cr::UI::Accessibility::UIA_HEADINGLEVEL_ID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_focus, @get_runtime_id, @find_first, @find_all, @find_first_build_cache, @find_all_build_cache, @build_updated_cache, @get_current_property_value, @get_current_property_value_ex, @get_cached_property_value, @get_cached_property_value_ex, @get_current_pattern_as, @get_cached_pattern_as, @get_current_pattern, @get_cached_pattern, @get_cached_parent, @get_cached_children, @get_CurrentProcessId, @get_CurrentControlType, @get_CurrentLocalizedControlType, @get_CurrentName, @get_CurrentAcceleratorKey, @get_CurrentAccessKey, @get_CurrentHasKeyboardFocus, @get_CurrentIsKeyboardFocusable, @get_CurrentIsEnabled, @get_CurrentAutomationId, @get_CurrentClassName, @get_CurrentHelpText, @get_CurrentCulture, @get_CurrentIsControlElement, @get_CurrentIsContentElement, @get_CurrentIsPassword, @get_CurrentNativeWindowHandle, @get_CurrentItemType, @get_CurrentIsOffscreen, @get_CurrentOrientation, @get_CurrentFrameworkId, @get_CurrentIsRequiredForForm, @get_CurrentItemStatus, @get_CurrentBoundingRectangle, @get_CurrentLabeledBy, @get_CurrentAriaRole, @get_CurrentAriaProperties, @get_CurrentIsDataValidForForm, @get_CurrentControllerFor, @get_CurrentDescribedBy, @get_CurrentFlowsTo, @get_CurrentProviderDescription, @get_CachedProcessId, @get_CachedControlType, @get_CachedLocalizedControlType, @get_CachedName, @get_CachedAcceleratorKey, @get_CachedAccessKey, @get_CachedHasKeyboardFocus, @get_CachedIsKeyboardFocusable, @get_CachedIsEnabled, @get_CachedAutomationId, @get_CachedClassName, @get_CachedHelpText, @get_CachedCulture, @get_CachedIsControlElement, @get_CachedIsContentElement, @get_CachedIsPassword, @get_CachedNativeWindowHandle, @get_CachedItemType, @get_CachedIsOffscreen, @get_CachedOrientation, @get_CachedFrameworkId, @get_CachedIsRequiredForForm, @get_CachedItemStatus, @get_CachedBoundingRectangle, @get_CachedLabeledBy, @get_CachedAriaRole, @get_CachedAriaProperties, @get_CachedIsDataValidForForm, @get_CachedControllerFor, @get_CachedDescribedBy, @get_CachedFlowsTo, @get_CachedProviderDescription, @get_clickable_point, @get_CurrentOptimizeForVisualContent, @get_CachedOptimizeForVisualContent, @get_CurrentLiveSetting, @get_CachedLiveSetting, @get_CurrentFlowsFrom, @get_CachedFlowsFrom, @show_context_menu, @get_CurrentIsPeripheral, @get_CachedIsPeripheral, @get_CurrentPositionInSet, @get_CurrentSizeOfSet, @get_CurrentLevel, @get_CurrentAnnotationTypes, @get_CurrentAnnotationObjects, @get_CachedPositionInSet, @get_CachedSizeOfSet, @get_CachedLevel, @get_CachedAnnotationTypes, @get_CachedAnnotationObjects, @get_CurrentLandmarkType, @get_CurrentLocalizedLandmarkType, @get_CachedLandmarkType, @get_CachedLocalizedLandmarkType, @get_CurrentFullDescription, @get_CachedFullDescription, @find_first_with_options, @find_all_with_options, @find_first_with_options_build_cache, @find_all_with_options_build_cache, @get_current_metadata_value, @get_CurrentHeadingLevel, @get_CachedHeadingLevel)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElement8, lpVtbl : IUIAutomationElement8Vtable* do
+  struct IUIAutomationElement8
     GUID = LibC::GUID.new(0x8c60217d_u32, 0x5411_u16, 0x4cde_u16, StaticArray[0xbc_u8, 0xc0_u8, 0x1c_u8, 0xed_u8, 0xa2_u8, 0x23_u8, 0x83_u8, 0xc_u8])
+    getter lpVtbl : IUIAutomationElement8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElement8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10440,132 +10944,136 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationElement9Vtable,
-    query_interface : Proc(IUIAutomationElement9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationElement9*, UInt32),
-    release : Proc(IUIAutomationElement9*, UInt32),
-    set_focus : Proc(IUIAutomationElement9*, Win32cr::Foundation::HRESULT),
-    get_runtime_id : Proc(IUIAutomationElement9*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    find_first : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_build_cache : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_build_cache : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    build_updated_cache : Proc(IUIAutomationElement9*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_property_value : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_property_value_ex : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_cached_property_value_ex : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_current_pattern_as : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern_as : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_pattern : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_pattern : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_parent : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_cached_children : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProcessId : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentControlType : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedControlType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentName : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAcceleratorKey : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAccessKey : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsEnabled : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentAutomationId : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentClassName : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentHelpText : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentCulture : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsControlElement : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsContentElement : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPassword : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentNativeWindowHandle : Proc(IUIAutomationElement9*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsOffscreen : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOrientation : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CurrentFrameworkId : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsRequiredForForm : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentItemStatus : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentBoundingRectangle : Proc(IUIAutomationElement9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CurrentLabeledBy : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaRole : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentAriaProperties : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDataValidForForm : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentControllerFor : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentDescribedBy : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsTo : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProviderDescription : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedProcessId : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedControlType : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedControlType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedName : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAcceleratorKey : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAccessKey : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHasKeyboardFocus : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsEnabled : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedAutomationId : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedClassName : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedHelpText : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedCulture : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedIsControlElement : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsContentElement : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPassword : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedNativeWindowHandle : Proc(IUIAutomationElement9*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_CachedItemType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsOffscreen : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOrientation : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT),
-    get_CachedFrameworkId : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsRequiredForForm : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedItemStatus : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedBoundingRectangle : Proc(IUIAutomationElement9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_CachedLabeledBy : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedAriaRole : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedAriaProperties : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDataValidForForm : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedControllerFor : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedDescribedBy : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsTo : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedProviderDescription : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_clickable_point : Proc(IUIAutomationElement9*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentLiveSetting : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CachedLiveSetting : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT),
-    get_CurrentFlowsFrom : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedFlowsFrom : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    show_context_menu : Proc(IUIAutomationElement9*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsPeripheral : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsPeripheral : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CurrentPositionInSet : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentSizeOfSet : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentLevel : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationTypes : Proc(IUIAutomationElement9*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CurrentAnnotationObjects : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CachedPositionInSet : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedSizeOfSet : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedLevel : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationTypes : Proc(IUIAutomationElement9*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_CachedAnnotationObjects : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentLandmarkType : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedLandmarkType : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentFullDescription : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CachedFullDescription : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    find_first_with_options : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_with_options : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_with_options_build_cache : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    find_all_with_options_build_cache : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_current_metadata_value : Proc(IUIAutomationElement9*, Int32, Win32cr::UI::Accessibility::UIA_METADATA_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CurrentHeadingLevel : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_HEADINGLEVEL_ID*, Win32cr::Foundation::HRESULT),
-    get_CachedHeadingLevel : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_HEADINGLEVEL_ID*, Win32cr::Foundation::HRESULT),
-    get_CurrentIsDialog : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CachedIsDialog : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationElement9Vtable
+    getter query_interface : Proc(IUIAutomationElement9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationElement9*, UInt32)
+    getter release : Proc(IUIAutomationElement9*, UInt32)
+    getter set_focus : Proc(IUIAutomationElement9*, Win32cr::Foundation::HRESULT)
+    getter get_runtime_id : Proc(IUIAutomationElement9*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter find_first : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_build_cache : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_build_cache : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter build_updated_cache : Proc(IUIAutomationElement9*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_property_value_ex : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_cached_property_value_ex : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern_as : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern_as : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_pattern : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_pattern : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_parent : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cached_children : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProcessId : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControlType : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedControlType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentName : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAcceleratorKey : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccessKey : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHasKeyboardFocus : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsKeyboardFocusable : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsEnabled : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAutomationId : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentClassName : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHelpText : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCulture : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsControlElement : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsContentElement : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPassword : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentNativeWindowHandle : Proc(IUIAutomationElement9*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsOffscreen : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOrientation : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFrameworkId : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsRequiredForForm : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentItemStatus : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentBoundingRectangle : Proc(IUIAutomationElement9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLabeledBy : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaRole : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAriaProperties : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDataValidForForm : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentControllerFor : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentDescribedBy : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsTo : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProviderDescription : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedProcessId : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControlType : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_CONTROLTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedControlType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedName : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAcceleratorKey : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAccessKey : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHasKeyboardFocus : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsKeyboardFocusable : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsEnabled : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAutomationId : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedClassName : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHelpText : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedCulture : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsControlElement : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsContentElement : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPassword : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedNativeWindowHandle : Proc(IUIAutomationElement9*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsOffscreen : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOrientation : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::OrientationType*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFrameworkId : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsRequiredForForm : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedItemStatus : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedBoundingRectangle : Proc(IUIAutomationElement9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLabeledBy : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaRole : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAriaProperties : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDataValidForForm : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedControllerFor : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedDescribedBy : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsTo : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedProviderDescription : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_clickable_point : Proc(IUIAutomationElement9*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentOptimizeForVisualContent : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedOptimizeForVisualContent : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLiveSetting : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLiveSetting : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::LiveSetting*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFlowsFrom : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedFlowsFrom : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter show_context_menu : Proc(IUIAutomationElement9*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsPeripheral : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsPeripheral : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPositionInSet : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentSizeOfSet : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLevel : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationTypes : Proc(IUIAutomationElement9*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAnnotationObjects : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CachedPositionInSet : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedSizeOfSet : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLevel : Proc(IUIAutomationElement9*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationTypes : Proc(IUIAutomationElement9*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_CachedAnnotationObjects : Proc(IUIAutomationElement9*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLandmarkType : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentLocalizedLandmarkType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLandmarkType : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_LANDMARKTYPE_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedLocalizedLandmarkType : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFullDescription : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CachedFullDescription : Proc(IUIAutomationElement9*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter find_first_with_options : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_with_options : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_with_options_build_cache : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_all_with_options_build_cache : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::TreeTraversalOptions, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_current_metadata_value : Proc(IUIAutomationElement9*, Int32, Win32cr::UI::Accessibility::UIA_METADATA_ID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentHeadingLevel : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_HEADINGLEVEL_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CachedHeadingLevel : Proc(IUIAutomationElement9*, Win32cr::UI::Accessibility::UIA_HEADINGLEVEL_ID*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentIsDialog : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CachedIsDialog : Proc(IUIAutomationElement9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_focus, @get_runtime_id, @find_first, @find_all, @find_first_build_cache, @find_all_build_cache, @build_updated_cache, @get_current_property_value, @get_current_property_value_ex, @get_cached_property_value, @get_cached_property_value_ex, @get_current_pattern_as, @get_cached_pattern_as, @get_current_pattern, @get_cached_pattern, @get_cached_parent, @get_cached_children, @get_CurrentProcessId, @get_CurrentControlType, @get_CurrentLocalizedControlType, @get_CurrentName, @get_CurrentAcceleratorKey, @get_CurrentAccessKey, @get_CurrentHasKeyboardFocus, @get_CurrentIsKeyboardFocusable, @get_CurrentIsEnabled, @get_CurrentAutomationId, @get_CurrentClassName, @get_CurrentHelpText, @get_CurrentCulture, @get_CurrentIsControlElement, @get_CurrentIsContentElement, @get_CurrentIsPassword, @get_CurrentNativeWindowHandle, @get_CurrentItemType, @get_CurrentIsOffscreen, @get_CurrentOrientation, @get_CurrentFrameworkId, @get_CurrentIsRequiredForForm, @get_CurrentItemStatus, @get_CurrentBoundingRectangle, @get_CurrentLabeledBy, @get_CurrentAriaRole, @get_CurrentAriaProperties, @get_CurrentIsDataValidForForm, @get_CurrentControllerFor, @get_CurrentDescribedBy, @get_CurrentFlowsTo, @get_CurrentProviderDescription, @get_CachedProcessId, @get_CachedControlType, @get_CachedLocalizedControlType, @get_CachedName, @get_CachedAcceleratorKey, @get_CachedAccessKey, @get_CachedHasKeyboardFocus, @get_CachedIsKeyboardFocusable, @get_CachedIsEnabled, @get_CachedAutomationId, @get_CachedClassName, @get_CachedHelpText, @get_CachedCulture, @get_CachedIsControlElement, @get_CachedIsContentElement, @get_CachedIsPassword, @get_CachedNativeWindowHandle, @get_CachedItemType, @get_CachedIsOffscreen, @get_CachedOrientation, @get_CachedFrameworkId, @get_CachedIsRequiredForForm, @get_CachedItemStatus, @get_CachedBoundingRectangle, @get_CachedLabeledBy, @get_CachedAriaRole, @get_CachedAriaProperties, @get_CachedIsDataValidForForm, @get_CachedControllerFor, @get_CachedDescribedBy, @get_CachedFlowsTo, @get_CachedProviderDescription, @get_clickable_point, @get_CurrentOptimizeForVisualContent, @get_CachedOptimizeForVisualContent, @get_CurrentLiveSetting, @get_CachedLiveSetting, @get_CurrentFlowsFrom, @get_CachedFlowsFrom, @show_context_menu, @get_CurrentIsPeripheral, @get_CachedIsPeripheral, @get_CurrentPositionInSet, @get_CurrentSizeOfSet, @get_CurrentLevel, @get_CurrentAnnotationTypes, @get_CurrentAnnotationObjects, @get_CachedPositionInSet, @get_CachedSizeOfSet, @get_CachedLevel, @get_CachedAnnotationTypes, @get_CachedAnnotationObjects, @get_CurrentLandmarkType, @get_CurrentLocalizedLandmarkType, @get_CachedLandmarkType, @get_CachedLocalizedLandmarkType, @get_CurrentFullDescription, @get_CachedFullDescription, @find_first_with_options, @find_all_with_options, @find_first_with_options_build_cache, @find_all_with_options_build_cache, @get_current_metadata_value, @get_CurrentHeadingLevel, @get_CachedHeadingLevel, @get_CurrentIsDialog, @get_CachedIsDialog)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationElement9, lpVtbl : IUIAutomationElement9Vtable* do
+  struct IUIAutomationElement9
     GUID = LibC::GUID.new(0x39325fac_u32, 0x39d_u16, 0x440e_u16, StaticArray[0xa3_u8, 0xa3_u8, 0x5e_u8, 0xb8_u8, 0x1a_u8, 0x5c_u8, 0xec_u8, 0xc3_u8])
+    getter lpVtbl : IUIAutomationElement9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationElement9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10927,18 +11435,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationProxyFactoryVtable,
-    query_interface : Proc(IUIAutomationProxyFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationProxyFactory*, UInt32),
-    release : Proc(IUIAutomationProxyFactory*, UInt32),
-    create_provider : Proc(IUIAutomationProxyFactory*, Win32cr::Foundation::HWND, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_ProxyFactoryId : Proc(IUIAutomationProxyFactory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationProxyFactoryVtable
+    getter query_interface : Proc(IUIAutomationProxyFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationProxyFactory*, UInt32)
+    getter release : Proc(IUIAutomationProxyFactory*, UInt32)
+    getter create_provider : Proc(IUIAutomationProxyFactory*, Win32cr::Foundation::HWND, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProxyFactoryId : Proc(IUIAutomationProxyFactory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_provider, @get_ProxyFactoryId)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationProxyFactory, lpVtbl : IUIAutomationProxyFactoryVtable* do
+  struct IUIAutomationProxyFactory
     GUID = LibC::GUID.new(0x85b94ecd_u32, 0x849d_u16, 0x42b6_u16, StaticArray[0xb9_u8, 0x4d_u8, 0xd6_u8, 0xdb_u8, 0x23_u8, 0xfd_u8, 0xf5_u8, 0xa4_u8])
+    getter lpVtbl : IUIAutomationProxyFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationProxyFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10958,29 +11470,33 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationProxyFactoryEntryVtable,
-    query_interface : Proc(IUIAutomationProxyFactoryEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationProxyFactoryEntry*, UInt32),
-    release : Proc(IUIAutomationProxyFactoryEntry*, UInt32),
-    get_ProxyFactory : Proc(IUIAutomationProxyFactoryEntry*, Void**, Win32cr::Foundation::HRESULT),
-    get_ClassName : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ImageName : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AllowSubstringMatch : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_CanCheckBaseClass : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_NeedsAdviseEvents : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_ClassName : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    put_ImageName : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    put_AllowSubstringMatch : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    put_CanCheckBaseClass : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    put_NeedsAdviseEvents : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_win_events_for_automation_event : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_win_events_for_automation_event : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationProxyFactoryEntryVtable
+    getter query_interface : Proc(IUIAutomationProxyFactoryEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationProxyFactoryEntry*, UInt32)
+    getter release : Proc(IUIAutomationProxyFactoryEntry*, UInt32)
+    getter get_ProxyFactory : Proc(IUIAutomationProxyFactoryEntry*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ClassName : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ImageName : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AllowSubstringMatch : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CanCheckBaseClass : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_NeedsAdviseEvents : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ClassName : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter put_ImageName : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter put_AllowSubstringMatch : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter put_CanCheckBaseClass : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter put_NeedsAdviseEvents : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_win_events_for_automation_event : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_win_events_for_automation_event : Proc(IUIAutomationProxyFactoryEntry*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProxyFactory, @get_ClassName, @get_ImageName, @get_AllowSubstringMatch, @get_CanCheckBaseClass, @get_NeedsAdviseEvents, @put_ClassName, @put_ImageName, @put_AllowSubstringMatch, @put_CanCheckBaseClass, @put_NeedsAdviseEvents, @set_win_events_for_automation_event, @get_win_events_for_automation_event)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationProxyFactoryEntry, lpVtbl : IUIAutomationProxyFactoryEntryVtable* do
+  struct IUIAutomationProxyFactoryEntry
     GUID = LibC::GUID.new(0xd50e472e_u32, 0xb64b_u16, 0x490c_u16, StaticArray[0xbc_u8, 0xa1_u8, 0xd3_u8, 0x6_u8, 0x96_u8, 0xf9_u8, 0xf2_u8, 0x89_u8])
+    getter lpVtbl : IUIAutomationProxyFactoryEntryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationProxyFactoryEntry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11033,25 +11549,29 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationProxyFactoryMappingVtable,
-    query_interface : Proc(IUIAutomationProxyFactoryMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationProxyFactoryMapping*, UInt32),
-    release : Proc(IUIAutomationProxyFactoryMapping*, UInt32),
-    get_Count : Proc(IUIAutomationProxyFactoryMapping*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_table : Proc(IUIAutomationProxyFactoryMapping*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_entry : Proc(IUIAutomationProxyFactoryMapping*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_table : Proc(IUIAutomationProxyFactoryMapping*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    insert_entries : Proc(IUIAutomationProxyFactoryMapping*, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    insert_entry : Proc(IUIAutomationProxyFactoryMapping*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_entry : Proc(IUIAutomationProxyFactoryMapping*, UInt32, Win32cr::Foundation::HRESULT),
-    clear_table : Proc(IUIAutomationProxyFactoryMapping*, Win32cr::Foundation::HRESULT),
-    restore_default_table : Proc(IUIAutomationProxyFactoryMapping*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationProxyFactoryMappingVtable
+    getter query_interface : Proc(IUIAutomationProxyFactoryMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationProxyFactoryMapping*, UInt32)
+    getter release : Proc(IUIAutomationProxyFactoryMapping*, UInt32)
+    getter get_Count : Proc(IUIAutomationProxyFactoryMapping*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_table : Proc(IUIAutomationProxyFactoryMapping*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_entry : Proc(IUIAutomationProxyFactoryMapping*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_table : Proc(IUIAutomationProxyFactoryMapping*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter insert_entries : Proc(IUIAutomationProxyFactoryMapping*, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter insert_entry : Proc(IUIAutomationProxyFactoryMapping*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_entry : Proc(IUIAutomationProxyFactoryMapping*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_table : Proc(IUIAutomationProxyFactoryMapping*, Win32cr::Foundation::HRESULT)
+    getter restore_default_table : Proc(IUIAutomationProxyFactoryMapping*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Count, @get_table, @get_entry, @set_table, @insert_entries, @insert_entry, @remove_entry, @clear_table, @restore_default_table)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationProxyFactoryMapping, lpVtbl : IUIAutomationProxyFactoryMappingVtable* do
+  struct IUIAutomationProxyFactoryMapping
     GUID = LibC::GUID.new(0x9e31e18_u32, 0x872d_u16, 0x4873_u16, StaticArray[0x93_u8, 0xd1_u8, 0x1e_u8, 0x54_u8, 0x1e_u8, 0xc1_u8, 0x33_u8, 0xfd_u8])
+    getter lpVtbl : IUIAutomationProxyFactoryMappingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationProxyFactoryMapping*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11092,23 +11612,27 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationEventHandlerGroupVtable,
-    query_interface : Proc(IUIAutomationEventHandlerGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomationEventHandlerGroup*, UInt32),
-    release : Proc(IUIAutomationEventHandlerGroup*, UInt32),
-    add_active_text_position_changed_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_automation_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_changes_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Int32*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_notification_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT),
-    add_structure_changed_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_text_edit_text_changed_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationEventHandlerGroupVtable
+    getter query_interface : Proc(IUIAutomationEventHandlerGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomationEventHandlerGroup*, UInt32)
+    getter release : Proc(IUIAutomationEventHandlerGroup*, UInt32)
+    getter add_active_text_position_changed_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_automation_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_changes_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Int32*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_notification_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_structure_changed_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_text_edit_text_changed_event_handler : Proc(IUIAutomationEventHandlerGroup*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_active_text_position_changed_event_handler, @add_automation_event_handler, @add_changes_event_handler, @add_notification_event_handler, @add_property_changed_event_handler, @add_structure_changed_event_handler, @add_text_edit_text_changed_event_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAutomationEventHandlerGroup, lpVtbl : IUIAutomationEventHandlerGroupVtable* do
+  struct IUIAutomationEventHandlerGroup
     GUID = LibC::GUID.new(0xc9ee12f2_u32, 0xc13b_u16, 0x4408_u16, StaticArray[0x99_u8, 0x7c_u8, 0x63_u8, 0x99_u8, 0x14_u8, 0x37_u8, 0x7f_u8, 0x4e_u8])
+    getter lpVtbl : IUIAutomationEventHandlerGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomationEventHandlerGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11143,71 +11667,75 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomationVtable,
-    query_interface : Proc(IUIAutomation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomation*, UInt32),
-    release : Proc(IUIAutomation*, UInt32),
-    compare_elements : Proc(IUIAutomation*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_runtime_ids : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_root_element : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle : Proc(IUIAutomation*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point : Proc(IUIAutomation*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_element_build_cache : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle_build_cache : Proc(IUIAutomation*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point_build_cache : Proc(IUIAutomation*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element_build_cache : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_tree_walker : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewWalker : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewWalker : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewWalker : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewCondition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewCondition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewCondition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    create_cache_request : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    create_true_condition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    create_false_condition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition_ex : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition : Proc(IUIAutomation*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_array : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_native_array : Proc(IUIAutomation*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition : Proc(IUIAutomation*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_array : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_native_array : Proc(IUIAutomation*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_not_condition : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_automation_event_handler : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_automation_event_handler : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler_native_array : Proc(IUIAutomation*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler : Proc(IUIAutomation*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    remove_property_changed_event_handler : Proc(IUIAutomation*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_structure_changed_event_handler : Proc(IUIAutomation*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_structure_changed_event_handler : Proc(IUIAutomation*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_focus_changed_event_handler : Proc(IUIAutomation*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_focus_changed_event_handler : Proc(IUIAutomation*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_event_handlers : Proc(IUIAutomation*, Win32cr::Foundation::HRESULT),
-    int_native_array_to_safe_array : Proc(IUIAutomation*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    int_safe_array_to_native_array : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT),
-    rect_to_variant : Proc(IUIAutomation*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    variant_to_rect : Proc(IUIAutomation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    safe_array_to_rect_native_array : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT),
-    create_proxy_factory_entry : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ProxyFactoryMapping : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_programmatic_name : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_pattern_programmatic_name : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_patterns : Proc(IUIAutomation*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_properties : Proc(IUIAutomation*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    check_not_supported : Proc(IUIAutomation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ReservedNotSupportedValue : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReservedMixedAttributeValue : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible : Proc(IUIAutomation*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible_build_cache : Proc(IUIAutomation*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomationVtable
+    getter query_interface : Proc(IUIAutomation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomation*, UInt32)
+    getter release : Proc(IUIAutomation*, UInt32)
+    getter compare_elements : Proc(IUIAutomation*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_runtime_ids : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_root_element : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle : Proc(IUIAutomation*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point : Proc(IUIAutomation*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_element_build_cache : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle_build_cache : Proc(IUIAutomation*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point_build_cache : Proc(IUIAutomation*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element_build_cache : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_tree_walker : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewWalker : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewWalker : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewWalker : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewCondition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewCondition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewCondition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cache_request : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_true_condition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_false_condition : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition_ex : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition : Proc(IUIAutomation*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_array : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_native_array : Proc(IUIAutomation*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition : Proc(IUIAutomation*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_array : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_native_array : Proc(IUIAutomation*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_not_condition : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_automation_event_handler : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_automation_event_handler : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler_native_array : Proc(IUIAutomation*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler : Proc(IUIAutomation*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter remove_property_changed_event_handler : Proc(IUIAutomation*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_structure_changed_event_handler : Proc(IUIAutomation*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_structure_changed_event_handler : Proc(IUIAutomation*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_focus_changed_event_handler : Proc(IUIAutomation*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_focus_changed_event_handler : Proc(IUIAutomation*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_event_handlers : Proc(IUIAutomation*, Win32cr::Foundation::HRESULT)
+    getter int_native_array_to_safe_array : Proc(IUIAutomation*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter int_safe_array_to_native_array : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT)
+    getter rect_to_variant : Proc(IUIAutomation*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter variant_to_rect : Proc(IUIAutomation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter safe_array_to_rect_native_array : Proc(IUIAutomation*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_proxy_factory_entry : Proc(IUIAutomation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProxyFactoryMapping : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_programmatic_name : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_programmatic_name : Proc(IUIAutomation*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_patterns : Proc(IUIAutomation*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_properties : Proc(IUIAutomation*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter check_not_supported : Proc(IUIAutomation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ReservedNotSupportedValue : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReservedMixedAttributeValue : Proc(IUIAutomation*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible : Proc(IUIAutomation*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible_build_cache : Proc(IUIAutomation*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compare_elements, @compare_runtime_ids, @get_root_element, @element_from_handle, @element_from_point, @get_focused_element, @get_root_element_build_cache, @element_from_handle_build_cache, @element_from_point_build_cache, @get_focused_element_build_cache, @create_tree_walker, @get_ControlViewWalker, @get_ContentViewWalker, @get_RawViewWalker, @get_RawViewCondition, @get_ControlViewCondition, @get_ContentViewCondition, @create_cache_request, @create_true_condition, @create_false_condition, @create_property_condition, @create_property_condition_ex, @create_and_condition, @create_and_condition_from_array, @create_and_condition_from_native_array, @create_or_condition, @create_or_condition_from_array, @create_or_condition_from_native_array, @create_not_condition, @add_automation_event_handler, @remove_automation_event_handler, @add_property_changed_event_handler_native_array, @add_property_changed_event_handler, @remove_property_changed_event_handler, @add_structure_changed_event_handler, @remove_structure_changed_event_handler, @add_focus_changed_event_handler, @remove_focus_changed_event_handler, @remove_all_event_handlers, @int_native_array_to_safe_array, @int_safe_array_to_native_array, @rect_to_variant, @variant_to_rect, @safe_array_to_rect_native_array, @create_proxy_factory_entry, @get_ProxyFactoryMapping, @get_property_programmatic_name, @get_pattern_programmatic_name, @poll_for_potential_supported_patterns, @poll_for_potential_supported_properties, @check_not_supported, @get_ReservedNotSupportedValue, @get_ReservedMixedAttributeValue, @element_from_i_accessible, @element_from_i_accessible_build_cache)
+    end
+  end
 
   @[Extern]
-  record IUIAutomation, lpVtbl : IUIAutomationVtable* do
+  struct IUIAutomation
     GUID = LibC::GUID.new(0x30cbe57d_u32, 0xd9d0_u16, 0x452a_u16, StaticArray[0xab_u8, 0x13_u8, 0x7a_u8, 0xc5_u8, 0xac_u8, 0x48_u8, 0x25_u8, 0xee_u8])
+    getter lpVtbl : IUIAutomationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11386,77 +11914,81 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomation2Vtable,
-    query_interface : Proc(IUIAutomation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomation2*, UInt32),
-    release : Proc(IUIAutomation2*, UInt32),
-    compare_elements : Proc(IUIAutomation2*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_runtime_ids : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_root_element : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle : Proc(IUIAutomation2*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point : Proc(IUIAutomation2*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_element_build_cache : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle_build_cache : Proc(IUIAutomation2*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point_build_cache : Proc(IUIAutomation2*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element_build_cache : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_tree_walker : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewWalker : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewWalker : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewWalker : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewCondition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewCondition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewCondition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    create_cache_request : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    create_true_condition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    create_false_condition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition_ex : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition : Proc(IUIAutomation2*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_array : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_native_array : Proc(IUIAutomation2*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition : Proc(IUIAutomation2*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_array : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_native_array : Proc(IUIAutomation2*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_not_condition : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_automation_event_handler : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_automation_event_handler : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler_native_array : Proc(IUIAutomation2*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler : Proc(IUIAutomation2*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    remove_property_changed_event_handler : Proc(IUIAutomation2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_structure_changed_event_handler : Proc(IUIAutomation2*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_structure_changed_event_handler : Proc(IUIAutomation2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_focus_changed_event_handler : Proc(IUIAutomation2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_focus_changed_event_handler : Proc(IUIAutomation2*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_event_handlers : Proc(IUIAutomation2*, Win32cr::Foundation::HRESULT),
-    int_native_array_to_safe_array : Proc(IUIAutomation2*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    int_safe_array_to_native_array : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT),
-    rect_to_variant : Proc(IUIAutomation2*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    variant_to_rect : Proc(IUIAutomation2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    safe_array_to_rect_native_array : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT),
-    create_proxy_factory_entry : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ProxyFactoryMapping : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_programmatic_name : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_pattern_programmatic_name : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_patterns : Proc(IUIAutomation2*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_properties : Proc(IUIAutomation2*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    check_not_supported : Proc(IUIAutomation2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ReservedNotSupportedValue : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReservedMixedAttributeValue : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible : Proc(IUIAutomation2*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible_build_cache : Proc(IUIAutomation2*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_AutoSetFocus : Proc(IUIAutomation2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoSetFocus : Proc(IUIAutomation2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_ConnectionTimeout : Proc(IUIAutomation2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ConnectionTimeout : Proc(IUIAutomation2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TransactionTimeout : Proc(IUIAutomation2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_TransactionTimeout : Proc(IUIAutomation2*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomation2Vtable
+    getter query_interface : Proc(IUIAutomation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomation2*, UInt32)
+    getter release : Proc(IUIAutomation2*, UInt32)
+    getter compare_elements : Proc(IUIAutomation2*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_runtime_ids : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_root_element : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle : Proc(IUIAutomation2*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point : Proc(IUIAutomation2*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_element_build_cache : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle_build_cache : Proc(IUIAutomation2*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point_build_cache : Proc(IUIAutomation2*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element_build_cache : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_tree_walker : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewWalker : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewWalker : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewWalker : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewCondition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewCondition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewCondition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cache_request : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_true_condition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_false_condition : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition_ex : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition : Proc(IUIAutomation2*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_array : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_native_array : Proc(IUIAutomation2*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition : Proc(IUIAutomation2*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_array : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_native_array : Proc(IUIAutomation2*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_not_condition : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_automation_event_handler : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_automation_event_handler : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler_native_array : Proc(IUIAutomation2*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler : Proc(IUIAutomation2*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter remove_property_changed_event_handler : Proc(IUIAutomation2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_structure_changed_event_handler : Proc(IUIAutomation2*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_structure_changed_event_handler : Proc(IUIAutomation2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_focus_changed_event_handler : Proc(IUIAutomation2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_focus_changed_event_handler : Proc(IUIAutomation2*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_event_handlers : Proc(IUIAutomation2*, Win32cr::Foundation::HRESULT)
+    getter int_native_array_to_safe_array : Proc(IUIAutomation2*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter int_safe_array_to_native_array : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT)
+    getter rect_to_variant : Proc(IUIAutomation2*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter variant_to_rect : Proc(IUIAutomation2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter safe_array_to_rect_native_array : Proc(IUIAutomation2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_proxy_factory_entry : Proc(IUIAutomation2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProxyFactoryMapping : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_programmatic_name : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_programmatic_name : Proc(IUIAutomation2*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_patterns : Proc(IUIAutomation2*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_properties : Proc(IUIAutomation2*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter check_not_supported : Proc(IUIAutomation2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ReservedNotSupportedValue : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReservedMixedAttributeValue : Proc(IUIAutomation2*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible : Proc(IUIAutomation2*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible_build_cache : Proc(IUIAutomation2*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AutoSetFocus : Proc(IUIAutomation2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoSetFocus : Proc(IUIAutomation2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionTimeout : Proc(IUIAutomation2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectionTimeout : Proc(IUIAutomation2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TransactionTimeout : Proc(IUIAutomation2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_TransactionTimeout : Proc(IUIAutomation2*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compare_elements, @compare_runtime_ids, @get_root_element, @element_from_handle, @element_from_point, @get_focused_element, @get_root_element_build_cache, @element_from_handle_build_cache, @element_from_point_build_cache, @get_focused_element_build_cache, @create_tree_walker, @get_ControlViewWalker, @get_ContentViewWalker, @get_RawViewWalker, @get_RawViewCondition, @get_ControlViewCondition, @get_ContentViewCondition, @create_cache_request, @create_true_condition, @create_false_condition, @create_property_condition, @create_property_condition_ex, @create_and_condition, @create_and_condition_from_array, @create_and_condition_from_native_array, @create_or_condition, @create_or_condition_from_array, @create_or_condition_from_native_array, @create_not_condition, @add_automation_event_handler, @remove_automation_event_handler, @add_property_changed_event_handler_native_array, @add_property_changed_event_handler, @remove_property_changed_event_handler, @add_structure_changed_event_handler, @remove_structure_changed_event_handler, @add_focus_changed_event_handler, @remove_focus_changed_event_handler, @remove_all_event_handlers, @int_native_array_to_safe_array, @int_safe_array_to_native_array, @rect_to_variant, @variant_to_rect, @safe_array_to_rect_native_array, @create_proxy_factory_entry, @get_ProxyFactoryMapping, @get_property_programmatic_name, @get_pattern_programmatic_name, @poll_for_potential_supported_patterns, @poll_for_potential_supported_properties, @check_not_supported, @get_ReservedNotSupportedValue, @get_ReservedMixedAttributeValue, @element_from_i_accessible, @element_from_i_accessible_build_cache, @get_AutoSetFocus, @put_AutoSetFocus, @get_ConnectionTimeout, @put_ConnectionTimeout, @get_TransactionTimeout, @put_TransactionTimeout)
+    end
+  end
 
   @[Extern]
-  record IUIAutomation2, lpVtbl : IUIAutomation2Vtable* do
+  struct IUIAutomation2
     GUID = LibC::GUID.new(0x34723aff_u32, 0xc9d_u16, 0x49d0_u16, StaticArray[0x98_u8, 0x96_u8, 0x7a_u8, 0xb5_u8, 0x2d_u8, 0xf8_u8, 0xcd_u8, 0x8a_u8])
+    getter lpVtbl : IUIAutomation2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomation2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11653,79 +12185,83 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomation3Vtable,
-    query_interface : Proc(IUIAutomation3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomation3*, UInt32),
-    release : Proc(IUIAutomation3*, UInt32),
-    compare_elements : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_runtime_ids : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_root_element : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle : Proc(IUIAutomation3*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point : Proc(IUIAutomation3*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_element_build_cache : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle_build_cache : Proc(IUIAutomation3*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point_build_cache : Proc(IUIAutomation3*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element_build_cache : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_tree_walker : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewWalker : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewWalker : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewWalker : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewCondition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewCondition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewCondition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    create_cache_request : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    create_true_condition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    create_false_condition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition_ex : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition : Proc(IUIAutomation3*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_array : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_native_array : Proc(IUIAutomation3*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition : Proc(IUIAutomation3*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_array : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_native_array : Proc(IUIAutomation3*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_not_condition : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_automation_event_handler : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_automation_event_handler : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler_native_array : Proc(IUIAutomation3*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler : Proc(IUIAutomation3*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    remove_property_changed_event_handler : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_structure_changed_event_handler : Proc(IUIAutomation3*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_structure_changed_event_handler : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_focus_changed_event_handler : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_focus_changed_event_handler : Proc(IUIAutomation3*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_event_handlers : Proc(IUIAutomation3*, Win32cr::Foundation::HRESULT),
-    int_native_array_to_safe_array : Proc(IUIAutomation3*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    int_safe_array_to_native_array : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT),
-    rect_to_variant : Proc(IUIAutomation3*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    variant_to_rect : Proc(IUIAutomation3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    safe_array_to_rect_native_array : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT),
-    create_proxy_factory_entry : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ProxyFactoryMapping : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_programmatic_name : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_pattern_programmatic_name : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_patterns : Proc(IUIAutomation3*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_properties : Proc(IUIAutomation3*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    check_not_supported : Proc(IUIAutomation3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ReservedNotSupportedValue : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReservedMixedAttributeValue : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible : Proc(IUIAutomation3*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible_build_cache : Proc(IUIAutomation3*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_AutoSetFocus : Proc(IUIAutomation3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoSetFocus : Proc(IUIAutomation3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_ConnectionTimeout : Proc(IUIAutomation3*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ConnectionTimeout : Proc(IUIAutomation3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TransactionTimeout : Proc(IUIAutomation3*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_TransactionTimeout : Proc(IUIAutomation3*, UInt32, Win32cr::Foundation::HRESULT),
-    add_text_edit_text_changed_event_handler : Proc(IUIAutomation3*, Void*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_text_edit_text_changed_event_handler : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomation3Vtable
+    getter query_interface : Proc(IUIAutomation3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomation3*, UInt32)
+    getter release : Proc(IUIAutomation3*, UInt32)
+    getter compare_elements : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_runtime_ids : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_root_element : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle : Proc(IUIAutomation3*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point : Proc(IUIAutomation3*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_element_build_cache : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle_build_cache : Proc(IUIAutomation3*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point_build_cache : Proc(IUIAutomation3*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element_build_cache : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_tree_walker : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewWalker : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewWalker : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewWalker : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewCondition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewCondition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewCondition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cache_request : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_true_condition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_false_condition : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition_ex : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition : Proc(IUIAutomation3*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_array : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_native_array : Proc(IUIAutomation3*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition : Proc(IUIAutomation3*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_array : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_native_array : Proc(IUIAutomation3*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_not_condition : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_automation_event_handler : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_automation_event_handler : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler_native_array : Proc(IUIAutomation3*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler : Proc(IUIAutomation3*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter remove_property_changed_event_handler : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_structure_changed_event_handler : Proc(IUIAutomation3*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_structure_changed_event_handler : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_focus_changed_event_handler : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_focus_changed_event_handler : Proc(IUIAutomation3*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_event_handlers : Proc(IUIAutomation3*, Win32cr::Foundation::HRESULT)
+    getter int_native_array_to_safe_array : Proc(IUIAutomation3*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter int_safe_array_to_native_array : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT)
+    getter rect_to_variant : Proc(IUIAutomation3*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter variant_to_rect : Proc(IUIAutomation3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter safe_array_to_rect_native_array : Proc(IUIAutomation3*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_proxy_factory_entry : Proc(IUIAutomation3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProxyFactoryMapping : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_programmatic_name : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_programmatic_name : Proc(IUIAutomation3*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_patterns : Proc(IUIAutomation3*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_properties : Proc(IUIAutomation3*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter check_not_supported : Proc(IUIAutomation3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ReservedNotSupportedValue : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReservedMixedAttributeValue : Proc(IUIAutomation3*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible : Proc(IUIAutomation3*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible_build_cache : Proc(IUIAutomation3*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AutoSetFocus : Proc(IUIAutomation3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoSetFocus : Proc(IUIAutomation3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionTimeout : Proc(IUIAutomation3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectionTimeout : Proc(IUIAutomation3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TransactionTimeout : Proc(IUIAutomation3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_TransactionTimeout : Proc(IUIAutomation3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_text_edit_text_changed_event_handler : Proc(IUIAutomation3*, Void*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_text_edit_text_changed_event_handler : Proc(IUIAutomation3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compare_elements, @compare_runtime_ids, @get_root_element, @element_from_handle, @element_from_point, @get_focused_element, @get_root_element_build_cache, @element_from_handle_build_cache, @element_from_point_build_cache, @get_focused_element_build_cache, @create_tree_walker, @get_ControlViewWalker, @get_ContentViewWalker, @get_RawViewWalker, @get_RawViewCondition, @get_ControlViewCondition, @get_ContentViewCondition, @create_cache_request, @create_true_condition, @create_false_condition, @create_property_condition, @create_property_condition_ex, @create_and_condition, @create_and_condition_from_array, @create_and_condition_from_native_array, @create_or_condition, @create_or_condition_from_array, @create_or_condition_from_native_array, @create_not_condition, @add_automation_event_handler, @remove_automation_event_handler, @add_property_changed_event_handler_native_array, @add_property_changed_event_handler, @remove_property_changed_event_handler, @add_structure_changed_event_handler, @remove_structure_changed_event_handler, @add_focus_changed_event_handler, @remove_focus_changed_event_handler, @remove_all_event_handlers, @int_native_array_to_safe_array, @int_safe_array_to_native_array, @rect_to_variant, @variant_to_rect, @safe_array_to_rect_native_array, @create_proxy_factory_entry, @get_ProxyFactoryMapping, @get_property_programmatic_name, @get_pattern_programmatic_name, @poll_for_potential_supported_patterns, @poll_for_potential_supported_properties, @check_not_supported, @get_ReservedNotSupportedValue, @get_ReservedMixedAttributeValue, @element_from_i_accessible, @element_from_i_accessible_build_cache, @get_AutoSetFocus, @put_AutoSetFocus, @get_ConnectionTimeout, @put_ConnectionTimeout, @get_TransactionTimeout, @put_TransactionTimeout, @add_text_edit_text_changed_event_handler, @remove_text_edit_text_changed_event_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAutomation3, lpVtbl : IUIAutomation3Vtable* do
+  struct IUIAutomation3
     GUID = LibC::GUID.new(0x73d768da_u32, 0x9b51_u16, 0x4b89_u16, StaticArray[0x93_u8, 0x6e_u8, 0xc2_u8, 0x9_u8, 0x29_u8, 0x9_u8, 0x73_u8, 0xe7_u8])
+    getter lpVtbl : IUIAutomation3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomation3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11928,81 +12464,85 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomation4Vtable,
-    query_interface : Proc(IUIAutomation4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomation4*, UInt32),
-    release : Proc(IUIAutomation4*, UInt32),
-    compare_elements : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_runtime_ids : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_root_element : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle : Proc(IUIAutomation4*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point : Proc(IUIAutomation4*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_element_build_cache : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle_build_cache : Proc(IUIAutomation4*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point_build_cache : Proc(IUIAutomation4*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element_build_cache : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_tree_walker : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewWalker : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewWalker : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewWalker : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewCondition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewCondition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewCondition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    create_cache_request : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    create_true_condition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    create_false_condition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition_ex : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition : Proc(IUIAutomation4*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_array : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_native_array : Proc(IUIAutomation4*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition : Proc(IUIAutomation4*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_array : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_native_array : Proc(IUIAutomation4*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_not_condition : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_automation_event_handler : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_automation_event_handler : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler_native_array : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    remove_property_changed_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_structure_changed_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_structure_changed_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_focus_changed_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_focus_changed_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_event_handlers : Proc(IUIAutomation4*, Win32cr::Foundation::HRESULT),
-    int_native_array_to_safe_array : Proc(IUIAutomation4*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    int_safe_array_to_native_array : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT),
-    rect_to_variant : Proc(IUIAutomation4*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    variant_to_rect : Proc(IUIAutomation4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    safe_array_to_rect_native_array : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT),
-    create_proxy_factory_entry : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ProxyFactoryMapping : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_programmatic_name : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_pattern_programmatic_name : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_patterns : Proc(IUIAutomation4*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_properties : Proc(IUIAutomation4*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    check_not_supported : Proc(IUIAutomation4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ReservedNotSupportedValue : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReservedMixedAttributeValue : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible : Proc(IUIAutomation4*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible_build_cache : Proc(IUIAutomation4*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_AutoSetFocus : Proc(IUIAutomation4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoSetFocus : Proc(IUIAutomation4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_ConnectionTimeout : Proc(IUIAutomation4*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ConnectionTimeout : Proc(IUIAutomation4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TransactionTimeout : Proc(IUIAutomation4*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_TransactionTimeout : Proc(IUIAutomation4*, UInt32, Win32cr::Foundation::HRESULT),
-    add_text_edit_text_changed_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_text_edit_text_changed_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_changes_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Int32*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_changes_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomation4Vtable
+    getter query_interface : Proc(IUIAutomation4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomation4*, UInt32)
+    getter release : Proc(IUIAutomation4*, UInt32)
+    getter compare_elements : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_runtime_ids : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_root_element : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle : Proc(IUIAutomation4*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point : Proc(IUIAutomation4*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_element_build_cache : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle_build_cache : Proc(IUIAutomation4*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point_build_cache : Proc(IUIAutomation4*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element_build_cache : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_tree_walker : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewWalker : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewWalker : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewWalker : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewCondition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewCondition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewCondition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cache_request : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_true_condition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_false_condition : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition_ex : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition : Proc(IUIAutomation4*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_array : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_native_array : Proc(IUIAutomation4*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition : Proc(IUIAutomation4*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_array : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_native_array : Proc(IUIAutomation4*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_not_condition : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_automation_event_handler : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_automation_event_handler : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler_native_array : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter remove_property_changed_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_structure_changed_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_structure_changed_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_focus_changed_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_focus_changed_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_event_handlers : Proc(IUIAutomation4*, Win32cr::Foundation::HRESULT)
+    getter int_native_array_to_safe_array : Proc(IUIAutomation4*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter int_safe_array_to_native_array : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT)
+    getter rect_to_variant : Proc(IUIAutomation4*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter variant_to_rect : Proc(IUIAutomation4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter safe_array_to_rect_native_array : Proc(IUIAutomation4*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_proxy_factory_entry : Proc(IUIAutomation4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProxyFactoryMapping : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_programmatic_name : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_programmatic_name : Proc(IUIAutomation4*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_patterns : Proc(IUIAutomation4*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_properties : Proc(IUIAutomation4*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter check_not_supported : Proc(IUIAutomation4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ReservedNotSupportedValue : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReservedMixedAttributeValue : Proc(IUIAutomation4*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible : Proc(IUIAutomation4*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible_build_cache : Proc(IUIAutomation4*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AutoSetFocus : Proc(IUIAutomation4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoSetFocus : Proc(IUIAutomation4*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionTimeout : Proc(IUIAutomation4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectionTimeout : Proc(IUIAutomation4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TransactionTimeout : Proc(IUIAutomation4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_TransactionTimeout : Proc(IUIAutomation4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_text_edit_text_changed_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_text_edit_text_changed_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_changes_event_handler : Proc(IUIAutomation4*, Void*, Win32cr::UI::Accessibility::TreeScope, Int32*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_changes_event_handler : Proc(IUIAutomation4*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compare_elements, @compare_runtime_ids, @get_root_element, @element_from_handle, @element_from_point, @get_focused_element, @get_root_element_build_cache, @element_from_handle_build_cache, @element_from_point_build_cache, @get_focused_element_build_cache, @create_tree_walker, @get_ControlViewWalker, @get_ContentViewWalker, @get_RawViewWalker, @get_RawViewCondition, @get_ControlViewCondition, @get_ContentViewCondition, @create_cache_request, @create_true_condition, @create_false_condition, @create_property_condition, @create_property_condition_ex, @create_and_condition, @create_and_condition_from_array, @create_and_condition_from_native_array, @create_or_condition, @create_or_condition_from_array, @create_or_condition_from_native_array, @create_not_condition, @add_automation_event_handler, @remove_automation_event_handler, @add_property_changed_event_handler_native_array, @add_property_changed_event_handler, @remove_property_changed_event_handler, @add_structure_changed_event_handler, @remove_structure_changed_event_handler, @add_focus_changed_event_handler, @remove_focus_changed_event_handler, @remove_all_event_handlers, @int_native_array_to_safe_array, @int_safe_array_to_native_array, @rect_to_variant, @variant_to_rect, @safe_array_to_rect_native_array, @create_proxy_factory_entry, @get_ProxyFactoryMapping, @get_property_programmatic_name, @get_pattern_programmatic_name, @poll_for_potential_supported_patterns, @poll_for_potential_supported_properties, @check_not_supported, @get_ReservedNotSupportedValue, @get_ReservedMixedAttributeValue, @element_from_i_accessible, @element_from_i_accessible_build_cache, @get_AutoSetFocus, @put_AutoSetFocus, @get_ConnectionTimeout, @put_ConnectionTimeout, @get_TransactionTimeout, @put_TransactionTimeout, @add_text_edit_text_changed_event_handler, @remove_text_edit_text_changed_event_handler, @add_changes_event_handler, @remove_changes_event_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAutomation4, lpVtbl : IUIAutomation4Vtable* do
+  struct IUIAutomation4
     GUID = LibC::GUID.new(0x1189c02a_u32, 0x5f8_u16, 0x4319_u16, StaticArray[0x8e_u8, 0x21_u8, 0xe8_u8, 0x17_u8, 0xe3_u8, 0xdb_u8, 0x28_u8, 0x60_u8])
+    getter lpVtbl : IUIAutomation4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomation4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12211,83 +12751,87 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomation5Vtable,
-    query_interface : Proc(IUIAutomation5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomation5*, UInt32),
-    release : Proc(IUIAutomation5*, UInt32),
-    compare_elements : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_runtime_ids : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_root_element : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle : Proc(IUIAutomation5*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point : Proc(IUIAutomation5*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_element_build_cache : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle_build_cache : Proc(IUIAutomation5*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point_build_cache : Proc(IUIAutomation5*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element_build_cache : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_tree_walker : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewWalker : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewWalker : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewWalker : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewCondition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewCondition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewCondition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    create_cache_request : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    create_true_condition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    create_false_condition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition_ex : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition : Proc(IUIAutomation5*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_array : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_native_array : Proc(IUIAutomation5*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition : Proc(IUIAutomation5*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_array : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_native_array : Proc(IUIAutomation5*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_not_condition : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_automation_event_handler : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_automation_event_handler : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler_native_array : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    remove_property_changed_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_structure_changed_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_structure_changed_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_focus_changed_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_focus_changed_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_event_handlers : Proc(IUIAutomation5*, Win32cr::Foundation::HRESULT),
-    int_native_array_to_safe_array : Proc(IUIAutomation5*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    int_safe_array_to_native_array : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT),
-    rect_to_variant : Proc(IUIAutomation5*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    variant_to_rect : Proc(IUIAutomation5*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    safe_array_to_rect_native_array : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT),
-    create_proxy_factory_entry : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ProxyFactoryMapping : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_programmatic_name : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_pattern_programmatic_name : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_patterns : Proc(IUIAutomation5*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_properties : Proc(IUIAutomation5*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    check_not_supported : Proc(IUIAutomation5*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ReservedNotSupportedValue : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReservedMixedAttributeValue : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible : Proc(IUIAutomation5*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible_build_cache : Proc(IUIAutomation5*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_AutoSetFocus : Proc(IUIAutomation5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoSetFocus : Proc(IUIAutomation5*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_ConnectionTimeout : Proc(IUIAutomation5*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ConnectionTimeout : Proc(IUIAutomation5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TransactionTimeout : Proc(IUIAutomation5*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_TransactionTimeout : Proc(IUIAutomation5*, UInt32, Win32cr::Foundation::HRESULT),
-    add_text_edit_text_changed_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_text_edit_text_changed_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_changes_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Int32*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_changes_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_notification_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_notification_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomation5Vtable
+    getter query_interface : Proc(IUIAutomation5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomation5*, UInt32)
+    getter release : Proc(IUIAutomation5*, UInt32)
+    getter compare_elements : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_runtime_ids : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_root_element : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle : Proc(IUIAutomation5*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point : Proc(IUIAutomation5*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_element_build_cache : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle_build_cache : Proc(IUIAutomation5*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point_build_cache : Proc(IUIAutomation5*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element_build_cache : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_tree_walker : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewWalker : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewWalker : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewWalker : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewCondition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewCondition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewCondition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cache_request : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_true_condition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_false_condition : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition_ex : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition : Proc(IUIAutomation5*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_array : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_native_array : Proc(IUIAutomation5*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition : Proc(IUIAutomation5*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_array : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_native_array : Proc(IUIAutomation5*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_not_condition : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_automation_event_handler : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_automation_event_handler : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler_native_array : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter remove_property_changed_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_structure_changed_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_structure_changed_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_focus_changed_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_focus_changed_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_event_handlers : Proc(IUIAutomation5*, Win32cr::Foundation::HRESULT)
+    getter int_native_array_to_safe_array : Proc(IUIAutomation5*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter int_safe_array_to_native_array : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT)
+    getter rect_to_variant : Proc(IUIAutomation5*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter variant_to_rect : Proc(IUIAutomation5*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter safe_array_to_rect_native_array : Proc(IUIAutomation5*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_proxy_factory_entry : Proc(IUIAutomation5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProxyFactoryMapping : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_programmatic_name : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_programmatic_name : Proc(IUIAutomation5*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_patterns : Proc(IUIAutomation5*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_properties : Proc(IUIAutomation5*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter check_not_supported : Proc(IUIAutomation5*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ReservedNotSupportedValue : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReservedMixedAttributeValue : Proc(IUIAutomation5*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible : Proc(IUIAutomation5*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible_build_cache : Proc(IUIAutomation5*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AutoSetFocus : Proc(IUIAutomation5*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoSetFocus : Proc(IUIAutomation5*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionTimeout : Proc(IUIAutomation5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectionTimeout : Proc(IUIAutomation5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TransactionTimeout : Proc(IUIAutomation5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_TransactionTimeout : Proc(IUIAutomation5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_text_edit_text_changed_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_text_edit_text_changed_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_changes_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Int32*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_changes_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_notification_event_handler : Proc(IUIAutomation5*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_notification_event_handler : Proc(IUIAutomation5*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compare_elements, @compare_runtime_ids, @get_root_element, @element_from_handle, @element_from_point, @get_focused_element, @get_root_element_build_cache, @element_from_handle_build_cache, @element_from_point_build_cache, @get_focused_element_build_cache, @create_tree_walker, @get_ControlViewWalker, @get_ContentViewWalker, @get_RawViewWalker, @get_RawViewCondition, @get_ControlViewCondition, @get_ContentViewCondition, @create_cache_request, @create_true_condition, @create_false_condition, @create_property_condition, @create_property_condition_ex, @create_and_condition, @create_and_condition_from_array, @create_and_condition_from_native_array, @create_or_condition, @create_or_condition_from_array, @create_or_condition_from_native_array, @create_not_condition, @add_automation_event_handler, @remove_automation_event_handler, @add_property_changed_event_handler_native_array, @add_property_changed_event_handler, @remove_property_changed_event_handler, @add_structure_changed_event_handler, @remove_structure_changed_event_handler, @add_focus_changed_event_handler, @remove_focus_changed_event_handler, @remove_all_event_handlers, @int_native_array_to_safe_array, @int_safe_array_to_native_array, @rect_to_variant, @variant_to_rect, @safe_array_to_rect_native_array, @create_proxy_factory_entry, @get_ProxyFactoryMapping, @get_property_programmatic_name, @get_pattern_programmatic_name, @poll_for_potential_supported_patterns, @poll_for_potential_supported_properties, @check_not_supported, @get_ReservedNotSupportedValue, @get_ReservedMixedAttributeValue, @element_from_i_accessible, @element_from_i_accessible_build_cache, @get_AutoSetFocus, @put_AutoSetFocus, @get_ConnectionTimeout, @put_ConnectionTimeout, @get_TransactionTimeout, @put_TransactionTimeout, @add_text_edit_text_changed_event_handler, @remove_text_edit_text_changed_event_handler, @add_changes_event_handler, @remove_changes_event_handler, @add_notification_event_handler, @remove_notification_event_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAutomation5, lpVtbl : IUIAutomation5Vtable* do
+  struct IUIAutomation5
     GUID = LibC::GUID.new(0x25f700c8_u32, 0xd816_u16, 0x4057_u16, StaticArray[0xa9_u8, 0xdc_u8, 0x3c_u8, 0xbd_u8, 0xee_u8, 0x77_u8, 0xe2_u8, 0x56_u8])
+    getter lpVtbl : IUIAutomation5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomation5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12502,92 +13046,96 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IUIAutomation6Vtable,
-    query_interface : Proc(IUIAutomation6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIAutomation6*, UInt32),
-    release : Proc(IUIAutomation6*, UInt32),
-    compare_elements : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_runtime_ids : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_root_element : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle : Proc(IUIAutomation6*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point : Proc(IUIAutomation6*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_element_build_cache : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_handle_build_cache : Proc(IUIAutomation6*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_point_build_cache : Proc(IUIAutomation6*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_focused_element_build_cache : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_tree_walker : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewWalker : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewWalker : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewWalker : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    get_RawViewCondition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    get_ControlViewCondition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    get_ContentViewCondition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    create_cache_request : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    create_true_condition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    create_false_condition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition_ex : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition : Proc(IUIAutomation6*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_array : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_and_condition_from_native_array : Proc(IUIAutomation6*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition : Proc(IUIAutomation6*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_array : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT),
-    create_or_condition_from_native_array : Proc(IUIAutomation6*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_not_condition : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_automation_event_handler : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_automation_event_handler : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler_native_array : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT),
-    add_property_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    remove_property_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_structure_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_structure_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_focus_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_focus_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_event_handlers : Proc(IUIAutomation6*, Win32cr::Foundation::HRESULT),
-    int_native_array_to_safe_array : Proc(IUIAutomation6*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    int_safe_array_to_native_array : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT),
-    rect_to_variant : Proc(IUIAutomation6*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    variant_to_rect : Proc(IUIAutomation6*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    safe_array_to_rect_native_array : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT),
-    create_proxy_factory_entry : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_ProxyFactoryMapping : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_programmatic_name : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_pattern_programmatic_name : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_patterns : Proc(IUIAutomation6*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    poll_for_potential_supported_properties : Proc(IUIAutomation6*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    check_not_supported : Proc(IUIAutomation6*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ReservedNotSupportedValue : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReservedMixedAttributeValue : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible : Proc(IUIAutomation6*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    element_from_i_accessible_build_cache : Proc(IUIAutomation6*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_AutoSetFocus : Proc(IUIAutomation6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoSetFocus : Proc(IUIAutomation6*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_ConnectionTimeout : Proc(IUIAutomation6*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ConnectionTimeout : Proc(IUIAutomation6*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TransactionTimeout : Proc(IUIAutomation6*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_TransactionTimeout : Proc(IUIAutomation6*, UInt32, Win32cr::Foundation::HRESULT),
-    add_text_edit_text_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_text_edit_text_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_changes_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Int32*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_changes_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_notification_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_notification_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    create_event_handler_group : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT),
-    add_event_handler_group : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_event_handler_group : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_ConnectionRecoveryBehavior : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::ConnectionRecoveryBehaviorOptions*, Win32cr::Foundation::HRESULT),
-    put_ConnectionRecoveryBehavior : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::ConnectionRecoveryBehaviorOptions, Win32cr::Foundation::HRESULT),
-    get_CoalesceEvents : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::CoalesceEventsOptions*, Win32cr::Foundation::HRESULT),
-    put_CoalesceEvents : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::CoalesceEventsOptions, Win32cr::Foundation::HRESULT),
-    add_active_text_position_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_active_text_position_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIAutomation6Vtable
+    getter query_interface : Proc(IUIAutomation6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIAutomation6*, UInt32)
+    getter release : Proc(IUIAutomation6*, UInt32)
+    getter compare_elements : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_runtime_ids : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_root_element : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle : Proc(IUIAutomation6*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point : Proc(IUIAutomation6*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_element_build_cache : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_handle_build_cache : Proc(IUIAutomation6*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_point_build_cache : Proc(IUIAutomation6*, Win32cr::Foundation::POINT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused_element_build_cache : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_tree_walker : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewWalker : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewWalker : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewWalker : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RawViewCondition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ControlViewCondition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ContentViewCondition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_cache_request : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_true_condition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_false_condition : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition_ex : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::UI::Accessibility::PropertyConditionFlags, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition : Proc(IUIAutomation6*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_array : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_and_condition_from_native_array : Proc(IUIAutomation6*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition : Proc(IUIAutomation6*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_array : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_or_condition_from_native_array : Proc(IUIAutomation6*, Void**, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_not_condition : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_automation_event_handler : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_automation_event_handler : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_EVENT_ID, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler_native_array : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_property_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter remove_property_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_structure_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_structure_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_focus_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_focus_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_event_handlers : Proc(IUIAutomation6*, Win32cr::Foundation::HRESULT)
+    getter int_native_array_to_safe_array : Proc(IUIAutomation6*, Int32*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter int_safe_array_to_native_array : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Int32**, Int32*, Win32cr::Foundation::HRESULT)
+    getter rect_to_variant : Proc(IUIAutomation6*, Win32cr::Foundation::RECT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter variant_to_rect : Proc(IUIAutomation6*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter safe_array_to_rect_native_array : Proc(IUIAutomation6*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::RECT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_proxy_factory_entry : Proc(IUIAutomation6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProxyFactoryMapping : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_programmatic_name : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_PROPERTY_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pattern_programmatic_name : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::UIA_PATTERN_ID, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_patterns : Proc(IUIAutomation6*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter poll_for_potential_supported_properties : Proc(IUIAutomation6*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter check_not_supported : Proc(IUIAutomation6*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ReservedNotSupportedValue : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReservedMixedAttributeValue : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible : Proc(IUIAutomation6*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter element_from_i_accessible_build_cache : Proc(IUIAutomation6*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AutoSetFocus : Proc(IUIAutomation6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoSetFocus : Proc(IUIAutomation6*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionTimeout : Proc(IUIAutomation6*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectionTimeout : Proc(IUIAutomation6*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TransactionTimeout : Proc(IUIAutomation6*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_TransactionTimeout : Proc(IUIAutomation6*, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_text_edit_text_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Win32cr::UI::Accessibility::TextEditChangeType, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_text_edit_text_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_changes_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Int32*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_changes_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_notification_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_notification_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_event_handler_group : Proc(IUIAutomation6*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_event_handler_group : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_event_handler_group : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionRecoveryBehavior : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::ConnectionRecoveryBehaviorOptions*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectionRecoveryBehavior : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::ConnectionRecoveryBehaviorOptions, Win32cr::Foundation::HRESULT)
+    getter get_CoalesceEvents : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::CoalesceEventsOptions*, Win32cr::Foundation::HRESULT)
+    getter put_CoalesceEvents : Proc(IUIAutomation6*, Win32cr::UI::Accessibility::CoalesceEventsOptions, Win32cr::Foundation::HRESULT)
+    getter add_active_text_position_changed_event_handler : Proc(IUIAutomation6*, Void*, Win32cr::UI::Accessibility::TreeScope, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_active_text_position_changed_event_handler : Proc(IUIAutomation6*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compare_elements, @compare_runtime_ids, @get_root_element, @element_from_handle, @element_from_point, @get_focused_element, @get_root_element_build_cache, @element_from_handle_build_cache, @element_from_point_build_cache, @get_focused_element_build_cache, @create_tree_walker, @get_ControlViewWalker, @get_ContentViewWalker, @get_RawViewWalker, @get_RawViewCondition, @get_ControlViewCondition, @get_ContentViewCondition, @create_cache_request, @create_true_condition, @create_false_condition, @create_property_condition, @create_property_condition_ex, @create_and_condition, @create_and_condition_from_array, @create_and_condition_from_native_array, @create_or_condition, @create_or_condition_from_array, @create_or_condition_from_native_array, @create_not_condition, @add_automation_event_handler, @remove_automation_event_handler, @add_property_changed_event_handler_native_array, @add_property_changed_event_handler, @remove_property_changed_event_handler, @add_structure_changed_event_handler, @remove_structure_changed_event_handler, @add_focus_changed_event_handler, @remove_focus_changed_event_handler, @remove_all_event_handlers, @int_native_array_to_safe_array, @int_safe_array_to_native_array, @rect_to_variant, @variant_to_rect, @safe_array_to_rect_native_array, @create_proxy_factory_entry, @get_ProxyFactoryMapping, @get_property_programmatic_name, @get_pattern_programmatic_name, @poll_for_potential_supported_patterns, @poll_for_potential_supported_properties, @check_not_supported, @get_ReservedNotSupportedValue, @get_ReservedMixedAttributeValue, @element_from_i_accessible, @element_from_i_accessible_build_cache, @get_AutoSetFocus, @put_AutoSetFocus, @get_ConnectionTimeout, @put_ConnectionTimeout, @get_TransactionTimeout, @put_TransactionTimeout, @add_text_edit_text_changed_event_handler, @remove_text_edit_text_changed_event_handler, @add_changes_event_handler, @remove_changes_event_handler, @add_notification_event_handler, @remove_notification_event_handler, @create_event_handler_group, @add_event_handler_group, @remove_event_handler_group, @get_ConnectionRecoveryBehavior, @put_ConnectionRecoveryBehavior, @get_CoalesceEvents, @put_CoalesceEvents, @add_active_text_position_changed_event_handler, @remove_active_text_position_changed_event_handler)
+    end
+  end
 
   @[Extern]
-  record IUIAutomation6, lpVtbl : IUIAutomation6Vtable* do
+  struct IUIAutomation6
     GUID = LibC::GUID.new(0xaae072da_u32, 0x29e3_u16, 0x413d_u16, StaticArray[0x87_u8, 0xa7_u8, 0x19_u8, 0x2d_u8, 0xbf_u8, 0x81_u8, 0xed_u8, 0x10_u8])
+    getter lpVtbl : IUIAutomation6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIAutomation6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12829,17 +13377,21 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRicheditWindowlessAccessibilityVtable,
-    query_interface : Proc(IRicheditWindowlessAccessibility*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRicheditWindowlessAccessibility*, UInt32),
-    release : Proc(IRicheditWindowlessAccessibility*, UInt32),
-    create_provider : Proc(IRicheditWindowlessAccessibility*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRicheditWindowlessAccessibilityVtable
+    getter query_interface : Proc(IRicheditWindowlessAccessibility*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRicheditWindowlessAccessibility*, UInt32)
+    getter release : Proc(IRicheditWindowlessAccessibility*, UInt32)
+    getter create_provider : Proc(IRicheditWindowlessAccessibility*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_provider)
+    end
+  end
 
   @[Extern]
-  record IRicheditWindowlessAccessibility, lpVtbl : IRicheditWindowlessAccessibilityVtable* do
+  struct IRicheditWindowlessAccessibility
     GUID = LibC::GUID.new(0x983e572d_u32, 0x20cd_u16, 0x460b_u16, StaticArray[0x91_u8, 0x4_u8, 0x83_u8, 0x11_u8, 0x15_u8, 0x92_u8, 0xdd_u8, 0x10_u8])
+    getter lpVtbl : IRicheditWindowlessAccessibilityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRicheditWindowlessAccessibility*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12856,18 +13408,22 @@ module Win32cr::UI::Accessibility
   end
 
   @[Extern]
-
-  record IRichEditUiaInformationVtable,
-    query_interface : Proc(IRichEditUiaInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRichEditUiaInformation*, UInt32),
-    release : Proc(IRichEditUiaInformation*, UInt32),
-    get_boundary_rectangle : Proc(IRichEditUiaInformation*, Win32cr::UI::Accessibility::UiaRect*, Win32cr::Foundation::HRESULT),
-    is_visible : Proc(IRichEditUiaInformation*, Win32cr::Foundation::HRESULT)
-
+  struct IRichEditUiaInformationVtable
+    getter query_interface : Proc(IRichEditUiaInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRichEditUiaInformation*, UInt32)
+    getter release : Proc(IRichEditUiaInformation*, UInt32)
+    getter get_boundary_rectangle : Proc(IRichEditUiaInformation*, Win32cr::UI::Accessibility::UiaRect*, Win32cr::Foundation::HRESULT)
+    getter is_visible : Proc(IRichEditUiaInformation*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_boundary_rectangle, @is_visible)
+    end
+  end
 
   @[Extern]
-  record IRichEditUiaInformation, lpVtbl : IRichEditUiaInformationVtable* do
+  struct IRichEditUiaInformation
     GUID = LibC::GUID.new(0x23969a9d_u32, 0x8546_u16, 0x4032_u16, StaticArray[0xa1_u8, 0xbb_u8, 0x73_u8, 0x75_u8, 0xc_u8, 0xbf_u8, 0x33_u8, 0x33_u8])
+    getter lpVtbl : IRichEditUiaInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRichEditUiaInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

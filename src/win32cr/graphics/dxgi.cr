@@ -1023,20 +1023,24 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIObjectVtable,
-    query_interface : Proc(IDXGIObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIObject*, UInt32),
-    release : Proc(IDXGIObject*, UInt32),
-    set_private_data : Proc(IDXGIObject*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIObject*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIObject*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIObjectVtable
+    getter query_interface : Proc(IDXGIObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIObject*, UInt32)
+    getter release : Proc(IDXGIObject*, UInt32)
+    getter set_private_data : Proc(IDXGIObject*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIObject*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIObject*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent)
+    end
+  end
 
   @[Extern]
-  record IDXGIObject, lpVtbl : IDXGIObjectVtable* do
+  struct IDXGIObject
     GUID = LibC::GUID.new(0xaec22fb8_u32, 0x76f3_u16, 0x4639_u16, StaticArray[0x9b_u8, 0xe0_u8, 0x28_u8, 0xeb_u8, 0x43_u8, 0xa6_u8, 0x7a_u8, 0x2e_u8])
+    getter lpVtbl : IDXGIObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1062,21 +1066,25 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDeviceSubObjectVtable,
-    query_interface : Proc(IDXGIDeviceSubObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDeviceSubObject*, UInt32),
-    release : Proc(IDXGIDeviceSubObject*, UInt32),
-    set_private_data : Proc(IDXGIDeviceSubObject*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIDeviceSubObject*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIDeviceSubObject*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIDeviceSubObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGIDeviceSubObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIDeviceSubObjectVtable
+    getter query_interface : Proc(IDXGIDeviceSubObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDeviceSubObject*, UInt32)
+    getter release : Proc(IDXGIDeviceSubObject*, UInt32)
+    getter set_private_data : Proc(IDXGIDeviceSubObject*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIDeviceSubObject*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIDeviceSubObject*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIDeviceSubObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGIDeviceSubObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device)
+    end
+  end
 
   @[Extern]
-  record IDXGIDeviceSubObject, lpVtbl : IDXGIDeviceSubObjectVtable* do
+  struct IDXGIDeviceSubObject
     GUID = LibC::GUID.new(0x3d3e0379_u32, 0xf9de_u16, 0x4d58_u16, StaticArray[0xbb_u8, 0x6c_u8, 0x18_u8, 0xd6_u8, 0x29_u8, 0x92_u8, 0xf1_u8, 0xa6_u8])
+    getter lpVtbl : IDXGIDeviceSubObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDeviceSubObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1105,25 +1113,29 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIResourceVtable,
-    query_interface : Proc(IDXGIResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIResource*, UInt32),
-    release : Proc(IDXGIResource*, UInt32),
-    set_private_data : Proc(IDXGIResource*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIResource*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIResource*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGIResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_shared_handle : Proc(IDXGIResource*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_usage : Proc(IDXGIResource*, Win32cr::Graphics::Dxgi::DXGI_USAGE*, Win32cr::Foundation::HRESULT),
-    set_eviction_priority : Proc(IDXGIResource*, Win32cr::Graphics::Dxgi::DXGI_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT),
-    get_eviction_priority : Proc(IDXGIResource*, Win32cr::Graphics::Dxgi::DXGI_RESOURCE_PRIORITY*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIResourceVtable
+    getter query_interface : Proc(IDXGIResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIResource*, UInt32)
+    getter release : Proc(IDXGIResource*, UInt32)
+    getter set_private_data : Proc(IDXGIResource*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIResource*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIResource*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGIResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_shared_handle : Proc(IDXGIResource*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_usage : Proc(IDXGIResource*, Win32cr::Graphics::Dxgi::DXGI_USAGE*, Win32cr::Foundation::HRESULT)
+    getter set_eviction_priority : Proc(IDXGIResource*, Win32cr::Graphics::Dxgi::DXGI_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter get_eviction_priority : Proc(IDXGIResource*, Win32cr::Graphics::Dxgi::DXGI_RESOURCE_PRIORITY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @get_shared_handle, @get_usage, @set_eviction_priority, @get_eviction_priority)
+    end
+  end
 
   @[Extern]
-  record IDXGIResource, lpVtbl : IDXGIResourceVtable* do
+  struct IDXGIResource
     GUID = LibC::GUID.new(0x35f3ab4_u32, 0x482e_u16, 0x4e50_u16, StaticArray[0xb4_u8, 0x1f_u8, 0x8a_u8, 0x7f_u8, 0x8b_u8, 0xd8_u8, 0x96_u8, 0xb_u8])
+    getter lpVtbl : IDXGIResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1164,23 +1176,27 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIKeyedMutexVtable,
-    query_interface : Proc(IDXGIKeyedMutex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIKeyedMutex*, UInt32),
-    release : Proc(IDXGIKeyedMutex*, UInt32),
-    set_private_data : Proc(IDXGIKeyedMutex*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIKeyedMutex*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIKeyedMutex*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIKeyedMutex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGIKeyedMutex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    acquire_sync : Proc(IDXGIKeyedMutex*, UInt64, UInt32, Win32cr::Foundation::HRESULT),
-    release_sync : Proc(IDXGIKeyedMutex*, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIKeyedMutexVtable
+    getter query_interface : Proc(IDXGIKeyedMutex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIKeyedMutex*, UInt32)
+    getter release : Proc(IDXGIKeyedMutex*, UInt32)
+    getter set_private_data : Proc(IDXGIKeyedMutex*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIKeyedMutex*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIKeyedMutex*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIKeyedMutex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGIKeyedMutex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter acquire_sync : Proc(IDXGIKeyedMutex*, UInt64, UInt32, Win32cr::Foundation::HRESULT)
+    getter release_sync : Proc(IDXGIKeyedMutex*, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @acquire_sync, @release_sync)
+    end
+  end
 
   @[Extern]
-  record IDXGIKeyedMutex, lpVtbl : IDXGIKeyedMutexVtable* do
+  struct IDXGIKeyedMutex
     GUID = LibC::GUID.new(0x9d8e1289_u32, 0xd7b3_u16, 0x465f_u16, StaticArray[0x81_u8, 0x26_u8, 0x25_u8, 0xe_u8, 0x34_u8, 0x9a_u8, 0xf8_u8, 0x5d_u8])
+    getter lpVtbl : IDXGIKeyedMutexVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIKeyedMutex*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1215,24 +1231,28 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISurfaceVtable,
-    query_interface : Proc(IDXGISurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISurface*, UInt32),
-    release : Proc(IDXGISurface*, UInt32),
-    set_private_data : Proc(IDXGISurface*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGISurface*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGISurface*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGISurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGISurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGISurface*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, Win32cr::Foundation::HRESULT),
-    map : Proc(IDXGISurface*, Win32cr::Graphics::Dxgi::DXGI_MAPPED_RECT*, Win32cr::Graphics::Dxgi::DXGI_MAP_FLAGS, Win32cr::Foundation::HRESULT),
-    unmap : Proc(IDXGISurface*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISurfaceVtable
+    getter query_interface : Proc(IDXGISurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISurface*, UInt32)
+    getter release : Proc(IDXGISurface*, UInt32)
+    getter set_private_data : Proc(IDXGISurface*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGISurface*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGISurface*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGISurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGISurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGISurface*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, Win32cr::Foundation::HRESULT)
+    getter map : Proc(IDXGISurface*, Win32cr::Graphics::Dxgi::DXGI_MAPPED_RECT*, Win32cr::Graphics::Dxgi::DXGI_MAP_FLAGS, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(IDXGISurface*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @get_desc, @map, @unmap)
+    end
+  end
 
   @[Extern]
-  record IDXGISurface, lpVtbl : IDXGISurfaceVtable* do
+  struct IDXGISurface
     GUID = LibC::GUID.new(0xcafcb56c_u32, 0x6ac3_u16, 0x4889_u16, StaticArray[0xbf_u8, 0x47_u8, 0x9e_u8, 0x23_u8, 0xbb_u8, 0xd2_u8, 0x60_u8, 0xec_u8])
+    getter lpVtbl : IDXGISurfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISurface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1270,26 +1290,30 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISurface1Vtable,
-    query_interface : Proc(IDXGISurface1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISurface1*, UInt32),
-    release : Proc(IDXGISurface1*, UInt32),
-    set_private_data : Proc(IDXGISurface1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGISurface1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGISurface1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGISurface1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGISurface1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGISurface1*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, Win32cr::Foundation::HRESULT),
-    map : Proc(IDXGISurface1*, Win32cr::Graphics::Dxgi::DXGI_MAPPED_RECT*, Win32cr::Graphics::Dxgi::DXGI_MAP_FLAGS, Win32cr::Foundation::HRESULT),
-    unmap : Proc(IDXGISurface1*, Win32cr::Foundation::HRESULT),
-    get_dc : Proc(IDXGISurface1*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT),
-    release_dc : Proc(IDXGISurface1*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISurface1Vtable
+    getter query_interface : Proc(IDXGISurface1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISurface1*, UInt32)
+    getter release : Proc(IDXGISurface1*, UInt32)
+    getter set_private_data : Proc(IDXGISurface1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGISurface1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGISurface1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGISurface1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGISurface1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGISurface1*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, Win32cr::Foundation::HRESULT)
+    getter map : Proc(IDXGISurface1*, Win32cr::Graphics::Dxgi::DXGI_MAPPED_RECT*, Win32cr::Graphics::Dxgi::DXGI_MAP_FLAGS, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(IDXGISurface1*, Win32cr::Foundation::HRESULT)
+    getter get_dc : Proc(IDXGISurface1*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT)
+    getter release_dc : Proc(IDXGISurface1*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @get_desc, @map, @unmap, @get_dc, @release_dc)
+    end
+  end
 
   @[Extern]
-  record IDXGISurface1, lpVtbl : IDXGISurface1Vtable* do
+  struct IDXGISurface1
     GUID = LibC::GUID.new(0x4ae63092_u32, 0x6327_u16, 0x4c1b_u16, StaticArray[0x80_u8, 0xae_u8, 0xbf_u8, 0xe1_u8, 0x2e_u8, 0xa3_u8, 0x2b_u8, 0x86_u8])
+    getter lpVtbl : IDXGISurface1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISurface1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1333,23 +1357,27 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIAdapterVtable,
-    query_interface : Proc(IDXGIAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIAdapter*, UInt32),
-    release : Proc(IDXGIAdapter*, UInt32),
-    set_private_data : Proc(IDXGIAdapter*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIAdapter*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIAdapter*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_outputs : Proc(IDXGIAdapter*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIAdapter*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT),
-    check_interface_support : Proc(IDXGIAdapter*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIAdapterVtable
+    getter query_interface : Proc(IDXGIAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIAdapter*, UInt32)
+    getter release : Proc(IDXGIAdapter*, UInt32)
+    getter set_private_data : Proc(IDXGIAdapter*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIAdapter*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIAdapter*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_outputs : Proc(IDXGIAdapter*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIAdapter*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT)
+    getter check_interface_support : Proc(IDXGIAdapter*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_outputs, @get_desc, @check_interface_support)
+    end
+  end
 
   @[Extern]
-  record IDXGIAdapter, lpVtbl : IDXGIAdapterVtable* do
+  struct IDXGIAdapter
     GUID = LibC::GUID.new(0x2411e7e1_u32, 0x12ac_u16, 0x4ccf_u16, StaticArray[0xbd_u8, 0x14_u8, 0x97_u8, 0x98_u8, 0xe8_u8, 0x53_u8, 0x4d_u8, 0xc0_u8])
+    getter lpVtbl : IDXGIAdapterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIAdapter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1384,32 +1412,36 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIOutputVtable,
-    query_interface : Proc(IDXGIOutput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIOutput*, UInt32),
-    release : Proc(IDXGIOutput*, UInt32),
-    set_private_data : Proc(IDXGIOutput*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIOutput*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIOutput*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIOutput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT),
-    wait_for_v_blank : Proc(IDXGIOutput*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IDXGIOutput*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    release_ownership : Proc(IDXGIOutput*, Void),
-    get_gamma_control_capabilities : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    set_gamma_control : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    get_gamma_control : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    set_display_surface : Proc(IDXGIOutput*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data : Proc(IDXGIOutput*, Void*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIOutputVtable
+    getter query_interface : Proc(IDXGIOutput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIOutput*, UInt32)
+    getter release : Proc(IDXGIOutput*, UInt32)
+    getter set_private_data : Proc(IDXGIOutput*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIOutput*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIOutput*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIOutput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT)
+    getter wait_for_v_blank : Proc(IDXGIOutput*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IDXGIOutput*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter release_ownership : Proc(IDXGIOutput*, Void)
+    getter get_gamma_control_capabilities : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter set_gamma_control : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter get_gamma_control : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter set_display_surface : Proc(IDXGIOutput*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data : Proc(IDXGIOutput*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGIOutput*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_desc, @get_display_mode_list, @find_closest_matching_mode, @wait_for_v_blank, @take_ownership, @release_ownership, @get_gamma_control_capabilities, @set_gamma_control, @get_gamma_control, @set_display_surface, @get_display_surface_data, @get_frame_statistics)
+    end
+  end
 
   @[Extern]
-  record IDXGIOutput, lpVtbl : IDXGIOutputVtable* do
+  struct IDXGIOutput
     GUID = LibC::GUID.new(0xae02eedb_u32, 0xc735_u16, 0x4690_u16, StaticArray[0x8d_u8, 0x52_u8, 0x5a_u8, 0x8d_u8, 0xc2_u8, 0x2_u8, 0x13_u8, 0xaa_u8])
+    getter lpVtbl : IDXGIOutputVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIOutput*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1471,31 +1503,35 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISwapChainVtable,
-    query_interface : Proc(IDXGISwapChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISwapChain*, UInt32),
-    release : Proc(IDXGISwapChain*, UInt32),
-    set_private_data : Proc(IDXGISwapChain*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGISwapChain*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGISwapChain*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGISwapChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGISwapChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present : Proc(IDXGISwapChain*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IDXGISwapChain*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_fullscreen_state : Proc(IDXGISwapChain*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_state : Proc(IDXGISwapChain*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGISwapChain*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT),
-    resize_buffers : Proc(IDXGISwapChain*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT),
-    resize_target : Proc(IDXGISwapChain*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    get_containing_output : Proc(IDXGISwapChain*, Void**, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGISwapChain*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_last_present_count : Proc(IDXGISwapChain*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISwapChainVtable
+    getter query_interface : Proc(IDXGISwapChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISwapChain*, UInt32)
+    getter release : Proc(IDXGISwapChain*, UInt32)
+    getter set_private_data : Proc(IDXGISwapChain*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGISwapChain*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGISwapChain*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGISwapChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGISwapChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present : Proc(IDXGISwapChain*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IDXGISwapChain*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fullscreen_state : Proc(IDXGISwapChain*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_state : Proc(IDXGISwapChain*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGISwapChain*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT)
+    getter resize_buffers : Proc(IDXGISwapChain*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT)
+    getter resize_target : Proc(IDXGISwapChain*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_containing_output : Proc(IDXGISwapChain*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGISwapChain*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_last_present_count : Proc(IDXGISwapChain*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @present, @get_buffer, @set_fullscreen_state, @get_fullscreen_state, @get_desc, @resize_buffers, @resize_target, @get_containing_output, @get_frame_statistics, @get_last_present_count)
+    end
+  end
 
   @[Extern]
-  record IDXGISwapChain, lpVtbl : IDXGISwapChainVtable* do
+  struct IDXGISwapChain
     GUID = LibC::GUID.new(0x310d36a0_u32, 0xd2e7_u16, 0x4c0a_u16, StaticArray[0xaa_u8, 0x4_u8, 0x6a_u8, 0x9d_u8, 0x23_u8, 0xb8_u8, 0x88_u8, 0x6a_u8])
+    getter lpVtbl : IDXGISwapChainVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISwapChain*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1554,25 +1590,29 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactoryVtable,
-    query_interface : Proc(IDXGIFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactory*, UInt32),
-    release : Proc(IDXGIFactory*, UInt32),
-    set_private_data : Proc(IDXGIFactory*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIFactory*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIFactory*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters : Proc(IDXGIFactory*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_window_association : Proc(IDXGIFactory*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT),
-    get_window_association : Proc(IDXGIFactory*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    create_swap_chain : Proc(IDXGIFactory*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_software_adapter : Proc(IDXGIFactory*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIFactoryVtable
+    getter query_interface : Proc(IDXGIFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactory*, UInt32)
+    getter release : Proc(IDXGIFactory*, UInt32)
+    getter set_private_data : Proc(IDXGIFactory*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIFactory*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIFactory*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters : Proc(IDXGIFactory*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_window_association : Proc(IDXGIFactory*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_window_association : Proc(IDXGIFactory*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain : Proc(IDXGIFactory*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_software_adapter : Proc(IDXGIFactory*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_adapters, @make_window_association, @get_window_association, @create_swap_chain, @create_software_adapter)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactory, lpVtbl : IDXGIFactoryVtable* do
+  struct IDXGIFactory
     GUID = LibC::GUID.new(0x7b7166ec_u32, 0x21c7_u16, 0x44ae_u16, StaticArray[0xb2_u8, 0x1a_u8, 0xc9_u8, 0xae_u8, 0x32_u8, 0x1a_u8, 0xe3_u8, 0x69_u8])
+    getter lpVtbl : IDXGIFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1613,25 +1653,29 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDeviceVtable,
-    query_interface : Proc(IDXGIDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDevice*, UInt32),
-    release : Proc(IDXGIDevice*, UInt32),
-    set_private_data : Proc(IDXGIDevice*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIDevice*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIDevice*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter : Proc(IDXGIDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDXGIDevice*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT),
-    query_resource_residency : Proc(IDXGIDevice*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT),
-    set_gpu_thread_priority : Proc(IDXGIDevice*, Int32, Win32cr::Foundation::HRESULT),
-    get_gpu_thread_priority : Proc(IDXGIDevice*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIDeviceVtable
+    getter query_interface : Proc(IDXGIDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDevice*, UInt32)
+    getter release : Proc(IDXGIDevice*, UInt32)
+    getter set_private_data : Proc(IDXGIDevice*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIDevice*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIDevice*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter : Proc(IDXGIDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDXGIDevice*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_resource_residency : Proc(IDXGIDevice*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_gpu_thread_priority : Proc(IDXGIDevice*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_gpu_thread_priority : Proc(IDXGIDevice*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_adapter, @create_surface, @query_resource_residency, @set_gpu_thread_priority, @get_gpu_thread_priority)
+    end
+  end
 
   @[Extern]
-  record IDXGIDevice, lpVtbl : IDXGIDeviceVtable* do
+  struct IDXGIDevice
     GUID = LibC::GUID.new(0x54ec77fa_u32, 0x1377_u16, 0x44e6_u16, StaticArray[0x8c_u8, 0x32_u8, 0x88_u8, 0xfd_u8, 0x5f_u8, 0x44_u8, 0xc8_u8, 0x4c_u8])
+    getter lpVtbl : IDXGIDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1672,27 +1716,31 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactory1Vtable,
-    query_interface : Proc(IDXGIFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactory1*, UInt32),
-    release : Proc(IDXGIFactory1*, UInt32),
-    set_private_data : Proc(IDXGIFactory1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIFactory1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIFactory1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters : Proc(IDXGIFactory1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_window_association : Proc(IDXGIFactory1*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT),
-    get_window_association : Proc(IDXGIFactory1*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    create_swap_chain : Proc(IDXGIFactory1*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_software_adapter : Proc(IDXGIFactory1*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters1 : Proc(IDXGIFactory1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    is_current : Proc(IDXGIFactory1*, Win32cr::Foundation::BOOL)
-
+  struct IDXGIFactory1Vtable
+    getter query_interface : Proc(IDXGIFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactory1*, UInt32)
+    getter release : Proc(IDXGIFactory1*, UInt32)
+    getter set_private_data : Proc(IDXGIFactory1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIFactory1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIFactory1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters : Proc(IDXGIFactory1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_window_association : Proc(IDXGIFactory1*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_window_association : Proc(IDXGIFactory1*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain : Proc(IDXGIFactory1*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_software_adapter : Proc(IDXGIFactory1*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters1 : Proc(IDXGIFactory1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_current : Proc(IDXGIFactory1*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_adapters, @make_window_association, @get_window_association, @create_swap_chain, @create_software_adapter, @enum_adapters1, @is_current)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactory1, lpVtbl : IDXGIFactory1Vtable* do
+  struct IDXGIFactory1
     GUID = LibC::GUID.new(0x770aae78_u32, 0xf26f_u16, 0x4dba_u16, StaticArray[0xa8_u8, 0x29_u8, 0x25_u8, 0x3c_u8, 0x83_u8, 0xd1_u8, 0xb3_u8, 0x87_u8])
+    getter lpVtbl : IDXGIFactory1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactory1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1739,24 +1787,28 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIAdapter1Vtable,
-    query_interface : Proc(IDXGIAdapter1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIAdapter1*, UInt32),
-    release : Proc(IDXGIAdapter1*, UInt32),
-    set_private_data : Proc(IDXGIAdapter1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIAdapter1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIAdapter1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIAdapter1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_outputs : Proc(IDXGIAdapter1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIAdapter1*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT),
-    check_interface_support : Proc(IDXGIAdapter1*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGIAdapter1*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIAdapter1Vtable
+    getter query_interface : Proc(IDXGIAdapter1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIAdapter1*, UInt32)
+    getter release : Proc(IDXGIAdapter1*, UInt32)
+    getter set_private_data : Proc(IDXGIAdapter1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIAdapter1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIAdapter1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIAdapter1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_outputs : Proc(IDXGIAdapter1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIAdapter1*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT)
+    getter check_interface_support : Proc(IDXGIAdapter1*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGIAdapter1*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_outputs, @get_desc, @check_interface_support, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record IDXGIAdapter1, lpVtbl : IDXGIAdapter1Vtable* do
+  struct IDXGIAdapter1
     GUID = LibC::GUID.new(0x29038f61_u32, 0x3839_u16, 0x4626_u16, StaticArray[0x91_u8, 0xfd_u8, 0x8_u8, 0x68_u8, 0x79_u8, 0x1_u8, 0x1a_u8, 0x5_u8])
+    getter lpVtbl : IDXGIAdapter1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIAdapter1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1794,27 +1846,31 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDevice1Vtable,
-    query_interface : Proc(IDXGIDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDevice1*, UInt32),
-    release : Proc(IDXGIDevice1*, UInt32),
-    set_private_data : Proc(IDXGIDevice1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIDevice1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIDevice1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter : Proc(IDXGIDevice1*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDXGIDevice1*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT),
-    query_resource_residency : Proc(IDXGIDevice1*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT),
-    set_gpu_thread_priority : Proc(IDXGIDevice1*, Int32, Win32cr::Foundation::HRESULT),
-    get_gpu_thread_priority : Proc(IDXGIDevice1*, Int32*, Win32cr::Foundation::HRESULT),
-    set_maximum_frame_latency : Proc(IDXGIDevice1*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_frame_latency : Proc(IDXGIDevice1*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIDevice1Vtable
+    getter query_interface : Proc(IDXGIDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDevice1*, UInt32)
+    getter release : Proc(IDXGIDevice1*, UInt32)
+    getter set_private_data : Proc(IDXGIDevice1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIDevice1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIDevice1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter : Proc(IDXGIDevice1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDXGIDevice1*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_resource_residency : Proc(IDXGIDevice1*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_gpu_thread_priority : Proc(IDXGIDevice1*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_gpu_thread_priority : Proc(IDXGIDevice1*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_frame_latency : Proc(IDXGIDevice1*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_frame_latency : Proc(IDXGIDevice1*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_adapter, @create_surface, @query_resource_residency, @set_gpu_thread_priority, @get_gpu_thread_priority, @set_maximum_frame_latency, @get_maximum_frame_latency)
+    end
+  end
 
   @[Extern]
-  record IDXGIDevice1, lpVtbl : IDXGIDevice1Vtable* do
+  struct IDXGIDevice1
     GUID = LibC::GUID.new(0x77db970f_u32, 0x6276_u16, 0x48ba_u16, StaticArray[0xba_u8, 0x28_u8, 0x7_u8, 0x1_u8, 0x43_u8, 0xb4_u8, 0x39_u8, 0x2c_u8])
+    getter lpVtbl : IDXGIDevice1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDevice1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1861,18 +1917,22 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDisplayControlVtable,
-    query_interface : Proc(IDXGIDisplayControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDisplayControl*, UInt32),
-    release : Proc(IDXGIDisplayControl*, UInt32),
-    is_stereo_enabled : Proc(IDXGIDisplayControl*, Win32cr::Foundation::BOOL),
-    set_stereo_enabled : Proc(IDXGIDisplayControl*, Win32cr::Foundation::BOOL, Void)
-
+  struct IDXGIDisplayControlVtable
+    getter query_interface : Proc(IDXGIDisplayControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDisplayControl*, UInt32)
+    getter release : Proc(IDXGIDisplayControl*, UInt32)
+    getter is_stereo_enabled : Proc(IDXGIDisplayControl*, Win32cr::Foundation::BOOL)
+    getter set_stereo_enabled : Proc(IDXGIDisplayControl*, Win32cr::Foundation::BOOL, Void)
+    def initialize(@query_interface, @add_ref, @release, @is_stereo_enabled, @set_stereo_enabled)
+    end
+  end
 
   @[Extern]
-  record IDXGIDisplayControl, lpVtbl : IDXGIDisplayControlVtable* do
+  struct IDXGIDisplayControl
     GUID = LibC::GUID.new(0xea9dbf1a_u32, 0xc88e_u16, 0x4486_u16, StaticArray[0x85_u8, 0x4a_u8, 0x98_u8, 0xaa_u8, 0x1_u8, 0x38_u8, 0xf3_u8, 0xc_u8])
+    getter lpVtbl : IDXGIDisplayControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDisplayControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1892,28 +1952,32 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIOutputDuplicationVtable,
-    query_interface : Proc(IDXGIOutputDuplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIOutputDuplication*, UInt32),
-    release : Proc(IDXGIOutputDuplication*, UInt32),
-    set_private_data : Proc(IDXGIOutputDuplication*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIOutputDuplication*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIOutputDuplication*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIOutputDuplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIOutputDuplication*, Win32cr::Graphics::Dxgi::DXGI_OUTDUPL_DESC*, Void),
-    acquire_next_frame : Proc(IDXGIOutputDuplication*, UInt32, Win32cr::Graphics::Dxgi::DXGI_OUTDUPL_FRAME_INFO*, Void**, Win32cr::Foundation::HRESULT),
-    get_frame_dirty_rects : Proc(IDXGIOutputDuplication*, UInt32, Win32cr::Foundation::RECT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_frame_move_rects : Proc(IDXGIOutputDuplication*, UInt32, Win32cr::Graphics::Dxgi::DXGI_OUTDUPL_MOVE_RECT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_frame_pointer_shape : Proc(IDXGIOutputDuplication*, UInt32, Void*, UInt32*, Win32cr::Graphics::Dxgi::DXGI_OUTDUPL_POINTER_SHAPE_INFO*, Win32cr::Foundation::HRESULT),
-    map_desktop_surface : Proc(IDXGIOutputDuplication*, Win32cr::Graphics::Dxgi::DXGI_MAPPED_RECT*, Win32cr::Foundation::HRESULT),
-    un_map_desktop_surface : Proc(IDXGIOutputDuplication*, Win32cr::Foundation::HRESULT),
-    release_frame : Proc(IDXGIOutputDuplication*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIOutputDuplicationVtable
+    getter query_interface : Proc(IDXGIOutputDuplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIOutputDuplication*, UInt32)
+    getter release : Proc(IDXGIOutputDuplication*, UInt32)
+    getter set_private_data : Proc(IDXGIOutputDuplication*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIOutputDuplication*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIOutputDuplication*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIOutputDuplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIOutputDuplication*, Win32cr::Graphics::Dxgi::DXGI_OUTDUPL_DESC*, Void)
+    getter acquire_next_frame : Proc(IDXGIOutputDuplication*, UInt32, Win32cr::Graphics::Dxgi::DXGI_OUTDUPL_FRAME_INFO*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_frame_dirty_rects : Proc(IDXGIOutputDuplication*, UInt32, Win32cr::Foundation::RECT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_frame_move_rects : Proc(IDXGIOutputDuplication*, UInt32, Win32cr::Graphics::Dxgi::DXGI_OUTDUPL_MOVE_RECT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_frame_pointer_shape : Proc(IDXGIOutputDuplication*, UInt32, Void*, UInt32*, Win32cr::Graphics::Dxgi::DXGI_OUTDUPL_POINTER_SHAPE_INFO*, Win32cr::Foundation::HRESULT)
+    getter map_desktop_surface : Proc(IDXGIOutputDuplication*, Win32cr::Graphics::Dxgi::DXGI_MAPPED_RECT*, Win32cr::Foundation::HRESULT)
+    getter un_map_desktop_surface : Proc(IDXGIOutputDuplication*, Win32cr::Foundation::HRESULT)
+    getter release_frame : Proc(IDXGIOutputDuplication*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_desc, @acquire_next_frame, @get_frame_dirty_rects, @get_frame_move_rects, @get_frame_pointer_shape, @map_desktop_surface, @un_map_desktop_surface, @release_frame)
+    end
+  end
 
   @[Extern]
-  record IDXGIOutputDuplication, lpVtbl : IDXGIOutputDuplicationVtable* do
+  struct IDXGIOutputDuplication
     GUID = LibC::GUID.new(0x191cfac3_u32, 0xa341_u16, 0x470d_u16, StaticArray[0xb2_u8, 0x6e_u8, 0xa8_u8, 0x64_u8, 0xf4_u8, 0x28_u8, 0x31_u8, 0x9c_u8])
+    getter lpVtbl : IDXGIOutputDuplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIOutputDuplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1963,27 +2027,31 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISurface2Vtable,
-    query_interface : Proc(IDXGISurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISurface2*, UInt32),
-    release : Proc(IDXGISurface2*, UInt32),
-    set_private_data : Proc(IDXGISurface2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGISurface2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGISurface2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGISurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGISurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGISurface2*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, Win32cr::Foundation::HRESULT),
-    map : Proc(IDXGISurface2*, Win32cr::Graphics::Dxgi::DXGI_MAPPED_RECT*, Win32cr::Graphics::Dxgi::DXGI_MAP_FLAGS, Win32cr::Foundation::HRESULT),
-    unmap : Proc(IDXGISurface2*, Win32cr::Foundation::HRESULT),
-    get_dc : Proc(IDXGISurface2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT),
-    release_dc : Proc(IDXGISurface2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(IDXGISurface2*, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISurface2Vtable
+    getter query_interface : Proc(IDXGISurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISurface2*, UInt32)
+    getter release : Proc(IDXGISurface2*, UInt32)
+    getter set_private_data : Proc(IDXGISurface2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGISurface2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGISurface2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGISurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGISurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGISurface2*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, Win32cr::Foundation::HRESULT)
+    getter map : Proc(IDXGISurface2*, Win32cr::Graphics::Dxgi::DXGI_MAPPED_RECT*, Win32cr::Graphics::Dxgi::DXGI_MAP_FLAGS, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(IDXGISurface2*, Win32cr::Foundation::HRESULT)
+    getter get_dc : Proc(IDXGISurface2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT)
+    getter release_dc : Proc(IDXGISurface2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(IDXGISurface2*, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @get_desc, @map, @unmap, @get_dc, @release_dc, @get_resource)
+    end
+  end
 
   @[Extern]
-  record IDXGISurface2, lpVtbl : IDXGISurface2Vtable* do
+  struct IDXGISurface2
     GUID = LibC::GUID.new(0xaba496dd_u32, 0xb617_u16, 0x4cb8_u16, StaticArray[0xa8_u8, 0x66_u8, 0xbc_u8, 0x44_u8, 0xd7_u8, 0xeb_u8, 0x1f_u8, 0xa2_u8])
+    getter lpVtbl : IDXGISurface2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISurface2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2030,27 +2098,31 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIResource1Vtable,
-    query_interface : Proc(IDXGIResource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIResource1*, UInt32),
-    release : Proc(IDXGIResource1*, UInt32),
-    set_private_data : Proc(IDXGIResource1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIResource1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIResource1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIResource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGIResource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_shared_handle : Proc(IDXGIResource1*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_usage : Proc(IDXGIResource1*, Win32cr::Graphics::Dxgi::DXGI_USAGE*, Win32cr::Foundation::HRESULT),
-    set_eviction_priority : Proc(IDXGIResource1*, Win32cr::Graphics::Dxgi::DXGI_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT),
-    get_eviction_priority : Proc(IDXGIResource1*, Win32cr::Graphics::Dxgi::DXGI_RESOURCE_PRIORITY*, Win32cr::Foundation::HRESULT),
-    create_subresource_surface : Proc(IDXGIResource1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_handle : Proc(IDXGIResource1*, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIResource1Vtable
+    getter query_interface : Proc(IDXGIResource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIResource1*, UInt32)
+    getter release : Proc(IDXGIResource1*, UInt32)
+    getter set_private_data : Proc(IDXGIResource1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIResource1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIResource1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIResource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGIResource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_shared_handle : Proc(IDXGIResource1*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_usage : Proc(IDXGIResource1*, Win32cr::Graphics::Dxgi::DXGI_USAGE*, Win32cr::Foundation::HRESULT)
+    getter set_eviction_priority : Proc(IDXGIResource1*, Win32cr::Graphics::Dxgi::DXGI_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter get_eviction_priority : Proc(IDXGIResource1*, Win32cr::Graphics::Dxgi::DXGI_RESOURCE_PRIORITY*, Win32cr::Foundation::HRESULT)
+    getter create_subresource_surface : Proc(IDXGIResource1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_handle : Proc(IDXGIResource1*, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @get_shared_handle, @get_usage, @set_eviction_priority, @get_eviction_priority, @create_subresource_surface, @create_shared_handle)
+    end
+  end
 
   @[Extern]
-  record IDXGIResource1, lpVtbl : IDXGIResource1Vtable* do
+  struct IDXGIResource1
     GUID = LibC::GUID.new(0x30961379_u32, 0x4609_u16, 0x4a41_u16, StaticArray[0x99_u8, 0x8e_u8, 0x54_u8, 0xfe_u8, 0x56_u8, 0x7e_u8, 0xe0_u8, 0xc1_u8])
+    getter lpVtbl : IDXGIResource1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIResource1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2097,30 +2169,34 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDevice2Vtable,
-    query_interface : Proc(IDXGIDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDevice2*, UInt32),
-    release : Proc(IDXGIDevice2*, UInt32),
-    set_private_data : Proc(IDXGIDevice2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIDevice2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIDevice2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter : Proc(IDXGIDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDXGIDevice2*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT),
-    query_resource_residency : Proc(IDXGIDevice2*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT),
-    set_gpu_thread_priority : Proc(IDXGIDevice2*, Int32, Win32cr::Foundation::HRESULT),
-    get_gpu_thread_priority : Proc(IDXGIDevice2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_maximum_frame_latency : Proc(IDXGIDevice2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_frame_latency : Proc(IDXGIDevice2*, UInt32*, Win32cr::Foundation::HRESULT),
-    offer_resources : Proc(IDXGIDevice2*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT),
-    reclaim_resources : Proc(IDXGIDevice2*, UInt32, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    enqueue_set_event : Proc(IDXGIDevice2*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIDevice2Vtable
+    getter query_interface : Proc(IDXGIDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDevice2*, UInt32)
+    getter release : Proc(IDXGIDevice2*, UInt32)
+    getter set_private_data : Proc(IDXGIDevice2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIDevice2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIDevice2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter : Proc(IDXGIDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDXGIDevice2*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_resource_residency : Proc(IDXGIDevice2*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_gpu_thread_priority : Proc(IDXGIDevice2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_gpu_thread_priority : Proc(IDXGIDevice2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_frame_latency : Proc(IDXGIDevice2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_frame_latency : Proc(IDXGIDevice2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter offer_resources : Proc(IDXGIDevice2*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter reclaim_resources : Proc(IDXGIDevice2*, UInt32, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter enqueue_set_event : Proc(IDXGIDevice2*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_adapter, @create_surface, @query_resource_residency, @set_gpu_thread_priority, @get_gpu_thread_priority, @set_maximum_frame_latency, @get_maximum_frame_latency, @offer_resources, @reclaim_resources, @enqueue_set_event)
+    end
+  end
 
   @[Extern]
-  record IDXGIDevice2, lpVtbl : IDXGIDevice2Vtable* do
+  struct IDXGIDevice2
     GUID = LibC::GUID.new(0x5008617_u32, 0xfbfd_u16, 0x4051_u16, StaticArray[0xa7_u8, 0x90_u8, 0x14_u8, 0x48_u8, 0x84_u8, 0xb4_u8, 0xf6_u8, 0xa9_u8])
+    getter lpVtbl : IDXGIDevice2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDevice2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2176,42 +2252,46 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISwapChain1Vtable,
-    query_interface : Proc(IDXGISwapChain1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISwapChain1*, UInt32),
-    release : Proc(IDXGISwapChain1*, UInt32),
-    set_private_data : Proc(IDXGISwapChain1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGISwapChain1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGISwapChain1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGISwapChain1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGISwapChain1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present : Proc(IDXGISwapChain1*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IDXGISwapChain1*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_fullscreen_state : Proc(IDXGISwapChain1*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_state : Proc(IDXGISwapChain1*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT),
-    resize_buffers : Proc(IDXGISwapChain1*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT),
-    resize_target : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    get_containing_output : Proc(IDXGISwapChain1*, Void**, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_last_present_count : Proc(IDXGISwapChain1*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_desc : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT),
-    get_hwnd : Proc(IDXGISwapChain1*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_core_window : Proc(IDXGISwapChain1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present1 : Proc(IDXGISwapChain1*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    is_temporary_mono_supported : Proc(IDXGISwapChain1*, Win32cr::Foundation::BOOL),
-    get_restrict_to_output : Proc(IDXGISwapChain1*, Void**, Win32cr::Foundation::HRESULT),
-    set_background_color : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    get_background_color : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    set_rotation : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT),
-    get_rotation : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISwapChain1Vtable
+    getter query_interface : Proc(IDXGISwapChain1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISwapChain1*, UInt32)
+    getter release : Proc(IDXGISwapChain1*, UInt32)
+    getter set_private_data : Proc(IDXGISwapChain1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGISwapChain1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGISwapChain1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGISwapChain1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGISwapChain1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present : Proc(IDXGISwapChain1*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IDXGISwapChain1*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fullscreen_state : Proc(IDXGISwapChain1*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_state : Proc(IDXGISwapChain1*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT)
+    getter resize_buffers : Proc(IDXGISwapChain1*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT)
+    getter resize_target : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_containing_output : Proc(IDXGISwapChain1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_last_present_count : Proc(IDXGISwapChain1*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_desc : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_hwnd : Proc(IDXGISwapChain1*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_core_window : Proc(IDXGISwapChain1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present1 : Proc(IDXGISwapChain1*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter is_temporary_mono_supported : Proc(IDXGISwapChain1*, Win32cr::Foundation::BOOL)
+    getter get_restrict_to_output : Proc(IDXGISwapChain1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_background_color : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter get_background_color : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter set_rotation : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT)
+    getter get_rotation : Proc(IDXGISwapChain1*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @present, @get_buffer, @set_fullscreen_state, @get_fullscreen_state, @get_desc, @resize_buffers, @resize_target, @get_containing_output, @get_frame_statistics, @get_last_present_count, @get_desc1, @get_fullscreen_desc, @get_hwnd, @get_core_window, @present1, @is_temporary_mono_supported, @get_restrict_to_output, @set_background_color, @get_background_color, @set_rotation, @get_rotation)
+    end
+  end
 
   @[Extern]
-  record IDXGISwapChain1, lpVtbl : IDXGISwapChain1Vtable* do
+  struct IDXGISwapChain1
     GUID = LibC::GUID.new(0x790a45f7_u32, 0xd42_u16, 0x4876_u16, StaticArray[0x98_u8, 0x3a_u8, 0xa_u8, 0x55_u8, 0xcf_u8, 0xe6_u8, 0xf4_u8, 0xaa_u8])
+    getter lpVtbl : IDXGISwapChain1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISwapChain1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2303,38 +2383,42 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactory2Vtable,
-    query_interface : Proc(IDXGIFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactory2*, UInt32),
-    release : Proc(IDXGIFactory2*, UInt32),
-    set_private_data : Proc(IDXGIFactory2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIFactory2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIFactory2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters : Proc(IDXGIFactory2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_window_association : Proc(IDXGIFactory2*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT),
-    get_window_association : Proc(IDXGIFactory2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    create_swap_chain : Proc(IDXGIFactory2*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_software_adapter : Proc(IDXGIFactory2*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters1 : Proc(IDXGIFactory2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    is_current : Proc(IDXGIFactory2*, Win32cr::Foundation::BOOL),
-    is_windowed_stereo_enabled : Proc(IDXGIFactory2*, Win32cr::Foundation::BOOL),
-    create_swap_chain_for_hwnd : Proc(IDXGIFactory2*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_core_window : Proc(IDXGIFactory2*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_shared_resource_adapter_luid : Proc(IDXGIFactory2*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_window : Proc(IDXGIFactory2*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_event : Proc(IDXGIFactory2*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_stereo_status : Proc(IDXGIFactory2*, UInt32, Void),
-    register_occlusion_status_window : Proc(IDXGIFactory2*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_occlusion_status_event : Proc(IDXGIFactory2*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_occlusion_status : Proc(IDXGIFactory2*, UInt32, Void),
-    create_swap_chain_for_composition : Proc(IDXGIFactory2*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIFactory2Vtable
+    getter query_interface : Proc(IDXGIFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactory2*, UInt32)
+    getter release : Proc(IDXGIFactory2*, UInt32)
+    getter set_private_data : Proc(IDXGIFactory2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIFactory2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIFactory2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters : Proc(IDXGIFactory2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_window_association : Proc(IDXGIFactory2*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_window_association : Proc(IDXGIFactory2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain : Proc(IDXGIFactory2*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_software_adapter : Proc(IDXGIFactory2*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters1 : Proc(IDXGIFactory2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_current : Proc(IDXGIFactory2*, Win32cr::Foundation::BOOL)
+    getter is_windowed_stereo_enabled : Proc(IDXGIFactory2*, Win32cr::Foundation::BOOL)
+    getter create_swap_chain_for_hwnd : Proc(IDXGIFactory2*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_core_window : Proc(IDXGIFactory2*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_shared_resource_adapter_luid : Proc(IDXGIFactory2*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_window : Proc(IDXGIFactory2*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_event : Proc(IDXGIFactory2*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_stereo_status : Proc(IDXGIFactory2*, UInt32, Void)
+    getter register_occlusion_status_window : Proc(IDXGIFactory2*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_occlusion_status_event : Proc(IDXGIFactory2*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_occlusion_status : Proc(IDXGIFactory2*, UInt32, Void)
+    getter create_swap_chain_for_composition : Proc(IDXGIFactory2*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_adapters, @make_window_association, @get_window_association, @create_swap_chain, @create_software_adapter, @enum_adapters1, @is_current, @is_windowed_stereo_enabled, @create_swap_chain_for_hwnd, @create_swap_chain_for_core_window, @get_shared_resource_adapter_luid, @register_stereo_status_window, @register_stereo_status_event, @unregister_stereo_status, @register_occlusion_status_window, @register_occlusion_status_event, @unregister_occlusion_status, @create_swap_chain_for_composition)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactory2, lpVtbl : IDXGIFactory2Vtable* do
+  struct IDXGIFactory2
     GUID = LibC::GUID.new(0x50c83a1c_u32, 0xe072_u16, 0x4c48_u16, StaticArray[0x87_u8, 0xb0_u8, 0x36_u8, 0x30_u8, 0xfa_u8, 0x36_u8, 0xa6_u8, 0xd0_u8])
+    getter lpVtbl : IDXGIFactory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2414,25 +2498,29 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIAdapter2Vtable,
-    query_interface : Proc(IDXGIAdapter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIAdapter2*, UInt32),
-    release : Proc(IDXGIAdapter2*, UInt32),
-    set_private_data : Proc(IDXGIAdapter2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIAdapter2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIAdapter2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIAdapter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_outputs : Proc(IDXGIAdapter2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIAdapter2*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT),
-    check_interface_support : Proc(IDXGIAdapter2*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGIAdapter2*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT),
-    get_desc2 : Proc(IDXGIAdapter2*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC2*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIAdapter2Vtable
+    getter query_interface : Proc(IDXGIAdapter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIAdapter2*, UInt32)
+    getter release : Proc(IDXGIAdapter2*, UInt32)
+    getter set_private_data : Proc(IDXGIAdapter2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIAdapter2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIAdapter2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIAdapter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_outputs : Proc(IDXGIAdapter2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIAdapter2*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT)
+    getter check_interface_support : Proc(IDXGIAdapter2*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGIAdapter2*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_desc2 : Proc(IDXGIAdapter2*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_outputs, @get_desc, @check_interface_support, @get_desc1, @get_desc2)
+    end
+  end
 
   @[Extern]
-  record IDXGIAdapter2, lpVtbl : IDXGIAdapter2Vtable* do
+  struct IDXGIAdapter2
     GUID = LibC::GUID.new(0xaa1ae0a_u32, 0xfa0e_u16, 0x4b84_u16, StaticArray[0x86_u8, 0x44_u8, 0xe0_u8, 0x5f_u8, 0xf8_u8, 0xe5_u8, 0xac_u8, 0xb5_u8])
+    getter lpVtbl : IDXGIAdapter2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIAdapter2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2473,36 +2561,40 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIOutput1Vtable,
-    query_interface : Proc(IDXGIOutput1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIOutput1*, UInt32),
-    release : Proc(IDXGIOutput1*, UInt32),
-    set_private_data : Proc(IDXGIOutput1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIOutput1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIOutput1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIOutput1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT),
-    wait_for_v_blank : Proc(IDXGIOutput1*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IDXGIOutput1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    release_ownership : Proc(IDXGIOutput1*, Void),
-    get_gamma_control_capabilities : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    set_gamma_control : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    get_gamma_control : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    set_display_surface : Proc(IDXGIOutput1*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data : Proc(IDXGIOutput1*, Void*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list1 : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode1 : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data1 : Proc(IDXGIOutput1*, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_output : Proc(IDXGIOutput1*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIOutput1Vtable
+    getter query_interface : Proc(IDXGIOutput1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIOutput1*, UInt32)
+    getter release : Proc(IDXGIOutput1*, UInt32)
+    getter set_private_data : Proc(IDXGIOutput1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIOutput1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIOutput1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIOutput1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT)
+    getter wait_for_v_blank : Proc(IDXGIOutput1*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IDXGIOutput1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter release_ownership : Proc(IDXGIOutput1*, Void)
+    getter get_gamma_control_capabilities : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter set_gamma_control : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter get_gamma_control : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter set_display_surface : Proc(IDXGIOutput1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data : Proc(IDXGIOutput1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list1 : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode1 : Proc(IDXGIOutput1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data1 : Proc(IDXGIOutput1*, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_output : Proc(IDXGIOutput1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_desc, @get_display_mode_list, @find_closest_matching_mode, @wait_for_v_blank, @take_ownership, @release_ownership, @get_gamma_control_capabilities, @set_gamma_control, @get_gamma_control, @set_display_surface, @get_display_surface_data, @get_frame_statistics, @get_display_mode_list1, @find_closest_matching_mode1, @get_display_surface_data1, @duplicate_output)
+    end
+  end
 
   @[Extern]
-  record IDXGIOutput1, lpVtbl : IDXGIOutput1Vtable* do
+  struct IDXGIOutput1
     GUID = LibC::GUID.new(0xcddea8_u32, 0x939b_u16, 0x4b83_u16, StaticArray[0xa3_u8, 0x40_u8, 0xa6_u8, 0x85_u8, 0x22_u8, 0x66_u8, 0x66_u8, 0xcc_u8])
+    getter lpVtbl : IDXGIOutput1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIOutput1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2576,31 +2668,35 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDevice3Vtable,
-    query_interface : Proc(IDXGIDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDevice3*, UInt32),
-    release : Proc(IDXGIDevice3*, UInt32),
-    set_private_data : Proc(IDXGIDevice3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIDevice3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIDevice3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter : Proc(IDXGIDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDXGIDevice3*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT),
-    query_resource_residency : Proc(IDXGIDevice3*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT),
-    set_gpu_thread_priority : Proc(IDXGIDevice3*, Int32, Win32cr::Foundation::HRESULT),
-    get_gpu_thread_priority : Proc(IDXGIDevice3*, Int32*, Win32cr::Foundation::HRESULT),
-    set_maximum_frame_latency : Proc(IDXGIDevice3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_frame_latency : Proc(IDXGIDevice3*, UInt32*, Win32cr::Foundation::HRESULT),
-    offer_resources : Proc(IDXGIDevice3*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT),
-    reclaim_resources : Proc(IDXGIDevice3*, UInt32, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    enqueue_set_event : Proc(IDXGIDevice3*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    trim : Proc(IDXGIDevice3*, Void)
-
+  struct IDXGIDevice3Vtable
+    getter query_interface : Proc(IDXGIDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDevice3*, UInt32)
+    getter release : Proc(IDXGIDevice3*, UInt32)
+    getter set_private_data : Proc(IDXGIDevice3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIDevice3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIDevice3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter : Proc(IDXGIDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDXGIDevice3*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_resource_residency : Proc(IDXGIDevice3*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_gpu_thread_priority : Proc(IDXGIDevice3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_gpu_thread_priority : Proc(IDXGIDevice3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_frame_latency : Proc(IDXGIDevice3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_frame_latency : Proc(IDXGIDevice3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter offer_resources : Proc(IDXGIDevice3*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter reclaim_resources : Proc(IDXGIDevice3*, UInt32, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter enqueue_set_event : Proc(IDXGIDevice3*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter trim : Proc(IDXGIDevice3*, Void)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_adapter, @create_surface, @query_resource_residency, @set_gpu_thread_priority, @get_gpu_thread_priority, @set_maximum_frame_latency, @get_maximum_frame_latency, @offer_resources, @reclaim_resources, @enqueue_set_event, @trim)
+    end
+  end
 
   @[Extern]
-  record IDXGIDevice3, lpVtbl : IDXGIDevice3Vtable* do
+  struct IDXGIDevice3
     GUID = LibC::GUID.new(0x6007896c_u32, 0x3244_u16, 0x4afd_u16, StaticArray[0xbf_u8, 0x18_u8, 0xa6_u8, 0xd3_u8, 0xbe_u8, 0xda_u8, 0x50_u8, 0x23_u8])
+    getter lpVtbl : IDXGIDevice3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDevice3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2659,49 +2755,53 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISwapChain2Vtable,
-    query_interface : Proc(IDXGISwapChain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISwapChain2*, UInt32),
-    release : Proc(IDXGISwapChain2*, UInt32),
-    set_private_data : Proc(IDXGISwapChain2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGISwapChain2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGISwapChain2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGISwapChain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGISwapChain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present : Proc(IDXGISwapChain2*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IDXGISwapChain2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_fullscreen_state : Proc(IDXGISwapChain2*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_state : Proc(IDXGISwapChain2*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT),
-    resize_buffers : Proc(IDXGISwapChain2*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT),
-    resize_target : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    get_containing_output : Proc(IDXGISwapChain2*, Void**, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_last_present_count : Proc(IDXGISwapChain2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_desc : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT),
-    get_hwnd : Proc(IDXGISwapChain2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_core_window : Proc(IDXGISwapChain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present1 : Proc(IDXGISwapChain2*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    is_temporary_mono_supported : Proc(IDXGISwapChain2*, Win32cr::Foundation::BOOL),
-    get_restrict_to_output : Proc(IDXGISwapChain2*, Void**, Win32cr::Foundation::HRESULT),
-    set_background_color : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    get_background_color : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    set_rotation : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT),
-    get_rotation : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT),
-    set_source_size : Proc(IDXGISwapChain2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_source_size : Proc(IDXGISwapChain2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_maximum_frame_latency : Proc(IDXGISwapChain2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_frame_latency : Proc(IDXGISwapChain2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_frame_latency_waitable_object : Proc(IDXGISwapChain2*, Win32cr::Foundation::HANDLE),
-    set_matrix_transform : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    get_matrix_transform : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISwapChain2Vtable
+    getter query_interface : Proc(IDXGISwapChain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISwapChain2*, UInt32)
+    getter release : Proc(IDXGISwapChain2*, UInt32)
+    getter set_private_data : Proc(IDXGISwapChain2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGISwapChain2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGISwapChain2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGISwapChain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGISwapChain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present : Proc(IDXGISwapChain2*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IDXGISwapChain2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fullscreen_state : Proc(IDXGISwapChain2*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_state : Proc(IDXGISwapChain2*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT)
+    getter resize_buffers : Proc(IDXGISwapChain2*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT)
+    getter resize_target : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_containing_output : Proc(IDXGISwapChain2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_last_present_count : Proc(IDXGISwapChain2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_desc : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_hwnd : Proc(IDXGISwapChain2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_core_window : Proc(IDXGISwapChain2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present1 : Proc(IDXGISwapChain2*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter is_temporary_mono_supported : Proc(IDXGISwapChain2*, Win32cr::Foundation::BOOL)
+    getter get_restrict_to_output : Proc(IDXGISwapChain2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_background_color : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter get_background_color : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter set_rotation : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT)
+    getter get_rotation : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT)
+    getter set_source_size : Proc(IDXGISwapChain2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_source_size : Proc(IDXGISwapChain2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_frame_latency : Proc(IDXGISwapChain2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_frame_latency : Proc(IDXGISwapChain2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_frame_latency_waitable_object : Proc(IDXGISwapChain2*, Win32cr::Foundation::HANDLE)
+    getter set_matrix_transform : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter get_matrix_transform : Proc(IDXGISwapChain2*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @present, @get_buffer, @set_fullscreen_state, @get_fullscreen_state, @get_desc, @resize_buffers, @resize_target, @get_containing_output, @get_frame_statistics, @get_last_present_count, @get_desc1, @get_fullscreen_desc, @get_hwnd, @get_core_window, @present1, @is_temporary_mono_supported, @get_restrict_to_output, @set_background_color, @get_background_color, @set_rotation, @get_rotation, @set_source_size, @get_source_size, @set_maximum_frame_latency, @get_maximum_frame_latency, @get_frame_latency_waitable_object, @set_matrix_transform, @get_matrix_transform)
+    end
+  end
 
   @[Extern]
-  record IDXGISwapChain2, lpVtbl : IDXGISwapChain2Vtable* do
+  struct IDXGISwapChain2
     GUID = LibC::GUID.new(0xa8be2ac4_u32, 0x199f_u16, 0x4946_u16, StaticArray[0xb3_u8, 0x31_u8, 0x79_u8, 0x59_u8, 0x9f_u8, 0xb9_u8, 0x8d_u8, 0xe7_u8])
+    getter lpVtbl : IDXGISwapChain2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISwapChain2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2814,37 +2914,41 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIOutput2Vtable,
-    query_interface : Proc(IDXGIOutput2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIOutput2*, UInt32),
-    release : Proc(IDXGIOutput2*, UInt32),
-    set_private_data : Proc(IDXGIOutput2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIOutput2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIOutput2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIOutput2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT),
-    wait_for_v_blank : Proc(IDXGIOutput2*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IDXGIOutput2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    release_ownership : Proc(IDXGIOutput2*, Void),
-    get_gamma_control_capabilities : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    set_gamma_control : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    get_gamma_control : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    set_display_surface : Proc(IDXGIOutput2*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data : Proc(IDXGIOutput2*, Void*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list1 : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode1 : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data1 : Proc(IDXGIOutput2*, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_output : Proc(IDXGIOutput2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    supports_overlays : Proc(IDXGIOutput2*, Win32cr::Foundation::BOOL)
-
+  struct IDXGIOutput2Vtable
+    getter query_interface : Proc(IDXGIOutput2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIOutput2*, UInt32)
+    getter release : Proc(IDXGIOutput2*, UInt32)
+    getter set_private_data : Proc(IDXGIOutput2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIOutput2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIOutput2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIOutput2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT)
+    getter wait_for_v_blank : Proc(IDXGIOutput2*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IDXGIOutput2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter release_ownership : Proc(IDXGIOutput2*, Void)
+    getter get_gamma_control_capabilities : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter set_gamma_control : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter get_gamma_control : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter set_display_surface : Proc(IDXGIOutput2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data : Proc(IDXGIOutput2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list1 : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode1 : Proc(IDXGIOutput2*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data1 : Proc(IDXGIOutput2*, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_output : Proc(IDXGIOutput2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter supports_overlays : Proc(IDXGIOutput2*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_desc, @get_display_mode_list, @find_closest_matching_mode, @wait_for_v_blank, @take_ownership, @release_ownership, @get_gamma_control_capabilities, @set_gamma_control, @get_gamma_control, @set_display_surface, @get_display_surface_data, @get_frame_statistics, @get_display_mode_list1, @find_closest_matching_mode1, @get_display_surface_data1, @duplicate_output, @supports_overlays)
+    end
+  end
 
   @[Extern]
-  record IDXGIOutput2, lpVtbl : IDXGIOutput2Vtable* do
+  struct IDXGIOutput2
     GUID = LibC::GUID.new(0x595e39d1_u32, 0x2724_u16, 0x4663_u16, StaticArray[0x99_u8, 0xb1_u8, 0xda_u8, 0x96_u8, 0x9d_u8, 0xe2_u8, 0x83_u8, 0x64_u8])
+    getter lpVtbl : IDXGIOutput2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIOutput2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2921,39 +3025,43 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactory3Vtable,
-    query_interface : Proc(IDXGIFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactory3*, UInt32),
-    release : Proc(IDXGIFactory3*, UInt32),
-    set_private_data : Proc(IDXGIFactory3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIFactory3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIFactory3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters : Proc(IDXGIFactory3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_window_association : Proc(IDXGIFactory3*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT),
-    get_window_association : Proc(IDXGIFactory3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    create_swap_chain : Proc(IDXGIFactory3*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_software_adapter : Proc(IDXGIFactory3*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters1 : Proc(IDXGIFactory3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    is_current : Proc(IDXGIFactory3*, Win32cr::Foundation::BOOL),
-    is_windowed_stereo_enabled : Proc(IDXGIFactory3*, Win32cr::Foundation::BOOL),
-    create_swap_chain_for_hwnd : Proc(IDXGIFactory3*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_core_window : Proc(IDXGIFactory3*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_shared_resource_adapter_luid : Proc(IDXGIFactory3*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_window : Proc(IDXGIFactory3*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_event : Proc(IDXGIFactory3*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_stereo_status : Proc(IDXGIFactory3*, UInt32, Void),
-    register_occlusion_status_window : Proc(IDXGIFactory3*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_occlusion_status_event : Proc(IDXGIFactory3*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_occlusion_status : Proc(IDXGIFactory3*, UInt32, Void),
-    create_swap_chain_for_composition : Proc(IDXGIFactory3*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_creation_flags : Proc(IDXGIFactory3*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS)
-
+  struct IDXGIFactory3Vtable
+    getter query_interface : Proc(IDXGIFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactory3*, UInt32)
+    getter release : Proc(IDXGIFactory3*, UInt32)
+    getter set_private_data : Proc(IDXGIFactory3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIFactory3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIFactory3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters : Proc(IDXGIFactory3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_window_association : Proc(IDXGIFactory3*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_window_association : Proc(IDXGIFactory3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain : Proc(IDXGIFactory3*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_software_adapter : Proc(IDXGIFactory3*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters1 : Proc(IDXGIFactory3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_current : Proc(IDXGIFactory3*, Win32cr::Foundation::BOOL)
+    getter is_windowed_stereo_enabled : Proc(IDXGIFactory3*, Win32cr::Foundation::BOOL)
+    getter create_swap_chain_for_hwnd : Proc(IDXGIFactory3*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_core_window : Proc(IDXGIFactory3*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_shared_resource_adapter_luid : Proc(IDXGIFactory3*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_window : Proc(IDXGIFactory3*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_event : Proc(IDXGIFactory3*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_stereo_status : Proc(IDXGIFactory3*, UInt32, Void)
+    getter register_occlusion_status_window : Proc(IDXGIFactory3*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_occlusion_status_event : Proc(IDXGIFactory3*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_occlusion_status : Proc(IDXGIFactory3*, UInt32, Void)
+    getter create_swap_chain_for_composition : Proc(IDXGIFactory3*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_creation_flags : Proc(IDXGIFactory3*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_adapters, @make_window_association, @get_window_association, @create_swap_chain, @create_software_adapter, @enum_adapters1, @is_current, @is_windowed_stereo_enabled, @create_swap_chain_for_hwnd, @create_swap_chain_for_core_window, @get_shared_resource_adapter_luid, @register_stereo_status_window, @register_stereo_status_event, @unregister_stereo_status, @register_occlusion_status_window, @register_occlusion_status_event, @unregister_occlusion_status, @create_swap_chain_for_composition, @get_creation_flags)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactory3, lpVtbl : IDXGIFactory3Vtable* do
+  struct IDXGIFactory3
     GUID = LibC::GUID.new(0x25483823_u32, 0xcd46_u16, 0x4c7d_u16, StaticArray[0x86_u8, 0xca_u8, 0x47_u8, 0xaa_u8, 0x95_u8, 0xb8_u8, 0x37_u8, 0xbd_u8])
+    getter lpVtbl : IDXGIFactory3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactory3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3036,25 +3144,29 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDecodeSwapChainVtable,
-    query_interface : Proc(IDXGIDecodeSwapChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDecodeSwapChain*, UInt32),
-    release : Proc(IDXGIDecodeSwapChain*, UInt32),
-    present_buffer : Proc(IDXGIDecodeSwapChain*, UInt32, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT),
-    set_source_rect : Proc(IDXGIDecodeSwapChain*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_target_rect : Proc(IDXGIDecodeSwapChain*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_dest_size : Proc(IDXGIDecodeSwapChain*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_source_rect : Proc(IDXGIDecodeSwapChain*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_target_rect : Proc(IDXGIDecodeSwapChain*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_dest_size : Proc(IDXGIDecodeSwapChain*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_color_space : Proc(IDXGIDecodeSwapChain*, Win32cr::Graphics::Dxgi::DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS, Win32cr::Foundation::HRESULT),
-    get_color_space : Proc(IDXGIDecodeSwapChain*, Win32cr::Graphics::Dxgi::DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS)
-
+  struct IDXGIDecodeSwapChainVtable
+    getter query_interface : Proc(IDXGIDecodeSwapChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDecodeSwapChain*, UInt32)
+    getter release : Proc(IDXGIDecodeSwapChain*, UInt32)
+    getter present_buffer : Proc(IDXGIDecodeSwapChain*, UInt32, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT)
+    getter set_source_rect : Proc(IDXGIDecodeSwapChain*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_target_rect : Proc(IDXGIDecodeSwapChain*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_dest_size : Proc(IDXGIDecodeSwapChain*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_source_rect : Proc(IDXGIDecodeSwapChain*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_target_rect : Proc(IDXGIDecodeSwapChain*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_dest_size : Proc(IDXGIDecodeSwapChain*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_color_space : Proc(IDXGIDecodeSwapChain*, Win32cr::Graphics::Dxgi::DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_color_space : Proc(IDXGIDecodeSwapChain*, Win32cr::Graphics::Dxgi::DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS)
+    def initialize(@query_interface, @add_ref, @release, @present_buffer, @set_source_rect, @set_target_rect, @set_dest_size, @get_source_rect, @get_target_rect, @get_dest_size, @set_color_space, @get_color_space)
+    end
+  end
 
   @[Extern]
-  record IDXGIDecodeSwapChain, lpVtbl : IDXGIDecodeSwapChainVtable* do
+  struct IDXGIDecodeSwapChain
     GUID = LibC::GUID.new(0x2633066b_u32, 0x4514_u16, 0x4c7a_u16, StaticArray[0x8f_u8, 0xd8_u8, 0x12_u8, 0xea_u8, 0x98_u8, 0x5_u8, 0x9d_u8, 0x18_u8])
+    getter lpVtbl : IDXGIDecodeSwapChainVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDecodeSwapChain*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3095,18 +3207,22 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactoryMediaVtable,
-    query_interface : Proc(IDXGIFactoryMedia*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactoryMedia*, UInt32),
-    release : Proc(IDXGIFactoryMedia*, UInt32),
-    create_swap_chain_for_composition_surface_handle : Proc(IDXGIFactoryMedia*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_decode_swap_chain_for_composition_surface_handle : Proc(IDXGIFactoryMedia*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_DECODE_SWAP_CHAIN_DESC*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIFactoryMediaVtable
+    getter query_interface : Proc(IDXGIFactoryMedia*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactoryMedia*, UInt32)
+    getter release : Proc(IDXGIFactoryMedia*, UInt32)
+    getter create_swap_chain_for_composition_surface_handle : Proc(IDXGIFactoryMedia*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decode_swap_chain_for_composition_surface_handle : Proc(IDXGIFactoryMedia*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_DECODE_SWAP_CHAIN_DESC*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_swap_chain_for_composition_surface_handle, @create_decode_swap_chain_for_composition_surface_handle)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactoryMedia, lpVtbl : IDXGIFactoryMediaVtable* do
+  struct IDXGIFactoryMedia
     GUID = LibC::GUID.new(0x41e7d1f2_u32, 0xa591_u16, 0x4f7b_u16, StaticArray[0xa2_u8, 0xe5_u8, 0xfa_u8, 0x9c_u8, 0x84_u8, 0x3e_u8, 0x1c_u8, 0x12_u8])
+    getter lpVtbl : IDXGIFactoryMediaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactoryMedia*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3126,19 +3242,23 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISwapChainMediaVtable,
-    query_interface : Proc(IDXGISwapChainMedia*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISwapChainMedia*, UInt32),
-    release : Proc(IDXGISwapChainMedia*, UInt32),
-    get_frame_statistics_media : Proc(IDXGISwapChainMedia*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS_MEDIA*, Win32cr::Foundation::HRESULT),
-    set_present_duration : Proc(IDXGISwapChainMedia*, UInt32, Win32cr::Foundation::HRESULT),
-    check_present_duration_support : Proc(IDXGISwapChainMedia*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISwapChainMediaVtable
+    getter query_interface : Proc(IDXGISwapChainMedia*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISwapChainMedia*, UInt32)
+    getter release : Proc(IDXGISwapChainMedia*, UInt32)
+    getter get_frame_statistics_media : Proc(IDXGISwapChainMedia*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS_MEDIA*, Win32cr::Foundation::HRESULT)
+    getter set_present_duration : Proc(IDXGISwapChainMedia*, UInt32, Win32cr::Foundation::HRESULT)
+    getter check_present_duration_support : Proc(IDXGISwapChainMedia*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_frame_statistics_media, @set_present_duration, @check_present_duration_support)
+    end
+  end
 
   @[Extern]
-  record IDXGISwapChainMedia, lpVtbl : IDXGISwapChainMediaVtable* do
+  struct IDXGISwapChainMedia
     GUID = LibC::GUID.new(0xdd95b90b_u32, 0xf05f_u16, 0x4f6a_u16, StaticArray[0xbd_u8, 0x65_u8, 0x25_u8, 0xbf_u8, 0xb2_u8, 0x64_u8, 0xbd_u8, 0x84_u8])
+    getter lpVtbl : IDXGISwapChainMediaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISwapChainMedia*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3161,38 +3281,42 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIOutput3Vtable,
-    query_interface : Proc(IDXGIOutput3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIOutput3*, UInt32),
-    release : Proc(IDXGIOutput3*, UInt32),
-    set_private_data : Proc(IDXGIOutput3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIOutput3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIOutput3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIOutput3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT),
-    wait_for_v_blank : Proc(IDXGIOutput3*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IDXGIOutput3*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    release_ownership : Proc(IDXGIOutput3*, Void),
-    get_gamma_control_capabilities : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    set_gamma_control : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    get_gamma_control : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    set_display_surface : Proc(IDXGIOutput3*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data : Proc(IDXGIOutput3*, Void*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list1 : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode1 : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data1 : Proc(IDXGIOutput3*, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_output : Proc(IDXGIOutput3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    supports_overlays : Proc(IDXGIOutput3*, Win32cr::Foundation::BOOL),
-    check_overlay_support : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIOutput3Vtable
+    getter query_interface : Proc(IDXGIOutput3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIOutput3*, UInt32)
+    getter release : Proc(IDXGIOutput3*, UInt32)
+    getter set_private_data : Proc(IDXGIOutput3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIOutput3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIOutput3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIOutput3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT)
+    getter wait_for_v_blank : Proc(IDXGIOutput3*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IDXGIOutput3*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter release_ownership : Proc(IDXGIOutput3*, Void)
+    getter get_gamma_control_capabilities : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter set_gamma_control : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter get_gamma_control : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter set_display_surface : Proc(IDXGIOutput3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data : Proc(IDXGIOutput3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list1 : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode1 : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data1 : Proc(IDXGIOutput3*, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_output : Proc(IDXGIOutput3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter supports_overlays : Proc(IDXGIOutput3*, Win32cr::Foundation::BOOL)
+    getter check_overlay_support : Proc(IDXGIOutput3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_desc, @get_display_mode_list, @find_closest_matching_mode, @wait_for_v_blank, @take_ownership, @release_ownership, @get_gamma_control_capabilities, @set_gamma_control, @get_gamma_control, @set_display_surface, @get_display_surface_data, @get_frame_statistics, @get_display_mode_list1, @find_closest_matching_mode1, @get_display_surface_data1, @duplicate_output, @supports_overlays, @check_overlay_support)
+    end
+  end
 
   @[Extern]
-  record IDXGIOutput3, lpVtbl : IDXGIOutput3Vtable* do
+  struct IDXGIOutput3
     GUID = LibC::GUID.new(0x8a6bb301_u32, 0x7e7e_u16, 0x41f4_u16, StaticArray[0xa8_u8, 0xe0_u8, 0x5b_u8, 0x32_u8, 0xf7_u8, 0xf9_u8, 0x9b_u8, 0x18_u8])
+    getter lpVtbl : IDXGIOutput3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIOutput3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3272,53 +3396,57 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISwapChain3Vtable,
-    query_interface : Proc(IDXGISwapChain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISwapChain3*, UInt32),
-    release : Proc(IDXGISwapChain3*, UInt32),
-    set_private_data : Proc(IDXGISwapChain3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGISwapChain3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGISwapChain3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGISwapChain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGISwapChain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present : Proc(IDXGISwapChain3*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IDXGISwapChain3*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_fullscreen_state : Proc(IDXGISwapChain3*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_state : Proc(IDXGISwapChain3*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT),
-    resize_buffers : Proc(IDXGISwapChain3*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT),
-    resize_target : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    get_containing_output : Proc(IDXGISwapChain3*, Void**, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_last_present_count : Proc(IDXGISwapChain3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_desc : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT),
-    get_hwnd : Proc(IDXGISwapChain3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_core_window : Proc(IDXGISwapChain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present1 : Proc(IDXGISwapChain3*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    is_temporary_mono_supported : Proc(IDXGISwapChain3*, Win32cr::Foundation::BOOL),
-    get_restrict_to_output : Proc(IDXGISwapChain3*, Void**, Win32cr::Foundation::HRESULT),
-    set_background_color : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    get_background_color : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    set_rotation : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT),
-    get_rotation : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT),
-    set_source_size : Proc(IDXGISwapChain3*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_source_size : Proc(IDXGISwapChain3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_maximum_frame_latency : Proc(IDXGISwapChain3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_frame_latency : Proc(IDXGISwapChain3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_frame_latency_waitable_object : Proc(IDXGISwapChain3*, Win32cr::Foundation::HANDLE),
-    set_matrix_transform : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    get_matrix_transform : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    get_current_back_buffer_index : Proc(IDXGISwapChain3*, UInt32),
-    check_color_space_support : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    set_color_space1 : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT),
-    resize_buffers1 : Proc(IDXGISwapChain3*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, UInt32*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISwapChain3Vtable
+    getter query_interface : Proc(IDXGISwapChain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISwapChain3*, UInt32)
+    getter release : Proc(IDXGISwapChain3*, UInt32)
+    getter set_private_data : Proc(IDXGISwapChain3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGISwapChain3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGISwapChain3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGISwapChain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGISwapChain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present : Proc(IDXGISwapChain3*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IDXGISwapChain3*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fullscreen_state : Proc(IDXGISwapChain3*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_state : Proc(IDXGISwapChain3*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT)
+    getter resize_buffers : Proc(IDXGISwapChain3*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT)
+    getter resize_target : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_containing_output : Proc(IDXGISwapChain3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_last_present_count : Proc(IDXGISwapChain3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_desc : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_hwnd : Proc(IDXGISwapChain3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_core_window : Proc(IDXGISwapChain3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present1 : Proc(IDXGISwapChain3*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter is_temporary_mono_supported : Proc(IDXGISwapChain3*, Win32cr::Foundation::BOOL)
+    getter get_restrict_to_output : Proc(IDXGISwapChain3*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_background_color : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter get_background_color : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter set_rotation : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT)
+    getter get_rotation : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT)
+    getter set_source_size : Proc(IDXGISwapChain3*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_source_size : Proc(IDXGISwapChain3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_frame_latency : Proc(IDXGISwapChain3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_frame_latency : Proc(IDXGISwapChain3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_frame_latency_waitable_object : Proc(IDXGISwapChain3*, Win32cr::Foundation::HANDLE)
+    getter set_matrix_transform : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter get_matrix_transform : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter get_current_back_buffer_index : Proc(IDXGISwapChain3*, UInt32)
+    getter check_color_space_support : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_color_space1 : Proc(IDXGISwapChain3*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT)
+    getter resize_buffers1 : Proc(IDXGISwapChain3*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @present, @get_buffer, @set_fullscreen_state, @get_fullscreen_state, @get_desc, @resize_buffers, @resize_target, @get_containing_output, @get_frame_statistics, @get_last_present_count, @get_desc1, @get_fullscreen_desc, @get_hwnd, @get_core_window, @present1, @is_temporary_mono_supported, @get_restrict_to_output, @set_background_color, @get_background_color, @set_rotation, @get_rotation, @set_source_size, @get_source_size, @set_maximum_frame_latency, @get_maximum_frame_latency, @get_frame_latency_waitable_object, @set_matrix_transform, @get_matrix_transform, @get_current_back_buffer_index, @check_color_space_support, @set_color_space1, @resize_buffers1)
+    end
+  end
 
   @[Extern]
-  record IDXGISwapChain3, lpVtbl : IDXGISwapChain3Vtable* do
+  struct IDXGISwapChain3
     GUID = LibC::GUID.new(0x94d99bdb_u32, 0xf1f8_u16, 0x4ab0_u16, StaticArray[0xb2_u8, 0x36_u8, 0x7d_u8, 0xa0_u8, 0x17_u8, 0xe_u8, 0xda_u8, 0xb1_u8])
+    getter lpVtbl : IDXGISwapChain3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISwapChain3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3443,39 +3571,43 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIOutput4Vtable,
-    query_interface : Proc(IDXGIOutput4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIOutput4*, UInt32),
-    release : Proc(IDXGIOutput4*, UInt32),
-    set_private_data : Proc(IDXGIOutput4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIOutput4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIOutput4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIOutput4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT),
-    wait_for_v_blank : Proc(IDXGIOutput4*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IDXGIOutput4*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    release_ownership : Proc(IDXGIOutput4*, Void),
-    get_gamma_control_capabilities : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    set_gamma_control : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    get_gamma_control : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    set_display_surface : Proc(IDXGIOutput4*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data : Proc(IDXGIOutput4*, Void*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list1 : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode1 : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data1 : Proc(IDXGIOutput4*, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_output : Proc(IDXGIOutput4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    supports_overlays : Proc(IDXGIOutput4*, Win32cr::Foundation::BOOL),
-    check_overlay_support : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    check_overlay_color_space_support : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIOutput4Vtable
+    getter query_interface : Proc(IDXGIOutput4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIOutput4*, UInt32)
+    getter release : Proc(IDXGIOutput4*, UInt32)
+    getter set_private_data : Proc(IDXGIOutput4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIOutput4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIOutput4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIOutput4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT)
+    getter wait_for_v_blank : Proc(IDXGIOutput4*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IDXGIOutput4*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter release_ownership : Proc(IDXGIOutput4*, Void)
+    getter get_gamma_control_capabilities : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter set_gamma_control : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter get_gamma_control : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter set_display_surface : Proc(IDXGIOutput4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data : Proc(IDXGIOutput4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list1 : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode1 : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data1 : Proc(IDXGIOutput4*, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_output : Proc(IDXGIOutput4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter supports_overlays : Proc(IDXGIOutput4*, Win32cr::Foundation::BOOL)
+    getter check_overlay_support : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_overlay_color_space_support : Proc(IDXGIOutput4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_desc, @get_display_mode_list, @find_closest_matching_mode, @wait_for_v_blank, @take_ownership, @release_ownership, @get_gamma_control_capabilities, @set_gamma_control, @get_gamma_control, @set_display_surface, @get_display_surface_data, @get_frame_statistics, @get_display_mode_list1, @find_closest_matching_mode1, @get_display_surface_data1, @duplicate_output, @supports_overlays, @check_overlay_support, @check_overlay_color_space_support)
+    end
+  end
 
   @[Extern]
-  record IDXGIOutput4, lpVtbl : IDXGIOutput4Vtable* do
+  struct IDXGIOutput4
     GUID = LibC::GUID.new(0xdc7dca35_u32, 0x2196_u16, 0x414d_u16, StaticArray[0x9f_u8, 0x53_u8, 0x61_u8, 0x78_u8, 0x84_u8, 0x3_u8, 0x2a_u8, 0x60_u8])
+    getter lpVtbl : IDXGIOutput4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIOutput4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3558,41 +3690,45 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactory4Vtable,
-    query_interface : Proc(IDXGIFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactory4*, UInt32),
-    release : Proc(IDXGIFactory4*, UInt32),
-    set_private_data : Proc(IDXGIFactory4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIFactory4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIFactory4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters : Proc(IDXGIFactory4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_window_association : Proc(IDXGIFactory4*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT),
-    get_window_association : Proc(IDXGIFactory4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    create_swap_chain : Proc(IDXGIFactory4*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_software_adapter : Proc(IDXGIFactory4*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters1 : Proc(IDXGIFactory4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    is_current : Proc(IDXGIFactory4*, Win32cr::Foundation::BOOL),
-    is_windowed_stereo_enabled : Proc(IDXGIFactory4*, Win32cr::Foundation::BOOL),
-    create_swap_chain_for_hwnd : Proc(IDXGIFactory4*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_core_window : Proc(IDXGIFactory4*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_shared_resource_adapter_luid : Proc(IDXGIFactory4*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_window : Proc(IDXGIFactory4*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_event : Proc(IDXGIFactory4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_stereo_status : Proc(IDXGIFactory4*, UInt32, Void),
-    register_occlusion_status_window : Proc(IDXGIFactory4*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_occlusion_status_event : Proc(IDXGIFactory4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_occlusion_status : Proc(IDXGIFactory4*, UInt32, Void),
-    create_swap_chain_for_composition : Proc(IDXGIFactory4*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_creation_flags : Proc(IDXGIFactory4*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS),
-    enum_adapter_by_luid : Proc(IDXGIFactory4*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_warp_adapter : Proc(IDXGIFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIFactory4Vtable
+    getter query_interface : Proc(IDXGIFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactory4*, UInt32)
+    getter release : Proc(IDXGIFactory4*, UInt32)
+    getter set_private_data : Proc(IDXGIFactory4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIFactory4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIFactory4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters : Proc(IDXGIFactory4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_window_association : Proc(IDXGIFactory4*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_window_association : Proc(IDXGIFactory4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain : Proc(IDXGIFactory4*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_software_adapter : Proc(IDXGIFactory4*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters1 : Proc(IDXGIFactory4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_current : Proc(IDXGIFactory4*, Win32cr::Foundation::BOOL)
+    getter is_windowed_stereo_enabled : Proc(IDXGIFactory4*, Win32cr::Foundation::BOOL)
+    getter create_swap_chain_for_hwnd : Proc(IDXGIFactory4*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_core_window : Proc(IDXGIFactory4*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_shared_resource_adapter_luid : Proc(IDXGIFactory4*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_window : Proc(IDXGIFactory4*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_event : Proc(IDXGIFactory4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_stereo_status : Proc(IDXGIFactory4*, UInt32, Void)
+    getter register_occlusion_status_window : Proc(IDXGIFactory4*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_occlusion_status_event : Proc(IDXGIFactory4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_occlusion_status : Proc(IDXGIFactory4*, UInt32, Void)
+    getter create_swap_chain_for_composition : Proc(IDXGIFactory4*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_creation_flags : Proc(IDXGIFactory4*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS)
+    getter enum_adapter_by_luid : Proc(IDXGIFactory4*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_warp_adapter : Proc(IDXGIFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_adapters, @make_window_association, @get_window_association, @create_swap_chain, @create_software_adapter, @enum_adapters1, @is_current, @is_windowed_stereo_enabled, @create_swap_chain_for_hwnd, @create_swap_chain_for_core_window, @get_shared_resource_adapter_luid, @register_stereo_status_window, @register_stereo_status_event, @unregister_stereo_status, @register_occlusion_status_window, @register_occlusion_status_event, @unregister_occlusion_status, @create_swap_chain_for_composition, @get_creation_flags, @enum_adapter_by_luid, @enum_warp_adapter)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactory4, lpVtbl : IDXGIFactory4Vtable* do
+  struct IDXGIFactory4
     GUID = LibC::GUID.new(0x1bc6ea02_u32, 0xef36_u16, 0x464f_u16, StaticArray[0xbf_u8, 0xc_u8, 0x21_u8, 0xca_u8, 0x39_u8, 0xe5_u8, 0x16_u8, 0x8a_u8])
+    getter lpVtbl : IDXGIFactory4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactory4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3681,31 +3817,35 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIAdapter3Vtable,
-    query_interface : Proc(IDXGIAdapter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIAdapter3*, UInt32),
-    release : Proc(IDXGIAdapter3*, UInt32),
-    set_private_data : Proc(IDXGIAdapter3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIAdapter3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIAdapter3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIAdapter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_outputs : Proc(IDXGIAdapter3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIAdapter3*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT),
-    check_interface_support : Proc(IDXGIAdapter3*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGIAdapter3*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT),
-    get_desc2 : Proc(IDXGIAdapter3*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC2*, Win32cr::Foundation::HRESULT),
-    register_hardware_content_protection_teardown_status_event : Proc(IDXGIAdapter3*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_hardware_content_protection_teardown_status : Proc(IDXGIAdapter3*, UInt32, Void),
-    query_video_memory_info : Proc(IDXGIAdapter3*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, Win32cr::Graphics::Dxgi::DXGI_QUERY_VIDEO_MEMORY_INFO*, Win32cr::Foundation::HRESULT),
-    set_video_memory_reservation : Proc(IDXGIAdapter3*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, UInt64, Win32cr::Foundation::HRESULT),
-    register_video_memory_budget_change_notification_event : Proc(IDXGIAdapter3*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_video_memory_budget_change_notification : Proc(IDXGIAdapter3*, UInt32, Void)
-
+  struct IDXGIAdapter3Vtable
+    getter query_interface : Proc(IDXGIAdapter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIAdapter3*, UInt32)
+    getter release : Proc(IDXGIAdapter3*, UInt32)
+    getter set_private_data : Proc(IDXGIAdapter3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIAdapter3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIAdapter3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIAdapter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_outputs : Proc(IDXGIAdapter3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIAdapter3*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT)
+    getter check_interface_support : Proc(IDXGIAdapter3*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGIAdapter3*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_desc2 : Proc(IDXGIAdapter3*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC2*, Win32cr::Foundation::HRESULT)
+    getter register_hardware_content_protection_teardown_status_event : Proc(IDXGIAdapter3*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_hardware_content_protection_teardown_status : Proc(IDXGIAdapter3*, UInt32, Void)
+    getter query_video_memory_info : Proc(IDXGIAdapter3*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, Win32cr::Graphics::Dxgi::DXGI_QUERY_VIDEO_MEMORY_INFO*, Win32cr::Foundation::HRESULT)
+    getter set_video_memory_reservation : Proc(IDXGIAdapter3*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, UInt64, Win32cr::Foundation::HRESULT)
+    getter register_video_memory_budget_change_notification_event : Proc(IDXGIAdapter3*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_video_memory_budget_change_notification : Proc(IDXGIAdapter3*, UInt32, Void)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_outputs, @get_desc, @check_interface_support, @get_desc1, @get_desc2, @register_hardware_content_protection_teardown_status_event, @unregister_hardware_content_protection_teardown_status, @query_video_memory_info, @set_video_memory_reservation, @register_video_memory_budget_change_notification_event, @unregister_video_memory_budget_change_notification)
+    end
+  end
 
   @[Extern]
-  record IDXGIAdapter3, lpVtbl : IDXGIAdapter3Vtable* do
+  struct IDXGIAdapter3
     GUID = LibC::GUID.new(0x645967a4_u32, 0x1392_u16, 0x4310_u16, StaticArray[0xa7_u8, 0x98_u8, 0x80_u8, 0x53_u8, 0xce_u8, 0x3e_u8, 0x93_u8, 0xfd_u8])
+    getter lpVtbl : IDXGIAdapter3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIAdapter3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3764,40 +3904,44 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIOutput5Vtable,
-    query_interface : Proc(IDXGIOutput5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIOutput5*, UInt32),
-    release : Proc(IDXGIOutput5*, UInt32),
-    set_private_data : Proc(IDXGIOutput5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIOutput5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIOutput5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIOutput5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT),
-    wait_for_v_blank : Proc(IDXGIOutput5*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IDXGIOutput5*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    release_ownership : Proc(IDXGIOutput5*, Void),
-    get_gamma_control_capabilities : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    set_gamma_control : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    get_gamma_control : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    set_display_surface : Proc(IDXGIOutput5*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data : Proc(IDXGIOutput5*, Void*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list1 : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode1 : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data1 : Proc(IDXGIOutput5*, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_output : Proc(IDXGIOutput5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    supports_overlays : Proc(IDXGIOutput5*, Win32cr::Foundation::BOOL),
-    check_overlay_support : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    check_overlay_color_space_support : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    duplicate_output1 : Proc(IDXGIOutput5*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIOutput5Vtable
+    getter query_interface : Proc(IDXGIOutput5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIOutput5*, UInt32)
+    getter release : Proc(IDXGIOutput5*, UInt32)
+    getter set_private_data : Proc(IDXGIOutput5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIOutput5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIOutput5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIOutput5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT)
+    getter wait_for_v_blank : Proc(IDXGIOutput5*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IDXGIOutput5*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter release_ownership : Proc(IDXGIOutput5*, Void)
+    getter get_gamma_control_capabilities : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter set_gamma_control : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter get_gamma_control : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter set_display_surface : Proc(IDXGIOutput5*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data : Proc(IDXGIOutput5*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list1 : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode1 : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data1 : Proc(IDXGIOutput5*, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_output : Proc(IDXGIOutput5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter supports_overlays : Proc(IDXGIOutput5*, Win32cr::Foundation::BOOL)
+    getter check_overlay_support : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_overlay_color_space_support : Proc(IDXGIOutput5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter duplicate_output1 : Proc(IDXGIOutput5*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_desc, @get_display_mode_list, @find_closest_matching_mode, @wait_for_v_blank, @take_ownership, @release_ownership, @get_gamma_control_capabilities, @set_gamma_control, @get_gamma_control, @set_display_surface, @get_display_surface_data, @get_frame_statistics, @get_display_mode_list1, @find_closest_matching_mode1, @get_display_surface_data1, @duplicate_output, @supports_overlays, @check_overlay_support, @check_overlay_color_space_support, @duplicate_output1)
+    end
+  end
 
   @[Extern]
-  record IDXGIOutput5, lpVtbl : IDXGIOutput5Vtable* do
+  struct IDXGIOutput5
     GUID = LibC::GUID.new(0x80a07424_u32, 0xab52_u16, 0x42eb_u16, StaticArray[0x83_u8, 0x3c_u8, 0xc_u8, 0x42_u8, 0xfd_u8, 0x28_u8, 0x2d_u8, 0x98_u8])
+    getter lpVtbl : IDXGIOutput5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIOutput5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3883,54 +4027,58 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISwapChain4Vtable,
-    query_interface : Proc(IDXGISwapChain4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISwapChain4*, UInt32),
-    release : Proc(IDXGISwapChain4*, UInt32),
-    set_private_data : Proc(IDXGISwapChain4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGISwapChain4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGISwapChain4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGISwapChain4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGISwapChain4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present : Proc(IDXGISwapChain4*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IDXGISwapChain4*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_fullscreen_state : Proc(IDXGISwapChain4*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_state : Proc(IDXGISwapChain4*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT),
-    resize_buffers : Proc(IDXGISwapChain4*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT),
-    resize_target : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    get_containing_output : Proc(IDXGISwapChain4*, Void**, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_last_present_count : Proc(IDXGISwapChain4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_desc : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT),
-    get_hwnd : Proc(IDXGISwapChain4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_core_window : Proc(IDXGISwapChain4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present1 : Proc(IDXGISwapChain4*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    is_temporary_mono_supported : Proc(IDXGISwapChain4*, Win32cr::Foundation::BOOL),
-    get_restrict_to_output : Proc(IDXGISwapChain4*, Void**, Win32cr::Foundation::HRESULT),
-    set_background_color : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    get_background_color : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    set_rotation : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT),
-    get_rotation : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT),
-    set_source_size : Proc(IDXGISwapChain4*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_source_size : Proc(IDXGISwapChain4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_maximum_frame_latency : Proc(IDXGISwapChain4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_frame_latency : Proc(IDXGISwapChain4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_frame_latency_waitable_object : Proc(IDXGISwapChain4*, Win32cr::Foundation::HANDLE),
-    set_matrix_transform : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    get_matrix_transform : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    get_current_back_buffer_index : Proc(IDXGISwapChain4*, UInt32),
-    check_color_space_support : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    set_color_space1 : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT),
-    resize_buffers1 : Proc(IDXGISwapChain4*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_hdr_meta_data : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISwapChain4Vtable
+    getter query_interface : Proc(IDXGISwapChain4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISwapChain4*, UInt32)
+    getter release : Proc(IDXGISwapChain4*, UInt32)
+    getter set_private_data : Proc(IDXGISwapChain4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGISwapChain4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGISwapChain4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGISwapChain4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGISwapChain4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present : Proc(IDXGISwapChain4*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IDXGISwapChain4*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fullscreen_state : Proc(IDXGISwapChain4*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_state : Proc(IDXGISwapChain4*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT)
+    getter resize_buffers : Proc(IDXGISwapChain4*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT)
+    getter resize_target : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_containing_output : Proc(IDXGISwapChain4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_last_present_count : Proc(IDXGISwapChain4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_desc : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_hwnd : Proc(IDXGISwapChain4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_core_window : Proc(IDXGISwapChain4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present1 : Proc(IDXGISwapChain4*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter is_temporary_mono_supported : Proc(IDXGISwapChain4*, Win32cr::Foundation::BOOL)
+    getter get_restrict_to_output : Proc(IDXGISwapChain4*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_background_color : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter get_background_color : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter set_rotation : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT)
+    getter get_rotation : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT)
+    getter set_source_size : Proc(IDXGISwapChain4*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_source_size : Proc(IDXGISwapChain4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_frame_latency : Proc(IDXGISwapChain4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_frame_latency : Proc(IDXGISwapChain4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_frame_latency_waitable_object : Proc(IDXGISwapChain4*, Win32cr::Foundation::HANDLE)
+    getter set_matrix_transform : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter get_matrix_transform : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter get_current_back_buffer_index : Proc(IDXGISwapChain4*, UInt32)
+    getter check_color_space_support : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_color_space1 : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT)
+    getter resize_buffers1 : Proc(IDXGISwapChain4*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_hdr_meta_data : Proc(IDXGISwapChain4*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @present, @get_buffer, @set_fullscreen_state, @get_fullscreen_state, @get_desc, @resize_buffers, @resize_target, @get_containing_output, @get_frame_statistics, @get_last_present_count, @get_desc1, @get_fullscreen_desc, @get_hwnd, @get_core_window, @present1, @is_temporary_mono_supported, @get_restrict_to_output, @set_background_color, @get_background_color, @set_rotation, @get_rotation, @set_source_size, @get_source_size, @set_maximum_frame_latency, @get_maximum_frame_latency, @get_frame_latency_waitable_object, @set_matrix_transform, @get_matrix_transform, @get_current_back_buffer_index, @check_color_space_support, @set_color_space1, @resize_buffers1, @set_hdr_meta_data)
+    end
+  end
 
   @[Extern]
-  record IDXGISwapChain4, lpVtbl : IDXGISwapChain4Vtable* do
+  struct IDXGISwapChain4
     GUID = LibC::GUID.new(0x3d585d5a_u32, 0xbd4a_u16, 0x489e_u16, StaticArray[0xb1_u8, 0xf4_u8, 0x3d_u8, 0xbc_u8, 0xb6_u8, 0x45_u8, 0x2f_u8, 0xfb_u8])
+    getter lpVtbl : IDXGISwapChain4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISwapChain4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4058,33 +4206,37 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDevice4Vtable,
-    query_interface : Proc(IDXGIDevice4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDevice4*, UInt32),
-    release : Proc(IDXGIDevice4*, UInt32),
-    set_private_data : Proc(IDXGIDevice4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIDevice4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIDevice4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIDevice4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_adapter : Proc(IDXGIDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDXGIDevice4*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT),
-    query_resource_residency : Proc(IDXGIDevice4*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT),
-    set_gpu_thread_priority : Proc(IDXGIDevice4*, Int32, Win32cr::Foundation::HRESULT),
-    get_gpu_thread_priority : Proc(IDXGIDevice4*, Int32*, Win32cr::Foundation::HRESULT),
-    set_maximum_frame_latency : Proc(IDXGIDevice4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_frame_latency : Proc(IDXGIDevice4*, UInt32*, Win32cr::Foundation::HRESULT),
-    offer_resources : Proc(IDXGIDevice4*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT),
-    reclaim_resources : Proc(IDXGIDevice4*, UInt32, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    enqueue_set_event : Proc(IDXGIDevice4*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    trim : Proc(IDXGIDevice4*, Void),
-    offer_resources1 : Proc(IDXGIDevice4*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_PRIORITY, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_FLAGS, Win32cr::Foundation::HRESULT),
-    reclaim_resources1 : Proc(IDXGIDevice4*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_RECLAIM_RESOURCE_RESULTS*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIDevice4Vtable
+    getter query_interface : Proc(IDXGIDevice4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDevice4*, UInt32)
+    getter release : Proc(IDXGIDevice4*, UInt32)
+    getter set_private_data : Proc(IDXGIDevice4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIDevice4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIDevice4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIDevice4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_adapter : Proc(IDXGIDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDXGIDevice4*, Win32cr::Graphics::Dxgi::DXGI_SURFACE_DESC*, UInt32, Win32cr::Graphics::Dxgi::DXGI_USAGE, Win32cr::Graphics::Dxgi::DXGI_SHARED_RESOURCE*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_resource_residency : Proc(IDXGIDevice4*, Void**, Win32cr::Graphics::Dxgi::DXGI_RESIDENCY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_gpu_thread_priority : Proc(IDXGIDevice4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_gpu_thread_priority : Proc(IDXGIDevice4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_frame_latency : Proc(IDXGIDevice4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_frame_latency : Proc(IDXGIDevice4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter offer_resources : Proc(IDXGIDevice4*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_PRIORITY, Win32cr::Foundation::HRESULT)
+    getter reclaim_resources : Proc(IDXGIDevice4*, UInt32, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter enqueue_set_event : Proc(IDXGIDevice4*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter trim : Proc(IDXGIDevice4*, Void)
+    getter offer_resources1 : Proc(IDXGIDevice4*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_PRIORITY, Win32cr::Graphics::Dxgi::DXGI_OFFER_RESOURCE_FLAGS, Win32cr::Foundation::HRESULT)
+    getter reclaim_resources1 : Proc(IDXGIDevice4*, UInt32, Void**, Win32cr::Graphics::Dxgi::DXGI_RECLAIM_RESOURCE_RESULTS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_adapter, @create_surface, @query_resource_residency, @set_gpu_thread_priority, @get_gpu_thread_priority, @set_maximum_frame_latency, @get_maximum_frame_latency, @offer_resources, @reclaim_resources, @enqueue_set_event, @trim, @offer_resources1, @reclaim_resources1)
+    end
+  end
 
   @[Extern]
-  record IDXGIDevice4, lpVtbl : IDXGIDevice4Vtable* do
+  struct IDXGIDevice4
     GUID = LibC::GUID.new(0x95b4f95f_u32, 0xd8da_u16, 0x4ca4_u16, StaticArray[0x9e_u8, 0xe6_u8, 0x3b_u8, 0x76_u8, 0xd5_u8, 0x96_u8, 0x8a_u8, 0x10_u8])
+    getter lpVtbl : IDXGIDevice4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDevice4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4149,42 +4301,46 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactory5Vtable,
-    query_interface : Proc(IDXGIFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactory5*, UInt32),
-    release : Proc(IDXGIFactory5*, UInt32),
-    set_private_data : Proc(IDXGIFactory5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIFactory5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIFactory5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters : Proc(IDXGIFactory5*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_window_association : Proc(IDXGIFactory5*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT),
-    get_window_association : Proc(IDXGIFactory5*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    create_swap_chain : Proc(IDXGIFactory5*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_software_adapter : Proc(IDXGIFactory5*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters1 : Proc(IDXGIFactory5*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    is_current : Proc(IDXGIFactory5*, Win32cr::Foundation::BOOL),
-    is_windowed_stereo_enabled : Proc(IDXGIFactory5*, Win32cr::Foundation::BOOL),
-    create_swap_chain_for_hwnd : Proc(IDXGIFactory5*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_core_window : Proc(IDXGIFactory5*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_shared_resource_adapter_luid : Proc(IDXGIFactory5*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_window : Proc(IDXGIFactory5*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_event : Proc(IDXGIFactory5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_stereo_status : Proc(IDXGIFactory5*, UInt32, Void),
-    register_occlusion_status_window : Proc(IDXGIFactory5*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_occlusion_status_event : Proc(IDXGIFactory5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_occlusion_status : Proc(IDXGIFactory5*, UInt32, Void),
-    create_swap_chain_for_composition : Proc(IDXGIFactory5*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_creation_flags : Proc(IDXGIFactory5*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS),
-    enum_adapter_by_luid : Proc(IDXGIFactory5*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_warp_adapter : Proc(IDXGIFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(IDXGIFactory5*, Win32cr::Graphics::Dxgi::DXGI_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIFactory5Vtable
+    getter query_interface : Proc(IDXGIFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactory5*, UInt32)
+    getter release : Proc(IDXGIFactory5*, UInt32)
+    getter set_private_data : Proc(IDXGIFactory5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIFactory5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIFactory5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters : Proc(IDXGIFactory5*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_window_association : Proc(IDXGIFactory5*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_window_association : Proc(IDXGIFactory5*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain : Proc(IDXGIFactory5*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_software_adapter : Proc(IDXGIFactory5*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters1 : Proc(IDXGIFactory5*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_current : Proc(IDXGIFactory5*, Win32cr::Foundation::BOOL)
+    getter is_windowed_stereo_enabled : Proc(IDXGIFactory5*, Win32cr::Foundation::BOOL)
+    getter create_swap_chain_for_hwnd : Proc(IDXGIFactory5*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_core_window : Proc(IDXGIFactory5*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_shared_resource_adapter_luid : Proc(IDXGIFactory5*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_window : Proc(IDXGIFactory5*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_event : Proc(IDXGIFactory5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_stereo_status : Proc(IDXGIFactory5*, UInt32, Void)
+    getter register_occlusion_status_window : Proc(IDXGIFactory5*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_occlusion_status_event : Proc(IDXGIFactory5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_occlusion_status : Proc(IDXGIFactory5*, UInt32, Void)
+    getter create_swap_chain_for_composition : Proc(IDXGIFactory5*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_creation_flags : Proc(IDXGIFactory5*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS)
+    getter enum_adapter_by_luid : Proc(IDXGIFactory5*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_warp_adapter : Proc(IDXGIFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(IDXGIFactory5*, Win32cr::Graphics::Dxgi::DXGI_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_adapters, @make_window_association, @get_window_association, @create_swap_chain, @create_software_adapter, @enum_adapters1, @is_current, @is_windowed_stereo_enabled, @create_swap_chain_for_hwnd, @create_swap_chain_for_core_window, @get_shared_resource_adapter_luid, @register_stereo_status_window, @register_stereo_status_event, @unregister_stereo_status, @register_occlusion_status_window, @register_occlusion_status_event, @unregister_occlusion_status, @create_swap_chain_for_composition, @get_creation_flags, @enum_adapter_by_luid, @enum_warp_adapter, @check_feature_support)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactory5, lpVtbl : IDXGIFactory5Vtable* do
+  struct IDXGIFactory5
     GUID = LibC::GUID.new(0x7632e1f5_u32, 0xee65_u16, 0x4dca_u16, StaticArray[0x87_u8, 0xfd_u8, 0x84_u8, 0xcd_u8, 0x75_u8, 0xf8_u8, 0x83_u8, 0x8d_u8])
+    getter lpVtbl : IDXGIFactory5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactory5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4276,32 +4432,36 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIAdapter4Vtable,
-    query_interface : Proc(IDXGIAdapter4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIAdapter4*, UInt32),
-    release : Proc(IDXGIAdapter4*, UInt32),
-    set_private_data : Proc(IDXGIAdapter4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIAdapter4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIAdapter4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIAdapter4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_outputs : Proc(IDXGIAdapter4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIAdapter4*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT),
-    check_interface_support : Proc(IDXGIAdapter4*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGIAdapter4*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT),
-    get_desc2 : Proc(IDXGIAdapter4*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC2*, Win32cr::Foundation::HRESULT),
-    register_hardware_content_protection_teardown_status_event : Proc(IDXGIAdapter4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_hardware_content_protection_teardown_status : Proc(IDXGIAdapter4*, UInt32, Void),
-    query_video_memory_info : Proc(IDXGIAdapter4*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, Win32cr::Graphics::Dxgi::DXGI_QUERY_VIDEO_MEMORY_INFO*, Win32cr::Foundation::HRESULT),
-    set_video_memory_reservation : Proc(IDXGIAdapter4*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, UInt64, Win32cr::Foundation::HRESULT),
-    register_video_memory_budget_change_notification_event : Proc(IDXGIAdapter4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_video_memory_budget_change_notification : Proc(IDXGIAdapter4*, UInt32, Void),
-    get_desc3 : Proc(IDXGIAdapter4*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC3*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIAdapter4Vtable
+    getter query_interface : Proc(IDXGIAdapter4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIAdapter4*, UInt32)
+    getter release : Proc(IDXGIAdapter4*, UInt32)
+    getter set_private_data : Proc(IDXGIAdapter4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIAdapter4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIAdapter4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIAdapter4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_outputs : Proc(IDXGIAdapter4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIAdapter4*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT)
+    getter check_interface_support : Proc(IDXGIAdapter4*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGIAdapter4*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_desc2 : Proc(IDXGIAdapter4*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC2*, Win32cr::Foundation::HRESULT)
+    getter register_hardware_content_protection_teardown_status_event : Proc(IDXGIAdapter4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_hardware_content_protection_teardown_status : Proc(IDXGIAdapter4*, UInt32, Void)
+    getter query_video_memory_info : Proc(IDXGIAdapter4*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, Win32cr::Graphics::Dxgi::DXGI_QUERY_VIDEO_MEMORY_INFO*, Win32cr::Foundation::HRESULT)
+    getter set_video_memory_reservation : Proc(IDXGIAdapter4*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, UInt64, Win32cr::Foundation::HRESULT)
+    getter register_video_memory_budget_change_notification_event : Proc(IDXGIAdapter4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_video_memory_budget_change_notification : Proc(IDXGIAdapter4*, UInt32, Void)
+    getter get_desc3 : Proc(IDXGIAdapter4*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC3*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_outputs, @get_desc, @check_interface_support, @get_desc1, @get_desc2, @register_hardware_content_protection_teardown_status_event, @unregister_hardware_content_protection_teardown_status, @query_video_memory_info, @set_video_memory_reservation, @register_video_memory_budget_change_notification_event, @unregister_video_memory_budget_change_notification, @get_desc3)
+    end
+  end
 
   @[Extern]
-  record IDXGIAdapter4, lpVtbl : IDXGIAdapter4Vtable* do
+  struct IDXGIAdapter4
     GUID = LibC::GUID.new(0x3c8d99d1_u32, 0x4fbf_u16, 0x4181_u16, StaticArray[0xa8_u8, 0x2c_u8, 0xaf_u8, 0x66_u8, 0xbf_u8, 0x7b_u8, 0xd2_u8, 0x4e_u8])
+    getter lpVtbl : IDXGIAdapter4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIAdapter4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4363,42 +4523,46 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIOutput6Vtable,
-    query_interface : Proc(IDXGIOutput6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIOutput6*, UInt32),
-    release : Proc(IDXGIOutput6*, UInt32),
-    set_private_data : Proc(IDXGIOutput6*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIOutput6*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIOutput6*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIOutput6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT),
-    wait_for_v_blank : Proc(IDXGIOutput6*, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(IDXGIOutput6*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    release_ownership : Proc(IDXGIOutput6*, Void),
-    get_gamma_control_capabilities : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    set_gamma_control : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    get_gamma_control : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT),
-    set_display_surface : Proc(IDXGIOutput6*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data : Proc(IDXGIOutput6*, Void*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_display_mode_list1 : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT),
-    find_closest_matching_mode1 : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT),
-    get_display_surface_data1 : Proc(IDXGIOutput6*, Void*, Win32cr::Foundation::HRESULT),
-    duplicate_output : Proc(IDXGIOutput6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    supports_overlays : Proc(IDXGIOutput6*, Win32cr::Foundation::BOOL),
-    check_overlay_support : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    check_overlay_color_space_support : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    duplicate_output1 : Proc(IDXGIOutput6*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC1*, Win32cr::Foundation::HRESULT),
-    check_hardware_composition_support : Proc(IDXGIOutput6*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIOutput6Vtable
+    getter query_interface : Proc(IDXGIOutput6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIOutput6*, UInt32)
+    getter release : Proc(IDXGIOutput6*, UInt32)
+    getter set_private_data : Proc(IDXGIOutput6*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIOutput6*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIOutput6*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIOutput6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Void*, Win32cr::Foundation::HRESULT)
+    getter wait_for_v_blank : Proc(IDXGIOutput6*, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(IDXGIOutput6*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter release_ownership : Proc(IDXGIOutput6*, Void)
+    getter get_gamma_control_capabilities : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter set_gamma_control : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter get_gamma_control : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_GAMMA_CONTROL*, Win32cr::Foundation::HRESULT)
+    getter set_display_surface : Proc(IDXGIOutput6*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data : Proc(IDXGIOutput6*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_display_mode_list1 : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_ENUM_MODES, UInt32*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Foundation::HRESULT)
+    getter find_closest_matching_mode1 : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Win32cr::Graphics::Dxgi::DXGI_MODE_DESC1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_display_surface_data1 : Proc(IDXGIOutput6*, Void*, Win32cr::Foundation::HRESULT)
+    getter duplicate_output : Proc(IDXGIOutput6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter supports_overlays : Proc(IDXGIOutput6*, Win32cr::Foundation::BOOL)
+    getter check_overlay_support : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_overlay_color_space_support : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter duplicate_output1 : Proc(IDXGIOutput6*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGIOutput6*, Win32cr::Graphics::Dxgi::DXGI_OUTPUT_DESC1*, Win32cr::Foundation::HRESULT)
+    getter check_hardware_composition_support : Proc(IDXGIOutput6*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_desc, @get_display_mode_list, @find_closest_matching_mode, @wait_for_v_blank, @take_ownership, @release_ownership, @get_gamma_control_capabilities, @set_gamma_control, @get_gamma_control, @set_display_surface, @get_display_surface_data, @get_frame_statistics, @get_display_mode_list1, @find_closest_matching_mode1, @get_display_surface_data1, @duplicate_output, @supports_overlays, @check_overlay_support, @check_overlay_color_space_support, @duplicate_output1, @get_desc1, @check_hardware_composition_support)
+    end
+  end
 
   @[Extern]
-  record IDXGIOutput6, lpVtbl : IDXGIOutput6Vtable* do
+  struct IDXGIOutput6
     GUID = LibC::GUID.new(0x68346e8_u32, 0xaaec_u16, 0x4b84_u16, StaticArray[0xad_u8, 0xd7_u8, 0x13_u8, 0x7f_u8, 0x51_u8, 0x3f_u8, 0x77_u8, 0xa1_u8])
+    getter lpVtbl : IDXGIOutput6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIOutput6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4490,43 +4654,47 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactory6Vtable,
-    query_interface : Proc(IDXGIFactory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactory6*, UInt32),
-    release : Proc(IDXGIFactory6*, UInt32),
-    set_private_data : Proc(IDXGIFactory6*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIFactory6*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIFactory6*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIFactory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters : Proc(IDXGIFactory6*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_window_association : Proc(IDXGIFactory6*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT),
-    get_window_association : Proc(IDXGIFactory6*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    create_swap_chain : Proc(IDXGIFactory6*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_software_adapter : Proc(IDXGIFactory6*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters1 : Proc(IDXGIFactory6*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    is_current : Proc(IDXGIFactory6*, Win32cr::Foundation::BOOL),
-    is_windowed_stereo_enabled : Proc(IDXGIFactory6*, Win32cr::Foundation::BOOL),
-    create_swap_chain_for_hwnd : Proc(IDXGIFactory6*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_core_window : Proc(IDXGIFactory6*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_shared_resource_adapter_luid : Proc(IDXGIFactory6*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_window : Proc(IDXGIFactory6*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_event : Proc(IDXGIFactory6*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_stereo_status : Proc(IDXGIFactory6*, UInt32, Void),
-    register_occlusion_status_window : Proc(IDXGIFactory6*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_occlusion_status_event : Proc(IDXGIFactory6*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_occlusion_status : Proc(IDXGIFactory6*, UInt32, Void),
-    create_swap_chain_for_composition : Proc(IDXGIFactory6*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_creation_flags : Proc(IDXGIFactory6*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS),
-    enum_adapter_by_luid : Proc(IDXGIFactory6*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_warp_adapter : Proc(IDXGIFactory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(IDXGIFactory6*, Win32cr::Graphics::Dxgi::DXGI_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    enum_adapter_by_gpu_preference : Proc(IDXGIFactory6*, UInt32, Win32cr::Graphics::Dxgi::DXGI_GPU_PREFERENCE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIFactory6Vtable
+    getter query_interface : Proc(IDXGIFactory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactory6*, UInt32)
+    getter release : Proc(IDXGIFactory6*, UInt32)
+    getter set_private_data : Proc(IDXGIFactory6*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIFactory6*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIFactory6*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIFactory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters : Proc(IDXGIFactory6*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_window_association : Proc(IDXGIFactory6*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_window_association : Proc(IDXGIFactory6*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain : Proc(IDXGIFactory6*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_software_adapter : Proc(IDXGIFactory6*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters1 : Proc(IDXGIFactory6*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_current : Proc(IDXGIFactory6*, Win32cr::Foundation::BOOL)
+    getter is_windowed_stereo_enabled : Proc(IDXGIFactory6*, Win32cr::Foundation::BOOL)
+    getter create_swap_chain_for_hwnd : Proc(IDXGIFactory6*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_core_window : Proc(IDXGIFactory6*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_shared_resource_adapter_luid : Proc(IDXGIFactory6*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_window : Proc(IDXGIFactory6*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_event : Proc(IDXGIFactory6*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_stereo_status : Proc(IDXGIFactory6*, UInt32, Void)
+    getter register_occlusion_status_window : Proc(IDXGIFactory6*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_occlusion_status_event : Proc(IDXGIFactory6*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_occlusion_status : Proc(IDXGIFactory6*, UInt32, Void)
+    getter create_swap_chain_for_composition : Proc(IDXGIFactory6*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_creation_flags : Proc(IDXGIFactory6*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS)
+    getter enum_adapter_by_luid : Proc(IDXGIFactory6*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_warp_adapter : Proc(IDXGIFactory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(IDXGIFactory6*, Win32cr::Graphics::Dxgi::DXGI_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_adapter_by_gpu_preference : Proc(IDXGIFactory6*, UInt32, Win32cr::Graphics::Dxgi::DXGI_GPU_PREFERENCE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_adapters, @make_window_association, @get_window_association, @create_swap_chain, @create_software_adapter, @enum_adapters1, @is_current, @is_windowed_stereo_enabled, @create_swap_chain_for_hwnd, @create_swap_chain_for_core_window, @get_shared_resource_adapter_luid, @register_stereo_status_window, @register_stereo_status_event, @unregister_stereo_status, @register_occlusion_status_window, @register_occlusion_status_event, @unregister_occlusion_status, @create_swap_chain_for_composition, @get_creation_flags, @enum_adapter_by_luid, @enum_warp_adapter, @check_feature_support, @enum_adapter_by_gpu_preference)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactory6, lpVtbl : IDXGIFactory6Vtable* do
+  struct IDXGIFactory6
     GUID = LibC::GUID.new(0xc1b6694f_u32, 0xff09_u16, 0x44a9_u16, StaticArray[0xb0_u8, 0x3c_u8, 0x77_u8, 0x90_u8, 0xa_u8, 0xa_u8, 0x1d_u8, 0x17_u8])
+    getter lpVtbl : IDXGIFactory6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactory6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4621,45 +4789,49 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactory7Vtable,
-    query_interface : Proc(IDXGIFactory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactory7*, UInt32),
-    release : Proc(IDXGIFactory7*, UInt32),
-    set_private_data : Proc(IDXGIFactory7*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIFactory7*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIFactory7*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIFactory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters : Proc(IDXGIFactory7*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_window_association : Proc(IDXGIFactory7*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT),
-    get_window_association : Proc(IDXGIFactory7*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    create_swap_chain : Proc(IDXGIFactory7*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_software_adapter : Proc(IDXGIFactory7*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters1 : Proc(IDXGIFactory7*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    is_current : Proc(IDXGIFactory7*, Win32cr::Foundation::BOOL),
-    is_windowed_stereo_enabled : Proc(IDXGIFactory7*, Win32cr::Foundation::BOOL),
-    create_swap_chain_for_hwnd : Proc(IDXGIFactory7*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_core_window : Proc(IDXGIFactory7*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_shared_resource_adapter_luid : Proc(IDXGIFactory7*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_window : Proc(IDXGIFactory7*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_event : Proc(IDXGIFactory7*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_stereo_status : Proc(IDXGIFactory7*, UInt32, Void),
-    register_occlusion_status_window : Proc(IDXGIFactory7*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_occlusion_status_event : Proc(IDXGIFactory7*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_occlusion_status : Proc(IDXGIFactory7*, UInt32, Void),
-    create_swap_chain_for_composition : Proc(IDXGIFactory7*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_creation_flags : Proc(IDXGIFactory7*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS),
-    enum_adapter_by_luid : Proc(IDXGIFactory7*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_warp_adapter : Proc(IDXGIFactory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(IDXGIFactory7*, Win32cr::Graphics::Dxgi::DXGI_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    enum_adapter_by_gpu_preference : Proc(IDXGIFactory7*, UInt32, Win32cr::Graphics::Dxgi::DXGI_GPU_PREFERENCE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    register_adapters_changed_event : Proc(IDXGIFactory7*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_adapters_changed_event : Proc(IDXGIFactory7*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIFactory7Vtable
+    getter query_interface : Proc(IDXGIFactory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactory7*, UInt32)
+    getter release : Proc(IDXGIFactory7*, UInt32)
+    getter set_private_data : Proc(IDXGIFactory7*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIFactory7*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIFactory7*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIFactory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters : Proc(IDXGIFactory7*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_window_association : Proc(IDXGIFactory7*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_window_association : Proc(IDXGIFactory7*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain : Proc(IDXGIFactory7*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_software_adapter : Proc(IDXGIFactory7*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters1 : Proc(IDXGIFactory7*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_current : Proc(IDXGIFactory7*, Win32cr::Foundation::BOOL)
+    getter is_windowed_stereo_enabled : Proc(IDXGIFactory7*, Win32cr::Foundation::BOOL)
+    getter create_swap_chain_for_hwnd : Proc(IDXGIFactory7*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_core_window : Proc(IDXGIFactory7*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_shared_resource_adapter_luid : Proc(IDXGIFactory7*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_window : Proc(IDXGIFactory7*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_event : Proc(IDXGIFactory7*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_stereo_status : Proc(IDXGIFactory7*, UInt32, Void)
+    getter register_occlusion_status_window : Proc(IDXGIFactory7*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_occlusion_status_event : Proc(IDXGIFactory7*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_occlusion_status : Proc(IDXGIFactory7*, UInt32, Void)
+    getter create_swap_chain_for_composition : Proc(IDXGIFactory7*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_creation_flags : Proc(IDXGIFactory7*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS)
+    getter enum_adapter_by_luid : Proc(IDXGIFactory7*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_warp_adapter : Proc(IDXGIFactory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(IDXGIFactory7*, Win32cr::Graphics::Dxgi::DXGI_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_adapter_by_gpu_preference : Proc(IDXGIFactory7*, UInt32, Win32cr::Graphics::Dxgi::DXGI_GPU_PREFERENCE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_adapters_changed_event : Proc(IDXGIFactory7*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_adapters_changed_event : Proc(IDXGIFactory7*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_adapters, @make_window_association, @get_window_association, @create_swap_chain, @create_software_adapter, @enum_adapters1, @is_current, @is_windowed_stereo_enabled, @create_swap_chain_for_hwnd, @create_swap_chain_for_core_window, @get_shared_resource_adapter_luid, @register_stereo_status_window, @register_stereo_status_event, @unregister_stereo_status, @register_occlusion_status_window, @register_occlusion_status_event, @unregister_occlusion_status, @create_swap_chain_for_composition, @get_creation_flags, @enum_adapter_by_luid, @enum_warp_adapter, @check_feature_support, @enum_adapter_by_gpu_preference, @register_adapters_changed_event, @unregister_adapters_changed_event)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactory7, lpVtbl : IDXGIFactory7Vtable* do
+  struct IDXGIFactory7
     GUID = LibC::GUID.new(0xa4966eed_u32, 0x76db_u16, 0x44da_u16, StaticArray[0x84_u8, 0xc1_u8, 0xee_u8, 0x9a_u8, 0x7a_u8, 0xfb_u8, 0x20_u8, 0xa8_u8])
+    getter lpVtbl : IDXGIFactory7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactory7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4760,35 +4932,39 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIAdapter5Vtable,
-    query_interface : Proc(IDXGIAdapter5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIAdapter5*, UInt32),
-    release : Proc(IDXGIAdapter5*, UInt32),
-    set_private_data : Proc(IDXGIAdapter5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIAdapter5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIAdapter5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIAdapter5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_outputs : Proc(IDXGIAdapter5*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT),
-    check_interface_support : Proc(IDXGIAdapter5*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT),
-    get_desc2 : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC2*, Win32cr::Foundation::HRESULT),
-    register_hardware_content_protection_teardown_status_event : Proc(IDXGIAdapter5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_hardware_content_protection_teardown_status : Proc(IDXGIAdapter5*, UInt32, Void),
-    query_video_memory_info : Proc(IDXGIAdapter5*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, Win32cr::Graphics::Dxgi::DXGI_QUERY_VIDEO_MEMORY_INFO*, Win32cr::Foundation::HRESULT),
-    set_video_memory_reservation : Proc(IDXGIAdapter5*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, UInt64, Win32cr::Foundation::HRESULT),
-    register_video_memory_budget_change_notification_event : Proc(IDXGIAdapter5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_video_memory_budget_change_notification : Proc(IDXGIAdapter5*, UInt32, Void),
-    get_desc3 : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC3*, Win32cr::Foundation::HRESULT),
-    get_desc4 : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC4*, Win32cr::Foundation::HRESULT),
-    get_single_adapter_hybrid_mode : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_SINGLE_ADAPTER_HYBRID_MODE*, Win32cr::Foundation::HRESULT),
-    set_single_adapter_hybrid_mode : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_SINGLE_ADAPTER_HYBRID_MODE, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIAdapter5Vtable
+    getter query_interface : Proc(IDXGIAdapter5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIAdapter5*, UInt32)
+    getter release : Proc(IDXGIAdapter5*, UInt32)
+    getter set_private_data : Proc(IDXGIAdapter5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIAdapter5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIAdapter5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIAdapter5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_outputs : Proc(IDXGIAdapter5*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC*, Win32cr::Foundation::HRESULT)
+    getter check_interface_support : Proc(IDXGIAdapter5*, LibC::GUID*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_desc2 : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC2*, Win32cr::Foundation::HRESULT)
+    getter register_hardware_content_protection_teardown_status_event : Proc(IDXGIAdapter5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_hardware_content_protection_teardown_status : Proc(IDXGIAdapter5*, UInt32, Void)
+    getter query_video_memory_info : Proc(IDXGIAdapter5*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, Win32cr::Graphics::Dxgi::DXGI_QUERY_VIDEO_MEMORY_INFO*, Win32cr::Foundation::HRESULT)
+    getter set_video_memory_reservation : Proc(IDXGIAdapter5*, UInt32, Win32cr::Graphics::Dxgi::DXGI_MEMORY_SEGMENT_GROUP, UInt64, Win32cr::Foundation::HRESULT)
+    getter register_video_memory_budget_change_notification_event : Proc(IDXGIAdapter5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_video_memory_budget_change_notification : Proc(IDXGIAdapter5*, UInt32, Void)
+    getter get_desc3 : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC3*, Win32cr::Foundation::HRESULT)
+    getter get_desc4 : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_ADAPTER_DESC4*, Win32cr::Foundation::HRESULT)
+    getter get_single_adapter_hybrid_mode : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_SINGLE_ADAPTER_HYBRID_MODE*, Win32cr::Foundation::HRESULT)
+    getter set_single_adapter_hybrid_mode : Proc(IDXGIAdapter5*, Win32cr::Graphics::Dxgi::DXGI_SINGLE_ADAPTER_HYBRID_MODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_outputs, @get_desc, @check_interface_support, @get_desc1, @get_desc2, @register_hardware_content_protection_teardown_status_event, @unregister_hardware_content_protection_teardown_status, @query_video_memory_info, @set_video_memory_reservation, @register_video_memory_budget_change_notification_event, @unregister_video_memory_budget_change_notification, @get_desc3, @get_desc4, @get_single_adapter_hybrid_mode, @set_single_adapter_hybrid_mode)
+    end
+  end
 
   @[Extern]
-  record IDXGIAdapter5, lpVtbl : IDXGIAdapter5Vtable* do
+  struct IDXGIAdapter5
     GUID = LibC::GUID.new(0x9464643c_u32, 0xc95b_u16, 0x4674_u16, StaticArray[0x8a_u8, 0x7d_u8, 0xee_u8, 0x5_u8, 0x48_u8, 0xe8_u8, 0xc0_u8, 0x22_u8])
+    getter lpVtbl : IDXGIAdapter5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIAdapter5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4859,57 +5035,61 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGISwapChain5Vtable,
-    query_interface : Proc(IDXGISwapChain5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGISwapChain5*, UInt32),
-    release : Proc(IDXGISwapChain5*, UInt32),
-    set_private_data : Proc(IDXGISwapChain5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGISwapChain5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGISwapChain5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGISwapChain5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDXGISwapChain5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present : Proc(IDXGISwapChain5*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IDXGISwapChain5*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_fullscreen_state : Proc(IDXGISwapChain5*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_state : Proc(IDXGISwapChain5*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT),
-    resize_buffers : Proc(IDXGISwapChain5*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT),
-    resize_target : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT),
-    get_containing_output : Proc(IDXGISwapChain5*, Void**, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    get_last_present_count : Proc(IDXGISwapChain5*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_desc1 : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT),
-    get_fullscreen_desc : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT),
-    get_hwnd : Proc(IDXGISwapChain5*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_core_window : Proc(IDXGISwapChain5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    present1 : Proc(IDXGISwapChain5*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    is_temporary_mono_supported : Proc(IDXGISwapChain5*, Win32cr::Foundation::BOOL),
-    get_restrict_to_output : Proc(IDXGISwapChain5*, Void**, Win32cr::Foundation::HRESULT),
-    set_background_color : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    get_background_color : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT),
-    set_rotation : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT),
-    get_rotation : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT),
-    set_source_size : Proc(IDXGISwapChain5*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_source_size : Proc(IDXGISwapChain5*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_maximum_frame_latency : Proc(IDXGISwapChain5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_maximum_frame_latency : Proc(IDXGISwapChain5*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_frame_latency_waitable_object : Proc(IDXGISwapChain5*, Win32cr::Foundation::HANDLE),
-    set_matrix_transform : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    get_matrix_transform : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    get_current_back_buffer_index : Proc(IDXGISwapChain5*, UInt32),
-    check_color_space_support : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    set_color_space1 : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT),
-    resize_buffers1 : Proc(IDXGISwapChain5*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_hdr_meta_data : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_desc2 : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Win32cr::Foundation::HRESULT),
-    get_color_space1 : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE),
-    resize_buffers2 : Proc(IDXGISwapChain5*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IDXGISwapChain5Vtable
+    getter query_interface : Proc(IDXGISwapChain5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGISwapChain5*, UInt32)
+    getter release : Proc(IDXGISwapChain5*, UInt32)
+    getter set_private_data : Proc(IDXGISwapChain5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGISwapChain5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGISwapChain5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGISwapChain5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDXGISwapChain5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present : Proc(IDXGISwapChain5*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IDXGISwapChain5*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fullscreen_state : Proc(IDXGISwapChain5*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_state : Proc(IDXGISwapChain5*, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Win32cr::Foundation::HRESULT)
+    getter resize_buffers : Proc(IDXGISwapChain5*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, Win32cr::Foundation::HRESULT)
+    getter resize_target : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_containing_output : Proc(IDXGISwapChain5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter get_last_present_count : Proc(IDXGISwapChain5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_desc1 : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_fullscreen_desc : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_hwnd : Proc(IDXGISwapChain5*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_core_window : Proc(IDXGISwapChain5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter present1 : Proc(IDXGISwapChain5*, UInt32, Win32cr::Graphics::Dxgi::DXGI_PRESENT, Win32cr::Graphics::Dxgi::DXGI_PRESENT_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter is_temporary_mono_supported : Proc(IDXGISwapChain5*, Win32cr::Foundation::BOOL)
+    getter get_restrict_to_output : Proc(IDXGISwapChain5*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_background_color : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter get_background_color : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_RGBA*, Win32cr::Foundation::HRESULT)
+    getter set_rotation : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT)
+    getter get_rotation : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT)
+    getter set_source_size : Proc(IDXGISwapChain5*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_source_size : Proc(IDXGISwapChain5*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_maximum_frame_latency : Proc(IDXGISwapChain5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_maximum_frame_latency : Proc(IDXGISwapChain5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_frame_latency_waitable_object : Proc(IDXGISwapChain5*, Win32cr::Foundation::HANDLE)
+    getter set_matrix_transform : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter get_matrix_transform : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter get_current_back_buffer_index : Proc(IDXGISwapChain5*, UInt32)
+    getter check_color_space_support : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_color_space1 : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT)
+    getter resize_buffers1 : Proc(IDXGISwapChain5*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_hdr_meta_data : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc2 : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Win32cr::Foundation::HRESULT)
+    getter get_color_space1 : Proc(IDXGISwapChain5*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE)
+    getter resize_buffers2 : Proc(IDXGISwapChain5*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @get_device, @present, @get_buffer, @set_fullscreen_state, @get_fullscreen_state, @get_desc, @resize_buffers, @resize_target, @get_containing_output, @get_frame_statistics, @get_last_present_count, @get_desc1, @get_fullscreen_desc, @get_hwnd, @get_core_window, @present1, @is_temporary_mono_supported, @get_restrict_to_output, @set_background_color, @get_background_color, @set_rotation, @get_rotation, @set_source_size, @get_source_size, @set_maximum_frame_latency, @get_maximum_frame_latency, @get_frame_latency_waitable_object, @set_matrix_transform, @get_matrix_transform, @get_current_back_buffer_index, @check_color_space_support, @set_color_space1, @resize_buffers1, @set_hdr_meta_data, @get_desc2, @get_color_space1, @resize_buffers2)
+    end
+  end
 
   @[Extern]
-  record IDXGISwapChain5, lpVtbl : IDXGISwapChain5Vtable* do
+  struct IDXGISwapChain5
     GUID = LibC::GUID.new(0x9086bf22_u32, 0x9338_u16, 0x43bb_u16, StaticArray[0x87_u8, 0xce_u8, 0x77_u8, 0x90_u8, 0xb6_u8, 0x43_u8, 0x8a_u8, 0x7f_u8])
+    getter lpVtbl : IDXGISwapChain5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGISwapChain5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5046,48 +5226,52 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactory8Vtable,
-    query_interface : Proc(IDXGIFactory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactory8*, UInt32),
-    release : Proc(IDXGIFactory8*, UInt32),
-    set_private_data : Proc(IDXGIFactory8*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDXGIFactory8*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(IDXGIFactory8*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDXGIFactory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters : Proc(IDXGIFactory8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_window_association : Proc(IDXGIFactory8*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT),
-    get_window_association : Proc(IDXGIFactory8*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    create_swap_chain : Proc(IDXGIFactory8*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_software_adapter : Proc(IDXGIFactory8*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT),
-    enum_adapters1 : Proc(IDXGIFactory8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    is_current : Proc(IDXGIFactory8*, Win32cr::Foundation::BOOL),
-    is_windowed_stereo_enabled : Proc(IDXGIFactory8*, Win32cr::Foundation::BOOL),
-    create_swap_chain_for_hwnd : Proc(IDXGIFactory8*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_core_window : Proc(IDXGIFactory8*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_shared_resource_adapter_luid : Proc(IDXGIFactory8*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_window : Proc(IDXGIFactory8*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_stereo_status_event : Proc(IDXGIFactory8*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_stereo_status : Proc(IDXGIFactory8*, UInt32, Void),
-    register_occlusion_status_window : Proc(IDXGIFactory8*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    register_occlusion_status_event : Proc(IDXGIFactory8*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_occlusion_status : Proc(IDXGIFactory8*, UInt32, Void),
-    create_swap_chain_for_composition : Proc(IDXGIFactory8*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_creation_flags : Proc(IDXGIFactory8*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS),
-    enum_adapter_by_luid : Proc(IDXGIFactory8*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_warp_adapter : Proc(IDXGIFactory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(IDXGIFactory8*, Win32cr::Graphics::Dxgi::DXGI_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    enum_adapter_by_gpu_preference : Proc(IDXGIFactory8*, UInt32, Win32cr::Graphics::Dxgi::DXGI_GPU_PREFERENCE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    register_adapters_changed_event : Proc(IDXGIFactory8*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_adapters_changed_event : Proc(IDXGIFactory8*, UInt32, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_hwnd1 : Proc(IDXGIFactory8*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_core_window1 : Proc(IDXGIFactory8*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_composition1 : Proc(IDXGIFactory8*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIFactory8Vtable
+    getter query_interface : Proc(IDXGIFactory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactory8*, UInt32)
+    getter release : Proc(IDXGIFactory8*, UInt32)
+    getter set_private_data : Proc(IDXGIFactory8*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDXGIFactory8*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(IDXGIFactory8*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDXGIFactory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters : Proc(IDXGIFactory8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_window_association : Proc(IDXGIFactory8*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_MWA_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_window_association : Proc(IDXGIFactory8*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain : Proc(IDXGIFactory8*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_software_adapter : Proc(IDXGIFactory8*, Win32cr::Foundation::HMODULE, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_adapters1 : Proc(IDXGIFactory8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_current : Proc(IDXGIFactory8*, Win32cr::Foundation::BOOL)
+    getter is_windowed_stereo_enabled : Proc(IDXGIFactory8*, Win32cr::Foundation::BOOL)
+    getter create_swap_chain_for_hwnd : Proc(IDXGIFactory8*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_core_window : Proc(IDXGIFactory8*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_shared_resource_adapter_luid : Proc(IDXGIFactory8*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_window : Proc(IDXGIFactory8*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_stereo_status_event : Proc(IDXGIFactory8*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_stereo_status : Proc(IDXGIFactory8*, UInt32, Void)
+    getter register_occlusion_status_window : Proc(IDXGIFactory8*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_occlusion_status_event : Proc(IDXGIFactory8*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_occlusion_status : Proc(IDXGIFactory8*, UInt32, Void)
+    getter create_swap_chain_for_composition : Proc(IDXGIFactory8*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_creation_flags : Proc(IDXGIFactory8*, Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS)
+    getter enum_adapter_by_luid : Proc(IDXGIFactory8*, Win32cr::Foundation::LUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_warp_adapter : Proc(IDXGIFactory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(IDXGIFactory8*, Win32cr::Graphics::Dxgi::DXGI_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_adapter_by_gpu_preference : Proc(IDXGIFactory8*, UInt32, Win32cr::Graphics::Dxgi::DXGI_GPU_PREFERENCE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_adapters_changed_event : Proc(IDXGIFactory8*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_adapters_changed_event : Proc(IDXGIFactory8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_hwnd1 : Proc(IDXGIFactory8*, Void*, Win32cr::Foundation::HWND, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_core_window1 : Proc(IDXGIFactory8*, Void*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_composition1 : Proc(IDXGIFactory8*, Void*, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_private_data, @set_private_data_interface, @get_private_data, @get_parent, @enum_adapters, @make_window_association, @get_window_association, @create_swap_chain, @create_software_adapter, @enum_adapters1, @is_current, @is_windowed_stereo_enabled, @create_swap_chain_for_hwnd, @create_swap_chain_for_core_window, @get_shared_resource_adapter_luid, @register_stereo_status_window, @register_stereo_status_event, @unregister_stereo_status, @register_occlusion_status_window, @register_occlusion_status_event, @unregister_occlusion_status, @create_swap_chain_for_composition, @get_creation_flags, @enum_adapter_by_luid, @enum_warp_adapter, @check_feature_support, @enum_adapter_by_gpu_preference, @register_adapters_changed_event, @unregister_adapters_changed_event, @create_swap_chain_for_hwnd1, @create_swap_chain_for_core_window1, @create_swap_chain_for_composition1)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactory8, lpVtbl : IDXGIFactory8Vtable* do
+  struct IDXGIFactory8
     GUID = LibC::GUID.new(0x693c45c1_u32, 0x39a7_u16, 0x4c1f_u16, StaticArray[0xbd_u8, 0xd3_u8, 0xd9_u8, 0xa3_u8, 0x22_u8, 0x9b_u8, 0x83_u8, 0x21_u8])
+    getter lpVtbl : IDXGIFactory8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactory8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5197,19 +5381,23 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIFactoryMedia2Vtable,
-    query_interface : Proc(IDXGIFactoryMedia2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIFactoryMedia2*, UInt32),
-    release : Proc(IDXGIFactoryMedia2*, UInt32),
-    create_swap_chain_for_composition_surface_handle : Proc(IDXGIFactoryMedia2*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_decode_swap_chain_for_composition_surface_handle : Proc(IDXGIFactoryMedia2*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_DECODE_SWAP_CHAIN_DESC*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_swap_chain_for_composition_surface_handle1 : Proc(IDXGIFactoryMedia2*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIFactoryMedia2Vtable
+    getter query_interface : Proc(IDXGIFactoryMedia2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIFactoryMedia2*, UInt32)
+    getter release : Proc(IDXGIFactoryMedia2*, UInt32)
+    getter create_swap_chain_for_composition_surface_handle : Proc(IDXGIFactoryMedia2*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_decode_swap_chain_for_composition_surface_handle : Proc(IDXGIFactoryMedia2*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_DECODE_SWAP_CHAIN_DESC*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_swap_chain_for_composition_surface_handle1 : Proc(IDXGIFactoryMedia2*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_swap_chain_for_composition_surface_handle, @create_decode_swap_chain_for_composition_surface_handle, @create_swap_chain_for_composition_surface_handle1)
+    end
+  end
 
   @[Extern]
-  record IDXGIFactoryMedia2, lpVtbl : IDXGIFactoryMedia2Vtable* do
+  struct IDXGIFactoryMedia2
     GUID = LibC::GUID.new(0x98ec0b90_u32, 0x2b18_u16, 0x42a6_u16, StaticArray[0x9f_u8, 0xcf_u8, 0x43_u8, 0xb4_u8, 0x6f_u8, 0x65_u8, 0x40_u8, 0x22_u8])
+    getter lpVtbl : IDXGIFactoryMedia2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIFactoryMedia2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5232,53 +5420,57 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIInfoQueueVtable,
-    query_interface : Proc(IDXGIInfoQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIInfoQueue*, UInt32),
-    release : Proc(IDXGIInfoQueue*, UInt32),
-    set_message_count_limit : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64, Win32cr::Foundation::HRESULT),
-    clear_stored_messages : Proc(IDXGIInfoQueue*, LibC::GUID, Void),
-    get_message : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_num_stored_messages_allowed_by_retrieval_filters : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64),
-    get_num_stored_messages : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64),
-    get_num_messages_discarded_by_message_count_limit : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64),
-    get_message_count_limit : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64),
-    get_num_messages_allowed_by_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64),
-    get_num_messages_denied_by_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64),
-    add_storage_filter_entries : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    get_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    clear_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Void),
-    push_empty_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    push_deny_all_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    push_copy_of_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    push_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    pop_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Void),
-    get_storage_filter_stack_size : Proc(IDXGIInfoQueue*, LibC::GUID, UInt32),
-    add_retrieval_filter_entries : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    get_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    clear_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Void),
-    push_empty_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    push_deny_all_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    push_copy_of_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    push_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    pop_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Void),
-    get_retrieval_filter_stack_size : Proc(IDXGIInfoQueue*, LibC::GUID, UInt32),
-    add_message : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_CATEGORY, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_SEVERITY, Int32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    add_application_message : Proc(IDXGIInfoQueue*, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_SEVERITY, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    set_break_on_category : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_break_on_severity : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_break_on_id : Proc(IDXGIInfoQueue*, LibC::GUID, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_break_on_category : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL),
-    get_break_on_severity : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL),
-    get_break_on_id : Proc(IDXGIInfoQueue*, LibC::GUID, Int32, Win32cr::Foundation::BOOL),
-    set_mute_debug_output : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::BOOL, Void),
-    get_mute_debug_output : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::BOOL)
-
+  struct IDXGIInfoQueueVtable
+    getter query_interface : Proc(IDXGIInfoQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIInfoQueue*, UInt32)
+    getter release : Proc(IDXGIInfoQueue*, UInt32)
+    getter set_message_count_limit : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64, Win32cr::Foundation::HRESULT)
+    getter clear_stored_messages : Proc(IDXGIInfoQueue*, LibC::GUID, Void)
+    getter get_message : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_num_stored_messages_allowed_by_retrieval_filters : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64)
+    getter get_num_stored_messages : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64)
+    getter get_num_messages_discarded_by_message_count_limit : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64)
+    getter get_message_count_limit : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64)
+    getter get_num_messages_allowed_by_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64)
+    getter get_num_messages_denied_by_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, UInt64)
+    getter add_storage_filter_entries : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter get_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter clear_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Void)
+    getter push_empty_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter push_deny_all_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter push_copy_of_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter push_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter pop_storage_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Void)
+    getter get_storage_filter_stack_size : Proc(IDXGIInfoQueue*, LibC::GUID, UInt32)
+    getter add_retrieval_filter_entries : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter get_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter clear_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Void)
+    getter push_empty_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter push_deny_all_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter push_copy_of_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter push_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter pop_retrieval_filter : Proc(IDXGIInfoQueue*, LibC::GUID, Void)
+    getter get_retrieval_filter_stack_size : Proc(IDXGIInfoQueue*, LibC::GUID, UInt32)
+    getter add_message : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_CATEGORY, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_SEVERITY, Int32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter add_application_message : Proc(IDXGIInfoQueue*, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_SEVERITY, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter set_break_on_category : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_break_on_severity : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_break_on_id : Proc(IDXGIInfoQueue*, LibC::GUID, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_break_on_category : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL)
+    getter get_break_on_severity : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_INFO_QUEUE_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL)
+    getter get_break_on_id : Proc(IDXGIInfoQueue*, LibC::GUID, Int32, Win32cr::Foundation::BOOL)
+    getter set_mute_debug_output : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::BOOL, Void)
+    getter get_mute_debug_output : Proc(IDXGIInfoQueue*, LibC::GUID, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @set_message_count_limit, @clear_stored_messages, @get_message, @get_num_stored_messages_allowed_by_retrieval_filters, @get_num_stored_messages, @get_num_messages_discarded_by_message_count_limit, @get_message_count_limit, @get_num_messages_allowed_by_storage_filter, @get_num_messages_denied_by_storage_filter, @add_storage_filter_entries, @get_storage_filter, @clear_storage_filter, @push_empty_storage_filter, @push_deny_all_storage_filter, @push_copy_of_storage_filter, @push_storage_filter, @pop_storage_filter, @get_storage_filter_stack_size, @add_retrieval_filter_entries, @get_retrieval_filter, @clear_retrieval_filter, @push_empty_retrieval_filter, @push_deny_all_retrieval_filter, @push_copy_of_retrieval_filter, @push_retrieval_filter, @pop_retrieval_filter, @get_retrieval_filter_stack_size, @add_message, @add_application_message, @set_break_on_category, @set_break_on_severity, @set_break_on_id, @get_break_on_category, @get_break_on_severity, @get_break_on_id, @set_mute_debug_output, @get_mute_debug_output)
+    end
+  end
 
   @[Extern]
-  record IDXGIInfoQueue, lpVtbl : IDXGIInfoQueueVtable* do
+  struct IDXGIInfoQueue
     GUID = LibC::GUID.new(0xd67441c7_u32, 0x672a_u16, 0x476f_u16, StaticArray[0x9e_u8, 0x82_u8, 0xcd_u8, 0x55_u8, 0xb4_u8, 0x49_u8, 0x49_u8, 0xce_u8])
+    getter lpVtbl : IDXGIInfoQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIInfoQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5403,17 +5595,21 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDebugVtable,
-    query_interface : Proc(IDXGIDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDebug*, UInt32),
-    release : Proc(IDXGIDebug*, UInt32),
-    report_live_objects : Proc(IDXGIDebug*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_DEBUG_RLO_FLAGS, Win32cr::Foundation::HRESULT)
-
+  struct IDXGIDebugVtable
+    getter query_interface : Proc(IDXGIDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDebug*, UInt32)
+    getter release : Proc(IDXGIDebug*, UInt32)
+    getter report_live_objects : Proc(IDXGIDebug*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_DEBUG_RLO_FLAGS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @report_live_objects)
+    end
+  end
 
   @[Extern]
-  record IDXGIDebug, lpVtbl : IDXGIDebugVtable* do
+  struct IDXGIDebug
     GUID = LibC::GUID.new(0x119e7452_u32, 0xde9e_u16, 0x40fe_u16, StaticArray[0x88_u8, 0x6_u8, 0x88_u8, 0xf9_u8, 0xc_u8, 0x12_u8, 0xb4_u8, 0x41_u8])
+    getter lpVtbl : IDXGIDebugVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDebug*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5430,20 +5626,24 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGIDebug1Vtable,
-    query_interface : Proc(IDXGIDebug1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGIDebug1*, UInt32),
-    release : Proc(IDXGIDebug1*, UInt32),
-    report_live_objects : Proc(IDXGIDebug1*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_DEBUG_RLO_FLAGS, Win32cr::Foundation::HRESULT),
-    enable_leak_tracking_for_thread : Proc(IDXGIDebug1*, Void),
-    disable_leak_tracking_for_thread : Proc(IDXGIDebug1*, Void),
-    is_leak_tracking_enabled_for_thread : Proc(IDXGIDebug1*, Win32cr::Foundation::BOOL)
-
+  struct IDXGIDebug1Vtable
+    getter query_interface : Proc(IDXGIDebug1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGIDebug1*, UInt32)
+    getter release : Proc(IDXGIDebug1*, UInt32)
+    getter report_live_objects : Proc(IDXGIDebug1*, LibC::GUID, Win32cr::Graphics::Dxgi::DXGI_DEBUG_RLO_FLAGS, Win32cr::Foundation::HRESULT)
+    getter enable_leak_tracking_for_thread : Proc(IDXGIDebug1*, Void)
+    getter disable_leak_tracking_for_thread : Proc(IDXGIDebug1*, Void)
+    getter is_leak_tracking_enabled_for_thread : Proc(IDXGIDebug1*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @report_live_objects, @enable_leak_tracking_for_thread, @disable_leak_tracking_for_thread, @is_leak_tracking_enabled_for_thread)
+    end
+  end
 
   @[Extern]
-  record IDXGIDebug1, lpVtbl : IDXGIDebug1Vtable* do
+  struct IDXGIDebug1
     GUID = LibC::GUID.new(0xc5a05f0c_u32, 0x16f2_u16, 0x4adf_u16, StaticArray[0x9f_u8, 0x4d_u8, 0xa8_u8, 0xc4_u8, 0xd5_u8, 0x8a_u8, 0xc5_u8, 0x50_u8])
+    getter lpVtbl : IDXGIDebug1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGIDebug1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5469,18 +5669,22 @@ module Win32cr::Graphics::Dxgi
   end
 
   @[Extern]
-
-  record IDXGraphicsAnalysisVtable,
-    query_interface : Proc(IDXGraphicsAnalysis*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDXGraphicsAnalysis*, UInt32),
-    release : Proc(IDXGraphicsAnalysis*, UInt32),
-    begin_capture : Proc(IDXGraphicsAnalysis*, Void),
-    end_capture : Proc(IDXGraphicsAnalysis*, Void)
-
+  struct IDXGraphicsAnalysisVtable
+    getter query_interface : Proc(IDXGraphicsAnalysis*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDXGraphicsAnalysis*, UInt32)
+    getter release : Proc(IDXGraphicsAnalysis*, UInt32)
+    getter begin_capture : Proc(IDXGraphicsAnalysis*, Void)
+    getter end_capture : Proc(IDXGraphicsAnalysis*, Void)
+    def initialize(@query_interface, @add_ref, @release, @begin_capture, @end_capture)
+    end
+  end
 
   @[Extern]
-  record IDXGraphicsAnalysis, lpVtbl : IDXGraphicsAnalysisVtable* do
+  struct IDXGraphicsAnalysis
     GUID = LibC::GUID.new(0x9f251514_u32, 0x9d4d_u16, 0x4902_u16, StaticArray[0x9d_u8, 0x60_u8, 0x18_u8, 0x98_u8, 0x8a_u8, 0xb7_u8, 0xd4_u8, 0xb5_u8])
+    getter lpVtbl : IDXGraphicsAnalysisVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDXGraphicsAnalysis*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -7,67 +7,67 @@ module Win32cr::Graphics::OpenGL
   alias GLUnurbs = LibC::IntPtrT
   alias GLUquadric = LibC::IntPtrT
   alias GLUtesselator = LibC::IntPtrT
-  alias PFNGLARRAYELEMENTEXTPROC = Proc(Int32, Void)
+  alias PFNGLARRAYELEMENTEXTPROC = Proc(Int32, Nil)
 
-  alias PFNGLDRAWARRAYSEXTPROC = Proc(UInt32, Int32, Int32, Void)
+  alias PFNGLDRAWARRAYSEXTPROC = Proc(UInt32, Int32, Int32, Nil)
 
-  alias PFNGLVERTEXPOINTEREXTPROC = Proc(Int32, UInt32, Int32, Int32, Void*, Void)
+  alias PFNGLVERTEXPOINTEREXTPROC = Proc(Int32, UInt32, Int32, Int32, Void*, Nil)
 
-  alias PFNGLNORMALPOINTEREXTPROC = Proc(UInt32, Int32, Int32, Void*, Void)
+  alias PFNGLNORMALPOINTEREXTPROC = Proc(UInt32, Int32, Int32, Void*, Nil)
 
-  alias PFNGLCOLORPOINTEREXTPROC = Proc(Int32, UInt32, Int32, Int32, Void*, Void)
+  alias PFNGLCOLORPOINTEREXTPROC = Proc(Int32, UInt32, Int32, Int32, Void*, Nil)
 
-  alias PFNGLINDEXPOINTEREXTPROC = Proc(UInt32, Int32, Int32, Void*, Void)
+  alias PFNGLINDEXPOINTEREXTPROC = Proc(UInt32, Int32, Int32, Void*, Nil)
 
-  alias PFNGLTEXCOORDPOINTEREXTPROC = Proc(Int32, UInt32, Int32, Int32, Void*, Void)
+  alias PFNGLTEXCOORDPOINTEREXTPROC = Proc(Int32, UInt32, Int32, Int32, Void*, Nil)
 
-  alias PFNGLEDGEFLAGPOINTEREXTPROC = Proc(Int32, Int32, UInt8*, Void)
+  alias PFNGLEDGEFLAGPOINTEREXTPROC = Proc(Int32, Int32, UInt8*, Nil)
 
-  alias PFNGLGETPOINTERVEXTPROC = Proc(UInt32, Void**, Void)
+  alias PFNGLGETPOINTERVEXTPROC = Proc(UInt32, Void**, Nil)
 
-  alias PFNGLARRAYELEMENTARRAYEXTPROC = Proc(UInt32, Int32, Void*, Void)
+  alias PFNGLARRAYELEMENTARRAYEXTPROC = Proc(UInt32, Int32, Void*, Nil)
 
-  alias PFNGLDRAWRANGEELEMENTSWINPROC = Proc(UInt32, UInt32, UInt32, Int32, UInt32, Void*, Void)
+  alias PFNGLDRAWRANGEELEMENTSWINPROC = Proc(UInt32, UInt32, UInt32, Int32, UInt32, Void*, Nil)
 
-  alias PFNGLADDSWAPHINTRECTWINPROC = Proc(Int32, Int32, Int32, Int32, Void)
+  alias PFNGLADDSWAPHINTRECTWINPROC = Proc(Int32, Int32, Int32, Int32, Nil)
 
-  alias PFNGLCOLORTABLEEXTPROC = Proc(UInt32, UInt32, Int32, UInt32, UInt32, Void*, Void)
+  alias PFNGLCOLORTABLEEXTPROC = Proc(UInt32, UInt32, Int32, UInt32, UInt32, Void*, Nil)
 
-  alias PFNGLCOLORSUBTABLEEXTPROC = Proc(UInt32, Int32, Int32, UInt32, UInt32, Void*, Void)
+  alias PFNGLCOLORSUBTABLEEXTPROC = Proc(UInt32, Int32, Int32, UInt32, UInt32, Void*, Nil)
 
-  alias PFNGLGETCOLORTABLEEXTPROC = Proc(UInt32, UInt32, UInt32, Void*, Void)
+  alias PFNGLGETCOLORTABLEEXTPROC = Proc(UInt32, UInt32, UInt32, Void*, Nil)
 
-  alias PFNGLGETCOLORTABLEPARAMETERIVEXTPROC = Proc(UInt32, UInt32, Int32*, Void)
+  alias PFNGLGETCOLORTABLEPARAMETERIVEXTPROC = Proc(UInt32, UInt32, Int32*, Nil)
 
-  alias PFNGLGETCOLORTABLEPARAMETERFVEXTPROC = Proc(UInt32, UInt32, Float32*, Void)
+  alias PFNGLGETCOLORTABLEPARAMETERFVEXTPROC = Proc(UInt32, UInt32, Float32*, Nil)
 
-  alias GLUquadricErrorProc = Proc(UInt32, Void)
+  alias GLUquadricErrorProc = Proc(UInt32, Nil)
 
-  alias GLUtessBeginProc = Proc(UInt32, Void)
+  alias GLUtessBeginProc = Proc(UInt32, Nil)
 
-  alias GLUtessEdgeFlagProc = Proc(UInt8, Void)
+  alias GLUtessEdgeFlagProc = Proc(UInt8, Nil)
 
-  alias GLUtessVertexProc = Proc(Void*, Void)
+  alias GLUtessVertexProc = Proc(Void*, Nil)
 
-  alias GLUtessEndProc = Proc(Void)
+  alias GLUtessEndProc = Proc(Nil)
 
-  alias GLUtessErrorProc = Proc(UInt32, Void)
+  alias GLUtessErrorProc = Proc(UInt32, Nil)
 
-  alias GLUtessCombineProc = Proc(Float64*, Void**, Float32*, Void**, Void)
+  alias GLUtessCombineProc = Proc(Float64*, Void**, Float32*, Void**, Nil)
 
-  alias GLUtessBeginDataProc = Proc(UInt32, Void*, Void)
+  alias GLUtessBeginDataProc = Proc(UInt32, Void*, Nil)
 
-  alias GLUtessEdgeFlagDataProc = Proc(UInt8, Void*, Void)
+  alias GLUtessEdgeFlagDataProc = Proc(UInt8, Void*, Nil)
 
-  alias GLUtessVertexDataProc = Proc(Void*, Void*, Void)
+  alias GLUtessVertexDataProc = Proc(Void*, Void*, Nil)
 
-  alias GLUtessEndDataProc = Proc(Void*, Void)
+  alias GLUtessEndDataProc = Proc(Void*, Nil)
 
-  alias GLUtessErrorDataProc = Proc(UInt32, Void*, Void)
+  alias GLUtessErrorDataProc = Proc(UInt32, Void*, Nil)
 
-  alias GLUtessCombineDataProc = Proc(Float64*, Void**, Float32*, Void**, Void*, Void)
+  alias GLUtessCombineDataProc = Proc(Float64*, Void**, Float32*, Void**, Void*, Nil)
 
-  alias GLUnurbsErrorProc = Proc(UInt32, Void)
+  alias GLUnurbsErrorProc = Proc(UInt32, Nil)
 
   GL_VERSION_1_1 = 1_u32
   GL_ACCUM = 256_u32

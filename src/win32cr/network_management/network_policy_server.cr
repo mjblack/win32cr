@@ -6,13 +6,13 @@ module Win32cr::NetworkManagement::NetworkPolicyServer
   extend self
   alias PRADIUS_EXTENSION_INIT = Proc(UInt32)
 
-  alias PRADIUS_EXTENSION_TERM = Proc(Void)
+  alias PRADIUS_EXTENSION_TERM = Proc(Nil)
 
   alias PRADIUS_EXTENSION_PROCESS = Proc(Win32cr::NetworkManagement::NetworkPolicyServer::RADIUS_ATTRIBUTE*, Win32cr::NetworkManagement::NetworkPolicyServer::RADIUS_ACTION*, UInt32)
 
   alias PRADIUS_EXTENSION_PROCESS_EX = Proc(Win32cr::NetworkManagement::NetworkPolicyServer::RADIUS_ATTRIBUTE*, Win32cr::NetworkManagement::NetworkPolicyServer::RADIUS_ATTRIBUTE**, Win32cr::NetworkManagement::NetworkPolicyServer::RADIUS_ACTION*, UInt32)
 
-  alias PRADIUS_EXTENSION_FREE_ATTRIBUTES = Proc(Win32cr::NetworkManagement::NetworkPolicyServer::RADIUS_ATTRIBUTE*, Void)
+  alias PRADIUS_EXTENSION_FREE_ATTRIBUTES = Proc(Win32cr::NetworkManagement::NetworkPolicyServer::RADIUS_ATTRIBUTE*, Nil)
 
   alias PRADIUS_EXTENSION_PROCESS_2 = Proc(Win32cr::NetworkManagement::NetworkPolicyServer::RADIUS_EXTENSION_CONTROL_BLOCK*, UInt32)
 
@@ -758,29 +758,33 @@ module Win32cr::NetworkManagement::NetworkPolicyServer
   end
 
   @[Extern]
-
-  record ISdoMachineVtable,
-    query_interface : Proc(ISdoMachine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISdoMachine*, UInt32),
-    release : Proc(ISdoMachine*, UInt32),
-    get_type_info_count : Proc(ISdoMachine*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISdoMachine*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISdoMachine*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISdoMachine*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    attach : Proc(ISdoMachine*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_dictionary_sdo : Proc(ISdoMachine*, Void**, Win32cr::Foundation::HRESULT),
-    get_service_sdo : Proc(ISdoMachine*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDATASTORE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_user_sdo : Proc(ISdoMachine*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDATASTORE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_os_type : Proc(ISdoMachine*, Win32cr::NetworkManagement::NetworkPolicyServer::IASOSTYPE*, Win32cr::Foundation::HRESULT),
-    get_domain_type : Proc(ISdoMachine*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDOMAINTYPE*, Win32cr::Foundation::HRESULT),
-    is_directory_available : Proc(ISdoMachine*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_attached_computer : Proc(ISdoMachine*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_sdo_schema : Proc(ISdoMachine*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISdoMachineVtable
+    getter query_interface : Proc(ISdoMachine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISdoMachine*, UInt32)
+    getter release : Proc(ISdoMachine*, UInt32)
+    getter get_type_info_count : Proc(ISdoMachine*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISdoMachine*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISdoMachine*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISdoMachine*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter attach : Proc(ISdoMachine*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_dictionary_sdo : Proc(ISdoMachine*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_service_sdo : Proc(ISdoMachine*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDATASTORE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_user_sdo : Proc(ISdoMachine*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDATASTORE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_os_type : Proc(ISdoMachine*, Win32cr::NetworkManagement::NetworkPolicyServer::IASOSTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_domain_type : Proc(ISdoMachine*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDOMAINTYPE*, Win32cr::Foundation::HRESULT)
+    getter is_directory_available : Proc(ISdoMachine*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_attached_computer : Proc(ISdoMachine*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sdo_schema : Proc(ISdoMachine*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @attach, @get_dictionary_sdo, @get_service_sdo, @get_user_sdo, @get_os_type, @get_domain_type, @is_directory_available, @get_attached_computer, @get_sdo_schema)
+    end
+  end
 
   @[Extern]
-  record ISdoMachine, lpVtbl : ISdoMachineVtable* do
+  struct ISdoMachine
     GUID = LibC::GUID.new(0x479f6e75_u32, 0x49a2_u16, 0x11d2_u16, StaticArray[0x8e_u8, 0xca_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xf5_u8, 0x19_u8])
+    getter lpVtbl : ISdoMachineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISdoMachine*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -833,34 +837,38 @@ module Win32cr::NetworkManagement::NetworkPolicyServer
   end
 
   @[Extern]
-
-  record ISdoMachine2Vtable,
-    query_interface : Proc(ISdoMachine2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISdoMachine2*, UInt32),
-    release : Proc(ISdoMachine2*, UInt32),
-    get_type_info_count : Proc(ISdoMachine2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISdoMachine2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISdoMachine2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISdoMachine2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    attach : Proc(ISdoMachine2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_dictionary_sdo : Proc(ISdoMachine2*, Void**, Win32cr::Foundation::HRESULT),
-    get_service_sdo : Proc(ISdoMachine2*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDATASTORE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_user_sdo : Proc(ISdoMachine2*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDATASTORE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_os_type : Proc(ISdoMachine2*, Win32cr::NetworkManagement::NetworkPolicyServer::IASOSTYPE*, Win32cr::Foundation::HRESULT),
-    get_domain_type : Proc(ISdoMachine2*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDOMAINTYPE*, Win32cr::Foundation::HRESULT),
-    is_directory_available : Proc(ISdoMachine2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_attached_computer : Proc(ISdoMachine2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_sdo_schema : Proc(ISdoMachine2*, Void**, Win32cr::Foundation::HRESULT),
-    get_templates_sdo : Proc(ISdoMachine2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enable_templates : Proc(ISdoMachine2*, Win32cr::Foundation::HRESULT),
-    sync_config_against_templates : Proc(ISdoMachine2*, Win32cr::Foundation::BSTR, Void**, Void**, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    import_remote_templates : Proc(ISdoMachine2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    reload : Proc(ISdoMachine2*, Win32cr::Foundation::HRESULT)
-
+  struct ISdoMachine2Vtable
+    getter query_interface : Proc(ISdoMachine2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISdoMachine2*, UInt32)
+    getter release : Proc(ISdoMachine2*, UInt32)
+    getter get_type_info_count : Proc(ISdoMachine2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISdoMachine2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISdoMachine2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISdoMachine2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter attach : Proc(ISdoMachine2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_dictionary_sdo : Proc(ISdoMachine2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_service_sdo : Proc(ISdoMachine2*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDATASTORE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_user_sdo : Proc(ISdoMachine2*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDATASTORE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_os_type : Proc(ISdoMachine2*, Win32cr::NetworkManagement::NetworkPolicyServer::IASOSTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_domain_type : Proc(ISdoMachine2*, Win32cr::NetworkManagement::NetworkPolicyServer::IASDOMAINTYPE*, Win32cr::Foundation::HRESULT)
+    getter is_directory_available : Proc(ISdoMachine2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_attached_computer : Proc(ISdoMachine2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sdo_schema : Proc(ISdoMachine2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_templates_sdo : Proc(ISdoMachine2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_templates : Proc(ISdoMachine2*, Win32cr::Foundation::HRESULT)
+    getter sync_config_against_templates : Proc(ISdoMachine2*, Win32cr::Foundation::BSTR, Void**, Void**, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter import_remote_templates : Proc(ISdoMachine2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter reload : Proc(ISdoMachine2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @attach, @get_dictionary_sdo, @get_service_sdo, @get_user_sdo, @get_os_type, @get_domain_type, @is_directory_available, @get_attached_computer, @get_sdo_schema, @get_templates_sdo, @enable_templates, @sync_config_against_templates, @import_remote_templates, @reload)
+    end
+  end
 
   @[Extern]
-  record ISdoMachine2, lpVtbl : ISdoMachine2Vtable* do
+  struct ISdoMachine2
     GUID = LibC::GUID.new(0x518e5ffe_u32, 0xd8ce_u16, 0x4f7e_u16, StaticArray[0xa5_u8, 0xdb_u8, 0xb4_u8, 0xa_u8, 0x35_u8, 0x41_u8, 0x9d_u8, 0x3b_u8])
+    getter lpVtbl : ISdoMachine2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISdoMachine2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -928,24 +936,28 @@ module Win32cr::NetworkManagement::NetworkPolicyServer
   end
 
   @[Extern]
-
-  record ISdoServiceControlVtable,
-    query_interface : Proc(ISdoServiceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISdoServiceControl*, UInt32),
-    release : Proc(ISdoServiceControl*, UInt32),
-    get_type_info_count : Proc(ISdoServiceControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISdoServiceControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISdoServiceControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISdoServiceControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    start_service : Proc(ISdoServiceControl*, Win32cr::Foundation::HRESULT),
-    stop_service : Proc(ISdoServiceControl*, Win32cr::Foundation::HRESULT),
-    get_service_status : Proc(ISdoServiceControl*, Int32*, Win32cr::Foundation::HRESULT),
-    reset_service : Proc(ISdoServiceControl*, Win32cr::Foundation::HRESULT)
-
+  struct ISdoServiceControlVtable
+    getter query_interface : Proc(ISdoServiceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISdoServiceControl*, UInt32)
+    getter release : Proc(ISdoServiceControl*, UInt32)
+    getter get_type_info_count : Proc(ISdoServiceControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISdoServiceControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISdoServiceControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISdoServiceControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter start_service : Proc(ISdoServiceControl*, Win32cr::Foundation::HRESULT)
+    getter stop_service : Proc(ISdoServiceControl*, Win32cr::Foundation::HRESULT)
+    getter get_service_status : Proc(ISdoServiceControl*, Int32*, Win32cr::Foundation::HRESULT)
+    getter reset_service : Proc(ISdoServiceControl*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @start_service, @stop_service, @get_service_status, @reset_service)
+    end
+  end
 
   @[Extern]
-  record ISdoServiceControl, lpVtbl : ISdoServiceControlVtable* do
+  struct ISdoServiceControl
     GUID = LibC::GUID.new(0x479f6e74_u32, 0x49a2_u16, 0x11d2_u16, StaticArray[0x8e_u8, 0xca_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xf5_u8, 0x19_u8])
+    getter lpVtbl : ISdoServiceControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISdoServiceControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -983,27 +995,31 @@ module Win32cr::NetworkManagement::NetworkPolicyServer
   end
 
   @[Extern]
-
-  record ISdoVtable,
-    query_interface : Proc(ISdo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISdo*, UInt32),
-    release : Proc(ISdo*, UInt32),
-    get_type_info_count : Proc(ISdo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISdo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISdo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISdo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_info : Proc(ISdo*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ISdo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_property : Proc(ISdo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    reset_property : Proc(ISdo*, Int32, Win32cr::Foundation::HRESULT),
-    apply : Proc(ISdo*, Win32cr::Foundation::HRESULT),
-    restore : Proc(ISdo*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISdo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISdoVtable
+    getter query_interface : Proc(ISdo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISdo*, UInt32)
+    getter release : Proc(ISdo*, UInt32)
+    getter get_type_info_count : Proc(ISdo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISdo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISdo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISdo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_info : Proc(ISdo*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ISdo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_property : Proc(ISdo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter reset_property : Proc(ISdo*, Int32, Win32cr::Foundation::HRESULT)
+    getter apply : Proc(ISdo*, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(ISdo*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISdo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_property_info, @get_property, @put_property, @reset_property, @apply, @restore, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISdo, lpVtbl : ISdoVtable* do
+  struct ISdo
     GUID = LibC::GUID.new(0x56bc53de_u32, 0x96db_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x3f_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ISdoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISdo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1050,28 +1066,32 @@ module Win32cr::NetworkManagement::NetworkPolicyServer
   end
 
   @[Extern]
-
-  record ISdoCollectionVtable,
-    query_interface : Proc(ISdoCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISdoCollection*, UInt32),
-    release : Proc(ISdoCollection*, UInt32),
-    get_type_info_count : Proc(ISdoCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISdoCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISdoCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISdoCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISdoCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(ISdoCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISdoCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all : Proc(ISdoCollection*, Win32cr::Foundation::HRESULT),
-    reload : Proc(ISdoCollection*, Win32cr::Foundation::HRESULT),
-    is_name_unique : Proc(ISdoCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    item : Proc(ISdoCollection*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISdoCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISdoCollectionVtable
+    getter query_interface : Proc(ISdoCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISdoCollection*, UInt32)
+    getter release : Proc(ISdoCollection*, UInt32)
+    getter get_type_info_count : Proc(ISdoCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISdoCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISdoCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISdoCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISdoCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISdoCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISdoCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all : Proc(ISdoCollection*, Win32cr::Foundation::HRESULT)
+    getter reload : Proc(ISdoCollection*, Win32cr::Foundation::HRESULT)
+    getter is_name_unique : Proc(ISdoCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISdoCollection*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISdoCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @add, @remove, @remove_all, @reload, @is_name_unique, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record ISdoCollection, lpVtbl : ISdoCollectionVtable* do
+  struct ISdoCollection
     GUID = LibC::GUID.new(0x56bc53e2_u32, 0x96db_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x3f_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ISdoCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISdoCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1121,30 +1141,34 @@ module Win32cr::NetworkManagement::NetworkPolicyServer
   end
 
   @[Extern]
-
-  record ITemplateSdoVtable,
-    query_interface : Proc(ITemplateSdo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITemplateSdo*, UInt32),
-    release : Proc(ITemplateSdo*, UInt32),
-    get_type_info_count : Proc(ITemplateSdo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITemplateSdo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITemplateSdo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITemplateSdo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_info : Proc(ITemplateSdo*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITemplateSdo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_property : Proc(ITemplateSdo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    reset_property : Proc(ITemplateSdo*, Int32, Win32cr::Foundation::HRESULT),
-    apply : Proc(ITemplateSdo*, Win32cr::Foundation::HRESULT),
-    restore : Proc(ITemplateSdo*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ITemplateSdo*, Void**, Win32cr::Foundation::HRESULT),
-    add_to_collection : Proc(ITemplateSdo*, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_to_sdo : Proc(ITemplateSdo*, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_to_sdo_as_property : Proc(ITemplateSdo*, Void*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITemplateSdoVtable
+    getter query_interface : Proc(ITemplateSdo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITemplateSdo*, UInt32)
+    getter release : Proc(ITemplateSdo*, UInt32)
+    getter get_type_info_count : Proc(ITemplateSdo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITemplateSdo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITemplateSdo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITemplateSdo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_info : Proc(ITemplateSdo*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITemplateSdo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_property : Proc(ITemplateSdo*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter reset_property : Proc(ITemplateSdo*, Int32, Win32cr::Foundation::HRESULT)
+    getter apply : Proc(ITemplateSdo*, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(ITemplateSdo*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ITemplateSdo*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_to_collection : Proc(ITemplateSdo*, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_to_sdo : Proc(ITemplateSdo*, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_to_sdo_as_property : Proc(ITemplateSdo*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_property_info, @get_property, @put_property, @reset_property, @apply, @restore, @get__NewEnum, @add_to_collection, @add_to_sdo, @add_to_sdo_as_property)
+    end
+  end
 
   @[Extern]
-  record ITemplateSdo, lpVtbl : ITemplateSdoVtable* do
+  struct ITemplateSdo
     GUID = LibC::GUID.new(0x8aa85302_u32, 0xd2e2_u16, 0x4e20_u16, StaticArray[0x8b_u8, 0x1f_u8, 0xa5_u8, 0x71_u8, 0xe4_u8, 0x37_u8, 0xd6_u8, 0xc9_u8])
+    getter lpVtbl : ITemplateSdoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITemplateSdo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1200,25 +1224,29 @@ module Win32cr::NetworkManagement::NetworkPolicyServer
   end
 
   @[Extern]
-
-  record ISdoDictionaryOldVtable,
-    query_interface : Proc(ISdoDictionaryOld*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISdoDictionaryOld*, UInt32),
-    release : Proc(ISdoDictionaryOld*, UInt32),
-    get_type_info_count : Proc(ISdoDictionaryOld*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISdoDictionaryOld*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISdoDictionaryOld*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISdoDictionaryOld*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_attributes : Proc(ISdoDictionaryOld*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_attribute_info : Proc(ISdoDictionaryOld*, Win32cr::NetworkManagement::NetworkPolicyServer::ATTRIBUTEID, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enum_attribute_values : Proc(ISdoDictionaryOld*, Win32cr::NetworkManagement::NetworkPolicyServer::ATTRIBUTEID, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    create_attribute : Proc(ISdoDictionaryOld*, Win32cr::NetworkManagement::NetworkPolicyServer::ATTRIBUTEID, Void**, Win32cr::Foundation::HRESULT),
-    get_attribute_id : Proc(ISdoDictionaryOld*, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::NetworkPolicyServer::ATTRIBUTEID*, Win32cr::Foundation::HRESULT)
-
+  struct ISdoDictionaryOldVtable
+    getter query_interface : Proc(ISdoDictionaryOld*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISdoDictionaryOld*, UInt32)
+    getter release : Proc(ISdoDictionaryOld*, UInt32)
+    getter get_type_info_count : Proc(ISdoDictionaryOld*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISdoDictionaryOld*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISdoDictionaryOld*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISdoDictionaryOld*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_attributes : Proc(ISdoDictionaryOld*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_attribute_info : Proc(ISdoDictionaryOld*, Win32cr::NetworkManagement::NetworkPolicyServer::ATTRIBUTEID, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enum_attribute_values : Proc(ISdoDictionaryOld*, Win32cr::NetworkManagement::NetworkPolicyServer::ATTRIBUTEID, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter create_attribute : Proc(ISdoDictionaryOld*, Win32cr::NetworkManagement::NetworkPolicyServer::ATTRIBUTEID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attribute_id : Proc(ISdoDictionaryOld*, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::NetworkPolicyServer::ATTRIBUTEID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @enum_attributes, @get_attribute_info, @enum_attribute_values, @create_attribute, @get_attribute_id)
+    end
+  end
 
   @[Extern]
-  record ISdoDictionaryOld, lpVtbl : ISdoDictionaryOldVtable* do
+  struct ISdoDictionaryOld
     GUID = LibC::GUID.new(0xd432e5f4_u32, 0x53d8_u16, 0x11d2_u16, StaticArray[0x9a_u8, 0x3a_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x98_u8, 0xac_u8])
+    getter lpVtbl : ISdoDictionaryOldVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISdoDictionaryOld*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

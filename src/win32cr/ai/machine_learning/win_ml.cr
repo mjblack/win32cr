@@ -86,7 +86,6 @@ module Win32cr::AI::MachineLearning::WinML
   end
   @[Flags]
   enum MLOperatorKernelOptions : UInt32
-    None = 0_u32
     AllowDynamicInputShapes = 1_u32
   end
   enum MLOperatorExecutionType : UInt32
@@ -391,20 +390,24 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IWinMLModelVtable,
-    query_interface : Proc(IWinMLModel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinMLModel*, UInt32),
-    release : Proc(IWinMLModel*, UInt32),
-    get_description : Proc(IWinMLModel*, Win32cr::AI::MachineLearning::WinML::WINML_MODEL_DESC**, Win32cr::Foundation::HRESULT),
-    enumerate_metadata : Proc(IWinMLModel*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    enumerate_model_inputs : Proc(IWinMLModel*, UInt32, Win32cr::AI::MachineLearning::WinML::WINML_VARIABLE_DESC**, Win32cr::Foundation::HRESULT),
-    enumerate_model_outputs : Proc(IWinMLModel*, UInt32, Win32cr::AI::MachineLearning::WinML::WINML_VARIABLE_DESC**, Win32cr::Foundation::HRESULT)
-
+  struct IWinMLModelVtable
+    getter query_interface : Proc(IWinMLModel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinMLModel*, UInt32)
+    getter release : Proc(IWinMLModel*, UInt32)
+    getter get_description : Proc(IWinMLModel*, Win32cr::AI::MachineLearning::WinML::WINML_MODEL_DESC**, Win32cr::Foundation::HRESULT)
+    getter enumerate_metadata : Proc(IWinMLModel*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter enumerate_model_inputs : Proc(IWinMLModel*, UInt32, Win32cr::AI::MachineLearning::WinML::WINML_VARIABLE_DESC**, Win32cr::Foundation::HRESULT)
+    getter enumerate_model_outputs : Proc(IWinMLModel*, UInt32, Win32cr::AI::MachineLearning::WinML::WINML_VARIABLE_DESC**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_description, @enumerate_metadata, @enumerate_model_inputs, @enumerate_model_outputs)
+    end
+  end
 
   @[Extern]
-  record IWinMLModel, lpVtbl : IWinMLModelVtable* do
+  struct IWinMLModel
     GUID = LibC::GUID.new(0xe2eeb6a9_u32, 0xf31f_u16, 0x4055_u16, StaticArray[0xa5_u8, 0x21_u8, 0xe3_u8, 0xb_u8, 0x5b_u8, 0x33_u8, 0x66_u8, 0x4a_u8])
+    getter lpVtbl : IWinMLModelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinMLModel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -430,19 +433,23 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IWinMLEvaluationContextVtable,
-    query_interface : Proc(IWinMLEvaluationContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinMLEvaluationContext*, UInt32),
-    release : Proc(IWinMLEvaluationContext*, UInt32),
-    bind_value : Proc(IWinMLEvaluationContext*, Win32cr::AI::MachineLearning::WinML::WINML_BINDING_DESC*, Win32cr::Foundation::HRESULT),
-    get_value_by_name : Proc(IWinMLEvaluationContext*, Win32cr::Foundation::PWSTR, Win32cr::AI::MachineLearning::WinML::WINML_BINDING_DESC**, Win32cr::Foundation::HRESULT),
-    clear : Proc(IWinMLEvaluationContext*, Win32cr::Foundation::HRESULT)
-
+  struct IWinMLEvaluationContextVtable
+    getter query_interface : Proc(IWinMLEvaluationContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinMLEvaluationContext*, UInt32)
+    getter release : Proc(IWinMLEvaluationContext*, UInt32)
+    getter bind_value : Proc(IWinMLEvaluationContext*, Win32cr::AI::MachineLearning::WinML::WINML_BINDING_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_value_by_name : Proc(IWinMLEvaluationContext*, Win32cr::Foundation::PWSTR, Win32cr::AI::MachineLearning::WinML::WINML_BINDING_DESC**, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IWinMLEvaluationContext*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @bind_value, @get_value_by_name, @clear)
+    end
+  end
 
   @[Extern]
-  record IWinMLEvaluationContext, lpVtbl : IWinMLEvaluationContextVtable* do
+  struct IWinMLEvaluationContext
     GUID = LibC::GUID.new(0x95848f9e_u32, 0x583d_u16, 0x4054_u16, StaticArray[0xaf_u8, 0x12_u8, 0x91_u8, 0x63_u8, 0x87_u8, 0xcd_u8, 0x84_u8, 0x26_u8])
+    getter lpVtbl : IWinMLEvaluationContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinMLEvaluationContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -465,19 +472,23 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IWinMLRuntimeVtable,
-    query_interface : Proc(IWinMLRuntime*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinMLRuntime*, UInt32),
-    release : Proc(IWinMLRuntime*, UInt32),
-    load_model : Proc(IWinMLRuntime*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_evaluation_context : Proc(IWinMLRuntime*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    evaluate_model : Proc(IWinMLRuntime*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWinMLRuntimeVtable
+    getter query_interface : Proc(IWinMLRuntime*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinMLRuntime*, UInt32)
+    getter release : Proc(IWinMLRuntime*, UInt32)
+    getter load_model : Proc(IWinMLRuntime*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_evaluation_context : Proc(IWinMLRuntime*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter evaluate_model : Proc(IWinMLRuntime*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @load_model, @create_evaluation_context, @evaluate_model)
+    end
+  end
 
   @[Extern]
-  record IWinMLRuntime, lpVtbl : IWinMLRuntimeVtable* do
+  struct IWinMLRuntime
     GUID = LibC::GUID.new(0xa0425329_u32, 0x40ae_u16, 0x48d9_u16, StaticArray[0xbc_u8, 0xe3_u8, 0x82_u8, 0x9e_u8, 0xf7_u8, 0xb8_u8, 0xa4_u8, 0x1a_u8])
+    getter lpVtbl : IWinMLRuntimeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinMLRuntime*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -500,17 +511,21 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IWinMLRuntimeFactoryVtable,
-    query_interface : Proc(IWinMLRuntimeFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWinMLRuntimeFactory*, UInt32),
-    release : Proc(IWinMLRuntimeFactory*, UInt32),
-    create_runtime : Proc(IWinMLRuntimeFactory*, Win32cr::AI::MachineLearning::WinML::WINML_RUNTIME_TYPE, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWinMLRuntimeFactoryVtable
+    getter query_interface : Proc(IWinMLRuntimeFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWinMLRuntimeFactory*, UInt32)
+    getter release : Proc(IWinMLRuntimeFactory*, UInt32)
+    getter create_runtime : Proc(IWinMLRuntimeFactory*, Win32cr::AI::MachineLearning::WinML::WINML_RUNTIME_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_runtime)
+    end
+  end
 
   @[Extern]
-  record IWinMLRuntimeFactory, lpVtbl : IWinMLRuntimeFactoryVtable* do
+  struct IWinMLRuntimeFactory
     GUID = LibC::GUID.new(0xa807b84d_u32, 0x4ae5_u16, 0x4bc0_u16, StaticArray[0xa7_u8, 0x6a_u8, 0x94_u8, 0x1a_u8, 0xa2_u8, 0x46_u8, 0xbd_u8, 0x41_u8])
+    getter lpVtbl : IWinMLRuntimeFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWinMLRuntimeFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -527,20 +542,24 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorAttributesVtable,
-    query_interface : Proc(IMLOperatorAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorAttributes*, UInt32),
-    release : Proc(IMLOperatorAttributes*, UInt32),
-    get_attribute_element_count : Proc(IMLOperatorAttributes*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32*, Win32cr::Foundation::HRESULT),
-    get_attribute : Proc(IMLOperatorAttributes*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    get_string_attribute_element_length : Proc(IMLOperatorAttributes*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string_attribute_element : Proc(IMLOperatorAttributes*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMLOperatorAttributesVtable
+    getter query_interface : Proc(IMLOperatorAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorAttributes*, UInt32)
+    getter release : Proc(IMLOperatorAttributes*, UInt32)
+    getter get_attribute_element_count : Proc(IMLOperatorAttributes*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_attribute : Proc(IMLOperatorAttributes*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_attribute_element_length : Proc(IMLOperatorAttributes*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string_attribute_element : Proc(IMLOperatorAttributes*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_attribute_element_count, @get_attribute, @get_string_attribute_element_length, @get_string_attribute_element)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorAttributes, lpVtbl : IMLOperatorAttributesVtable* do
+  struct IMLOperatorAttributes
     GUID = LibC::GUID.new(0x4b1b1759_u32, 0xec40_u16, 0x466c_u16, StaticArray[0xaa_u8, 0xb4_u8, 0xbe_u8, 0xb5_u8, 0x34_u8, 0x7f_u8, 0xd2_u8, 0x4c_u8])
+    getter lpVtbl : IMLOperatorAttributesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorAttributes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -566,21 +585,25 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorTensorShapeDescriptionVtable,
-    query_interface : Proc(IMLOperatorTensorShapeDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorTensorShapeDescription*, UInt32),
-    release : Proc(IMLOperatorTensorShapeDescription*, UInt32),
-    get_input_tensor_dimension_count : Proc(IMLOperatorTensorShapeDescription*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_input_tensor_shape : Proc(IMLOperatorTensorShapeDescription*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    has_output_shape_description : Proc(IMLOperatorTensorShapeDescription*, Bool),
-    get_output_tensor_dimension_count : Proc(IMLOperatorTensorShapeDescription*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_output_tensor_shape : Proc(IMLOperatorTensorShapeDescription*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMLOperatorTensorShapeDescriptionVtable
+    getter query_interface : Proc(IMLOperatorTensorShapeDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorTensorShapeDescription*, UInt32)
+    getter release : Proc(IMLOperatorTensorShapeDescription*, UInt32)
+    getter get_input_tensor_dimension_count : Proc(IMLOperatorTensorShapeDescription*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_input_tensor_shape : Proc(IMLOperatorTensorShapeDescription*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter has_output_shape_description : Proc(IMLOperatorTensorShapeDescription*, Bool)
+    getter get_output_tensor_dimension_count : Proc(IMLOperatorTensorShapeDescription*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_output_tensor_shape : Proc(IMLOperatorTensorShapeDescription*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_tensor_dimension_count, @get_input_tensor_shape, @has_output_shape_description, @get_output_tensor_dimension_count, @get_output_tensor_shape)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorTensorShapeDescription, lpVtbl : IMLOperatorTensorShapeDescriptionVtable* do
+  struct IMLOperatorTensorShapeDescription
     GUID = LibC::GUID.new(0xf20e8cbe_u32, 0x3b28_u16, 0x4248_u16, StaticArray[0xbe_u8, 0x95_u8, 0xf9_u8, 0x6f_u8, 0xbc_u8, 0x6e_u8, 0x46_u8, 0x43_u8])
+    getter lpVtbl : IMLOperatorTensorShapeDescriptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorTensorShapeDescription*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -609,29 +632,33 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorKernelCreationContextVtable,
-    query_interface : Proc(IMLOperatorKernelCreationContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorKernelCreationContext*, UInt32),
-    release : Proc(IMLOperatorKernelCreationContext*, UInt32),
-    get_attribute_element_count : Proc(IMLOperatorKernelCreationContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32*, Win32cr::Foundation::HRESULT),
-    get_attribute : Proc(IMLOperatorKernelCreationContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    get_string_attribute_element_length : Proc(IMLOperatorKernelCreationContext*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string_attribute_element : Proc(IMLOperatorKernelCreationContext*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    get_input_count : Proc(IMLOperatorKernelCreationContext*, UInt32),
-    get_output_count : Proc(IMLOperatorKernelCreationContext*, UInt32),
-    is_input_valid : Proc(IMLOperatorKernelCreationContext*, UInt32, Bool),
-    is_output_valid : Proc(IMLOperatorKernelCreationContext*, UInt32, Bool),
-    get_input_edge_description : Proc(IMLOperatorKernelCreationContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT),
-    get_output_edge_description : Proc(IMLOperatorKernelCreationContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT),
-    has_tensor_shape_description : Proc(IMLOperatorKernelCreationContext*, Bool),
-    get_tensor_shape_description : Proc(IMLOperatorKernelCreationContext*, Void**, Win32cr::Foundation::HRESULT),
-    get_execution_interface : Proc(IMLOperatorKernelCreationContext*, Void**, Void)
-
+  struct IMLOperatorKernelCreationContextVtable
+    getter query_interface : Proc(IMLOperatorKernelCreationContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorKernelCreationContext*, UInt32)
+    getter release : Proc(IMLOperatorKernelCreationContext*, UInt32)
+    getter get_attribute_element_count : Proc(IMLOperatorKernelCreationContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_attribute : Proc(IMLOperatorKernelCreationContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_attribute_element_length : Proc(IMLOperatorKernelCreationContext*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string_attribute_element : Proc(IMLOperatorKernelCreationContext*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter get_input_count : Proc(IMLOperatorKernelCreationContext*, UInt32)
+    getter get_output_count : Proc(IMLOperatorKernelCreationContext*, UInt32)
+    getter is_input_valid : Proc(IMLOperatorKernelCreationContext*, UInt32, Bool)
+    getter is_output_valid : Proc(IMLOperatorKernelCreationContext*, UInt32, Bool)
+    getter get_input_edge_description : Proc(IMLOperatorKernelCreationContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT)
+    getter get_output_edge_description : Proc(IMLOperatorKernelCreationContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT)
+    getter has_tensor_shape_description : Proc(IMLOperatorKernelCreationContext*, Bool)
+    getter get_tensor_shape_description : Proc(IMLOperatorKernelCreationContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_execution_interface : Proc(IMLOperatorKernelCreationContext*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_attribute_element_count, @get_attribute, @get_string_attribute_element_length, @get_string_attribute_element, @get_input_count, @get_output_count, @is_input_valid, @is_output_valid, @get_input_edge_description, @get_output_edge_description, @has_tensor_shape_description, @get_tensor_shape_description, @get_execution_interface)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorKernelCreationContext, lpVtbl : IMLOperatorKernelCreationContextVtable* do
+  struct IMLOperatorKernelCreationContext
     GUID = LibC::GUID.new(0x5459b53d_u32, 0xa0fc_u16, 0x4665_u16, StaticArray[0xad_u8, 0xdd_u8, 0x70_u8, 0x17_u8, 0x1e_u8, 0xf7_u8, 0xe6_u8, 0x31_u8])
+    getter lpVtbl : IMLOperatorKernelCreationContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorKernelCreationContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -684,23 +711,27 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorTensorVtable,
-    query_interface : Proc(IMLOperatorTensor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorTensor*, UInt32),
-    release : Proc(IMLOperatorTensor*, UInt32),
-    get_dimension_count : Proc(IMLOperatorTensor*, UInt32),
-    get_shape : Proc(IMLOperatorTensor*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_tensor_data_type : Proc(IMLOperatorTensor*, Win32cr::AI::MachineLearning::WinML::MLOperatorTensorDataType),
-    is_cpu_data : Proc(IMLOperatorTensor*, Bool),
-    is_data_interface : Proc(IMLOperatorTensor*, Bool),
-    get_data : Proc(IMLOperatorTensor*, Void*),
-    get_data_interface : Proc(IMLOperatorTensor*, Void**, Void)
-
+  struct IMLOperatorTensorVtable
+    getter query_interface : Proc(IMLOperatorTensor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorTensor*, UInt32)
+    getter release : Proc(IMLOperatorTensor*, UInt32)
+    getter get_dimension_count : Proc(IMLOperatorTensor*, UInt32)
+    getter get_shape : Proc(IMLOperatorTensor*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_tensor_data_type : Proc(IMLOperatorTensor*, Win32cr::AI::MachineLearning::WinML::MLOperatorTensorDataType)
+    getter is_cpu_data : Proc(IMLOperatorTensor*, Bool)
+    getter is_data_interface : Proc(IMLOperatorTensor*, Bool)
+    getter get_data : Proc(IMLOperatorTensor*, Void*)
+    getter get_data_interface : Proc(IMLOperatorTensor*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_dimension_count, @get_shape, @get_tensor_data_type, @is_cpu_data, @is_data_interface, @get_data, @get_data_interface)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorTensor, lpVtbl : IMLOperatorTensorVtable* do
+  struct IMLOperatorTensor
     GUID = LibC::GUID.new(0x7fe41f41_u32, 0xf430_u16, 0x440e_u16, StaticArray[0xae_u8, 0xce_u8, 0x54_u8, 0x41_u8, 0x6d_u8, 0xc8_u8, 0xb9_u8, 0xdb_u8])
+    getter lpVtbl : IMLOperatorTensorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorTensor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -735,21 +766,25 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorKernelContextVtable,
-    query_interface : Proc(IMLOperatorKernelContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorKernelContext*, UInt32),
-    release : Proc(IMLOperatorKernelContext*, UInt32),
-    get_input_tensor : Proc(IMLOperatorKernelContext*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_output_tensor_1 : Proc(IMLOperatorKernelContext*, UInt32, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_output_tensor_2 : Proc(IMLOperatorKernelContext*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    allocate_temporary_data : Proc(IMLOperatorKernelContext*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_execution_interface : Proc(IMLOperatorKernelContext*, Void**, Void)
-
+  struct IMLOperatorKernelContextVtable
+    getter query_interface : Proc(IMLOperatorKernelContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorKernelContext*, UInt32)
+    getter release : Proc(IMLOperatorKernelContext*, UInt32)
+    getter get_input_tensor : Proc(IMLOperatorKernelContext*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_output_tensor_1 : Proc(IMLOperatorKernelContext*, UInt32, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_output_tensor_2 : Proc(IMLOperatorKernelContext*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter allocate_temporary_data : Proc(IMLOperatorKernelContext*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_execution_interface : Proc(IMLOperatorKernelContext*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_input_tensor, @get_output_tensor_1, @get_output_tensor_2, @allocate_temporary_data, @get_execution_interface)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorKernelContext, lpVtbl : IMLOperatorKernelContextVtable* do
+  struct IMLOperatorKernelContext
     GUID = LibC::GUID.new(0x82536a28_u32, 0xf022_u16, 0x4769_u16, StaticArray[0x9d_u8, 0x3f_u8, 0x8b_u8, 0x27_u8, 0x8f_u8, 0x84_u8, 0xc0_u8, 0xc3_u8])
+    getter lpVtbl : IMLOperatorKernelContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorKernelContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -778,17 +813,21 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorKernelVtable,
-    query_interface : Proc(IMLOperatorKernel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorKernel*, UInt32),
-    release : Proc(IMLOperatorKernel*, UInt32),
-    compute : Proc(IMLOperatorKernel*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMLOperatorKernelVtable
+    getter query_interface : Proc(IMLOperatorKernel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorKernel*, UInt32)
+    getter release : Proc(IMLOperatorKernel*, UInt32)
+    getter compute : Proc(IMLOperatorKernel*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compute)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorKernel, lpVtbl : IMLOperatorKernelVtable* do
+  struct IMLOperatorKernel
     GUID = LibC::GUID.new(0x11c4b4a0_u32, 0xb467_u16, 0x4eaa_u16, StaticArray[0xa1_u8, 0xa6_u8, 0xb9_u8, 0x61_u8, 0xd8_u8, 0xd0_u8, 0xed_u8, 0x79_u8])
+    getter lpVtbl : IMLOperatorKernelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorKernel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -805,28 +844,32 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorShapeInferenceContextVtable,
-    query_interface : Proc(IMLOperatorShapeInferenceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorShapeInferenceContext*, UInt32),
-    release : Proc(IMLOperatorShapeInferenceContext*, UInt32),
-    get_attribute_element_count : Proc(IMLOperatorShapeInferenceContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32*, Win32cr::Foundation::HRESULT),
-    get_attribute : Proc(IMLOperatorShapeInferenceContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    get_string_attribute_element_length : Proc(IMLOperatorShapeInferenceContext*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string_attribute_element : Proc(IMLOperatorShapeInferenceContext*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    get_input_count : Proc(IMLOperatorShapeInferenceContext*, UInt32),
-    get_output_count : Proc(IMLOperatorShapeInferenceContext*, UInt32),
-    is_input_valid : Proc(IMLOperatorShapeInferenceContext*, UInt32, Bool),
-    is_output_valid : Proc(IMLOperatorShapeInferenceContext*, UInt32, Bool),
-    get_input_edge_description : Proc(IMLOperatorShapeInferenceContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT),
-    get_input_tensor_dimension_count : Proc(IMLOperatorShapeInferenceContext*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_input_tensor_shape : Proc(IMLOperatorShapeInferenceContext*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_output_tensor_shape : Proc(IMLOperatorShapeInferenceContext*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMLOperatorShapeInferenceContextVtable
+    getter query_interface : Proc(IMLOperatorShapeInferenceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorShapeInferenceContext*, UInt32)
+    getter release : Proc(IMLOperatorShapeInferenceContext*, UInt32)
+    getter get_attribute_element_count : Proc(IMLOperatorShapeInferenceContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_attribute : Proc(IMLOperatorShapeInferenceContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_attribute_element_length : Proc(IMLOperatorShapeInferenceContext*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string_attribute_element : Proc(IMLOperatorShapeInferenceContext*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter get_input_count : Proc(IMLOperatorShapeInferenceContext*, UInt32)
+    getter get_output_count : Proc(IMLOperatorShapeInferenceContext*, UInt32)
+    getter is_input_valid : Proc(IMLOperatorShapeInferenceContext*, UInt32, Bool)
+    getter is_output_valid : Proc(IMLOperatorShapeInferenceContext*, UInt32, Bool)
+    getter get_input_edge_description : Proc(IMLOperatorShapeInferenceContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT)
+    getter get_input_tensor_dimension_count : Proc(IMLOperatorShapeInferenceContext*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_input_tensor_shape : Proc(IMLOperatorShapeInferenceContext*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_output_tensor_shape : Proc(IMLOperatorShapeInferenceContext*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_attribute_element_count, @get_attribute, @get_string_attribute_element_length, @get_string_attribute_element, @get_input_count, @get_output_count, @is_input_valid, @is_output_valid, @get_input_edge_description, @get_input_tensor_dimension_count, @get_input_tensor_shape, @set_output_tensor_shape)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorShapeInferenceContext, lpVtbl : IMLOperatorShapeInferenceContextVtable* do
+  struct IMLOperatorShapeInferenceContext
     GUID = LibC::GUID.new(0x105b6b29_u32, 0x5408_u16, 0x4a68_u16, StaticArray[0x99_u8, 0x59_u8, 0x9_u8, 0xb5_u8, 0x95_u8, 0x5a_u8, 0x34_u8, 0x92_u8])
+    getter lpVtbl : IMLOperatorShapeInferenceContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorShapeInferenceContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -876,26 +919,30 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorTypeInferenceContextVtable,
-    query_interface : Proc(IMLOperatorTypeInferenceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorTypeInferenceContext*, UInt32),
-    release : Proc(IMLOperatorTypeInferenceContext*, UInt32),
-    get_attribute_element_count : Proc(IMLOperatorTypeInferenceContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32*, Win32cr::Foundation::HRESULT),
-    get_attribute : Proc(IMLOperatorTypeInferenceContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    get_string_attribute_element_length : Proc(IMLOperatorTypeInferenceContext*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string_attribute_element : Proc(IMLOperatorTypeInferenceContext*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    get_input_count : Proc(IMLOperatorTypeInferenceContext*, UInt32),
-    get_output_count : Proc(IMLOperatorTypeInferenceContext*, UInt32),
-    is_input_valid : Proc(IMLOperatorTypeInferenceContext*, UInt32, Bool),
-    is_output_valid : Proc(IMLOperatorTypeInferenceContext*, UInt32, Bool),
-    get_input_edge_description : Proc(IMLOperatorTypeInferenceContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT),
-    set_output_edge_description : Proc(IMLOperatorTypeInferenceContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT)
-
+  struct IMLOperatorTypeInferenceContextVtable
+    getter query_interface : Proc(IMLOperatorTypeInferenceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorTypeInferenceContext*, UInt32)
+    getter release : Proc(IMLOperatorTypeInferenceContext*, UInt32)
+    getter get_attribute_element_count : Proc(IMLOperatorTypeInferenceContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_attribute : Proc(IMLOperatorTypeInferenceContext*, Win32cr::Foundation::PSTR, Win32cr::AI::MachineLearning::WinML::MLOperatorAttributeType, UInt32, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter get_string_attribute_element_length : Proc(IMLOperatorTypeInferenceContext*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string_attribute_element : Proc(IMLOperatorTypeInferenceContext*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter get_input_count : Proc(IMLOperatorTypeInferenceContext*, UInt32)
+    getter get_output_count : Proc(IMLOperatorTypeInferenceContext*, UInt32)
+    getter is_input_valid : Proc(IMLOperatorTypeInferenceContext*, UInt32, Bool)
+    getter is_output_valid : Proc(IMLOperatorTypeInferenceContext*, UInt32, Bool)
+    getter get_input_edge_description : Proc(IMLOperatorTypeInferenceContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT)
+    getter set_output_edge_description : Proc(IMLOperatorTypeInferenceContext*, UInt32, Win32cr::AI::MachineLearning::WinML::MLOperatorEdgeDescription*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_attribute_element_count, @get_attribute, @get_string_attribute_element_length, @get_string_attribute_element, @get_input_count, @get_output_count, @is_input_valid, @is_output_valid, @get_input_edge_description, @set_output_edge_description)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorTypeInferenceContext, lpVtbl : IMLOperatorTypeInferenceContextVtable* do
+  struct IMLOperatorTypeInferenceContext
     GUID = LibC::GUID.new(0xec893bb1_u32, 0xf938_u16, 0x427b_u16, StaticArray[0x84_u8, 0x88_u8, 0xc8_u8, 0xdc_u8, 0xf7_u8, 0x75_u8, 0xf1_u8, 0x38_u8])
+    getter lpVtbl : IMLOperatorTypeInferenceContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorTypeInferenceContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -939,17 +986,21 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorTypeInferrerVtable,
-    query_interface : Proc(IMLOperatorTypeInferrer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorTypeInferrer*, UInt32),
-    release : Proc(IMLOperatorTypeInferrer*, UInt32),
-    infer_output_types : Proc(IMLOperatorTypeInferrer*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMLOperatorTypeInferrerVtable
+    getter query_interface : Proc(IMLOperatorTypeInferrer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorTypeInferrer*, UInt32)
+    getter release : Proc(IMLOperatorTypeInferrer*, UInt32)
+    getter infer_output_types : Proc(IMLOperatorTypeInferrer*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @infer_output_types)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorTypeInferrer, lpVtbl : IMLOperatorTypeInferrerVtable* do
+  struct IMLOperatorTypeInferrer
     GUID = LibC::GUID.new(0x781aeb48_u32, 0x9bcb_u16, 0x4797_u16, StaticArray[0xbf_u8, 0x77_u8, 0x8b_u8, 0xf4_u8, 0x55_u8, 0x21_u8, 0x7b_u8, 0xeb_u8])
+    getter lpVtbl : IMLOperatorTypeInferrerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorTypeInferrer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -966,17 +1017,21 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorShapeInferrerVtable,
-    query_interface : Proc(IMLOperatorShapeInferrer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorShapeInferrer*, UInt32),
-    release : Proc(IMLOperatorShapeInferrer*, UInt32),
-    infer_output_shapes : Proc(IMLOperatorShapeInferrer*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMLOperatorShapeInferrerVtable
+    getter query_interface : Proc(IMLOperatorShapeInferrer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorShapeInferrer*, UInt32)
+    getter release : Proc(IMLOperatorShapeInferrer*, UInt32)
+    getter infer_output_shapes : Proc(IMLOperatorShapeInferrer*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @infer_output_shapes)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorShapeInferrer, lpVtbl : IMLOperatorShapeInferrerVtable* do
+  struct IMLOperatorShapeInferrer
     GUID = LibC::GUID.new(0x540be5be_u32, 0xa6c9_u16, 0x40ee_u16, StaticArray[0x83_u8, 0xf6_u8, 0xd2_u8, 0xb8_u8, 0xb4_u8, 0xa_u8, 0x77_u8, 0x98_u8])
+    getter lpVtbl : IMLOperatorShapeInferrerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorShapeInferrer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -993,17 +1048,21 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorKernelFactoryVtable,
-    query_interface : Proc(IMLOperatorKernelFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorKernelFactory*, UInt32),
-    release : Proc(IMLOperatorKernelFactory*, UInt32),
-    create_kernel : Proc(IMLOperatorKernelFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMLOperatorKernelFactoryVtable
+    getter query_interface : Proc(IMLOperatorKernelFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorKernelFactory*, UInt32)
+    getter release : Proc(IMLOperatorKernelFactory*, UInt32)
+    getter create_kernel : Proc(IMLOperatorKernelFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_kernel)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorKernelFactory, lpVtbl : IMLOperatorKernelFactoryVtable* do
+  struct IMLOperatorKernelFactory
     GUID = LibC::GUID.new(0xef15ad6f_u32, 0xdc9_u16, 0x4908_u16, StaticArray[0xab_u8, 0x35_u8, 0xa5_u8, 0x75_u8, 0xa3_u8, 0xd_u8, 0xfb_u8, 0xf8_u8])
+    getter lpVtbl : IMLOperatorKernelFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorKernelFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1020,18 +1079,22 @@ module Win32cr::AI::MachineLearning::WinML
   end
 
   @[Extern]
-
-  record IMLOperatorRegistryVtable,
-    query_interface : Proc(IMLOperatorRegistry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLOperatorRegistry*, UInt32),
-    release : Proc(IMLOperatorRegistry*, UInt32),
-    register_operator_set_schema : Proc(IMLOperatorRegistry*, Win32cr::AI::MachineLearning::WinML::MLOperatorSetId*, Int32, Win32cr::AI::MachineLearning::WinML::MLOperatorSchemaDescription**, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    register_operator_kernel : Proc(IMLOperatorRegistry*, Win32cr::AI::MachineLearning::WinML::MLOperatorKernelDescription*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMLOperatorRegistryVtable
+    getter query_interface : Proc(IMLOperatorRegistry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLOperatorRegistry*, UInt32)
+    getter release : Proc(IMLOperatorRegistry*, UInt32)
+    getter register_operator_set_schema : Proc(IMLOperatorRegistry*, Win32cr::AI::MachineLearning::WinML::MLOperatorSetId*, Int32, Win32cr::AI::MachineLearning::WinML::MLOperatorSchemaDescription**, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter register_operator_kernel : Proc(IMLOperatorRegistry*, Win32cr::AI::MachineLearning::WinML::MLOperatorKernelDescription*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_operator_set_schema, @register_operator_kernel)
+    end
+  end
 
   @[Extern]
-  record IMLOperatorRegistry, lpVtbl : IMLOperatorRegistryVtable* do
+  struct IMLOperatorRegistry
     GUID = LibC::GUID.new(0x2af9dd2d_u32, 0xb516_u16, 0x4672_u16, StaticArray[0x9a_u8, 0xb5_u8, 0x53_u8, 0xc_u8, 0x20_u8, 0x84_u8, 0x93_u8, 0xad_u8])
+    getter lpVtbl : IMLOperatorRegistryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLOperatorRegistry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -1708,32 +1708,36 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRectangleVtable,
-    query_interface : Proc(IInkRectangle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRectangle*, UInt32),
-    release : Proc(IInkRectangle*, UInt32),
-    get_type_info_count : Proc(IInkRectangle*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRectangle*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRectangle*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRectangle*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Top : Proc(IInkRectangle*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Top : Proc(IInkRectangle*, Int32, Win32cr::Foundation::HRESULT),
-    get_Left : Proc(IInkRectangle*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Left : Proc(IInkRectangle*, Int32, Win32cr::Foundation::HRESULT),
-    get_Bottom : Proc(IInkRectangle*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Bottom : Proc(IInkRectangle*, Int32, Win32cr::Foundation::HRESULT),
-    get_Right : Proc(IInkRectangle*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Right : Proc(IInkRectangle*, Int32, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IInkRectangle*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IInkRectangle*, Win32cr::Foundation::RECT, Win32cr::Foundation::HRESULT),
-    get_rectangle : Proc(IInkRectangle*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_rectangle : Proc(IInkRectangle*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IInkRectangleVtable
+    getter query_interface : Proc(IInkRectangle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRectangle*, UInt32)
+    getter release : Proc(IInkRectangle*, UInt32)
+    getter get_type_info_count : Proc(IInkRectangle*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRectangle*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRectangle*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRectangle*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Top : Proc(IInkRectangle*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Top : Proc(IInkRectangle*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Left : Proc(IInkRectangle*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Left : Proc(IInkRectangle*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Bottom : Proc(IInkRectangle*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Bottom : Proc(IInkRectangle*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Right : Proc(IInkRectangle*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Right : Proc(IInkRectangle*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IInkRectangle*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IInkRectangle*, Win32cr::Foundation::RECT, Win32cr::Foundation::HRESULT)
+    getter get_rectangle : Proc(IInkRectangle*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_rectangle : Proc(IInkRectangle*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Top, @put_Top, @get_Left, @put_Left, @get_Bottom, @put_Bottom, @get_Right, @put_Right, @get_Data, @put_Data, @get_rectangle, @set_rectangle)
+    end
+  end
 
   @[Extern]
-  record IInkRectangle, lpVtbl : IInkRectangleVtable* do
+  struct IInkRectangle
     GUID = LibC::GUID.new(0x9794ff82_u32, 0x6071_u16, 0x4717_u16, StaticArray[0x8a_u8, 0x8b_u8, 0x6a_u8, 0xc7_u8, 0xc6_u8, 0x4a_u8, 0x68_u8, 0x6e_u8])
+    getter lpVtbl : IInkRectangleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRectangle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1795,23 +1799,27 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkExtendedPropertyVtable,
-    query_interface : Proc(IInkExtendedProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkExtendedProperty*, UInt32),
-    release : Proc(IInkExtendedProperty*, UInt32),
-    get_type_info_count : Proc(IInkExtendedProperty*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkExtendedProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkExtendedProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkExtendedProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Guid : Proc(IInkExtendedProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IInkExtendedProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IInkExtendedProperty*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IInkExtendedPropertyVtable
+    getter query_interface : Proc(IInkExtendedProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkExtendedProperty*, UInt32)
+    getter release : Proc(IInkExtendedProperty*, UInt32)
+    getter get_type_info_count : Proc(IInkExtendedProperty*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkExtendedProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkExtendedProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkExtendedProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Guid : Proc(IInkExtendedProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IInkExtendedProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IInkExtendedProperty*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Guid, @get_Data, @put_Data)
+    end
+  end
 
   @[Extern]
-  record IInkExtendedProperty, lpVtbl : IInkExtendedPropertyVtable* do
+  struct IInkExtendedProperty
     GUID = LibC::GUID.new(0xdb489209_u32, 0xb7c3_u16, 0x411d_u16, StaticArray[0x90_u8, 0xf6_u8, 0x15_u8, 0x48_u8, 0xcf_u8, 0xff_u8, 0x27_u8, 0x1e_u8])
+    getter lpVtbl : IInkExtendedPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkExtendedProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1846,27 +1854,31 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkExtendedPropertiesVtable,
-    query_interface : Proc(IInkExtendedProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkExtendedProperties*, UInt32),
-    release : Proc(IInkExtendedProperties*, UInt32),
-    get_type_info_count : Proc(IInkExtendedProperties*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkExtendedProperties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkExtendedProperties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkExtendedProperties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IInkExtendedProperties*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IInkExtendedProperties*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IInkExtendedProperties*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IInkExtendedProperties*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(IInkExtendedProperties*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(IInkExtendedProperties*, Win32cr::Foundation::HRESULT),
-    does_property_exist : Proc(IInkExtendedProperties*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IInkExtendedPropertiesVtable
+    getter query_interface : Proc(IInkExtendedProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkExtendedProperties*, UInt32)
+    getter release : Proc(IInkExtendedProperties*, UInt32)
+    getter get_type_info_count : Proc(IInkExtendedProperties*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkExtendedProperties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkExtendedProperties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkExtendedProperties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IInkExtendedProperties*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IInkExtendedProperties*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IInkExtendedProperties*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IInkExtendedProperties*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IInkExtendedProperties*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IInkExtendedProperties*, Win32cr::Foundation::HRESULT)
+    getter does_property_exist : Proc(IInkExtendedProperties*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @item, @add, @remove, @clear, @does_property_exist)
+    end
+  end
 
   @[Extern]
-  record IInkExtendedProperties, lpVtbl : IInkExtendedPropertiesVtable* do
+  struct IInkExtendedProperties
     GUID = LibC::GUID.new(0x89f2a8be_u32, 0x95a9_u16, 0x4530_u16, StaticArray[0x8b_u8, 0x8f_u8, 0x88_u8, 0xe9_u8, 0x71_u8, 0xe3_u8, 0xe2_u8, 0x5f_u8])
+    getter lpVtbl : IInkExtendedPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkExtendedProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1913,40 +1925,44 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkDrawingAttributesVtable,
-    query_interface : Proc(IInkDrawingAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkDrawingAttributes*, UInt32),
-    release : Proc(IInkDrawingAttributes*, UInt32),
-    get_type_info_count : Proc(IInkDrawingAttributes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkDrawingAttributes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkDrawingAttributes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkDrawingAttributes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Color : Proc(IInkDrawingAttributes*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Color : Proc(IInkDrawingAttributes*, Int32, Win32cr::Foundation::HRESULT),
-    get_Width : Proc(IInkDrawingAttributes*, Float32*, Win32cr::Foundation::HRESULT),
-    put_Width : Proc(IInkDrawingAttributes*, Float32, Win32cr::Foundation::HRESULT),
-    get_Height : Proc(IInkDrawingAttributes*, Float32*, Win32cr::Foundation::HRESULT),
-    put_Height : Proc(IInkDrawingAttributes*, Float32, Win32cr::Foundation::HRESULT),
-    get_FitToCurve : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_FitToCurve : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IgnorePressure : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IgnorePressure : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AntiAliased : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AntiAliased : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Transparency : Proc(IInkDrawingAttributes*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Transparency : Proc(IInkDrawingAttributes*, Int32, Win32cr::Foundation::HRESULT),
-    get_RasterOperation : Proc(IInkDrawingAttributes*, Win32cr::UI::TabletPC::InkRasterOperation*, Win32cr::Foundation::HRESULT),
-    put_RasterOperation : Proc(IInkDrawingAttributes*, Win32cr::UI::TabletPC::InkRasterOperation, Win32cr::Foundation::HRESULT),
-    get_PenTip : Proc(IInkDrawingAttributes*, Win32cr::UI::TabletPC::InkPenTip*, Win32cr::Foundation::HRESULT),
-    put_PenTip : Proc(IInkDrawingAttributes*, Win32cr::UI::TabletPC::InkPenTip, Win32cr::Foundation::HRESULT),
-    get_ExtendedProperties : Proc(IInkDrawingAttributes*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IInkDrawingAttributes*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkDrawingAttributesVtable
+    getter query_interface : Proc(IInkDrawingAttributes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkDrawingAttributes*, UInt32)
+    getter release : Proc(IInkDrawingAttributes*, UInt32)
+    getter get_type_info_count : Proc(IInkDrawingAttributes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkDrawingAttributes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkDrawingAttributes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkDrawingAttributes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Color : Proc(IInkDrawingAttributes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Color : Proc(IInkDrawingAttributes*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Width : Proc(IInkDrawingAttributes*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_Width : Proc(IInkDrawingAttributes*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_Height : Proc(IInkDrawingAttributes*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_Height : Proc(IInkDrawingAttributes*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_FitToCurve : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_FitToCurve : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IgnorePressure : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IgnorePressure : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AntiAliased : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AntiAliased : Proc(IInkDrawingAttributes*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Transparency : Proc(IInkDrawingAttributes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Transparency : Proc(IInkDrawingAttributes*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_RasterOperation : Proc(IInkDrawingAttributes*, Win32cr::UI::TabletPC::InkRasterOperation*, Win32cr::Foundation::HRESULT)
+    getter put_RasterOperation : Proc(IInkDrawingAttributes*, Win32cr::UI::TabletPC::InkRasterOperation, Win32cr::Foundation::HRESULT)
+    getter get_PenTip : Proc(IInkDrawingAttributes*, Win32cr::UI::TabletPC::InkPenTip*, Win32cr::Foundation::HRESULT)
+    getter put_PenTip : Proc(IInkDrawingAttributes*, Win32cr::UI::TabletPC::InkPenTip, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedProperties : Proc(IInkDrawingAttributes*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IInkDrawingAttributes*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Color, @put_Color, @get_Width, @put_Width, @get_Height, @put_Height, @get_FitToCurve, @put_FitToCurve, @get_IgnorePressure, @put_IgnorePressure, @get_AntiAliased, @put_AntiAliased, @get_Transparency, @put_Transparency, @get_RasterOperation, @put_RasterOperation, @get_PenTip, @put_PenTip, @get_ExtendedProperties, @clone)
+    end
+  end
 
   @[Extern]
-  record IInkDrawingAttributes, lpVtbl : IInkDrawingAttributesVtable* do
+  struct IInkDrawingAttributes
     GUID = LibC::GUID.new(0xbf519b75_u32, 0xa15_u16, 0x4623_u16, StaticArray[0xad_u8, 0xc9_u8, 0xc0_u8, 0xd_u8, 0x43_u8, 0x6a_u8, 0x80_u8, 0x92_u8])
+    getter lpVtbl : IInkDrawingAttributesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkDrawingAttributes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2032,42 +2048,46 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkTransformVtable,
-    query_interface : Proc(IInkTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkTransform*, UInt32),
-    release : Proc(IInkTransform*, UInt32),
-    get_type_info_count : Proc(IInkTransform*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkTransform*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkTransform*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkTransform*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IInkTransform*, Win32cr::Foundation::HRESULT),
-    translate : Proc(IInkTransform*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    rotate : Proc(IInkTransform*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    reflect : Proc(IInkTransform*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    shear : Proc(IInkTransform*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    scale_transform : Proc(IInkTransform*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IInkTransform*, Float32*, Float32*, Float32*, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(IInkTransform*, Float32, Float32, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_eM11 : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT),
-    put_eM11 : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT),
-    get_eM12 : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT),
-    put_eM12 : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT),
-    get_eM21 : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT),
-    put_eM21 : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT),
-    get_eM22 : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT),
-    put_eM22 : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT),
-    get_eDx : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT),
-    put_eDx : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT),
-    get_eDy : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT),
-    put_eDy : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IInkTransform*, Win32cr::Graphics::Gdi::XFORM*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IInkTransform*, Win32cr::Graphics::Gdi::XFORM, Win32cr::Foundation::HRESULT)
-
+  struct IInkTransformVtable
+    getter query_interface : Proc(IInkTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkTransform*, UInt32)
+    getter release : Proc(IInkTransform*, UInt32)
+    getter get_type_info_count : Proc(IInkTransform*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkTransform*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkTransform*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkTransform*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IInkTransform*, Win32cr::Foundation::HRESULT)
+    getter translate : Proc(IInkTransform*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter rotate : Proc(IInkTransform*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter reflect : Proc(IInkTransform*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter shear : Proc(IInkTransform*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter scale_transform : Proc(IInkTransform*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IInkTransform*, Float32*, Float32*, Float32*, Float32*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(IInkTransform*, Float32, Float32, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_eM11 : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_eM11 : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_eM12 : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_eM12 : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_eM21 : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_eM21 : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_eM22 : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_eM22 : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_eDx : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_eDx : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_eDy : Proc(IInkTransform*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_eDy : Proc(IInkTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IInkTransform*, Win32cr::Graphics::Gdi::XFORM*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IInkTransform*, Win32cr::Graphics::Gdi::XFORM, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @reset, @translate, @rotate, @reflect, @shear, @scale_transform, @get_transform, @set_transform, @get_eM11, @put_eM11, @get_eM12, @put_eM12, @get_eM21, @put_eM21, @get_eM22, @put_eM22, @get_eDx, @put_eDx, @get_eDy, @put_eDy, @get_Data, @put_Data)
+    end
+  end
 
   @[Extern]
-  record IInkTransform, lpVtbl : IInkTransformVtable* do
+  struct IInkTransform
     GUID = LibC::GUID.new(0x615f1d43_u32, 0x8703_u16, 0x4565_u16, StaticArray[0x88_u8, 0xe2_u8, 0x82_u8, 0x1_u8, 0xd2_u8, 0xec_u8, 0xd7_u8, 0xb7_u8])
+    getter lpVtbl : IInkTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2159,23 +2179,27 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkGestureVtable,
-    query_interface : Proc(IInkGesture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkGesture*, UInt32),
-    release : Proc(IInkGesture*, UInt32),
-    get_type_info_count : Proc(IInkGesture*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkGesture*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkGesture*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkGesture*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Confidence : Proc(IInkGesture*, Win32cr::UI::TabletPC::InkRecognitionConfidence*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IInkGesture*, Win32cr::UI::TabletPC::InkApplicationGesture*, Win32cr::Foundation::HRESULT),
-    get_hot_point : Proc(IInkGesture*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkGestureVtable
+    getter query_interface : Proc(IInkGesture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkGesture*, UInt32)
+    getter release : Proc(IInkGesture*, UInt32)
+    getter get_type_info_count : Proc(IInkGesture*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkGesture*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkGesture*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkGesture*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Confidence : Proc(IInkGesture*, Win32cr::UI::TabletPC::InkRecognitionConfidence*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IInkGesture*, Win32cr::UI::TabletPC::InkApplicationGesture*, Win32cr::Foundation::HRESULT)
+    getter get_hot_point : Proc(IInkGesture*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Confidence, @get_Id, @get_hot_point)
+    end
+  end
 
   @[Extern]
-  record IInkGesture, lpVtbl : IInkGestureVtable* do
+  struct IInkGesture
     GUID = LibC::GUID.new(0x3bdc0a97_u32, 0x4e5_u16, 0x4e26_u16, StaticArray[0xb8_u8, 0x13_u8, 0x18_u8, 0xf0_u8, 0x52_u8, 0xd4_u8, 0x1d_u8, 0xef_u8])
+    getter lpVtbl : IInkGestureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkGesture*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2210,27 +2234,31 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkCursorVtable,
-    query_interface : Proc(IInkCursor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkCursor*, UInt32),
-    release : Proc(IInkCursor*, UInt32),
-    get_type_info_count : Proc(IInkCursor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkCursor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkCursor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkCursor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IInkCursor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IInkCursor*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Inverted : Proc(IInkCursor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DrawingAttributes : Proc(IInkCursor*, Void**, Win32cr::Foundation::HRESULT),
-    putref_DrawingAttributes : Proc(IInkCursor*, Void*, Win32cr::Foundation::HRESULT),
-    get_Tablet : Proc(IInkCursor*, Void**, Win32cr::Foundation::HRESULT),
-    get_Buttons : Proc(IInkCursor*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkCursorVtable
+    getter query_interface : Proc(IInkCursor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkCursor*, UInt32)
+    getter release : Proc(IInkCursor*, UInt32)
+    getter get_type_info_count : Proc(IInkCursor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkCursor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkCursor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkCursor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IInkCursor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IInkCursor*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Inverted : Proc(IInkCursor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DrawingAttributes : Proc(IInkCursor*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_DrawingAttributes : Proc(IInkCursor*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Tablet : Proc(IInkCursor*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Buttons : Proc(IInkCursor*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Id, @get_Inverted, @get_DrawingAttributes, @putref_DrawingAttributes, @get_Tablet, @get_Buttons)
+    end
+  end
 
   @[Extern]
-  record IInkCursor, lpVtbl : IInkCursorVtable* do
+  struct IInkCursor
     GUID = LibC::GUID.new(0xad30c630_u32, 0x40c5_u16, 0x4350_u16, StaticArray[0x84_u8, 0x5_u8, 0x9c_u8, 0x71_u8, 0x1_u8, 0x2f_u8, 0xc5_u8, 0x58_u8])
+    getter lpVtbl : IInkCursorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkCursor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2277,23 +2305,27 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkCursorsVtable,
-    query_interface : Proc(IInkCursors*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkCursors*, UInt32),
-    release : Proc(IInkCursors*, UInt32),
-    get_type_info_count : Proc(IInkCursors*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkCursors*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkCursors*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkCursors*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IInkCursors*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IInkCursors*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IInkCursors*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkCursorsVtable
+    getter query_interface : Proc(IInkCursors*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkCursors*, UInt32)
+    getter release : Proc(IInkCursors*, UInt32)
+    getter get_type_info_count : Proc(IInkCursors*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkCursors*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkCursors*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkCursors*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IInkCursors*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IInkCursors*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IInkCursors*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @item)
+    end
+  end
 
   @[Extern]
-  record IInkCursors, lpVtbl : IInkCursorsVtable* do
+  struct IInkCursors
     GUID = LibC::GUID.new(0xa248c1ac_u32, 0xc698_u16, 0x4e06_u16, StaticArray[0x9e_u8, 0x5c_u8, 0xd5_u8, 0x7f_u8, 0x77_u8, 0xc7_u8, 0xe6_u8, 0x47_u8])
+    getter lpVtbl : IInkCursorsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkCursors*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2328,23 +2360,27 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkCursorButtonVtable,
-    query_interface : Proc(IInkCursorButton*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkCursorButton*, UInt32),
-    release : Proc(IInkCursorButton*, UInt32),
-    get_type_info_count : Proc(IInkCursorButton*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkCursorButton*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkCursorButton*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkCursorButton*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IInkCursorButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IInkCursorButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IInkCursorButton*, Win32cr::UI::TabletPC::InkCursorButtonState*, Win32cr::Foundation::HRESULT)
-
+  struct IInkCursorButtonVtable
+    getter query_interface : Proc(IInkCursorButton*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkCursorButton*, UInt32)
+    getter release : Proc(IInkCursorButton*, UInt32)
+    getter get_type_info_count : Proc(IInkCursorButton*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkCursorButton*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkCursorButton*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkCursorButton*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IInkCursorButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IInkCursorButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IInkCursorButton*, Win32cr::UI::TabletPC::InkCursorButtonState*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Id, @get_State)
+    end
+  end
 
   @[Extern]
-  record IInkCursorButton, lpVtbl : IInkCursorButtonVtable* do
+  struct IInkCursorButton
     GUID = LibC::GUID.new(0x85ef9417_u32, 0x1d59_u16, 0x49b2_u16, StaticArray[0xa1_u8, 0x3c_u8, 0x70_u8, 0x2c_u8, 0x85_u8, 0x43_u8, 0x8_u8, 0x94_u8])
+    getter lpVtbl : IInkCursorButtonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkCursorButton*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2379,23 +2415,27 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkCursorButtonsVtable,
-    query_interface : Proc(IInkCursorButtons*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkCursorButtons*, UInt32),
-    release : Proc(IInkCursorButtons*, UInt32),
-    get_type_info_count : Proc(IInkCursorButtons*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkCursorButtons*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkCursorButtons*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkCursorButtons*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IInkCursorButtons*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IInkCursorButtons*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IInkCursorButtons*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkCursorButtonsVtable
+    getter query_interface : Proc(IInkCursorButtons*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkCursorButtons*, UInt32)
+    getter release : Proc(IInkCursorButtons*, UInt32)
+    getter get_type_info_count : Proc(IInkCursorButtons*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkCursorButtons*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkCursorButtons*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkCursorButtons*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IInkCursorButtons*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IInkCursorButtons*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IInkCursorButtons*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @item)
+    end
+  end
 
   @[Extern]
-  record IInkCursorButtons, lpVtbl : IInkCursorButtonsVtable* do
+  struct IInkCursorButtons
     GUID = LibC::GUID.new(0x3671cc40_u32, 0xb624_u16, 0x4671_u16, StaticArray[0x9f_u8, 0xa0_u8, 0xdb_u8, 0x11_u8, 0x9d_u8, 0x95_u8, 0x2d_u8, 0x54_u8])
+    getter lpVtbl : IInkCursorButtonsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkCursorButtons*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2430,26 +2470,30 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkTabletVtable,
-    query_interface : Proc(IInkTablet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkTablet*, UInt32),
-    release : Proc(IInkTablet*, UInt32),
-    get_type_info_count : Proc(IInkTablet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkTablet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkTablet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkTablet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IInkTablet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PlugAndPlayId : Proc(IInkTablet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MaximumInputRectangle : Proc(IInkTablet*, Void**, Win32cr::Foundation::HRESULT),
-    get_HardwareCapabilities : Proc(IInkTablet*, Win32cr::UI::TabletPC::TabletHardwareCapabilities*, Win32cr::Foundation::HRESULT),
-    is_packet_property_supported : Proc(IInkTablet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_property_metrics : Proc(IInkTablet*, Win32cr::Foundation::BSTR, Int32*, Int32*, Win32cr::UI::TabletPC::TabletPropertyMetricUnit*, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkTabletVtable
+    getter query_interface : Proc(IInkTablet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkTablet*, UInt32)
+    getter release : Proc(IInkTablet*, UInt32)
+    getter get_type_info_count : Proc(IInkTablet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkTablet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkTablet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkTablet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IInkTablet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PlugAndPlayId : Proc(IInkTablet*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MaximumInputRectangle : Proc(IInkTablet*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_HardwareCapabilities : Proc(IInkTablet*, Win32cr::UI::TabletPC::TabletHardwareCapabilities*, Win32cr::Foundation::HRESULT)
+    getter is_packet_property_supported : Proc(IInkTablet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_property_metrics : Proc(IInkTablet*, Win32cr::Foundation::BSTR, Int32*, Int32*, Win32cr::UI::TabletPC::TabletPropertyMetricUnit*, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_PlugAndPlayId, @get_MaximumInputRectangle, @get_HardwareCapabilities, @is_packet_property_supported, @get_property_metrics)
+    end
+  end
 
   @[Extern]
-  record IInkTablet, lpVtbl : IInkTabletVtable* do
+  struct IInkTablet
     GUID = LibC::GUID.new(0x2de25eaa_u32, 0x6ef8_u16, 0x42d5_u16, StaticArray[0xae_u8, 0xe9_u8, 0x18_u8, 0x5b_u8, 0xc8_u8, 0x1b_u8, 0x91_u8, 0x2d_u8])
+    getter lpVtbl : IInkTabletVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkTablet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2493,21 +2537,25 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkTablet2Vtable,
-    query_interface : Proc(IInkTablet2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkTablet2*, UInt32),
-    release : Proc(IInkTablet2*, UInt32),
-    get_type_info_count : Proc(IInkTablet2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkTablet2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkTablet2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkTablet2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DeviceKind : Proc(IInkTablet2*, Win32cr::UI::TabletPC::TabletDeviceKind*, Win32cr::Foundation::HRESULT)
-
+  struct IInkTablet2Vtable
+    getter query_interface : Proc(IInkTablet2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkTablet2*, UInt32)
+    getter release : Proc(IInkTablet2*, UInt32)
+    getter get_type_info_count : Proc(IInkTablet2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkTablet2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkTablet2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkTablet2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceKind : Proc(IInkTablet2*, Win32cr::UI::TabletPC::TabletDeviceKind*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DeviceKind)
+    end
+  end
 
   @[Extern]
-  record IInkTablet2, lpVtbl : IInkTablet2Vtable* do
+  struct IInkTablet2
     GUID = LibC::GUID.new(0x90c91ad2_u32, 0xfa36_u16, 0x49d6_u16, StaticArray[0x95_u8, 0x16_u8, 0xce_u8, 0x8d_u8, 0x57_u8, 0xf_u8, 0x6f_u8, 0x85_u8])
+    getter lpVtbl : IInkTablet2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkTablet2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2536,22 +2584,26 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkTablet3Vtable,
-    query_interface : Proc(IInkTablet3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkTablet3*, UInt32),
-    release : Proc(IInkTablet3*, UInt32),
-    get_type_info_count : Proc(IInkTablet3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkTablet3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkTablet3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkTablet3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsMultiTouch : Proc(IInkTablet3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MaximumCursors : Proc(IInkTablet3*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkTablet3Vtable
+    getter query_interface : Proc(IInkTablet3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkTablet3*, UInt32)
+    getter release : Proc(IInkTablet3*, UInt32)
+    getter get_type_info_count : Proc(IInkTablet3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkTablet3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkTablet3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkTablet3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsMultiTouch : Proc(IInkTablet3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MaximumCursors : Proc(IInkTablet3*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IsMultiTouch, @get_MaximumCursors)
+    end
+  end
 
   @[Extern]
-  record IInkTablet3, lpVtbl : IInkTablet3Vtable* do
+  struct IInkTablet3
     GUID = LibC::GUID.new(0x7e313997_u32, 0x1327_u16, 0x41dd_u16, StaticArray[0x8c_u8, 0xa9_u8, 0x79_u8, 0xf2_u8, 0x4b_u8, 0xe1_u8, 0x72_u8, 0x50_u8])
+    getter lpVtbl : IInkTablet3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkTablet3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2583,25 +2635,29 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkTabletsVtable,
-    query_interface : Proc(IInkTablets*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkTablets*, UInt32),
-    release : Proc(IInkTablets*, UInt32),
-    get_type_info_count : Proc(IInkTablets*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkTablets*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkTablets*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkTablets*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IInkTablets*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IInkTablets*, Void**, Win32cr::Foundation::HRESULT),
-    get_DefaultTablet : Proc(IInkTablets*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IInkTablets*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    is_packet_property_supported : Proc(IInkTablets*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IInkTabletsVtable
+    getter query_interface : Proc(IInkTablets*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkTablets*, UInt32)
+    getter release : Proc(IInkTablets*, UInt32)
+    getter get_type_info_count : Proc(IInkTablets*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkTablets*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkTablets*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkTablets*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IInkTablets*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IInkTablets*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DefaultTablet : Proc(IInkTablets*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IInkTablets*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter is_packet_property_supported : Proc(IInkTablets*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_DefaultTablet, @item, @is_packet_property_supported)
+    end
+  end
 
   @[Extern]
-  record IInkTablets, lpVtbl : IInkTabletsVtable* do
+  struct IInkTablets
     GUID = LibC::GUID.new(0x112086d9_u32, 0x7779_u16, 0x4535_u16, StaticArray[0xa6_u8, 0x99_u8, 0x86_u8, 0x2b_u8, 0x43_u8, 0xac_u8, 0x18_u8, 0x63_u8])
+    getter lpVtbl : IInkTabletsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkTablets*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2642,53 +2698,57 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkStrokeDispVtable,
-    query_interface : Proc(IInkStrokeDisp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkStrokeDisp*, UInt32),
-    release : Proc(IInkStrokeDisp*, UInt32),
-    get_type_info_count : Proc(IInkStrokeDisp*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkStrokeDisp*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkStrokeDisp*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkStrokeDisp*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ID : Proc(IInkStrokeDisp*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BezierPoints : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DrawingAttributes : Proc(IInkStrokeDisp*, Void**, Win32cr::Foundation::HRESULT),
-    putref_DrawingAttributes : Proc(IInkStrokeDisp*, Void*, Win32cr::Foundation::HRESULT),
-    get_Ink : Proc(IInkStrokeDisp*, Void**, Win32cr::Foundation::HRESULT),
-    get_ExtendedProperties : Proc(IInkStrokeDisp*, Void**, Win32cr::Foundation::HRESULT),
-    get_PolylineCusps : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_BezierCusps : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SelfIntersections : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PacketCount : Proc(IInkStrokeDisp*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PacketSize : Proc(IInkStrokeDisp*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PacketDescription : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Deleted : Proc(IInkStrokeDisp*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_bounding_box : Proc(IInkStrokeDisp*, Win32cr::UI::TabletPC::InkBoundingBoxMode, Void**, Win32cr::Foundation::HRESULT),
-    find_intersections : Proc(IInkStrokeDisp*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_rectangle_intersections : Proc(IInkStrokeDisp*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    clip : Proc(IInkStrokeDisp*, Void*, Win32cr::Foundation::HRESULT),
-    hit_test_circle : Proc(IInkStrokeDisp*, Int32, Int32, Float32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    nearest_point : Proc(IInkStrokeDisp*, Int32, Int32, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    split : Proc(IInkStrokeDisp*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    get_packet_description_property_metrics : Proc(IInkStrokeDisp*, Win32cr::Foundation::BSTR, Int32*, Int32*, Win32cr::UI::TabletPC::TabletPropertyMetricUnit*, Float32*, Win32cr::Foundation::HRESULT),
-    get_points : Proc(IInkStrokeDisp*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_points : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_packet_data : Proc(IInkStrokeDisp*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_packet_values_by_property : Proc(IInkStrokeDisp*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_packet_values_by_property : Proc(IInkStrokeDisp*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_flattened_bezier_points : Proc(IInkStrokeDisp*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    transform : Proc(IInkStrokeDisp*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    scale_to_rectangle : Proc(IInkStrokeDisp*, Void*, Win32cr::Foundation::HRESULT),
-    move : Proc(IInkStrokeDisp*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    rotate : Proc(IInkStrokeDisp*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    shear : Proc(IInkStrokeDisp*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    scale_transform : Proc(IInkStrokeDisp*, Float32, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IInkStrokeDispVtable
+    getter query_interface : Proc(IInkStrokeDisp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkStrokeDisp*, UInt32)
+    getter release : Proc(IInkStrokeDisp*, UInt32)
+    getter get_type_info_count : Proc(IInkStrokeDisp*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkStrokeDisp*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkStrokeDisp*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkStrokeDisp*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ID : Proc(IInkStrokeDisp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BezierPoints : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DrawingAttributes : Proc(IInkStrokeDisp*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_DrawingAttributes : Proc(IInkStrokeDisp*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Ink : Proc(IInkStrokeDisp*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedProperties : Proc(IInkStrokeDisp*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PolylineCusps : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_BezierCusps : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SelfIntersections : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PacketCount : Proc(IInkStrokeDisp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PacketSize : Proc(IInkStrokeDisp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PacketDescription : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Deleted : Proc(IInkStrokeDisp*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_bounding_box : Proc(IInkStrokeDisp*, Win32cr::UI::TabletPC::InkBoundingBoxMode, Void**, Win32cr::Foundation::HRESULT)
+    getter find_intersections : Proc(IInkStrokeDisp*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_rectangle_intersections : Proc(IInkStrokeDisp*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter clip : Proc(IInkStrokeDisp*, Void*, Win32cr::Foundation::HRESULT)
+    getter hit_test_circle : Proc(IInkStrokeDisp*, Int32, Int32, Float32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter nearest_point : Proc(IInkStrokeDisp*, Int32, Int32, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter split : Proc(IInkStrokeDisp*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_packet_description_property_metrics : Proc(IInkStrokeDisp*, Win32cr::Foundation::BSTR, Int32*, Int32*, Win32cr::UI::TabletPC::TabletPropertyMetricUnit*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_points : Proc(IInkStrokeDisp*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_points : Proc(IInkStrokeDisp*, Win32cr::System::Variant::VARIANT, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_packet_data : Proc(IInkStrokeDisp*, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_packet_values_by_property : Proc(IInkStrokeDisp*, Win32cr::Foundation::BSTR, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_packet_values_by_property : Proc(IInkStrokeDisp*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_flattened_bezier_points : Proc(IInkStrokeDisp*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter transform : Proc(IInkStrokeDisp*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter scale_to_rectangle : Proc(IInkStrokeDisp*, Void*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IInkStrokeDisp*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter rotate : Proc(IInkStrokeDisp*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter shear : Proc(IInkStrokeDisp*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter scale_transform : Proc(IInkStrokeDisp*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ID, @get_BezierPoints, @get_DrawingAttributes, @putref_DrawingAttributes, @get_Ink, @get_ExtendedProperties, @get_PolylineCusps, @get_BezierCusps, @get_SelfIntersections, @get_PacketCount, @get_PacketSize, @get_PacketDescription, @get_Deleted, @get_bounding_box, @find_intersections, @get_rectangle_intersections, @clip, @hit_test_circle, @nearest_point, @split, @get_packet_description_property_metrics, @get_points, @set_points, @get_packet_data, @get_packet_values_by_property, @set_packet_values_by_property, @get_flattened_bezier_points, @transform, @scale_to_rectangle, @move, @rotate, @shear, @scale_transform)
+    end
+  end
 
   @[Extern]
-  record IInkStrokeDisp, lpVtbl : IInkStrokeDispVtable* do
+  struct IInkStrokeDisp
     GUID = LibC::GUID.new(0x43242fea_u32, 0x91d1_u16, 0x4a72_u16, StaticArray[0x96_u8, 0x3e_u8, 0xfb_u8, 0xb9_u8, 0x18_u8, 0x29_u8, 0xcf_u8, 0xa2_u8])
+    getter lpVtbl : IInkStrokeDispVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkStrokeDisp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2813,40 +2873,44 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkStrokesVtable,
-    query_interface : Proc(IInkStrokes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkStrokes*, UInt32),
-    release : Proc(IInkStrokes*, UInt32),
-    get_type_info_count : Proc(IInkStrokes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkStrokes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkStrokes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkStrokes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IInkStrokes*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IInkStrokes*, Void**, Win32cr::Foundation::HRESULT),
-    get_Ink : Proc(IInkStrokes*, Void**, Win32cr::Foundation::HRESULT),
-    get_RecognitionResult : Proc(IInkStrokes*, Void**, Win32cr::Foundation::HRESULT),
-    to_string : Proc(IInkStrokes*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    item : Proc(IInkStrokes*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT),
-    add_strokes : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT),
-    remove_strokes : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT),
-    modify_drawing_attributes : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT),
-    get_bounding_box : Proc(IInkStrokes*, Win32cr::UI::TabletPC::InkBoundingBoxMode, Void**, Win32cr::Foundation::HRESULT),
-    transform : Proc(IInkStrokes*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    scale_to_rectangle : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT),
-    move : Proc(IInkStrokes*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    rotate : Proc(IInkStrokes*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    shear : Proc(IInkStrokes*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    scale_transform : Proc(IInkStrokes*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    clip : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT),
-    remove_recognition_result : Proc(IInkStrokes*, Win32cr::Foundation::HRESULT)
-
+  struct IInkStrokesVtable
+    getter query_interface : Proc(IInkStrokes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkStrokes*, UInt32)
+    getter release : Proc(IInkStrokes*, UInt32)
+    getter get_type_info_count : Proc(IInkStrokes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkStrokes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkStrokes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkStrokes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IInkStrokes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IInkStrokes*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Ink : Proc(IInkStrokes*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RecognitionResult : Proc(IInkStrokes*, Void**, Win32cr::Foundation::HRESULT)
+    getter to_string : Proc(IInkStrokes*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IInkStrokes*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_strokes : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_strokes : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT)
+    getter modify_drawing_attributes : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_bounding_box : Proc(IInkStrokes*, Win32cr::UI::TabletPC::InkBoundingBoxMode, Void**, Win32cr::Foundation::HRESULT)
+    getter transform : Proc(IInkStrokes*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter scale_to_rectangle : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IInkStrokes*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter rotate : Proc(IInkStrokes*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter shear : Proc(IInkStrokes*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter scale_transform : Proc(IInkStrokes*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter clip : Proc(IInkStrokes*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_recognition_result : Proc(IInkStrokes*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Ink, @get_RecognitionResult, @to_string, @item, @add, @add_strokes, @remove, @remove_strokes, @modify_drawing_attributes, @get_bounding_box, @transform, @scale_to_rectangle, @move, @rotate, @shear, @scale_transform, @clip, @remove_recognition_result)
+    end
+  end
 
   @[Extern]
-  record IInkStrokes, lpVtbl : IInkStrokesVtable* do
+  struct IInkStrokes
     GUID = LibC::GUID.new(0xf1f4c9d8_u32, 0x590a_u16, 0x4963_u16, StaticArray[0xb3_u8, 0xae_u8, 0x19_u8, 0x35_u8, 0x67_u8, 0x1b_u8, 0xb6_u8, 0xf3_u8])
+    getter lpVtbl : IInkStrokesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkStrokes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2932,26 +2996,30 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkCustomStrokesVtable,
-    query_interface : Proc(IInkCustomStrokes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkCustomStrokes*, UInt32),
-    release : Proc(IInkCustomStrokes*, UInt32),
-    get_type_info_count : Proc(IInkCustomStrokes*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkCustomStrokes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkCustomStrokes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkCustomStrokes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IInkCustomStrokes*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IInkCustomStrokes*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IInkCustomStrokes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IInkCustomStrokes*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IInkCustomStrokes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear : Proc(IInkCustomStrokes*, Win32cr::Foundation::HRESULT)
-
+  struct IInkCustomStrokesVtable
+    getter query_interface : Proc(IInkCustomStrokes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkCustomStrokes*, UInt32)
+    getter release : Proc(IInkCustomStrokes*, UInt32)
+    getter get_type_info_count : Proc(IInkCustomStrokes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkCustomStrokes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkCustomStrokes*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkCustomStrokes*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IInkCustomStrokes*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IInkCustomStrokes*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IInkCustomStrokes*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IInkCustomStrokes*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IInkCustomStrokes*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IInkCustomStrokes*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @item, @add, @remove, @clear)
+    end
+  end
 
   @[Extern]
-  record IInkCustomStrokes, lpVtbl : IInkCustomStrokesVtable* do
+  struct IInkCustomStrokes
     GUID = LibC::GUID.new(0x7e23a88f_u32, 0xc30e_u16, 0x420f_u16, StaticArray[0x9b_u8, 0xdb_u8, 0x28_u8, 0x90_u8, 0x25_u8, 0x43_u8, 0xf0_u8, 0xc1_u8])
+    getter lpVtbl : IInkCustomStrokesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkCustomStrokes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2995,20 +3063,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkStrokesEvents_Vtable,
-    query_interface : Proc(IInkStrokesEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkStrokesEvents_*, UInt32),
-    release : Proc(IInkStrokesEvents_*, UInt32),
-    get_type_info_count : Proc(IInkStrokesEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkStrokesEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkStrokesEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkStrokesEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkStrokesEvents_Vtable
+    getter query_interface : Proc(IInkStrokesEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkStrokesEvents_*, UInt32)
+    getter release : Proc(IInkStrokesEvents_*, UInt32)
+    getter get_type_info_count : Proc(IInkStrokesEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkStrokesEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkStrokesEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkStrokesEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInkStrokesEvents_, lpVtbl : IInkStrokesEvents_Vtable* do
+  struct IInkStrokesEvents_
     GUID = LibC::GUID.new(0xf33053ec_u32, 0x5d25_u16, 0x430a_u16, StaticArray[0x92_u8, 0x8f_u8, 0x76_u8, 0xa6_u8, 0x49_u8, 0x1d_u8, 0xde_u8, 0x15_u8])
+    getter lpVtbl : IInkStrokesEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkStrokesEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3034,45 +3106,49 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkDispVtable,
-    query_interface : Proc(IInkDisp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkDisp*, UInt32),
-    release : Proc(IInkDisp*, UInt32),
-    get_type_info_count : Proc(IInkDisp*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkDisp*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkDisp*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkDisp*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Strokes : Proc(IInkDisp*, Void**, Win32cr::Foundation::HRESULT),
-    get_ExtendedProperties : Proc(IInkDisp*, Void**, Win32cr::Foundation::HRESULT),
-    get_Dirty : Proc(IInkDisp*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Dirty : Proc(IInkDisp*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_CustomStrokes : Proc(IInkDisp*, Void**, Win32cr::Foundation::HRESULT),
-    get_bounding_box : Proc(IInkDisp*, Win32cr::UI::TabletPC::InkBoundingBoxMode, Void**, Win32cr::Foundation::HRESULT),
-    delete_strokes : Proc(IInkDisp*, Void*, Win32cr::Foundation::HRESULT),
-    delete_stroke : Proc(IInkDisp*, Void*, Win32cr::Foundation::HRESULT),
-    extract_strokes : Proc(IInkDisp*, Void*, Win32cr::UI::TabletPC::InkExtractFlags, Void**, Win32cr::Foundation::HRESULT),
-    extract_with_rectangle : Proc(IInkDisp*, Void*, Win32cr::UI::TabletPC::InkExtractFlags, Void**, Win32cr::Foundation::HRESULT),
-    clip : Proc(IInkDisp*, Void*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IInkDisp*, Void**, Win32cr::Foundation::HRESULT),
-    hit_test_circle : Proc(IInkDisp*, Int32, Int32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    hit_test_with_rectangle : Proc(IInkDisp*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    hit_test_with_lasso : Proc(IInkDisp*, Win32cr::System::Variant::VARIANT, Float32, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    nearest_point : Proc(IInkDisp*, Int32, Int32, Float32*, Float32*, Void**, Win32cr::Foundation::HRESULT),
-    create_strokes : Proc(IInkDisp*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    add_strokes_at_rectangle : Proc(IInkDisp*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    save : Proc(IInkDisp*, Win32cr::UI::TabletPC::InkPersistenceFormat, Win32cr::UI::TabletPC::InkPersistenceCompressionMode, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    load : Proc(IInkDisp*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    create_stroke : Proc(IInkDisp*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    clipboard_copy_with_rectangle : Proc(IInkDisp*, Void*, Win32cr::UI::TabletPC::InkClipboardFormats, Win32cr::UI::TabletPC::InkClipboardModes, Void**, Win32cr::Foundation::HRESULT),
-    clipboard_copy : Proc(IInkDisp*, Void*, Win32cr::UI::TabletPC::InkClipboardFormats, Win32cr::UI::TabletPC::InkClipboardModes, Void**, Win32cr::Foundation::HRESULT),
-    can_paste : Proc(IInkDisp*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    clipboard_paste : Proc(IInkDisp*, Int32, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkDispVtable
+    getter query_interface : Proc(IInkDisp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkDisp*, UInt32)
+    getter release : Proc(IInkDisp*, UInt32)
+    getter get_type_info_count : Proc(IInkDisp*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkDisp*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkDisp*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkDisp*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Strokes : Proc(IInkDisp*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedProperties : Proc(IInkDisp*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Dirty : Proc(IInkDisp*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Dirty : Proc(IInkDisp*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_CustomStrokes : Proc(IInkDisp*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_bounding_box : Proc(IInkDisp*, Win32cr::UI::TabletPC::InkBoundingBoxMode, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_strokes : Proc(IInkDisp*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_stroke : Proc(IInkDisp*, Void*, Win32cr::Foundation::HRESULT)
+    getter extract_strokes : Proc(IInkDisp*, Void*, Win32cr::UI::TabletPC::InkExtractFlags, Void**, Win32cr::Foundation::HRESULT)
+    getter extract_with_rectangle : Proc(IInkDisp*, Void*, Win32cr::UI::TabletPC::InkExtractFlags, Void**, Win32cr::Foundation::HRESULT)
+    getter clip : Proc(IInkDisp*, Void*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IInkDisp*, Void**, Win32cr::Foundation::HRESULT)
+    getter hit_test_circle : Proc(IInkDisp*, Int32, Int32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter hit_test_with_rectangle : Proc(IInkDisp*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter hit_test_with_lasso : Proc(IInkDisp*, Win32cr::System::Variant::VARIANT, Float32, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter nearest_point : Proc(IInkDisp*, Int32, Int32, Float32*, Float32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_strokes : Proc(IInkDisp*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter add_strokes_at_rectangle : Proc(IInkDisp*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IInkDisp*, Win32cr::UI::TabletPC::InkPersistenceFormat, Win32cr::UI::TabletPC::InkPersistenceCompressionMode, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IInkDisp*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter create_stroke : Proc(IInkDisp*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter clipboard_copy_with_rectangle : Proc(IInkDisp*, Void*, Win32cr::UI::TabletPC::InkClipboardFormats, Win32cr::UI::TabletPC::InkClipboardModes, Void**, Win32cr::Foundation::HRESULT)
+    getter clipboard_copy : Proc(IInkDisp*, Void*, Win32cr::UI::TabletPC::InkClipboardFormats, Win32cr::UI::TabletPC::InkClipboardModes, Void**, Win32cr::Foundation::HRESULT)
+    getter can_paste : Proc(IInkDisp*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter clipboard_paste : Proc(IInkDisp*, Int32, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Strokes, @get_ExtendedProperties, @get_Dirty, @put_Dirty, @get_CustomStrokes, @get_bounding_box, @delete_strokes, @delete_stroke, @extract_strokes, @extract_with_rectangle, @clip, @clone, @hit_test_circle, @hit_test_with_rectangle, @hit_test_with_lasso, @nearest_point, @create_strokes, @add_strokes_at_rectangle, @save, @load, @create_stroke, @clipboard_copy_with_rectangle, @clipboard_copy, @can_paste, @clipboard_paste)
+    end
+  end
 
   @[Extern]
-  record IInkDisp, lpVtbl : IInkDispVtable* do
+  struct IInkDisp
     GUID = LibC::GUID.new(0x9d398fa0_u32, 0xc4e2_u16, 0x4fcd_u16, StaticArray[0x99_u8, 0x73_u8, 0x97_u8, 0x5c_u8, 0xaa_u8, 0xf4_u8, 0x7e_u8, 0xa6_u8])
+    getter lpVtbl : IInkDispVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkDisp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3173,20 +3249,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkEvents_Vtable,
-    query_interface : Proc(IInkEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkEvents_*, UInt32),
-    release : Proc(IInkEvents_*, UInt32),
-    get_type_info_count : Proc(IInkEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkEvents_Vtable
+    getter query_interface : Proc(IInkEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkEvents_*, UInt32)
+    getter release : Proc(IInkEvents_*, UInt32)
+    getter get_type_info_count : Proc(IInkEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInkEvents_, lpVtbl : IInkEvents_Vtable* do
+  struct IInkEvents_
     GUID = LibC::GUID.new(0x427b1865_u32, 0xca3f_u16, 0x479a_u16, StaticArray[0x83_u8, 0xa9_u8, 0xf_u8, 0x42_u8, 0xf_u8, 0x2a_u8, 0x0_u8, 0x73_u8])
+    getter lpVtbl : IInkEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3212,35 +3292,39 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRendererVtable,
-    query_interface : Proc(IInkRenderer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRenderer*, UInt32),
-    release : Proc(IInkRenderer*, UInt32),
-    get_type_info_count : Proc(IInkRenderer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRenderer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRenderer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRenderer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_view_transform : Proc(IInkRenderer*, Void*, Win32cr::Foundation::HRESULT),
-    set_view_transform : Proc(IInkRenderer*, Void*, Win32cr::Foundation::HRESULT),
-    get_object_transform : Proc(IInkRenderer*, Void*, Win32cr::Foundation::HRESULT),
-    set_object_transform : Proc(IInkRenderer*, Void*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IInkRenderer*, LibC::IntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    draw_stroke : Proc(IInkRenderer*, LibC::IntPtrT, Void*, Void*, Win32cr::Foundation::HRESULT),
-    pixel_to_ink_space : Proc(IInkRenderer*, LibC::IntPtrT, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    ink_space_to_pixel : Proc(IInkRenderer*, LibC::IntPtrT, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    pixel_to_ink_space_from_points : Proc(IInkRenderer*, LibC::IntPtrT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    ink_space_to_pixel_from_points : Proc(IInkRenderer*, LibC::IntPtrT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    measure : Proc(IInkRenderer*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    measure_stroke : Proc(IInkRenderer*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    move : Proc(IInkRenderer*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    rotate : Proc(IInkRenderer*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    scale_transform : Proc(IInkRenderer*, Float32, Float32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IInkRendererVtable
+    getter query_interface : Proc(IInkRenderer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRenderer*, UInt32)
+    getter release : Proc(IInkRenderer*, UInt32)
+    getter get_type_info_count : Proc(IInkRenderer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRenderer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRenderer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRenderer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_view_transform : Proc(IInkRenderer*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_view_transform : Proc(IInkRenderer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_object_transform : Proc(IInkRenderer*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_object_transform : Proc(IInkRenderer*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IInkRenderer*, LibC::IntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_stroke : Proc(IInkRenderer*, LibC::IntPtrT, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter pixel_to_ink_space : Proc(IInkRenderer*, LibC::IntPtrT, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter ink_space_to_pixel : Proc(IInkRenderer*, LibC::IntPtrT, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter pixel_to_ink_space_from_points : Proc(IInkRenderer*, LibC::IntPtrT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter ink_space_to_pixel_from_points : Proc(IInkRenderer*, LibC::IntPtrT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter measure : Proc(IInkRenderer*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter measure_stroke : Proc(IInkRenderer*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IInkRenderer*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter rotate : Proc(IInkRenderer*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter scale_transform : Proc(IInkRenderer*, Float32, Float32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_view_transform, @set_view_transform, @get_object_transform, @set_object_transform, @draw, @draw_stroke, @pixel_to_ink_space, @ink_space_to_pixel, @pixel_to_ink_space_from_points, @ink_space_to_pixel_from_points, @measure, @measure_stroke, @move, @rotate, @scale_transform)
+    end
+  end
 
   @[Extern]
-  record IInkRenderer, lpVtbl : IInkRendererVtable* do
+  struct IInkRenderer
     GUID = LibC::GUID.new(0xe6257a9c_u32, 0xb511_u16, 0x4f4c_u16, StaticArray[0xa8_u8, 0xb0_u8, 0xa7_u8, 0xdb_u8, 0xc9_u8, 0x50_u8, 0x6b_u8, 0x83_u8])
+    getter lpVtbl : IInkRendererVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRenderer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3311,60 +3395,64 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkCollectorVtable,
-    query_interface : Proc(IInkCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkCollector*, UInt32),
-    release : Proc(IInkCollector*, UInt32),
-    get_type_info_count : Proc(IInkCollector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_hWnd : Proc(IInkCollector*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    put_hWnd : Proc(IInkCollector*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DefaultDrawingAttributes : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT),
-    putref_DefaultDrawingAttributes : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_Renderer : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Renderer : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_Ink : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Ink : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_AutoRedraw : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoRedraw : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_CollectingInk : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CollectionMode : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkCollectionMode*, Win32cr::Foundation::HRESULT),
-    put_CollectionMode : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkCollectionMode, Win32cr::Foundation::HRESULT),
-    get_DynamicRendering : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DynamicRendering : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DesiredPacketDescription : Proc(IInkCollector*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_DesiredPacketDescription : Proc(IInkCollector*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MouseIcon : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT),
-    put_MouseIcon : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT),
-    putref_MouseIcon : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_MousePointer : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkMousePointer*, Win32cr::Foundation::HRESULT),
-    put_MousePointer : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkMousePointer, Win32cr::Foundation::HRESULT),
-    get_Cursors : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT),
-    get_MarginX : Proc(IInkCollector*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MarginX : Proc(IInkCollector*, Int32, Win32cr::Foundation::HRESULT),
-    get_MarginY : Proc(IInkCollector*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MarginY : Proc(IInkCollector*, Int32, Win32cr::Foundation::HRESULT),
-    get_Tablet : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportHighContrastInk : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SupportHighContrastInk : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_gesture_status : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_gesture_status : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_window_input_rectangle : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT),
-    set_window_input_rectangle : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT),
-    set_all_tablets_mode : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_single_tablet_integrated_mode : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT),
-    get_event_interest : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    set_event_interest : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IInkCollectorVtable
+    getter query_interface : Proc(IInkCollector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkCollector*, UInt32)
+    getter release : Proc(IInkCollector*, UInt32)
+    getter get_type_info_count : Proc(IInkCollector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkCollector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkCollector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkCollector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_hWnd : Proc(IInkCollector*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter put_hWnd : Proc(IInkCollector*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DefaultDrawingAttributes : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_DefaultDrawingAttributes : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Renderer : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Renderer : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Ink : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Ink : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AutoRedraw : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoRedraw : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_CollectingInk : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CollectionMode : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkCollectionMode*, Win32cr::Foundation::HRESULT)
+    getter put_CollectionMode : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkCollectionMode, Win32cr::Foundation::HRESULT)
+    getter get_DynamicRendering : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DynamicRendering : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DesiredPacketDescription : Proc(IInkCollector*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredPacketDescription : Proc(IInkCollector*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MouseIcon : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_MouseIcon : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter putref_MouseIcon : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_MousePointer : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkMousePointer*, Win32cr::Foundation::HRESULT)
+    getter put_MousePointer : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkMousePointer, Win32cr::Foundation::HRESULT)
+    getter get_Cursors : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MarginX : Proc(IInkCollector*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MarginX : Proc(IInkCollector*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MarginY : Proc(IInkCollector*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MarginY : Proc(IInkCollector*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Tablet : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportHighContrastInk : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SupportHighContrastInk : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_gesture_status : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gesture_status : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_window_input_rectangle : Proc(IInkCollector*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_window_input_rectangle : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_all_tablets_mode : Proc(IInkCollector*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_single_tablet_integrated_mode : Proc(IInkCollector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_event_interest : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_event_interest : Proc(IInkCollector*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_hWnd, @put_hWnd, @get_Enabled, @put_Enabled, @get_DefaultDrawingAttributes, @putref_DefaultDrawingAttributes, @get_Renderer, @putref_Renderer, @get_Ink, @putref_Ink, @get_AutoRedraw, @put_AutoRedraw, @get_CollectingInk, @get_CollectionMode, @put_CollectionMode, @get_DynamicRendering, @put_DynamicRendering, @get_DesiredPacketDescription, @put_DesiredPacketDescription, @get_MouseIcon, @put_MouseIcon, @putref_MouseIcon, @get_MousePointer, @put_MousePointer, @get_Cursors, @get_MarginX, @put_MarginX, @get_MarginY, @put_MarginY, @get_Tablet, @get_SupportHighContrastInk, @put_SupportHighContrastInk, @set_gesture_status, @get_gesture_status, @get_window_input_rectangle, @set_window_input_rectangle, @set_all_tablets_mode, @set_single_tablet_integrated_mode, @get_event_interest, @set_event_interest)
+    end
+  end
 
   @[Extern]
-  record IInkCollector, lpVtbl : IInkCollectorVtable* do
+  struct IInkCollector
     GUID = LibC::GUID.new(0xf0f060b5_u32, 0x8b1f_u16, 0x4a7c_u16, StaticArray[0x89_u8, 0xec_u8, 0x88_u8, 0x6_u8, 0x92_u8, 0x58_u8, 0x8a_u8, 0x4f_u8])
+    getter lpVtbl : IInkCollectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkCollector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3510,20 +3598,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkCollectorEvents_Vtable,
-    query_interface : Proc(IInkCollectorEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkCollectorEvents_*, UInt32),
-    release : Proc(IInkCollectorEvents_*, UInt32),
-    get_type_info_count : Proc(IInkCollectorEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkCollectorEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkCollectorEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkCollectorEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkCollectorEvents_Vtable
+    getter query_interface : Proc(IInkCollectorEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkCollectorEvents_*, UInt32)
+    getter release : Proc(IInkCollectorEvents_*, UInt32)
+    getter get_type_info_count : Proc(IInkCollectorEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkCollectorEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkCollectorEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkCollectorEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInkCollectorEvents_, lpVtbl : IInkCollectorEvents_Vtable* do
+  struct IInkCollectorEvents_
     GUID = LibC::GUID.new(0x11a583f2_u32, 0x712d_u16, 0x4fea_u16, StaticArray[0xab_u8, 0xcf_u8, 0xab_u8, 0x4a_u8, 0xf3_u8, 0x8e_u8, 0xa0_u8, 0x6b_u8])
+    getter lpVtbl : IInkCollectorEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkCollectorEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3549,74 +3641,78 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkOverlayVtable,
-    query_interface : Proc(IInkOverlay*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkOverlay*, UInt32),
-    release : Proc(IInkOverlay*, UInt32),
-    get_type_info_count : Proc(IInkOverlay*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkOverlay*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkOverlay*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkOverlay*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_hWnd : Proc(IInkOverlay*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    put_hWnd : Proc(IInkOverlay*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DefaultDrawingAttributes : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT),
-    putref_DefaultDrawingAttributes : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT),
-    get_Renderer : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Renderer : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT),
-    get_Ink : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Ink : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT),
-    get_AutoRedraw : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoRedraw : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_CollectingInk : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CollectionMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkCollectionMode*, Win32cr::Foundation::HRESULT),
-    put_CollectionMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkCollectionMode, Win32cr::Foundation::HRESULT),
-    get_DynamicRendering : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DynamicRendering : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DesiredPacketDescription : Proc(IInkOverlay*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_DesiredPacketDescription : Proc(IInkOverlay*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MouseIcon : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT),
-    put_MouseIcon : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT),
-    putref_MouseIcon : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT),
-    get_MousePointer : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkMousePointer*, Win32cr::Foundation::HRESULT),
-    put_MousePointer : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkMousePointer, Win32cr::Foundation::HRESULT),
-    get_EditingMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayEditingMode*, Win32cr::Foundation::HRESULT),
-    put_EditingMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayEditingMode, Win32cr::Foundation::HRESULT),
-    get_Selection : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT),
-    put_Selection : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT),
-    get_EraserMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayEraserMode*, Win32cr::Foundation::HRESULT),
-    put_EraserMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayEraserMode, Win32cr::Foundation::HRESULT),
-    get_EraserWidth : Proc(IInkOverlay*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EraserWidth : Proc(IInkOverlay*, Int32, Win32cr::Foundation::HRESULT),
-    get_AttachMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayAttachMode*, Win32cr::Foundation::HRESULT),
-    put_AttachMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayAttachMode, Win32cr::Foundation::HRESULT),
-    get_Cursors : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT),
-    get_MarginX : Proc(IInkOverlay*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MarginX : Proc(IInkOverlay*, Int32, Win32cr::Foundation::HRESULT),
-    get_MarginY : Proc(IInkOverlay*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MarginY : Proc(IInkOverlay*, Int32, Win32cr::Foundation::HRESULT),
-    get_Tablet : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportHighContrastInk : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SupportHighContrastInk : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SupportHighContrastSelectionUI : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SupportHighContrastSelectionUI : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    hit_test_selection : Proc(IInkOverlay*, Int32, Int32, Win32cr::UI::TabletPC::SelectionHitResult*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT),
-    set_gesture_status : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_gesture_status : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_window_input_rectangle : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT),
-    set_window_input_rectangle : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT),
-    set_all_tablets_mode : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_single_tablet_integrated_mode : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT),
-    get_event_interest : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    set_event_interest : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IInkOverlayVtable
+    getter query_interface : Proc(IInkOverlay*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkOverlay*, UInt32)
+    getter release : Proc(IInkOverlay*, UInt32)
+    getter get_type_info_count : Proc(IInkOverlay*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkOverlay*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkOverlay*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkOverlay*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_hWnd : Proc(IInkOverlay*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter put_hWnd : Proc(IInkOverlay*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DefaultDrawingAttributes : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_DefaultDrawingAttributes : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Renderer : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Renderer : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Ink : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Ink : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AutoRedraw : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoRedraw : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_CollectingInk : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CollectionMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkCollectionMode*, Win32cr::Foundation::HRESULT)
+    getter put_CollectionMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkCollectionMode, Win32cr::Foundation::HRESULT)
+    getter get_DynamicRendering : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DynamicRendering : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DesiredPacketDescription : Proc(IInkOverlay*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredPacketDescription : Proc(IInkOverlay*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MouseIcon : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_MouseIcon : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT)
+    getter putref_MouseIcon : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_MousePointer : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkMousePointer*, Win32cr::Foundation::HRESULT)
+    getter put_MousePointer : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkMousePointer, Win32cr::Foundation::HRESULT)
+    getter get_EditingMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayEditingMode*, Win32cr::Foundation::HRESULT)
+    getter put_EditingMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayEditingMode, Win32cr::Foundation::HRESULT)
+    getter get_Selection : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Selection : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_EraserMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayEraserMode*, Win32cr::Foundation::HRESULT)
+    getter put_EraserMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayEraserMode, Win32cr::Foundation::HRESULT)
+    getter get_EraserWidth : Proc(IInkOverlay*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EraserWidth : Proc(IInkOverlay*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AttachMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayAttachMode*, Win32cr::Foundation::HRESULT)
+    getter put_AttachMode : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkOverlayAttachMode, Win32cr::Foundation::HRESULT)
+    getter get_Cursors : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MarginX : Proc(IInkOverlay*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MarginX : Proc(IInkOverlay*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MarginY : Proc(IInkOverlay*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MarginY : Proc(IInkOverlay*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Tablet : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportHighContrastInk : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SupportHighContrastInk : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SupportHighContrastSelectionUI : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SupportHighContrastSelectionUI : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter hit_test_selection : Proc(IInkOverlay*, Int32, Int32, Win32cr::UI::TabletPC::SelectionHitResult*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_gesture_status : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gesture_status : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_window_input_rectangle : Proc(IInkOverlay*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_window_input_rectangle : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_all_tablets_mode : Proc(IInkOverlay*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_single_tablet_integrated_mode : Proc(IInkOverlay*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_event_interest : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_event_interest : Proc(IInkOverlay*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_hWnd, @put_hWnd, @get_Enabled, @put_Enabled, @get_DefaultDrawingAttributes, @putref_DefaultDrawingAttributes, @get_Renderer, @putref_Renderer, @get_Ink, @putref_Ink, @get_AutoRedraw, @put_AutoRedraw, @get_CollectingInk, @get_CollectionMode, @put_CollectionMode, @get_DynamicRendering, @put_DynamicRendering, @get_DesiredPacketDescription, @put_DesiredPacketDescription, @get_MouseIcon, @put_MouseIcon, @putref_MouseIcon, @get_MousePointer, @put_MousePointer, @get_EditingMode, @put_EditingMode, @get_Selection, @put_Selection, @get_EraserMode, @put_EraserMode, @get_EraserWidth, @put_EraserWidth, @get_AttachMode, @put_AttachMode, @get_Cursors, @get_MarginX, @put_MarginX, @get_MarginY, @put_MarginY, @get_Tablet, @get_SupportHighContrastInk, @put_SupportHighContrastInk, @get_SupportHighContrastSelectionUI, @put_SupportHighContrastSelectionUI, @hit_test_selection, @draw, @set_gesture_status, @get_gesture_status, @get_window_input_rectangle, @set_window_input_rectangle, @set_all_tablets_mode, @set_single_tablet_integrated_mode, @get_event_interest, @set_event_interest)
+    end
+  end
 
   @[Extern]
-  record IInkOverlay, lpVtbl : IInkOverlayVtable* do
+  struct IInkOverlay
     GUID = LibC::GUID.new(0xb82a463b_u32, 0xc1c5_u16, 0x45a3_u16, StaticArray[0x99_u8, 0x7c_u8, 0xde_u8, 0xab_u8, 0x56_u8, 0x51_u8, 0xb6_u8, 0x7a_u8])
+    getter lpVtbl : IInkOverlayVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkOverlay*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3804,20 +3900,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkOverlayEvents_Vtable,
-    query_interface : Proc(IInkOverlayEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkOverlayEvents_*, UInt32),
-    release : Proc(IInkOverlayEvents_*, UInt32),
-    get_type_info_count : Proc(IInkOverlayEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkOverlayEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkOverlayEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkOverlayEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkOverlayEvents_Vtable
+    getter query_interface : Proc(IInkOverlayEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkOverlayEvents_*, UInt32)
+    getter release : Proc(IInkOverlayEvents_*, UInt32)
+    getter get_type_info_count : Proc(IInkOverlayEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkOverlayEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkOverlayEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkOverlayEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInkOverlayEvents_, lpVtbl : IInkOverlayEvents_Vtable* do
+  struct IInkOverlayEvents_
     GUID = LibC::GUID.new(0x31179b69_u32, 0xe563_u16, 0x489e_u16, StaticArray[0xb1_u8, 0x6f_u8, 0x71_u8, 0x2f_u8, 0x1e_u8, 0x8a_u8, 0x6_u8, 0x51_u8])
+    getter lpVtbl : IInkOverlayEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkOverlayEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3843,79 +3943,83 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkPictureVtable,
-    query_interface : Proc(IInkPicture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkPicture*, UInt32),
-    release : Proc(IInkPicture*, UInt32),
-    get_type_info_count : Proc(IInkPicture*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkPicture*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkPicture*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkPicture*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_hWnd : Proc(IInkPicture*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_DefaultDrawingAttributes : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT),
-    putref_DefaultDrawingAttributes : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    get_Renderer : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Renderer : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    get_Ink : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Ink : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    get_AutoRedraw : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoRedraw : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_CollectingInk : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CollectionMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkCollectionMode*, Win32cr::Foundation::HRESULT),
-    put_CollectionMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkCollectionMode, Win32cr::Foundation::HRESULT),
-    get_DynamicRendering : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DynamicRendering : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DesiredPacketDescription : Proc(IInkPicture*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_DesiredPacketDescription : Proc(IInkPicture*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MouseIcon : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT),
-    put_MouseIcon : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    putref_MouseIcon : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    get_MousePointer : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkMousePointer*, Win32cr::Foundation::HRESULT),
-    put_MousePointer : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkMousePointer, Win32cr::Foundation::HRESULT),
-    get_EditingMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkOverlayEditingMode*, Win32cr::Foundation::HRESULT),
-    put_EditingMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkOverlayEditingMode, Win32cr::Foundation::HRESULT),
-    get_Selection : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT),
-    put_Selection : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    get_EraserMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkOverlayEraserMode*, Win32cr::Foundation::HRESULT),
-    put_EraserMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkOverlayEraserMode, Win32cr::Foundation::HRESULT),
-    get_EraserWidth : Proc(IInkPicture*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EraserWidth : Proc(IInkPicture*, Int32, Win32cr::Foundation::HRESULT),
-    putref_Picture : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    put_Picture : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    get_Picture : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT),
-    put_SizeMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkPictureSizeMode, Win32cr::Foundation::HRESULT),
-    get_SizeMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkPictureSizeMode*, Win32cr::Foundation::HRESULT),
-    put_BackColor : Proc(IInkPicture*, UInt32, Win32cr::Foundation::HRESULT),
-    get_BackColor : Proc(IInkPicture*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Cursors : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT),
-    get_MarginX : Proc(IInkPicture*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MarginX : Proc(IInkPicture*, Int32, Win32cr::Foundation::HRESULT),
-    get_MarginY : Proc(IInkPicture*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MarginY : Proc(IInkPicture*, Int32, Win32cr::Foundation::HRESULT),
-    get_Tablet : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportHighContrastInk : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SupportHighContrastInk : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SupportHighContrastSelectionUI : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SupportHighContrastSelectionUI : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    hit_test_selection : Proc(IInkPicture*, Int32, Int32, Win32cr::UI::TabletPC::SelectionHitResult*, Win32cr::Foundation::HRESULT),
-    set_gesture_status : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_gesture_status : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_window_input_rectangle : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT),
-    set_window_input_rectangle : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    set_all_tablets_mode : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_single_tablet_integrated_mode : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT),
-    get_event_interest : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    set_event_interest : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_InkEnabled : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_InkEnabled : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IInkPictureVtable
+    getter query_interface : Proc(IInkPicture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkPicture*, UInt32)
+    getter release : Proc(IInkPicture*, UInt32)
+    getter get_type_info_count : Proc(IInkPicture*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkPicture*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkPicture*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkPicture*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_hWnd : Proc(IInkPicture*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_DefaultDrawingAttributes : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_DefaultDrawingAttributes : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Renderer : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Renderer : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Ink : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Ink : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AutoRedraw : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoRedraw : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_CollectingInk : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CollectionMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkCollectionMode*, Win32cr::Foundation::HRESULT)
+    getter put_CollectionMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkCollectionMode, Win32cr::Foundation::HRESULT)
+    getter get_DynamicRendering : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DynamicRendering : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DesiredPacketDescription : Proc(IInkPicture*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredPacketDescription : Proc(IInkPicture*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MouseIcon : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_MouseIcon : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter putref_MouseIcon : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_MousePointer : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkMousePointer*, Win32cr::Foundation::HRESULT)
+    getter put_MousePointer : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkMousePointer, Win32cr::Foundation::HRESULT)
+    getter get_EditingMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkOverlayEditingMode*, Win32cr::Foundation::HRESULT)
+    getter put_EditingMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkOverlayEditingMode, Win32cr::Foundation::HRESULT)
+    getter get_Selection : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Selection : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_EraserMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkOverlayEraserMode*, Win32cr::Foundation::HRESULT)
+    getter put_EraserMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkOverlayEraserMode, Win32cr::Foundation::HRESULT)
+    getter get_EraserWidth : Proc(IInkPicture*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EraserWidth : Proc(IInkPicture*, Int32, Win32cr::Foundation::HRESULT)
+    getter putref_Picture : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter put_Picture : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Picture : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_SizeMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkPictureSizeMode, Win32cr::Foundation::HRESULT)
+    getter get_SizeMode : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkPictureSizeMode*, Win32cr::Foundation::HRESULT)
+    getter put_BackColor : Proc(IInkPicture*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_BackColor : Proc(IInkPicture*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Cursors : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MarginX : Proc(IInkPicture*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MarginX : Proc(IInkPicture*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MarginY : Proc(IInkPicture*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MarginY : Proc(IInkPicture*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Tablet : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportHighContrastInk : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SupportHighContrastInk : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SupportHighContrastSelectionUI : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SupportHighContrastSelectionUI : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter hit_test_selection : Proc(IInkPicture*, Int32, Int32, Win32cr::UI::TabletPC::SelectionHitResult*, Win32cr::Foundation::HRESULT)
+    getter set_gesture_status : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_gesture_status : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_window_input_rectangle : Proc(IInkPicture*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_window_input_rectangle : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_all_tablets_mode : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_single_tablet_integrated_mode : Proc(IInkPicture*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_event_interest : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_event_interest : Proc(IInkPicture*, Win32cr::UI::TabletPC::InkCollectorEventInterest, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_InkEnabled : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_InkEnabled : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IInkPicture*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_hWnd, @get_DefaultDrawingAttributes, @putref_DefaultDrawingAttributes, @get_Renderer, @putref_Renderer, @get_Ink, @putref_Ink, @get_AutoRedraw, @put_AutoRedraw, @get_CollectingInk, @get_CollectionMode, @put_CollectionMode, @get_DynamicRendering, @put_DynamicRendering, @get_DesiredPacketDescription, @put_DesiredPacketDescription, @get_MouseIcon, @put_MouseIcon, @putref_MouseIcon, @get_MousePointer, @put_MousePointer, @get_EditingMode, @put_EditingMode, @get_Selection, @put_Selection, @get_EraserMode, @put_EraserMode, @get_EraserWidth, @put_EraserWidth, @putref_Picture, @put_Picture, @get_Picture, @put_SizeMode, @get_SizeMode, @put_BackColor, @get_BackColor, @get_Cursors, @get_MarginX, @put_MarginX, @get_MarginY, @put_MarginY, @get_Tablet, @get_SupportHighContrastInk, @put_SupportHighContrastInk, @get_SupportHighContrastSelectionUI, @put_SupportHighContrastSelectionUI, @hit_test_selection, @set_gesture_status, @get_gesture_status, @get_window_input_rectangle, @set_window_input_rectangle, @set_all_tablets_mode, @set_single_tablet_integrated_mode, @get_event_interest, @set_event_interest, @get_InkEnabled, @put_InkEnabled, @get_Enabled, @put_Enabled)
+    end
+  end
 
   @[Extern]
-  record IInkPicture, lpVtbl : IInkPictureVtable* do
+  struct IInkPicture
     GUID = LibC::GUID.new(0xe85662e0_u32, 0x379a_u16, 0x40d7_u16, StaticArray[0x9b_u8, 0x5c_u8, 0x75_u8, 0x7d_u8, 0x23_u8, 0x3f_u8, 0x99_u8, 0x23_u8])
+    getter lpVtbl : IInkPictureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkPicture*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4118,20 +4222,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkPictureEvents_Vtable,
-    query_interface : Proc(IInkPictureEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkPictureEvents_*, UInt32),
-    release : Proc(IInkPictureEvents_*, UInt32),
-    get_type_info_count : Proc(IInkPictureEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkPictureEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkPictureEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkPictureEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkPictureEvents_Vtable
+    getter query_interface : Proc(IInkPictureEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkPictureEvents_*, UInt32)
+    getter release : Proc(IInkPictureEvents_*, UInt32)
+    getter get_type_info_count : Proc(IInkPictureEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkPictureEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkPictureEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkPictureEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInkPictureEvents_, lpVtbl : IInkPictureEvents_Vtable* do
+  struct IInkPictureEvents_
     GUID = LibC::GUID.new(0x60ff4fee_u32, 0x22ff_u16, 0x4484_u16, StaticArray[0xac_u8, 0xc1_u8, 0xd3_u8, 0x8_u8, 0xd9_u8, 0xcd_u8, 0x7e_u8, 0xa3_u8])
+    getter lpVtbl : IInkPictureEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkPictureEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4157,27 +4265,31 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognizerVtable,
-    query_interface : Proc(IInkRecognizer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognizer*, UInt32),
-    release : Proc(IInkRecognizer*, UInt32),
-    get_type_info_count : Proc(IInkRecognizer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognizer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognizer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognizer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IInkRecognizer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Vendor : Proc(IInkRecognizer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Capabilities : Proc(IInkRecognizer*, Win32cr::UI::TabletPC::InkRecognizerCapabilities*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IInkRecognizer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SupportedProperties : Proc(IInkRecognizer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PreferredPacketDescription : Proc(IInkRecognizer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    create_recognizer_context : Proc(IInkRecognizer*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognizerVtable
+    getter query_interface : Proc(IInkRecognizer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognizer*, UInt32)
+    getter release : Proc(IInkRecognizer*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognizer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognizer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognizer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognizer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IInkRecognizer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Vendor : Proc(IInkRecognizer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Capabilities : Proc(IInkRecognizer*, Win32cr::UI::TabletPC::InkRecognizerCapabilities*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IInkRecognizer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedProperties : Proc(IInkRecognizer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PreferredPacketDescription : Proc(IInkRecognizer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter create_recognizer_context : Proc(IInkRecognizer*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Vendor, @get_Capabilities, @get_Languages, @get_SupportedProperties, @get_PreferredPacketDescription, @create_recognizer_context)
+    end
+  end
 
   @[Extern]
-  record IInkRecognizer, lpVtbl : IInkRecognizerVtable* do
+  struct IInkRecognizer
     GUID = LibC::GUID.new(0x782bf7cf_u32, 0x34b_u16, 0x4396_u16, StaticArray[0x8a_u8, 0x32_u8, 0x3a_u8, 0x18_u8, 0x33_u8, 0xcf_u8, 0x6b_u8, 0x56_u8])
+    getter lpVtbl : IInkRecognizerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognizer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4224,22 +4336,26 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognizer2Vtable,
-    query_interface : Proc(IInkRecognizer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognizer2*, UInt32),
-    release : Proc(IInkRecognizer2*, UInt32),
-    get_type_info_count : Proc(IInkRecognizer2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognizer2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognizer2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognizer2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IInkRecognizer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UnicodeRanges : Proc(IInkRecognizer2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognizer2Vtable
+    getter query_interface : Proc(IInkRecognizer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognizer2*, UInt32)
+    getter release : Proc(IInkRecognizer2*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognizer2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognizer2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognizer2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognizer2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IInkRecognizer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UnicodeRanges : Proc(IInkRecognizer2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_UnicodeRanges)
+    end
+  end
 
   @[Extern]
-  record IInkRecognizer2, lpVtbl : IInkRecognizer2Vtable* do
+  struct IInkRecognizer2
     GUID = LibC::GUID.new(0x6110118a_u32, 0x3a75_u16, 0x4ad6_u16, StaticArray[0xb2_u8, 0xaa_u8, 0x4_u8, 0xb2_u8, 0xb7_u8, 0x2b_u8, 0xbe_u8, 0x65_u8])
+    getter lpVtbl : IInkRecognizer2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognizer2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4271,24 +4387,28 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognizersVtable,
-    query_interface : Proc(IInkRecognizers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognizers*, UInt32),
-    release : Proc(IInkRecognizers*, UInt32),
-    get_type_info_count : Proc(IInkRecognizers*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognizers*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognizers*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognizers*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IInkRecognizers*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IInkRecognizers*, Void**, Win32cr::Foundation::HRESULT),
-    get_default_recognizer : Proc(IInkRecognizers*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IInkRecognizers*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognizersVtable
+    getter query_interface : Proc(IInkRecognizers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognizers*, UInt32)
+    getter release : Proc(IInkRecognizers*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognizers*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognizers*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognizers*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognizers*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IInkRecognizers*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IInkRecognizers*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_recognizer : Proc(IInkRecognizers*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IInkRecognizers*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_default_recognizer, @item)
+    end
+  end
 
   @[Extern]
-  record IInkRecognizers, lpVtbl : IInkRecognizersVtable* do
+  struct IInkRecognizers
     GUID = LibC::GUID.new(0x9ccc4f12_u32, 0xb0b7_u16, 0x4a8b_u16, StaticArray[0xbf_u8, 0x58_u8, 0x4a_u8, 0xec_u8, 0xa4_u8, 0xe8_u8, 0xce_u8, 0xfd_u8])
+    getter lpVtbl : IInkRecognizersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognizers*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4326,20 +4446,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognitionEvents_Vtable,
-    query_interface : Proc(IInkRecognitionEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognitionEvents_*, UInt32),
-    release : Proc(IInkRecognitionEvents_*, UInt32),
-    get_type_info_count : Proc(IInkRecognitionEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognitionEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognitionEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognitionEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognitionEvents_Vtable
+    getter query_interface : Proc(IInkRecognitionEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognitionEvents_*, UInt32)
+    getter release : Proc(IInkRecognitionEvents_*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognitionEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognitionEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognitionEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognitionEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInkRecognitionEvents_, lpVtbl : IInkRecognitionEvents_Vtable* do
+  struct IInkRecognitionEvents_
     GUID = LibC::GUID.new(0x17bce92f_u32, 0x2e21_u16, 0x47fd_u16, StaticArray[0x9d_u8, 0x33_u8, 0x3c_u8, 0x6a_u8, 0xfb_u8, 0xfd_u8, 0x8c_u8, 0x59_u8])
+    getter lpVtbl : IInkRecognitionEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognitionEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4365,44 +4489,48 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognizerContextVtable,
-    query_interface : Proc(IInkRecognizerContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognizerContext*, UInt32),
-    release : Proc(IInkRecognizerContext*, UInt32),
-    get_type_info_count : Proc(IInkRecognizerContext*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognizerContext*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognizerContext*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognizerContext*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Strokes : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Strokes : Proc(IInkRecognizerContext*, Void*, Win32cr::Foundation::HRESULT),
-    get_CharacterAutoCompletionMode : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognizerCharacterAutoCompletionMode*, Win32cr::Foundation::HRESULT),
-    put_CharacterAutoCompletionMode : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognizerCharacterAutoCompletionMode, Win32cr::Foundation::HRESULT),
-    get_Factoid : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Factoid : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Guide : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Guide : Proc(IInkRecognizerContext*, Void*, Win32cr::Foundation::HRESULT),
-    get_PrefixText : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PrefixText : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SuffixText : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SuffixText : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RecognitionFlags : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognitionModes*, Win32cr::Foundation::HRESULT),
-    put_RecognitionFlags : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognitionModes, Win32cr::Foundation::HRESULT),
-    get_WordList : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT),
-    putref_WordList : Proc(IInkRecognizerContext*, Void*, Win32cr::Foundation::HRESULT),
-    get_Recognizer : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT),
-    recognize : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognitionStatus*, Void**, Win32cr::Foundation::HRESULT),
-    stop_background_recognition : Proc(IInkRecognizerContext*, Win32cr::Foundation::HRESULT),
-    end_ink_input : Proc(IInkRecognizerContext*, Win32cr::Foundation::HRESULT),
-    background_recognize : Proc(IInkRecognizerContext*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    background_recognize_with_alternates : Proc(IInkRecognizerContext*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clone : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT),
-    is_string_supported : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognizerContextVtable
+    getter query_interface : Proc(IInkRecognizerContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognizerContext*, UInt32)
+    getter release : Proc(IInkRecognizerContext*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognizerContext*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognizerContext*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognizerContext*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognizerContext*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Strokes : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Strokes : Proc(IInkRecognizerContext*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_CharacterAutoCompletionMode : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognizerCharacterAutoCompletionMode*, Win32cr::Foundation::HRESULT)
+    getter put_CharacterAutoCompletionMode : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognizerCharacterAutoCompletionMode, Win32cr::Foundation::HRESULT)
+    getter get_Factoid : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Factoid : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Guide : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Guide : Proc(IInkRecognizerContext*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_PrefixText : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PrefixText : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SuffixText : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SuffixText : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RecognitionFlags : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognitionModes*, Win32cr::Foundation::HRESULT)
+    getter put_RecognitionFlags : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognitionModes, Win32cr::Foundation::HRESULT)
+    getter get_WordList : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_WordList : Proc(IInkRecognizerContext*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Recognizer : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter recognize : Proc(IInkRecognizerContext*, Win32cr::UI::TabletPC::InkRecognitionStatus*, Void**, Win32cr::Foundation::HRESULT)
+    getter stop_background_recognition : Proc(IInkRecognizerContext*, Win32cr::Foundation::HRESULT)
+    getter end_ink_input : Proc(IInkRecognizerContext*, Win32cr::Foundation::HRESULT)
+    getter background_recognize : Proc(IInkRecognizerContext*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter background_recognize_with_alternates : Proc(IInkRecognizerContext*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IInkRecognizerContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_string_supported : Proc(IInkRecognizerContext*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Strokes, @putref_Strokes, @get_CharacterAutoCompletionMode, @put_CharacterAutoCompletionMode, @get_Factoid, @put_Factoid, @get_Guide, @putref_Guide, @get_PrefixText, @put_PrefixText, @get_SuffixText, @put_SuffixText, @get_RecognitionFlags, @put_RecognitionFlags, @get_WordList, @putref_WordList, @get_Recognizer, @recognize, @stop_background_recognition, @end_ink_input, @background_recognize, @background_recognize_with_alternates, @clone, @is_string_supported)
+    end
+  end
 
   @[Extern]
-  record IInkRecognizerContext, lpVtbl : IInkRecognizerContextVtable* do
+  struct IInkRecognizerContext
     GUID = LibC::GUID.new(0xc68f52f9_u32, 0x32a3_u16, 0x4625_u16, StaticArray[0x90_u8, 0x6c_u8, 0x44_u8, 0xfc_u8, 0x23_u8, 0xb4_u8, 0x9_u8, 0x58_u8])
+    getter lpVtbl : IInkRecognizerContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognizerContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4500,22 +4628,26 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognizerContext2Vtable,
-    query_interface : Proc(IInkRecognizerContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognizerContext2*, UInt32),
-    release : Proc(IInkRecognizerContext2*, UInt32),
-    get_type_info_count : Proc(IInkRecognizerContext2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognizerContext2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognizerContext2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognizerContext2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_EnabledUnicodeRanges : Proc(IInkRecognizerContext2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_EnabledUnicodeRanges : Proc(IInkRecognizerContext2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognizerContext2Vtable
+    getter query_interface : Proc(IInkRecognizerContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognizerContext2*, UInt32)
+    getter release : Proc(IInkRecognizerContext2*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognizerContext2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognizerContext2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognizerContext2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognizerContext2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_EnabledUnicodeRanges : Proc(IInkRecognizerContext2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_EnabledUnicodeRanges : Proc(IInkRecognizerContext2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_EnabledUnicodeRanges, @put_EnabledUnicodeRanges)
+    end
+  end
 
   @[Extern]
-  record IInkRecognizerContext2, lpVtbl : IInkRecognizerContext2Vtable* do
+  struct IInkRecognizerContext2
     GUID = LibC::GUID.new(0xd6f0e32f_u32, 0x73d8_u16, 0x408e_u16, StaticArray[0x8e_u8, 0x9f_u8, 0x5f_u8, 0xea_u8, 0x59_u8, 0x2c_u8, 0x36_u8, 0x3f_u8])
+    getter lpVtbl : IInkRecognizerContext2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognizerContext2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4547,27 +4679,31 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognitionResultVtable,
-    query_interface : Proc(IInkRecognitionResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognitionResult*, UInt32),
-    release : Proc(IInkRecognitionResult*, UInt32),
-    get_type_info_count : Proc(IInkRecognitionResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognitionResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognitionResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognitionResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_TopString : Proc(IInkRecognitionResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TopAlternate : Proc(IInkRecognitionResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_TopConfidence : Proc(IInkRecognitionResult*, Win32cr::UI::TabletPC::InkRecognitionConfidence*, Win32cr::Foundation::HRESULT),
-    get_Strokes : Proc(IInkRecognitionResult*, Void**, Win32cr::Foundation::HRESULT),
-    alternates_from_selection : Proc(IInkRecognitionResult*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    modify_top_alternate : Proc(IInkRecognitionResult*, Void*, Win32cr::Foundation::HRESULT),
-    set_result_on_strokes : Proc(IInkRecognitionResult*, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognitionResultVtable
+    getter query_interface : Proc(IInkRecognitionResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognitionResult*, UInt32)
+    getter release : Proc(IInkRecognitionResult*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognitionResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognitionResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognitionResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognitionResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_TopString : Proc(IInkRecognitionResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TopAlternate : Proc(IInkRecognitionResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TopConfidence : Proc(IInkRecognitionResult*, Win32cr::UI::TabletPC::InkRecognitionConfidence*, Win32cr::Foundation::HRESULT)
+    getter get_Strokes : Proc(IInkRecognitionResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter alternates_from_selection : Proc(IInkRecognitionResult*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter modify_top_alternate : Proc(IInkRecognitionResult*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_result_on_strokes : Proc(IInkRecognitionResult*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_TopString, @get_TopAlternate, @get_TopConfidence, @get_Strokes, @alternates_from_selection, @modify_top_alternate, @set_result_on_strokes)
+    end
+  end
 
   @[Extern]
-  record IInkRecognitionResult, lpVtbl : IInkRecognitionResultVtable* do
+  struct IInkRecognitionResult
     GUID = LibC::GUID.new(0x3bc129a8_u32, 0x86cd_u16, 0x45ad_u16, StaticArray[0xbd_u8, 0xe8_u8, 0xe0_u8, 0xd3_u8, 0x2d_u8, 0x61_u8, 0xc1_u8, 0x6d_u8])
+    getter lpVtbl : IInkRecognitionResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognitionResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4614,35 +4750,39 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognitionAlternateVtable,
-    query_interface : Proc(IInkRecognitionAlternate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognitionAlternate*, UInt32),
-    release : Proc(IInkRecognitionAlternate*, UInt32),
-    get_type_info_count : Proc(IInkRecognitionAlternate*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognitionAlternate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognitionAlternate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognitionAlternate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_String : Proc(IInkRecognitionAlternate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Confidence : Proc(IInkRecognitionAlternate*, Win32cr::UI::TabletPC::InkRecognitionConfidence*, Win32cr::Foundation::HRESULT),
-    get_Baseline : Proc(IInkRecognitionAlternate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Midline : Proc(IInkRecognitionAlternate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Ascender : Proc(IInkRecognitionAlternate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Descender : Proc(IInkRecognitionAlternate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_LineNumber : Proc(IInkRecognitionAlternate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Strokes : Proc(IInkRecognitionAlternate*, Void**, Win32cr::Foundation::HRESULT),
-    get_LineAlternates : Proc(IInkRecognitionAlternate*, Void**, Win32cr::Foundation::HRESULT),
-    get_ConfidenceAlternates : Proc(IInkRecognitionAlternate*, Void**, Win32cr::Foundation::HRESULT),
-    get_strokes_from_stroke_ranges : Proc(IInkRecognitionAlternate*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_strokes_from_text_range : Proc(IInkRecognitionAlternate*, Int32*, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    get_text_range_from_strokes : Proc(IInkRecognitionAlternate*, Void*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    alternates_with_constant_property_values : Proc(IInkRecognitionAlternate*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_property_value : Proc(IInkRecognitionAlternate*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognitionAlternateVtable
+    getter query_interface : Proc(IInkRecognitionAlternate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognitionAlternate*, UInt32)
+    getter release : Proc(IInkRecognitionAlternate*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognitionAlternate*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognitionAlternate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognitionAlternate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognitionAlternate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_String : Proc(IInkRecognitionAlternate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Confidence : Proc(IInkRecognitionAlternate*, Win32cr::UI::TabletPC::InkRecognitionConfidence*, Win32cr::Foundation::HRESULT)
+    getter get_Baseline : Proc(IInkRecognitionAlternate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Midline : Proc(IInkRecognitionAlternate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Ascender : Proc(IInkRecognitionAlternate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Descender : Proc(IInkRecognitionAlternate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_LineNumber : Proc(IInkRecognitionAlternate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Strokes : Proc(IInkRecognitionAlternate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LineAlternates : Proc(IInkRecognitionAlternate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ConfidenceAlternates : Proc(IInkRecognitionAlternate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_strokes_from_stroke_ranges : Proc(IInkRecognitionAlternate*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_strokes_from_text_range : Proc(IInkRecognitionAlternate*, Int32*, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text_range_from_strokes : Proc(IInkRecognitionAlternate*, Void*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter alternates_with_constant_property_values : Proc(IInkRecognitionAlternate*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_value : Proc(IInkRecognitionAlternate*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_String, @get_Confidence, @get_Baseline, @get_Midline, @get_Ascender, @get_Descender, @get_LineNumber, @get_Strokes, @get_LineAlternates, @get_ConfidenceAlternates, @get_strokes_from_stroke_ranges, @get_strokes_from_text_range, @get_text_range_from_strokes, @alternates_with_constant_property_values, @get_property_value)
+    end
+  end
 
   @[Extern]
-  record IInkRecognitionAlternate, lpVtbl : IInkRecognitionAlternateVtable* do
+  struct IInkRecognitionAlternate
     GUID = LibC::GUID.new(0xb7e660ad_u32, 0x77e4_u16, 0x429b_u16, StaticArray[0xad_u8, 0xda_u8, 0x87_u8, 0x37_u8, 0x80_u8, 0xd1_u8, 0xfc_u8, 0x4a_u8])
+    getter lpVtbl : IInkRecognitionAlternateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognitionAlternate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4713,24 +4853,28 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognitionAlternatesVtable,
-    query_interface : Proc(IInkRecognitionAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognitionAlternates*, UInt32),
-    release : Proc(IInkRecognitionAlternates*, UInt32),
-    get_type_info_count : Proc(IInkRecognitionAlternates*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognitionAlternates*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognitionAlternates*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognitionAlternates*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IInkRecognitionAlternates*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IInkRecognitionAlternates*, Void**, Win32cr::Foundation::HRESULT),
-    get_Strokes : Proc(IInkRecognitionAlternates*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IInkRecognitionAlternates*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognitionAlternatesVtable
+    getter query_interface : Proc(IInkRecognitionAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognitionAlternates*, UInt32)
+    getter release : Proc(IInkRecognitionAlternates*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognitionAlternates*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognitionAlternates*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognitionAlternates*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognitionAlternates*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IInkRecognitionAlternates*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IInkRecognitionAlternates*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Strokes : Proc(IInkRecognitionAlternates*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IInkRecognitionAlternates*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Strokes, @item)
+    end
+  end
 
   @[Extern]
-  record IInkRecognitionAlternates, lpVtbl : IInkRecognitionAlternatesVtable* do
+  struct IInkRecognitionAlternates
     GUID = LibC::GUID.new(0x286a167f_u32, 0x9f19_u16, 0x4c61_u16, StaticArray[0x9d_u8, 0x53_u8, 0x4f_u8, 0x7_u8, 0xbe_u8, 0x62_u8, 0x2b_u8, 0x84_u8])
+    getter lpVtbl : IInkRecognitionAlternatesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognitionAlternates*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4768,32 +4912,36 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkRecognizerGuideVtable,
-    query_interface : Proc(IInkRecognizerGuide*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkRecognizerGuide*, UInt32),
-    release : Proc(IInkRecognizerGuide*, UInt32),
-    get_type_info_count : Proc(IInkRecognizerGuide*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkRecognizerGuide*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkRecognizerGuide*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkRecognizerGuide*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_WritingBox : Proc(IInkRecognizerGuide*, Void**, Win32cr::Foundation::HRESULT),
-    put_WritingBox : Proc(IInkRecognizerGuide*, Void*, Win32cr::Foundation::HRESULT),
-    get_DrawnBox : Proc(IInkRecognizerGuide*, Void**, Win32cr::Foundation::HRESULT),
-    put_DrawnBox : Proc(IInkRecognizerGuide*, Void*, Win32cr::Foundation::HRESULT),
-    get_Rows : Proc(IInkRecognizerGuide*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Rows : Proc(IInkRecognizerGuide*, Int32, Win32cr::Foundation::HRESULT),
-    get_Columns : Proc(IInkRecognizerGuide*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Columns : Proc(IInkRecognizerGuide*, Int32, Win32cr::Foundation::HRESULT),
-    get_Midline : Proc(IInkRecognizerGuide*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Midline : Proc(IInkRecognizerGuide*, Int32, Win32cr::Foundation::HRESULT),
-    get_GuideData : Proc(IInkRecognizerGuide*, Win32cr::UI::TabletPC::InkRecoGuide*, Win32cr::Foundation::HRESULT),
-    put_GuideData : Proc(IInkRecognizerGuide*, Win32cr::UI::TabletPC::InkRecoGuide, Win32cr::Foundation::HRESULT)
-
+  struct IInkRecognizerGuideVtable
+    getter query_interface : Proc(IInkRecognizerGuide*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkRecognizerGuide*, UInt32)
+    getter release : Proc(IInkRecognizerGuide*, UInt32)
+    getter get_type_info_count : Proc(IInkRecognizerGuide*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkRecognizerGuide*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkRecognizerGuide*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkRecognizerGuide*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_WritingBox : Proc(IInkRecognizerGuide*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_WritingBox : Proc(IInkRecognizerGuide*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DrawnBox : Proc(IInkRecognizerGuide*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DrawnBox : Proc(IInkRecognizerGuide*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Rows : Proc(IInkRecognizerGuide*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Rows : Proc(IInkRecognizerGuide*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Columns : Proc(IInkRecognizerGuide*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Columns : Proc(IInkRecognizerGuide*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Midline : Proc(IInkRecognizerGuide*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Midline : Proc(IInkRecognizerGuide*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_GuideData : Proc(IInkRecognizerGuide*, Win32cr::UI::TabletPC::InkRecoGuide*, Win32cr::Foundation::HRESULT)
+    getter put_GuideData : Proc(IInkRecognizerGuide*, Win32cr::UI::TabletPC::InkRecoGuide, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_WritingBox, @put_WritingBox, @get_DrawnBox, @put_DrawnBox, @get_Rows, @put_Rows, @get_Columns, @put_Columns, @get_Midline, @put_Midline, @get_GuideData, @put_GuideData)
+    end
+  end
 
   @[Extern]
-  record IInkRecognizerGuide, lpVtbl : IInkRecognizerGuideVtable* do
+  struct IInkRecognizerGuide
     GUID = LibC::GUID.new(0xd934be07_u32, 0x7b84_u16, 0x4208_u16, StaticArray[0x91_u8, 0x36_u8, 0x83_u8, 0xc2_u8, 0x9_u8, 0x94_u8, 0xe9_u8, 0x5_u8])
+    getter lpVtbl : IInkRecognizerGuideVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkRecognizerGuide*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4855,23 +5003,27 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkWordListVtable,
-    query_interface : Proc(IInkWordList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkWordList*, UInt32),
-    release : Proc(IInkWordList*, UInt32),
-    get_type_info_count : Proc(IInkWordList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkWordList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkWordList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkWordList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add_word : Proc(IInkWordList*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_word : Proc(IInkWordList*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    merge : Proc(IInkWordList*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IInkWordListVtable
+    getter query_interface : Proc(IInkWordList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkWordList*, UInt32)
+    getter release : Proc(IInkWordList*, UInt32)
+    getter get_type_info_count : Proc(IInkWordList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkWordList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkWordList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkWordList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add_word : Proc(IInkWordList*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_word : Proc(IInkWordList*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IInkWordList*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add_word, @remove_word, @merge)
+    end
+  end
 
   @[Extern]
-  record IInkWordList, lpVtbl : IInkWordListVtable* do
+  struct IInkWordList
     GUID = LibC::GUID.new(0x76ba3491_u32, 0xcb2f_u16, 0x406b_u16, StaticArray[0x99_u8, 0x61_u8, 0xe_u8, 0xc_u8, 0x4c_u8, 0xda_u8, 0xae_u8, 0xf2_u8])
+    getter lpVtbl : IInkWordListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkWordList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4906,21 +5058,25 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkWordList2Vtable,
-    query_interface : Proc(IInkWordList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkWordList2*, UInt32),
-    release : Proc(IInkWordList2*, UInt32),
-    get_type_info_count : Proc(IInkWordList2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkWordList2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkWordList2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkWordList2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add_words : Proc(IInkWordList2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IInkWordList2Vtable
+    getter query_interface : Proc(IInkWordList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkWordList2*, UInt32)
+    getter release : Proc(IInkWordList2*, UInt32)
+    getter get_type_info_count : Proc(IInkWordList2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkWordList2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkWordList2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkWordList2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add_words : Proc(IInkWordList2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add_words)
+    end
+  end
 
   @[Extern]
-  record IInkWordList2, lpVtbl : IInkWordList2Vtable* do
+  struct IInkWordList2
     GUID = LibC::GUID.new(0x14542586_u32, 0x11bf_u16, 0x4f5f_u16, StaticArray[0xb6_u8, 0xe7_u8, 0x49_u8, 0xd0_u8, 0x74_u8, 0x4a_u8, 0xab_u8, 0x6e_u8])
+    getter lpVtbl : IInkWordList2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkWordList2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4949,20 +5105,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkVtable,
-    query_interface : Proc(IInk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInk*, UInt32),
-    release : Proc(IInk*, UInt32),
-    get_type_info_count : Proc(IInk*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInk*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInk*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInk*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkVtable
+    getter query_interface : Proc(IInk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInk*, UInt32)
+    getter release : Proc(IInk*, UInt32)
+    getter get_type_info_count : Proc(IInk*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInk*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInk*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInk*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInk, lpVtbl : IInkVtable* do
+  struct IInk
     GUID = LibC::GUID.new(0x3f8e511_u32, 0x43a1_u16, 0x11d3_u16, StaticArray[0x8b_u8, 0xb6_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0xd6_u8, 0xba_u8, 0xd5_u8])
+    getter lpVtbl : IInkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInk*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4988,22 +5148,26 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkLineInfoVtable,
-    query_interface : Proc(IInkLineInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkLineInfo*, UInt32),
-    release : Proc(IInkLineInfo*, UInt32),
-    set_format : Proc(IInkLineInfo*, Win32cr::UI::TabletPC::INKMETRIC*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IInkLineInfo*, Win32cr::UI::TabletPC::INKMETRIC*, Win32cr::Foundation::HRESULT),
-    get_ink_extent : Proc(IInkLineInfo*, Win32cr::UI::TabletPC::INKMETRIC*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_candidate : Proc(IInkLineInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_candidate : Proc(IInkLineInfo*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    recognize : Proc(IInkLineInfo*, Win32cr::Foundation::HRESULT)
-
+  struct IInkLineInfoVtable
+    getter query_interface : Proc(IInkLineInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkLineInfo*, UInt32)
+    getter release : Proc(IInkLineInfo*, UInt32)
+    getter set_format : Proc(IInkLineInfo*, Win32cr::UI::TabletPC::INKMETRIC*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IInkLineInfo*, Win32cr::UI::TabletPC::INKMETRIC*, Win32cr::Foundation::HRESULT)
+    getter get_ink_extent : Proc(IInkLineInfo*, Win32cr::UI::TabletPC::INKMETRIC*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_candidate : Proc(IInkLineInfo*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_candidate : Proc(IInkLineInfo*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter recognize : Proc(IInkLineInfo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_format, @get_format, @get_ink_extent, @get_candidate, @set_candidate, @recognize)
+    end
+  end
 
   @[Extern]
-  record IInkLineInfo, lpVtbl : IInkLineInfoVtable* do
+  struct IInkLineInfo
     GUID = LibC::GUID.new(0x9c1c5ad6_u32, 0xf22f_u16, 0x4de4_u16, StaticArray[0xb4_u8, 0x53_u8, 0xa2_u8, 0xcc_u8, 0x48_u8, 0x2e_u8, 0x7c_u8, 0x33_u8])
+    getter lpVtbl : IInkLineInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkLineInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5035,20 +5199,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record ISketchInkVtable,
-    query_interface : Proc(ISketchInk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISketchInk*, UInt32),
-    release : Proc(ISketchInk*, UInt32),
-    get_type_info_count : Proc(ISketchInk*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISketchInk*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISketchInk*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISketchInk*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISketchInkVtable
+    getter query_interface : Proc(ISketchInk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISketchInk*, UInt32)
+    getter release : Proc(ISketchInk*, UInt32)
+    getter get_type_info_count : Proc(ISketchInk*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISketchInk*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISketchInk*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISketchInk*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ISketchInk, lpVtbl : ISketchInkVtable* do
+  struct ISketchInk
     GUID = LibC::GUID.new(0xb4563688_u32, 0x98eb_u16, 0x4646_u16, StaticArray[0xb2_u8, 0x79_u8, 0x44_u8, 0xda_u8, 0x14_u8, 0xd4_u8, 0x57_u8, 0x48_u8])
+    getter lpVtbl : ISketchInkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISketchInk*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5074,27 +5242,31 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkDividerVtable,
-    query_interface : Proc(IInkDivider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkDivider*, UInt32),
-    release : Proc(IInkDivider*, UInt32),
-    get_type_info_count : Proc(IInkDivider*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkDivider*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkDivider*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkDivider*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Strokes : Proc(IInkDivider*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Strokes : Proc(IInkDivider*, Void*, Win32cr::Foundation::HRESULT),
-    get_RecognizerContext : Proc(IInkDivider*, Void**, Win32cr::Foundation::HRESULT),
-    putref_RecognizerContext : Proc(IInkDivider*, Void*, Win32cr::Foundation::HRESULT),
-    get_LineHeight : Proc(IInkDivider*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LineHeight : Proc(IInkDivider*, Int32, Win32cr::Foundation::HRESULT),
-    divide : Proc(IInkDivider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkDividerVtable
+    getter query_interface : Proc(IInkDivider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkDivider*, UInt32)
+    getter release : Proc(IInkDivider*, UInt32)
+    getter get_type_info_count : Proc(IInkDivider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkDivider*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkDivider*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkDivider*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Strokes : Proc(IInkDivider*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Strokes : Proc(IInkDivider*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_RecognizerContext : Proc(IInkDivider*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_RecognizerContext : Proc(IInkDivider*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_LineHeight : Proc(IInkDivider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LineHeight : Proc(IInkDivider*, Int32, Win32cr::Foundation::HRESULT)
+    getter divide : Proc(IInkDivider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Strokes, @putref_Strokes, @get_RecognizerContext, @putref_RecognizerContext, @get_LineHeight, @put_LineHeight, @divide)
+    end
+  end
 
   @[Extern]
-  record IInkDivider, lpVtbl : IInkDividerVtable* do
+  struct IInkDivider
     GUID = LibC::GUID.new(0x5de00405_u32, 0xf9a4_u16, 0x4651_u16, StaticArray[0xb0_u8, 0xc5_u8, 0xc3_u8, 0x17_u8, 0xde_u8, 0xfd_u8, 0x58_u8, 0xb9_u8])
+    getter lpVtbl : IInkDividerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkDivider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5141,22 +5313,26 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkDivisionResultVtable,
-    query_interface : Proc(IInkDivisionResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkDivisionResult*, UInt32),
-    release : Proc(IInkDivisionResult*, UInt32),
-    get_type_info_count : Proc(IInkDivisionResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkDivisionResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkDivisionResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkDivisionResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Strokes : Proc(IInkDivisionResult*, Void**, Win32cr::Foundation::HRESULT),
-    result_by_type : Proc(IInkDivisionResult*, Win32cr::UI::TabletPC::InkDivisionType, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkDivisionResultVtable
+    getter query_interface : Proc(IInkDivisionResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkDivisionResult*, UInt32)
+    getter release : Proc(IInkDivisionResult*, UInt32)
+    getter get_type_info_count : Proc(IInkDivisionResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkDivisionResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkDivisionResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkDivisionResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Strokes : Proc(IInkDivisionResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter result_by_type : Proc(IInkDivisionResult*, Win32cr::UI::TabletPC::InkDivisionType, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Strokes, @result_by_type)
+    end
+  end
 
   @[Extern]
-  record IInkDivisionResult, lpVtbl : IInkDivisionResultVtable* do
+  struct IInkDivisionResult
     GUID = LibC::GUID.new(0x2dbec0a7_u32, 0x74c7_u16, 0x4b38_u16, StaticArray[0x81_u8, 0xeb_u8, 0xaa_u8, 0x8e_u8, 0xf0_u8, 0xc2_u8, 0x49_u8, 0x0_u8])
+    getter lpVtbl : IInkDivisionResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkDivisionResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5188,24 +5364,28 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkDivisionUnitVtable,
-    query_interface : Proc(IInkDivisionUnit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkDivisionUnit*, UInt32),
-    release : Proc(IInkDivisionUnit*, UInt32),
-    get_type_info_count : Proc(IInkDivisionUnit*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkDivisionUnit*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkDivisionUnit*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkDivisionUnit*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Strokes : Proc(IInkDivisionUnit*, Void**, Win32cr::Foundation::HRESULT),
-    get_DivisionType : Proc(IInkDivisionUnit*, Win32cr::UI::TabletPC::InkDivisionType*, Win32cr::Foundation::HRESULT),
-    get_RecognizedString : Proc(IInkDivisionUnit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RotationTransform : Proc(IInkDivisionUnit*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkDivisionUnitVtable
+    getter query_interface : Proc(IInkDivisionUnit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkDivisionUnit*, UInt32)
+    getter release : Proc(IInkDivisionUnit*, UInt32)
+    getter get_type_info_count : Proc(IInkDivisionUnit*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkDivisionUnit*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkDivisionUnit*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkDivisionUnit*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Strokes : Proc(IInkDivisionUnit*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DivisionType : Proc(IInkDivisionUnit*, Win32cr::UI::TabletPC::InkDivisionType*, Win32cr::Foundation::HRESULT)
+    getter get_RecognizedString : Proc(IInkDivisionUnit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RotationTransform : Proc(IInkDivisionUnit*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Strokes, @get_DivisionType, @get_RecognizedString, @get_RotationTransform)
+    end
+  end
 
   @[Extern]
-  record IInkDivisionUnit, lpVtbl : IInkDivisionUnitVtable* do
+  struct IInkDivisionUnit
     GUID = LibC::GUID.new(0x85aee342_u32, 0x48b0_u16, 0x4244_u16, StaticArray[0x9d_u8, 0xd5_u8, 0x1e_u8, 0xd4_u8, 0x35_u8, 0x41_u8, 0xf_u8, 0xab_u8])
+    getter lpVtbl : IInkDivisionUnitVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkDivisionUnit*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5243,23 +5423,27 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkDivisionUnitsVtable,
-    query_interface : Proc(IInkDivisionUnits*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkDivisionUnits*, UInt32),
-    release : Proc(IInkDivisionUnits*, UInt32),
-    get_type_info_count : Proc(IInkDivisionUnits*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkDivisionUnits*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkDivisionUnits*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkDivisionUnits*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IInkDivisionUnits*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IInkDivisionUnits*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IInkDivisionUnits*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInkDivisionUnitsVtable
+    getter query_interface : Proc(IInkDivisionUnits*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkDivisionUnits*, UInt32)
+    getter release : Proc(IInkDivisionUnits*, UInt32)
+    getter get_type_info_count : Proc(IInkDivisionUnits*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkDivisionUnits*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkDivisionUnits*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkDivisionUnits*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IInkDivisionUnits*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IInkDivisionUnits*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IInkDivisionUnits*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @item)
+    end
+  end
 
   @[Extern]
-  record IInkDivisionUnits, lpVtbl : IInkDivisionUnitsVtable* do
+  struct IInkDivisionUnits
     GUID = LibC::GUID.new(0x1bb5ddc2_u32, 0x31cc_u16, 0x4135_u16, StaticArray[0xab_u8, 0x82_u8, 0x2c_u8, 0x66_u8, 0xc9_u8, 0xf0_u8, 0xc_u8, 0x41_u8])
+    getter lpVtbl : IInkDivisionUnitsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkDivisionUnits*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5294,45 +5478,49 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IPenInputPanelVtable,
-    query_interface : Proc(IPenInputPanel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPenInputPanel*, UInt32),
-    release : Proc(IPenInputPanel*, UInt32),
-    get_type_info_count : Proc(IPenInputPanel*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IPenInputPanel*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IPenInputPanel*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IPenInputPanel*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Busy : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Factoid : Proc(IPenInputPanel*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Factoid : Proc(IPenInputPanel*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AttachedEditWindow : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AttachedEditWindow : Proc(IPenInputPanel*, Int32, Win32cr::Foundation::HRESULT),
-    get_CurrentPanel : Proc(IPenInputPanel*, Win32cr::UI::TabletPC::PanelType*, Win32cr::Foundation::HRESULT),
-    put_CurrentPanel : Proc(IPenInputPanel*, Win32cr::UI::TabletPC::PanelType, Win32cr::Foundation::HRESULT),
-    get_DefaultPanel : Proc(IPenInputPanel*, Win32cr::UI::TabletPC::PanelType*, Win32cr::Foundation::HRESULT),
-    put_DefaultPanel : Proc(IPenInputPanel*, Win32cr::UI::TabletPC::PanelType, Win32cr::Foundation::HRESULT),
-    get_Visible : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Visible : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Top : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Left : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Width : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Height : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VerticalOffset : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT),
-    put_VerticalOffset : Proc(IPenInputPanel*, Int32, Win32cr::Foundation::HRESULT),
-    get_HorizontalOffset : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HorizontalOffset : Proc(IPenInputPanel*, Int32, Win32cr::Foundation::HRESULT),
-    get_AutoShow : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoShow : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    move_to : Proc(IPenInputPanel*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    commit_pending_input : Proc(IPenInputPanel*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IPenInputPanel*, Win32cr::Foundation::HRESULT),
-    enable_tsf : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IPenInputPanelVtable
+    getter query_interface : Proc(IPenInputPanel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPenInputPanel*, UInt32)
+    getter release : Proc(IPenInputPanel*, UInt32)
+    getter get_type_info_count : Proc(IPenInputPanel*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IPenInputPanel*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IPenInputPanel*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IPenInputPanel*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Busy : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Factoid : Proc(IPenInputPanel*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Factoid : Proc(IPenInputPanel*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AttachedEditWindow : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AttachedEditWindow : Proc(IPenInputPanel*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPanel : Proc(IPenInputPanel*, Win32cr::UI::TabletPC::PanelType*, Win32cr::Foundation::HRESULT)
+    getter put_CurrentPanel : Proc(IPenInputPanel*, Win32cr::UI::TabletPC::PanelType, Win32cr::Foundation::HRESULT)
+    getter get_DefaultPanel : Proc(IPenInputPanel*, Win32cr::UI::TabletPC::PanelType*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultPanel : Proc(IPenInputPanel*, Win32cr::UI::TabletPC::PanelType, Win32cr::Foundation::HRESULT)
+    getter get_Visible : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Visible : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Top : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Left : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Width : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Height : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VerticalOffset : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_VerticalOffset : Proc(IPenInputPanel*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_HorizontalOffset : Proc(IPenInputPanel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HorizontalOffset : Proc(IPenInputPanel*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AutoShow : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoShow : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter move_to : Proc(IPenInputPanel*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter commit_pending_input : Proc(IPenInputPanel*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IPenInputPanel*, Win32cr::Foundation::HRESULT)
+    getter enable_tsf : Proc(IPenInputPanel*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Busy, @get_Factoid, @put_Factoid, @get_AttachedEditWindow, @put_AttachedEditWindow, @get_CurrentPanel, @put_CurrentPanel, @get_DefaultPanel, @put_DefaultPanel, @get_Visible, @put_Visible, @get_Top, @get_Left, @get_Width, @get_Height, @get_VerticalOffset, @put_VerticalOffset, @get_HorizontalOffset, @put_HorizontalOffset, @get_AutoShow, @put_AutoShow, @move_to, @commit_pending_input, @refresh, @enable_tsf)
+    end
+  end
 
   @[Extern]
-  record IPenInputPanel, lpVtbl : IPenInputPanelVtable* do
+  struct IPenInputPanel
     GUID = LibC::GUID.new(0xfa7a4083_u32, 0x5747_u16, 0x4040_u16, StaticArray[0xa1_u8, 0x82_u8, 0xb_u8, 0xe_u8, 0x9f_u8, 0xd4_u8, 0xfa_u8, 0xc7_u8])
+    getter lpVtbl : IPenInputPanelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPenInputPanel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5433,20 +5621,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IPenInputPanelEvents_Vtable,
-    query_interface : Proc(IPenInputPanelEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPenInputPanelEvents_*, UInt32),
-    release : Proc(IPenInputPanelEvents_*, UInt32),
-    get_type_info_count : Proc(IPenInputPanelEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IPenInputPanelEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IPenInputPanelEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IPenInputPanelEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPenInputPanelEvents_Vtable
+    getter query_interface : Proc(IPenInputPanelEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPenInputPanelEvents_*, UInt32)
+    getter release : Proc(IPenInputPanelEvents_*, UInt32)
+    getter get_type_info_count : Proc(IPenInputPanelEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IPenInputPanelEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IPenInputPanelEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IPenInputPanelEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IPenInputPanelEvents_, lpVtbl : IPenInputPanelEvents_Vtable* do
+  struct IPenInputPanelEvents_
     GUID = LibC::GUID.new(0xb7e489da_u32, 0x3719_u16, 0x439f_u16, StaticArray[0x84_u8, 0x8f_u8, 0xe7_u8, 0xac_u8, 0xbd_u8, 0x82_u8, 0xf_u8, 0x17_u8])
+    getter lpVtbl : IPenInputPanelEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPenInputPanelEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5472,18 +5664,22 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IHandwrittenTextInsertionVtable,
-    query_interface : Proc(IHandwrittenTextInsertion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHandwrittenTextInsertion*, UInt32),
-    release : Proc(IHandwrittenTextInsertion*, UInt32),
-    insert_recognition_results_array : Proc(IHandwrittenTextInsertion*, Win32cr::System::Com::SAFEARRAY*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    insert_ink_recognition_result : Proc(IHandwrittenTextInsertion*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IHandwrittenTextInsertionVtable
+    getter query_interface : Proc(IHandwrittenTextInsertion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHandwrittenTextInsertion*, UInt32)
+    getter release : Proc(IHandwrittenTextInsertion*, UInt32)
+    getter insert_recognition_results_array : Proc(IHandwrittenTextInsertion*, Win32cr::System::Com::SAFEARRAY*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter insert_ink_recognition_result : Proc(IHandwrittenTextInsertion*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert_recognition_results_array, @insert_ink_recognition_result)
+    end
+  end
 
   @[Extern]
-  record IHandwrittenTextInsertion, lpVtbl : IHandwrittenTextInsertionVtable* do
+  struct IHandwrittenTextInsertion
     GUID = LibC::GUID.new(0x56fdea97_u32, 0xecd6_u16, 0x43e7_u16, StaticArray[0xaa_u8, 0x3a_u8, 0x81_u8, 0x6b_u8, 0xe7_u8, 0x78_u8, 0x58_u8, 0x60_u8])
+    getter lpVtbl : IHandwrittenTextInsertionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHandwrittenTextInsertion*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5503,28 +5699,32 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record ITextInputPanelEventSinkVtable,
-    query_interface : Proc(ITextInputPanelEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextInputPanelEventSink*, UInt32),
-    release : Proc(ITextInputPanelEventSink*, UInt32),
-    in_place_state_changing : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::InPlaceState, Win32cr::UI::TabletPC::InPlaceState, Win32cr::Foundation::HRESULT),
-    in_place_state_changed : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::InPlaceState, Win32cr::UI::TabletPC::InPlaceState, Win32cr::Foundation::HRESULT),
-    in_place_size_changing : Proc(ITextInputPanelEventSink*, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT, Win32cr::Foundation::HRESULT),
-    in_place_size_changed : Proc(ITextInputPanelEventSink*, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT, Win32cr::Foundation::HRESULT),
-    input_area_changing : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::Foundation::HRESULT),
-    input_area_changed : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::Foundation::HRESULT),
-    correction_mode_changing : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::CorrectionMode, Win32cr::UI::TabletPC::CorrectionMode, Win32cr::Foundation::HRESULT),
-    correction_mode_changed : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::CorrectionMode, Win32cr::UI::TabletPC::CorrectionMode, Win32cr::Foundation::HRESULT),
-    in_place_visibility_changing : Proc(ITextInputPanelEventSink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    in_place_visibility_changed : Proc(ITextInputPanelEventSink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    text_inserting : Proc(ITextInputPanelEventSink*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    text_inserted : Proc(ITextInputPanelEventSink*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct ITextInputPanelEventSinkVtable
+    getter query_interface : Proc(ITextInputPanelEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextInputPanelEventSink*, UInt32)
+    getter release : Proc(ITextInputPanelEventSink*, UInt32)
+    getter in_place_state_changing : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::InPlaceState, Win32cr::UI::TabletPC::InPlaceState, Win32cr::Foundation::HRESULT)
+    getter in_place_state_changed : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::InPlaceState, Win32cr::UI::TabletPC::InPlaceState, Win32cr::Foundation::HRESULT)
+    getter in_place_size_changing : Proc(ITextInputPanelEventSink*, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT, Win32cr::Foundation::HRESULT)
+    getter in_place_size_changed : Proc(ITextInputPanelEventSink*, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT, Win32cr::Foundation::HRESULT)
+    getter input_area_changing : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::Foundation::HRESULT)
+    getter input_area_changed : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::Foundation::HRESULT)
+    getter correction_mode_changing : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::CorrectionMode, Win32cr::UI::TabletPC::CorrectionMode, Win32cr::Foundation::HRESULT)
+    getter correction_mode_changed : Proc(ITextInputPanelEventSink*, Win32cr::UI::TabletPC::CorrectionMode, Win32cr::UI::TabletPC::CorrectionMode, Win32cr::Foundation::HRESULT)
+    getter in_place_visibility_changing : Proc(ITextInputPanelEventSink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter in_place_visibility_changed : Proc(ITextInputPanelEventSink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter text_inserting : Proc(ITextInputPanelEventSink*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter text_inserted : Proc(ITextInputPanelEventSink*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @in_place_state_changing, @in_place_state_changed, @in_place_size_changing, @in_place_size_changed, @input_area_changing, @input_area_changed, @correction_mode_changing, @correction_mode_changed, @in_place_visibility_changing, @in_place_visibility_changed, @text_inserting, @text_inserted)
+    end
+  end
 
   @[Extern]
-  record ITextInputPanelEventSink, lpVtbl : ITextInputPanelEventSinkVtable* do
+  struct ITextInputPanelEventSink
     GUID = LibC::GUID.new(0x27560408_u32, 0x8e64_u16, 0x4fe1_u16, StaticArray[0x80_u8, 0x4e_u8, 0x42_u8, 0x12_u8, 0x1_u8, 0x58_u8, 0x4b_u8, 0x31_u8])
+    getter lpVtbl : ITextInputPanelEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextInputPanelEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5574,41 +5774,45 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record ITextInputPanelVtable,
-    query_interface : Proc(ITextInputPanel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextInputPanel*, UInt32),
-    release : Proc(ITextInputPanel*, UInt32),
-    get_AttachedEditWindow : Proc(ITextInputPanel*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    put_AttachedEditWindow : Proc(ITextInputPanel*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_CurrentInteractionMode : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InteractionMode*, Win32cr::Foundation::HRESULT),
-    get_DefaultInPlaceState : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceState*, Win32cr::Foundation::HRESULT),
-    put_DefaultInPlaceState : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceState, Win32cr::Foundation::HRESULT),
-    get_CurrentInPlaceState : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceState*, Win32cr::Foundation::HRESULT),
-    get_DefaultInputArea : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::PanelInputArea*, Win32cr::Foundation::HRESULT),
-    put_DefaultInputArea : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::Foundation::HRESULT),
-    get_CurrentInputArea : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::PanelInputArea*, Win32cr::Foundation::HRESULT),
-    get_CurrentCorrectionMode : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::CorrectionMode*, Win32cr::Foundation::HRESULT),
-    get_PreferredInPlaceDirection : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceDirection*, Win32cr::Foundation::HRESULT),
-    put_PreferredInPlaceDirection : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceDirection, Win32cr::Foundation::HRESULT),
-    get_ExpandPostInsertionCorrection : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_ExpandPostInsertionCorrection : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_InPlaceVisibleOnFocus : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_InPlaceVisibleOnFocus : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_InPlaceBoundingRectangle : Proc(ITextInputPanel*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_PopUpCorrectionHeight : Proc(ITextInputPanel*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PopDownCorrectionHeight : Proc(ITextInputPanel*, Int32*, Win32cr::Foundation::HRESULT),
-    commit_pending_input : Proc(ITextInputPanel*, Win32cr::Foundation::HRESULT),
-    set_in_place_visibility : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_in_place_position : Proc(ITextInputPanel*, Int32, Int32, Win32cr::UI::TabletPC::CorrectionPosition, Win32cr::Foundation::HRESULT),
-    set_in_place_hover_target_position : Proc(ITextInputPanel*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    advise : Proc(ITextInputPanel*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(ITextInputPanel*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITextInputPanelVtable
+    getter query_interface : Proc(ITextInputPanel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextInputPanel*, UInt32)
+    getter release : Proc(ITextInputPanel*, UInt32)
+    getter get_AttachedEditWindow : Proc(ITextInputPanel*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter put_AttachedEditWindow : Proc(ITextInputPanel*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_CurrentInteractionMode : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InteractionMode*, Win32cr::Foundation::HRESULT)
+    getter get_DefaultInPlaceState : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceState*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultInPlaceState : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceState, Win32cr::Foundation::HRESULT)
+    getter get_CurrentInPlaceState : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceState*, Win32cr::Foundation::HRESULT)
+    getter get_DefaultInputArea : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::PanelInputArea*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultInputArea : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::PanelInputArea, Win32cr::Foundation::HRESULT)
+    getter get_CurrentInputArea : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::PanelInputArea*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentCorrectionMode : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::CorrectionMode*, Win32cr::Foundation::HRESULT)
+    getter get_PreferredInPlaceDirection : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceDirection*, Win32cr::Foundation::HRESULT)
+    getter put_PreferredInPlaceDirection : Proc(ITextInputPanel*, Win32cr::UI::TabletPC::InPlaceDirection, Win32cr::Foundation::HRESULT)
+    getter get_ExpandPostInsertionCorrection : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ExpandPostInsertionCorrection : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_InPlaceVisibleOnFocus : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_InPlaceVisibleOnFocus : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_InPlaceBoundingRectangle : Proc(ITextInputPanel*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_PopUpCorrectionHeight : Proc(ITextInputPanel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PopDownCorrectionHeight : Proc(ITextInputPanel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter commit_pending_input : Proc(ITextInputPanel*, Win32cr::Foundation::HRESULT)
+    getter set_in_place_visibility : Proc(ITextInputPanel*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_in_place_position : Proc(ITextInputPanel*, Int32, Int32, Win32cr::UI::TabletPC::CorrectionPosition, Win32cr::Foundation::HRESULT)
+    getter set_in_place_hover_target_position : Proc(ITextInputPanel*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(ITextInputPanel*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(ITextInputPanel*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_AttachedEditWindow, @put_AttachedEditWindow, @get_CurrentInteractionMode, @get_DefaultInPlaceState, @put_DefaultInPlaceState, @get_CurrentInPlaceState, @get_DefaultInputArea, @put_DefaultInputArea, @get_CurrentInputArea, @get_CurrentCorrectionMode, @get_PreferredInPlaceDirection, @put_PreferredInPlaceDirection, @get_ExpandPostInsertionCorrection, @put_ExpandPostInsertionCorrection, @get_InPlaceVisibleOnFocus, @put_InPlaceVisibleOnFocus, @get_InPlaceBoundingRectangle, @get_PopUpCorrectionHeight, @get_PopDownCorrectionHeight, @commit_pending_input, @set_in_place_visibility, @set_in_place_position, @set_in_place_hover_target_position, @advise, @unadvise)
+    end
+  end
 
   @[Extern]
-  record ITextInputPanel, lpVtbl : ITextInputPanelVtable* do
+  struct ITextInputPanel
     GUID = LibC::GUID.new(0x6b6a65a5_u32, 0x6af3_u16, 0x46c2_u16, StaticArray[0xb6_u8, 0xea_u8, 0x56_u8, 0xcd_u8, 0x1f_u8, 0x80_u8, 0xdf_u8, 0x71_u8])
+    getter lpVtbl : ITextInputPanelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextInputPanel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5697,20 +5901,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInputPanelWindowHandleVtable,
-    query_interface : Proc(IInputPanelWindowHandle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInputPanelWindowHandle*, UInt32),
-    release : Proc(IInputPanelWindowHandle*, UInt32),
-    get_AttachedEditWindow32 : Proc(IInputPanelWindowHandle*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AttachedEditWindow32 : Proc(IInputPanelWindowHandle*, Int32, Win32cr::Foundation::HRESULT),
-    get_AttachedEditWindow64 : Proc(IInputPanelWindowHandle*, Int64*, Win32cr::Foundation::HRESULT),
-    put_AttachedEditWindow64 : Proc(IInputPanelWindowHandle*, Int64, Win32cr::Foundation::HRESULT)
-
+  struct IInputPanelWindowHandleVtable
+    getter query_interface : Proc(IInputPanelWindowHandle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInputPanelWindowHandle*, UInt32)
+    getter release : Proc(IInputPanelWindowHandle*, UInt32)
+    getter get_AttachedEditWindow32 : Proc(IInputPanelWindowHandle*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AttachedEditWindow32 : Proc(IInputPanelWindowHandle*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AttachedEditWindow64 : Proc(IInputPanelWindowHandle*, Int64*, Win32cr::Foundation::HRESULT)
+    getter put_AttachedEditWindow64 : Proc(IInputPanelWindowHandle*, Int64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_AttachedEditWindow32, @put_AttachedEditWindow32, @get_AttachedEditWindow64, @put_AttachedEditWindow64)
+    end
+  end
 
   @[Extern]
-  record IInputPanelWindowHandle, lpVtbl : IInputPanelWindowHandleVtable* do
+  struct IInputPanelWindowHandle
     GUID = LibC::GUID.new(0x4af81847_u32, 0xfdc4_u16, 0x4fc3_u16, StaticArray[0xad_u8, 0xb_u8, 0x42_u8, 0x24_u8, 0x79_u8, 0xc1_u8, 0xb9_u8, 0x35_u8])
+    getter lpVtbl : IInputPanelWindowHandleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInputPanelWindowHandle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5736,17 +5944,21 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record ITextInputPanelRunInfoVtable,
-    query_interface : Proc(ITextInputPanelRunInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextInputPanelRunInfo*, UInt32),
-    release : Proc(ITextInputPanelRunInfo*, UInt32),
-    is_tip_running : Proc(ITextInputPanelRunInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITextInputPanelRunInfoVtable
+    getter query_interface : Proc(ITextInputPanelRunInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextInputPanelRunInfo*, UInt32)
+    getter release : Proc(ITextInputPanelRunInfo*, UInt32)
+    getter is_tip_running : Proc(ITextInputPanelRunInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_tip_running)
+    end
+  end
 
   @[Extern]
-  record ITextInputPanelRunInfo, lpVtbl : ITextInputPanelRunInfoVtable* do
+  struct ITextInputPanelRunInfo
     GUID = LibC::GUID.new(0x9f424568_u32, 0x1920_u16, 0x48cc_u16, StaticArray[0x98_u8, 0x11_u8, 0xa9_u8, 0x93_u8, 0xcb_u8, 0xf5_u8, 0xad_u8, 0xba_u8])
+    getter lpVtbl : ITextInputPanelRunInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextInputPanelRunInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5763,97 +5975,101 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkEditVtable,
-    query_interface : Proc(IInkEdit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkEdit*, UInt32),
-    release : Proc(IInkEdit*, UInt32),
-    get_type_info_count : Proc(IInkEdit*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkEdit*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkEdit*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkEdit*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkEditStatus*, Win32cr::Foundation::HRESULT),
-    get_UseMouseForInput : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseMouseForInput : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_InkMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkMode*, Win32cr::Foundation::HRESULT),
-    put_InkMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkMode, Win32cr::Foundation::HRESULT),
-    get_InkInsertMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkInsertMode*, Win32cr::Foundation::HRESULT),
-    put_InkInsertMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkInsertMode, Win32cr::Foundation::HRESULT),
-    get_DrawingAttributes : Proc(IInkEdit*, Void**, Win32cr::Foundation::HRESULT),
-    putref_DrawingAttributes : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT),
-    get_RecognitionTimeout : Proc(IInkEdit*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RecognitionTimeout : Proc(IInkEdit*, Int32, Win32cr::Foundation::HRESULT),
-    get_Recognizer : Proc(IInkEdit*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Recognizer : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT),
-    get_Factoid : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Factoid : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SelInks : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SelInks : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SelInksDisplayMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkDisplayMode*, Win32cr::Foundation::HRESULT),
-    put_SelInksDisplayMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkDisplayMode, Win32cr::Foundation::HRESULT),
-    recognize : Proc(IInkEdit*, Win32cr::Foundation::HRESULT),
-    get_gesture_status : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    set_gesture_status : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_BackColor : Proc(IInkEdit*, UInt32, Win32cr::Foundation::HRESULT),
-    get_BackColor : Proc(IInkEdit*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Appearance : Proc(IInkEdit*, Win32cr::UI::TabletPC::AppearanceConstants*, Win32cr::Foundation::HRESULT),
-    put_Appearance : Proc(IInkEdit*, Win32cr::UI::TabletPC::AppearanceConstants, Win32cr::Foundation::HRESULT),
-    get_BorderStyle : Proc(IInkEdit*, Win32cr::UI::TabletPC::BorderStyleConstants*, Win32cr::Foundation::HRESULT),
-    put_BorderStyle : Proc(IInkEdit*, Win32cr::UI::TabletPC::BorderStyleConstants, Win32cr::Foundation::HRESULT),
-    get_Hwnd : Proc(IInkEdit*, Win32cr::System::Ole::OLE_HANDLE*, Win32cr::Foundation::HRESULT),
-    get_Font : Proc(IInkEdit*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Font : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT),
-    get_Text : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Text : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MouseIcon : Proc(IInkEdit*, Void**, Win32cr::Foundation::HRESULT),
-    put_MouseIcon : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT),
-    putref_MouseIcon : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT),
-    get_MousePointer : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkMousePointer*, Win32cr::Foundation::HRESULT),
-    put_MousePointer : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkMousePointer, Win32cr::Foundation::HRESULT),
-    get_Locked : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Locked : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MaxLength : Proc(IInkEdit*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxLength : Proc(IInkEdit*, Int32, Win32cr::Foundation::HRESULT),
-    get_MultiLine : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MultiLine : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ScrollBars : Proc(IInkEdit*, Win32cr::UI::TabletPC::ScrollBarsConstants*, Win32cr::Foundation::HRESULT),
-    put_ScrollBars : Proc(IInkEdit*, Win32cr::UI::TabletPC::ScrollBarsConstants, Win32cr::Foundation::HRESULT),
-    get_DisableNoScroll : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisableNoScroll : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SelAlignment : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SelAlignment : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SelBold : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SelBold : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SelItalic : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SelItalic : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SelUnderline : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SelUnderline : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SelColor : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SelColor : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SelFontName : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SelFontName : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SelFontSize : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SelFontSize : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SelCharOffset : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SelCharOffset : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_TextRTF : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TextRTF : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SelStart : Proc(IInkEdit*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SelStart : Proc(IInkEdit*, Int32, Win32cr::Foundation::HRESULT),
-    get_SelLength : Proc(IInkEdit*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SelLength : Proc(IInkEdit*, Int32, Win32cr::Foundation::HRESULT),
-    get_SelText : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SelText : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SelRTF : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SelRTF : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IInkEdit*, Win32cr::Foundation::HRESULT)
-
+  struct IInkEditVtable
+    getter query_interface : Proc(IInkEdit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkEdit*, UInt32)
+    getter release : Proc(IInkEdit*, UInt32)
+    getter get_type_info_count : Proc(IInkEdit*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkEdit*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkEdit*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkEdit*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkEditStatus*, Win32cr::Foundation::HRESULT)
+    getter get_UseMouseForInput : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseMouseForInput : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_InkMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkMode*, Win32cr::Foundation::HRESULT)
+    getter put_InkMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkMode, Win32cr::Foundation::HRESULT)
+    getter get_InkInsertMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkInsertMode*, Win32cr::Foundation::HRESULT)
+    getter put_InkInsertMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkInsertMode, Win32cr::Foundation::HRESULT)
+    getter get_DrawingAttributes : Proc(IInkEdit*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_DrawingAttributes : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_RecognitionTimeout : Proc(IInkEdit*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RecognitionTimeout : Proc(IInkEdit*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Recognizer : Proc(IInkEdit*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Recognizer : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Factoid : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Factoid : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SelInks : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SelInks : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SelInksDisplayMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkDisplayMode*, Win32cr::Foundation::HRESULT)
+    getter put_SelInksDisplayMode : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkDisplayMode, Win32cr::Foundation::HRESULT)
+    getter recognize : Proc(IInkEdit*, Win32cr::Foundation::HRESULT)
+    getter get_gesture_status : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_gesture_status : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkApplicationGesture, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_BackColor : Proc(IInkEdit*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_BackColor : Proc(IInkEdit*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Appearance : Proc(IInkEdit*, Win32cr::UI::TabletPC::AppearanceConstants*, Win32cr::Foundation::HRESULT)
+    getter put_Appearance : Proc(IInkEdit*, Win32cr::UI::TabletPC::AppearanceConstants, Win32cr::Foundation::HRESULT)
+    getter get_BorderStyle : Proc(IInkEdit*, Win32cr::UI::TabletPC::BorderStyleConstants*, Win32cr::Foundation::HRESULT)
+    getter put_BorderStyle : Proc(IInkEdit*, Win32cr::UI::TabletPC::BorderStyleConstants, Win32cr::Foundation::HRESULT)
+    getter get_Hwnd : Proc(IInkEdit*, Win32cr::System::Ole::OLE_HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_Font : Proc(IInkEdit*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Font : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Text : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Text : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MouseIcon : Proc(IInkEdit*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_MouseIcon : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT)
+    getter putref_MouseIcon : Proc(IInkEdit*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_MousePointer : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkMousePointer*, Win32cr::Foundation::HRESULT)
+    getter put_MousePointer : Proc(IInkEdit*, Win32cr::UI::TabletPC::InkMousePointer, Win32cr::Foundation::HRESULT)
+    getter get_Locked : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Locked : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MaxLength : Proc(IInkEdit*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxLength : Proc(IInkEdit*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MultiLine : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MultiLine : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ScrollBars : Proc(IInkEdit*, Win32cr::UI::TabletPC::ScrollBarsConstants*, Win32cr::Foundation::HRESULT)
+    getter put_ScrollBars : Proc(IInkEdit*, Win32cr::UI::TabletPC::ScrollBarsConstants, Win32cr::Foundation::HRESULT)
+    getter get_DisableNoScroll : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisableNoScroll : Proc(IInkEdit*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SelAlignment : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SelAlignment : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SelBold : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SelBold : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SelItalic : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SelItalic : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SelUnderline : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SelUnderline : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SelColor : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SelColor : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SelFontName : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SelFontName : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SelFontSize : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SelFontSize : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SelCharOffset : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SelCharOffset : Proc(IInkEdit*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_TextRTF : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TextRTF : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SelStart : Proc(IInkEdit*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SelStart : Proc(IInkEdit*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SelLength : Proc(IInkEdit*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SelLength : Proc(IInkEdit*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SelText : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SelText : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SelRTF : Proc(IInkEdit*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SelRTF : Proc(IInkEdit*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IInkEdit*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Status, @get_UseMouseForInput, @put_UseMouseForInput, @get_InkMode, @put_InkMode, @get_InkInsertMode, @put_InkInsertMode, @get_DrawingAttributes, @putref_DrawingAttributes, @get_RecognitionTimeout, @put_RecognitionTimeout, @get_Recognizer, @putref_Recognizer, @get_Factoid, @put_Factoid, @get_SelInks, @put_SelInks, @get_SelInksDisplayMode, @put_SelInksDisplayMode, @recognize, @get_gesture_status, @set_gesture_status, @put_BackColor, @get_BackColor, @get_Appearance, @put_Appearance, @get_BorderStyle, @put_BorderStyle, @get_Hwnd, @get_Font, @putref_Font, @get_Text, @put_Text, @get_MouseIcon, @put_MouseIcon, @putref_MouseIcon, @get_MousePointer, @put_MousePointer, @get_Locked, @put_Locked, @get_Enabled, @put_Enabled, @get_MaxLength, @put_MaxLength, @get_MultiLine, @put_MultiLine, @get_ScrollBars, @put_ScrollBars, @get_DisableNoScroll, @put_DisableNoScroll, @get_SelAlignment, @put_SelAlignment, @get_SelBold, @put_SelBold, @get_SelItalic, @put_SelItalic, @get_SelUnderline, @put_SelUnderline, @get_SelColor, @put_SelColor, @get_SelFontName, @put_SelFontName, @get_SelFontSize, @put_SelFontSize, @get_SelCharOffset, @put_SelCharOffset, @get_TextRTF, @put_TextRTF, @get_SelStart, @put_SelStart, @get_SelLength, @put_SelLength, @get_SelText, @put_SelText, @get_SelRTF, @put_SelRTF, @refresh)
+    end
+  end
 
   @[Extern]
-  record IInkEdit, lpVtbl : IInkEditVtable* do
+  struct IInkEdit
     GUID = LibC::GUID.new(0xf2127a19_u32, 0xfbfb_u16, 0x4aed_u16, StaticArray[0x84_u8, 0x64_u8, 0x3f_u8, 0x36_u8, 0xd7_u8, 0x8c_u8, 0xfe_u8, 0xfb_u8])
+    getter lpVtbl : IInkEditVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkEdit*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6110,20 +6326,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IInkEditEvents_Vtable,
-    query_interface : Proc(IInkEditEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInkEditEvents_*, UInt32),
-    release : Proc(IInkEditEvents_*, UInt32),
-    get_type_info_count : Proc(IInkEditEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInkEditEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInkEditEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInkEditEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInkEditEvents_Vtable
+    getter query_interface : Proc(IInkEditEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInkEditEvents_*, UInt32)
+    getter release : Proc(IInkEditEvents_*, UInt32)
+    getter get_type_info_count : Proc(IInkEditEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInkEditEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInkEditEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInkEditEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInkEditEvents_, lpVtbl : IInkEditEvents_Vtable* do
+  struct IInkEditEvents_
     GUID = LibC::GUID.new(0xe3b0b797_u32, 0xa72e_u16, 0x46db_u16, StaticArray[0xa0_u8, 0xd7_u8, 0x6c_u8, 0x9e_u8, 0xba_u8, 0x8e_u8, 0x9b_u8, 0xbc_u8])
+    getter lpVtbl : IInkEditEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInkEditEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6149,37 +6369,41 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IMathInputControlVtable,
-    query_interface : Proc(IMathInputControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMathInputControl*, UInt32),
-    release : Proc(IMathInputControl*, UInt32),
-    get_type_info_count : Proc(IMathInputControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMathInputControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMathInputControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMathInputControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    show : Proc(IMathInputControl*, Win32cr::Foundation::HRESULT),
-    hide : Proc(IMathInputControl*, Win32cr::Foundation::HRESULT),
-    is_visible : Proc(IMathInputControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_position : Proc(IMathInputControl*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_position : Proc(IMathInputControl*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    clear : Proc(IMathInputControl*, Win32cr::Foundation::HRESULT),
-    set_custom_paint : Proc(IMathInputControl*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_caption_text : Proc(IMathInputControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    load_ink : Proc(IMathInputControl*, Void*, Win32cr::Foundation::HRESULT),
-    set_owner_window : Proc(IMathInputControl*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    enable_extended_buttons : Proc(IMathInputControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_preview_height : Proc(IMathInputControl*, Int32*, Win32cr::Foundation::HRESULT),
-    set_preview_height : Proc(IMathInputControl*, Int32, Win32cr::Foundation::HRESULT),
-    enable_auto_grow : Proc(IMathInputControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    add_function_name : Proc(IMathInputControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_function_name : Proc(IMathInputControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_hover_icon : Proc(IMathInputControl*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMathInputControlVtable
+    getter query_interface : Proc(IMathInputControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMathInputControl*, UInt32)
+    getter release : Proc(IMathInputControl*, UInt32)
+    getter get_type_info_count : Proc(IMathInputControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMathInputControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMathInputControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMathInputControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(IMathInputControl*, Win32cr::Foundation::HRESULT)
+    getter hide : Proc(IMathInputControl*, Win32cr::Foundation::HRESULT)
+    getter is_visible : Proc(IMathInputControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_position : Proc(IMathInputControl*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_position : Proc(IMathInputControl*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IMathInputControl*, Win32cr::Foundation::HRESULT)
+    getter set_custom_paint : Proc(IMathInputControl*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_caption_text : Proc(IMathInputControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter load_ink : Proc(IMathInputControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_owner_window : Proc(IMathInputControl*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter enable_extended_buttons : Proc(IMathInputControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_preview_height : Proc(IMathInputControl*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_preview_height : Proc(IMathInputControl*, Int32, Win32cr::Foundation::HRESULT)
+    getter enable_auto_grow : Proc(IMathInputControl*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter add_function_name : Proc(IMathInputControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_function_name : Proc(IMathInputControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_hover_icon : Proc(IMathInputControl*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @show, @hide, @is_visible, @get_position, @set_position, @clear, @set_custom_paint, @set_caption_text, @load_ink, @set_owner_window, @enable_extended_buttons, @get_preview_height, @set_preview_height, @enable_auto_grow, @add_function_name, @remove_function_name, @get_hover_icon)
+    end
+  end
 
   @[Extern]
-  record IMathInputControl, lpVtbl : IMathInputControlVtable* do
+  struct IMathInputControl
     GUID = LibC::GUID.new(0xeba615aa_u32, 0xfac6_u16, 0x4738_u16, StaticArray[0xba_u8, 0x5f_u8, 0xff_u8, 0x9_u8, 0xe9_u8, 0xfe_u8, 0x47_u8, 0x3e_u8])
+    getter lpVtbl : IMathInputControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMathInputControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6256,20 +6480,24 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IMathInputControlEvents_Vtable,
-    query_interface : Proc(IMathInputControlEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMathInputControlEvents_*, UInt32),
-    release : Proc(IMathInputControlEvents_*, UInt32),
-    get_type_info_count : Proc(IMathInputControlEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMathInputControlEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMathInputControlEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMathInputControlEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMathInputControlEvents_Vtable
+    getter query_interface : Proc(IMathInputControlEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMathInputControlEvents_*, UInt32)
+    getter release : Proc(IMathInputControlEvents_*, UInt32)
+    getter get_type_info_count : Proc(IMathInputControlEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMathInputControlEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMathInputControlEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMathInputControlEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IMathInputControlEvents_, lpVtbl : IMathInputControlEvents_Vtable* do
+  struct IMathInputControlEvents_
     GUID = LibC::GUID.new(0x683336b5_u32, 0xa47d_u16, 0x4358_u16, StaticArray[0x96_u8, 0xf9_u8, 0x87_u8, 0x5a_u8, 0x47_u8, 0x2a_u8, 0xe7_u8, 0xa_u8])
+    getter lpVtbl : IMathInputControlEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMathInputControlEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6295,47 +6523,51 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IRealTimeStylusVtable,
-    query_interface : Proc(IRealTimeStylus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRealTimeStylus*, UInt32),
-    release : Proc(IRealTimeStylus*, UInt32),
-    get_Enabled : Proc(IRealTimeStylus*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IRealTimeStylus*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_HWND : Proc(IRealTimeStylus*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    put_HWND : Proc(IRealTimeStylus*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    get_WindowInputRectangle : Proc(IRealTimeStylus*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    put_WindowInputRectangle : Proc(IRealTimeStylus*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    add_stylus_sync_plugin : Proc(IRealTimeStylus*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_stylus_sync_plugin : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    remove_all_stylus_sync_plugins : Proc(IRealTimeStylus*, Win32cr::Foundation::HRESULT),
-    get_stylus_sync_plugin : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_stylus_sync_plugin_count : Proc(IRealTimeStylus*, UInt32*, Win32cr::Foundation::HRESULT),
-    add_stylus_async_plugin : Proc(IRealTimeStylus*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_stylus_async_plugin : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    remove_all_stylus_async_plugins : Proc(IRealTimeStylus*, Win32cr::Foundation::HRESULT),
-    get_stylus_async_plugin : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_stylus_async_plugin_count : Proc(IRealTimeStylus*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ChildRealTimeStylusPlugin : Proc(IRealTimeStylus*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ChildRealTimeStylusPlugin : Proc(IRealTimeStylus*, Void*, Win32cr::Foundation::HRESULT),
-    add_custom_stylus_data_to_queue : Proc(IRealTimeStylus*, Win32cr::UI::TabletPC::StylusQueue, LibC::GUID*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    clear_stylus_queues : Proc(IRealTimeStylus*, Win32cr::Foundation::HRESULT),
-    set_all_tablets_mode : Proc(IRealTimeStylus*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_single_tablet_mode : Proc(IRealTimeStylus*, Void*, Win32cr::Foundation::HRESULT),
-    get_tablet : Proc(IRealTimeStylus*, Void**, Win32cr::Foundation::HRESULT),
-    get_tablet_context_id_from_tablet : Proc(IRealTimeStylus*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_tablet_from_tablet_context_id : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_all_tablet_context_ids : Proc(IRealTimeStylus*, UInt32*, UInt32**, Win32cr::Foundation::HRESULT),
-    get_styluses : Proc(IRealTimeStylus*, Void**, Win32cr::Foundation::HRESULT),
-    get_stylus_for_id : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_desired_packet_description : Proc(IRealTimeStylus*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_desired_packet_description : Proc(IRealTimeStylus*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_packet_description_data : Proc(IRealTimeStylus*, UInt32, Float32*, Float32*, UInt32*, Win32cr::UI::TabletPC::PACKET_PROPERTY**, Win32cr::Foundation::HRESULT)
-
+  struct IRealTimeStylusVtable
+    getter query_interface : Proc(IRealTimeStylus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRealTimeStylus*, UInt32)
+    getter release : Proc(IRealTimeStylus*, UInt32)
+    getter get_Enabled : Proc(IRealTimeStylus*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IRealTimeStylus*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_HWND : Proc(IRealTimeStylus*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter put_HWND : Proc(IRealTimeStylus*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter get_WindowInputRectangle : Proc(IRealTimeStylus*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter put_WindowInputRectangle : Proc(IRealTimeStylus*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter add_stylus_sync_plugin : Proc(IRealTimeStylus*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_stylus_sync_plugin : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_all_stylus_sync_plugins : Proc(IRealTimeStylus*, Win32cr::Foundation::HRESULT)
+    getter get_stylus_sync_plugin : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stylus_sync_plugin_count : Proc(IRealTimeStylus*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add_stylus_async_plugin : Proc(IRealTimeStylus*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_stylus_async_plugin : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_all_stylus_async_plugins : Proc(IRealTimeStylus*, Win32cr::Foundation::HRESULT)
+    getter get_stylus_async_plugin : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stylus_async_plugin_count : Proc(IRealTimeStylus*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ChildRealTimeStylusPlugin : Proc(IRealTimeStylus*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ChildRealTimeStylusPlugin : Proc(IRealTimeStylus*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_custom_stylus_data_to_queue : Proc(IRealTimeStylus*, Win32cr::UI::TabletPC::StylusQueue, LibC::GUID*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter clear_stylus_queues : Proc(IRealTimeStylus*, Win32cr::Foundation::HRESULT)
+    getter set_all_tablets_mode : Proc(IRealTimeStylus*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_single_tablet_mode : Proc(IRealTimeStylus*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_tablet : Proc(IRealTimeStylus*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_tablet_context_id_from_tablet : Proc(IRealTimeStylus*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_tablet_from_tablet_context_id : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_all_tablet_context_ids : Proc(IRealTimeStylus*, UInt32*, UInt32**, Win32cr::Foundation::HRESULT)
+    getter get_styluses : Proc(IRealTimeStylus*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stylus_for_id : Proc(IRealTimeStylus*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_desired_packet_description : Proc(IRealTimeStylus*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_desired_packet_description : Proc(IRealTimeStylus*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_packet_description_data : Proc(IRealTimeStylus*, UInt32, Float32*, Float32*, UInt32*, Win32cr::UI::TabletPC::PACKET_PROPERTY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Enabled, @put_Enabled, @get_HWND, @put_HWND, @get_WindowInputRectangle, @put_WindowInputRectangle, @add_stylus_sync_plugin, @remove_stylus_sync_plugin, @remove_all_stylus_sync_plugins, @get_stylus_sync_plugin, @get_stylus_sync_plugin_count, @add_stylus_async_plugin, @remove_stylus_async_plugin, @remove_all_stylus_async_plugins, @get_stylus_async_plugin, @get_stylus_async_plugin_count, @get_ChildRealTimeStylusPlugin, @putref_ChildRealTimeStylusPlugin, @add_custom_stylus_data_to_queue, @clear_stylus_queues, @set_all_tablets_mode, @set_single_tablet_mode, @get_tablet, @get_tablet_context_id_from_tablet, @get_tablet_from_tablet_context_id, @get_all_tablet_context_ids, @get_styluses, @get_stylus_for_id, @set_desired_packet_description, @get_desired_packet_description, @get_packet_description_data)
+    end
+  end
 
   @[Extern]
-  record IRealTimeStylus, lpVtbl : IRealTimeStylusVtable* do
+  struct IRealTimeStylus
     GUID = LibC::GUID.new(0xa8bb5d22_u32, 0x3144_u16, 0x4a7b_u16, StaticArray[0x93_u8, 0xcd_u8, 0xf3_u8, 0x4a_u8, 0x16_u8, 0xbe_u8, 0x51_u8, 0x3a_u8])
+    getter lpVtbl : IRealTimeStylusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRealTimeStylus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6442,18 +6674,22 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IRealTimeStylus2Vtable,
-    query_interface : Proc(IRealTimeStylus2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRealTimeStylus2*, UInt32),
-    release : Proc(IRealTimeStylus2*, UInt32),
-    get_FlicksEnabled : Proc(IRealTimeStylus2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_FlicksEnabled : Proc(IRealTimeStylus2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IRealTimeStylus2Vtable
+    getter query_interface : Proc(IRealTimeStylus2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRealTimeStylus2*, UInt32)
+    getter release : Proc(IRealTimeStylus2*, UInt32)
+    getter get_FlicksEnabled : Proc(IRealTimeStylus2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_FlicksEnabled : Proc(IRealTimeStylus2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_FlicksEnabled, @put_FlicksEnabled)
+    end
+  end
 
   @[Extern]
-  record IRealTimeStylus2, lpVtbl : IRealTimeStylus2Vtable* do
+  struct IRealTimeStylus2
     GUID = LibC::GUID.new(0xb5f2a6cd_u32, 0x3179_u16, 0x4a3e_u16, StaticArray[0xb9_u8, 0xc4_u8, 0xbb_u8, 0x58_u8, 0x65_u8, 0x96_u8, 0x2b_u8, 0xe2_u8])
+    getter lpVtbl : IRealTimeStylus2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRealTimeStylus2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6473,18 +6709,22 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IRealTimeStylus3Vtable,
-    query_interface : Proc(IRealTimeStylus3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRealTimeStylus3*, UInt32),
-    release : Proc(IRealTimeStylus3*, UInt32),
-    get_MultiTouchEnabled : Proc(IRealTimeStylus3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_MultiTouchEnabled : Proc(IRealTimeStylus3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IRealTimeStylus3Vtable
+    getter query_interface : Proc(IRealTimeStylus3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRealTimeStylus3*, UInt32)
+    getter release : Proc(IRealTimeStylus3*, UInt32)
+    getter get_MultiTouchEnabled : Proc(IRealTimeStylus3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MultiTouchEnabled : Proc(IRealTimeStylus3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_MultiTouchEnabled, @put_MultiTouchEnabled)
+    end
+  end
 
   @[Extern]
-  record IRealTimeStylus3, lpVtbl : IRealTimeStylus3Vtable* do
+  struct IRealTimeStylus3
     GUID = LibC::GUID.new(0xd70230a3_u32, 0x6986_u16, 0x4051_u16, StaticArray[0xb5_u8, 0x7a_u8, 0x1c_u8, 0xf6_u8, 0x9f_u8, 0x4d_u8, 0x9d_u8, 0xb5_u8])
+    getter lpVtbl : IRealTimeStylus3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRealTimeStylus3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6504,18 +6744,22 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IRealTimeStylusSynchronizationVtable,
-    query_interface : Proc(IRealTimeStylusSynchronization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRealTimeStylusSynchronization*, UInt32),
-    release : Proc(IRealTimeStylusSynchronization*, UInt32),
-    acquire_lock : Proc(IRealTimeStylusSynchronization*, Win32cr::UI::TabletPC::RealTimeStylusLockType, Win32cr::Foundation::HRESULT),
-    release_lock : Proc(IRealTimeStylusSynchronization*, Win32cr::UI::TabletPC::RealTimeStylusLockType, Win32cr::Foundation::HRESULT)
-
+  struct IRealTimeStylusSynchronizationVtable
+    getter query_interface : Proc(IRealTimeStylusSynchronization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRealTimeStylusSynchronization*, UInt32)
+    getter release : Proc(IRealTimeStylusSynchronization*, UInt32)
+    getter acquire_lock : Proc(IRealTimeStylusSynchronization*, Win32cr::UI::TabletPC::RealTimeStylusLockType, Win32cr::Foundation::HRESULT)
+    getter release_lock : Proc(IRealTimeStylusSynchronization*, Win32cr::UI::TabletPC::RealTimeStylusLockType, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @acquire_lock, @release_lock)
+    end
+  end
 
   @[Extern]
-  record IRealTimeStylusSynchronization, lpVtbl : IRealTimeStylusSynchronizationVtable* do
+  struct IRealTimeStylusSynchronization
     GUID = LibC::GUID.new(0xaa87eab8_u32, 0xab4a_u16, 0x4cea_u16, StaticArray[0xb5_u8, 0xcb_u8, 0x46_u8, 0xd8_u8, 0x4c_u8, 0x6a_u8, 0x25_u8, 0x9_u8])
+    getter lpVtbl : IRealTimeStylusSynchronizationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRealTimeStylusSynchronization*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6535,22 +6779,26 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IStrokeBuilderVtable,
-    query_interface : Proc(IStrokeBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStrokeBuilder*, UInt32),
-    release : Proc(IStrokeBuilder*, UInt32),
-    create_stroke : Proc(IStrokeBuilder*, UInt32, Int32*, UInt32, Win32cr::UI::TabletPC::PACKET_PROPERTY*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    begin_stroke : Proc(IStrokeBuilder*, UInt32, UInt32, Int32*, UInt32, Win32cr::UI::TabletPC::PACKET_PROPERTY*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT),
-    append_packets : Proc(IStrokeBuilder*, UInt32, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    end_stroke : Proc(IStrokeBuilder*, UInt32, UInt32, Void**, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_Ink : Proc(IStrokeBuilder*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Ink : Proc(IStrokeBuilder*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IStrokeBuilderVtable
+    getter query_interface : Proc(IStrokeBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStrokeBuilder*, UInt32)
+    getter release : Proc(IStrokeBuilder*, UInt32)
+    getter create_stroke : Proc(IStrokeBuilder*, UInt32, Int32*, UInt32, Win32cr::UI::TabletPC::PACKET_PROPERTY*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_stroke : Proc(IStrokeBuilder*, UInt32, UInt32, Int32*, UInt32, Win32cr::UI::TabletPC::PACKET_PROPERTY*, Float32, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter append_packets : Proc(IStrokeBuilder*, UInt32, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_stroke : Proc(IStrokeBuilder*, UInt32, UInt32, Void**, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_Ink : Proc(IStrokeBuilder*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Ink : Proc(IStrokeBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_stroke, @begin_stroke, @append_packets, @end_stroke, @get_Ink, @putref_Ink)
+    end
+  end
 
   @[Extern]
-  record IStrokeBuilder, lpVtbl : IStrokeBuilderVtable* do
+  struct IStrokeBuilder
     GUID = LibC::GUID.new(0xa5fd4e2d_u32, 0xc44b_u16, 0x4092_u16, StaticArray[0x91_u8, 0x77_u8, 0x26_u8, 0x9_u8, 0x5_u8, 0xeb_u8, 0x67_u8, 0x2b_u8])
+    getter lpVtbl : IStrokeBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStrokeBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6582,33 +6830,37 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IStylusPluginVtable,
-    query_interface : Proc(IStylusPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStylusPlugin*, UInt32),
-    release : Proc(IStylusPlugin*, UInt32),
-    real_time_stylus_enabled : Proc(IStylusPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    real_time_stylus_disabled : Proc(IStylusPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    stylus_in_range : Proc(IStylusPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stylus_out_of_range : Proc(IStylusPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stylus_down : Proc(IStylusPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT),
-    stylus_up : Proc(IStylusPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT),
-    stylus_button_down : Proc(IStylusPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    stylus_button_up : Proc(IStylusPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    in_air_packets : Proc(IStylusPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT),
-    packets : Proc(IStylusPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT),
-    custom_stylus_data_added : Proc(IStylusPlugin*, Void*, LibC::GUID*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    system_event : Proc(IStylusPlugin*, Void*, UInt32, UInt32, UInt16, Win32cr::UI::TabletPC::SYSTEM_EVENT_DATA, Win32cr::Foundation::HRESULT),
-    tablet_added : Proc(IStylusPlugin*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    tablet_removed : Proc(IStylusPlugin*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    error : Proc(IStylusPlugin*, Void*, Void*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest, Win32cr::Foundation::HRESULT, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    update_mapping : Proc(IStylusPlugin*, Void*, Win32cr::Foundation::HRESULT),
-    data_interest : Proc(IStylusPlugin*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest*, Win32cr::Foundation::HRESULT)
-
+  struct IStylusPluginVtable
+    getter query_interface : Proc(IStylusPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStylusPlugin*, UInt32)
+    getter release : Proc(IStylusPlugin*, UInt32)
+    getter real_time_stylus_enabled : Proc(IStylusPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter real_time_stylus_disabled : Proc(IStylusPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter stylus_in_range : Proc(IStylusPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stylus_out_of_range : Proc(IStylusPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stylus_down : Proc(IStylusPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter stylus_up : Proc(IStylusPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter stylus_button_down : Proc(IStylusPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter stylus_button_up : Proc(IStylusPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter in_air_packets : Proc(IStylusPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter packets : Proc(IStylusPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter custom_stylus_data_added : Proc(IStylusPlugin*, Void*, LibC::GUID*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter system_event : Proc(IStylusPlugin*, Void*, UInt32, UInt32, UInt16, Win32cr::UI::TabletPC::SYSTEM_EVENT_DATA, Win32cr::Foundation::HRESULT)
+    getter tablet_added : Proc(IStylusPlugin*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter tablet_removed : Proc(IStylusPlugin*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter error : Proc(IStylusPlugin*, Void*, Void*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest, Win32cr::Foundation::HRESULT, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter update_mapping : Proc(IStylusPlugin*, Void*, Win32cr::Foundation::HRESULT)
+    getter data_interest : Proc(IStylusPlugin*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @real_time_stylus_enabled, @real_time_stylus_disabled, @stylus_in_range, @stylus_out_of_range, @stylus_down, @stylus_up, @stylus_button_down, @stylus_button_up, @in_air_packets, @packets, @custom_stylus_data_added, @system_event, @tablet_added, @tablet_removed, @error, @update_mapping, @data_interest)
+    end
+  end
 
   @[Extern]
-  record IStylusPlugin, lpVtbl : IStylusPluginVtable* do
+  struct IStylusPlugin
     GUID = LibC::GUID.new(0xa81436d8_u32, 0x4757_u16, 0x4fd1_u16, StaticArray[0xa1_u8, 0x85_u8, 0x13_u8, 0x3f_u8, 0x97_u8, 0xc6_u8, 0xc5_u8, 0x45_u8])
+    getter lpVtbl : IStylusPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStylusPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6673,33 +6925,37 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IStylusSyncPluginVtable,
-    query_interface : Proc(IStylusSyncPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStylusSyncPlugin*, UInt32),
-    release : Proc(IStylusSyncPlugin*, UInt32),
-    real_time_stylus_enabled : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    real_time_stylus_disabled : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    stylus_in_range : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stylus_out_of_range : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stylus_down : Proc(IStylusSyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT),
-    stylus_up : Proc(IStylusSyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT),
-    stylus_button_down : Proc(IStylusSyncPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    stylus_button_up : Proc(IStylusSyncPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    in_air_packets : Proc(IStylusSyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT),
-    packets : Proc(IStylusSyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT),
-    custom_stylus_data_added : Proc(IStylusSyncPlugin*, Void*, LibC::GUID*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    system_event : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32, UInt16, Win32cr::UI::TabletPC::SYSTEM_EVENT_DATA, Win32cr::Foundation::HRESULT),
-    tablet_added : Proc(IStylusSyncPlugin*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    tablet_removed : Proc(IStylusSyncPlugin*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    error : Proc(IStylusSyncPlugin*, Void*, Void*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest, Win32cr::Foundation::HRESULT, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    update_mapping : Proc(IStylusSyncPlugin*, Void*, Win32cr::Foundation::HRESULT),
-    data_interest : Proc(IStylusSyncPlugin*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest*, Win32cr::Foundation::HRESULT)
-
+  struct IStylusSyncPluginVtable
+    getter query_interface : Proc(IStylusSyncPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStylusSyncPlugin*, UInt32)
+    getter release : Proc(IStylusSyncPlugin*, UInt32)
+    getter real_time_stylus_enabled : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter real_time_stylus_disabled : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter stylus_in_range : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stylus_out_of_range : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stylus_down : Proc(IStylusSyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter stylus_up : Proc(IStylusSyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter stylus_button_down : Proc(IStylusSyncPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter stylus_button_up : Proc(IStylusSyncPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter in_air_packets : Proc(IStylusSyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter packets : Proc(IStylusSyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter custom_stylus_data_added : Proc(IStylusSyncPlugin*, Void*, LibC::GUID*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter system_event : Proc(IStylusSyncPlugin*, Void*, UInt32, UInt32, UInt16, Win32cr::UI::TabletPC::SYSTEM_EVENT_DATA, Win32cr::Foundation::HRESULT)
+    getter tablet_added : Proc(IStylusSyncPlugin*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter tablet_removed : Proc(IStylusSyncPlugin*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter error : Proc(IStylusSyncPlugin*, Void*, Void*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest, Win32cr::Foundation::HRESULT, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter update_mapping : Proc(IStylusSyncPlugin*, Void*, Win32cr::Foundation::HRESULT)
+    getter data_interest : Proc(IStylusSyncPlugin*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @real_time_stylus_enabled, @real_time_stylus_disabled, @stylus_in_range, @stylus_out_of_range, @stylus_down, @stylus_up, @stylus_button_down, @stylus_button_up, @in_air_packets, @packets, @custom_stylus_data_added, @system_event, @tablet_added, @tablet_removed, @error, @update_mapping, @data_interest)
+    end
+  end
 
   @[Extern]
-  record IStylusSyncPlugin, lpVtbl : IStylusSyncPluginVtable* do
+  struct IStylusSyncPlugin
     GUID = LibC::GUID.new(0xa157b174_u32, 0x482f_u16, 0x4d71_u16, StaticArray[0xa3_u8, 0xf6_u8, 0x3a_u8, 0x41_u8, 0xdd_u8, 0xd1_u8, 0x1b_u8, 0xe9_u8])
+    getter lpVtbl : IStylusSyncPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStylusSyncPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6764,33 +7020,37 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IStylusAsyncPluginVtable,
-    query_interface : Proc(IStylusAsyncPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStylusAsyncPlugin*, UInt32),
-    release : Proc(IStylusAsyncPlugin*, UInt32),
-    real_time_stylus_enabled : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    real_time_stylus_disabled : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    stylus_in_range : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stylus_out_of_range : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stylus_down : Proc(IStylusAsyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT),
-    stylus_up : Proc(IStylusAsyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT),
-    stylus_button_down : Proc(IStylusAsyncPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    stylus_button_up : Proc(IStylusAsyncPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    in_air_packets : Proc(IStylusAsyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT),
-    packets : Proc(IStylusAsyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT),
-    custom_stylus_data_added : Proc(IStylusAsyncPlugin*, Void*, LibC::GUID*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    system_event : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32, UInt16, Win32cr::UI::TabletPC::SYSTEM_EVENT_DATA, Win32cr::Foundation::HRESULT),
-    tablet_added : Proc(IStylusAsyncPlugin*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    tablet_removed : Proc(IStylusAsyncPlugin*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    error : Proc(IStylusAsyncPlugin*, Void*, Void*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest, Win32cr::Foundation::HRESULT, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    update_mapping : Proc(IStylusAsyncPlugin*, Void*, Win32cr::Foundation::HRESULT),
-    data_interest : Proc(IStylusAsyncPlugin*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest*, Win32cr::Foundation::HRESULT)
-
+  struct IStylusAsyncPluginVtable
+    getter query_interface : Proc(IStylusAsyncPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStylusAsyncPlugin*, UInt32)
+    getter release : Proc(IStylusAsyncPlugin*, UInt32)
+    getter real_time_stylus_enabled : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter real_time_stylus_disabled : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter stylus_in_range : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stylus_out_of_range : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stylus_down : Proc(IStylusAsyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter stylus_up : Proc(IStylusAsyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, Int32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter stylus_button_down : Proc(IStylusAsyncPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter stylus_button_up : Proc(IStylusAsyncPlugin*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter in_air_packets : Proc(IStylusAsyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter packets : Proc(IStylusAsyncPlugin*, Void*, Win32cr::UI::TabletPC::StylusInfo*, UInt32, UInt32, Int32*, UInt32*, Int32**, Win32cr::Foundation::HRESULT)
+    getter custom_stylus_data_added : Proc(IStylusAsyncPlugin*, Void*, LibC::GUID*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter system_event : Proc(IStylusAsyncPlugin*, Void*, UInt32, UInt32, UInt16, Win32cr::UI::TabletPC::SYSTEM_EVENT_DATA, Win32cr::Foundation::HRESULT)
+    getter tablet_added : Proc(IStylusAsyncPlugin*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter tablet_removed : Proc(IStylusAsyncPlugin*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter error : Proc(IStylusAsyncPlugin*, Void*, Void*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest, Win32cr::Foundation::HRESULT, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter update_mapping : Proc(IStylusAsyncPlugin*, Void*, Win32cr::Foundation::HRESULT)
+    getter data_interest : Proc(IStylusAsyncPlugin*, Win32cr::UI::TabletPC::RealTimeStylusDataInterest*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @real_time_stylus_enabled, @real_time_stylus_disabled, @stylus_in_range, @stylus_out_of_range, @stylus_down, @stylus_up, @stylus_button_down, @stylus_button_up, @in_air_packets, @packets, @custom_stylus_data_added, @system_event, @tablet_added, @tablet_removed, @error, @update_mapping, @data_interest)
+    end
+  end
 
   @[Extern]
-  record IStylusAsyncPlugin, lpVtbl : IStylusAsyncPluginVtable* do
+  struct IStylusAsyncPlugin
     GUID = LibC::GUID.new(0xa7cca85a_u32, 0x31bc_u16, 0x4cd2_u16, StaticArray[0xaa_u8, 0xdc_u8, 0x32_u8, 0x89_u8, 0xa3_u8, 0xaf_u8, 0x11_u8, 0xc8_u8])
+    getter lpVtbl : IStylusAsyncPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStylusAsyncPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6855,31 +7115,35 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IDynamicRendererVtable,
-    query_interface : Proc(IDynamicRenderer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDynamicRenderer*, UInt32),
-    release : Proc(IDynamicRenderer*, UInt32),
-    get_Enabled : Proc(IDynamicRenderer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IDynamicRenderer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_HWND : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    put_HWND : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    get_ClipRectangle : Proc(IDynamicRenderer*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    put_ClipRectangle : Proc(IDynamicRenderer*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_ClipRegion : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT),
-    put_ClipRegion : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT),
-    get_DrawingAttributes : Proc(IDynamicRenderer*, Void**, Win32cr::Foundation::HRESULT),
-    putref_DrawingAttributes : Proc(IDynamicRenderer*, Void*, Win32cr::Foundation::HRESULT),
-    get_DataCacheEnabled : Proc(IDynamicRenderer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_DataCacheEnabled : Proc(IDynamicRenderer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    release_cached_data : Proc(IDynamicRenderer*, UInt32, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IDynamicRenderer*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
-
+  struct IDynamicRendererVtable
+    getter query_interface : Proc(IDynamicRenderer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDynamicRenderer*, UInt32)
+    getter release : Proc(IDynamicRenderer*, UInt32)
+    getter get_Enabled : Proc(IDynamicRenderer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IDynamicRenderer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_HWND : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter put_HWND : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter get_ClipRectangle : Proc(IDynamicRenderer*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter put_ClipRectangle : Proc(IDynamicRenderer*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_ClipRegion : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClipRegion : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    getter get_DrawingAttributes : Proc(IDynamicRenderer*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_DrawingAttributes : Proc(IDynamicRenderer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DataCacheEnabled : Proc(IDynamicRenderer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DataCacheEnabled : Proc(IDynamicRenderer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter release_cached_data : Proc(IDynamicRenderer*, UInt32, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IDynamicRenderer*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IDynamicRenderer*, Win32cr::Foundation::HANDLE_PTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Enabled, @put_Enabled, @get_HWND, @put_HWND, @get_ClipRectangle, @put_ClipRectangle, @get_ClipRegion, @put_ClipRegion, @get_DrawingAttributes, @putref_DrawingAttributes, @get_DataCacheEnabled, @put_DataCacheEnabled, @release_cached_data, @refresh, @draw)
+    end
+  end
 
   @[Extern]
-  record IDynamicRenderer, lpVtbl : IDynamicRendererVtable* do
+  struct IDynamicRenderer
     GUID = LibC::GUID.new(0xa079468e_u32, 0x7165_u16, 0x46f9_u16, StaticArray[0xb7_u8, 0xaf_u8, 0x98_u8, 0xad_u8, 0x1_u8, 0xa9_u8, 0x30_u8, 0x9_u8])
+    getter lpVtbl : IDynamicRendererVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDynamicRenderer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6938,22 +7202,26 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record IGestureRecognizerVtable,
-    query_interface : Proc(IGestureRecognizer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGestureRecognizer*, UInt32),
-    release : Proc(IGestureRecognizer*, UInt32),
-    get_Enabled : Proc(IGestureRecognizer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IGestureRecognizer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_MaxStrokeCount : Proc(IGestureRecognizer*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxStrokeCount : Proc(IGestureRecognizer*, Int32, Win32cr::Foundation::HRESULT),
-    enable_gestures : Proc(IGestureRecognizer*, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IGestureRecognizer*, Win32cr::Foundation::HRESULT)
-
+  struct IGestureRecognizerVtable
+    getter query_interface : Proc(IGestureRecognizer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGestureRecognizer*, UInt32)
+    getter release : Proc(IGestureRecognizer*, UInt32)
+    getter get_Enabled : Proc(IGestureRecognizer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IGestureRecognizer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MaxStrokeCount : Proc(IGestureRecognizer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxStrokeCount : Proc(IGestureRecognizer*, Int32, Win32cr::Foundation::HRESULT)
+    getter enable_gestures : Proc(IGestureRecognizer*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IGestureRecognizer*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Enabled, @put_Enabled, @get_MaxStrokeCount, @put_MaxStrokeCount, @enable_gestures, @reset)
+    end
+  end
 
   @[Extern]
-  record IGestureRecognizer, lpVtbl : IGestureRecognizerVtable* do
+  struct IGestureRecognizer
     GUID = LibC::GUID.new(0xae9ef86b_u32, 0x7054_u16, 0x45e3_u16, StaticArray[0xae_u8, 0x22_u8, 0x31_u8, 0x74_u8, 0xdc_u8, 0x88_u8, 0x11_u8, 0xb7_u8])
+    getter lpVtbl : IGestureRecognizerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGestureRecognizer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6985,18 +7253,22 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record ITipAutoCompleteProviderVtable,
-    query_interface : Proc(ITipAutoCompleteProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITipAutoCompleteProvider*, UInt32),
-    release : Proc(ITipAutoCompleteProvider*, UInt32),
-    update_pending_text : Proc(ITipAutoCompleteProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    show : Proc(ITipAutoCompleteProvider*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ITipAutoCompleteProviderVtable
+    getter query_interface : Proc(ITipAutoCompleteProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITipAutoCompleteProvider*, UInt32)
+    getter release : Proc(ITipAutoCompleteProvider*, UInt32)
+    getter update_pending_text : Proc(ITipAutoCompleteProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITipAutoCompleteProvider*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @update_pending_text, @show)
+    end
+  end
 
   @[Extern]
-  record ITipAutoCompleteProvider, lpVtbl : ITipAutoCompleteProviderVtable* do
+  struct ITipAutoCompleteProvider
     GUID = LibC::GUID.new(0x7c6cf46d_u32, 0x8404_u16, 0x46b9_u16, StaticArray[0xad_u8, 0x33_u8, 0xf5_u8, 0xb6_u8, 0x3_u8, 0x6d_u8, 0x40_u8, 0x7_u8])
+    getter lpVtbl : ITipAutoCompleteProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITipAutoCompleteProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7016,21 +7288,25 @@ module Win32cr::UI::TabletPC
   end
 
   @[Extern]
-
-  record ITipAutoCompleteClientVtable,
-    query_interface : Proc(ITipAutoCompleteClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITipAutoCompleteClient*, UInt32),
-    release : Proc(ITipAutoCompleteClient*, UInt32),
-    advise_provider : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT),
-    unadvise_provider : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT),
-    user_selection : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::HRESULT),
-    preferred_rects : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    request_show_ui : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITipAutoCompleteClientVtable
+    getter query_interface : Proc(ITipAutoCompleteClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITipAutoCompleteClient*, UInt32)
+    getter release : Proc(ITipAutoCompleteClient*, UInt32)
+    getter advise_provider : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT)
+    getter unadvise_provider : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT)
+    getter user_selection : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::HRESULT)
+    getter preferred_rects : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter request_show_ui : Proc(ITipAutoCompleteClient*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_provider, @unadvise_provider, @user_selection, @preferred_rects, @request_show_ui)
+    end
+  end
 
   @[Extern]
-  record ITipAutoCompleteClient, lpVtbl : ITipAutoCompleteClientVtable* do
+  struct ITipAutoCompleteClient
     GUID = LibC::GUID.new(0x5e078e03_u32, 0x8265_u16, 0x4bbe_u16, StaticArray[0x94_u8, 0x87_u8, 0xd2_u8, 0x42_u8, 0xed_u8, 0xbe_u8, 0xf9_u8, 0x10_u8])
+    getter lpVtbl : ITipAutoCompleteClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITipAutoCompleteClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

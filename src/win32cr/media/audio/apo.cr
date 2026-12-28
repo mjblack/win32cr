@@ -423,20 +423,24 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioMediaTypeVtable,
-    query_interface : Proc(IAudioMediaType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioMediaType*, UInt32),
-    release : Proc(IAudioMediaType*, UInt32),
-    is_compressed_format : Proc(IAudioMediaType*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(IAudioMediaType*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_audio_format : Proc(IAudioMediaType*, Win32cr::Media::Audio::WAVEFORMATEX*),
-    get_uncompressed_audio_format : Proc(IAudioMediaType*, Win32cr::Media::Audio::Apo::UNCOMPRESSEDAUDIOFORMAT*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioMediaTypeVtable
+    getter query_interface : Proc(IAudioMediaType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioMediaType*, UInt32)
+    getter release : Proc(IAudioMediaType*, UInt32)
+    getter is_compressed_format : Proc(IAudioMediaType*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(IAudioMediaType*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_audio_format : Proc(IAudioMediaType*, Win32cr::Media::Audio::WAVEFORMATEX*)
+    getter get_uncompressed_audio_format : Proc(IAudioMediaType*, Win32cr::Media::Audio::Apo::UNCOMPRESSEDAUDIOFORMAT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_compressed_format, @is_equal, @get_audio_format, @get_uncompressed_audio_format)
+    end
+  end
 
   @[Extern]
-  record IAudioMediaType, lpVtbl : IAudioMediaTypeVtable* do
+  struct IAudioMediaType
     GUID = LibC::GUID.new(0x4e997f73_u32, 0xb71f_u16, 0x4798_u16, StaticArray[0x87_u8, 0x3b_u8, 0xed_u8, 0x7d_u8, 0xfc_u8, 0xf1_u8, 0x5b_u8, 0x4d_u8])
+    getter lpVtbl : IAudioMediaTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioMediaType*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -462,19 +466,23 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioProcessingObjectRTVtable,
-    query_interface : Proc(IAudioProcessingObjectRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioProcessingObjectRT*, UInt32),
-    release : Proc(IAudioProcessingObjectRT*, UInt32),
-    apo_process : Proc(IAudioProcessingObjectRT*, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY**, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY**, Void),
-    calc_input_frames : Proc(IAudioProcessingObjectRT*, UInt32, UInt32),
-    calc_output_frames : Proc(IAudioProcessingObjectRT*, UInt32, UInt32)
-
+  struct IAudioProcessingObjectRTVtable
+    getter query_interface : Proc(IAudioProcessingObjectRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioProcessingObjectRT*, UInt32)
+    getter release : Proc(IAudioProcessingObjectRT*, UInt32)
+    getter apo_process : Proc(IAudioProcessingObjectRT*, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY**, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY**, Void)
+    getter calc_input_frames : Proc(IAudioProcessingObjectRT*, UInt32, UInt32)
+    getter calc_output_frames : Proc(IAudioProcessingObjectRT*, UInt32, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @apo_process, @calc_input_frames, @calc_output_frames)
+    end
+  end
 
   @[Extern]
-  record IAudioProcessingObjectRT, lpVtbl : IAudioProcessingObjectRTVtable* do
+  struct IAudioProcessingObjectRT
     GUID = LibC::GUID.new(0x9e1d6a6d_u32, 0xddbc_u16, 0x4e95_u16, StaticArray[0xa4_u8, 0xc7_u8, 0xad_u8, 0x64_u8, 0xba_u8, 0x37_u8, 0x84_u8, 0x6c_u8])
+    getter lpVtbl : IAudioProcessingObjectRTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioProcessingObjectRT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -497,18 +505,22 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioProcessingObjectVBRVtable,
-    query_interface : Proc(IAudioProcessingObjectVBR*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioProcessingObjectVBR*, UInt32),
-    release : Proc(IAudioProcessingObjectVBR*, UInt32),
-    calc_max_input_frames : Proc(IAudioProcessingObjectVBR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    calc_max_output_frames : Proc(IAudioProcessingObjectVBR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioProcessingObjectVBRVtable
+    getter query_interface : Proc(IAudioProcessingObjectVBR*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioProcessingObjectVBR*, UInt32)
+    getter release : Proc(IAudioProcessingObjectVBR*, UInt32)
+    getter calc_max_input_frames : Proc(IAudioProcessingObjectVBR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter calc_max_output_frames : Proc(IAudioProcessingObjectVBR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @calc_max_input_frames, @calc_max_output_frames)
+    end
+  end
 
   @[Extern]
-  record IAudioProcessingObjectVBR, lpVtbl : IAudioProcessingObjectVBRVtable* do
+  struct IAudioProcessingObjectVBR
     GUID = LibC::GUID.new(0x7ba1db8f_u32, 0x78ad_u16, 0x49cd_u16, StaticArray[0x95_u8, 0x91_u8, 0xf7_u8, 0x9d_u8, 0x80_u8, 0xa1_u8, 0x7c_u8, 0x81_u8])
+    getter lpVtbl : IAudioProcessingObjectVBRVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioProcessingObjectVBR*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -528,18 +540,22 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioProcessingObjectConfigurationVtable,
-    query_interface : Proc(IAudioProcessingObjectConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioProcessingObjectConfiguration*, UInt32),
-    release : Proc(IAudioProcessingObjectConfiguration*, UInt32),
-    lock_for_process : Proc(IAudioProcessingObjectConfiguration*, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_DESCRIPTOR**, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_DESCRIPTOR**, Win32cr::Foundation::HRESULT),
-    unlock_for_process : Proc(IAudioProcessingObjectConfiguration*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioProcessingObjectConfigurationVtable
+    getter query_interface : Proc(IAudioProcessingObjectConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioProcessingObjectConfiguration*, UInt32)
+    getter release : Proc(IAudioProcessingObjectConfiguration*, UInt32)
+    getter lock_for_process : Proc(IAudioProcessingObjectConfiguration*, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_DESCRIPTOR**, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_DESCRIPTOR**, Win32cr::Foundation::HRESULT)
+    getter unlock_for_process : Proc(IAudioProcessingObjectConfiguration*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @lock_for_process, @unlock_for_process)
+    end
+  end
 
   @[Extern]
-  record IAudioProcessingObjectConfiguration, lpVtbl : IAudioProcessingObjectConfigurationVtable* do
+  struct IAudioProcessingObjectConfiguration
     GUID = LibC::GUID.new(0xe5ed805_u32, 0xaba6_u16, 0x49c3_u16, StaticArray[0x8f_u8, 0x9a_u8, 0x2b_u8, 0x8c_u8, 0x88_u8, 0x9c_u8, 0x4f_u8, 0xa8_u8])
+    getter lpVtbl : IAudioProcessingObjectConfigurationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioProcessingObjectConfiguration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -559,23 +575,27 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioProcessingObjectVtable,
-    query_interface : Proc(IAudioProcessingObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioProcessingObject*, UInt32),
-    release : Proc(IAudioProcessingObject*, UInt32),
-    reset : Proc(IAudioProcessingObject*, Win32cr::Foundation::HRESULT),
-    get_latency : Proc(IAudioProcessingObject*, Int64*, Win32cr::Foundation::HRESULT),
-    get_registration_properties : Proc(IAudioProcessingObject*, Win32cr::Media::Audio::Apo::APO_REG_PROPERTIES**, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IAudioProcessingObject*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    is_input_format_supported : Proc(IAudioProcessingObject*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    is_output_format_supported : Proc(IAudioProcessingObject*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_input_channel_count : Proc(IAudioProcessingObject*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioProcessingObjectVtable
+    getter query_interface : Proc(IAudioProcessingObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioProcessingObject*, UInt32)
+    getter release : Proc(IAudioProcessingObject*, UInt32)
+    getter reset : Proc(IAudioProcessingObject*, Win32cr::Foundation::HRESULT)
+    getter get_latency : Proc(IAudioProcessingObject*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_registration_properties : Proc(IAudioProcessingObject*, Win32cr::Media::Audio::Apo::APO_REG_PROPERTIES**, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IAudioProcessingObject*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter is_input_format_supported : Proc(IAudioProcessingObject*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_output_format_supported : Proc(IAudioProcessingObject*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_input_channel_count : Proc(IAudioProcessingObject*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reset, @get_latency, @get_registration_properties, @initialize__, @is_input_format_supported, @is_output_format_supported, @get_input_channel_count)
+    end
+  end
 
   @[Extern]
-  record IAudioProcessingObject, lpVtbl : IAudioProcessingObjectVtable* do
+  struct IAudioProcessingObject
     GUID = LibC::GUID.new(0xfd7f2b29_u32, 0x24d0_u16, 0x4b5c_u16, StaticArray[0xb1_u8, 0x77_u8, 0x59_u8, 0x2c_u8, 0x39_u8, 0xf9_u8, 0xca_u8, 0x10_u8])
+    getter lpVtbl : IAudioProcessingObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioProcessingObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -610,17 +630,21 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioDeviceModulesClientVtable,
-    query_interface : Proc(IAudioDeviceModulesClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioDeviceModulesClient*, UInt32),
-    release : Proc(IAudioDeviceModulesClient*, UInt32),
-    set_audio_device_modules_manager : Proc(IAudioDeviceModulesClient*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioDeviceModulesClientVtable
+    getter query_interface : Proc(IAudioDeviceModulesClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioDeviceModulesClient*, UInt32)
+    getter release : Proc(IAudioDeviceModulesClient*, UInt32)
+    getter set_audio_device_modules_manager : Proc(IAudioDeviceModulesClient*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_audio_device_modules_manager)
+    end
+  end
 
   @[Extern]
-  record IAudioDeviceModulesClient, lpVtbl : IAudioDeviceModulesClientVtable* do
+  struct IAudioDeviceModulesClient
     GUID = LibC::GUID.new(0x98f37dac_u32, 0xd0b6_u16, 0x49f5_u16, StaticArray[0x89_u8, 0x6a_u8, 0xaa_u8, 0x4d_u8, 0x16_u8, 0x9a_u8, 0x4c_u8, 0x48_u8])
+    getter lpVtbl : IAudioDeviceModulesClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioDeviceModulesClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -637,16 +661,20 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioSystemEffectsVtable,
-    query_interface : Proc(IAudioSystemEffects*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSystemEffects*, UInt32),
-    release : Proc(IAudioSystemEffects*, UInt32)
-
+  struct IAudioSystemEffectsVtable
+    getter query_interface : Proc(IAudioSystemEffects*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSystemEffects*, UInt32)
+    getter release : Proc(IAudioSystemEffects*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IAudioSystemEffects, lpVtbl : IAudioSystemEffectsVtable* do
+  struct IAudioSystemEffects
     GUID = LibC::GUID.new(0x5fa00f27_u32, 0xadd6_u16, 0x499a_u16, StaticArray[0x8a_u8, 0x9d_u8, 0x6b_u8, 0x98_u8, 0x52_u8, 0x1f_u8, 0xa7_u8, 0x5b_u8])
+    getter lpVtbl : IAudioSystemEffectsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSystemEffects*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -660,17 +688,21 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioSystemEffects2Vtable,
-    query_interface : Proc(IAudioSystemEffects2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSystemEffects2*, UInt32),
-    release : Proc(IAudioSystemEffects2*, UInt32),
-    get_effects_list : Proc(IAudioSystemEffects2*, LibC::GUID**, UInt32*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSystemEffects2Vtable
+    getter query_interface : Proc(IAudioSystemEffects2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSystemEffects2*, UInt32)
+    getter release : Proc(IAudioSystemEffects2*, UInt32)
+    getter get_effects_list : Proc(IAudioSystemEffects2*, LibC::GUID**, UInt32*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_effects_list)
+    end
+  end
 
   @[Extern]
-  record IAudioSystemEffects2, lpVtbl : IAudioSystemEffects2Vtable* do
+  struct IAudioSystemEffects2
     GUID = LibC::GUID.new(0xbafe99d2_u32, 0x7436_u16, 0x44ce_u16, StaticArray[0x9e_u8, 0xe_u8, 0x4d_u8, 0x89_u8, 0xaf_u8, 0xbf_u8, 0xff_u8, 0x56_u8])
+    getter lpVtbl : IAudioSystemEffects2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSystemEffects2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -687,19 +719,23 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioSystemEffectsCustomFormatsVtable,
-    query_interface : Proc(IAudioSystemEffectsCustomFormats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSystemEffectsCustomFormats*, UInt32),
-    release : Proc(IAudioSystemEffectsCustomFormats*, UInt32),
-    get_format_count : Proc(IAudioSystemEffectsCustomFormats*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IAudioSystemEffectsCustomFormats*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_format_representation : Proc(IAudioSystemEffectsCustomFormats*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSystemEffectsCustomFormatsVtable
+    getter query_interface : Proc(IAudioSystemEffectsCustomFormats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSystemEffectsCustomFormats*, UInt32)
+    getter release : Proc(IAudioSystemEffectsCustomFormats*, UInt32)
+    getter get_format_count : Proc(IAudioSystemEffectsCustomFormats*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IAudioSystemEffectsCustomFormats*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_representation : Proc(IAudioSystemEffectsCustomFormats*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_format_count, @get_format, @get_format_representation)
+    end
+  end
 
   @[Extern]
-  record IAudioSystemEffectsCustomFormats, lpVtbl : IAudioSystemEffectsCustomFormatsVtable* do
+  struct IAudioSystemEffectsCustomFormats
     GUID = LibC::GUID.new(0xb1176e34_u32, 0xbb7f_u16, 0x4f05_u16, StaticArray[0xbe_u8, 0xbd_u8, 0x1b_u8, 0x18_u8, 0xa5_u8, 0x34_u8, 0xe0_u8, 0x97_u8])
+    getter lpVtbl : IAudioSystemEffectsCustomFormatsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSystemEffectsCustomFormats*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -722,19 +758,23 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IApoAuxiliaryInputConfigurationVtable,
-    query_interface : Proc(IApoAuxiliaryInputConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IApoAuxiliaryInputConfiguration*, UInt32),
-    release : Proc(IApoAuxiliaryInputConfiguration*, UInt32),
-    add_auxiliary_input : Proc(IApoAuxiliaryInputConfiguration*, UInt32, UInt32, UInt8*, Win32cr::Media::Audio::Apo::APO_CONNECTION_DESCRIPTOR*, Win32cr::Foundation::HRESULT),
-    remove_auxiliary_input : Proc(IApoAuxiliaryInputConfiguration*, UInt32, Win32cr::Foundation::HRESULT),
-    is_input_format_supported : Proc(IApoAuxiliaryInputConfiguration*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IApoAuxiliaryInputConfigurationVtable
+    getter query_interface : Proc(IApoAuxiliaryInputConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IApoAuxiliaryInputConfiguration*, UInt32)
+    getter release : Proc(IApoAuxiliaryInputConfiguration*, UInt32)
+    getter add_auxiliary_input : Proc(IApoAuxiliaryInputConfiguration*, UInt32, UInt32, UInt8*, Win32cr::Media::Audio::Apo::APO_CONNECTION_DESCRIPTOR*, Win32cr::Foundation::HRESULT)
+    getter remove_auxiliary_input : Proc(IApoAuxiliaryInputConfiguration*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_input_format_supported : Proc(IApoAuxiliaryInputConfiguration*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_auxiliary_input, @remove_auxiliary_input, @is_input_format_supported)
+    end
+  end
 
   @[Extern]
-  record IApoAuxiliaryInputConfiguration, lpVtbl : IApoAuxiliaryInputConfigurationVtable* do
+  struct IApoAuxiliaryInputConfiguration
     GUID = LibC::GUID.new(0x4ceb0aab_u32, 0xfa19_u16, 0x48ed_u16, StaticArray[0xa8_u8, 0x57_u8, 0x87_u8, 0x77_u8, 0x1a_u8, 0xe1_u8, 0xb7_u8, 0x68_u8])
+    getter lpVtbl : IApoAuxiliaryInputConfigurationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IApoAuxiliaryInputConfiguration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -757,17 +797,21 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IApoAuxiliaryInputRTVtable,
-    query_interface : Proc(IApoAuxiliaryInputRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IApoAuxiliaryInputRT*, UInt32),
-    release : Proc(IApoAuxiliaryInputRT*, UInt32),
-    accept_input : Proc(IApoAuxiliaryInputRT*, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY*, Void)
-
+  struct IApoAuxiliaryInputRTVtable
+    getter query_interface : Proc(IApoAuxiliaryInputRT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IApoAuxiliaryInputRT*, UInt32)
+    getter release : Proc(IApoAuxiliaryInputRT*, UInt32)
+    getter accept_input : Proc(IApoAuxiliaryInputRT*, UInt32, Win32cr::Media::Audio::Apo::APO_CONNECTION_PROPERTY*, Void)
+    def initialize(@query_interface, @add_ref, @release, @accept_input)
+    end
+  end
 
   @[Extern]
-  record IApoAuxiliaryInputRT, lpVtbl : IApoAuxiliaryInputRTVtable* do
+  struct IApoAuxiliaryInputRT
     GUID = LibC::GUID.new(0xf851809c_u32, 0xc177_u16, 0x49a0_u16, StaticArray[0xb1_u8, 0xb2_u8, 0xb6_u8, 0x6f_u8, 0x1_u8, 0x79_u8, 0x43_u8, 0xab_u8])
+    getter lpVtbl : IApoAuxiliaryInputRTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IApoAuxiliaryInputRT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -784,16 +828,20 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IApoAcousticEchoCancellationVtable,
-    query_interface : Proc(IApoAcousticEchoCancellation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IApoAcousticEchoCancellation*, UInt32),
-    release : Proc(IApoAcousticEchoCancellation*, UInt32)
-
+  struct IApoAcousticEchoCancellationVtable
+    getter query_interface : Proc(IApoAcousticEchoCancellation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IApoAcousticEchoCancellation*, UInt32)
+    getter release : Proc(IApoAcousticEchoCancellation*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IApoAcousticEchoCancellation, lpVtbl : IApoAcousticEchoCancellationVtable* do
+  struct IApoAcousticEchoCancellation
     GUID = LibC::GUID.new(0x25385759_u32, 0x3236_u16, 0x4101_u16, StaticArray[0xa9_u8, 0x43_u8, 0x25_u8, 0x69_u8, 0x3d_u8, 0xfb_u8, 0x5d_u8, 0x2d_u8])
+    getter lpVtbl : IApoAcousticEchoCancellationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IApoAcousticEchoCancellation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -807,17 +855,21 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IApoAcousticEchoCancellation2Vtable,
-    query_interface : Proc(IApoAcousticEchoCancellation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IApoAcousticEchoCancellation2*, UInt32),
-    release : Proc(IApoAcousticEchoCancellation2*, UInt32),
-    get_desired_reference_stream_properties : Proc(IApoAcousticEchoCancellation2*, Win32cr::Media::Audio::Apo::APO_REFERENCE_STREAM_PROPERTIES*, Win32cr::Foundation::HRESULT)
-
+  struct IApoAcousticEchoCancellation2Vtable
+    getter query_interface : Proc(IApoAcousticEchoCancellation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IApoAcousticEchoCancellation2*, UInt32)
+    getter release : Proc(IApoAcousticEchoCancellation2*, UInt32)
+    getter get_desired_reference_stream_properties : Proc(IApoAcousticEchoCancellation2*, Win32cr::Media::Audio::Apo::APO_REFERENCE_STREAM_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_desired_reference_stream_properties)
+    end
+  end
 
   @[Extern]
-  record IApoAcousticEchoCancellation2, lpVtbl : IApoAcousticEchoCancellation2Vtable* do
+  struct IApoAcousticEchoCancellation2
     GUID = LibC::GUID.new(0xf235855f_u32, 0xf06d_u16, 0x45b3_u16, StaticArray[0xa6_u8, 0x3f_u8, 0xee_u8, 0x4b_u8, 0x71_u8, 0x50_u8, 0x9d_u8, 0xc2_u8])
+    getter lpVtbl : IApoAcousticEchoCancellation2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IApoAcousticEchoCancellation2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -834,19 +886,23 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioSystemEffects3Vtable,
-    query_interface : Proc(IAudioSystemEffects3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSystemEffects3*, UInt32),
-    release : Proc(IAudioSystemEffects3*, UInt32),
-    get_effects_list : Proc(IAudioSystemEffects3*, LibC::GUID**, UInt32*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    get_controllable_system_effects_list : Proc(IAudioSystemEffects3*, Win32cr::Media::Audio::Apo::AUDIO_SYSTEMEFFECT**, UInt32*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    set_audio_system_effect_state : Proc(IAudioSystemEffects3*, LibC::GUID, Win32cr::Media::Audio::Apo::AUDIO_SYSTEMEFFECT_STATE, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSystemEffects3Vtable
+    getter query_interface : Proc(IAudioSystemEffects3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSystemEffects3*, UInt32)
+    getter release : Proc(IAudioSystemEffects3*, UInt32)
+    getter get_effects_list : Proc(IAudioSystemEffects3*, LibC::GUID**, UInt32*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_controllable_system_effects_list : Proc(IAudioSystemEffects3*, Win32cr::Media::Audio::Apo::AUDIO_SYSTEMEFFECT**, UInt32*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter set_audio_system_effect_state : Proc(IAudioSystemEffects3*, LibC::GUID, Win32cr::Media::Audio::Apo::AUDIO_SYSTEMEFFECT_STATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_effects_list, @get_controllable_system_effects_list, @set_audio_system_effect_state)
+    end
+  end
 
   @[Extern]
-  record IAudioSystemEffects3, lpVtbl : IAudioSystemEffects3Vtable* do
+  struct IAudioSystemEffects3
     GUID = LibC::GUID.new(0xc58b31cd_u32, 0xfc6a_u16, 0x4255_u16, StaticArray[0xbc_u8, 0x1f_u8, 0xad_u8, 0x29_u8, 0xbb_u8, 0xa_u8, 0x4a_u8, 0x17_u8])
+    getter lpVtbl : IAudioSystemEffects3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSystemEffects3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -869,17 +925,21 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioProcessingObjectRTQueueServiceVtable,
-    query_interface : Proc(IAudioProcessingObjectRTQueueService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioProcessingObjectRTQueueService*, UInt32),
-    release : Proc(IAudioProcessingObjectRTQueueService*, UInt32),
-    get_real_time_work_queue : Proc(IAudioProcessingObjectRTQueueService*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioProcessingObjectRTQueueServiceVtable
+    getter query_interface : Proc(IAudioProcessingObjectRTQueueService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioProcessingObjectRTQueueService*, UInt32)
+    getter release : Proc(IAudioProcessingObjectRTQueueService*, UInt32)
+    getter get_real_time_work_queue : Proc(IAudioProcessingObjectRTQueueService*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_real_time_work_queue)
+    end
+  end
 
   @[Extern]
-  record IAudioProcessingObjectRTQueueService, lpVtbl : IAudioProcessingObjectRTQueueServiceVtable* do
+  struct IAudioProcessingObjectRTQueueService
     GUID = LibC::GUID.new(0xacd65e2f_u32, 0x955b_u16, 0x4b57_u16, StaticArray[0xb9_u8, 0xbf_u8, 0xac_u8, 0x29_u8, 0x7b_u8, 0xb7_u8, 0x52_u8, 0xc9_u8])
+    getter lpVtbl : IAudioProcessingObjectRTQueueServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioProcessingObjectRTQueueService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -896,17 +956,21 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioProcessingObjectLoggingServiceVtable,
-    query_interface : Proc(IAudioProcessingObjectLoggingService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioProcessingObjectLoggingService*, UInt32),
-    release : Proc(IAudioProcessingObjectLoggingService*, UInt32),
-    apo_log : Proc(IAudioProcessingObjectLoggingService*, Win32cr::Media::Audio::Apo::APO_LOG_LEVEL, Win32cr::Foundation::PWSTR, Void)
-
+  struct IAudioProcessingObjectLoggingServiceVtable
+    getter query_interface : Proc(IAudioProcessingObjectLoggingService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioProcessingObjectLoggingService*, UInt32)
+    getter release : Proc(IAudioProcessingObjectLoggingService*, UInt32)
+    getter apo_log : Proc(IAudioProcessingObjectLoggingService*, Win32cr::Media::Audio::Apo::APO_LOG_LEVEL, Win32cr::Foundation::PWSTR, Void)
+    def initialize(@query_interface, @add_ref, @release, @apo_log)
+    end
+  end
 
   @[Extern]
-  record IAudioProcessingObjectLoggingService, lpVtbl : IAudioProcessingObjectLoggingServiceVtable* do
+  struct IAudioProcessingObjectLoggingService
     GUID = LibC::GUID.new(0x698f0107_u32, 0x1745_u16, 0x4708_u16, StaticArray[0x95_u8, 0xa5_u8, 0xd8_u8, 0x44_u8, 0x78_u8, 0xa6_u8, 0x2a_u8, 0x65_u8])
+    getter lpVtbl : IAudioProcessingObjectLoggingServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioProcessingObjectLoggingService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -923,18 +987,22 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioProcessingObjectPreferredFormatSupportVtable,
-    query_interface : Proc(IAudioProcessingObjectPreferredFormatSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioProcessingObjectPreferredFormatSupport*, UInt32),
-    release : Proc(IAudioProcessingObjectPreferredFormatSupport*, UInt32),
-    get_preferred_input_format : Proc(IAudioProcessingObjectPreferredFormatSupport*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_preferred_output_format : Proc(IAudioProcessingObjectPreferredFormatSupport*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAudioProcessingObjectPreferredFormatSupportVtable
+    getter query_interface : Proc(IAudioProcessingObjectPreferredFormatSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioProcessingObjectPreferredFormatSupport*, UInt32)
+    getter release : Proc(IAudioProcessingObjectPreferredFormatSupport*, UInt32)
+    getter get_preferred_input_format : Proc(IAudioProcessingObjectPreferredFormatSupport*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_preferred_output_format : Proc(IAudioProcessingObjectPreferredFormatSupport*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_preferred_input_format, @get_preferred_output_format)
+    end
+  end
 
   @[Extern]
-  record IAudioProcessingObjectPreferredFormatSupport, lpVtbl : IAudioProcessingObjectPreferredFormatSupportVtable* do
+  struct IAudioProcessingObjectPreferredFormatSupport
     GUID = LibC::GUID.new(0x51cbd3c4_u32, 0xf1f3_u16, 0x4d2f_u16, StaticArray[0xa0_u8, 0xe1_u8, 0x7e_u8, 0x9c_u8, 0x4d_u8, 0xd0_u8, 0xfe_u8, 0xb3_u8])
+    getter lpVtbl : IAudioProcessingObjectPreferredFormatSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioProcessingObjectPreferredFormatSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -954,18 +1022,22 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioProcessingObjectNotificationsVtable,
-    query_interface : Proc(IAudioProcessingObjectNotifications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioProcessingObjectNotifications*, UInt32),
-    release : Proc(IAudioProcessingObjectNotifications*, UInt32),
-    get_apo_notification_registration_info : Proc(IAudioProcessingObjectNotifications*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION_DESCRIPTOR**, UInt32*, Win32cr::Foundation::HRESULT),
-    handle_notification : Proc(IAudioProcessingObjectNotifications*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION*, Void)
-
+  struct IAudioProcessingObjectNotificationsVtable
+    getter query_interface : Proc(IAudioProcessingObjectNotifications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioProcessingObjectNotifications*, UInt32)
+    getter release : Proc(IAudioProcessingObjectNotifications*, UInt32)
+    getter get_apo_notification_registration_info : Proc(IAudioProcessingObjectNotifications*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION_DESCRIPTOR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter handle_notification : Proc(IAudioProcessingObjectNotifications*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_apo_notification_registration_info, @handle_notification)
+    end
+  end
 
   @[Extern]
-  record IAudioProcessingObjectNotifications, lpVtbl : IAudioProcessingObjectNotificationsVtable* do
+  struct IAudioProcessingObjectNotifications
     GUID = LibC::GUID.new(0x56b0c76f_u32, 0x2fd_u16, 0x4b21_u16, StaticArray[0xa5_u8, 0x2e_u8, 0x9f_u8, 0x82_u8, 0x19_u8, 0xfc_u8, 0x86_u8, 0xe4_u8])
+    getter lpVtbl : IAudioProcessingObjectNotificationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioProcessingObjectNotifications*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -985,19 +1057,23 @@ module Win32cr::Media::Audio::Apo
   end
 
   @[Extern]
-
-  record IAudioProcessingObjectNotifications2Vtable,
-    query_interface : Proc(IAudioProcessingObjectNotifications2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioProcessingObjectNotifications2*, UInt32),
-    release : Proc(IAudioProcessingObjectNotifications2*, UInt32),
-    get_apo_notification_registration_info : Proc(IAudioProcessingObjectNotifications2*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION_DESCRIPTOR**, UInt32*, Win32cr::Foundation::HRESULT),
-    handle_notification : Proc(IAudioProcessingObjectNotifications2*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION*, Void),
-    get_apo_notification_registration_info2 : Proc(IAudioProcessingObjectNotifications2*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION_TYPE, Win32cr::Media::Audio::Apo::APO_NOTIFICATION_DESCRIPTOR**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioProcessingObjectNotifications2Vtable
+    getter query_interface : Proc(IAudioProcessingObjectNotifications2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioProcessingObjectNotifications2*, UInt32)
+    getter release : Proc(IAudioProcessingObjectNotifications2*, UInt32)
+    getter get_apo_notification_registration_info : Proc(IAudioProcessingObjectNotifications2*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION_DESCRIPTOR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter handle_notification : Proc(IAudioProcessingObjectNotifications2*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION*, Void)
+    getter get_apo_notification_registration_info2 : Proc(IAudioProcessingObjectNotifications2*, Win32cr::Media::Audio::Apo::APO_NOTIFICATION_TYPE, Win32cr::Media::Audio::Apo::APO_NOTIFICATION_DESCRIPTOR**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_apo_notification_registration_info, @handle_notification, @get_apo_notification_registration_info2)
+    end
+  end
 
   @[Extern]
-  record IAudioProcessingObjectNotifications2, lpVtbl : IAudioProcessingObjectNotifications2Vtable* do
+  struct IAudioProcessingObjectNotifications2
     GUID = LibC::GUID.new(0xca2cfbde_u32, 0xa9d6_u16, 0x4eb0_u16, StaticArray[0xbc_u8, 0x95_u8, 0xc4_u8, 0xd0_u8, 0x26_u8, 0xb3_u8, 0x80_u8, 0xf0_u8])
+    getter lpVtbl : IAudioProcessingObjectNotifications2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioProcessingObjectNotifications2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

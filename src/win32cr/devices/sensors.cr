@@ -517,21 +517,25 @@ module Win32cr::Devices::Sensors
   end
 
   @[Extern]
-
-  record ISensorManagerVtable,
-    query_interface : Proc(ISensorManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensorManager*, UInt32),
-    release : Proc(ISensorManager*, UInt32),
-    get_sensors_by_category : Proc(ISensorManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_sensors_by_type : Proc(ISensorManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_sensor_by_id : Proc(ISensorManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_event_sink : Proc(ISensorManager*, Void*, Win32cr::Foundation::HRESULT),
-    request_permissions : Proc(ISensorManager*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ISensorManagerVtable
+    getter query_interface : Proc(ISensorManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensorManager*, UInt32)
+    getter release : Proc(ISensorManager*, UInt32)
+    getter get_sensors_by_category : Proc(ISensorManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_sensors_by_type : Proc(ISensorManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_sensor_by_id : Proc(ISensorManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_event_sink : Proc(ISensorManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter request_permissions : Proc(ISensorManager*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_sensors_by_category, @get_sensors_by_type, @get_sensor_by_id, @set_event_sink, @request_permissions)
+    end
+  end
 
   @[Extern]
-  record ISensorManager, lpVtbl : ISensorManagerVtable* do
+  struct ISensorManager
     GUID = LibC::GUID.new(0xbd77db67_u32, 0x45a8_u16, 0x42dc_u16, StaticArray[0x8d_u8, 0x0_u8, 0x6d_u8, 0xcf_u8, 0x15_u8, 0xf8_u8, 0x37_u8, 0x7a_u8])
+    getter lpVtbl : ISensorManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensorManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -560,18 +564,22 @@ module Win32cr::Devices::Sensors
   end
 
   @[Extern]
-
-  record ILocationPermissionsVtable,
-    query_interface : Proc(ILocationPermissions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILocationPermissions*, UInt32),
-    release : Proc(ILocationPermissions*, UInt32),
-    get_global_location_permission : Proc(ILocationPermissions*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    check_location_capability : Proc(ILocationPermissions*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ILocationPermissionsVtable
+    getter query_interface : Proc(ILocationPermissions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILocationPermissions*, UInt32)
+    getter release : Proc(ILocationPermissions*, UInt32)
+    getter get_global_location_permission : Proc(ILocationPermissions*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter check_location_capability : Proc(ILocationPermissions*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_global_location_permission, @check_location_capability)
+    end
+  end
 
   @[Extern]
-  record ILocationPermissions, lpVtbl : ILocationPermissionsVtable* do
+  struct ILocationPermissions
     GUID = LibC::GUID.new(0xd5fb0a7f_u32, 0xe74e_u16, 0x44f5_u16, StaticArray[0x8e_u8, 0x2_u8, 0x48_u8, 0x6_u8, 0x86_u8, 0x3a_u8, 0x27_u8, 0x4f_u8])
+    getter lpVtbl : ILocationPermissionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILocationPermissions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -591,22 +599,26 @@ module Win32cr::Devices::Sensors
   end
 
   @[Extern]
-
-  record ISensorCollectionVtable,
-    query_interface : Proc(ISensorCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensorCollection*, UInt32),
-    release : Proc(ISensorCollection*, UInt32),
-    get_at : Proc(ISensorCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ISensorCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    add : Proc(ISensorCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISensorCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove_by_id : Proc(ISensorCollection*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    clear : Proc(ISensorCollection*, Win32cr::Foundation::HRESULT)
-
+  struct ISensorCollectionVtable
+    getter query_interface : Proc(ISensorCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensorCollection*, UInt32)
+    getter release : Proc(ISensorCollection*, UInt32)
+    getter get_at : Proc(ISensorCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ISensorCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISensorCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISensorCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_by_id : Proc(ISensorCollection*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ISensorCollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_at, @get_count, @add, @remove, @remove_by_id, @clear)
+    end
+  end
 
   @[Extern]
-  record ISensorCollection, lpVtbl : ISensorCollectionVtable* do
+  struct ISensorCollection
     GUID = LibC::GUID.new(0x23571e11_u32, 0xe545_u16, 0x4dd8_u16, StaticArray[0xa3_u8, 0x37_u8, 0xb8_u8, 0x9b_u8, 0xf4_u8, 0x4b_u8, 0x10_u8, 0xdf_u8])
+    getter lpVtbl : ISensorCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensorCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -638,31 +650,35 @@ module Win32cr::Devices::Sensors
   end
 
   @[Extern]
-
-  record ISensorVtable,
-    query_interface : Proc(ISensor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensor*, UInt32),
-    release : Proc(ISensor*, UInt32),
-    get_id : Proc(ISensor*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_category : Proc(ISensor*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ISensor*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(ISensor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ISensor*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(ISensor*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_supported_data_fields : Proc(ISensor*, Void**, Win32cr::Foundation::HRESULT),
-    set_properties : Proc(ISensor*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    supports_data_field : Proc(ISensor*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(ISensor*, Win32cr::Devices::Sensors::SensorState*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(ISensor*, Void**, Win32cr::Foundation::HRESULT),
-    supports_event : Proc(ISensor*, LibC::GUID*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_event_interest : Proc(ISensor*, LibC::GUID**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_interest : Proc(ISensor*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    set_event_sink : Proc(ISensor*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISensorVtable
+    getter query_interface : Proc(ISensor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensor*, UInt32)
+    getter release : Proc(ISensor*, UInt32)
+    getter get_id : Proc(ISensor*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_category : Proc(ISensor*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ISensor*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(ISensor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ISensor*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(ISensor*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_supported_data_fields : Proc(ISensor*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_properties : Proc(ISensor*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter supports_data_field : Proc(ISensor*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(ISensor*, Win32cr::Devices::Sensors::SensorState*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(ISensor*, Void**, Win32cr::Foundation::HRESULT)
+    getter supports_event : Proc(ISensor*, LibC::GUID*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_event_interest : Proc(ISensor*, LibC::GUID**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_interest : Proc(ISensor*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_event_sink : Proc(ISensor*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @get_category, @get_type, @get_friendly_name, @get_property, @get_properties, @get_supported_data_fields, @set_properties, @supports_data_field, @get_state, @get_data, @supports_event, @get_event_interest, @set_event_interest, @set_event_sink)
+    end
+  end
 
   @[Extern]
-  record ISensor, lpVtbl : ISensorVtable* do
+  struct ISensor
     GUID = LibC::GUID.new(0x5fa08f80_u32, 0x2657_u16, 0x458e_u16, StaticArray[0xaf_u8, 0x75_u8, 0x46_u8, 0xf7_u8, 0x3f_u8, 0xa6_u8, 0xac_u8, 0x5c_u8])
+    getter lpVtbl : ISensorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -721,19 +737,23 @@ module Win32cr::Devices::Sensors
   end
 
   @[Extern]
-
-  record ISensorDataReportVtable,
-    query_interface : Proc(ISensorDataReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensorDataReport*, UInt32),
-    release : Proc(ISensorDataReport*, UInt32),
-    get_timestamp : Proc(ISensorDataReport*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_sensor_value : Proc(ISensorDataReport*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_sensor_values : Proc(ISensorDataReport*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISensorDataReportVtable
+    getter query_interface : Proc(ISensorDataReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensorDataReport*, UInt32)
+    getter release : Proc(ISensorDataReport*, UInt32)
+    getter get_timestamp : Proc(ISensorDataReport*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_sensor_value : Proc(ISensorDataReport*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_sensor_values : Proc(ISensorDataReport*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_timestamp, @get_sensor_value, @get_sensor_values)
+    end
+  end
 
   @[Extern]
-  record ISensorDataReport, lpVtbl : ISensorDataReportVtable* do
+  struct ISensorDataReport
     GUID = LibC::GUID.new(0xab9df9b_u32, 0xc4b5_u16, 0x4796_u16, StaticArray[0x88_u8, 0x98_u8, 0x4_u8, 0x70_u8, 0x70_u8, 0x6a_u8, 0x2e_u8, 0x1d_u8])
+    getter lpVtbl : ISensorDataReportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensorDataReport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -756,17 +776,21 @@ module Win32cr::Devices::Sensors
   end
 
   @[Extern]
-
-  record ISensorManagerEventsVtable,
-    query_interface : Proc(ISensorManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensorManagerEvents*, UInt32),
-    release : Proc(ISensorManagerEvents*, UInt32),
-    on_sensor_enter : Proc(ISensorManagerEvents*, Void*, Win32cr::Devices::Sensors::SensorState, Win32cr::Foundation::HRESULT)
-
+  struct ISensorManagerEventsVtable
+    getter query_interface : Proc(ISensorManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensorManagerEvents*, UInt32)
+    getter release : Proc(ISensorManagerEvents*, UInt32)
+    getter on_sensor_enter : Proc(ISensorManagerEvents*, Void*, Win32cr::Devices::Sensors::SensorState, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_sensor_enter)
+    end
+  end
 
   @[Extern]
-  record ISensorManagerEvents, lpVtbl : ISensorManagerEventsVtable* do
+  struct ISensorManagerEvents
     GUID = LibC::GUID.new(0x9b3b0b86_u32, 0x266a_u16, 0x4aad_u16, StaticArray[0xb2_u8, 0x1f_u8, 0xfd_u8, 0xe5_u8, 0x50_u8, 0x10_u8, 0x1_u8, 0xb7_u8])
+    getter lpVtbl : ISensorManagerEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensorManagerEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -783,20 +807,24 @@ module Win32cr::Devices::Sensors
   end
 
   @[Extern]
-
-  record ISensorEventsVtable,
-    query_interface : Proc(ISensorEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISensorEvents*, UInt32),
-    release : Proc(ISensorEvents*, UInt32),
-    on_state_changed : Proc(ISensorEvents*, Void*, Win32cr::Devices::Sensors::SensorState, Win32cr::Foundation::HRESULT),
-    on_data_updated : Proc(ISensorEvents*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_event : Proc(ISensorEvents*, Void*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    on_leave : Proc(ISensorEvents*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ISensorEventsVtable
+    getter query_interface : Proc(ISensorEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISensorEvents*, UInt32)
+    getter release : Proc(ISensorEvents*, UInt32)
+    getter on_state_changed : Proc(ISensorEvents*, Void*, Win32cr::Devices::Sensors::SensorState, Win32cr::Foundation::HRESULT)
+    getter on_data_updated : Proc(ISensorEvents*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_event : Proc(ISensorEvents*, Void*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_leave : Proc(ISensorEvents*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_state_changed, @on_data_updated, @on_event, @on_leave)
+    end
+  end
 
   @[Extern]
-  record ISensorEvents, lpVtbl : ISensorEventsVtable* do
+  struct ISensorEvents
     GUID = LibC::GUID.new(0x5d8dcc91_u32, 0x4641_u16, 0x47e7_u16, StaticArray[0xb7_u8, 0xc3_u8, 0xb7_u8, 0x4f_u8, 0x48_u8, 0xa6_u8, 0xc3_u8, 0x91_u8])
+    getter lpVtbl : ISensorEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISensorEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

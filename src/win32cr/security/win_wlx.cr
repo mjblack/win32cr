@@ -5,11 +5,11 @@ require "./../ui/windows_and_messaging.cr"
 
 module Win32cr::Security::WinWlx
   extend self
-  alias PWLX_USE_CTRL_ALT_DEL = Proc(Win32cr::Foundation::HANDLE, Void)
+  alias PWLX_USE_CTRL_ALT_DEL = Proc(Win32cr::Foundation::HANDLE, Nil)
 
-  alias PWLX_SET_CONTEXT_POINTER = Proc(Win32cr::Foundation::HANDLE, Void*, Void)
+  alias PWLX_SET_CONTEXT_POINTER = Proc(Win32cr::Foundation::HANDLE, Void*, Nil)
 
-  alias PWLX_SAS_NOTIFY = Proc(Win32cr::Foundation::HANDLE, UInt32, Void)
+  alias PWLX_SAS_NOTIFY = Proc(Win32cr::Foundation::HANDLE, UInt32, Nil)
 
   alias PWLX_SET_TIMEOUT = Proc(Win32cr::Foundation::HANDLE, UInt32, Win32cr::Foundation::BOOL)
 
@@ -45,7 +45,7 @@ module Win32cr::Security::WinWlx
 
   alias PWLX_GET_OPTION = Proc(Win32cr::Foundation::HANDLE, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::BOOL)
 
-  alias PWLX_WIN31_MIGRATE = Proc(Win32cr::Foundation::HANDLE, Void)
+  alias PWLX_WIN31_MIGRATE = Proc(Win32cr::Foundation::HANDLE, Nil)
 
   alias PWLX_QUERY_CLIENT_CREDENTIALS = Proc(Win32cr::Security::WinWlx::WLX_CLIENT_CREDENTIALS_INFO_V1_0*, Win32cr::Foundation::BOOL)
 

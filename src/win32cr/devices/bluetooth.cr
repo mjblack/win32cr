@@ -13,7 +13,7 @@ module Win32cr::Devices::Bluetooth
 
   alias PFN_BLUETOOTH_ENUM_ATTRIBUTES_CALLBACK = Proc(UInt32, UInt8*, UInt32, Void*, Win32cr::Foundation::BOOL)
 
-  alias PFNBLUETOOTH_GATT_EVENT_CALLBACK = Proc(Win32cr::Devices::Bluetooth::BTH_LE_GATT_EVENT_TYPE, Void*, Void*, Void)
+  alias PFNBLUETOOTH_GATT_EVENT_CALLBACK = Proc(Win32cr::Devices::Bluetooth::BTH_LE_GATT_EVENT_TYPE, Void*, Void*, Nil)
 
   BTH_MAJORVERSION = 2_u32
   BTH_MINORVERSION = 1_u32

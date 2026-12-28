@@ -1371,7 +1371,7 @@ module Win32cr::UI::Controls::RichEdit
     MOPENA = 12_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct RICHEDIT_IMAGE_PARAMETERS
     property xWidth : Int32
@@ -1385,7 +1385,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ENDCOMPOSITIONNOTIFY
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1395,7 +1395,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct TEXTRANGEA
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
@@ -1405,7 +1405,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct TEXTRANGEW
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
@@ -1415,7 +1415,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct EDITSTREAM
     property dwCookie : LibC::UIntPtrT
@@ -1426,7 +1426,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FINDTEXTA
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
@@ -1436,7 +1436,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FINDTEXTW
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
@@ -1446,7 +1446,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FINDTEXTEXA
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
@@ -1457,7 +1457,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FINDTEXTEXW
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
@@ -1468,7 +1468,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FORMATRANGE
     property hdc : Win32cr::Graphics::Gdi::HDC
@@ -1481,7 +1481,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MSGFILTER
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1493,7 +1493,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct REQRESIZE
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1503,7 +1503,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SELCHANGE
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1514,7 +1514,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct CLIPBOARDFORMAT
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1524,7 +1524,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct GETCONTEXTMENUEX
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
@@ -1536,7 +1536,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ENDROPFILES
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1548,7 +1548,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ENPROTECTED
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1561,7 +1561,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ENSAVECLIPBOARD
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1572,7 +1572,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ENOLEOPFAILED
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1584,7 +1584,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct OBJECTPOSITIONS
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1595,7 +1595,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ENLINK
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1608,7 +1608,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ENLOWFIRTF
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1618,7 +1618,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ENCORRECTTEXT
     property nmhdr : Win32cr::UI::Controls::NMHDR
@@ -1629,7 +1629,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PUNCTUATION
     property iSize : UInt32
@@ -1639,7 +1639,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct REPASTESPECIAL
     property dwAspect : Win32cr::System::Com::DVASPECT
@@ -1649,7 +1649,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct GETTEXTEX
     property cb : UInt32
@@ -1662,7 +1662,7 @@ module Win32cr::UI::Controls::RichEdit
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct HYPHENATEINFO
     property cbSize : Int16
@@ -2244,34 +2244,38 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextServicesVtable,
-    query_interface : Proc(ITextServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextServices*, UInt32),
-    release : Proc(ITextServices*, UInt32),
-    tx_send_message : Proc(ITextServices*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    tx_draw : Proc(ITextServices*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECT*, LibC::IntPtrT, UInt32, Int32, Win32cr::Foundation::HRESULT),
-    tx_get_h_scroll : Proc(ITextServices*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    tx_get_v_scroll : Proc(ITextServices*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_tx_set_cursor : Proc(ITextServices*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    tx_query_hit_point : Proc(ITextServices*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Int32, Int32, UInt32*, Win32cr::Foundation::HRESULT),
-    on_tx_in_place_activate : Proc(ITextServices*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    on_tx_in_place_deactivate : Proc(ITextServices*, Win32cr::Foundation::HRESULT),
-    on_tx_ui_activate : Proc(ITextServices*, Win32cr::Foundation::HRESULT),
-    on_tx_ui_deactivate : Proc(ITextServices*, Win32cr::Foundation::HRESULT),
-    tx_get_text : Proc(ITextServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    tx_set_text : Proc(ITextServices*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    tx_get_cur_target_x : Proc(ITextServices*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_get_base_line_pos : Proc(ITextServices*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_get_natural_size : Proc(ITextServices*, UInt32, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::System::Com::DVTARGETDEVICE*, UInt32, Win32cr::Foundation::SIZE*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_get_drop_target : Proc(ITextServices*, Void**, Win32cr::Foundation::HRESULT),
-    on_tx_property_bits_change : Proc(ITextServices*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    tx_get_cached_size : Proc(ITextServices*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITextServicesVtable
+    getter query_interface : Proc(ITextServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextServices*, UInt32)
+    getter release : Proc(ITextServices*, UInt32)
+    getter tx_send_message : Proc(ITextServices*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter tx_draw : Proc(ITextServices*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECT*, LibC::IntPtrT, UInt32, Int32, Win32cr::Foundation::HRESULT)
+    getter tx_get_h_scroll : Proc(ITextServices*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter tx_get_v_scroll : Proc(ITextServices*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_tx_set_cursor : Proc(ITextServices*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter tx_query_hit_point : Proc(ITextServices*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Int32, Int32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_tx_in_place_activate : Proc(ITextServices*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter on_tx_in_place_deactivate : Proc(ITextServices*, Win32cr::Foundation::HRESULT)
+    getter on_tx_ui_activate : Proc(ITextServices*, Win32cr::Foundation::HRESULT)
+    getter on_tx_ui_deactivate : Proc(ITextServices*, Win32cr::Foundation::HRESULT)
+    getter tx_get_text : Proc(ITextServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter tx_set_text : Proc(ITextServices*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter tx_get_cur_target_x : Proc(ITextServices*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_base_line_pos : Proc(ITextServices*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_natural_size : Proc(ITextServices*, UInt32, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::System::Com::DVTARGETDEVICE*, UInt32, Win32cr::Foundation::SIZE*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_drop_target : Proc(ITextServices*, Void**, Win32cr::Foundation::HRESULT)
+    getter on_tx_property_bits_change : Proc(ITextServices*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter tx_get_cached_size : Proc(ITextServices*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @tx_send_message, @tx_draw, @tx_get_h_scroll, @tx_get_v_scroll, @on_tx_set_cursor, @tx_query_hit_point, @on_tx_in_place_activate, @on_tx_in_place_deactivate, @on_tx_ui_activate, @on_tx_ui_deactivate, @tx_get_text, @tx_set_text, @tx_get_cur_target_x, @tx_get_base_line_pos, @tx_get_natural_size, @tx_get_drop_target, @on_tx_property_bits_change, @tx_get_cached_size)
+    end
+  end
 
   @[Extern]
-  record ITextServices, lpVtbl : ITextServicesVtable* do
+  struct ITextServices
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ITextServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2339,55 +2343,59 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextHostVtable,
-    query_interface : Proc(ITextHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextHost*, UInt32),
-    release : Proc(ITextHost*, UInt32),
-    tx_get_dc : Proc(ITextHost*, Win32cr::Graphics::Gdi::HDC),
-    tx_release_dc : Proc(ITextHost*, Win32cr::Graphics::Gdi::HDC, Int32),
-    tx_show_scroll_bar : Proc(ITextHost*, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    tx_enable_scroll_bar : Proc(ITextHost*, Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, Int32, Win32cr::Foundation::BOOL),
-    tx_set_scroll_range : Proc(ITextHost*, Int32, Int32, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    tx_set_scroll_pos : Proc(ITextHost*, Int32, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    tx_invalidate_rect : Proc(ITextHost*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Void),
-    tx_view_change : Proc(ITextHost*, Win32cr::Foundation::BOOL, Void),
-    tx_create_caret : Proc(ITextHost*, Win32cr::Graphics::Gdi::HBITMAP, Int32, Int32, Win32cr::Foundation::BOOL),
-    tx_show_caret : Proc(ITextHost*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    tx_set_caret_pos : Proc(ITextHost*, Int32, Int32, Win32cr::Foundation::BOOL),
-    tx_set_timer : Proc(ITextHost*, UInt32, UInt32, Win32cr::Foundation::BOOL),
-    tx_kill_timer : Proc(ITextHost*, UInt32, Void),
-    tx_scroll_window_ex : Proc(ITextHost*, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::HRGN, Win32cr::Foundation::RECT*, Win32cr::UI::WindowsAndMessaging::SCROLL_WINDOW_FLAGS, Void),
-    tx_set_capture : Proc(ITextHost*, Win32cr::Foundation::BOOL, Void),
-    tx_set_focus : Proc(ITextHost*, Void),
-    tx_set_cursor : Proc(ITextHost*, Win32cr::UI::WindowsAndMessaging::HCURSOR, Win32cr::Foundation::BOOL, Void),
-    tx_screen_to_client : Proc(ITextHost*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL),
-    tx_client_to_screen : Proc(ITextHost*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL),
-    tx_activate : Proc(ITextHost*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_deactivate : Proc(ITextHost*, Int32, Win32cr::Foundation::HRESULT),
-    tx_get_client_rect : Proc(ITextHost*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    tx_get_view_inset : Proc(ITextHost*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    tx_get_char_format : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::CHARFORMATW**, Win32cr::Foundation::HRESULT),
-    tx_get_para_format : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::PARAFORMAT**, Win32cr::Foundation::HRESULT),
-    tx_get_sys_color : Proc(ITextHost*, Win32cr::Graphics::Gdi::SYS_COLOR_INDEX, Win32cr::Foundation::COLORREF),
-    tx_get_back_style : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::TXTBACKSTYLE*, Win32cr::Foundation::HRESULT),
-    tx_get_max_length : Proc(ITextHost*, UInt32*, Win32cr::Foundation::HRESULT),
-    tx_get_scroll_bars : Proc(ITextHost*, UInt32*, Win32cr::Foundation::HRESULT),
-    tx_get_password_char : Proc(ITextHost*, Int8*, Win32cr::Foundation::HRESULT),
-    tx_get_accelerator_pos : Proc(ITextHost*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_get_extent : Proc(ITextHost*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    on_tx_char_format_change : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::CHARFORMATW*, Win32cr::Foundation::HRESULT),
-    on_tx_para_format_change : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::PARAFORMAT*, Win32cr::Foundation::HRESULT),
-    tx_get_property_bits : Proc(ITextHost*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    tx_notify : Proc(ITextHost*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    tx_imm_get_context : Proc(ITextHost*, Win32cr::UI::Input::Ime::HIMC),
-    tx_imm_release_context : Proc(ITextHost*, Win32cr::UI::Input::Ime::HIMC, Void),
-    tx_get_selection_bar_width : Proc(ITextHost*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITextHostVtable
+    getter query_interface : Proc(ITextHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextHost*, UInt32)
+    getter release : Proc(ITextHost*, UInt32)
+    getter tx_get_dc : Proc(ITextHost*, Win32cr::Graphics::Gdi::HDC)
+    getter tx_release_dc : Proc(ITextHost*, Win32cr::Graphics::Gdi::HDC, Int32)
+    getter tx_show_scroll_bar : Proc(ITextHost*, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter tx_enable_scroll_bar : Proc(ITextHost*, Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, Int32, Win32cr::Foundation::BOOL)
+    getter tx_set_scroll_range : Proc(ITextHost*, Int32, Int32, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter tx_set_scroll_pos : Proc(ITextHost*, Int32, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter tx_invalidate_rect : Proc(ITextHost*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Void)
+    getter tx_view_change : Proc(ITextHost*, Win32cr::Foundation::BOOL, Void)
+    getter tx_create_caret : Proc(ITextHost*, Win32cr::Graphics::Gdi::HBITMAP, Int32, Int32, Win32cr::Foundation::BOOL)
+    getter tx_show_caret : Proc(ITextHost*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter tx_set_caret_pos : Proc(ITextHost*, Int32, Int32, Win32cr::Foundation::BOOL)
+    getter tx_set_timer : Proc(ITextHost*, UInt32, UInt32, Win32cr::Foundation::BOOL)
+    getter tx_kill_timer : Proc(ITextHost*, UInt32, Void)
+    getter tx_scroll_window_ex : Proc(ITextHost*, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::HRGN, Win32cr::Foundation::RECT*, Win32cr::UI::WindowsAndMessaging::SCROLL_WINDOW_FLAGS, Void)
+    getter tx_set_capture : Proc(ITextHost*, Win32cr::Foundation::BOOL, Void)
+    getter tx_set_focus : Proc(ITextHost*, Void)
+    getter tx_set_cursor : Proc(ITextHost*, Win32cr::UI::WindowsAndMessaging::HCURSOR, Win32cr::Foundation::BOOL, Void)
+    getter tx_screen_to_client : Proc(ITextHost*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL)
+    getter tx_client_to_screen : Proc(ITextHost*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL)
+    getter tx_activate : Proc(ITextHost*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_deactivate : Proc(ITextHost*, Int32, Win32cr::Foundation::HRESULT)
+    getter tx_get_client_rect : Proc(ITextHost*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter tx_get_view_inset : Proc(ITextHost*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter tx_get_char_format : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::CHARFORMATW**, Win32cr::Foundation::HRESULT)
+    getter tx_get_para_format : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::PARAFORMAT**, Win32cr::Foundation::HRESULT)
+    getter tx_get_sys_color : Proc(ITextHost*, Win32cr::Graphics::Gdi::SYS_COLOR_INDEX, Win32cr::Foundation::COLORREF)
+    getter tx_get_back_style : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::TXTBACKSTYLE*, Win32cr::Foundation::HRESULT)
+    getter tx_get_max_length : Proc(ITextHost*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_scroll_bars : Proc(ITextHost*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_password_char : Proc(ITextHost*, Int8*, Win32cr::Foundation::HRESULT)
+    getter tx_get_accelerator_pos : Proc(ITextHost*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_extent : Proc(ITextHost*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter on_tx_char_format_change : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::CHARFORMATW*, Win32cr::Foundation::HRESULT)
+    getter on_tx_para_format_change : Proc(ITextHost*, Win32cr::UI::Controls::RichEdit::PARAFORMAT*, Win32cr::Foundation::HRESULT)
+    getter tx_get_property_bits : Proc(ITextHost*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter tx_notify : Proc(ITextHost*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter tx_imm_get_context : Proc(ITextHost*, Win32cr::UI::Input::Ime::HIMC)
+    getter tx_imm_release_context : Proc(ITextHost*, Win32cr::UI::Input::Ime::HIMC, Void)
+    getter tx_get_selection_bar_width : Proc(ITextHost*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @tx_get_dc, @tx_release_dc, @tx_show_scroll_bar, @tx_enable_scroll_bar, @tx_set_scroll_range, @tx_set_scroll_pos, @tx_invalidate_rect, @tx_view_change, @tx_create_caret, @tx_show_caret, @tx_set_caret_pos, @tx_set_timer, @tx_kill_timer, @tx_scroll_window_ex, @tx_set_capture, @tx_set_focus, @tx_set_cursor, @tx_screen_to_client, @tx_client_to_screen, @tx_activate, @tx_deactivate, @tx_get_client_rect, @tx_get_view_inset, @tx_get_char_format, @tx_get_para_format, @tx_get_sys_color, @tx_get_back_style, @tx_get_max_length, @tx_get_scroll_bars, @tx_get_password_char, @tx_get_accelerator_pos, @tx_get_extent, @on_tx_char_format_change, @on_tx_para_format_change, @tx_get_property_bits, @tx_notify, @tx_imm_get_context, @tx_imm_release_context, @tx_get_selection_bar_width)
+    end
+  end
 
   @[Extern]
-  record ITextHost, lpVtbl : ITextHostVtable* do
+  struct ITextHost
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ITextHostVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextHost*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2518,17 +2526,21 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record IRicheditUiaOverridesVtable,
-    query_interface : Proc(IRicheditUiaOverrides*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRicheditUiaOverrides*, UInt32),
-    release : Proc(IRicheditUiaOverrides*, UInt32),
-    get_property_override_value : Proc(IRicheditUiaOverrides*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IRicheditUiaOverridesVtable
+    getter query_interface : Proc(IRicheditUiaOverrides*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRicheditUiaOverrides*, UInt32)
+    getter release : Proc(IRicheditUiaOverrides*, UInt32)
+    getter get_property_override_value : Proc(IRicheditUiaOverrides*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_override_value)
+    end
+  end
 
   @[Extern]
-  record IRicheditUiaOverrides, lpVtbl : IRicheditUiaOverridesVtable* do
+  struct IRicheditUiaOverrides
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IRicheditUiaOverridesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRicheditUiaOverrides*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2545,67 +2557,71 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextHost2Vtable,
-    query_interface : Proc(ITextHost2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextHost2*, UInt32),
-    release : Proc(ITextHost2*, UInt32),
-    tx_get_dc : Proc(ITextHost2*, Win32cr::Graphics::Gdi::HDC),
-    tx_release_dc : Proc(ITextHost2*, Win32cr::Graphics::Gdi::HDC, Int32),
-    tx_show_scroll_bar : Proc(ITextHost2*, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    tx_enable_scroll_bar : Proc(ITextHost2*, Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, Int32, Win32cr::Foundation::BOOL),
-    tx_set_scroll_range : Proc(ITextHost2*, Int32, Int32, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    tx_set_scroll_pos : Proc(ITextHost2*, Int32, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    tx_invalidate_rect : Proc(ITextHost2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Void),
-    tx_view_change : Proc(ITextHost2*, Win32cr::Foundation::BOOL, Void),
-    tx_create_caret : Proc(ITextHost2*, Win32cr::Graphics::Gdi::HBITMAP, Int32, Int32, Win32cr::Foundation::BOOL),
-    tx_show_caret : Proc(ITextHost2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    tx_set_caret_pos : Proc(ITextHost2*, Int32, Int32, Win32cr::Foundation::BOOL),
-    tx_set_timer : Proc(ITextHost2*, UInt32, UInt32, Win32cr::Foundation::BOOL),
-    tx_kill_timer : Proc(ITextHost2*, UInt32, Void),
-    tx_scroll_window_ex : Proc(ITextHost2*, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::HRGN, Win32cr::Foundation::RECT*, Win32cr::UI::WindowsAndMessaging::SCROLL_WINDOW_FLAGS, Void),
-    tx_set_capture : Proc(ITextHost2*, Win32cr::Foundation::BOOL, Void),
-    tx_set_focus : Proc(ITextHost2*, Void),
-    tx_set_cursor : Proc(ITextHost2*, Win32cr::UI::WindowsAndMessaging::HCURSOR, Win32cr::Foundation::BOOL, Void),
-    tx_screen_to_client : Proc(ITextHost2*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL),
-    tx_client_to_screen : Proc(ITextHost2*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL),
-    tx_activate : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_deactivate : Proc(ITextHost2*, Int32, Win32cr::Foundation::HRESULT),
-    tx_get_client_rect : Proc(ITextHost2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    tx_get_view_inset : Proc(ITextHost2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    tx_get_char_format : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::CHARFORMATW**, Win32cr::Foundation::HRESULT),
-    tx_get_para_format : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::PARAFORMAT**, Win32cr::Foundation::HRESULT),
-    tx_get_sys_color : Proc(ITextHost2*, Win32cr::Graphics::Gdi::SYS_COLOR_INDEX, Win32cr::Foundation::COLORREF),
-    tx_get_back_style : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::TXTBACKSTYLE*, Win32cr::Foundation::HRESULT),
-    tx_get_max_length : Proc(ITextHost2*, UInt32*, Win32cr::Foundation::HRESULT),
-    tx_get_scroll_bars : Proc(ITextHost2*, UInt32*, Win32cr::Foundation::HRESULT),
-    tx_get_password_char : Proc(ITextHost2*, Int8*, Win32cr::Foundation::HRESULT),
-    tx_get_accelerator_pos : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_get_extent : Proc(ITextHost2*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    on_tx_char_format_change : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::CHARFORMATW*, Win32cr::Foundation::HRESULT),
-    on_tx_para_format_change : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::PARAFORMAT*, Win32cr::Foundation::HRESULT),
-    tx_get_property_bits : Proc(ITextHost2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    tx_notify : Proc(ITextHost2*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    tx_imm_get_context : Proc(ITextHost2*, Win32cr::UI::Input::Ime::HIMC),
-    tx_imm_release_context : Proc(ITextHost2*, Win32cr::UI::Input::Ime::HIMC, Void),
-    tx_get_selection_bar_width : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_is_double_click_pending : Proc(ITextHost2*, Win32cr::Foundation::BOOL),
-    tx_get_window : Proc(ITextHost2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    tx_set_foreground_window : Proc(ITextHost2*, Win32cr::Foundation::HRESULT),
-    tx_get_palette : Proc(ITextHost2*, Win32cr::Graphics::Gdi::HPALETTE),
-    tx_get_east_asian_flags : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_set_cursor2 : Proc(ITextHost2*, Win32cr::UI::WindowsAndMessaging::HCURSOR, Win32cr::Foundation::BOOL, Win32cr::UI::WindowsAndMessaging::HCURSOR),
-    tx_free_text_services_notification : Proc(ITextHost2*, Void),
-    tx_get_edit_style : Proc(ITextHost2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    tx_get_window_styles : Proc(ITextHost2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    tx_show_drop_caret : Proc(ITextHost2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    tx_destroy_caret : Proc(ITextHost2*, Win32cr::Foundation::HRESULT),
-    tx_get_horz_extent : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITextHost2Vtable
+    getter query_interface : Proc(ITextHost2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextHost2*, UInt32)
+    getter release : Proc(ITextHost2*, UInt32)
+    getter tx_get_dc : Proc(ITextHost2*, Win32cr::Graphics::Gdi::HDC)
+    getter tx_release_dc : Proc(ITextHost2*, Win32cr::Graphics::Gdi::HDC, Int32)
+    getter tx_show_scroll_bar : Proc(ITextHost2*, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter tx_enable_scroll_bar : Proc(ITextHost2*, Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, Int32, Win32cr::Foundation::BOOL)
+    getter tx_set_scroll_range : Proc(ITextHost2*, Int32, Int32, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter tx_set_scroll_pos : Proc(ITextHost2*, Int32, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter tx_invalidate_rect : Proc(ITextHost2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Void)
+    getter tx_view_change : Proc(ITextHost2*, Win32cr::Foundation::BOOL, Void)
+    getter tx_create_caret : Proc(ITextHost2*, Win32cr::Graphics::Gdi::HBITMAP, Int32, Int32, Win32cr::Foundation::BOOL)
+    getter tx_show_caret : Proc(ITextHost2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter tx_set_caret_pos : Proc(ITextHost2*, Int32, Int32, Win32cr::Foundation::BOOL)
+    getter tx_set_timer : Proc(ITextHost2*, UInt32, UInt32, Win32cr::Foundation::BOOL)
+    getter tx_kill_timer : Proc(ITextHost2*, UInt32, Void)
+    getter tx_scroll_window_ex : Proc(ITextHost2*, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::HRGN, Win32cr::Foundation::RECT*, Win32cr::UI::WindowsAndMessaging::SCROLL_WINDOW_FLAGS, Void)
+    getter tx_set_capture : Proc(ITextHost2*, Win32cr::Foundation::BOOL, Void)
+    getter tx_set_focus : Proc(ITextHost2*, Void)
+    getter tx_set_cursor : Proc(ITextHost2*, Win32cr::UI::WindowsAndMessaging::HCURSOR, Win32cr::Foundation::BOOL, Void)
+    getter tx_screen_to_client : Proc(ITextHost2*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL)
+    getter tx_client_to_screen : Proc(ITextHost2*, Win32cr::Foundation::POINT*, Win32cr::Foundation::BOOL)
+    getter tx_activate : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_deactivate : Proc(ITextHost2*, Int32, Win32cr::Foundation::HRESULT)
+    getter tx_get_client_rect : Proc(ITextHost2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter tx_get_view_inset : Proc(ITextHost2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter tx_get_char_format : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::CHARFORMATW**, Win32cr::Foundation::HRESULT)
+    getter tx_get_para_format : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::PARAFORMAT**, Win32cr::Foundation::HRESULT)
+    getter tx_get_sys_color : Proc(ITextHost2*, Win32cr::Graphics::Gdi::SYS_COLOR_INDEX, Win32cr::Foundation::COLORREF)
+    getter tx_get_back_style : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::TXTBACKSTYLE*, Win32cr::Foundation::HRESULT)
+    getter tx_get_max_length : Proc(ITextHost2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_scroll_bars : Proc(ITextHost2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_password_char : Proc(ITextHost2*, Int8*, Win32cr::Foundation::HRESULT)
+    getter tx_get_accelerator_pos : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_extent : Proc(ITextHost2*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter on_tx_char_format_change : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::CHARFORMATW*, Win32cr::Foundation::HRESULT)
+    getter on_tx_para_format_change : Proc(ITextHost2*, Win32cr::UI::Controls::RichEdit::PARAFORMAT*, Win32cr::Foundation::HRESULT)
+    getter tx_get_property_bits : Proc(ITextHost2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter tx_notify : Proc(ITextHost2*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter tx_imm_get_context : Proc(ITextHost2*, Win32cr::UI::Input::Ime::HIMC)
+    getter tx_imm_release_context : Proc(ITextHost2*, Win32cr::UI::Input::Ime::HIMC, Void)
+    getter tx_get_selection_bar_width : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_is_double_click_pending : Proc(ITextHost2*, Win32cr::Foundation::BOOL)
+    getter tx_get_window : Proc(ITextHost2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter tx_set_foreground_window : Proc(ITextHost2*, Win32cr::Foundation::HRESULT)
+    getter tx_get_palette : Proc(ITextHost2*, Win32cr::Graphics::Gdi::HPALETTE)
+    getter tx_get_east_asian_flags : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_set_cursor2 : Proc(ITextHost2*, Win32cr::UI::WindowsAndMessaging::HCURSOR, Win32cr::Foundation::BOOL, Win32cr::UI::WindowsAndMessaging::HCURSOR)
+    getter tx_free_text_services_notification : Proc(ITextHost2*, Void)
+    getter tx_get_edit_style : Proc(ITextHost2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_window_styles : Proc(ITextHost2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter tx_show_drop_caret : Proc(ITextHost2*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter tx_destroy_caret : Proc(ITextHost2*, Win32cr::Foundation::HRESULT)
+    getter tx_get_horz_extent : Proc(ITextHost2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @tx_get_dc, @tx_release_dc, @tx_show_scroll_bar, @tx_enable_scroll_bar, @tx_set_scroll_range, @tx_set_scroll_pos, @tx_invalidate_rect, @tx_view_change, @tx_create_caret, @tx_show_caret, @tx_set_caret_pos, @tx_set_timer, @tx_kill_timer, @tx_scroll_window_ex, @tx_set_capture, @tx_set_focus, @tx_set_cursor, @tx_screen_to_client, @tx_client_to_screen, @tx_activate, @tx_deactivate, @tx_get_client_rect, @tx_get_view_inset, @tx_get_char_format, @tx_get_para_format, @tx_get_sys_color, @tx_get_back_style, @tx_get_max_length, @tx_get_scroll_bars, @tx_get_password_char, @tx_get_accelerator_pos, @tx_get_extent, @on_tx_char_format_change, @on_tx_para_format_change, @tx_get_property_bits, @tx_notify, @tx_imm_get_context, @tx_imm_release_context, @tx_get_selection_bar_width, @tx_is_double_click_pending, @tx_get_window, @tx_set_foreground_window, @tx_get_palette, @tx_get_east_asian_flags, @tx_set_cursor2, @tx_free_text_services_notification, @tx_get_edit_style, @tx_get_window_styles, @tx_show_drop_caret, @tx_destroy_caret, @tx_get_horz_extent)
+    end
+  end
 
   @[Extern]
-  record ITextHost2, lpVtbl : ITextHost2Vtable* do
+  struct ITextHost2
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ITextHost2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextHost2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2772,36 +2788,40 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextServices2Vtable,
-    query_interface : Proc(ITextServices2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextServices2*, UInt32),
-    release : Proc(ITextServices2*, UInt32),
-    tx_send_message : Proc(ITextServices2*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    tx_draw : Proc(ITextServices2*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECT*, LibC::IntPtrT, UInt32, Int32, Win32cr::Foundation::HRESULT),
-    tx_get_h_scroll : Proc(ITextServices2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    tx_get_v_scroll : Proc(ITextServices2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_tx_set_cursor : Proc(ITextServices2*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    tx_query_hit_point : Proc(ITextServices2*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Int32, Int32, UInt32*, Win32cr::Foundation::HRESULT),
-    on_tx_in_place_activate : Proc(ITextServices2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    on_tx_in_place_deactivate : Proc(ITextServices2*, Win32cr::Foundation::HRESULT),
-    on_tx_ui_activate : Proc(ITextServices2*, Win32cr::Foundation::HRESULT),
-    on_tx_ui_deactivate : Proc(ITextServices2*, Win32cr::Foundation::HRESULT),
-    tx_get_text : Proc(ITextServices2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    tx_set_text : Proc(ITextServices2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    tx_get_cur_target_x : Proc(ITextServices2*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_get_base_line_pos : Proc(ITextServices2*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_get_natural_size : Proc(ITextServices2*, UInt32, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::System::Com::DVTARGETDEVICE*, UInt32, Win32cr::Foundation::SIZE*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_get_drop_target : Proc(ITextServices2*, Void**, Win32cr::Foundation::HRESULT),
-    on_tx_property_bits_change : Proc(ITextServices2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    tx_get_cached_size : Proc(ITextServices2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    tx_get_natural_size2 : Proc(ITextServices2*, UInt32, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::System::Com::DVTARGETDEVICE*, UInt32, Win32cr::Foundation::SIZE*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    tx_draw_d2_d : Proc(ITextServices2*, Void*, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECT*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITextServices2Vtable
+    getter query_interface : Proc(ITextServices2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextServices2*, UInt32)
+    getter release : Proc(ITextServices2*, UInt32)
+    getter tx_send_message : Proc(ITextServices2*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter tx_draw : Proc(ITextServices2*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECT*, LibC::IntPtrT, UInt32, Int32, Win32cr::Foundation::HRESULT)
+    getter tx_get_h_scroll : Proc(ITextServices2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter tx_get_v_scroll : Proc(ITextServices2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_tx_set_cursor : Proc(ITextServices2*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter tx_query_hit_point : Proc(ITextServices2*, Win32cr::System::Com::DVASPECT, Int32, Void*, Win32cr::System::Com::DVTARGETDEVICE*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Int32, Int32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_tx_in_place_activate : Proc(ITextServices2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter on_tx_in_place_deactivate : Proc(ITextServices2*, Win32cr::Foundation::HRESULT)
+    getter on_tx_ui_activate : Proc(ITextServices2*, Win32cr::Foundation::HRESULT)
+    getter on_tx_ui_deactivate : Proc(ITextServices2*, Win32cr::Foundation::HRESULT)
+    getter tx_get_text : Proc(ITextServices2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter tx_set_text : Proc(ITextServices2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter tx_get_cur_target_x : Proc(ITextServices2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_base_line_pos : Proc(ITextServices2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_natural_size : Proc(ITextServices2*, UInt32, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::System::Com::DVTARGETDEVICE*, UInt32, Win32cr::Foundation::SIZE*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_drop_target : Proc(ITextServices2*, Void**, Win32cr::Foundation::HRESULT)
+    getter on_tx_property_bits_change : Proc(ITextServices2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter tx_get_cached_size : Proc(ITextServices2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter tx_get_natural_size2 : Proc(ITextServices2*, UInt32, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HDC, Win32cr::System::Com::DVTARGETDEVICE*, UInt32, Win32cr::Foundation::SIZE*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter tx_draw_d2_d : Proc(ITextServices2*, Void*, Win32cr::Foundation::RECTL*, Win32cr::Foundation::RECT*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @tx_send_message, @tx_draw, @tx_get_h_scroll, @tx_get_v_scroll, @on_tx_set_cursor, @tx_query_hit_point, @on_tx_in_place_activate, @on_tx_in_place_deactivate, @on_tx_ui_activate, @on_tx_ui_deactivate, @tx_get_text, @tx_set_text, @tx_get_cur_target_x, @tx_get_base_line_pos, @tx_get_natural_size, @tx_get_drop_target, @on_tx_property_bits_change, @tx_get_cached_size, @tx_get_natural_size2, @tx_draw_d2_d)
+    end
+  end
 
   @[Extern]
-  record ITextServices2, lpVtbl : ITextServices2Vtable* do
+  struct ITextServices2
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ITextServices2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextServices2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2875,32 +2895,36 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record IRichEditOleVtable,
-    query_interface : Proc(IRichEditOle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRichEditOle*, UInt32),
-    release : Proc(IRichEditOle*, UInt32),
-    get_client_site : Proc(IRichEditOle*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_count : Proc(IRichEditOle*, Int32),
-    get_link_count : Proc(IRichEditOle*, Int32),
-    get_object : Proc(IRichEditOle*, Int32, Win32cr::UI::Controls::RichEdit::REOBJECT*, Win32cr::UI::Controls::RichEdit::RICH_EDIT_GET_OBJECT_FLAGS, Win32cr::Foundation::HRESULT),
-    insert_object : Proc(IRichEditOle*, Win32cr::UI::Controls::RichEdit::REOBJECT*, Win32cr::Foundation::HRESULT),
-    convert_object : Proc(IRichEditOle*, Int32, LibC::GUID*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    activate_as : Proc(IRichEditOle*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_host_names : Proc(IRichEditOle*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    set_link_available : Proc(IRichEditOle*, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_dvaspect : Proc(IRichEditOle*, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    hands_off_storage : Proc(IRichEditOle*, Int32, Win32cr::Foundation::HRESULT),
-    save_completed : Proc(IRichEditOle*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    in_place_deactivate : Proc(IRichEditOle*, Win32cr::Foundation::HRESULT),
-    context_sensitive_help : Proc(IRichEditOle*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_clipboard_data : Proc(IRichEditOle*, Win32cr::UI::Controls::RichEdit::CHARRANGE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    import_data_object : Proc(IRichEditOle*, Void*, UInt16, Win32cr::Foundation::HGLOBAL, Win32cr::Foundation::HRESULT)
-
+  struct IRichEditOleVtable
+    getter query_interface : Proc(IRichEditOle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRichEditOle*, UInt32)
+    getter release : Proc(IRichEditOle*, UInt32)
+    getter get_client_site : Proc(IRichEditOle*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_count : Proc(IRichEditOle*, Int32)
+    getter get_link_count : Proc(IRichEditOle*, Int32)
+    getter get_object : Proc(IRichEditOle*, Int32, Win32cr::UI::Controls::RichEdit::REOBJECT*, Win32cr::UI::Controls::RichEdit::RICH_EDIT_GET_OBJECT_FLAGS, Win32cr::Foundation::HRESULT)
+    getter insert_object : Proc(IRichEditOle*, Win32cr::UI::Controls::RichEdit::REOBJECT*, Win32cr::Foundation::HRESULT)
+    getter convert_object : Proc(IRichEditOle*, Int32, LibC::GUID*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter activate_as : Proc(IRichEditOle*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_host_names : Proc(IRichEditOle*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter set_link_available : Proc(IRichEditOle*, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_dvaspect : Proc(IRichEditOle*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter hands_off_storage : Proc(IRichEditOle*, Int32, Win32cr::Foundation::HRESULT)
+    getter save_completed : Proc(IRichEditOle*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter in_place_deactivate : Proc(IRichEditOle*, Win32cr::Foundation::HRESULT)
+    getter context_sensitive_help : Proc(IRichEditOle*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_clipboard_data : Proc(IRichEditOle*, Win32cr::UI::Controls::RichEdit::CHARRANGE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter import_data_object : Proc(IRichEditOle*, Void*, UInt16, Win32cr::Foundation::HGLOBAL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_client_site, @get_object_count, @get_link_count, @get_object, @insert_object, @convert_object, @activate_as, @set_host_names, @set_link_available, @set_dvaspect, @hands_off_storage, @save_completed, @in_place_deactivate, @context_sensitive_help, @get_clipboard_data, @import_data_object)
+    end
+  end
 
   @[Extern]
-  record IRichEditOle, lpVtbl : IRichEditOleVtable* do
+  struct IRichEditOle
     GUID = LibC::GUID.new(0x20d00_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IRichEditOleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRichEditOle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2962,26 +2986,30 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record IRichEditOleCallbackVtable,
-    query_interface : Proc(IRichEditOleCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRichEditOleCallback*, UInt32),
-    release : Proc(IRichEditOleCallback*, UInt32),
-    get_new_storage : Proc(IRichEditOleCallback*, Void**, Win32cr::Foundation::HRESULT),
-    get_in_place_context : Proc(IRichEditOleCallback*, Void**, Void**, Win32cr::System::Ole::OLEINPLACEFRAMEINFO*, Win32cr::Foundation::HRESULT),
-    show_container_ui : Proc(IRichEditOleCallback*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    query_insert_object : Proc(IRichEditOleCallback*, LibC::GUID*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    delete_object : Proc(IRichEditOleCallback*, Void*, Win32cr::Foundation::HRESULT),
-    query_accept_data : Proc(IRichEditOleCallback*, Void*, UInt16*, Win32cr::System::SystemServices::RECO_FLAGS, Win32cr::Foundation::BOOL, Win32cr::Foundation::HGLOBAL, Win32cr::Foundation::HRESULT),
-    context_sensitive_help : Proc(IRichEditOleCallback*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_clipboard_data : Proc(IRichEditOleCallback*, Win32cr::UI::Controls::RichEdit::CHARRANGE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_drag_drop_effect : Proc(IRichEditOleCallback*, Win32cr::Foundation::BOOL, Win32cr::System::SystemServices::MODIFIERKEYS_FLAGS, Win32cr::System::Ole::DROPEFFECT*, Win32cr::Foundation::HRESULT),
-    get_context_menu : Proc(IRichEditOleCallback*, Win32cr::UI::Controls::RichEdit::RICH_EDIT_GET_CONTEXT_MENU_SEL_TYPE, Void*, Win32cr::UI::Controls::RichEdit::CHARRANGE*, Win32cr::UI::WindowsAndMessaging::HMENU*, Win32cr::Foundation::HRESULT)
-
+  struct IRichEditOleCallbackVtable
+    getter query_interface : Proc(IRichEditOleCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRichEditOleCallback*, UInt32)
+    getter release : Proc(IRichEditOleCallback*, UInt32)
+    getter get_new_storage : Proc(IRichEditOleCallback*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_in_place_context : Proc(IRichEditOleCallback*, Void**, Void**, Win32cr::System::Ole::OLEINPLACEFRAMEINFO*, Win32cr::Foundation::HRESULT)
+    getter show_container_ui : Proc(IRichEditOleCallback*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter query_insert_object : Proc(IRichEditOleCallback*, LibC::GUID*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_object : Proc(IRichEditOleCallback*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_accept_data : Proc(IRichEditOleCallback*, Void*, UInt16*, Win32cr::System::SystemServices::RECO_FLAGS, Win32cr::Foundation::BOOL, Win32cr::Foundation::HGLOBAL, Win32cr::Foundation::HRESULT)
+    getter context_sensitive_help : Proc(IRichEditOleCallback*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_clipboard_data : Proc(IRichEditOleCallback*, Win32cr::UI::Controls::RichEdit::CHARRANGE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_drag_drop_effect : Proc(IRichEditOleCallback*, Win32cr::Foundation::BOOL, Win32cr::System::SystemServices::MODIFIERKEYS_FLAGS, Win32cr::System::Ole::DROPEFFECT*, Win32cr::Foundation::HRESULT)
+    getter get_context_menu : Proc(IRichEditOleCallback*, Win32cr::UI::Controls::RichEdit::RICH_EDIT_GET_CONTEXT_MENU_SEL_TYPE, Void*, Win32cr::UI::Controls::RichEdit::CHARRANGE*, Win32cr::UI::WindowsAndMessaging::HMENU*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_new_storage, @get_in_place_context, @show_container_ui, @query_insert_object, @delete_object, @query_accept_data, @context_sensitive_help, @get_clipboard_data, @get_drag_drop_effect, @get_context_menu)
+    end
+  end
 
   @[Extern]
-  record IRichEditOleCallback, lpVtbl : IRichEditOleCallbackVtable* do
+  struct IRichEditOleCallback
     GUID = LibC::GUID.new(0x20d03_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IRichEditOleCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRichEditOleCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3025,39 +3053,43 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextDocumentVtable,
-    query_interface : Proc(ITextDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextDocument*, UInt32),
-    release : Proc(ITextDocument*, UInt32),
-    get_type_info_count : Proc(ITextDocument*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextDocument*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextDocument*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextDocument*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ITextDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ITextDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_story_count : Proc(ITextDocument*, Int32*, Win32cr::Foundation::HRESULT),
-    get_story_ranges : Proc(ITextDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_saved : Proc(ITextDocument*, Int32*, Win32cr::Foundation::HRESULT),
-    set_saved : Proc(ITextDocument*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    get_default_tab_stop : Proc(ITextDocument*, Float32*, Win32cr::Foundation::HRESULT),
-    set_default_tab_stop : Proc(ITextDocument*, Float32, Win32cr::Foundation::HRESULT),
-    new : Proc(ITextDocument*, Win32cr::Foundation::HRESULT),
-    open : Proc(ITextDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    save : Proc(ITextDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    freeze : Proc(ITextDocument*, Int32*, Win32cr::Foundation::HRESULT),
-    unfreeze : Proc(ITextDocument*, Int32*, Win32cr::Foundation::HRESULT),
-    begin_edit_collection : Proc(ITextDocument*, Win32cr::Foundation::HRESULT),
-    end_edit_collection : Proc(ITextDocument*, Win32cr::Foundation::HRESULT),
-    undo : Proc(ITextDocument*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    redo : Proc(ITextDocument*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    range : Proc(ITextDocument*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    range_from_point : Proc(ITextDocument*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITextDocumentVtable
+    getter query_interface : Proc(ITextDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextDocument*, UInt32)
+    getter release : Proc(ITextDocument*, UInt32)
+    getter get_type_info_count : Proc(ITextDocument*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextDocument*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextDocument*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextDocument*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ITextDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ITextDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_story_count : Proc(ITextDocument*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_story_ranges : Proc(ITextDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_saved : Proc(ITextDocument*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_saved : Proc(ITextDocument*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter get_default_tab_stop : Proc(ITextDocument*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_default_tab_stop : Proc(ITextDocument*, Float32, Win32cr::Foundation::HRESULT)
+    getter new : Proc(ITextDocument*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(ITextDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter save : Proc(ITextDocument*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter freeze : Proc(ITextDocument*, Int32*, Win32cr::Foundation::HRESULT)
+    getter unfreeze : Proc(ITextDocument*, Int32*, Win32cr::Foundation::HRESULT)
+    getter begin_edit_collection : Proc(ITextDocument*, Win32cr::Foundation::HRESULT)
+    getter end_edit_collection : Proc(ITextDocument*, Win32cr::Foundation::HRESULT)
+    getter undo : Proc(ITextDocument*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter redo : Proc(ITextDocument*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter range : Proc(ITextDocument*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_point : Proc(ITextDocument*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_selection, @get_story_count, @get_story_ranges, @get_saved, @set_saved, @get_default_tab_stop, @set_default_tab_stop, @new, @open, @save, @freeze, @unfreeze, @begin_edit_collection, @end_edit_collection, @undo, @redo, @range, @range_from_point)
+    end
+  end
 
   @[Extern]
-  record ITextDocument, lpVtbl : ITextDocumentVtable* do
+  struct ITextDocument
     GUID = LibC::GUID.new(0x8cc497c0_u32, 0xa1df_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x98_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x47_u8, 0xbe_u8, 0x5d_u8])
+    getter lpVtbl : ITextDocumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextDocument*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3140,71 +3172,75 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextRangeVtable,
-    query_interface : Proc(ITextRange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextRange*, UInt32),
-    release : Proc(ITextRange*, UInt32),
-    get_type_info_count : Proc(ITextRange*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextRange*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextRange*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextRange*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextRange*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITextRange*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_char : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT),
-    set_char : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT),
-    get_duplicate : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT),
-    get_formatted_text : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT),
-    set_formatted_text : Proc(ITextRange*, Void*, Win32cr::Foundation::HRESULT),
-    get_start : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT),
-    set_start : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT),
-    get_end : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT),
-    set_end : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT),
-    get_font : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT),
-    set_font : Proc(ITextRange*, Void*, Win32cr::Foundation::HRESULT),
-    get_para : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT),
-    set_para : Proc(ITextRange*, Void*, Win32cr::Foundation::HRESULT),
-    get_story_length : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT),
-    get_story_type : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT),
-    collapse : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT),
-    expand : Proc(ITextRange*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_index : Proc(ITextRange*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_index : Proc(ITextRange*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_range : Proc(ITextRange*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    in_range : Proc(ITextRange*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    in_story : Proc(ITextRange*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(ITextRange*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    select__ : Proc(ITextRange*, Win32cr::Foundation::HRESULT),
-    start_of : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    end_of : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_while : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start_while : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end_while : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_until : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start_until : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end_until : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    find_text : Proc(ITextRange*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    find_text_start : Proc(ITextRange*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    find_text_end : Proc(ITextRange*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    delete : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    cut : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    copy : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    paste : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT),
-    can_paste : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    can_edit : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT),
-    change_case : Proc(ITextRange*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    get_point : Proc(ITextRange*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_point : Proc(ITextRange*, Int32, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    scroll_into_view : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT),
-    get_embedded_object : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITextRangeVtable
+    getter query_interface : Proc(ITextRange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextRange*, UInt32)
+    getter release : Proc(ITextRange*, UInt32)
+    getter get_type_info_count : Proc(ITextRange*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextRange*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextRange*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextRange*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextRange*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITextRange*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_char : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_char : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_duplicate : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_formatted_text : Proc(ITextRange*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_start : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_start : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_end : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_end : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_font : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_font : Proc(ITextRange*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_para : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_para : Proc(ITextRange*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_story_length : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_story_type : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT)
+    getter collapse : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT)
+    getter expand : Proc(ITextRange*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(ITextRange*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_index : Proc(ITextRange*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_range : Proc(ITextRange*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter in_range : Proc(ITextRange*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter in_story : Proc(ITextRange*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(ITextRange*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(ITextRange*, Win32cr::Foundation::HRESULT)
+    getter start_of : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_of : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_while : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start_while : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end_while : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_until : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start_until : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end_until : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text : Proc(ITextRange*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text_start : Proc(ITextRange*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text_end : Proc(ITextRange*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ITextRange*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter cut : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter paste : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT)
+    getter can_paste : Proc(ITextRange*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter can_edit : Proc(ITextRange*, Int32*, Win32cr::Foundation::HRESULT)
+    getter change_case : Proc(ITextRange*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter get_point : Proc(ITextRange*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_point : Proc(ITextRange*, Int32, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter scroll_into_view : Proc(ITextRange*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_embedded_object : Proc(ITextRange*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_text, @set_text, @get_char, @set_char, @get_duplicate, @get_formatted_text, @set_formatted_text, @get_start, @set_start, @get_end, @set_end, @get_font, @set_font, @get_para, @set_para, @get_story_length, @get_story_type, @collapse, @expand, @get_index, @set_index, @set_range, @in_range, @in_story, @is_equal, @select__, @start_of, @end_of, @move, @move_start, @move_end, @move_while, @move_start_while, @move_end_while, @move_until, @move_start_until, @move_end_until, @find_text, @find_text_start, @find_text_end, @delete, @cut, @copy, @paste, @can_paste, @can_edit, @change_case, @get_point, @set_point, @scroll_into_view, @get_embedded_object)
+    end
+  end
 
   @[Extern]
-  record ITextRange, lpVtbl : ITextRangeVtable* do
+  struct ITextRange
     GUID = LibC::GUID.new(0x8cc497c2_u32, 0xa1df_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x98_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x47_u8, 0xbe_u8, 0x5d_u8])
+    getter lpVtbl : ITextRangeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextRange*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3383,81 +3419,85 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextSelectionVtable,
-    query_interface : Proc(ITextSelection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextSelection*, UInt32),
-    release : Proc(ITextSelection*, UInt32),
-    get_type_info_count : Proc(ITextSelection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextSelection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextSelection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextSelection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextSelection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_char : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT),
-    set_char : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT),
-    get_duplicate : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT),
-    get_formatted_text : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT),
-    set_formatted_text : Proc(ITextSelection*, Void*, Win32cr::Foundation::HRESULT),
-    get_start : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT),
-    set_start : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT),
-    get_end : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT),
-    set_end : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT),
-    get_font : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT),
-    set_font : Proc(ITextSelection*, Void*, Win32cr::Foundation::HRESULT),
-    get_para : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT),
-    set_para : Proc(ITextSelection*, Void*, Win32cr::Foundation::HRESULT),
-    get_story_length : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_story_type : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT),
-    collapse : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT),
-    expand : Proc(ITextSelection*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_index : Proc(ITextSelection*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_index : Proc(ITextSelection*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_range : Proc(ITextSelection*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    in_range : Proc(ITextSelection*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    in_story : Proc(ITextSelection*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(ITextSelection*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    select__ : Proc(ITextSelection*, Win32cr::Foundation::HRESULT),
-    start_of : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    end_of : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_while : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start_while : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end_while : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_until : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start_until : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end_until : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    find_text : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    find_text_start : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    find_text_end : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    delete : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    cut : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    copy : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    paste : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT),
-    can_paste : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    can_edit : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT),
-    change_case : Proc(ITextSelection*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    get_point : Proc(ITextSelection*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_point : Proc(ITextSelection*, Int32, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    scroll_into_view : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT),
-    get_embedded_object : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT),
-    move_left : Proc(ITextSelection*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_right : Proc(ITextSelection*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_up : Proc(ITextSelection*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_down : Proc(ITextSelection*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    home_key : Proc(ITextSelection*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    end_key : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    type_text : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITextSelectionVtable
+    getter query_interface : Proc(ITextSelection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextSelection*, UInt32)
+    getter release : Proc(ITextSelection*, UInt32)
+    getter get_type_info_count : Proc(ITextSelection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextSelection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextSelection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextSelection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextSelection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_char : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_char : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_duplicate : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_formatted_text : Proc(ITextSelection*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_start : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_start : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_end : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_end : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_font : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_font : Proc(ITextSelection*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_para : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_para : Proc(ITextSelection*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_story_length : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_story_type : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter collapse : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT)
+    getter expand : Proc(ITextSelection*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(ITextSelection*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_index : Proc(ITextSelection*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_range : Proc(ITextSelection*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter in_range : Proc(ITextSelection*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter in_story : Proc(ITextSelection*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(ITextSelection*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(ITextSelection*, Win32cr::Foundation::HRESULT)
+    getter start_of : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_of : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_while : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start_while : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end_while : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_until : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start_until : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end_until : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text_start : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text_end : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter cut : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter paste : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT)
+    getter can_paste : Proc(ITextSelection*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter can_edit : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter change_case : Proc(ITextSelection*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter get_point : Proc(ITextSelection*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_point : Proc(ITextSelection*, Int32, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter scroll_into_view : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_embedded_object : Proc(ITextSelection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(ITextSelection*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ITextSelection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_left : Proc(ITextSelection*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_right : Proc(ITextSelection*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_up : Proc(ITextSelection*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_down : Proc(ITextSelection*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter home_key : Proc(ITextSelection*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_key : Proc(ITextSelection*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter type_text : Proc(ITextSelection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_text, @set_text, @get_char, @set_char, @get_duplicate, @get_formatted_text, @set_formatted_text, @get_start, @set_start, @get_end, @set_end, @get_font, @set_font, @get_para, @set_para, @get_story_length, @get_story_type, @collapse, @expand, @get_index, @set_index, @set_range, @in_range, @in_story, @is_equal, @select__, @start_of, @end_of, @move, @move_start, @move_end, @move_while, @move_start_while, @move_end_while, @move_until, @move_start_until, @move_end_until, @find_text, @find_text_start, @find_text_end, @delete, @cut, @copy, @paste, @can_paste, @can_edit, @change_case, @get_point, @set_point, @scroll_into_view, @get_embedded_object, @get_flags, @set_flags, @get_type, @move_left, @move_right, @move_up, @move_down, @home_key, @end_key, @type_text)
+    end
+  end
 
   @[Extern]
-  record ITextSelection, lpVtbl : ITextSelectionVtable* do
+  struct ITextSelection
     GUID = LibC::GUID.new(0x8cc497c1_u32, 0xa1df_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x98_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x47_u8, 0xbe_u8, 0x5d_u8])
+    getter lpVtbl : ITextSelectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextSelection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3666,75 +3706,79 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextFontVtable,
-    query_interface : Proc(ITextFont*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextFont*, UInt32),
-    release : Proc(ITextFont*, UInt32),
-    get_type_info_count : Proc(ITextFont*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextFont*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextFont*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextFont*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_duplicate : Proc(ITextFont*, Void**, Win32cr::Foundation::HRESULT),
-    set_duplicate : Proc(ITextFont*, Void*, Win32cr::Foundation::HRESULT),
-    can_change : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(ITextFont*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ITextFont*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    get_style : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_style : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_all_caps : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_all_caps : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_animation : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_animation : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_back_color : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_back_color : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_bold : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_bold : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_emboss : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_emboss : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_fore_color : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_fore_color : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_hidden : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_hidden : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_engrave : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_engrave : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_italic : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_italic : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_kerning : Proc(ITextFont*, Float32*, Win32cr::Foundation::HRESULT),
-    set_kerning : Proc(ITextFont*, Float32, Win32cr::Foundation::HRESULT),
-    get_language_id : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_language_id : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ITextFont*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(ITextFont*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_outline : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_outline : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_position : Proc(ITextFont*, Float32*, Win32cr::Foundation::HRESULT),
-    set_position : Proc(ITextFont*, Float32, Win32cr::Foundation::HRESULT),
-    get_protected : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_protected : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_shadow : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_shadow : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_size : Proc(ITextFont*, Float32*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(ITextFont*, Float32, Win32cr::Foundation::HRESULT),
-    get_small_caps : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_small_caps : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_spacing : Proc(ITextFont*, Float32*, Win32cr::Foundation::HRESULT),
-    set_spacing : Proc(ITextFont*, Float32, Win32cr::Foundation::HRESULT),
-    get_strike_through : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_strike_through : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_subscript : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_subscript : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_superscript : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_superscript : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_underline : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_underline : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT),
-    get_weight : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT),
-    set_weight : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITextFontVtable
+    getter query_interface : Proc(ITextFont*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextFont*, UInt32)
+    getter release : Proc(ITextFont*, UInt32)
+    getter get_type_info_count : Proc(ITextFont*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextFont*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextFont*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextFont*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_duplicate : Proc(ITextFont*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_duplicate : Proc(ITextFont*, Void*, Win32cr::Foundation::HRESULT)
+    getter can_change : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(ITextFont*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ITextFont*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter get_style : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_style : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_all_caps : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_all_caps : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_animation : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_animation : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_back_color : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_back_color : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_bold : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_bold : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_emboss : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_emboss : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_fore_color : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_fore_color : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_hidden : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_hidden : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_engrave : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_engrave : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_italic : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_italic : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_kerning : Proc(ITextFont*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_kerning : Proc(ITextFont*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_language_id : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_language_id : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ITextFont*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(ITextFont*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_outline : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_outline : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_position : Proc(ITextFont*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_position : Proc(ITextFont*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_protected : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_protected : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_shadow : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_shadow : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(ITextFont*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(ITextFont*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_small_caps : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_small_caps : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_spacing : Proc(ITextFont*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_spacing : Proc(ITextFont*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_strike_through : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_strike_through : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_subscript : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_subscript : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_superscript : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_superscript : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_underline : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_underline : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_weight : Proc(ITextFont*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_weight : Proc(ITextFont*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_duplicate, @set_duplicate, @can_change, @is_equal, @reset, @get_style, @set_style, @get_all_caps, @set_all_caps, @get_animation, @set_animation, @get_back_color, @set_back_color, @get_bold, @set_bold, @get_emboss, @set_emboss, @get_fore_color, @set_fore_color, @get_hidden, @set_hidden, @get_engrave, @set_engrave, @get_italic, @set_italic, @get_kerning, @set_kerning, @get_language_id, @set_language_id, @get_name, @set_name, @get_outline, @set_outline, @get_position, @set_position, @get_protected, @set_protected, @get_shadow, @set_shadow, @get_size, @set_size, @get_small_caps, @set_small_caps, @get_spacing, @set_spacing, @get_strike_through, @set_strike_through, @get_subscript, @set_subscript, @get_superscript, @set_superscript, @get_underline, @set_underline, @get_weight, @set_weight)
+    end
+  end
 
   @[Extern]
-  record ITextFont, lpVtbl : ITextFontVtable* do
+  struct ITextFont
     GUID = LibC::GUID.new(0x8cc497c3_u32, 0xa1df_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x98_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x47_u8, 0xbe_u8, 0x5d_u8])
+    getter lpVtbl : ITextFontVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextFont*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3925,68 +3969,72 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextParaVtable,
-    query_interface : Proc(ITextPara*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextPara*, UInt32),
-    release : Proc(ITextPara*, UInt32),
-    get_type_info_count : Proc(ITextPara*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextPara*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextPara*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextPara*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_duplicate : Proc(ITextPara*, Void**, Win32cr::Foundation::HRESULT),
-    set_duplicate : Proc(ITextPara*, Void*, Win32cr::Foundation::HRESULT),
-    can_change : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(ITextPara*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_style : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    set_style : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_alignment : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    set_alignment : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_hyphenation : Proc(ITextPara*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT),
-    set_hyphenation : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_first_line_indent : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT),
-    get_keep_together : Proc(ITextPara*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT),
-    set_keep_together : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_keep_with_next : Proc(ITextPara*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT),
-    set_keep_with_next : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_left_indent : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT),
-    get_line_spacing : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT),
-    get_line_spacing_rule : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    get_list_alignment : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    set_list_alignment : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_list_level_index : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    set_list_level_index : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_list_start : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    set_list_start : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_list_tab : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT),
-    set_list_tab : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT),
-    get_list_type : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    set_list_type : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_no_line_number : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    set_no_line_number : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_page_break_before : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    set_page_break_before : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_right_indent : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT),
-    set_right_indent : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT),
-    set_indents : Proc(ITextPara*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    set_line_spacing : Proc(ITextPara*, Int32, Float32, Win32cr::Foundation::HRESULT),
-    get_space_after : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT),
-    set_space_after : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT),
-    get_space_before : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT),
-    set_space_before : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT),
-    get_widow_control : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    set_widow_control : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT),
-    get_tab_count : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT),
-    add_tab : Proc(ITextPara*, Float32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    clear_all_tabs : Proc(ITextPara*, Win32cr::Foundation::HRESULT),
-    delete_tab : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT),
-    get_tab : Proc(ITextPara*, Int32, Float32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITextParaVtable
+    getter query_interface : Proc(ITextPara*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextPara*, UInt32)
+    getter release : Proc(ITextPara*, UInt32)
+    getter get_type_info_count : Proc(ITextPara*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextPara*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextPara*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextPara*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_duplicate : Proc(ITextPara*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_duplicate : Proc(ITextPara*, Void*, Win32cr::Foundation::HRESULT)
+    getter can_change : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(ITextPara*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_style : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_style : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_alignment : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_alignment : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_hyphenation : Proc(ITextPara*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT)
+    getter set_hyphenation : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_first_line_indent : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_keep_together : Proc(ITextPara*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT)
+    getter set_keep_together : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_keep_with_next : Proc(ITextPara*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT)
+    getter set_keep_with_next : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_left_indent : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_rule : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_list_alignment : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_list_alignment : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_list_level_index : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_list_level_index : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_list_start : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_list_start : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_list_tab : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_list_tab : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_list_type : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_list_type : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_no_line_number : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_no_line_number : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_page_break_before : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_page_break_before : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_right_indent : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_right_indent : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_indents : Proc(ITextPara*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing : Proc(ITextPara*, Int32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_space_after : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_space_after : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_space_before : Proc(ITextPara*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_space_before : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_widow_control : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_widow_control : Proc(ITextPara*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_tab_count : Proc(ITextPara*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add_tab : Proc(ITextPara*, Float32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter clear_all_tabs : Proc(ITextPara*, Win32cr::Foundation::HRESULT)
+    getter delete_tab : Proc(ITextPara*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_tab : Proc(ITextPara*, Int32, Float32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_duplicate, @set_duplicate, @can_change, @is_equal, @reset, @get_style, @set_style, @get_alignment, @set_alignment, @get_hyphenation, @set_hyphenation, @get_first_line_indent, @get_keep_together, @set_keep_together, @get_keep_with_next, @set_keep_with_next, @get_left_indent, @get_line_spacing, @get_line_spacing_rule, @get_list_alignment, @set_list_alignment, @get_list_level_index, @set_list_level_index, @get_list_start, @set_list_start, @get_list_tab, @set_list_tab, @get_list_type, @set_list_type, @get_no_line_number, @set_no_line_number, @get_page_break_before, @set_page_break_before, @get_right_indent, @set_right_indent, @set_indents, @set_line_spacing, @get_space_after, @set_space_after, @get_space_before, @set_space_before, @get_widow_control, @set_widow_control, @get_tab_count, @add_tab, @clear_all_tabs, @delete_tab, @get_tab)
+    end
+  end
 
   @[Extern]
-  record ITextPara, lpVtbl : ITextParaVtable* do
+  struct ITextPara
     GUID = LibC::GUID.new(0x8cc497c4_u32, 0xa1df_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x98_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x47_u8, 0xbe_u8, 0x5d_u8])
+    getter lpVtbl : ITextParaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextPara*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4156,23 +4204,27 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextStoryRangesVtable,
-    query_interface : Proc(ITextStoryRanges*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoryRanges*, UInt32),
-    release : Proc(ITextStoryRanges*, UInt32),
-    get_type_info_count : Proc(ITextStoryRanges*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextStoryRanges*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextStoryRanges*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextStoryRanges*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    _new_enum : Proc(ITextStoryRanges*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ITextStoryRanges*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ITextStoryRanges*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoryRangesVtable
+    getter query_interface : Proc(ITextStoryRanges*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoryRanges*, UInt32)
+    getter release : Proc(ITextStoryRanges*, UInt32)
+    getter get_type_info_count : Proc(ITextStoryRanges*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextStoryRanges*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextStoryRanges*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextStoryRanges*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter _new_enum : Proc(ITextStoryRanges*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ITextStoryRanges*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ITextStoryRanges*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @_new_enum, @item, @get_count)
+    end
+  end
 
   @[Extern]
-  record ITextStoryRanges, lpVtbl : ITextStoryRangesVtable* do
+  struct ITextStoryRanges
     GUID = LibC::GUID.new(0x8cc497c5_u32, 0xa1df_u16, 0x11ce_u16, StaticArray[0x80_u8, 0x98_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x47_u8, 0xbe_u8, 0x5d_u8])
+    getter lpVtbl : ITextStoryRangesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoryRanges*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4207,83 +4259,87 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextDocument2Vtable,
-    query_interface : Proc(ITextDocument2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextDocument2*, UInt32),
-    release : Proc(ITextDocument2*, UInt32),
-    get_type_info_count : Proc(ITextDocument2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextDocument2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextDocument2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextDocument2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ITextDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_story_count : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_story_ranges : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_saved : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_saved : Proc(ITextDocument2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    get_default_tab_stop : Proc(ITextDocument2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_default_tab_stop : Proc(ITextDocument2*, Float32, Win32cr::Foundation::HRESULT),
-    new : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT),
-    open : Proc(ITextDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    save : Proc(ITextDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    freeze : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    unfreeze : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    begin_edit_collection : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT),
-    end_edit_collection : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT),
-    undo : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    redo : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    range : Proc(ITextDocument2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    range_from_point : Proc(ITextDocument2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_caret_type : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_caret_type : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT),
-    get_displays : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_document_font : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    set_document_font : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT),
-    get_document_para : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    set_document_para : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT),
-    get_east_asian_flags : Proc(ITextDocument2*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT),
-    get_generator : Proc(ITextDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_ime_in_progress : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT),
-    get_notification_mode : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_notification_mode : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT),
-    get_selection2 : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_story_ranges2 : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_typography_options : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_window : Proc(ITextDocument2*, Int64*, Win32cr::Foundation::HRESULT),
-    attach_msg_filter : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT),
-    check_text_limit : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_call_manager : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_client_rect : Proc(ITextDocument2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_effect_color : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_imm_context : Proc(ITextDocument2*, Int64*, Win32cr::Foundation::HRESULT),
-    get_preferred_font : Proc(ITextDocument2*, Int32, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_strings : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    notify : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT),
-    range2 : Proc(ITextDocument2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    range_from_point2 : Proc(ITextDocument2*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    release_call_manager : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT),
-    release_imm_context : Proc(ITextDocument2*, Int64, Win32cr::Foundation::HRESULT),
-    set_effect_color : Proc(ITextDocument2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ITextDocument2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_typography_options : Proc(ITextDocument2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    sys_beep : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT),
-    update : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT),
-    update_window : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT),
-    get_math_properties : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_math_properties : Proc(ITextDocument2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_active_story : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    set_active_story : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT),
-    get_main_story : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_new_story : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_story : Proc(ITextDocument2*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITextDocument2Vtable
+    getter query_interface : Proc(ITextDocument2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextDocument2*, UInt32)
+    getter release : Proc(ITextDocument2*, UInt32)
+    getter get_type_info_count : Proc(ITextDocument2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextDocument2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextDocument2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextDocument2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ITextDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_story_count : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_story_ranges : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_saved : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_saved : Proc(ITextDocument2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter get_default_tab_stop : Proc(ITextDocument2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_default_tab_stop : Proc(ITextDocument2*, Float32, Win32cr::Foundation::HRESULT)
+    getter new : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(ITextDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter save : Proc(ITextDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter freeze : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter unfreeze : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter begin_edit_collection : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT)
+    getter end_edit_collection : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT)
+    getter undo : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter redo : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter range : Proc(ITextDocument2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_point : Proc(ITextDocument2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_caret_type : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_caret_type : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_displays : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_document_font : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_document_font : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_document_para : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_document_para : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_east_asian_flags : Proc(ITextDocument2*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT)
+    getter get_generator : Proc(ITextDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_ime_in_progress : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_notification_mode : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_notification_mode : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_selection2 : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_story_ranges2 : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_typography_options : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_window : Proc(ITextDocument2*, Int64*, Win32cr::Foundation::HRESULT)
+    getter attach_msg_filter : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT)
+    getter check_text_limit : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_call_manager : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_client_rect : Proc(ITextDocument2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_color : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_imm_context : Proc(ITextDocument2*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_preferred_font : Proc(ITextDocument2*, Int32, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITextDocument2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_strings : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT)
+    getter range2 : Proc(ITextDocument2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_point2 : Proc(ITextDocument2*, Int32, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter release_call_manager : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT)
+    getter release_imm_context : Proc(ITextDocument2*, Int64, Win32cr::Foundation::HRESULT)
+    getter set_effect_color : Proc(ITextDocument2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ITextDocument2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_typography_options : Proc(ITextDocument2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter sys_beep : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(ITextDocument2*, Int32, Win32cr::Foundation::HRESULT)
+    getter update_window : Proc(ITextDocument2*, Win32cr::Foundation::HRESULT)
+    getter get_math_properties : Proc(ITextDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_math_properties : Proc(ITextDocument2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_active_story : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_active_story : Proc(ITextDocument2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_main_story : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_new_story : Proc(ITextDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_story : Proc(ITextDocument2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_selection, @get_story_count, @get_story_ranges, @get_saved, @set_saved, @get_default_tab_stop, @set_default_tab_stop, @new, @open, @save, @freeze, @unfreeze, @begin_edit_collection, @end_edit_collection, @undo, @redo, @range, @range_from_point, @get_caret_type, @set_caret_type, @get_displays, @get_document_font, @set_document_font, @get_document_para, @set_document_para, @get_east_asian_flags, @get_generator, @set_ime_in_progress, @get_notification_mode, @set_notification_mode, @get_selection2, @get_story_ranges2, @get_typography_options, @get_version, @get_window, @attach_msg_filter, @check_text_limit, @get_call_manager, @get_client_rect, @get_effect_color, @get_imm_context, @get_preferred_font, @get_property, @get_strings, @notify, @range2, @range_from_point2, @release_call_manager, @release_imm_context, @set_effect_color, @set_property, @set_typography_options, @sys_beep, @update, @update_window, @get_math_properties, @set_math_properties, @get_active_story, @set_active_story, @get_main_story, @get_new_story, @get_story)
+    end
+  end
 
   @[Extern]
-  record ITextDocument2, lpVtbl : ITextDocument2Vtable* do
+  struct ITextDocument2
     GUID = LibC::GUID.new(0xc241f5e0_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextDocument2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextDocument2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4498,121 +4554,125 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextRange2Vtable,
-    query_interface : Proc(ITextRange2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextRange2*, UInt32),
-    release : Proc(ITextRange2*, UInt32),
-    get_type_info_count : Proc(ITextRange2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextRange2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextRange2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextRange2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextRange2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_char : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_char : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT),
-    get_duplicate : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    get_formatted_text : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    set_formatted_text : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT),
-    get_start : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_start : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT),
-    get_end : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_end : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT),
-    get_font : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    set_font : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT),
-    get_para : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    set_para : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT),
-    get_story_length : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_story_type : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    collapse : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT),
-    expand : Proc(ITextRange2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_index : Proc(ITextRange2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_index : Proc(ITextRange2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_range : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    in_range : Proc(ITextRange2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    in_story : Proc(ITextRange2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(ITextRange2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    select__ : Proc(ITextRange2*, Win32cr::Foundation::HRESULT),
-    start_of : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    end_of : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_while : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start_while : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end_while : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_until : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start_until : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end_until : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    find_text : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    find_text_start : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    find_text_end : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    delete : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    cut : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    copy : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    paste : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT),
-    can_paste : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    can_edit : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    change_case : Proc(ITextRange2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    get_point : Proc(ITextRange2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_point : Proc(ITextRange2*, Int32, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    scroll_into_view : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT),
-    get_embedded_object : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    move_left : Proc(ITextRange2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_right : Proc(ITextRange2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_up : Proc(ITextRange2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_down : Proc(ITextRange2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    home_key : Proc(ITextRange2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    end_key : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    type_text : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_cch : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_cells : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    get_column : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_duplicate2 : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    get_font2 : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    set_font2 : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT),
-    get_formatted_text2 : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    set_formatted_text2 : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT),
-    get_gravity : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_gravity : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT),
-    get_para2 : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    set_para2 : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT),
-    get_row : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    get_start_para : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_table : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT),
-    get_url : Proc(ITextRange2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_url : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_subrange : Proc(ITextRange2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    build_up_math : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT),
-    delete_subrange : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    find : Proc(ITextRange2*, Void*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_char2 : Proc(ITextRange2*, Int32*, Int32, Win32cr::Foundation::HRESULT),
-    get_drop_cap : Proc(ITextRange2*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_inline_object : Proc(ITextRange2*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITextRange2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_rect : Proc(ITextRange2*, Int32, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_subrange : Proc(ITextRange2*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_text2 : Proc(ITextRange2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    hex_to_unicode : Proc(ITextRange2*, Win32cr::Foundation::HRESULT),
-    insert_table : Proc(ITextRange2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    linearize : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT),
-    set_active_subrange : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_drop_cap : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_text2 : Proc(ITextRange2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    unicode_to_hex : Proc(ITextRange2*, Win32cr::Foundation::HRESULT),
-    set_inline_object : Proc(ITextRange2*, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_math_function_type : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    insert_image : Proc(ITextRange2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITextRange2Vtable
+    getter query_interface : Proc(ITextRange2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextRange2*, UInt32)
+    getter release : Proc(ITextRange2*, UInt32)
+    getter get_type_info_count : Proc(ITextRange2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextRange2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextRange2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextRange2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextRange2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_char : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_char : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_duplicate : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_formatted_text : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_start : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_start : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_end : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_end : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_font : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_font : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_para : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_para : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_story_length : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_story_type : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter collapse : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT)
+    getter expand : Proc(ITextRange2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(ITextRange2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_index : Proc(ITextRange2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_range : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter in_range : Proc(ITextRange2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter in_story : Proc(ITextRange2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(ITextRange2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(ITextRange2*, Win32cr::Foundation::HRESULT)
+    getter start_of : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_of : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_while : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start_while : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end_while : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_until : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start_until : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end_until : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text_start : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text_end : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter cut : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter paste : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT)
+    getter can_paste : Proc(ITextRange2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter can_edit : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter change_case : Proc(ITextRange2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter get_point : Proc(ITextRange2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_point : Proc(ITextRange2*, Int32, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter scroll_into_view : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_embedded_object : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_left : Proc(ITextRange2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_right : Proc(ITextRange2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_up : Proc(ITextRange2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_down : Proc(ITextRange2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter home_key : Proc(ITextRange2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_key : Proc(ITextRange2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter type_text : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_cch : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_cells : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_column : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_duplicate2 : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font2 : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_font2 : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text2 : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_formatted_text2 : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_gravity : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_gravity : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_para2 : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_para2 : Proc(ITextRange2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_row : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_start_para : Proc(ITextRange2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_table : Proc(ITextRange2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_url : Proc(ITextRange2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_url : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_subrange : Proc(ITextRange2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter build_up_math : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_subrange : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter find : Proc(ITextRange2*, Void*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_char2 : Proc(ITextRange2*, Int32*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_drop_cap : Proc(ITextRange2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_inline_object : Proc(ITextRange2*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITextRange2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_rect : Proc(ITextRange2*, Int32, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_subrange : Proc(ITextRange2*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_text2 : Proc(ITextRange2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter hex_to_unicode : Proc(ITextRange2*, Win32cr::Foundation::HRESULT)
+    getter insert_table : Proc(ITextRange2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter linearize : Proc(ITextRange2*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_active_subrange : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_drop_cap : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ITextRange2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_text2 : Proc(ITextRange2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter unicode_to_hex : Proc(ITextRange2*, Win32cr::Foundation::HRESULT)
+    getter set_inline_object : Proc(ITextRange2*, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_math_function_type : Proc(ITextRange2*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter insert_image : Proc(ITextRange2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_text, @set_text, @get_char, @set_char, @get_duplicate, @get_formatted_text, @set_formatted_text, @get_start, @set_start, @get_end, @set_end, @get_font, @set_font, @get_para, @set_para, @get_story_length, @get_story_type, @collapse, @expand, @get_index, @set_index, @set_range, @in_range, @in_story, @is_equal, @select__, @start_of, @end_of, @move, @move_start, @move_end, @move_while, @move_start_while, @move_end_while, @move_until, @move_start_until, @move_end_until, @find_text, @find_text_start, @find_text_end, @delete, @cut, @copy, @paste, @can_paste, @can_edit, @change_case, @get_point, @set_point, @scroll_into_view, @get_embedded_object, @get_flags, @set_flags, @get_type, @move_left, @move_right, @move_up, @move_down, @home_key, @end_key, @type_text, @get_cch, @get_cells, @get_column, @get_count, @get_duplicate2, @get_font2, @set_font2, @get_formatted_text2, @set_formatted_text2, @get_gravity, @set_gravity, @get_para2, @set_para2, @get_row, @get_start_para, @get_table, @get_url, @set_url, @add_subrange, @build_up_math, @delete_subrange, @find, @get_char2, @get_drop_cap, @get_inline_object, @get_property, @get_rect, @get_subrange, @get_text2, @hex_to_unicode, @insert_table, @linearize, @set_active_subrange, @set_drop_cap, @set_property, @set_text2, @unicode_to_hex, @set_inline_object, @get_math_function_type, @insert_image)
+    end
+  end
 
   @[Extern]
-  record ITextRange2, lpVtbl : ITextRange2Vtable* do
+  struct ITextRange2
     GUID = LibC::GUID.new(0xc241f5e2_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextRange2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextRange2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4941,121 +5001,125 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextSelection2Vtable,
-    query_interface : Proc(ITextSelection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextSelection2*, UInt32),
-    release : Proc(ITextSelection2*, UInt32),
-    get_type_info_count : Proc(ITextSelection2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextSelection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextSelection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextSelection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextSelection2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_char : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_char : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT),
-    get_duplicate : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    get_formatted_text : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    set_formatted_text : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT),
-    get_start : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_start : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT),
-    get_end : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_end : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT),
-    get_font : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    set_font : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT),
-    get_para : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    set_para : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT),
-    get_story_length : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_story_type : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    collapse : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT),
-    expand : Proc(ITextSelection2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_index : Proc(ITextSelection2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_index : Proc(ITextSelection2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_range : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    in_range : Proc(ITextSelection2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    in_story : Proc(ITextSelection2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(ITextSelection2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    select__ : Proc(ITextSelection2*, Win32cr::Foundation::HRESULT),
-    start_of : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    end_of : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_while : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start_while : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end_while : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_until : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_start_until : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_end_until : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    find_text : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    find_text_start : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    find_text_end : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT),
-    delete : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    cut : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    copy : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    paste : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT),
-    can_paste : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    can_edit : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    change_case : Proc(ITextSelection2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    get_point : Proc(ITextSelection2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_point : Proc(ITextSelection2*, Int32, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    scroll_into_view : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT),
-    get_embedded_object : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    move_left : Proc(ITextSelection2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_right : Proc(ITextSelection2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_up : Proc(ITextSelection2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    move_down : Proc(ITextSelection2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    home_key : Proc(ITextSelection2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    end_key : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    type_text : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_cch : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_cells : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    get_column : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_duplicate2 : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    get_font2 : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    set_font2 : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT),
-    get_formatted_text2 : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    set_formatted_text2 : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT),
-    get_gravity : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_gravity : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT),
-    get_para2 : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    set_para2 : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT),
-    get_row : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    get_start_para : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_table : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT),
-    get_url : Proc(ITextSelection2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_url : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_subrange : Proc(ITextSelection2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    build_up_math : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT),
-    delete_subrange : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    find : Proc(ITextSelection2*, Void*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_char2 : Proc(ITextSelection2*, Int32*, Int32, Win32cr::Foundation::HRESULT),
-    get_drop_cap : Proc(ITextSelection2*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_inline_object : Proc(ITextSelection2*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITextSelection2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_rect : Proc(ITextSelection2*, Int32, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_subrange : Proc(ITextSelection2*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_text2 : Proc(ITextSelection2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    hex_to_unicode : Proc(ITextSelection2*, Win32cr::Foundation::HRESULT),
-    insert_table : Proc(ITextSelection2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    linearize : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT),
-    set_active_subrange : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_drop_cap : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_text2 : Proc(ITextSelection2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    unicode_to_hex : Proc(ITextSelection2*, Win32cr::Foundation::HRESULT),
-    set_inline_object : Proc(ITextSelection2*, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_math_function_type : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    insert_image : Proc(ITextSelection2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITextSelection2Vtable
+    getter query_interface : Proc(ITextSelection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextSelection2*, UInt32)
+    getter release : Proc(ITextSelection2*, UInt32)
+    getter get_type_info_count : Proc(ITextSelection2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextSelection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextSelection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextSelection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextSelection2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_char : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_char : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_duplicate : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_formatted_text : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_start : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_start : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_end : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_end : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_font : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_font : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_para : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_para : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_story_length : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_story_type : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter collapse : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT)
+    getter expand : Proc(ITextSelection2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(ITextSelection2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_index : Proc(ITextSelection2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_range : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter in_range : Proc(ITextSelection2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter in_story : Proc(ITextSelection2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(ITextSelection2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter select__ : Proc(ITextSelection2*, Win32cr::Foundation::HRESULT)
+    getter start_of : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_of : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_while : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start_while : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end_while : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_until : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_start_until : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_end_until : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text_start : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_text_end : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter cut : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter paste : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT)
+    getter can_paste : Proc(ITextSelection2*, Win32cr::System::Variant::VARIANT*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter can_edit : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter change_case : Proc(ITextSelection2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter get_point : Proc(ITextSelection2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_point : Proc(ITextSelection2*, Int32, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter scroll_into_view : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_embedded_object : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_left : Proc(ITextSelection2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_right : Proc(ITextSelection2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_up : Proc(ITextSelection2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter move_down : Proc(ITextSelection2*, Int32, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter home_key : Proc(ITextSelection2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_key : Proc(ITextSelection2*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter type_text : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_cch : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_cells : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_column : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_duplicate2 : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_font2 : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_font2 : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text2 : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_formatted_text2 : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_gravity : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_gravity : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_para2 : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_para2 : Proc(ITextSelection2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_row : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_start_para : Proc(ITextSelection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_table : Proc(ITextSelection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_url : Proc(ITextSelection2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_url : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_subrange : Proc(ITextSelection2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter build_up_math : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_subrange : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter find : Proc(ITextSelection2*, Void*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_char2 : Proc(ITextSelection2*, Int32*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_drop_cap : Proc(ITextSelection2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_inline_object : Proc(ITextSelection2*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITextSelection2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_rect : Proc(ITextSelection2*, Int32, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_subrange : Proc(ITextSelection2*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_text2 : Proc(ITextSelection2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter hex_to_unicode : Proc(ITextSelection2*, Win32cr::Foundation::HRESULT)
+    getter insert_table : Proc(ITextSelection2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter linearize : Proc(ITextSelection2*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_active_subrange : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_drop_cap : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ITextSelection2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_text2 : Proc(ITextSelection2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter unicode_to_hex : Proc(ITextSelection2*, Win32cr::Foundation::HRESULT)
+    getter set_inline_object : Proc(ITextSelection2*, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_math_function_type : Proc(ITextSelection2*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter insert_image : Proc(ITextSelection2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_text, @set_text, @get_char, @set_char, @get_duplicate, @get_formatted_text, @set_formatted_text, @get_start, @set_start, @get_end, @set_end, @get_font, @set_font, @get_para, @set_para, @get_story_length, @get_story_type, @collapse, @expand, @get_index, @set_index, @set_range, @in_range, @in_story, @is_equal, @select__, @start_of, @end_of, @move, @move_start, @move_end, @move_while, @move_start_while, @move_end_while, @move_until, @move_start_until, @move_end_until, @find_text, @find_text_start, @find_text_end, @delete, @cut, @copy, @paste, @can_paste, @can_edit, @change_case, @get_point, @set_point, @scroll_into_view, @get_embedded_object, @get_flags, @set_flags, @get_type, @move_left, @move_right, @move_up, @move_down, @home_key, @end_key, @type_text, @get_cch, @get_cells, @get_column, @get_count, @get_duplicate2, @get_font2, @set_font2, @get_formatted_text2, @set_formatted_text2, @get_gravity, @set_gravity, @get_para2, @set_para2, @get_row, @get_start_para, @get_table, @get_url, @set_url, @add_subrange, @build_up_math, @delete_subrange, @find, @get_char2, @get_drop_cap, @get_inline_object, @get_property, @get_rect, @get_subrange, @get_text2, @hex_to_unicode, @insert_table, @linearize, @set_active_subrange, @set_drop_cap, @set_property, @set_text2, @unicode_to_hex, @set_inline_object, @get_math_function_type, @insert_image)
+    end
+  end
 
   @[Extern]
-  record ITextSelection2, lpVtbl : ITextSelection2Vtable* do
+  struct ITextSelection2
     GUID = LibC::GUID.new(0xc241f5e1_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextSelection2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextSelection2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5384,121 +5448,125 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextFont2Vtable,
-    query_interface : Proc(ITextFont2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextFont2*, UInt32),
-    release : Proc(ITextFont2*, UInt32),
-    get_type_info_count : Proc(ITextFont2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextFont2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextFont2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextFont2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_duplicate : Proc(ITextFont2*, Void**, Win32cr::Foundation::HRESULT),
-    set_duplicate : Proc(ITextFont2*, Void*, Win32cr::Foundation::HRESULT),
-    can_change : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(ITextFont2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ITextFont2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    get_style : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_style : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_all_caps : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_all_caps : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_animation : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_animation : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_back_color : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_back_color : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_bold : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_bold : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_emboss : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_emboss : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_fore_color : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_fore_color : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_hidden : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_hidden : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_engrave : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_engrave : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_italic : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_italic : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_kerning : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_kerning : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT),
-    get_language_id : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_language_id : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ITextFont2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(ITextFont2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_outline : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_outline : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_position : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_position : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT),
-    get_protected : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_protected : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_shadow : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_shadow : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_size : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT),
-    get_small_caps : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_small_caps : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_spacing : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_spacing : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT),
-    get_strike_through : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_strike_through : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_subscript : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_subscript : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_superscript : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_superscript : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_underline : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_underline : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_weight : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_weight : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_auto_ligatures : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_auto_ligatures : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_autospace_alpha : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_autospace_alpha : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_autospace_numeric : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_autospace_numeric : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_autospace_parens : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_autospace_parens : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_char_rep : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_char_rep : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_compression_mode : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_compression_mode : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_cookie : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cookie : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_double_strike : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_double_strike : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_duplicate2 : Proc(ITextFont2*, Void**, Win32cr::Foundation::HRESULT),
-    set_duplicate2 : Proc(ITextFont2*, Void*, Win32cr::Foundation::HRESULT),
-    get_link_type : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_math_zone : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_math_zone : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_mod_width_pairs : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_mod_width_pairs : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_mod_width_space : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_mod_width_space : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_old_numbers : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_old_numbers : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_overlapping : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_overlapping : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_position_sub_super : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_position_sub_super : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_scaling : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_scaling : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_space_extension : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_space_extension : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT),
-    get_underline_position_mode : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_underline_position_mode : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT),
-    get_effects : Proc(ITextFont2*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_effects2 : Proc(ITextFont2*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITextFont2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_property_info : Proc(ITextFont2*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal2 : Proc(ITextFont2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    set_effects : Proc(ITextFont2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_effects2 : Proc(ITextFont2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ITextFont2*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITextFont2Vtable
+    getter query_interface : Proc(ITextFont2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextFont2*, UInt32)
+    getter release : Proc(ITextFont2*, UInt32)
+    getter get_type_info_count : Proc(ITextFont2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextFont2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextFont2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextFont2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_duplicate : Proc(ITextFont2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_duplicate : Proc(ITextFont2*, Void*, Win32cr::Foundation::HRESULT)
+    getter can_change : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(ITextFont2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ITextFont2*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter get_style : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_style : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_all_caps : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_all_caps : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_animation : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_animation : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_back_color : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_back_color : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_bold : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_bold : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_emboss : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_emboss : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_fore_color : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_fore_color : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_hidden : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_hidden : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_engrave : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_engrave : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_italic : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_italic : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_kerning : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_kerning : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_language_id : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_language_id : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ITextFont2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(ITextFont2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_outline : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_outline : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_position : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_position : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_protected : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_protected : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_shadow : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_shadow : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_small_caps : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_small_caps : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_spacing : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_spacing : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_strike_through : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_strike_through : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_subscript : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_subscript : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_superscript : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_superscript : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_underline : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_underline : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_weight : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_weight : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_auto_ligatures : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_auto_ligatures : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_autospace_alpha : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_autospace_alpha : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_autospace_numeric : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_autospace_numeric : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_autospace_parens : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_autospace_parens : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_char_rep : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_char_rep : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_compression_mode : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_compression_mode : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cookie : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cookie : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_double_strike : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_double_strike : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_duplicate2 : Proc(ITextFont2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_duplicate2 : Proc(ITextFont2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_link_type : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_math_zone : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_math_zone : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_mod_width_pairs : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_mod_width_pairs : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_mod_width_space : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_mod_width_space : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_old_numbers : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_old_numbers : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_overlapping : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_overlapping : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_position_sub_super : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_position_sub_super : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_scaling : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_scaling : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_space_extension : Proc(ITextFont2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_space_extension : Proc(ITextFont2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_underline_position_mode : Proc(ITextFont2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_underline_position_mode : Proc(ITextFont2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_effects : Proc(ITextFont2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_effects2 : Proc(ITextFont2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITextFont2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_property_info : Proc(ITextFont2*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal2 : Proc(ITextFont2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_effects : Proc(ITextFont2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_effects2 : Proc(ITextFont2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ITextFont2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_duplicate, @set_duplicate, @can_change, @is_equal, @reset, @get_style, @set_style, @get_all_caps, @set_all_caps, @get_animation, @set_animation, @get_back_color, @set_back_color, @get_bold, @set_bold, @get_emboss, @set_emboss, @get_fore_color, @set_fore_color, @get_hidden, @set_hidden, @get_engrave, @set_engrave, @get_italic, @set_italic, @get_kerning, @set_kerning, @get_language_id, @set_language_id, @get_name, @set_name, @get_outline, @set_outline, @get_position, @set_position, @get_protected, @set_protected, @get_shadow, @set_shadow, @get_size, @set_size, @get_small_caps, @set_small_caps, @get_spacing, @set_spacing, @get_strike_through, @set_strike_through, @get_subscript, @set_subscript, @get_superscript, @set_superscript, @get_underline, @set_underline, @get_weight, @set_weight, @get_count, @get_auto_ligatures, @set_auto_ligatures, @get_autospace_alpha, @set_autospace_alpha, @get_autospace_numeric, @set_autospace_numeric, @get_autospace_parens, @set_autospace_parens, @get_char_rep, @set_char_rep, @get_compression_mode, @set_compression_mode, @get_cookie, @set_cookie, @get_double_strike, @set_double_strike, @get_duplicate2, @set_duplicate2, @get_link_type, @get_math_zone, @set_math_zone, @get_mod_width_pairs, @set_mod_width_pairs, @get_mod_width_space, @set_mod_width_space, @get_old_numbers, @set_old_numbers, @get_overlapping, @set_overlapping, @get_position_sub_super, @set_position_sub_super, @get_scaling, @set_scaling, @get_space_extension, @set_space_extension, @get_underline_position_mode, @set_underline_position_mode, @get_effects, @get_effects2, @get_property, @get_property_info, @is_equal2, @set_effects, @set_effects2, @set_property)
+    end
+  end
 
   @[Extern]
-  record ITextFont2, lpVtbl : ITextFont2Vtable* do
+  struct ITextFont2
     GUID = LibC::GUID.new(0xc241f5e3_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextFont2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextFont2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5827,84 +5895,88 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextPara2Vtable,
-    query_interface : Proc(ITextPara2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextPara2*, UInt32),
-    release : Proc(ITextPara2*, UInt32),
-    get_type_info_count : Proc(ITextPara2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextPara2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextPara2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextPara2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_duplicate : Proc(ITextPara2*, Void**, Win32cr::Foundation::HRESULT),
-    set_duplicate : Proc(ITextPara2*, Void*, Win32cr::Foundation::HRESULT),
-    can_change : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(ITextPara2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_style : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_style : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_alignment : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_alignment : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_hyphenation : Proc(ITextPara2*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT),
-    set_hyphenation : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_first_line_indent : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT),
-    get_keep_together : Proc(ITextPara2*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT),
-    set_keep_together : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_keep_with_next : Proc(ITextPara2*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT),
-    set_keep_with_next : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_left_indent : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT),
-    get_line_spacing : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT),
-    get_line_spacing_rule : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_list_alignment : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_list_alignment : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_list_level_index : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_list_level_index : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_list_start : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_list_start : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_list_tab : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_list_tab : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT),
-    get_list_type : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_list_type : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_no_line_number : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_no_line_number : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_page_break_before : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_page_break_before : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_right_indent : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_right_indent : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT),
-    set_indents : Proc(ITextPara2*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    set_line_spacing : Proc(ITextPara2*, Int32, Float32, Win32cr::Foundation::HRESULT),
-    get_space_after : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_space_after : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT),
-    get_space_before : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT),
-    set_space_before : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT),
-    get_widow_control : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_widow_control : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_tab_count : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    add_tab : Proc(ITextPara2*, Float32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    clear_all_tabs : Proc(ITextPara2*, Win32cr::Foundation::HRESULT),
-    delete_tab : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT),
-    get_tab : Proc(ITextPara2*, Int32, Float32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_borders : Proc(ITextPara2*, Void**, Win32cr::Foundation::HRESULT),
-    get_duplicate2 : Proc(ITextPara2*, Void**, Win32cr::Foundation::HRESULT),
-    set_duplicate2 : Proc(ITextPara2*, Void*, Win32cr::Foundation::HRESULT),
-    get_font_alignment : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_font_alignment : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_hanging_punctuation : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_hanging_punctuation : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_snap_to_grid : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_snap_to_grid : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_trim_punctuation_at_start : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_trim_punctuation_at_start : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT),
-    get_effects : Proc(ITextPara2*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITextPara2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    is_equal2 : Proc(ITextPara2*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    set_effects : Proc(ITextPara2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ITextPara2*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITextPara2Vtable
+    getter query_interface : Proc(ITextPara2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextPara2*, UInt32)
+    getter release : Proc(ITextPara2*, UInt32)
+    getter get_type_info_count : Proc(ITextPara2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextPara2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextPara2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextPara2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_duplicate : Proc(ITextPara2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_duplicate : Proc(ITextPara2*, Void*, Win32cr::Foundation::HRESULT)
+    getter can_change : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(ITextPara2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_style : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_style : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_alignment : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_alignment : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_hyphenation : Proc(ITextPara2*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT)
+    getter set_hyphenation : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_first_line_indent : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_keep_together : Proc(ITextPara2*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT)
+    getter set_keep_together : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_keep_with_next : Proc(ITextPara2*, Win32cr::UI::Controls::RichEdit::Tomconstants*, Win32cr::Foundation::HRESULT)
+    getter set_keep_with_next : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_left_indent : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_line_spacing_rule : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_list_alignment : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_list_alignment : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_list_level_index : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_list_level_index : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_list_start : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_list_start : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_list_tab : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_list_tab : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_list_type : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_list_type : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_no_line_number : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_no_line_number : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_page_break_before : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_page_break_before : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_right_indent : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_right_indent : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_indents : Proc(ITextPara2*, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_line_spacing : Proc(ITextPara2*, Int32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_space_after : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_space_after : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_space_before : Proc(ITextPara2*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_space_before : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_widow_control : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_widow_control : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_tab_count : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add_tab : Proc(ITextPara2*, Float32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter clear_all_tabs : Proc(ITextPara2*, Win32cr::Foundation::HRESULT)
+    getter delete_tab : Proc(ITextPara2*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_tab : Proc(ITextPara2*, Int32, Float32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_borders : Proc(ITextPara2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_duplicate2 : Proc(ITextPara2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_duplicate2 : Proc(ITextPara2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_font_alignment : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_font_alignment : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_hanging_punctuation : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_hanging_punctuation : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_snap_to_grid : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_snap_to_grid : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_trim_punctuation_at_start : Proc(ITextPara2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_trim_punctuation_at_start : Proc(ITextPara2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_effects : Proc(ITextPara2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITextPara2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_equal2 : Proc(ITextPara2*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_effects : Proc(ITextPara2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ITextPara2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_duplicate, @set_duplicate, @can_change, @is_equal, @reset, @get_style, @set_style, @get_alignment, @set_alignment, @get_hyphenation, @set_hyphenation, @get_first_line_indent, @get_keep_together, @set_keep_together, @get_keep_with_next, @set_keep_with_next, @get_left_indent, @get_line_spacing, @get_line_spacing_rule, @get_list_alignment, @set_list_alignment, @get_list_level_index, @set_list_level_index, @get_list_start, @set_list_start, @get_list_tab, @set_list_tab, @get_list_type, @set_list_type, @get_no_line_number, @set_no_line_number, @get_page_break_before, @set_page_break_before, @get_right_indent, @set_right_indent, @set_indents, @set_line_spacing, @get_space_after, @set_space_after, @get_space_before, @set_space_before, @get_widow_control, @set_widow_control, @get_tab_count, @add_tab, @clear_all_tabs, @delete_tab, @get_tab, @get_borders, @get_duplicate2, @set_duplicate2, @get_font_alignment, @set_font_alignment, @get_hanging_punctuation, @set_hanging_punctuation, @get_snap_to_grid, @set_snap_to_grid, @get_trim_punctuation_at_start, @set_trim_punctuation_at_start, @get_effects, @get_property, @is_equal2, @set_effects, @set_property)
+    end
+  end
 
   @[Extern]
-  record ITextPara2, lpVtbl : ITextPara2Vtable* do
+  struct ITextPara2
     GUID = LibC::GUID.new(0xc241f5e4_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextPara2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextPara2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6122,24 +6194,28 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextStoryRanges2Vtable,
-    query_interface : Proc(ITextStoryRanges2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoryRanges2*, UInt32),
-    release : Proc(ITextStoryRanges2*, UInt32),
-    get_type_info_count : Proc(ITextStoryRanges2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextStoryRanges2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextStoryRanges2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextStoryRanges2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    _new_enum : Proc(ITextStoryRanges2*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ITextStoryRanges2*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ITextStoryRanges2*, Int32*, Win32cr::Foundation::HRESULT),
-    item2 : Proc(ITextStoryRanges2*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoryRanges2Vtable
+    getter query_interface : Proc(ITextStoryRanges2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoryRanges2*, UInt32)
+    getter release : Proc(ITextStoryRanges2*, UInt32)
+    getter get_type_info_count : Proc(ITextStoryRanges2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextStoryRanges2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextStoryRanges2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextStoryRanges2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter _new_enum : Proc(ITextStoryRanges2*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ITextStoryRanges2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ITextStoryRanges2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item2 : Proc(ITextStoryRanges2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @_new_enum, @item, @get_count, @item2)
+    end
+  end
 
   @[Extern]
-  record ITextStoryRanges2, lpVtbl : ITextStoryRanges2Vtable* do
+  struct ITextStoryRanges2
     GUID = LibC::GUID.new(0xc241f5e5_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextStoryRanges2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoryRanges2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6177,28 +6253,32 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextStoryVtable,
-    query_interface : Proc(ITextStory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStory*, UInt32),
-    release : Proc(ITextStory*, UInt32),
-    get_active : Proc(ITextStory*, Int32*, Win32cr::Foundation::HRESULT),
-    set_active : Proc(ITextStory*, Int32, Win32cr::Foundation::HRESULT),
-    get_display : Proc(ITextStory*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(ITextStory*, Int32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ITextStory*, Int32*, Win32cr::Foundation::HRESULT),
-    set_type : Proc(ITextStory*, Int32, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITextStory*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_range : Proc(ITextStory*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextStory*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_formatted_text : Proc(ITextStory*, Void*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ITextStory*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITextStory*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoryVtable
+    getter query_interface : Proc(ITextStory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStory*, UInt32)
+    getter release : Proc(ITextStory*, UInt32)
+    getter get_active : Proc(ITextStory*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_active : Proc(ITextStory*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_display : Proc(ITextStory*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(ITextStory*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ITextStory*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_type : Proc(ITextStory*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITextStory*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_range : Proc(ITextStory*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextStory*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_formatted_text : Proc(ITextStory*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ITextStory*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITextStory*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_active, @set_active, @get_display, @get_index, @get_type, @set_type, @get_property, @get_range, @get_text, @set_formatted_text, @set_property, @set_text)
+    end
+  end
 
   @[Extern]
-  record ITextStory, lpVtbl : ITextStoryVtable* do
+  struct ITextStory
     GUID = LibC::GUID.new(0xc241f5f3_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextStoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6248,37 +6328,41 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextStringsVtable,
-    query_interface : Proc(ITextStrings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStrings*, UInt32),
-    release : Proc(ITextStrings*, UInt32),
-    get_type_info_count : Proc(ITextStrings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextStrings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextStrings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextStrings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    item : Proc(ITextStrings*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ITextStrings*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(ITextStrings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    append : Proc(ITextStrings*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    cat2 : Proc(ITextStrings*, Int32, Win32cr::Foundation::HRESULT),
-    cat_top2 : Proc(ITextStrings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete_range : Proc(ITextStrings*, Void*, Win32cr::Foundation::HRESULT),
-    encode_function : Proc(ITextStrings*, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Void*, Win32cr::Foundation::HRESULT),
-    get_cch : Proc(ITextStrings*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    insert_null_str : Proc(ITextStrings*, Int32, Win32cr::Foundation::HRESULT),
-    move_boundary : Proc(ITextStrings*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    prefix_top : Proc(ITextStrings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove : Proc(ITextStrings*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_formatted_text : Proc(ITextStrings*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    set_op_cp : Proc(ITextStrings*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    suffix_top : Proc(ITextStrings*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    swap : Proc(ITextStrings*, Win32cr::Foundation::HRESULT)
-
+  struct ITextStringsVtable
+    getter query_interface : Proc(ITextStrings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStrings*, UInt32)
+    getter release : Proc(ITextStrings*, UInt32)
+    getter get_type_info_count : Proc(ITextStrings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextStrings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextStrings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextStrings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ITextStrings*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ITextStrings*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ITextStrings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter append : Proc(ITextStrings*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter cat2 : Proc(ITextStrings*, Int32, Win32cr::Foundation::HRESULT)
+    getter cat_top2 : Proc(ITextStrings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete_range : Proc(ITextStrings*, Void*, Win32cr::Foundation::HRESULT)
+    getter encode_function : Proc(ITextStrings*, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_cch : Proc(ITextStrings*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter insert_null_str : Proc(ITextStrings*, Int32, Win32cr::Foundation::HRESULT)
+    getter move_boundary : Proc(ITextStrings*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter prefix_top : Proc(ITextStrings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ITextStrings*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_formatted_text : Proc(ITextStrings*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_op_cp : Proc(ITextStrings*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter suffix_top : Proc(ITextStrings*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter swap : Proc(ITextStrings*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @item, @get_count, @add, @append, @cat2, @cat_top2, @delete_range, @encode_function, @get_cch, @insert_null_str, @move_boundary, @prefix_top, @remove, @set_formatted_text, @set_op_cp, @suffix_top, @swap)
+    end
+  end
 
   @[Extern]
-  record ITextStrings, lpVtbl : ITextStringsVtable* do
+  struct ITextStrings
     GUID = LibC::GUID.new(0xc241f5e7_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextStringsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStrings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6355,66 +6439,70 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextRowVtable,
-    query_interface : Proc(ITextRow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextRow*, UInt32),
-    release : Proc(ITextRow*, UInt32),
-    get_type_info_count : Proc(ITextRow*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextRow*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextRow*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextRow*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_alignment : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_alignment : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_count : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_count : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_count_cache : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_count_cache : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_index : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_index : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_margin : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_margin : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_height : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_height : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_indent : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_indent : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_keep_together : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_keep_together : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_keep_with_next : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_keep_with_next : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_nest_level : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    get_rtl : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_rtl : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_alignment : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_alignment : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_color_back : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_color_back : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_color_fore : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_color_fore : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_merge_flags : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_merge_flags : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_shading : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_shading : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_vertical_text : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_vertical_text : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_width : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_width : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    get_cell_border_colors : Proc(ITextRow*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_cell_border_widths : Proc(ITextRow*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_cell_border_colors : Proc(ITextRow*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_cell_border_widths : Proc(ITextRow*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    apply : Proc(ITextRow*, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    can_change : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITextRow*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    insert : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(ITextRow*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ITextRow*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITextRowVtable
+    getter query_interface : Proc(ITextRow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextRow*, UInt32)
+    getter release : Proc(ITextRow*, UInt32)
+    getter get_type_info_count : Proc(ITextRow*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextRow*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextRow*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextRow*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_alignment : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_alignment : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_count : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_count : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_count_cache : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_count_cache : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_index : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_index : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_margin : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_margin : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_height : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_height : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_indent : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_indent : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_keep_together : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_keep_together : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_keep_with_next : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_keep_with_next : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_nest_level : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_rtl : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_rtl : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_alignment : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_alignment : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_color_back : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_color_back : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_color_fore : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_color_fore : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_merge_flags : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_merge_flags : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_shading : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_shading : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_vertical_text : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_vertical_text : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_width : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_width : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_cell_border_colors : Proc(ITextRow*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_cell_border_widths : Proc(ITextRow*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_cell_border_colors : Proc(ITextRow*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_cell_border_widths : Proc(ITextRow*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter apply : Proc(ITextRow*, Int32, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter can_change : Proc(ITextRow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITextRow*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter insert : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(ITextRow*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ITextRow*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ITextRow*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_alignment, @set_alignment, @get_cell_count, @set_cell_count, @get_cell_count_cache, @set_cell_count_cache, @get_cell_index, @set_cell_index, @get_cell_margin, @set_cell_margin, @get_height, @set_height, @get_indent, @set_indent, @get_keep_together, @set_keep_together, @get_keep_with_next, @set_keep_with_next, @get_nest_level, @get_rtl, @set_rtl, @get_cell_alignment, @set_cell_alignment, @get_cell_color_back, @set_cell_color_back, @get_cell_color_fore, @set_cell_color_fore, @get_cell_merge_flags, @set_cell_merge_flags, @get_cell_shading, @set_cell_shading, @get_cell_vertical_text, @set_cell_vertical_text, @get_cell_width, @set_cell_width, @get_cell_border_colors, @get_cell_border_widths, @set_cell_border_colors, @set_cell_border_widths, @apply, @can_change, @get_property, @insert, @is_equal, @reset, @set_property)
+    end
+  end
 
   @[Extern]
-  record ITextRow, lpVtbl : ITextRowVtable* do
+  struct ITextRow
     GUID = LibC::GUID.new(0xc241f5ef_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextRowVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextRow*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6578,20 +6666,24 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextDisplaysVtable,
-    query_interface : Proc(ITextDisplays*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextDisplays*, UInt32),
-    release : Proc(ITextDisplays*, UInt32),
-    get_type_info_count : Proc(ITextDisplays*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextDisplays*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextDisplays*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextDisplays*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITextDisplaysVtable
+    getter query_interface : Proc(ITextDisplays*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextDisplays*, UInt32)
+    getter release : Proc(ITextDisplays*, UInt32)
+    getter get_type_info_count : Proc(ITextDisplays*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextDisplays*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextDisplays*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextDisplays*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ITextDisplays, lpVtbl : ITextDisplaysVtable* do
+  struct ITextDisplays
     GUID = LibC::GUID.new(0xc241f5f2_u32, 0x7206_u16, 0x11d8_u16, StaticArray[0xa2_u8, 0xc7_u8, 0x0_u8, 0xa0_u8, 0xd1_u8, 0xd6_u8, 0xc6_u8, 0xb3_u8])
+    getter lpVtbl : ITextDisplaysVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextDisplays*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6617,63 +6709,67 @@ module Win32cr::UI::Controls::RichEdit
   end
 
   @[Extern]
-
-  record ITextDocument2OldVtable,
-    query_interface : Proc(ITextDocument2Old*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextDocument2Old*, UInt32),
-    release : Proc(ITextDocument2Old*, UInt32),
-    get_type_info_count : Proc(ITextDocument2Old*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ITextDocument2Old*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ITextDocument2Old*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ITextDocument2Old*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(ITextDocument2Old*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT),
-    get_story_count : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT),
-    get_story_ranges : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT),
-    get_saved : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT),
-    set_saved : Proc(ITextDocument2Old*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT),
-    get_default_tab_stop : Proc(ITextDocument2Old*, Float32*, Win32cr::Foundation::HRESULT),
-    set_default_tab_stop : Proc(ITextDocument2Old*, Float32, Win32cr::Foundation::HRESULT),
-    new : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT),
-    open : Proc(ITextDocument2Old*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    save : Proc(ITextDocument2Old*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT),
-    freeze : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT),
-    unfreeze : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT),
-    begin_edit_collection : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT),
-    end_edit_collection : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT),
-    undo : Proc(ITextDocument2Old*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    redo : Proc(ITextDocument2Old*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    range : Proc(ITextDocument2Old*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    range_from_point : Proc(ITextDocument2Old*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    attach_msg_filter : Proc(ITextDocument2Old*, Void*, Win32cr::Foundation::HRESULT),
-    set_effect_color : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT),
-    get_effect_color : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT),
-    get_caret_type : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT),
-    set_caret_type : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT),
-    get_imm_context : Proc(ITextDocument2Old*, Int64*, Win32cr::Foundation::HRESULT),
-    release_imm_context : Proc(ITextDocument2Old*, Int64, Win32cr::Foundation::HRESULT),
-    get_preferred_font : Proc(ITextDocument2Old*, Int32, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_notification_mode : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT),
-    set_notification_mode : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT),
-    get_client_rect : Proc(ITextDocument2Old*, Int32, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_selection2 : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT),
-    get_window : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT),
-    get_fe_flags : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT),
-    update_window : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT),
-    check_text_limit : Proc(ITextDocument2Old*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    ime_in_progress : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT),
-    sys_beep : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT),
-    update : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT),
-    notify : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT),
-    get_document_font : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT),
-    get_document_para : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT),
-    get_call_manager : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT),
-    release_call_manager : Proc(ITextDocument2Old*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITextDocument2OldVtable
+    getter query_interface : Proc(ITextDocument2Old*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextDocument2Old*, UInt32)
+    getter release : Proc(ITextDocument2Old*, UInt32)
+    getter get_type_info_count : Proc(ITextDocument2Old*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ITextDocument2Old*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ITextDocument2Old*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ITextDocument2Old*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(ITextDocument2Old*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_story_count : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_story_ranges : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_saved : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_saved : Proc(ITextDocument2Old*, Win32cr::UI::Controls::RichEdit::Tomconstants, Win32cr::Foundation::HRESULT)
+    getter get_default_tab_stop : Proc(ITextDocument2Old*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_default_tab_stop : Proc(ITextDocument2Old*, Float32, Win32cr::Foundation::HRESULT)
+    getter new : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(ITextDocument2Old*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter save : Proc(ITextDocument2Old*, Win32cr::System::Variant::VARIANT*, Win32cr::UI::Controls::RichEdit::Tomconstants, Int32, Win32cr::Foundation::HRESULT)
+    getter freeze : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT)
+    getter unfreeze : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT)
+    getter begin_edit_collection : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT)
+    getter end_edit_collection : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT)
+    getter undo : Proc(ITextDocument2Old*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter redo : Proc(ITextDocument2Old*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter range : Proc(ITextDocument2Old*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter range_from_point : Proc(ITextDocument2Old*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter attach_msg_filter : Proc(ITextDocument2Old*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_effect_color : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
+    getter get_effect_color : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    getter get_caret_type : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_caret_type : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_imm_context : Proc(ITextDocument2Old*, Int64*, Win32cr::Foundation::HRESULT)
+    getter release_imm_context : Proc(ITextDocument2Old*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_preferred_font : Proc(ITextDocument2Old*, Int32, Int32, Int32, Int32, Int32, Win32cr::Foundation::BSTR*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_notification_mode : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_notification_mode : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_client_rect : Proc(ITextDocument2Old*, Int32, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_selection2 : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_window : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_fe_flags : Proc(ITextDocument2Old*, Int32*, Win32cr::Foundation::HRESULT)
+    getter update_window : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT)
+    getter check_text_limit : Proc(ITextDocument2Old*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter ime_in_progress : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT)
+    getter sys_beep : Proc(ITextDocument2Old*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(ITextDocument2Old*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_document_font : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_document_para : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_call_manager : Proc(ITextDocument2Old*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_call_manager : Proc(ITextDocument2Old*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @get_selection, @get_story_count, @get_story_ranges, @get_saved, @set_saved, @get_default_tab_stop, @set_default_tab_stop, @new, @open, @save, @freeze, @unfreeze, @begin_edit_collection, @end_edit_collection, @undo, @redo, @range, @range_from_point, @attach_msg_filter, @set_effect_color, @get_effect_color, @get_caret_type, @set_caret_type, @get_imm_context, @release_imm_context, @get_preferred_font, @get_notification_mode, @set_notification_mode, @get_client_rect, @get_selection2, @get_window, @get_fe_flags, @update_window, @check_text_limit, @ime_in_progress, @sys_beep, @update, @notify, @get_document_font, @get_document_para, @get_call_manager, @release_call_manager)
+    end
+  end
 
   @[Extern]
-  record ITextDocument2Old, lpVtbl : ITextDocument2OldVtable* do
+  struct ITextDocument2Old
     GUID = LibC::GUID.new(0x1c25500_u32, 0x4268_u16, 0x11d1_u16, StaticArray[0x88_u8, 0x3a_u8, 0x3c_u8, 0x8b_u8, 0x0_u8, 0xc1_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ITextDocument2OldVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextDocument2Old*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

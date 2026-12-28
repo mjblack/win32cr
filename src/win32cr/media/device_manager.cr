@@ -671,20 +671,24 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMMetaDataVtable,
-    query_interface : Proc(IWMDMMetaData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMMetaData*, UInt32),
-    release : Proc(IWMDMMetaData*, UInt32),
-    add_item : Proc(IWMDMMetaData*, Win32cr::Media::DeviceManager::WMDM_TAG_DATATYPE, Win32cr::Foundation::PWSTR, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    query_by_name : Proc(IWMDMMetaData*, Win32cr::Foundation::PWSTR, Win32cr::Media::DeviceManager::WMDM_TAG_DATATYPE*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    query_by_index : Proc(IWMDMMetaData*, UInt32, UInt16**, Win32cr::Media::DeviceManager::WMDM_TAG_DATATYPE*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item_count : Proc(IWMDMMetaData*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMMetaDataVtable
+    getter query_interface : Proc(IWMDMMetaData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMMetaData*, UInt32)
+    getter release : Proc(IWMDMMetaData*, UInt32)
+    getter add_item : Proc(IWMDMMetaData*, Win32cr::Media::DeviceManager::WMDM_TAG_DATATYPE, Win32cr::Foundation::PWSTR, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_by_name : Proc(IWMDMMetaData*, Win32cr::Foundation::PWSTR, Win32cr::Media::DeviceManager::WMDM_TAG_DATATYPE*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter query_by_index : Proc(IWMDMMetaData*, UInt32, UInt16**, Win32cr::Media::DeviceManager::WMDM_TAG_DATATYPE*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item_count : Proc(IWMDMMetaData*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_item, @query_by_name, @query_by_index, @get_item_count)
+    end
+  end
 
   @[Extern]
-  record IWMDMMetaData, lpVtbl : IWMDMMetaDataVtable* do
+  struct IWMDMMetaData
     GUID = LibC::GUID.new(0xec3b0663_u32, 0x951_u16, 0x460a_u16, StaticArray[0x9a_u8, 0x80_u8, 0xd_u8, 0xce_u8, 0xed_u8, 0x3c_u8, 0x4_u8, 0x3c_u8])
+    getter lpVtbl : IWMDMMetaDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMMetaData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -710,19 +714,23 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDeviceManagerVtable,
-    query_interface : Proc(IWMDeviceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDeviceManager*, UInt32),
-    release : Proc(IWMDeviceManager*, UInt32),
-    get_revision : Proc(IWMDeviceManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_count : Proc(IWMDeviceManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_devices : Proc(IWMDeviceManager*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMDeviceManagerVtable
+    getter query_interface : Proc(IWMDeviceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDeviceManager*, UInt32)
+    getter release : Proc(IWMDeviceManager*, UInt32)
+    getter get_revision : Proc(IWMDeviceManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_count : Proc(IWMDeviceManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IWMDeviceManager*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_revision, @get_device_count, @enum_devices)
+    end
+  end
 
   @[Extern]
-  record IWMDeviceManager, lpVtbl : IWMDeviceManagerVtable* do
+  struct IWMDeviceManager
     GUID = LibC::GUID.new(0x1dcb3a00_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDeviceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDeviceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -745,22 +753,26 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDeviceManager2Vtable,
-    query_interface : Proc(IWMDeviceManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDeviceManager2*, UInt32),
-    release : Proc(IWMDeviceManager2*, UInt32),
-    get_revision : Proc(IWMDeviceManager2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_count : Proc(IWMDeviceManager2*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_devices : Proc(IWMDeviceManager2*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_from_canonical_name : Proc(IWMDeviceManager2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_devices2 : Proc(IWMDeviceManager2*, Void**, Win32cr::Foundation::HRESULT),
-    reinitialize : Proc(IWMDeviceManager2*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDeviceManager2Vtable
+    getter query_interface : Proc(IWMDeviceManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDeviceManager2*, UInt32)
+    getter release : Proc(IWMDeviceManager2*, UInt32)
+    getter get_revision : Proc(IWMDeviceManager2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_count : Proc(IWMDeviceManager2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IWMDeviceManager2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_from_canonical_name : Proc(IWMDeviceManager2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_devices2 : Proc(IWMDeviceManager2*, Void**, Win32cr::Foundation::HRESULT)
+    getter reinitialize : Proc(IWMDeviceManager2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_revision, @get_device_count, @enum_devices, @get_device_from_canonical_name, @enum_devices2, @reinitialize)
+    end
+  end
 
   @[Extern]
-  record IWMDeviceManager2, lpVtbl : IWMDeviceManager2Vtable* do
+  struct IWMDeviceManager2
     GUID = LibC::GUID.new(0x923e5249_u32, 0x8731_u16, 0x4c5b_u16, StaticArray[0x9b_u8, 0x1c_u8, 0xb8_u8, 0xb6_u8, 0xb_u8, 0x6e_u8, 0x46_u8, 0xaf_u8])
+    getter lpVtbl : IWMDeviceManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDeviceManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -792,23 +804,27 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDeviceManager3Vtable,
-    query_interface : Proc(IWMDeviceManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDeviceManager3*, UInt32),
-    release : Proc(IWMDeviceManager3*, UInt32),
-    get_revision : Proc(IWMDeviceManager3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_count : Proc(IWMDeviceManager3*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_devices : Proc(IWMDeviceManager3*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_from_canonical_name : Proc(IWMDeviceManager3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_devices2 : Proc(IWMDeviceManager3*, Void**, Win32cr::Foundation::HRESULT),
-    reinitialize : Proc(IWMDeviceManager3*, Win32cr::Foundation::HRESULT),
-    set_device_enum_preference : Proc(IWMDeviceManager3*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWMDeviceManager3Vtable
+    getter query_interface : Proc(IWMDeviceManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDeviceManager3*, UInt32)
+    getter release : Proc(IWMDeviceManager3*, UInt32)
+    getter get_revision : Proc(IWMDeviceManager3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_count : Proc(IWMDeviceManager3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IWMDeviceManager3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_from_canonical_name : Proc(IWMDeviceManager3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_devices2 : Proc(IWMDeviceManager3*, Void**, Win32cr::Foundation::HRESULT)
+    getter reinitialize : Proc(IWMDeviceManager3*, Win32cr::Foundation::HRESULT)
+    getter set_device_enum_preference : Proc(IWMDeviceManager3*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_revision, @get_device_count, @enum_devices, @get_device_from_canonical_name, @enum_devices2, @reinitialize, @set_device_enum_preference)
+    end
+  end
 
   @[Extern]
-  record IWMDeviceManager3, lpVtbl : IWMDeviceManager3Vtable* do
+  struct IWMDeviceManager3
     GUID = LibC::GUID.new(0xaf185c41_u32, 0x100d_u16, 0x46ed_u16, StaticArray[0xbe_u8, 0x2e_u8, 0x9c_u8, 0xe8_u8, 0xc4_u8, 0x45_u8, 0x94_u8, 0xef_u8])
+    getter lpVtbl : IWMDeviceManager3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDeviceManager3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -843,23 +859,27 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMStorageGlobalsVtable,
-    query_interface : Proc(IWMDMStorageGlobals*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMStorageGlobals*, UInt32),
-    release : Proc(IWMDMStorageGlobals*, UInt32),
-    get_capabilities : Proc(IWMDMStorageGlobals*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serial_number : Proc(IWMDMStorageGlobals*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_total_size : Proc(IWMDMStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_total_free : Proc(IWMDMStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_total_bad : Proc(IWMDMStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMDMStorageGlobals*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IWMDMStorageGlobals*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMStorageGlobalsVtable
+    getter query_interface : Proc(IWMDMStorageGlobals*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMStorageGlobals*, UInt32)
+    getter release : Proc(IWMDMStorageGlobals*, UInt32)
+    getter get_capabilities : Proc(IWMDMStorageGlobals*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serial_number : Proc(IWMDMStorageGlobals*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_total_size : Proc(IWMDMStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_total_free : Proc(IWMDMStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_total_bad : Proc(IWMDMStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMDMStorageGlobals*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IWMDMStorageGlobals*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_capabilities, @get_serial_number, @get_total_size, @get_total_free, @get_total_bad, @get_status, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IWMDMStorageGlobals, lpVtbl : IWMDMStorageGlobalsVtable* do
+  struct IWMDMStorageGlobals
     GUID = LibC::GUID.new(0x1dcb3a07_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMStorageGlobalsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMStorageGlobals*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -894,25 +914,29 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMStorageVtable,
-    query_interface : Proc(IWMDMStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMStorage*, UInt32),
-    release : Proc(IWMDMStorage*, UInt32),
-    set_attributes : Proc(IWMDMStorage*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_storage_globals : Proc(IWMDMStorage*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IWMDMStorage*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IWMDMStorage*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_date : Proc(IWMDMStorage*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IWMDMStorage*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(IWMDMStorage*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IWMDMStorage*, Void**, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IWMDMStorage*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMStorageVtable
+    getter query_interface : Proc(IWMDMStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMStorage*, UInt32)
+    getter release : Proc(IWMDMStorage*, UInt32)
+    getter set_attributes : Proc(IWMDMStorage*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_storage_globals : Proc(IWMDMStorage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IWMDMStorage*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IWMDMStorage*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_date : Proc(IWMDMStorage*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IWMDMStorage*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(IWMDMStorage*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IWMDMStorage*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IWMDMStorage*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_attributes, @get_storage_globals, @get_attributes, @get_name, @get_date, @get_size, @get_rights, @enum_storage, @send_opaque_command)
+    end
+  end
 
   @[Extern]
-  record IWMDMStorage, lpVtbl : IWMDMStorageVtable* do
+  struct IWMDMStorage
     GUID = LibC::GUID.new(0x1dcb3a06_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -953,28 +977,32 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMStorage2Vtable,
-    query_interface : Proc(IWMDMStorage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMStorage2*, UInt32),
-    release : Proc(IWMDMStorage2*, UInt32),
-    set_attributes : Proc(IWMDMStorage2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_storage_globals : Proc(IWMDMStorage2*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IWMDMStorage2*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IWMDMStorage2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_date : Proc(IWMDMStorage2*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IWMDMStorage2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(IWMDMStorage2*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IWMDMStorage2*, Void**, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IWMDMStorage2*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IWMDMStorage2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_attributes2 : Proc(IWMDMStorage2*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_attributes2 : Proc(IWMDMStorage2*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMStorage2Vtable
+    getter query_interface : Proc(IWMDMStorage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMStorage2*, UInt32)
+    getter release : Proc(IWMDMStorage2*, UInt32)
+    getter set_attributes : Proc(IWMDMStorage2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_storage_globals : Proc(IWMDMStorage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IWMDMStorage2*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IWMDMStorage2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_date : Proc(IWMDMStorage2*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IWMDMStorage2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(IWMDMStorage2*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IWMDMStorage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IWMDMStorage2*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IWMDMStorage2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_attributes2 : Proc(IWMDMStorage2*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_attributes2 : Proc(IWMDMStorage2*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_attributes, @get_storage_globals, @get_attributes, @get_name, @get_date, @get_size, @get_rights, @enum_storage, @send_opaque_command, @get_storage, @set_attributes2, @get_attributes2)
+    end
+  end
 
   @[Extern]
-  record IWMDMStorage2, lpVtbl : IWMDMStorage2Vtable* do
+  struct IWMDMStorage2
     GUID = LibC::GUID.new(0x1ed5a144_u32, 0x5cd5_u16, 0x4683_u16, StaticArray[0x9e_u8, 0xff_u8, 0x72_u8, 0xcb_u8, 0xdb_u8, 0x2d_u8, 0x95_u8, 0x33_u8])
+    getter lpVtbl : IWMDMStorage2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMStorage2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1024,32 +1052,36 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMStorage3Vtable,
-    query_interface : Proc(IWMDMStorage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMStorage3*, UInt32),
-    release : Proc(IWMDMStorage3*, UInt32),
-    set_attributes : Proc(IWMDMStorage3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_storage_globals : Proc(IWMDMStorage3*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IWMDMStorage3*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IWMDMStorage3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_date : Proc(IWMDMStorage3*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IWMDMStorage3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(IWMDMStorage3*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IWMDMStorage3*, Void**, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IWMDMStorage3*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IWMDMStorage3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_attributes2 : Proc(IWMDMStorage3*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_attributes2 : Proc(IWMDMStorage3*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_metadata : Proc(IWMDMStorage3*, Void**, Win32cr::Foundation::HRESULT),
-    set_metadata : Proc(IWMDMStorage3*, Void*, Win32cr::Foundation::HRESULT),
-    create_empty_metadata_object : Proc(IWMDMStorage3*, Void**, Win32cr::Foundation::HRESULT),
-    set_enum_preference : Proc(IWMDMStorage3*, Win32cr::Media::DeviceManager::WMDM_STORAGE_ENUM_MODE*, UInt32, Win32cr::Media::DeviceManager::WMDMMetadataView*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMStorage3Vtable
+    getter query_interface : Proc(IWMDMStorage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMStorage3*, UInt32)
+    getter release : Proc(IWMDMStorage3*, UInt32)
+    getter set_attributes : Proc(IWMDMStorage3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_storage_globals : Proc(IWMDMStorage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IWMDMStorage3*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IWMDMStorage3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_date : Proc(IWMDMStorage3*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IWMDMStorage3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(IWMDMStorage3*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IWMDMStorage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IWMDMStorage3*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IWMDMStorage3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_attributes2 : Proc(IWMDMStorage3*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_attributes2 : Proc(IWMDMStorage3*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_metadata : Proc(IWMDMStorage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_metadata : Proc(IWMDMStorage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_empty_metadata_object : Proc(IWMDMStorage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_enum_preference : Proc(IWMDMStorage3*, Win32cr::Media::DeviceManager::WMDM_STORAGE_ENUM_MODE*, UInt32, Win32cr::Media::DeviceManager::WMDMMetadataView*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_attributes, @get_storage_globals, @get_attributes, @get_name, @get_date, @get_size, @get_rights, @enum_storage, @send_opaque_command, @get_storage, @set_attributes2, @get_attributes2, @get_metadata, @set_metadata, @create_empty_metadata_object, @set_enum_preference)
+    end
+  end
 
   @[Extern]
-  record IWMDMStorage3, lpVtbl : IWMDMStorage3Vtable* do
+  struct IWMDMStorage3
     GUID = LibC::GUID.new(0x97717eea_u32, 0x926a_u16, 0x464e_u16, StaticArray[0x96_u8, 0xa4_u8, 0x24_u8, 0x7b_u8, 0x2_u8, 0x16_u8, 0x2_u8, 0x6e_u8])
+    getter lpVtbl : IWMDMStorage3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMStorage3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1111,38 +1143,42 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMStorage4Vtable,
-    query_interface : Proc(IWMDMStorage4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMStorage4*, UInt32),
-    release : Proc(IWMDMStorage4*, UInt32),
-    set_attributes : Proc(IWMDMStorage4*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_storage_globals : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IWMDMStorage4*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IWMDMStorage4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_date : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IWMDMStorage4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IWMDMStorage4*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_attributes2 : Proc(IWMDMStorage4*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_attributes2 : Proc(IWMDMStorage4*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_metadata : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT),
-    set_metadata : Proc(IWMDMStorage4*, Void*, Win32cr::Foundation::HRESULT),
-    create_empty_metadata_object : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT),
-    set_enum_preference : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::WMDM_STORAGE_ENUM_MODE*, UInt32, Win32cr::Media::DeviceManager::WMDMMetadataView*, Win32cr::Foundation::HRESULT),
-    set_references : Proc(IWMDMStorage4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_references : Proc(IWMDMStorage4*, UInt32*, Void***, Win32cr::Foundation::HRESULT),
-    get_rights_with_progress : Proc(IWMDMStorage4*, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_specified_metadata : Proc(IWMDMStorage4*, UInt32, Win32cr::Foundation::PWSTR*, Void**, Win32cr::Foundation::HRESULT),
-    find_storage : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::WMDM_FIND_SCOPE, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMStorage4Vtable
+    getter query_interface : Proc(IWMDMStorage4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMStorage4*, UInt32)
+    getter release : Proc(IWMDMStorage4*, UInt32)
+    getter set_attributes : Proc(IWMDMStorage4*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_storage_globals : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IWMDMStorage4*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IWMDMStorage4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_date : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IWMDMStorage4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IWMDMStorage4*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_attributes2 : Proc(IWMDMStorage4*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_attributes2 : Proc(IWMDMStorage4*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_metadata : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_metadata : Proc(IWMDMStorage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_empty_metadata_object : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_enum_preference : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::WMDM_STORAGE_ENUM_MODE*, UInt32, Win32cr::Media::DeviceManager::WMDMMetadataView*, Win32cr::Foundation::HRESULT)
+    getter set_references : Proc(IWMDMStorage4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_references : Proc(IWMDMStorage4*, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    getter get_rights_with_progress : Proc(IWMDMStorage4*, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_specified_metadata : Proc(IWMDMStorage4*, UInt32, Win32cr::Foundation::PWSTR*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_storage : Proc(IWMDMStorage4*, Win32cr::Media::DeviceManager::WMDM_FIND_SCOPE, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IWMDMStorage4*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_attributes, @get_storage_globals, @get_attributes, @get_name, @get_date, @get_size, @get_rights, @enum_storage, @send_opaque_command, @get_storage, @set_attributes2, @get_attributes2, @get_metadata, @set_metadata, @create_empty_metadata_object, @set_enum_preference, @set_references, @get_references, @get_rights_with_progress, @get_specified_metadata, @find_storage, @get_parent)
+    end
+  end
 
   @[Extern]
-  record IWMDMStorage4, lpVtbl : IWMDMStorage4Vtable* do
+  struct IWMDMStorage4
     GUID = LibC::GUID.new(0xc225bac5_u32, 0xa03a_u16, 0x40b8_u16, StaticArray[0x9a_u8, 0x23_u8, 0x91_u8, 0xcf_u8, 0x47_u8, 0x8c_u8, 0x64_u8, 0xa6_u8])
+    getter lpVtbl : IWMDMStorage4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMStorage4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1222,26 +1258,30 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMOperationVtable,
-    query_interface : Proc(IWMDMOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMOperation*, UInt32),
-    release : Proc(IWMDMOperation*, UInt32),
-    begin_read : Proc(IWMDMOperation*, Win32cr::Foundation::HRESULT),
-    begin_write : Proc(IWMDMOperation*, Win32cr::Foundation::HRESULT),
-    get_object_name : Proc(IWMDMOperation*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_object_name : Proc(IWMDMOperation*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_object_attributes : Proc(IWMDMOperation*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    set_object_attributes : Proc(IWMDMOperation*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_object_total_size : Proc(IWMDMOperation*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_object_total_size : Proc(IWMDMOperation*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    transfer_object_data : Proc(IWMDMOperation*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IWMDMOperation*, Win32cr::Foundation::HRESULT*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMOperationVtable
+    getter query_interface : Proc(IWMDMOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMOperation*, UInt32)
+    getter release : Proc(IWMDMOperation*, UInt32)
+    getter begin_read : Proc(IWMDMOperation*, Win32cr::Foundation::HRESULT)
+    getter begin_write : Proc(IWMDMOperation*, Win32cr::Foundation::HRESULT)
+    getter get_object_name : Proc(IWMDMOperation*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_object_name : Proc(IWMDMOperation*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_object_attributes : Proc(IWMDMOperation*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter set_object_attributes : Proc(IWMDMOperation*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_object_total_size : Proc(IWMDMOperation*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_object_total_size : Proc(IWMDMOperation*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter transfer_object_data : Proc(IWMDMOperation*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IWMDMOperation*, Win32cr::Foundation::HRESULT*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_read, @begin_write, @get_object_name, @set_object_name, @get_object_attributes, @set_object_attributes, @get_object_total_size, @set_object_total_size, @transfer_object_data, @end__)
+    end
+  end
 
   @[Extern]
-  record IWMDMOperation, lpVtbl : IWMDMOperationVtable* do
+  struct IWMDMOperation
     GUID = LibC::GUID.new(0x1dcb3a0b_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMOperationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMOperation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1285,28 +1325,32 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMOperation2Vtable,
-    query_interface : Proc(IWMDMOperation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMOperation2*, UInt32),
-    release : Proc(IWMDMOperation2*, UInt32),
-    begin_read : Proc(IWMDMOperation2*, Win32cr::Foundation::HRESULT),
-    begin_write : Proc(IWMDMOperation2*, Win32cr::Foundation::HRESULT),
-    get_object_name : Proc(IWMDMOperation2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_object_name : Proc(IWMDMOperation2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_object_attributes : Proc(IWMDMOperation2*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    set_object_attributes : Proc(IWMDMOperation2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_object_total_size : Proc(IWMDMOperation2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_object_total_size : Proc(IWMDMOperation2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    transfer_object_data : Proc(IWMDMOperation2*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IWMDMOperation2*, Win32cr::Foundation::HRESULT*, Void*, Win32cr::Foundation::HRESULT),
-    set_object_attributes2 : Proc(IWMDMOperation2*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_object_attributes2 : Proc(IWMDMOperation2*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMOperation2Vtable
+    getter query_interface : Proc(IWMDMOperation2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMOperation2*, UInt32)
+    getter release : Proc(IWMDMOperation2*, UInt32)
+    getter begin_read : Proc(IWMDMOperation2*, Win32cr::Foundation::HRESULT)
+    getter begin_write : Proc(IWMDMOperation2*, Win32cr::Foundation::HRESULT)
+    getter get_object_name : Proc(IWMDMOperation2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_object_name : Proc(IWMDMOperation2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_object_attributes : Proc(IWMDMOperation2*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter set_object_attributes : Proc(IWMDMOperation2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_object_total_size : Proc(IWMDMOperation2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_object_total_size : Proc(IWMDMOperation2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter transfer_object_data : Proc(IWMDMOperation2*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IWMDMOperation2*, Win32cr::Foundation::HRESULT*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_object_attributes2 : Proc(IWMDMOperation2*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_object_attributes2 : Proc(IWMDMOperation2*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_read, @begin_write, @get_object_name, @set_object_name, @get_object_attributes, @set_object_attributes, @get_object_total_size, @set_object_total_size, @transfer_object_data, @end__, @set_object_attributes2, @get_object_attributes2)
+    end
+  end
 
   @[Extern]
-  record IWMDMOperation2, lpVtbl : IWMDMOperation2Vtable* do
+  struct IWMDMOperation2
     GUID = LibC::GUID.new(0x33445b48_u32, 0x7df7_u16, 0x425c_u16, StaticArray[0xad_u8, 0x8f_u8, 0xf_u8, 0xc6_u8, 0xd8_u8, 0x2f_u8, 0x9f_u8, 0x75_u8])
+    getter lpVtbl : IWMDMOperation2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMOperation2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1356,27 +1400,31 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMOperation3Vtable,
-    query_interface : Proc(IWMDMOperation3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMOperation3*, UInt32),
-    release : Proc(IWMDMOperation3*, UInt32),
-    begin_read : Proc(IWMDMOperation3*, Win32cr::Foundation::HRESULT),
-    begin_write : Proc(IWMDMOperation3*, Win32cr::Foundation::HRESULT),
-    get_object_name : Proc(IWMDMOperation3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_object_name : Proc(IWMDMOperation3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_object_attributes : Proc(IWMDMOperation3*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    set_object_attributes : Proc(IWMDMOperation3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_object_total_size : Proc(IWMDMOperation3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_object_total_size : Proc(IWMDMOperation3*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    transfer_object_data : Proc(IWMDMOperation3*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IWMDMOperation3*, Win32cr::Foundation::HRESULT*, Void*, Win32cr::Foundation::HRESULT),
-    transfer_object_data_on_clear_channel : Proc(IWMDMOperation3*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMOperation3Vtable
+    getter query_interface : Proc(IWMDMOperation3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMOperation3*, UInt32)
+    getter release : Proc(IWMDMOperation3*, UInt32)
+    getter begin_read : Proc(IWMDMOperation3*, Win32cr::Foundation::HRESULT)
+    getter begin_write : Proc(IWMDMOperation3*, Win32cr::Foundation::HRESULT)
+    getter get_object_name : Proc(IWMDMOperation3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_object_name : Proc(IWMDMOperation3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_object_attributes : Proc(IWMDMOperation3*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter set_object_attributes : Proc(IWMDMOperation3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_object_total_size : Proc(IWMDMOperation3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_object_total_size : Proc(IWMDMOperation3*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter transfer_object_data : Proc(IWMDMOperation3*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IWMDMOperation3*, Win32cr::Foundation::HRESULT*, Void*, Win32cr::Foundation::HRESULT)
+    getter transfer_object_data_on_clear_channel : Proc(IWMDMOperation3*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_read, @begin_write, @get_object_name, @set_object_name, @get_object_attributes, @set_object_attributes, @get_object_total_size, @set_object_total_size, @transfer_object_data, @end__, @transfer_object_data_on_clear_channel)
+    end
+  end
 
   @[Extern]
-  record IWMDMOperation3, lpVtbl : IWMDMOperation3Vtable* do
+  struct IWMDMOperation3
     GUID = LibC::GUID.new(0xd1f9b46a_u32, 0x9ca8_u16, 0x46d8_u16, StaticArray[0x9d_u8, 0xf_u8, 0x1e_u8, 0xc9_u8, 0xba_u8, 0xe5_u8, 0x49_u8, 0x19_u8])
+    getter lpVtbl : IWMDMOperation3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMOperation3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1423,19 +1471,23 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMProgressVtable,
-    query_interface : Proc(IWMDMProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMProgress*, UInt32),
-    release : Proc(IWMDMProgress*, UInt32),
-    begin__ : Proc(IWMDMProgress*, UInt32, Win32cr::Foundation::HRESULT),
-    progress : Proc(IWMDMProgress*, UInt32, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IWMDMProgress*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMProgressVtable
+    getter query_interface : Proc(IWMDMProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMProgress*, UInt32)
+    getter release : Proc(IWMDMProgress*, UInt32)
+    getter begin__ : Proc(IWMDMProgress*, UInt32, Win32cr::Foundation::HRESULT)
+    getter progress : Proc(IWMDMProgress*, UInt32, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IWMDMProgress*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin__, @progress, @end__)
+    end
+  end
 
   @[Extern]
-  record IWMDMProgress, lpVtbl : IWMDMProgressVtable* do
+  struct IWMDMProgress
     GUID = LibC::GUID.new(0x1dcb3a0c_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1458,20 +1510,24 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMProgress2Vtable,
-    query_interface : Proc(IWMDMProgress2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMProgress2*, UInt32),
-    release : Proc(IWMDMProgress2*, UInt32),
-    begin__ : Proc(IWMDMProgress2*, UInt32, Win32cr::Foundation::HRESULT),
-    progress : Proc(IWMDMProgress2*, UInt32, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IWMDMProgress2*, Win32cr::Foundation::HRESULT),
-    end2 : Proc(IWMDMProgress2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMProgress2Vtable
+    getter query_interface : Proc(IWMDMProgress2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMProgress2*, UInt32)
+    getter release : Proc(IWMDMProgress2*, UInt32)
+    getter begin__ : Proc(IWMDMProgress2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter progress : Proc(IWMDMProgress2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IWMDMProgress2*, Win32cr::Foundation::HRESULT)
+    getter end2 : Proc(IWMDMProgress2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin__, @progress, @end__, @end2)
+    end
+  end
 
   @[Extern]
-  record IWMDMProgress2, lpVtbl : IWMDMProgress2Vtable* do
+  struct IWMDMProgress2
     GUID = LibC::GUID.new(0x3a43f550_u32, 0xb383_u16, 0x4e92_u16, StaticArray[0xb0_u8, 0x4a_u8, 0xe6_u8, 0xbb_u8, 0xc6_u8, 0x60_u8, 0xfe_u8, 0xfc_u8])
+    getter lpVtbl : IWMDMProgress2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMProgress2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1497,23 +1553,27 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMProgress3Vtable,
-    query_interface : Proc(IWMDMProgress3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMProgress3*, UInt32),
-    release : Proc(IWMDMProgress3*, UInt32),
-    begin__ : Proc(IWMDMProgress3*, UInt32, Win32cr::Foundation::HRESULT),
-    progress : Proc(IWMDMProgress3*, UInt32, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IWMDMProgress3*, Win32cr::Foundation::HRESULT),
-    end2 : Proc(IWMDMProgress3*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    begin3 : Proc(IWMDMProgress3*, LibC::GUID, UInt32, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    progress3 : Proc(IWMDMProgress3*, LibC::GUID, UInt32, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    end3 : Proc(IWMDMProgress3*, LibC::GUID, Win32cr::Foundation::HRESULT, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMProgress3Vtable
+    getter query_interface : Proc(IWMDMProgress3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMProgress3*, UInt32)
+    getter release : Proc(IWMDMProgress3*, UInt32)
+    getter begin__ : Proc(IWMDMProgress3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter progress : Proc(IWMDMProgress3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IWMDMProgress3*, Win32cr::Foundation::HRESULT)
+    getter end2 : Proc(IWMDMProgress3*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter begin3 : Proc(IWMDMProgress3*, LibC::GUID, UInt32, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter progress3 : Proc(IWMDMProgress3*, LibC::GUID, UInt32, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter end3 : Proc(IWMDMProgress3*, LibC::GUID, Win32cr::Foundation::HRESULT, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin__, @progress, @end__, @end2, @begin3, @progress3, @end3)
+    end
+  end
 
   @[Extern]
-  record IWMDMProgress3, lpVtbl : IWMDMProgress3Vtable* do
+  struct IWMDMProgress3
     GUID = LibC::GUID.new(0x21de01cb_u32, 0x3bb4_u16, 0x4929_u16, StaticArray[0xb2_u8, 0x1a_u8, 0x17_u8, 0xaf_u8, 0x3f_u8, 0x80_u8, 0xf6_u8, 0x58_u8])
+    getter lpVtbl : IWMDMProgress3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMProgress3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1548,27 +1608,31 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMDeviceVtable,
-    query_interface : Proc(IWMDMDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMDevice*, UInt32),
-    release : Proc(IWMDMDevice*, UInt32),
-    get_name : Proc(IWMDMDevice*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_manufacturer : Proc(IWMDMDevice*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWMDMDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWMDMDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serial_number : Proc(IWMDMDevice*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_power_source : Proc(IWMDMDevice*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMDMDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_icon : Proc(IWMDMDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IWMDMDevice*, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support : Proc(IWMDMDevice*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IWMDMDevice*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMDeviceVtable
+    getter query_interface : Proc(IWMDMDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMDevice*, UInt32)
+    getter release : Proc(IWMDMDevice*, UInt32)
+    getter get_name : Proc(IWMDMDevice*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_manufacturer : Proc(IWMDMDevice*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWMDMDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWMDMDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serial_number : Proc(IWMDMDevice*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_power_source : Proc(IWMDMDevice*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMDMDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_icon : Proc(IWMDMDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IWMDMDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support : Proc(IWMDMDevice*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IWMDMDevice*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_manufacturer, @get_version, @get_type, @get_serial_number, @get_power_source, @get_status, @get_device_icon, @enum_storage, @get_format_support, @send_opaque_command)
+    end
+  end
 
   @[Extern]
-  record IWMDMDevice, lpVtbl : IWMDMDeviceVtable* do
+  struct IWMDMDevice
     GUID = LibC::GUID.new(0x1dcb3a02_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1615,31 +1679,35 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMDevice2Vtable,
-    query_interface : Proc(IWMDMDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMDevice2*, UInt32),
-    release : Proc(IWMDMDevice2*, UInt32),
-    get_name : Proc(IWMDMDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_manufacturer : Proc(IWMDMDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWMDMDevice2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWMDMDevice2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serial_number : Proc(IWMDMDevice2*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_power_source : Proc(IWMDMDevice2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMDMDevice2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_icon : Proc(IWMDMDevice2*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IWMDMDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support : Proc(IWMDMDevice2*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IWMDMDevice2*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IWMDMDevice2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support2 : Proc(IWMDMDevice2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER**, UInt32*, Win32cr::Media::DeviceManager::WMFILECAPABILITIES**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_specify_property_pages : Proc(IWMDMDevice2*, Void**, Void***, UInt32*, Win32cr::Foundation::HRESULT),
-    get_canonical_name : Proc(IWMDMDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMDevice2Vtable
+    getter query_interface : Proc(IWMDMDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMDevice2*, UInt32)
+    getter release : Proc(IWMDMDevice2*, UInt32)
+    getter get_name : Proc(IWMDMDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_manufacturer : Proc(IWMDMDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWMDMDevice2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWMDMDevice2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serial_number : Proc(IWMDMDevice2*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_power_source : Proc(IWMDMDevice2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMDMDevice2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_icon : Proc(IWMDMDevice2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IWMDMDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support : Proc(IWMDMDevice2*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IWMDMDevice2*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IWMDMDevice2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support2 : Proc(IWMDMDevice2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER**, UInt32*, Win32cr::Media::DeviceManager::WMFILECAPABILITIES**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_specify_property_pages : Proc(IWMDMDevice2*, Void**, Void***, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_canonical_name : Proc(IWMDMDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_manufacturer, @get_version, @get_type, @get_serial_number, @get_power_source, @get_status, @get_device_icon, @enum_storage, @get_format_support, @send_opaque_command, @get_storage, @get_format_support2, @get_specify_property_pages, @get_canonical_name)
+    end
+  end
 
   @[Extern]
-  record IWMDMDevice2, lpVtbl : IWMDMDevice2Vtable* do
+  struct IWMDMDevice2
     GUID = LibC::GUID.new(0xe34f3d37_u32, 0x9d67_u16, 0x4fc1_u16, StaticArray[0x92_u8, 0x52_u8, 0x62_u8, 0xd2_u8, 0x8b_u8, 0x2f_u8, 0x8b_u8, 0x55_u8])
+    getter lpVtbl : IWMDMDevice2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMDevice2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1698,36 +1766,40 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMDevice3Vtable,
-    query_interface : Proc(IWMDMDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMDevice3*, UInt32),
-    release : Proc(IWMDMDevice3*, UInt32),
-    get_name : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_manufacturer : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IWMDMDevice3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWMDMDevice3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serial_number : Proc(IWMDMDevice3*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_power_source : Proc(IWMDMDevice3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMDMDevice3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_icon : Proc(IWMDMDevice3*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IWMDMDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support : Proc(IWMDMDevice3*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IWMDMDevice3*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support2 : Proc(IWMDMDevice3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER**, UInt32*, Win32cr::Media::DeviceManager::WMFILECAPABILITIES**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_specify_property_pages : Proc(IWMDMDevice3*, Void**, Void***, UInt32*, Win32cr::Foundation::HRESULT),
-    get_canonical_name : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_format_capability : Proc(IWMDMDevice3*, Win32cr::Media::DeviceManager::WMDM_FORMATCODE, Win32cr::Media::DeviceManager::WMDM_FORMAT_CAPABILITY*, Win32cr::Foundation::HRESULT),
-    device_io_control : Proc(IWMDMDevice3*, UInt32, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    find_storage : Proc(IWMDMDevice3*, Win32cr::Media::DeviceManager::WMDM_FIND_SCOPE, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMDevice3Vtable
+    getter query_interface : Proc(IWMDMDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMDevice3*, UInt32)
+    getter release : Proc(IWMDMDevice3*, UInt32)
+    getter get_name : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_manufacturer : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IWMDMDevice3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWMDMDevice3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serial_number : Proc(IWMDMDevice3*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_power_source : Proc(IWMDMDevice3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMDMDevice3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_icon : Proc(IWMDMDevice3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IWMDMDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support : Proc(IWMDMDevice3*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IWMDMDevice3*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support2 : Proc(IWMDMDevice3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER**, UInt32*, Win32cr::Media::DeviceManager::WMFILECAPABILITIES**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_specify_property_pages : Proc(IWMDMDevice3*, Void**, Void***, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_canonical_name : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IWMDMDevice3*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_format_capability : Proc(IWMDMDevice3*, Win32cr::Media::DeviceManager::WMDM_FORMATCODE, Win32cr::Media::DeviceManager::WMDM_FORMAT_CAPABILITY*, Win32cr::Foundation::HRESULT)
+    getter device_io_control : Proc(IWMDMDevice3*, UInt32, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_storage : Proc(IWMDMDevice3*, Win32cr::Media::DeviceManager::WMDM_FIND_SCOPE, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_manufacturer, @get_version, @get_type, @get_serial_number, @get_power_source, @get_status, @get_device_icon, @enum_storage, @get_format_support, @send_opaque_command, @get_storage, @get_format_support2, @get_specify_property_pages, @get_canonical_name, @get_property, @set_property, @get_format_capability, @device_io_control, @find_storage)
+    end
+  end
 
   @[Extern]
-  record IWMDMDevice3, lpVtbl : IWMDMDevice3Vtable* do
+  struct IWMDMDevice3
     GUID = LibC::GUID.new(0x6c03e4fe_u32, 0x5db_u16, 0x4dda_u16, StaticArray[0x9e_u8, 0x3c_u8, 0x6_u8, 0x23_u8, 0x3a_u8, 0x6d_u8, 0x5d_u8, 0x65_u8])
+    getter lpVtbl : IWMDMDevice3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMDevice3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1801,18 +1873,22 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMDeviceSessionVtable,
-    query_interface : Proc(IWMDMDeviceSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMDeviceSession*, UInt32),
-    release : Proc(IWMDMDeviceSession*, UInt32),
-    begin_session : Proc(IWMDMDeviceSession*, Win32cr::Media::DeviceManager::WMDM_SESSION_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    end_session : Proc(IWMDMDeviceSession*, Win32cr::Media::DeviceManager::WMDM_SESSION_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMDeviceSessionVtable
+    getter query_interface : Proc(IWMDMDeviceSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMDeviceSession*, UInt32)
+    getter release : Proc(IWMDMDeviceSession*, UInt32)
+    getter begin_session : Proc(IWMDMDeviceSession*, Win32cr::Media::DeviceManager::WMDM_SESSION_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter end_session : Proc(IWMDMDeviceSession*, Win32cr::Media::DeviceManager::WMDM_SESSION_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_session, @end_session)
+    end
+  end
 
   @[Extern]
-  record IWMDMDeviceSession, lpVtbl : IWMDMDeviceSessionVtable* do
+  struct IWMDMDeviceSession
     GUID = LibC::GUID.new(0x82af0a65_u32, 0x9d96_u16, 0x412c_u16, StaticArray[0x83_u8, 0xe5_u8, 0x3c_u8, 0x43_u8, 0xe4_u8, 0xb0_u8, 0x6c_u8, 0xc7_u8])
+    getter lpVtbl : IWMDMDeviceSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMDeviceSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1832,20 +1908,24 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMEnumDeviceVtable,
-    query_interface : Proc(IWMDMEnumDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMEnumDevice*, UInt32),
-    release : Proc(IWMDMEnumDevice*, UInt32),
-    next__ : Proc(IWMDMEnumDevice*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IWMDMEnumDevice*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IWMDMEnumDevice*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWMDMEnumDevice*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMEnumDeviceVtable
+    getter query_interface : Proc(IWMDMEnumDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMEnumDevice*, UInt32)
+    getter release : Proc(IWMDMEnumDevice*, UInt32)
+    getter next__ : Proc(IWMDMEnumDevice*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IWMDMEnumDevice*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IWMDMEnumDevice*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWMDMEnumDevice*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IWMDMEnumDevice, lpVtbl : IWMDMEnumDeviceVtable* do
+  struct IWMDMEnumDevice
     GUID = LibC::GUID.new(0x1dcb3a01_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMEnumDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMEnumDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1871,24 +1951,28 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMDeviceControlVtable,
-    query_interface : Proc(IWMDMDeviceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMDeviceControl*, UInt32),
-    release : Proc(IWMDMDeviceControl*, UInt32),
-    get_status : Proc(IWMDMDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IWMDMDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    play : Proc(IWMDMDeviceControl*, Win32cr::Foundation::HRESULT),
-    record : Proc(IWMDMDeviceControl*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IWMDMDeviceControl*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IWMDMDeviceControl*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWMDMDeviceControl*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IWMDMDeviceControl*, UInt32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMDeviceControlVtable
+    getter query_interface : Proc(IWMDMDeviceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMDeviceControl*, UInt32)
+    getter release : Proc(IWMDMDeviceControl*, UInt32)
+    getter get_status : Proc(IWMDMDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IWMDMDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter play : Proc(IWMDMDeviceControl*, Win32cr::Foundation::HRESULT)
+    getter record : Proc(IWMDMDeviceControl*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IWMDMDeviceControl*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IWMDMDeviceControl*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWMDMDeviceControl*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IWMDMDeviceControl*, UInt32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_status, @get_capabilities, @play, @record, @pause, @resume, @stop, @seek)
+    end
+  end
 
   @[Extern]
-  record IWMDMDeviceControl, lpVtbl : IWMDMDeviceControlVtable* do
+  struct IWMDMDeviceControl
     GUID = LibC::GUID.new(0x1dcb3a04_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMDeviceControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMDeviceControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1926,20 +2010,24 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMEnumStorageVtable,
-    query_interface : Proc(IWMDMEnumStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMEnumStorage*, UInt32),
-    release : Proc(IWMDMEnumStorage*, UInt32),
-    next__ : Proc(IWMDMEnumStorage*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IWMDMEnumStorage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IWMDMEnumStorage*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWMDMEnumStorage*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMEnumStorageVtable
+    getter query_interface : Proc(IWMDMEnumStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMEnumStorage*, UInt32)
+    getter release : Proc(IWMDMEnumStorage*, UInt32)
+    getter next__ : Proc(IWMDMEnumStorage*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IWMDMEnumStorage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IWMDMEnumStorage*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWMDMEnumStorage*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IWMDMEnumStorage, lpVtbl : IWMDMEnumStorageVtable* do
+  struct IWMDMEnumStorage
     GUID = LibC::GUID.new(0x1dcb3a05_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMEnumStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMEnumStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1965,21 +2053,25 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMStorageControlVtable,
-    query_interface : Proc(IWMDMStorageControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMStorageControl*, UInt32),
-    release : Proc(IWMDMStorageControl*, UInt32),
-    insert : Proc(IWMDMStorageControl*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IWMDMStorageControl*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    rename : Proc(IWMDMStorageControl*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    read : Proc(IWMDMStorageControl*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT),
-    move : Proc(IWMDMStorageControl*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMStorageControlVtable
+    getter query_interface : Proc(IWMDMStorageControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMStorageControl*, UInt32)
+    getter release : Proc(IWMDMStorageControl*, UInt32)
+    getter insert : Proc(IWMDMStorageControl*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IWMDMStorageControl*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IWMDMStorageControl*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IWMDMStorageControl*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IWMDMStorageControl*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert, @delete, @rename, @read, @move)
+    end
+  end
 
   @[Extern]
-  record IWMDMStorageControl, lpVtbl : IWMDMStorageControlVtable* do
+  struct IWMDMStorageControl
     GUID = LibC::GUID.new(0x1dcb3a08_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMStorageControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMStorageControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2008,22 +2100,26 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMStorageControl2Vtable,
-    query_interface : Proc(IWMDMStorageControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMStorageControl2*, UInt32),
-    release : Proc(IWMDMStorageControl2*, UInt32),
-    insert : Proc(IWMDMStorageControl2*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IWMDMStorageControl2*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    rename : Proc(IWMDMStorageControl2*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    read : Proc(IWMDMStorageControl2*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT),
-    move : Proc(IWMDMStorageControl2*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    insert2 : Proc(IWMDMStorageControl2*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMStorageControl2Vtable
+    getter query_interface : Proc(IWMDMStorageControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMStorageControl2*, UInt32)
+    getter release : Proc(IWMDMStorageControl2*, UInt32)
+    getter insert : Proc(IWMDMStorageControl2*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IWMDMStorageControl2*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IWMDMStorageControl2*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IWMDMStorageControl2*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IWMDMStorageControl2*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter insert2 : Proc(IWMDMStorageControl2*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert, @delete, @rename, @read, @move, @insert2)
+    end
+  end
 
   @[Extern]
-  record IWMDMStorageControl2, lpVtbl : IWMDMStorageControl2Vtable* do
+  struct IWMDMStorageControl2
     GUID = LibC::GUID.new(0x972c2e88_u32, 0xbd6c_u16, 0x4125_u16, StaticArray[0x8e_u8, 0x9_u8, 0x84_u8, 0xf8_u8, 0x37_u8, 0xe6_u8, 0x37_u8, 0xb6_u8])
+    getter lpVtbl : IWMDMStorageControl2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMStorageControl2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2055,23 +2151,27 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMStorageControl3Vtable,
-    query_interface : Proc(IWMDMStorageControl3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMStorageControl3*, UInt32),
-    release : Proc(IWMDMStorageControl3*, UInt32),
-    insert : Proc(IWMDMStorageControl3*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IWMDMStorageControl3*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    rename : Proc(IWMDMStorageControl3*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    read : Proc(IWMDMStorageControl3*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT),
-    move : Proc(IWMDMStorageControl3*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    insert2 : Proc(IWMDMStorageControl3*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    insert3 : Proc(IWMDMStorageControl3*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMStorageControl3Vtable
+    getter query_interface : Proc(IWMDMStorageControl3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMStorageControl3*, UInt32)
+    getter release : Proc(IWMDMStorageControl3*, UInt32)
+    getter insert : Proc(IWMDMStorageControl3*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IWMDMStorageControl3*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IWMDMStorageControl3*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IWMDMStorageControl3*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IWMDMStorageControl3*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter insert2 : Proc(IWMDMStorageControl3*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter insert3 : Proc(IWMDMStorageControl3*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert, @delete, @rename, @read, @move, @insert2, @insert3)
+    end
+  end
 
   @[Extern]
-  record IWMDMStorageControl3, lpVtbl : IWMDMStorageControl3Vtable* do
+  struct IWMDMStorageControl3
     GUID = LibC::GUID.new(0xb3266365_u32, 0xd4f3_u16, 0x4696_u16, StaticArray[0x8d_u8, 0x53_u8, 0xbd_u8, 0x27_u8, 0xec_u8, 0x60_u8, 0x99_u8, 0x3a_u8])
+    getter lpVtbl : IWMDMStorageControl3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMStorageControl3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2106,23 +2206,27 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMObjectInfoVtable,
-    query_interface : Proc(IWMDMObjectInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMObjectInfo*, UInt32),
-    release : Proc(IWMDMObjectInfo*, UInt32),
-    get_play_length : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_play_length : Proc(IWMDMObjectInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_play_offset : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_play_offset : Proc(IWMDMObjectInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_total_length : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_last_play_position : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_longest_play_position : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMObjectInfoVtable
+    getter query_interface : Proc(IWMDMObjectInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMObjectInfo*, UInt32)
+    getter release : Proc(IWMDMObjectInfo*, UInt32)
+    getter get_play_length : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_play_length : Proc(IWMDMObjectInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_play_offset : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_play_offset : Proc(IWMDMObjectInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_total_length : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_last_play_position : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_longest_play_position : Proc(IWMDMObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_play_length, @set_play_length, @get_play_offset, @set_play_offset, @get_total_length, @get_last_play_position, @get_longest_play_position)
+    end
+  end
 
   @[Extern]
-  record IWMDMObjectInfo, lpVtbl : IWMDMObjectInfoVtable* do
+  struct IWMDMObjectInfo
     GUID = LibC::GUID.new(0x1dcb3a09_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IWMDMObjectInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMObjectInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2157,17 +2261,21 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMRevokedVtable,
-    query_interface : Proc(IWMDMRevoked*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMRevoked*, UInt32),
-    release : Proc(IWMDMRevoked*, UInt32),
-    get_revocation_url : Proc(IWMDMRevoked*, Win32cr::Foundation::PWSTR*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMRevokedVtable
+    getter query_interface : Proc(IWMDMRevoked*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMRevoked*, UInt32)
+    getter release : Proc(IWMDMRevoked*, UInt32)
+    getter get_revocation_url : Proc(IWMDMRevoked*, Win32cr::Foundation::PWSTR*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_revocation_url)
+    end
+  end
 
   @[Extern]
-  record IWMDMRevoked, lpVtbl : IWMDMRevokedVtable* do
+  struct IWMDMRevoked
     GUID = LibC::GUID.new(0xebeccedb_u32, 0x88ee_u16, 0x4e55_u16, StaticArray[0xb6_u8, 0xa4_u8, 0x8d_u8, 0x9f_u8, 0x7_u8, 0xd6_u8, 0x96_u8, 0xaa_u8])
+    getter lpVtbl : IWMDMRevokedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMRevoked*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2184,17 +2292,21 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMNotificationVtable,
-    query_interface : Proc(IWMDMNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMNotification*, UInt32),
-    release : Proc(IWMDMNotification*, UInt32),
-    wmdm_message : Proc(IWMDMNotification*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMNotificationVtable
+    getter query_interface : Proc(IWMDMNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMNotification*, UInt32)
+    getter release : Proc(IWMDMNotification*, UInt32)
+    getter wmdm_message : Proc(IWMDMNotification*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @wmdm_message)
+    end
+  end
 
   @[Extern]
-  record IWMDMNotification, lpVtbl : IWMDMNotificationVtable* do
+  struct IWMDMNotification
     GUID = LibC::GUID.new(0x3f5e95c0_u32, 0xf43_u16, 0x4ed4_u16, StaticArray[0x93_u8, 0xd2_u8, 0xc8_u8, 0x9a_u8, 0x45_u8, 0xd5_u8, 0x9b_u8, 0x81_u8])
+    getter lpVtbl : IWMDMNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2211,18 +2323,22 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDServiceProviderVtable,
-    query_interface : Proc(IMDServiceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDServiceProvider*, UInt32),
-    release : Proc(IMDServiceProvider*, UInt32),
-    get_device_count : Proc(IMDServiceProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_devices : Proc(IMDServiceProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMDServiceProviderVtable
+    getter query_interface : Proc(IMDServiceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDServiceProvider*, UInt32)
+    getter release : Proc(IMDServiceProvider*, UInt32)
+    getter get_device_count : Proc(IMDServiceProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IMDServiceProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device_count, @enum_devices)
+    end
+  end
 
   @[Extern]
-  record IMDServiceProvider, lpVtbl : IMDServiceProviderVtable* do
+  struct IMDServiceProvider
     GUID = LibC::GUID.new(0x1dcb3a10_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IMDServiceProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDServiceProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2242,19 +2358,23 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDServiceProvider2Vtable,
-    query_interface : Proc(IMDServiceProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDServiceProvider2*, UInt32),
-    release : Proc(IMDServiceProvider2*, UInt32),
-    get_device_count : Proc(IMDServiceProvider2*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_devices : Proc(IMDServiceProvider2*, Void**, Win32cr::Foundation::HRESULT),
-    create_device : Proc(IMDServiceProvider2*, Win32cr::Foundation::PWSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT)
-
+  struct IMDServiceProvider2Vtable
+    getter query_interface : Proc(IMDServiceProvider2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDServiceProvider2*, UInt32)
+    getter release : Proc(IMDServiceProvider2*, UInt32)
+    getter get_device_count : Proc(IMDServiceProvider2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IMDServiceProvider2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device : Proc(IMDServiceProvider2*, Win32cr::Foundation::PWSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device_count, @enum_devices, @create_device)
+    end
+  end
 
   @[Extern]
-  record IMDServiceProvider2, lpVtbl : IMDServiceProvider2Vtable* do
+  struct IMDServiceProvider2
     GUID = LibC::GUID.new(0xb2fa24b7_u32, 0xcda3_u16, 0x4694_u16, StaticArray[0x98_u8, 0x62_u8, 0x41_u8, 0x3a_u8, 0xe1_u8, 0xa3_u8, 0x48_u8, 0x19_u8])
+    getter lpVtbl : IMDServiceProvider2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDServiceProvider2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2277,20 +2397,24 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDServiceProvider3Vtable,
-    query_interface : Proc(IMDServiceProvider3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDServiceProvider3*, UInt32),
-    release : Proc(IMDServiceProvider3*, UInt32),
-    get_device_count : Proc(IMDServiceProvider3*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_devices : Proc(IMDServiceProvider3*, Void**, Win32cr::Foundation::HRESULT),
-    create_device : Proc(IMDServiceProvider3*, Win32cr::Foundation::PWSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT),
-    set_device_enum_preference : Proc(IMDServiceProvider3*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMDServiceProvider3Vtable
+    getter query_interface : Proc(IMDServiceProvider3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDServiceProvider3*, UInt32)
+    getter release : Proc(IMDServiceProvider3*, UInt32)
+    getter get_device_count : Proc(IMDServiceProvider3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IMDServiceProvider3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device : Proc(IMDServiceProvider3*, Win32cr::Foundation::PWSTR, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    getter set_device_enum_preference : Proc(IMDServiceProvider3*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device_count, @enum_devices, @create_device, @set_device_enum_preference)
+    end
+  end
 
   @[Extern]
-  record IMDServiceProvider3, lpVtbl : IMDServiceProvider3Vtable* do
+  struct IMDServiceProvider3
     GUID = LibC::GUID.new(0x4ed13ef3_u32, 0xa971_u16, 0x4d19_u16, StaticArray[0x9f_u8, 0x51_u8, 0xe_u8, 0x18_u8, 0x26_u8, 0xb2_u8, 0xda_u8, 0x57_u8])
+    getter lpVtbl : IMDServiceProvider3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDServiceProvider3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2316,20 +2440,24 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPEnumDeviceVtable,
-    query_interface : Proc(IMDSPEnumDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPEnumDevice*, UInt32),
-    release : Proc(IMDSPEnumDevice*, UInt32),
-    next__ : Proc(IMDSPEnumDevice*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IMDSPEnumDevice*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMDSPEnumDevice*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IMDSPEnumDevice*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPEnumDeviceVtable
+    getter query_interface : Proc(IMDSPEnumDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPEnumDevice*, UInt32)
+    getter release : Proc(IMDSPEnumDevice*, UInt32)
+    getter next__ : Proc(IMDSPEnumDevice*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IMDSPEnumDevice*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMDSPEnumDevice*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IMDSPEnumDevice*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IMDSPEnumDevice, lpVtbl : IMDSPEnumDeviceVtable* do
+  struct IMDSPEnumDevice
     GUID = LibC::GUID.new(0x1dcb3a11_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IMDSPEnumDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPEnumDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2355,27 +2483,31 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPDeviceVtable,
-    query_interface : Proc(IMDSPDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPDevice*, UInt32),
-    release : Proc(IMDSPDevice*, UInt32),
-    get_name : Proc(IMDSPDevice*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_manufacturer : Proc(IMDSPDevice*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IMDSPDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IMDSPDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serial_number : Proc(IMDSPDevice*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_power_source : Proc(IMDSPDevice*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IMDSPDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_icon : Proc(IMDSPDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IMDSPDevice*, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support : Proc(IMDSPDevice*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IMDSPDevice*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPDeviceVtable
+    getter query_interface : Proc(IMDSPDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPDevice*, UInt32)
+    getter release : Proc(IMDSPDevice*, UInt32)
+    getter get_name : Proc(IMDSPDevice*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_manufacturer : Proc(IMDSPDevice*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IMDSPDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IMDSPDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serial_number : Proc(IMDSPDevice*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_power_source : Proc(IMDSPDevice*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IMDSPDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_icon : Proc(IMDSPDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IMDSPDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support : Proc(IMDSPDevice*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IMDSPDevice*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_manufacturer, @get_version, @get_type, @get_serial_number, @get_power_source, @get_status, @get_device_icon, @enum_storage, @get_format_support, @send_opaque_command)
+    end
+  end
 
   @[Extern]
-  record IMDSPDevice, lpVtbl : IMDSPDeviceVtable* do
+  struct IMDSPDevice
     GUID = LibC::GUID.new(0x1dcb3a12_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IMDSPDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2422,31 +2554,35 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPDevice2Vtable,
-    query_interface : Proc(IMDSPDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPDevice2*, UInt32),
-    release : Proc(IMDSPDevice2*, UInt32),
-    get_name : Proc(IMDSPDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_manufacturer : Proc(IMDSPDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IMDSPDevice2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IMDSPDevice2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serial_number : Proc(IMDSPDevice2*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_power_source : Proc(IMDSPDevice2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IMDSPDevice2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_icon : Proc(IMDSPDevice2*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IMDSPDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support : Proc(IMDSPDevice2*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IMDSPDevice2*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IMDSPDevice2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support2 : Proc(IMDSPDevice2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER**, UInt32*, Win32cr::Media::DeviceManager::WMFILECAPABILITIES**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_specify_property_pages : Proc(IMDSPDevice2*, Void**, Void***, UInt32*, Win32cr::Foundation::HRESULT),
-    get_canonical_name : Proc(IMDSPDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPDevice2Vtable
+    getter query_interface : Proc(IMDSPDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPDevice2*, UInt32)
+    getter release : Proc(IMDSPDevice2*, UInt32)
+    getter get_name : Proc(IMDSPDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_manufacturer : Proc(IMDSPDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IMDSPDevice2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IMDSPDevice2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serial_number : Proc(IMDSPDevice2*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_power_source : Proc(IMDSPDevice2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IMDSPDevice2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_icon : Proc(IMDSPDevice2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IMDSPDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support : Proc(IMDSPDevice2*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IMDSPDevice2*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IMDSPDevice2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support2 : Proc(IMDSPDevice2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER**, UInt32*, Win32cr::Media::DeviceManager::WMFILECAPABILITIES**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_specify_property_pages : Proc(IMDSPDevice2*, Void**, Void***, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_canonical_name : Proc(IMDSPDevice2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_manufacturer, @get_version, @get_type, @get_serial_number, @get_power_source, @get_status, @get_device_icon, @enum_storage, @get_format_support, @send_opaque_command, @get_storage, @get_format_support2, @get_specify_property_pages, @get_canonical_name)
+    end
+  end
 
   @[Extern]
-  record IMDSPDevice2, lpVtbl : IMDSPDevice2Vtable* do
+  struct IMDSPDevice2
     GUID = LibC::GUID.new(0x420d16ad_u32, 0xc97d_u16, 0x4e00_u16, StaticArray[0x82_u8, 0xaa_u8, 0x0_u8, 0xe9_u8, 0xf4_u8, 0x33_u8, 0x5d_u8, 0xdd_u8])
+    getter lpVtbl : IMDSPDevice2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPDevice2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2505,36 +2641,40 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPDevice3Vtable,
-    query_interface : Proc(IMDSPDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPDevice3*, UInt32),
-    release : Proc(IMDSPDevice3*, UInt32),
-    get_name : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_manufacturer : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IMDSPDevice3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IMDSPDevice3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serial_number : Proc(IMDSPDevice3*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_power_source : Proc(IMDSPDevice3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IMDSPDevice3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_icon : Proc(IMDSPDevice3*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IMDSPDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support : Proc(IMDSPDevice3*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IMDSPDevice3*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_format_support2 : Proc(IMDSPDevice3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER**, UInt32*, Win32cr::Media::DeviceManager::WMFILECAPABILITIES**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_specify_property_pages : Proc(IMDSPDevice3*, Void**, Void***, UInt32*, Win32cr::Foundation::HRESULT),
-    get_canonical_name : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_format_capability : Proc(IMDSPDevice3*, Win32cr::Media::DeviceManager::WMDM_FORMATCODE, Win32cr::Media::DeviceManager::WMDM_FORMAT_CAPABILITY*, Win32cr::Foundation::HRESULT),
-    device_io_control : Proc(IMDSPDevice3*, UInt32, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    find_storage : Proc(IMDSPDevice3*, Win32cr::Media::DeviceManager::WMDM_FIND_SCOPE, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPDevice3Vtable
+    getter query_interface : Proc(IMDSPDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPDevice3*, UInt32)
+    getter release : Proc(IMDSPDevice3*, UInt32)
+    getter get_name : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_manufacturer : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IMDSPDevice3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IMDSPDevice3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serial_number : Proc(IMDSPDevice3*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_power_source : Proc(IMDSPDevice3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IMDSPDevice3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_icon : Proc(IMDSPDevice3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IMDSPDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support : Proc(IMDSPDevice3*, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IMDSPDevice3*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_format_support2 : Proc(IMDSPDevice3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX**, UInt32*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER**, UInt32*, Win32cr::Media::DeviceManager::WMFILECAPABILITIES**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_specify_property_pages : Proc(IMDSPDevice3*, Void**, Void***, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_canonical_name : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IMDSPDevice3*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_format_capability : Proc(IMDSPDevice3*, Win32cr::Media::DeviceManager::WMDM_FORMATCODE, Win32cr::Media::DeviceManager::WMDM_FORMAT_CAPABILITY*, Win32cr::Foundation::HRESULT)
+    getter device_io_control : Proc(IMDSPDevice3*, UInt32, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_storage : Proc(IMDSPDevice3*, Win32cr::Media::DeviceManager::WMDM_FIND_SCOPE, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_manufacturer, @get_version, @get_type, @get_serial_number, @get_power_source, @get_status, @get_device_icon, @enum_storage, @get_format_support, @send_opaque_command, @get_storage, @get_format_support2, @get_specify_property_pages, @get_canonical_name, @get_property, @set_property, @get_format_capability, @device_io_control, @find_storage)
+    end
+  end
 
   @[Extern]
-  record IMDSPDevice3, lpVtbl : IMDSPDevice3Vtable* do
+  struct IMDSPDevice3
     GUID = LibC::GUID.new(0x1a839845_u32, 0xfc55_u16, 0x487c_u16, StaticArray[0x97_u8, 0x6f_u8, 0xee_u8, 0x38_u8, 0xac_u8, 0xe_u8, 0x8c_u8, 0x4e_u8])
+    getter lpVtbl : IMDSPDevice3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPDevice3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2608,24 +2748,28 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPDeviceControlVtable,
-    query_interface : Proc(IMDSPDeviceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPDeviceControl*, UInt32),
-    release : Proc(IMDSPDeviceControl*, UInt32),
-    get_dc_status : Proc(IMDSPDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IMDSPDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    play : Proc(IMDSPDeviceControl*, Win32cr::Foundation::HRESULT),
-    record : Proc(IMDSPDeviceControl*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IMDSPDeviceControl*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IMDSPDeviceControl*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IMDSPDeviceControl*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IMDSPDeviceControl*, UInt32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPDeviceControlVtable
+    getter query_interface : Proc(IMDSPDeviceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPDeviceControl*, UInt32)
+    getter release : Proc(IMDSPDeviceControl*, UInt32)
+    getter get_dc_status : Proc(IMDSPDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IMDSPDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter play : Proc(IMDSPDeviceControl*, Win32cr::Foundation::HRESULT)
+    getter record : Proc(IMDSPDeviceControl*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IMDSPDeviceControl*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IMDSPDeviceControl*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IMDSPDeviceControl*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IMDSPDeviceControl*, UInt32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dc_status, @get_capabilities, @play, @record, @pause, @resume, @stop, @seek)
+    end
+  end
 
   @[Extern]
-  record IMDSPDeviceControl, lpVtbl : IMDSPDeviceControlVtable* do
+  struct IMDSPDeviceControl
     GUID = LibC::GUID.new(0x1dcb3a14_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IMDSPDeviceControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPDeviceControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2663,20 +2807,24 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPEnumStorageVtable,
-    query_interface : Proc(IMDSPEnumStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPEnumStorage*, UInt32),
-    release : Proc(IMDSPEnumStorage*, UInt32),
-    next__ : Proc(IMDSPEnumStorage*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IMDSPEnumStorage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMDSPEnumStorage*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IMDSPEnumStorage*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPEnumStorageVtable
+    getter query_interface : Proc(IMDSPEnumStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPEnumStorage*, UInt32)
+    getter release : Proc(IMDSPEnumStorage*, UInt32)
+    getter next__ : Proc(IMDSPEnumStorage*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IMDSPEnumStorage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMDSPEnumStorage*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IMDSPEnumStorage*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IMDSPEnumStorage, lpVtbl : IMDSPEnumStorageVtable* do
+  struct IMDSPEnumStorage
     GUID = LibC::GUID.new(0x1dcb3a15_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IMDSPEnumStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPEnumStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2702,26 +2850,30 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPStorageVtable,
-    query_interface : Proc(IMDSPStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPStorage*, UInt32),
-    release : Proc(IMDSPStorage*, UInt32),
-    set_attributes : Proc(IMDSPStorage*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_storage_globals : Proc(IMDSPStorage*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IMDSPStorage*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IMDSPStorage*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_date : Proc(IMDSPStorage*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IMDSPStorage*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(IMDSPStorage*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    create_storage : Proc(IMDSPStorage*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IMDSPStorage*, Void**, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IMDSPStorage*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPStorageVtable
+    getter query_interface : Proc(IMDSPStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPStorage*, UInt32)
+    getter release : Proc(IMDSPStorage*, UInt32)
+    getter set_attributes : Proc(IMDSPStorage*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_storage_globals : Proc(IMDSPStorage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IMDSPStorage*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IMDSPStorage*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_date : Proc(IMDSPStorage*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IMDSPStorage*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(IMDSPStorage*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter create_storage : Proc(IMDSPStorage*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IMDSPStorage*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IMDSPStorage*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_attributes, @get_storage_globals, @get_attributes, @get_name, @get_date, @get_size, @get_rights, @create_storage, @enum_storage, @send_opaque_command)
+    end
+  end
 
   @[Extern]
-  record IMDSPStorage, lpVtbl : IMDSPStorageVtable* do
+  struct IMDSPStorage
     GUID = LibC::GUID.new(0x1dcb3a16_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IMDSPStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2765,30 +2917,34 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPStorage2Vtable,
-    query_interface : Proc(IMDSPStorage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPStorage2*, UInt32),
-    release : Proc(IMDSPStorage2*, UInt32),
-    set_attributes : Proc(IMDSPStorage2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_storage_globals : Proc(IMDSPStorage2*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IMDSPStorage2*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IMDSPStorage2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_date : Proc(IMDSPStorage2*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IMDSPStorage2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(IMDSPStorage2*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    create_storage : Proc(IMDSPStorage2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IMDSPStorage2*, Void**, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IMDSPStorage2*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IMDSPStorage2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_storage2 : Proc(IMDSPStorage2*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::PWSTR, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    set_attributes2 : Proc(IMDSPStorage2*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_attributes2 : Proc(IMDSPStorage2*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPStorage2Vtable
+    getter query_interface : Proc(IMDSPStorage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPStorage2*, UInt32)
+    getter release : Proc(IMDSPStorage2*, UInt32)
+    getter set_attributes : Proc(IMDSPStorage2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_storage_globals : Proc(IMDSPStorage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IMDSPStorage2*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IMDSPStorage2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_date : Proc(IMDSPStorage2*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IMDSPStorage2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(IMDSPStorage2*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter create_storage : Proc(IMDSPStorage2*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IMDSPStorage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IMDSPStorage2*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IMDSPStorage2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_storage2 : Proc(IMDSPStorage2*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::PWSTR, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter set_attributes2 : Proc(IMDSPStorage2*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_attributes2 : Proc(IMDSPStorage2*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_attributes, @get_storage_globals, @get_attributes, @get_name, @get_date, @get_size, @get_rights, @create_storage, @enum_storage, @send_opaque_command, @get_storage, @create_storage2, @set_attributes2, @get_attributes2)
+    end
+  end
 
   @[Extern]
-  record IMDSPStorage2, lpVtbl : IMDSPStorage2Vtable* do
+  struct IMDSPStorage2
     GUID = LibC::GUID.new(0xa5e07a5_u32, 0x6454_u16, 0x4451_u16, StaticArray[0x9c_u8, 0x36_u8, 0x1c_u8, 0x6a_u8, 0xe7_u8, 0xe2_u8, 0xb1_u8, 0xd6_u8])
+    getter lpVtbl : IMDSPStorage2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPStorage2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2844,32 +3000,36 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPStorage3Vtable,
-    query_interface : Proc(IMDSPStorage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPStorage3*, UInt32),
-    release : Proc(IMDSPStorage3*, UInt32),
-    set_attributes : Proc(IMDSPStorage3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_storage_globals : Proc(IMDSPStorage3*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IMDSPStorage3*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IMDSPStorage3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_date : Proc(IMDSPStorage3*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IMDSPStorage3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(IMDSPStorage3*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    create_storage : Proc(IMDSPStorage3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IMDSPStorage3*, Void**, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IMDSPStorage3*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IMDSPStorage3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_storage2 : Proc(IMDSPStorage3*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::PWSTR, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    set_attributes2 : Proc(IMDSPStorage3*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_attributes2 : Proc(IMDSPStorage3*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_metadata : Proc(IMDSPStorage3*, Void*, Win32cr::Foundation::HRESULT),
-    set_metadata : Proc(IMDSPStorage3*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPStorage3Vtable
+    getter query_interface : Proc(IMDSPStorage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPStorage3*, UInt32)
+    getter release : Proc(IMDSPStorage3*, UInt32)
+    getter set_attributes : Proc(IMDSPStorage3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_storage_globals : Proc(IMDSPStorage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IMDSPStorage3*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IMDSPStorage3*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_date : Proc(IMDSPStorage3*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IMDSPStorage3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(IMDSPStorage3*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter create_storage : Proc(IMDSPStorage3*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IMDSPStorage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IMDSPStorage3*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IMDSPStorage3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_storage2 : Proc(IMDSPStorage3*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::PWSTR, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter set_attributes2 : Proc(IMDSPStorage3*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_attributes2 : Proc(IMDSPStorage3*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_metadata : Proc(IMDSPStorage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_metadata : Proc(IMDSPStorage3*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_attributes, @get_storage_globals, @get_attributes, @get_name, @get_date, @get_size, @get_rights, @create_storage, @enum_storage, @send_opaque_command, @get_storage, @create_storage2, @set_attributes2, @get_attributes2, @get_metadata, @set_metadata)
+    end
+  end
 
   @[Extern]
-  record IMDSPStorage3, lpVtbl : IMDSPStorage3Vtable* do
+  struct IMDSPStorage3
     GUID = LibC::GUID.new(0x6c669867_u32, 0x97ed_u16, 0x4a67_u16, StaticArray[0x97_u8, 0x6_u8, 0x1c_u8, 0x55_u8, 0x29_u8, 0xd2_u8, 0xa4_u8, 0x14_u8])
+    getter lpVtbl : IMDSPStorage3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPStorage3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2931,38 +3091,42 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPStorage4Vtable,
-    query_interface : Proc(IMDSPStorage4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPStorage4*, UInt32),
-    release : Proc(IMDSPStorage4*, UInt32),
-    set_attributes : Proc(IMDSPStorage4*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_storage_globals : Proc(IMDSPStorage4*, Void**, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IMDSPStorage4*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IMDSPStorage4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_date : Proc(IMDSPStorage4*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IMDSPStorage4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(IMDSPStorage4*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    create_storage : Proc(IMDSPStorage4*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_storage : Proc(IMDSPStorage4*, Void**, Win32cr::Foundation::HRESULT),
-    send_opaque_command : Proc(IMDSPStorage4*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT),
-    get_storage : Proc(IMDSPStorage4*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_storage2 : Proc(IMDSPStorage4*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::PWSTR, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    set_attributes2 : Proc(IMDSPStorage4*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_attributes2 : Proc(IMDSPStorage4*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT),
-    get_metadata : Proc(IMDSPStorage4*, Void*, Win32cr::Foundation::HRESULT),
-    set_metadata : Proc(IMDSPStorage4*, Void*, Win32cr::Foundation::HRESULT),
-    set_references : Proc(IMDSPStorage4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_references : Proc(IMDSPStorage4*, UInt32*, Void***, Win32cr::Foundation::HRESULT),
-    create_storage_with_metadata : Proc(IMDSPStorage4*, UInt32, Win32cr::Foundation::PWSTR, Void*, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    get_specified_metadata : Proc(IMDSPStorage4*, UInt32, Win32cr::Foundation::PWSTR*, Void*, Win32cr::Foundation::HRESULT),
-    find_storage : Proc(IMDSPStorage4*, Win32cr::Media::DeviceManager::WMDM_FIND_SCOPE, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IMDSPStorage4*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPStorage4Vtable
+    getter query_interface : Proc(IMDSPStorage4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPStorage4*, UInt32)
+    getter release : Proc(IMDSPStorage4*, UInt32)
+    getter set_attributes : Proc(IMDSPStorage4*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_storage_globals : Proc(IMDSPStorage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IMDSPStorage4*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IMDSPStorage4*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_date : Proc(IMDSPStorage4*, Win32cr::Media::DeviceManager::WMDMDATETIME*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IMDSPStorage4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(IMDSPStorage4*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter create_storage : Proc(IMDSPStorage4*, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_storage : Proc(IMDSPStorage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_opaque_command : Proc(IMDSPStorage4*, Win32cr::Media::DeviceManager::OPAQUECOMMAND*, Win32cr::Foundation::HRESULT)
+    getter get_storage : Proc(IMDSPStorage4*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_storage2 : Proc(IMDSPStorage4*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::PWSTR, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter set_attributes2 : Proc(IMDSPStorage4*, UInt32, UInt32, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_attributes2 : Proc(IMDSPStorage4*, UInt32*, UInt32*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter get_metadata : Proc(IMDSPStorage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_metadata : Proc(IMDSPStorage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_references : Proc(IMDSPStorage4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_references : Proc(IMDSPStorage4*, UInt32*, Void***, Win32cr::Foundation::HRESULT)
+    getter create_storage_with_metadata : Proc(IMDSPStorage4*, UInt32, Win32cr::Foundation::PWSTR, Void*, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter get_specified_metadata : Proc(IMDSPStorage4*, UInt32, Win32cr::Foundation::PWSTR*, Void*, Win32cr::Foundation::HRESULT)
+    getter find_storage : Proc(IMDSPStorage4*, Win32cr::Media::DeviceManager::WMDM_FIND_SCOPE, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IMDSPStorage4*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_attributes, @get_storage_globals, @get_attributes, @get_name, @get_date, @get_size, @get_rights, @create_storage, @enum_storage, @send_opaque_command, @get_storage, @create_storage2, @set_attributes2, @get_attributes2, @get_metadata, @set_metadata, @set_references, @get_references, @create_storage_with_metadata, @get_specified_metadata, @find_storage, @get_parent)
+    end
+  end
 
   @[Extern]
-  record IMDSPStorage4, lpVtbl : IMDSPStorage4Vtable* do
+  struct IMDSPStorage4
     GUID = LibC::GUID.new(0x3133b2c4_u32, 0x515c_u16, 0x481b_u16, StaticArray[0xb1_u8, 0xce_u8, 0x39_u8, 0x32_u8, 0x7e_u8, 0xcb_u8, 0x4f_u8, 0x74_u8])
+    getter lpVtbl : IMDSPStorage4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPStorage4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3042,25 +3206,29 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPStorageGlobalsVtable,
-    query_interface : Proc(IMDSPStorageGlobals*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPStorageGlobals*, UInt32),
-    release : Proc(IMDSPStorageGlobals*, UInt32),
-    get_capabilities : Proc(IMDSPStorageGlobals*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serial_number : Proc(IMDSPStorageGlobals*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_total_size : Proc(IMDSPStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_total_free : Proc(IMDSPStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_total_bad : Proc(IMDSPStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IMDSPStorageGlobals*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IMDSPStorageGlobals*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IMDSPStorageGlobals*, Void**, Win32cr::Foundation::HRESULT),
-    get_root_storage : Proc(IMDSPStorageGlobals*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPStorageGlobalsVtable
+    getter query_interface : Proc(IMDSPStorageGlobals*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPStorageGlobals*, UInt32)
+    getter release : Proc(IMDSPStorageGlobals*, UInt32)
+    getter get_capabilities : Proc(IMDSPStorageGlobals*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serial_number : Proc(IMDSPStorageGlobals*, Win32cr::Media::DeviceManager::WMDMID*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_total_size : Proc(IMDSPStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_total_free : Proc(IMDSPStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_total_bad : Proc(IMDSPStorageGlobals*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IMDSPStorageGlobals*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IMDSPStorageGlobals*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IMDSPStorageGlobals*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_root_storage : Proc(IMDSPStorageGlobals*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_capabilities, @get_serial_number, @get_total_size, @get_total_free, @get_total_bad, @get_status, @initialize__, @get_device, @get_root_storage)
+    end
+  end
 
   @[Extern]
-  record IMDSPStorageGlobals, lpVtbl : IMDSPStorageGlobalsVtable* do
+  struct IMDSPStorageGlobals
     GUID = LibC::GUID.new(0x1dcb3a17_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IMDSPStorageGlobalsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPStorageGlobals*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3101,23 +3269,27 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPObjectInfoVtable,
-    query_interface : Proc(IMDSPObjectInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPObjectInfo*, UInt32),
-    release : Proc(IMDSPObjectInfo*, UInt32),
-    get_play_length : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_play_length : Proc(IMDSPObjectInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_play_offset : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_play_offset : Proc(IMDSPObjectInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_total_length : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_last_play_position : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_longest_play_position : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPObjectInfoVtable
+    getter query_interface : Proc(IMDSPObjectInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPObjectInfo*, UInt32)
+    getter release : Proc(IMDSPObjectInfo*, UInt32)
+    getter get_play_length : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_play_length : Proc(IMDSPObjectInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_play_offset : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_play_offset : Proc(IMDSPObjectInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_total_length : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_last_play_position : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_longest_play_position : Proc(IMDSPObjectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_play_length, @set_play_length, @get_play_offset, @set_play_offset, @get_total_length, @get_last_play_position, @get_longest_play_position)
+    end
+  end
 
   @[Extern]
-  record IMDSPObjectInfo, lpVtbl : IMDSPObjectInfoVtable* do
+  struct IMDSPObjectInfo
     GUID = LibC::GUID.new(0x1dcb3a19_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IMDSPObjectInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPObjectInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3152,24 +3324,28 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPObjectVtable,
-    query_interface : Proc(IMDSPObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPObject*, UInt32),
-    release : Proc(IMDSPObject*, UInt32),
-    open : Proc(IMDSPObject*, UInt32, Win32cr::Foundation::HRESULT),
-    read : Proc(IMDSPObject*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    write : Proc(IMDSPObject*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IMDSPObject*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IMDSPObject*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    rename : Proc(IMDSPObject*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    move : Proc(IMDSPObject*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IMDSPObject*, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPObjectVtable
+    getter query_interface : Proc(IMDSPObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPObject*, UInt32)
+    getter release : Proc(IMDSPObject*, UInt32)
+    getter open : Proc(IMDSPObject*, UInt32, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IMDSPObject*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IMDSPObject*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IMDSPObject*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IMDSPObject*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IMDSPObject*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IMDSPObject*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IMDSPObject*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @read, @write, @delete, @seek, @rename, @move, @close)
+    end
+  end
 
   @[Extern]
-  record IMDSPObject, lpVtbl : IMDSPObjectVtable* do
+  struct IMDSPObject
     GUID = LibC::GUID.new(0x1dcb3a18_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IMDSPObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3207,26 +3383,30 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPObject2Vtable,
-    query_interface : Proc(IMDSPObject2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPObject2*, UInt32),
-    release : Proc(IMDSPObject2*, UInt32),
-    open : Proc(IMDSPObject2*, UInt32, Win32cr::Foundation::HRESULT),
-    read : Proc(IMDSPObject2*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    write : Proc(IMDSPObject2*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IMDSPObject2*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IMDSPObject2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    rename : Proc(IMDSPObject2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    move : Proc(IMDSPObject2*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IMDSPObject2*, Win32cr::Foundation::HRESULT),
-    read_on_clear_channel : Proc(IMDSPObject2*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    write_on_clear_channel : Proc(IMDSPObject2*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPObject2Vtable
+    getter query_interface : Proc(IMDSPObject2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPObject2*, UInt32)
+    getter release : Proc(IMDSPObject2*, UInt32)
+    getter open : Proc(IMDSPObject2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IMDSPObject2*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IMDSPObject2*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IMDSPObject2*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IMDSPObject2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IMDSPObject2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IMDSPObject2*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IMDSPObject2*, Win32cr::Foundation::HRESULT)
+    getter read_on_clear_channel : Proc(IMDSPObject2*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write_on_clear_channel : Proc(IMDSPObject2*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @read, @write, @delete, @seek, @rename, @move, @close, @read_on_clear_channel, @write_on_clear_channel)
+    end
+  end
 
   @[Extern]
-  record IMDSPObject2, lpVtbl : IMDSPObject2Vtable* do
+  struct IMDSPObject2
     GUID = LibC::GUID.new(0x3f34cd3e_u32, 0x5907_u16, 0x4341_u16, StaticArray[0x9a_u8, 0xf9_u8, 0x97_u8, 0xf4_u8, 0x18_u8, 0x7c_u8, 0x3a_u8, 0xa5_u8])
+    getter lpVtbl : IMDSPObject2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPObject2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3270,17 +3450,21 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPDirectTransferVtable,
-    query_interface : Proc(IMDSPDirectTransfer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPDirectTransfer*, UInt32),
-    release : Proc(IMDSPDirectTransfer*, UInt32),
-    transfer_to_device : Proc(IMDSPDirectTransfer*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPDirectTransferVtable
+    getter query_interface : Proc(IMDSPDirectTransfer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPDirectTransfer*, UInt32)
+    getter release : Proc(IMDSPDirectTransfer*, UInt32)
+    getter transfer_to_device : Proc(IMDSPDirectTransfer*, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @transfer_to_device)
+    end
+  end
 
   @[Extern]
-  record IMDSPDirectTransfer, lpVtbl : IMDSPDirectTransferVtable* do
+  struct IMDSPDirectTransfer
     GUID = LibC::GUID.new(0xc2fe57a8_u32, 0x9304_u16, 0x478c_u16, StaticArray[0x9e_u8, 0xe4_u8, 0x47_u8, 0xe3_u8, 0x97_u8, 0xb9_u8, 0x12_u8, 0xd7_u8])
+    getter lpVtbl : IMDSPDirectTransferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPDirectTransfer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3297,17 +3481,21 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IMDSPRevokedVtable,
-    query_interface : Proc(IMDSPRevoked*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMDSPRevoked*, UInt32),
-    release : Proc(IMDSPRevoked*, UInt32),
-    get_revocation_url : Proc(IMDSPRevoked*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMDSPRevokedVtable
+    getter query_interface : Proc(IMDSPRevoked*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMDSPRevoked*, UInt32)
+    getter release : Proc(IMDSPRevoked*, UInt32)
+    getter get_revocation_url : Proc(IMDSPRevoked*, Win32cr::Foundation::PWSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_revocation_url)
+    end
+  end
 
   @[Extern]
-  record IMDSPRevoked, lpVtbl : IMDSPRevokedVtable* do
+  struct IMDSPRevoked
     GUID = LibC::GUID.new(0xa4e8f2d4_u32, 0x3f31_u16, 0x464d_u16, StaticArray[0xb5_u8, 0x3d_u8, 0x4f_u8, 0xc3_u8, 0x35_u8, 0x99_u8, 0x81_u8, 0x84_u8])
+    getter lpVtbl : IMDSPRevokedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMDSPRevoked*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3324,17 +3512,21 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record ISCPSecureAuthenticateVtable,
-    query_interface : Proc(ISCPSecureAuthenticate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCPSecureAuthenticate*, UInt32),
-    release : Proc(ISCPSecureAuthenticate*, UInt32),
-    get_secure_query : Proc(ISCPSecureAuthenticate*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISCPSecureAuthenticateVtable
+    getter query_interface : Proc(ISCPSecureAuthenticate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCPSecureAuthenticate*, UInt32)
+    getter release : Proc(ISCPSecureAuthenticate*, UInt32)
+    getter get_secure_query : Proc(ISCPSecureAuthenticate*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_secure_query)
+    end
+  end
 
   @[Extern]
-  record ISCPSecureAuthenticate, lpVtbl : ISCPSecureAuthenticateVtable* do
+  struct ISCPSecureAuthenticate
     GUID = LibC::GUID.new(0x1dcb3a0f_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : ISCPSecureAuthenticateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCPSecureAuthenticate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3351,18 +3543,22 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record ISCPSecureAuthenticate2Vtable,
-    query_interface : Proc(ISCPSecureAuthenticate2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCPSecureAuthenticate2*, UInt32),
-    release : Proc(ISCPSecureAuthenticate2*, UInt32),
-    get_secure_query : Proc(ISCPSecureAuthenticate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_scp_session : Proc(ISCPSecureAuthenticate2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISCPSecureAuthenticate2Vtable
+    getter query_interface : Proc(ISCPSecureAuthenticate2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCPSecureAuthenticate2*, UInt32)
+    getter release : Proc(ISCPSecureAuthenticate2*, UInt32)
+    getter get_secure_query : Proc(ISCPSecureAuthenticate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_scp_session : Proc(ISCPSecureAuthenticate2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_secure_query, @get_scp_session)
+    end
+  end
 
   @[Extern]
-  record ISCPSecureAuthenticate2, lpVtbl : ISCPSecureAuthenticate2Vtable* do
+  struct ISCPSecureAuthenticate2
     GUID = LibC::GUID.new(0xb580cfae_u32, 0x1672_u16, 0x47e2_u16, StaticArray[0xac_u8, 0xaa_u8, 0x44_u8, 0xbb_u8, 0xec_u8, 0xbc_u8, 0xae_u8, 0x5b_u8])
+    getter lpVtbl : ISCPSecureAuthenticate2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCPSecureAuthenticate2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3382,20 +3578,24 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record ISCPSecureQueryVtable,
-    query_interface : Proc(ISCPSecureQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCPSecureQuery*, UInt32),
-    release : Proc(ISCPSecureQuery*, UInt32),
-    get_data_demands : Proc(ISCPSecureQuery*, UInt32*, UInt32*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    examine_data : Proc(ISCPSecureQuery*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    make_decision : Proc(ISCPSecureQuery*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(ISCPSecureQuery*, UInt8*, UInt32, UInt8*, UInt32, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct ISCPSecureQueryVtable
+    getter query_interface : Proc(ISCPSecureQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCPSecureQuery*, UInt32)
+    getter release : Proc(ISCPSecureQuery*, UInt32)
+    getter get_data_demands : Proc(ISCPSecureQuery*, UInt32*, UInt32*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter examine_data : Proc(ISCPSecureQuery*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter make_decision : Proc(ISCPSecureQuery*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(ISCPSecureQuery*, UInt8*, UInt32, UInt8*, UInt32, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_data_demands, @examine_data, @make_decision, @get_rights)
+    end
+  end
 
   @[Extern]
-  record ISCPSecureQuery, lpVtbl : ISCPSecureQueryVtable* do
+  struct ISCPSecureQuery
     GUID = LibC::GUID.new(0x1dcb3a0d_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : ISCPSecureQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCPSecureQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3421,21 +3621,25 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record ISCPSecureQuery2Vtable,
-    query_interface : Proc(ISCPSecureQuery2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCPSecureQuery2*, UInt32),
-    release : Proc(ISCPSecureQuery2*, UInt32),
-    get_data_demands : Proc(ISCPSecureQuery2*, UInt32*, UInt32*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    examine_data : Proc(ISCPSecureQuery2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    make_decision : Proc(ISCPSecureQuery2*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(ISCPSecureQuery2*, UInt8*, UInt32, UInt8*, UInt32, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    make_decision2 : Proc(ISCPSecureQuery2*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, UInt32*, UInt64*, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct ISCPSecureQuery2Vtable
+    getter query_interface : Proc(ISCPSecureQuery2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCPSecureQuery2*, UInt32)
+    getter release : Proc(ISCPSecureQuery2*, UInt32)
+    getter get_data_demands : Proc(ISCPSecureQuery2*, UInt32*, UInt32*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter examine_data : Proc(ISCPSecureQuery2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter make_decision : Proc(ISCPSecureQuery2*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(ISCPSecureQuery2*, UInt8*, UInt32, UInt8*, UInt32, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter make_decision2 : Proc(ISCPSecureQuery2*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, UInt32*, UInt64*, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_data_demands, @examine_data, @make_decision, @get_rights, @make_decision2)
+    end
+  end
 
   @[Extern]
-  record ISCPSecureQuery2, lpVtbl : ISCPSecureQuery2Vtable* do
+  struct ISCPSecureQuery2
     GUID = LibC::GUID.new(0xebe17e25_u32, 0x4fd7_u16, 0x4632_u16, StaticArray[0xaf_u8, 0x46_u8, 0x6d_u8, 0x93_u8, 0xd4_u8, 0xfc_u8, 0xc7_u8, 0x2e_u8])
+    getter lpVtbl : ISCPSecureQuery2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCPSecureQuery2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3464,19 +3668,23 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record ISCPSecureExchangeVtable,
-    query_interface : Proc(ISCPSecureExchange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCPSecureExchange*, UInt32),
-    release : Proc(ISCPSecureExchange*, UInt32),
-    transfer_container_data : Proc(ISCPSecureExchange*, UInt8*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    object_data : Proc(ISCPSecureExchange*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    transfer_complete : Proc(ISCPSecureExchange*, Win32cr::Foundation::HRESULT)
-
+  struct ISCPSecureExchangeVtable
+    getter query_interface : Proc(ISCPSecureExchange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCPSecureExchange*, UInt32)
+    getter release : Proc(ISCPSecureExchange*, UInt32)
+    getter transfer_container_data : Proc(ISCPSecureExchange*, UInt8*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter object_data : Proc(ISCPSecureExchange*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter transfer_complete : Proc(ISCPSecureExchange*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @transfer_container_data, @object_data, @transfer_complete)
+    end
+  end
 
   @[Extern]
-  record ISCPSecureExchange, lpVtbl : ISCPSecureExchangeVtable* do
+  struct ISCPSecureExchange
     GUID = LibC::GUID.new(0x1dcb3a0e_u32, 0x33ed_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : ISCPSecureExchangeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCPSecureExchange*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3499,20 +3707,24 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record ISCPSecureExchange2Vtable,
-    query_interface : Proc(ISCPSecureExchange2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCPSecureExchange2*, UInt32),
-    release : Proc(ISCPSecureExchange2*, UInt32),
-    transfer_container_data : Proc(ISCPSecureExchange2*, UInt8*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    object_data : Proc(ISCPSecureExchange2*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    transfer_complete : Proc(ISCPSecureExchange2*, Win32cr::Foundation::HRESULT),
-    transfer_container_data2 : Proc(ISCPSecureExchange2*, UInt8*, UInt32, Void*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct ISCPSecureExchange2Vtable
+    getter query_interface : Proc(ISCPSecureExchange2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCPSecureExchange2*, UInt32)
+    getter release : Proc(ISCPSecureExchange2*, UInt32)
+    getter transfer_container_data : Proc(ISCPSecureExchange2*, UInt8*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter object_data : Proc(ISCPSecureExchange2*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter transfer_complete : Proc(ISCPSecureExchange2*, Win32cr::Foundation::HRESULT)
+    getter transfer_container_data2 : Proc(ISCPSecureExchange2*, UInt8*, UInt32, Void*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @transfer_container_data, @object_data, @transfer_complete, @transfer_container_data2)
+    end
+  end
 
   @[Extern]
-  record ISCPSecureExchange2, lpVtbl : ISCPSecureExchange2Vtable* do
+  struct ISCPSecureExchange2
     GUID = LibC::GUID.new(0x6c62fc7b_u32, 0x2690_u16, 0x483f_u16, StaticArray[0x9d_u8, 0x44_u8, 0xa_u8, 0x20_u8, 0xcb_u8, 0x35_u8, 0x57_u8, 0x7c_u8])
+    getter lpVtbl : ISCPSecureExchange2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCPSecureExchange2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3538,23 +3750,27 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record ISCPSecureExchange3Vtable,
-    query_interface : Proc(ISCPSecureExchange3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCPSecureExchange3*, UInt32),
-    release : Proc(ISCPSecureExchange3*, UInt32),
-    transfer_container_data : Proc(ISCPSecureExchange3*, UInt8*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    object_data : Proc(ISCPSecureExchange3*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    transfer_complete : Proc(ISCPSecureExchange3*, Win32cr::Foundation::HRESULT),
-    transfer_container_data2 : Proc(ISCPSecureExchange3*, UInt8*, UInt32, Void*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    transfer_container_data_on_clear_channel : Proc(ISCPSecureExchange3*, Void*, UInt8*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_object_data_on_clear_channel : Proc(ISCPSecureExchange3*, Void*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    transfer_complete_for_device : Proc(ISCPSecureExchange3*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISCPSecureExchange3Vtable
+    getter query_interface : Proc(ISCPSecureExchange3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCPSecureExchange3*, UInt32)
+    getter release : Proc(ISCPSecureExchange3*, UInt32)
+    getter transfer_container_data : Proc(ISCPSecureExchange3*, UInt8*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter object_data : Proc(ISCPSecureExchange3*, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter transfer_complete : Proc(ISCPSecureExchange3*, Win32cr::Foundation::HRESULT)
+    getter transfer_container_data2 : Proc(ISCPSecureExchange3*, UInt8*, UInt32, Void*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter transfer_container_data_on_clear_channel : Proc(ISCPSecureExchange3*, Void*, UInt8*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_object_data_on_clear_channel : Proc(ISCPSecureExchange3*, Void*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter transfer_complete_for_device : Proc(ISCPSecureExchange3*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @transfer_container_data, @object_data, @transfer_complete, @transfer_container_data2, @transfer_container_data_on_clear_channel, @get_object_data_on_clear_channel, @transfer_complete_for_device)
+    end
+  end
 
   @[Extern]
-  record ISCPSecureExchange3, lpVtbl : ISCPSecureExchange3Vtable* do
+  struct ISCPSecureExchange3
     GUID = LibC::GUID.new(0xab4e77e4_u32, 0x8908_u16, 0x4b17_u16, StaticArray[0xbd_u8, 0x2a_u8, 0xb1_u8, 0xdb_u8, 0xe6_u8, 0xdd_u8, 0x69_u8, 0xe1_u8])
+    getter lpVtbl : ISCPSecureExchange3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCPSecureExchange3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3589,19 +3805,23 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record ISCPSessionVtable,
-    query_interface : Proc(ISCPSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCPSession*, UInt32),
-    release : Proc(ISCPSession*, UInt32),
-    begin_session : Proc(ISCPSession*, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    end_session : Proc(ISCPSession*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_secure_query : Proc(ISCPSession*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISCPSessionVtable
+    getter query_interface : Proc(ISCPSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCPSession*, UInt32)
+    getter release : Proc(ISCPSession*, UInt32)
+    getter begin_session : Proc(ISCPSession*, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter end_session : Proc(ISCPSession*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_secure_query : Proc(ISCPSession*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_session, @end_session, @get_secure_query)
+    end
+  end
 
   @[Extern]
-  record ISCPSession, lpVtbl : ISCPSessionVtable* do
+  struct ISCPSession
     GUID = LibC::GUID.new(0x88a3e6ed_u32, 0xeee4_u16, 0x4619_u16, StaticArray[0xbb_u8, 0xb3_u8, 0xfd_u8, 0x4f_u8, 0xb6_u8, 0x27_u8, 0x15_u8, 0xd1_u8])
+    getter lpVtbl : ISCPSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCPSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3624,23 +3844,27 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record ISCPSecureQuery3Vtable,
-    query_interface : Proc(ISCPSecureQuery3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISCPSecureQuery3*, UInt32),
-    release : Proc(ISCPSecureQuery3*, UInt32),
-    get_data_demands : Proc(ISCPSecureQuery3*, UInt32*, UInt32*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    examine_data : Proc(ISCPSecureQuery3*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    make_decision : Proc(ISCPSecureQuery3*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT),
-    get_rights : Proc(ISCPSecureQuery3*, UInt8*, UInt32, UInt8*, UInt32, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    make_decision2 : Proc(ISCPSecureQuery3*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, UInt32*, UInt64*, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT),
-    get_rights_on_clear_channel : Proc(ISCPSecureQuery3*, UInt8*, UInt32, UInt8*, UInt32, Void*, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, Win32cr::Foundation::HRESULT),
-    make_decision_on_clear_channel : Proc(ISCPSecureQuery3*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, Void*, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, UInt32*, UInt64*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISCPSecureQuery3Vtable
+    getter query_interface : Proc(ISCPSecureQuery3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISCPSecureQuery3*, UInt32)
+    getter release : Proc(ISCPSecureQuery3*, UInt32)
+    getter get_data_demands : Proc(ISCPSecureQuery3*, UInt32*, UInt32*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter examine_data : Proc(ISCPSecureQuery3*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter make_decision : Proc(ISCPSecureQuery3*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_rights : Proc(ISCPSecureQuery3*, UInt8*, UInt32, UInt8*, UInt32, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter make_decision2 : Proc(ISCPSecureQuery3*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, UInt32*, UInt64*, Void*, Void**, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_rights_on_clear_channel : Proc(ISCPSecureQuery3*, UInt8*, UInt32, UInt8*, UInt32, Void*, Void*, Win32cr::Media::DeviceManager::WMDMRIGHTS**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter make_decision_on_clear_channel : Proc(ISCPSecureQuery3*, UInt32, UInt8*, UInt32, UInt32, UInt8*, UInt32, Void*, Void*, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::PWSTR*, UInt32*, UInt32*, UInt64*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_data_demands, @examine_data, @make_decision, @get_rights, @make_decision2, @get_rights_on_clear_channel, @make_decision_on_clear_channel)
+    end
+  end
 
   @[Extern]
-  record ISCPSecureQuery3, lpVtbl : ISCPSecureQuery3Vtable* do
+  struct ISCPSecureQuery3
     GUID = LibC::GUID.new(0xb7edd1a2_u32, 0x4dab_u16, 0x484b_u16, StaticArray[0xb3_u8, 0xc5_u8, 0xad_u8, 0x39_u8, 0xb8_u8, 0xb4_u8, 0xc0_u8, 0xb1_u8])
+    getter lpVtbl : ISCPSecureQuery3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISCPSecureQuery3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3675,18 +3899,22 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IComponentAuthenticateVtable,
-    query_interface : Proc(IComponentAuthenticate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IComponentAuthenticate*, UInt32),
-    release : Proc(IComponentAuthenticate*, UInt32),
-    sac_auth : Proc(IComponentAuthenticate*, UInt32, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    sac_get_protocols : Proc(IComponentAuthenticate*, UInt32**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IComponentAuthenticateVtable
+    getter query_interface : Proc(IComponentAuthenticate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IComponentAuthenticate*, UInt32)
+    getter release : Proc(IComponentAuthenticate*, UInt32)
+    getter sac_auth : Proc(IComponentAuthenticate*, UInt32, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter sac_get_protocols : Proc(IComponentAuthenticate*, UInt32**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @sac_auth, @sac_get_protocols)
+    end
+  end
 
   @[Extern]
-  record IComponentAuthenticate, lpVtbl : IComponentAuthenticateVtable* do
+  struct IComponentAuthenticate
     GUID = LibC::GUID.new(0xa9889c00_u32, 0x6d2b_u16, 0x11d3_u16, StaticArray[0x84_u8, 0x96_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xdb_u8, 0xc0_u8])
+    getter lpVtbl : IComponentAuthenticateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IComponentAuthenticate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3706,25 +3934,29 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
-
-  record IWMDMLoggerVtable,
-    query_interface : Proc(IWMDMLogger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMDMLogger*, UInt32),
-    release : Proc(IWMDMLogger*, UInt32),
-    is_enabled : Proc(IWMDMLogger*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    enable : Proc(IWMDMLogger*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_log_file_name : Proc(IWMDMLogger*, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_log_file_name : Proc(IWMDMLogger*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    log_string : Proc(IWMDMLogger*, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    log_dword : Proc(IWMDMLogger*, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IWMDMLogger*, Win32cr::Foundation::HRESULT),
-    get_size_params : Proc(IWMDMLogger*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_size_params : Proc(IWMDMLogger*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWMDMLoggerVtable
+    getter query_interface : Proc(IWMDMLogger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMDMLogger*, UInt32)
+    getter release : Proc(IWMDMLogger*, UInt32)
+    getter is_enabled : Proc(IWMDMLogger*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(IWMDMLogger*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_log_file_name : Proc(IWMDMLogger*, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_log_file_name : Proc(IWMDMLogger*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter log_string : Proc(IWMDMLogger*, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter log_dword : Proc(IWMDMLogger*, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IWMDMLogger*, Win32cr::Foundation::HRESULT)
+    getter get_size_params : Proc(IWMDMLogger*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_size_params : Proc(IWMDMLogger*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_enabled, @enable, @get_log_file_name, @set_log_file_name, @log_string, @log_dword, @reset, @get_size_params, @set_size_params)
+    end
+  end
 
   @[Extern]
-  record IWMDMLogger, lpVtbl : IWMDMLoggerVtable* do
+  struct IWMDMLogger
     GUID = LibC::GUID.new(0x110a3200_u32, 0x5a79_u16, 0x11d3_u16, StaticArray[0x8d_u8, 0x78_u8, 0x44_u8, 0x45_u8, 0x53_u8, 0x54_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IWMDMLoggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMDMLogger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

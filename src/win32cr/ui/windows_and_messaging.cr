@@ -15,13 +15,13 @@ module Win32cr::UI::WindowsAndMessaging
 
   alias DLGPROC = Proc(Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, LibC::IntPtrT)
 
-  alias TIMERPROC = Proc(Win32cr::Foundation::HWND, UInt32, LibC::UIntPtrT, UInt32, Void)
+  alias TIMERPROC = Proc(Win32cr::Foundation::HWND, UInt32, LibC::UIntPtrT, UInt32, Nil)
 
   alias WNDENUMPROC = Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL)
 
   alias HOOKPROC = Proc(Int32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT)
 
-  alias SENDASYNCPROC = Proc(Win32cr::Foundation::HWND, UInt32, LibC::UIntPtrT, Win32cr::Foundation::LRESULT, Void)
+  alias SENDASYNCPROC = Proc(Win32cr::Foundation::HWND, UInt32, LibC::UIntPtrT, Win32cr::Foundation::LRESULT, Nil)
 
   alias PROPENUMPROCA = Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::PSTR, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL)
 
@@ -37,7 +37,7 @@ module Win32cr::UI::WindowsAndMessaging
 
   alias PREGISTERCLASSNAMEW = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOLEAN)
 
-  alias MSGBOXCALLBACK = Proc(Win32cr::UI::Shell::HELPINFO*, Void)
+  alias MSGBOXCALLBACK = Proc(Win32cr::UI::Shell::HELPINFO*, Nil)
 
   WM_CONTEXTMENU = 123_u32
   WM_UNICHAR = 265_u32
@@ -3761,7 +3761,7 @@ module Win32cr::UI::WindowsAndMessaging
     {% end %}
   end
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def getWindowLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX) : LibC::IntPtrT
     {% if !flag?(:docs) %}
     C.GetWindowLongPtrA(hWnd, nIndex)
@@ -3769,7 +3769,7 @@ module Win32cr::UI::WindowsAndMessaging
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def getWindowLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX) : LibC::IntPtrT
     {% if !flag?(:docs) %}
     C.GetWindowLongPtrW(hWnd, nIndex)
@@ -3777,7 +3777,7 @@ module Win32cr::UI::WindowsAndMessaging
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def setWindowLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX, dwNewLong : LibC::IntPtrT) : LibC::IntPtrT
     {% if !flag?(:docs) %}
     C.SetWindowLongPtrA(hWnd, nIndex, dwNewLong)
@@ -3785,7 +3785,7 @@ module Win32cr::UI::WindowsAndMessaging
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def setWindowLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX, dwNewLong : LibC::IntPtrT) : LibC::IntPtrT
     {% if !flag?(:docs) %}
     C.SetWindowLongPtrW(hWnd, nIndex, dwNewLong)
@@ -3793,7 +3793,7 @@ module Win32cr::UI::WindowsAndMessaging
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def getClassLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
     C.GetClassLongPtrA(hWnd, nIndex)
@@ -3801,7 +3801,7 @@ module Win32cr::UI::WindowsAndMessaging
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def getClassLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
     C.GetClassLongPtrW(hWnd, nIndex)
@@ -3809,7 +3809,7 @@ module Win32cr::UI::WindowsAndMessaging
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def setClassLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX, dwNewLong : LibC::IntPtrT) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
     C.SetClassLongPtrA(hWnd, nIndex, dwNewLong)
@@ -3817,7 +3817,7 @@ module Win32cr::UI::WindowsAndMessaging
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def setClassLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX, dwNewLong : LibC::IntPtrT) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
     C.SetClassLongPtrW(hWnd, nIndex, dwNewLong)
@@ -6343,42 +6343,42 @@ module Win32cr::UI::WindowsAndMessaging
     # :nodoc:
     fun LoadStringW(hInstance : Win32cr::Foundation::HINSTANCE, uID : UInt32, lpBuffer : Win32cr::Foundation::PWSTR, cchBufferMax : Int32) : Int32
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun GetWindowLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX) : LibC::IntPtrT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun GetWindowLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX) : LibC::IntPtrT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun SetWindowLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX, dwNewLong : LibC::IntPtrT) : LibC::IntPtrT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun SetWindowLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX, dwNewLong : LibC::IntPtrT) : LibC::IntPtrT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun GetClassLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX) : LibC::UIntPtrT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun GetClassLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX) : LibC::UIntPtrT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun SetClassLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX, dwNewLong : LibC::IntPtrT) : LibC::UIntPtrT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun SetClassLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX, dwNewLong : LibC::IntPtrT) : LibC::UIntPtrT
     {% end %}

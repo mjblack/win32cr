@@ -128,18 +128,22 @@ module Win32cr::UI::Shell::Common
   end
 
   @[Extern]
-
-  record IObjectArrayVtable,
-    query_interface : Proc(IObjectArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IObjectArray*, UInt32),
-    release : Proc(IObjectArray*, UInt32),
-    get_count : Proc(IObjectArray*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IObjectArray*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IObjectArrayVtable
+    getter query_interface : Proc(IObjectArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IObjectArray*, UInt32)
+    getter release : Proc(IObjectArray*, UInt32)
+    getter get_count : Proc(IObjectArray*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IObjectArray*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at)
+    end
+  end
 
   @[Extern]
-  record IObjectArray, lpVtbl : IObjectArrayVtable* do
+  struct IObjectArray
     GUID = LibC::GUID.new(0x92ca9dcd_u32, 0x5622_u16, 0x4bba_u16, StaticArray[0xa8_u8, 0x5_u8, 0x5e_u8, 0x9f_u8, 0x54_u8, 0x1b_u8, 0xd8_u8, 0xc9_u8])
+    getter lpVtbl : IObjectArrayVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IObjectArray*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -159,22 +163,26 @@ module Win32cr::UI::Shell::Common
   end
 
   @[Extern]
-
-  record IObjectCollectionVtable,
-    query_interface : Proc(IObjectCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IObjectCollection*, UInt32),
-    release : Proc(IObjectCollection*, UInt32),
-    get_count : Proc(IObjectCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IObjectCollection*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_object : Proc(IObjectCollection*, Void*, Win32cr::Foundation::HRESULT),
-    add_from_array : Proc(IObjectCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove_object_at : Proc(IObjectCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    clear : Proc(IObjectCollection*, Win32cr::Foundation::HRESULT)
-
+  struct IObjectCollectionVtable
+    getter query_interface : Proc(IObjectCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IObjectCollection*, UInt32)
+    getter release : Proc(IObjectCollection*, UInt32)
+    getter get_count : Proc(IObjectCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IObjectCollection*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_object : Proc(IObjectCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_from_array : Proc(IObjectCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_object_at : Proc(IObjectCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IObjectCollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @add_object, @add_from_array, @remove_object_at, @clear)
+    end
+  end
 
   @[Extern]
-  record IObjectCollection, lpVtbl : IObjectCollectionVtable* do
+  struct IObjectCollection
     GUID = LibC::GUID.new(0x5632b1a4_u32, 0xe38a_u16, 0x400a_u16, StaticArray[0x92_u8, 0x8a_u8, 0xd4_u8, 0xcd_u8, 0x63_u8, 0x23_u8, 0x2_u8, 0x95_u8])
+    getter lpVtbl : IObjectCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IObjectCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

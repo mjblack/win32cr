@@ -106,7 +106,7 @@ module Win32cr::Devices::Fax
 
   alias PFAXINITIALIZEEVENTQUEUE = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::BOOL)
 
-  alias PFAXFREEBUFFER = Proc(Void*, Void)
+  alias PFAXFREEBUFFER = Proc(Void*, Nil)
 
   alias PFAXSTARTPRINTJOBA = Proc(Win32cr::Foundation::PSTR, Win32cr::Devices::Fax::FAX_PRINT_INFOA*, UInt32*, Win32cr::Devices::Fax::FAX_CONTEXT_INFOA*, Win32cr::Foundation::BOOL)
 
@@ -128,7 +128,7 @@ module Win32cr::Devices::Fax
 
   alias PFAX_SERVICE_CALLBACK = Proc(Win32cr::Foundation::HANDLE, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::BOOL)
 
-  alias PFAX_LINECALLBACK = Proc(Win32cr::Foundation::HANDLE, UInt32, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Void)
+  alias PFAX_LINECALLBACK = Proc(Win32cr::Foundation::HANDLE, UInt32, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Nil)
 
   alias PFAX_SEND_CALLBACK = Proc(Win32cr::Foundation::HANDLE, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL)
 
@@ -186,7 +186,7 @@ module Win32cr::Devices::Fax
 
   alias PFAX_EXT_UNREGISTER_FOR_EVENTS = Proc(Win32cr::Foundation::HANDLE, UInt32)
 
-  alias PFAX_EXT_FREE_BUFFER = Proc(Void*, Void)
+  alias PFAX_EXT_FREE_BUFFER = Proc(Void*, Nil)
 
   alias PFAX_EXT_INITIALIZE_CONFIG = Proc(Win32cr::Devices::Fax::PFAX_EXT_GET_DATA, Win32cr::Devices::Fax::PFAX_EXT_SET_DATA, Win32cr::Devices::Fax::PFAX_EXT_REGISTER_FOR_EVENTS, Win32cr::Devices::Fax::PFAX_EXT_UNREGISTER_FOR_EVENTS, Win32cr::Devices::Fax::PFAX_EXT_FREE_BUFFER, Win32cr::Foundation::HRESULT)
 
@@ -1391,37 +1391,41 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxJobStatusVtable,
-    query_interface : Proc(IFaxJobStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxJobStatus*, UInt32),
-    release : Proc(IFaxJobStatus*, UInt32),
-    get_type_info_count : Proc(IFaxJobStatus*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxJobStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxJobStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxJobStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IFaxJobStatus*, Win32cr::Devices::Fax::FAX_JOB_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Pages : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentPage : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceId : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CSID : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ExtendedStatusCode : Proc(IFaxJobStatus*, Win32cr::Devices::Fax::FAX_JOB_EXTENDED_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_ExtendedStatus : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AvailableOperations : Proc(IFaxJobStatus*, Win32cr::Devices::Fax::FAX_JOB_OPERATIONS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_JobType : Proc(IFaxJobStatus*, Win32cr::Devices::Fax::FAX_JOB_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_ScheduledTime : Proc(IFaxJobStatus*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStart : Proc(IFaxJobStatus*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionEnd : Proc(IFaxJobStatus*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CallerId : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RoutingInformation : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxJobStatusVtable
+    getter query_interface : Proc(IFaxJobStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxJobStatus*, UInt32)
+    getter release : Proc(IFaxJobStatus*, UInt32)
+    getter get_type_info_count : Proc(IFaxJobStatus*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxJobStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxJobStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxJobStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IFaxJobStatus*, Win32cr::Devices::Fax::FAX_JOB_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Pages : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPage : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceId : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CSID : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedStatusCode : Proc(IFaxJobStatus*, Win32cr::Devices::Fax::FAX_JOB_EXTENDED_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedStatus : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AvailableOperations : Proc(IFaxJobStatus*, Win32cr::Devices::Fax::FAX_JOB_OPERATIONS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxJobStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_JobType : Proc(IFaxJobStatus*, Win32cr::Devices::Fax::FAX_JOB_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_ScheduledTime : Proc(IFaxJobStatus*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStart : Proc(IFaxJobStatus*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionEnd : Proc(IFaxJobStatus*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CallerId : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RoutingInformation : Proc(IFaxJobStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Status, @get_Pages, @get_Size, @get_CurrentPage, @get_DeviceId, @get_CSID, @get_TSID, @get_ExtendedStatusCode, @get_ExtendedStatus, @get_AvailableOperations, @get_Retries, @get_JobType, @get_ScheduledTime, @get_TransmissionStart, @get_TransmissionEnd, @get_CallerId, @get_RoutingInformation)
+    end
+  end
 
   @[Extern]
-  record IFaxJobStatus, lpVtbl : IFaxJobStatusVtable* do
+  struct IFaxJobStatus
     GUID = LibC::GUID.new(0x8b86f485_u32, 0xfd7f_u16, 0x4824_u16, StaticArray[0x88_u8, 0x6b_u8, 0x40_u8, 0xc5_u8, 0xca_u8, 0xa6_u8, 0x17_u8, 0xcc_u8])
+    getter lpVtbl : IFaxJobStatusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxJobStatus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1498,46 +1502,50 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxServerVtable,
-    query_interface : Proc(IFaxServer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxServer*, UInt32),
-    release : Proc(IFaxServer*, UInt32),
-    get_type_info_count : Proc(IFaxServer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxServer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxServer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxServer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServerName : Proc(IFaxServer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_device_providers : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_devices : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_InboundRouting : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_Folders : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_LoggingOptions : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_MajorVersion : Proc(IFaxServer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorVersion : Proc(IFaxServer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MajorBuild : Proc(IFaxServer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorBuild : Proc(IFaxServer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Debug : Proc(IFaxServer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Activity : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_OutboundRouting : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReceiptOptions : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IFaxServer*, Win32cr::Foundation::HRESULT),
-    get_extension_property : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_extension_property : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    listen_to_server_events : Proc(IFaxServer*, Win32cr::Devices::Fax::FAX_SERVER_EVENTS_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    register_device_provider : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    unregister_device_provider : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    register_inbound_routing_extension : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    unregister_inbound_routing_extension : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RegisteredEvents : Proc(IFaxServer*, Win32cr::Devices::Fax::FAX_SERVER_EVENTS_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_APIVersion : Proc(IFaxServer*, Win32cr::Devices::Fax::FAX_SERVER_APIVERSION_ENUM*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxServerVtable
+    getter query_interface : Proc(IFaxServer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxServer*, UInt32)
+    getter release : Proc(IFaxServer*, UInt32)
+    getter get_type_info_count : Proc(IFaxServer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxServer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxServer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxServer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServerName : Proc(IFaxServer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_device_providers : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_devices : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InboundRouting : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Folders : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LoggingOptions : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MajorVersion : Proc(IFaxServer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorVersion : Proc(IFaxServer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MajorBuild : Proc(IFaxServer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorBuild : Proc(IFaxServer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Debug : Proc(IFaxServer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Activity : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_OutboundRouting : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptOptions : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security : Proc(IFaxServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IFaxServer*, Win32cr::Foundation::HRESULT)
+    getter get_extension_property : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_extension_property : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter listen_to_server_events : Proc(IFaxServer*, Win32cr::Devices::Fax::FAX_SERVER_EVENTS_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter register_device_provider : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter unregister_device_provider : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter register_inbound_routing_extension : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter unregister_inbound_routing_extension : Proc(IFaxServer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RegisteredEvents : Proc(IFaxServer*, Win32cr::Devices::Fax::FAX_SERVER_EVENTS_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_APIVersion : Proc(IFaxServer*, Win32cr::Devices::Fax::FAX_SERVER_APIVERSION_ENUM*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @connect, @get_ServerName, @get_device_providers, @get_devices, @get_InboundRouting, @get_Folders, @get_LoggingOptions, @get_MajorVersion, @get_MinorVersion, @get_MajorBuild, @get_MinorBuild, @get_Debug, @get_Activity, @get_OutboundRouting, @get_ReceiptOptions, @get_Security, @disconnect, @get_extension_property, @set_extension_property, @listen_to_server_events, @register_device_provider, @unregister_device_provider, @register_inbound_routing_extension, @unregister_inbound_routing_extension, @get_RegisteredEvents, @get_APIVersion)
+    end
+  end
 
   @[Extern]
-  record IFaxServer, lpVtbl : IFaxServerVtable* do
+  struct IFaxServer
     GUID = LibC::GUID.new(0x475b6469_u32, 0x90a5_u16, 0x4878_u16, StaticArray[0xa5_u8, 0x77_u8, 0x17_u8, 0xa8_u8, 0x6e_u8, 0x8e_u8, 0x34_u8, 0x62_u8])
+    getter lpVtbl : IFaxServerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxServer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1641,23 +1649,27 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxDeviceProvidersVtable,
-    query_interface : Proc(IFaxDeviceProviders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxDeviceProviders*, UInt32),
-    release : Proc(IFaxDeviceProviders*, UInt32),
-    get_type_info_count : Proc(IFaxDeviceProviders*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxDeviceProviders*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxDeviceProviders*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxDeviceProviders*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxDeviceProviders*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxDeviceProviders*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxDeviceProviders*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxDeviceProvidersVtable
+    getter query_interface : Proc(IFaxDeviceProviders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxDeviceProviders*, UInt32)
+    getter release : Proc(IFaxDeviceProviders*, UInt32)
+    getter get_type_info_count : Proc(IFaxDeviceProviders*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxDeviceProviders*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxDeviceProviders*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxDeviceProviders*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxDeviceProviders*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxDeviceProviders*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxDeviceProviders*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IFaxDeviceProviders, lpVtbl : IFaxDeviceProvidersVtable* do
+  struct IFaxDeviceProviders
     GUID = LibC::GUID.new(0x9fb76f62_u32, 0x4c7e_u16, 0x43a5_u16, StaticArray[0xb6_u8, 0xfd_u8, 0x50_u8, 0x28_u8, 0x93_u8, 0xf7_u8, 0xe1_u8, 0x3e_u8])
+    getter lpVtbl : IFaxDeviceProvidersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxDeviceProviders*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1692,24 +1704,28 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxDevicesVtable,
-    query_interface : Proc(IFaxDevices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxDevices*, UInt32),
-    release : Proc(IFaxDevices*, UInt32),
-    get_type_info_count : Proc(IFaxDevices*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxDevices*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxDevices*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxDevices*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxDevices*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxDevices*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxDevices*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ItemById : Proc(IFaxDevices*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxDevicesVtable
+    getter query_interface : Proc(IFaxDevices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxDevices*, UInt32)
+    getter release : Proc(IFaxDevices*, UInt32)
+    getter get_type_info_count : Proc(IFaxDevices*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxDevices*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxDevices*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxDevices*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxDevices*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxDevices*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxDevices*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ItemById : Proc(IFaxDevices*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @get_ItemById)
+    end
+  end
 
   @[Extern]
-  record IFaxDevices, lpVtbl : IFaxDevicesVtable* do
+  struct IFaxDevices
     GUID = LibC::GUID.new(0x9e46783e_u32, 0xf34f_u16, 0x482e_u16, StaticArray[0xa3_u8, 0x60_u8, 0x4_u8, 0x16_u8, 0xbe_u8, 0xcb_u8, 0xbd_u8, 0x96_u8])
+    getter lpVtbl : IFaxDevicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxDevices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1747,22 +1763,26 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxInboundRoutingVtable,
-    query_interface : Proc(IFaxInboundRouting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxInboundRouting*, UInt32),
-    release : Proc(IFaxInboundRouting*, UInt32),
-    get_type_info_count : Proc(IFaxInboundRouting*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxInboundRouting*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxInboundRouting*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxInboundRouting*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_extensions : Proc(IFaxInboundRouting*, Void**, Win32cr::Foundation::HRESULT),
-    get_methods : Proc(IFaxInboundRouting*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxInboundRoutingVtable
+    getter query_interface : Proc(IFaxInboundRouting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxInboundRouting*, UInt32)
+    getter release : Proc(IFaxInboundRouting*, UInt32)
+    getter get_type_info_count : Proc(IFaxInboundRouting*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxInboundRouting*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxInboundRouting*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxInboundRouting*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_extensions : Proc(IFaxInboundRouting*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_methods : Proc(IFaxInboundRouting*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_extensions, @get_methods)
+    end
+  end
 
   @[Extern]
-  record IFaxInboundRouting, lpVtbl : IFaxInboundRoutingVtable* do
+  struct IFaxInboundRouting
     GUID = LibC::GUID.new(0x8148c20f_u32, 0x9d52_u16, 0x45b1_u16, StaticArray[0xbf_u8, 0x96_u8, 0x38_u8, 0xfc_u8, 0x12_u8, 0x71_u8, 0x35_u8, 0x27_u8])
+    getter lpVtbl : IFaxInboundRoutingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxInboundRouting*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1794,24 +1814,28 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxFoldersVtable,
-    query_interface : Proc(IFaxFolders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxFolders*, UInt32),
-    release : Proc(IFaxFolders*, UInt32),
-    get_type_info_count : Proc(IFaxFolders*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxFolders*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxFolders*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxFolders*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_OutgoingQueue : Proc(IFaxFolders*, Void**, Win32cr::Foundation::HRESULT),
-    get_IncomingQueue : Proc(IFaxFolders*, Void**, Win32cr::Foundation::HRESULT),
-    get_IncomingArchive : Proc(IFaxFolders*, Void**, Win32cr::Foundation::HRESULT),
-    get_OutgoingArchive : Proc(IFaxFolders*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxFoldersVtable
+    getter query_interface : Proc(IFaxFolders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxFolders*, UInt32)
+    getter release : Proc(IFaxFolders*, UInt32)
+    getter get_type_info_count : Proc(IFaxFolders*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxFolders*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxFolders*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxFolders*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_OutgoingQueue : Proc(IFaxFolders*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IncomingQueue : Proc(IFaxFolders*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IncomingArchive : Proc(IFaxFolders*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_OutgoingArchive : Proc(IFaxFolders*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_OutgoingQueue, @get_IncomingQueue, @get_IncomingArchive, @get_OutgoingArchive)
+    end
+  end
 
   @[Extern]
-  record IFaxFolders, lpVtbl : IFaxFoldersVtable* do
+  struct IFaxFolders
     GUID = LibC::GUID.new(0xdce3b2a8_u32, 0xa7ab_u16, 0x42bc_u16, StaticArray[0x9d_u8, 0xa_u8, 0x31_u8, 0x49_u8, 0x45_u8, 0x72_u8, 0x61_u8, 0xa0_u8])
+    getter lpVtbl : IFaxFoldersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxFolders*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1849,22 +1873,26 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxLoggingOptionsVtable,
-    query_interface : Proc(IFaxLoggingOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxLoggingOptions*, UInt32),
-    release : Proc(IFaxLoggingOptions*, UInt32),
-    get_type_info_count : Proc(IFaxLoggingOptions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxLoggingOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxLoggingOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxLoggingOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_EventLogging : Proc(IFaxLoggingOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_ActivityLogging : Proc(IFaxLoggingOptions*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxLoggingOptionsVtable
+    getter query_interface : Proc(IFaxLoggingOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxLoggingOptions*, UInt32)
+    getter release : Proc(IFaxLoggingOptions*, UInt32)
+    getter get_type_info_count : Proc(IFaxLoggingOptions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxLoggingOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxLoggingOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxLoggingOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_EventLogging : Proc(IFaxLoggingOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ActivityLogging : Proc(IFaxLoggingOptions*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_EventLogging, @get_ActivityLogging)
+    end
+  end
 
   @[Extern]
-  record IFaxLoggingOptions, lpVtbl : IFaxLoggingOptionsVtable* do
+  struct IFaxLoggingOptions
     GUID = LibC::GUID.new(0x34e64fb9_u32, 0x6b31_u16, 0x4d32_u16, StaticArray[0x8b_u8, 0x27_u8, 0xd2_u8, 0x86_u8, 0xc0_u8, 0xc3_u8, 0x36_u8, 0x6_u8])
+    getter lpVtbl : IFaxLoggingOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxLoggingOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1896,25 +1924,29 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxActivityVtable,
-    query_interface : Proc(IFaxActivity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxActivity*, UInt32),
-    release : Proc(IFaxActivity*, UInt32),
-    get_type_info_count : Proc(IFaxActivity*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxActivity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxActivity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxActivity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IncomingMessages : Proc(IFaxActivity*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RoutingMessages : Proc(IFaxActivity*, Int32*, Win32cr::Foundation::HRESULT),
-    get_OutgoingMessages : Proc(IFaxActivity*, Int32*, Win32cr::Foundation::HRESULT),
-    get_QueuedMessages : Proc(IFaxActivity*, Int32*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxActivity*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxActivityVtable
+    getter query_interface : Proc(IFaxActivity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxActivity*, UInt32)
+    getter release : Proc(IFaxActivity*, UInt32)
+    getter get_type_info_count : Proc(IFaxActivity*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxActivity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxActivity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxActivity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IncomingMessages : Proc(IFaxActivity*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RoutingMessages : Proc(IFaxActivity*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_OutgoingMessages : Proc(IFaxActivity*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_QueuedMessages : Proc(IFaxActivity*, Int32*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxActivity*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IncomingMessages, @get_RoutingMessages, @get_OutgoingMessages, @get_QueuedMessages, @refresh)
+    end
+  end
 
   @[Extern]
-  record IFaxActivity, lpVtbl : IFaxActivityVtable* do
+  struct IFaxActivity
     GUID = LibC::GUID.new(0x4b106f97_u32, 0x3df5_u16, 0x40f2_u16, StaticArray[0xbc_u8, 0x3c_u8, 0x44_u8, 0xcb_u8, 0x81_u8, 0x15_u8, 0xeb_u8, 0xdf_u8])
+    getter lpVtbl : IFaxActivityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxActivity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1955,22 +1987,26 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutboundRoutingVtable,
-    query_interface : Proc(IFaxOutboundRouting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutboundRouting*, UInt32),
-    release : Proc(IFaxOutboundRouting*, UInt32),
-    get_type_info_count : Proc(IFaxOutboundRouting*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutboundRouting*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutboundRouting*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutboundRouting*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_groups : Proc(IFaxOutboundRouting*, Void**, Win32cr::Foundation::HRESULT),
-    get_rules : Proc(IFaxOutboundRouting*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutboundRoutingVtable
+    getter query_interface : Proc(IFaxOutboundRouting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutboundRouting*, UInt32)
+    getter release : Proc(IFaxOutboundRouting*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutboundRouting*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutboundRouting*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutboundRouting*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutboundRouting*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_groups : Proc(IFaxOutboundRouting*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_rules : Proc(IFaxOutboundRouting*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_groups, @get_rules)
+    end
+  end
 
   @[Extern]
-  record IFaxOutboundRouting, lpVtbl : IFaxOutboundRoutingVtable* do
+  struct IFaxOutboundRouting
     GUID = LibC::GUID.new(0x25dc05a4_u32, 0x9909_u16, 0x41bd_u16, StaticArray[0xa9_u8, 0x5b_u8, 0x7e_u8, 0x5d_u8, 0x1d_u8, 0xec_u8, 0x1d_u8, 0x43_u8])
+    getter lpVtbl : IFaxOutboundRoutingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutboundRouting*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2002,38 +2038,42 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxReceiptOptionsVtable,
-    query_interface : Proc(IFaxReceiptOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxReceiptOptions*, UInt32),
-    release : Proc(IFaxReceiptOptions*, UInt32),
-    get_type_info_count : Proc(IFaxReceiptOptions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxReceiptOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxReceiptOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxReceiptOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AuthenticationType : Proc(IFaxReceiptOptions*, Win32cr::Devices::Fax::FAX_SMTP_AUTHENTICATION_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_AuthenticationType : Proc(IFaxReceiptOptions*, Win32cr::Devices::Fax::FAX_SMTP_AUTHENTICATION_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_SMTPServer : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SMTPServer : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SMTPPort : Proc(IFaxReceiptOptions*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SMTPPort : Proc(IFaxReceiptOptions*, Int32, Win32cr::Foundation::HRESULT),
-    get_SMTPSender : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SMTPSender : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SMTPUser : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SMTPUser : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AllowedReceipts : Proc(IFaxReceiptOptions*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_AllowedReceipts : Proc(IFaxReceiptOptions*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_SMTPPassword : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SMTPPassword : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxReceiptOptions*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxReceiptOptions*, Win32cr::Foundation::HRESULT),
-    get_UseForInboundRouting : Proc(IFaxReceiptOptions*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseForInboundRouting : Proc(IFaxReceiptOptions*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFaxReceiptOptionsVtable
+    getter query_interface : Proc(IFaxReceiptOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxReceiptOptions*, UInt32)
+    getter release : Proc(IFaxReceiptOptions*, UInt32)
+    getter get_type_info_count : Proc(IFaxReceiptOptions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxReceiptOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxReceiptOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxReceiptOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AuthenticationType : Proc(IFaxReceiptOptions*, Win32cr::Devices::Fax::FAX_SMTP_AUTHENTICATION_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_AuthenticationType : Proc(IFaxReceiptOptions*, Win32cr::Devices::Fax::FAX_SMTP_AUTHENTICATION_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_SMTPServer : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SMTPServer : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SMTPPort : Proc(IFaxReceiptOptions*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SMTPPort : Proc(IFaxReceiptOptions*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SMTPSender : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SMTPSender : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SMTPUser : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SMTPUser : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AllowedReceipts : Proc(IFaxReceiptOptions*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_AllowedReceipts : Proc(IFaxReceiptOptions*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_SMTPPassword : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SMTPPassword : Proc(IFaxReceiptOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxReceiptOptions*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxReceiptOptions*, Win32cr::Foundation::HRESULT)
+    getter get_UseForInboundRouting : Proc(IFaxReceiptOptions*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseForInboundRouting : Proc(IFaxReceiptOptions*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AuthenticationType, @put_AuthenticationType, @get_SMTPServer, @put_SMTPServer, @get_SMTPPort, @put_SMTPPort, @get_SMTPSender, @put_SMTPSender, @get_SMTPUser, @put_SMTPUser, @get_AllowedReceipts, @put_AllowedReceipts, @get_SMTPPassword, @put_SMTPPassword, @refresh, @save, @get_UseForInboundRouting, @put_UseForInboundRouting)
+    end
+  end
 
   @[Extern]
-  record IFaxReceiptOptions, lpVtbl : IFaxReceiptOptionsVtable* do
+  struct IFaxReceiptOptions
     GUID = LibC::GUID.new(0x378efaeb_u32, 0x5fcb_u16, 0x4afb_u16, StaticArray[0xb2_u8, 0xee_u8, 0xe1_u8, 0x6e_u8, 0x80_u8, 0x61_u8, 0x44_u8, 0x87_u8])
+    getter lpVtbl : IFaxReceiptOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxReceiptOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2113,27 +2153,31 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxSecurityVtable,
-    query_interface : Proc(IFaxSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxSecurity*, UInt32),
-    release : Proc(IFaxSecurity*, UInt32),
-    get_type_info_count : Proc(IFaxSecurity*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxSecurity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxSecurity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxSecurity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Descriptor : Proc(IFaxSecurity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Descriptor : Proc(IFaxSecurity*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_GrantedRights : Proc(IFaxSecurity*, Win32cr::Devices::Fax::FAX_ACCESS_RIGHTS_ENUM*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxSecurity*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxSecurity*, Win32cr::Foundation::HRESULT),
-    get_InformationType : Proc(IFaxSecurity*, Int32*, Win32cr::Foundation::HRESULT),
-    put_InformationType : Proc(IFaxSecurity*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IFaxSecurityVtable
+    getter query_interface : Proc(IFaxSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxSecurity*, UInt32)
+    getter release : Proc(IFaxSecurity*, UInt32)
+    getter get_type_info_count : Proc(IFaxSecurity*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxSecurity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxSecurity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxSecurity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Descriptor : Proc(IFaxSecurity*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Descriptor : Proc(IFaxSecurity*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_GrantedRights : Proc(IFaxSecurity*, Win32cr::Devices::Fax::FAX_ACCESS_RIGHTS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxSecurity*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxSecurity*, Win32cr::Foundation::HRESULT)
+    getter get_InformationType : Proc(IFaxSecurity*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_InformationType : Proc(IFaxSecurity*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Descriptor, @put_Descriptor, @get_GrantedRights, @refresh, @save, @get_InformationType, @put_InformationType)
+    end
+  end
 
   @[Extern]
-  record IFaxSecurity, lpVtbl : IFaxSecurityVtable* do
+  struct IFaxSecurity
     GUID = LibC::GUID.new(0x77b508c1_u32, 0x9c0_u16, 0x47a2_u16, StaticArray[0x91_u8, 0xeb_u8, 0xfc_u8, 0xe7_u8, 0xfd_u8, 0xf2_u8, 0x69_u8, 0xe_u8])
+    getter lpVtbl : IFaxSecurityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxSecurity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2180,54 +2224,58 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxDocumentVtable,
-    query_interface : Proc(IFaxDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxDocument*, UInt32),
-    release : Proc(IFaxDocument*, UInt32),
-    get_type_info_count : Proc(IFaxDocument*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxDocument*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxDocument*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxDocument*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Body : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Body : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Sender : Proc(IFaxDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_Recipients : Proc(IFaxDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_CoverPage : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CoverPage : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Subject : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Subject : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Note : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Note : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ScheduleTime : Proc(IFaxDocument*, Float64*, Win32cr::Foundation::HRESULT),
-    put_ScheduleTime : Proc(IFaxDocument*, Float64, Win32cr::Foundation::HRESULT),
-    get_ReceiptAddress : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ReceiptAddress : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DocumentName : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DocumentName : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CallHandle : Proc(IFaxDocument*, Int32*, Win32cr::Foundation::HRESULT),
-    put_CallHandle : Proc(IFaxDocument*, Int32, Win32cr::Foundation::HRESULT),
-    get_CoverPageType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_COVERPAGE_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_CoverPageType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_COVERPAGE_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_ScheduleType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_ScheduleType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_ReceiptType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_ReceiptType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_GroupBroadcastReceipts : Proc(IFaxDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_GroupBroadcastReceipts : Proc(IFaxDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_TapiConnection : Proc(IFaxDocument*, Void**, Win32cr::Foundation::HRESULT),
-    putref_TapiConnection : Proc(IFaxDocument*, Void*, Win32cr::Foundation::HRESULT),
-    submit : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    connected_submit : Proc(IFaxDocument*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_AttachFaxToReceipt : Proc(IFaxDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AttachFaxToReceipt : Proc(IFaxDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFaxDocumentVtable
+    getter query_interface : Proc(IFaxDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxDocument*, UInt32)
+    getter release : Proc(IFaxDocument*, UInt32)
+    getter get_type_info_count : Proc(IFaxDocument*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxDocument*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxDocument*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxDocument*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Body : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Body : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Sender : Proc(IFaxDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Recipients : Proc(IFaxDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CoverPage : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CoverPage : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Subject : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Subject : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Note : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Note : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ScheduleTime : Proc(IFaxDocument*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduleTime : Proc(IFaxDocument*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptAddress : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ReceiptAddress : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DocumentName : Proc(IFaxDocument*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DocumentName : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CallHandle : Proc(IFaxDocument*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CallHandle : Proc(IFaxDocument*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CoverPageType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_COVERPAGE_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_CoverPageType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_COVERPAGE_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_ScheduleType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduleType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_ReceiptType : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_GroupBroadcastReceipts : Proc(IFaxDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GroupBroadcastReceipts : Proc(IFaxDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IFaxDocument*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_TapiConnection : Proc(IFaxDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_TapiConnection : Proc(IFaxDocument*, Void*, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IFaxDocument*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter connected_submit : Proc(IFaxDocument*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_AttachFaxToReceipt : Proc(IFaxDocument*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AttachFaxToReceipt : Proc(IFaxDocument*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Body, @put_Body, @get_Sender, @get_Recipients, @get_CoverPage, @put_CoverPage, @get_Subject, @put_Subject, @get_Note, @put_Note, @get_ScheduleTime, @put_ScheduleTime, @get_ReceiptAddress, @put_ReceiptAddress, @get_DocumentName, @put_DocumentName, @get_CallHandle, @put_CallHandle, @get_CoverPageType, @put_CoverPageType, @get_ScheduleType, @put_ScheduleType, @get_ReceiptType, @put_ReceiptType, @get_GroupBroadcastReceipts, @put_GroupBroadcastReceipts, @get_Priority, @put_Priority, @get_TapiConnection, @putref_TapiConnection, @submit, @connected_submit, @get_AttachFaxToReceipt, @put_AttachFaxToReceipt)
+    end
+  end
 
   @[Extern]
-  record IFaxDocument, lpVtbl : IFaxDocumentVtable* do
+  struct IFaxDocument
     GUID = LibC::GUID.new(0xb207a246_u32, 0x9e3_u16, 0x4a4e_u16, StaticArray[0xa7_u8, 0xdc_u8, 0xfe_u8, 0xa3_u8, 0x1d_u8, 0x29_u8, 0x45_u8, 0x8f_u8])
+    getter lpVtbl : IFaxDocumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxDocument*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2355,54 +2403,58 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxSenderVtable,
-    query_interface : Proc(IFaxSender*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxSender*, UInt32),
-    release : Proc(IFaxSender*, UInt32),
-    get_type_info_count : Proc(IFaxSender*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxSender*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxSender*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxSender*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BillingCode : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BillingCode : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_City : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_City : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Company : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Company : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Country : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Country : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Department : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Department : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Email : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Email : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FaxNumber : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FaxNumber : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_HomePhone : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_HomePhone : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TSID : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OfficePhone : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OfficePhone : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OfficeLocation : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OfficeLocation : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_State : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StreetAddress : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StreetAddress : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Title : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ZipCode : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ZipCode : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    load_default_sender : Proc(IFaxSender*, Win32cr::Foundation::HRESULT),
-    save_default_sender : Proc(IFaxSender*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxSenderVtable
+    getter query_interface : Proc(IFaxSender*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxSender*, UInt32)
+    getter release : Proc(IFaxSender*, UInt32)
+    getter get_type_info_count : Proc(IFaxSender*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxSender*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxSender*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxSender*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BillingCode : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BillingCode : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_City : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_City : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Company : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Company : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Country : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Country : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Department : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Department : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Email : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Email : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FaxNumber : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FaxNumber : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_HomePhone : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_HomePhone : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TSID : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OfficePhone : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OfficePhone : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OfficeLocation : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OfficeLocation : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_State : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StreetAddress : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StreetAddress : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Title : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ZipCode : Proc(IFaxSender*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ZipCode : Proc(IFaxSender*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter load_default_sender : Proc(IFaxSender*, Win32cr::Foundation::HRESULT)
+    getter save_default_sender : Proc(IFaxSender*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_BillingCode, @put_BillingCode, @get_City, @put_City, @get_Company, @put_Company, @get_Country, @put_Country, @get_Department, @put_Department, @get_Email, @put_Email, @get_FaxNumber, @put_FaxNumber, @get_HomePhone, @put_HomePhone, @get_Name, @put_Name, @get_TSID, @put_TSID, @get_OfficePhone, @put_OfficePhone, @get_OfficeLocation, @put_OfficeLocation, @get_State, @put_State, @get_StreetAddress, @put_StreetAddress, @get_Title, @put_Title, @get_ZipCode, @put_ZipCode, @load_default_sender, @save_default_sender)
+    end
+  end
 
   @[Extern]
-  record IFaxSender, lpVtbl : IFaxSenderVtable* do
+  struct IFaxSender
     GUID = LibC::GUID.new(0xd879d7d_u32, 0xf57a_u16, 0x4cc6_u16, StaticArray[0xa6_u8, 0xf9_u8, 0x3e_u8, 0xe5_u8, 0xd5_u8, 0x27_u8, 0xb4_u8, 0x6a_u8])
+    getter lpVtbl : IFaxSenderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxSender*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2530,24 +2582,28 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxRecipientVtable,
-    query_interface : Proc(IFaxRecipient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxRecipient*, UInt32),
-    release : Proc(IFaxRecipient*, UInt32),
-    get_type_info_count : Proc(IFaxRecipient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxRecipient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxRecipient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxRecipient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_FaxNumber : Proc(IFaxRecipient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FaxNumber : Proc(IFaxRecipient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFaxRecipient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFaxRecipient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFaxRecipientVtable
+    getter query_interface : Proc(IFaxRecipient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxRecipient*, UInt32)
+    getter release : Proc(IFaxRecipient*, UInt32)
+    getter get_type_info_count : Proc(IFaxRecipient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxRecipient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxRecipient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxRecipient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_FaxNumber : Proc(IFaxRecipient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FaxNumber : Proc(IFaxRecipient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFaxRecipient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFaxRecipient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_FaxNumber, @put_FaxNumber, @get_Name, @put_Name)
+    end
+  end
 
   @[Extern]
-  record IFaxRecipient, lpVtbl : IFaxRecipientVtable* do
+  struct IFaxRecipient
     GUID = LibC::GUID.new(0x9a3da3a0_u32, 0x538d_u16, 0x42b6_u16, StaticArray[0x94_u8, 0x44_u8, 0xaa_u8, 0xa5_u8, 0x7d_u8, 0xc_u8, 0xe2_u8, 0xbc_u8])
+    getter lpVtbl : IFaxRecipientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxRecipient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2585,25 +2641,29 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxRecipientsVtable,
-    query_interface : Proc(IFaxRecipients*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxRecipients*, UInt32),
-    release : Proc(IFaxRecipients*, UInt32),
-    get_type_info_count : Proc(IFaxRecipients*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxRecipients*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxRecipients*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxRecipients*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxRecipients*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxRecipients*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxRecipients*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(IFaxRecipients*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFaxRecipients*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IFaxRecipientsVtable
+    getter query_interface : Proc(IFaxRecipients*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxRecipients*, UInt32)
+    getter release : Proc(IFaxRecipients*, UInt32)
+    getter get_type_info_count : Proc(IFaxRecipients*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxRecipients*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxRecipients*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxRecipients*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxRecipients*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxRecipients*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxRecipients*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFaxRecipients*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFaxRecipients*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record IFaxRecipients, lpVtbl : IFaxRecipientsVtable* do
+  struct IFaxRecipients
     GUID = LibC::GUID.new(0xb9c9de5a_u32, 0x894e_u16, 0x4492_u16, StaticArray[0x9f_u8, 0xa3_u8, 0x8_u8, 0xc6_u8, 0x27_u8, 0xc1_u8, 0x1d_u8, 0x5d_u8])
+    getter lpVtbl : IFaxRecipientsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxRecipients*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2644,38 +2704,42 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxIncomingArchiveVtable,
-    query_interface : Proc(IFaxIncomingArchive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxIncomingArchive*, UInt32),
-    release : Proc(IFaxIncomingArchive*, UInt32),
-    get_type_info_count : Proc(IFaxIncomingArchive*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxIncomingArchive*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxIncomingArchive*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxIncomingArchive*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_UseArchive : Proc(IFaxIncomingArchive*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseArchive : Proc(IFaxIncomingArchive*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ArchiveFolder : Proc(IFaxIncomingArchive*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ArchiveFolder : Proc(IFaxIncomingArchive*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SizeQuotaWarning : Proc(IFaxIncomingArchive*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SizeQuotaWarning : Proc(IFaxIncomingArchive*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_HighQuotaWaterMark : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HighQuotaWaterMark : Proc(IFaxIncomingArchive*, Int32, Win32cr::Foundation::HRESULT),
-    get_LowQuotaWaterMark : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LowQuotaWaterMark : Proc(IFaxIncomingArchive*, Int32, Win32cr::Foundation::HRESULT),
-    get_AgeLimit : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AgeLimit : Proc(IFaxIncomingArchive*, Int32, Win32cr::Foundation::HRESULT),
-    get_SizeLow : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SizeHigh : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxIncomingArchive*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxIncomingArchive*, Win32cr::Foundation::HRESULT),
-    get_messages : Proc(IFaxIncomingArchive*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_message : Proc(IFaxIncomingArchive*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxIncomingArchiveVtable
+    getter query_interface : Proc(IFaxIncomingArchive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxIncomingArchive*, UInt32)
+    getter release : Proc(IFaxIncomingArchive*, UInt32)
+    getter get_type_info_count : Proc(IFaxIncomingArchive*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxIncomingArchive*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxIncomingArchive*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxIncomingArchive*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_UseArchive : Proc(IFaxIncomingArchive*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseArchive : Proc(IFaxIncomingArchive*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ArchiveFolder : Proc(IFaxIncomingArchive*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ArchiveFolder : Proc(IFaxIncomingArchive*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SizeQuotaWarning : Proc(IFaxIncomingArchive*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SizeQuotaWarning : Proc(IFaxIncomingArchive*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_HighQuotaWaterMark : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HighQuotaWaterMark : Proc(IFaxIncomingArchive*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LowQuotaWaterMark : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LowQuotaWaterMark : Proc(IFaxIncomingArchive*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AgeLimit : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AgeLimit : Proc(IFaxIncomingArchive*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SizeLow : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SizeHigh : Proc(IFaxIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxIncomingArchive*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxIncomingArchive*, Win32cr::Foundation::HRESULT)
+    getter get_messages : Proc(IFaxIncomingArchive*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_message : Proc(IFaxIncomingArchive*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_UseArchive, @put_UseArchive, @get_ArchiveFolder, @put_ArchiveFolder, @get_SizeQuotaWarning, @put_SizeQuotaWarning, @get_HighQuotaWaterMark, @put_HighQuotaWaterMark, @get_LowQuotaWaterMark, @put_LowQuotaWaterMark, @get_AgeLimit, @put_AgeLimit, @get_SizeLow, @get_SizeHigh, @refresh, @save, @get_messages, @get_message)
+    end
+  end
 
   @[Extern]
-  record IFaxIncomingArchive, lpVtbl : IFaxIncomingArchiveVtable* do
+  struct IFaxIncomingArchive
     GUID = LibC::GUID.new(0x76062cc7_u32, 0xf714_u16, 0x4fbd_u16, StaticArray[0xaa_u8, 0x6_u8, 0xed_u8, 0x6e_u8, 0x4a_u8, 0x4b_u8, 0x70_u8, 0xf3_u8])
+    getter lpVtbl : IFaxIncomingArchiveVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxIncomingArchive*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2755,26 +2819,30 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxIncomingQueueVtable,
-    query_interface : Proc(IFaxIncomingQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxIncomingQueue*, UInt32),
-    release : Proc(IFaxIncomingQueue*, UInt32),
-    get_type_info_count : Proc(IFaxIncomingQueue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxIncomingQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxIncomingQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxIncomingQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Blocked : Proc(IFaxIncomingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Blocked : Proc(IFaxIncomingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxIncomingQueue*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxIncomingQueue*, Win32cr::Foundation::HRESULT),
-    get_jobs : Proc(IFaxIncomingQueue*, Void**, Win32cr::Foundation::HRESULT),
-    get_job : Proc(IFaxIncomingQueue*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxIncomingQueueVtable
+    getter query_interface : Proc(IFaxIncomingQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxIncomingQueue*, UInt32)
+    getter release : Proc(IFaxIncomingQueue*, UInt32)
+    getter get_type_info_count : Proc(IFaxIncomingQueue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxIncomingQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxIncomingQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxIncomingQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Blocked : Proc(IFaxIncomingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Blocked : Proc(IFaxIncomingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxIncomingQueue*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxIncomingQueue*, Win32cr::Foundation::HRESULT)
+    getter get_jobs : Proc(IFaxIncomingQueue*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_job : Proc(IFaxIncomingQueue*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Blocked, @put_Blocked, @refresh, @save, @get_jobs, @get_job)
+    end
+  end
 
   @[Extern]
-  record IFaxIncomingQueue, lpVtbl : IFaxIncomingQueueVtable* do
+  struct IFaxIncomingQueue
     GUID = LibC::GUID.new(0x902e64ef_u32, 0x8fd8_u16, 0x4b75_u16, StaticArray[0x97_u8, 0x25_u8, 0x60_u8, 0x14_u8, 0xdf_u8, 0x16_u8, 0x15_u8, 0x45_u8])
+    getter lpVtbl : IFaxIncomingQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxIncomingQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2818,38 +2886,42 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutgoingArchiveVtable,
-    query_interface : Proc(IFaxOutgoingArchive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutgoingArchive*, UInt32),
-    release : Proc(IFaxOutgoingArchive*, UInt32),
-    get_type_info_count : Proc(IFaxOutgoingArchive*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutgoingArchive*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutgoingArchive*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutgoingArchive*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_UseArchive : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseArchive : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ArchiveFolder : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ArchiveFolder : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SizeQuotaWarning : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SizeQuotaWarning : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_HighQuotaWaterMark : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HighQuotaWaterMark : Proc(IFaxOutgoingArchive*, Int32, Win32cr::Foundation::HRESULT),
-    get_LowQuotaWaterMark : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LowQuotaWaterMark : Proc(IFaxOutgoingArchive*, Int32, Win32cr::Foundation::HRESULT),
-    get_AgeLimit : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AgeLimit : Proc(IFaxOutgoingArchive*, Int32, Win32cr::Foundation::HRESULT),
-    get_SizeLow : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SizeHigh : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::HRESULT),
-    get_messages : Proc(IFaxOutgoingArchive*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_message : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutgoingArchiveVtable
+    getter query_interface : Proc(IFaxOutgoingArchive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutgoingArchive*, UInt32)
+    getter release : Proc(IFaxOutgoingArchive*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutgoingArchive*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutgoingArchive*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutgoingArchive*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutgoingArchive*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_UseArchive : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseArchive : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ArchiveFolder : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ArchiveFolder : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SizeQuotaWarning : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SizeQuotaWarning : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_HighQuotaWaterMark : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HighQuotaWaterMark : Proc(IFaxOutgoingArchive*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LowQuotaWaterMark : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LowQuotaWaterMark : Proc(IFaxOutgoingArchive*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AgeLimit : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AgeLimit : Proc(IFaxOutgoingArchive*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SizeLow : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SizeHigh : Proc(IFaxOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::HRESULT)
+    getter get_messages : Proc(IFaxOutgoingArchive*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_message : Proc(IFaxOutgoingArchive*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_UseArchive, @put_UseArchive, @get_ArchiveFolder, @put_ArchiveFolder, @get_SizeQuotaWarning, @put_SizeQuotaWarning, @get_HighQuotaWaterMark, @put_HighQuotaWaterMark, @get_LowQuotaWaterMark, @put_LowQuotaWaterMark, @get_AgeLimit, @put_AgeLimit, @get_SizeLow, @get_SizeHigh, @refresh, @save, @get_messages, @get_message)
+    end
+  end
 
   @[Extern]
-  record IFaxOutgoingArchive, lpVtbl : IFaxOutgoingArchiveVtable* do
+  struct IFaxOutgoingArchive
     GUID = LibC::GUID.new(0xc9c28f40_u32, 0x8d80_u16, 0x4e53_u16, StaticArray[0x81_u8, 0xf_u8, 0x9a_u8, 0x79_u8, 0x91_u8, 0x9b_u8, 0x49_u8, 0xfd_u8])
+    getter lpVtbl : IFaxOutgoingArchiveVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutgoingArchive*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2929,44 +3001,48 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutgoingQueueVtable,
-    query_interface : Proc(IFaxOutgoingQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutgoingQueue*, UInt32),
-    release : Proc(IFaxOutgoingQueue*, UInt32),
-    get_type_info_count : Proc(IFaxOutgoingQueue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutgoingQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutgoingQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutgoingQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Blocked : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Blocked : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Paused : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Paused : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowPersonalCoverPages : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowPersonalCoverPages : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UseDeviceTSID : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseDeviceTSID : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxOutgoingQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Retries : Proc(IFaxOutgoingQueue*, Int32, Win32cr::Foundation::HRESULT),
-    get_RetryDelay : Proc(IFaxOutgoingQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RetryDelay : Proc(IFaxOutgoingQueue*, Int32, Win32cr::Foundation::HRESULT),
-    get_DiscountRateStart : Proc(IFaxOutgoingQueue*, Float64*, Win32cr::Foundation::HRESULT),
-    put_DiscountRateStart : Proc(IFaxOutgoingQueue*, Float64, Win32cr::Foundation::HRESULT),
-    get_DiscountRateEnd : Proc(IFaxOutgoingQueue*, Float64*, Win32cr::Foundation::HRESULT),
-    put_DiscountRateEnd : Proc(IFaxOutgoingQueue*, Float64, Win32cr::Foundation::HRESULT),
-    get_AgeLimit : Proc(IFaxOutgoingQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AgeLimit : Proc(IFaxOutgoingQueue*, Int32, Win32cr::Foundation::HRESULT),
-    get_Branding : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Branding : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::HRESULT),
-    get_jobs : Proc(IFaxOutgoingQueue*, Void**, Win32cr::Foundation::HRESULT),
-    get_job : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutgoingQueueVtable
+    getter query_interface : Proc(IFaxOutgoingQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutgoingQueue*, UInt32)
+    getter release : Proc(IFaxOutgoingQueue*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutgoingQueue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutgoingQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutgoingQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutgoingQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Blocked : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Blocked : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Paused : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Paused : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowPersonalCoverPages : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowPersonalCoverPages : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UseDeviceTSID : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseDeviceTSID : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxOutgoingQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Retries : Proc(IFaxOutgoingQueue*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_RetryDelay : Proc(IFaxOutgoingQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RetryDelay : Proc(IFaxOutgoingQueue*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DiscountRateStart : Proc(IFaxOutgoingQueue*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_DiscountRateStart : Proc(IFaxOutgoingQueue*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_DiscountRateEnd : Proc(IFaxOutgoingQueue*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_DiscountRateEnd : Proc(IFaxOutgoingQueue*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_AgeLimit : Proc(IFaxOutgoingQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AgeLimit : Proc(IFaxOutgoingQueue*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Branding : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Branding : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::HRESULT)
+    getter get_jobs : Proc(IFaxOutgoingQueue*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_job : Proc(IFaxOutgoingQueue*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Blocked, @put_Blocked, @get_Paused, @put_Paused, @get_AllowPersonalCoverPages, @put_AllowPersonalCoverPages, @get_UseDeviceTSID, @put_UseDeviceTSID, @get_Retries, @put_Retries, @get_RetryDelay, @put_RetryDelay, @get_DiscountRateStart, @put_DiscountRateStart, @get_DiscountRateEnd, @put_DiscountRateEnd, @get_AgeLimit, @put_AgeLimit, @get_Branding, @put_Branding, @refresh, @save, @get_jobs, @get_job)
+    end
+  end
 
   @[Extern]
-  record IFaxOutgoingQueue, lpVtbl : IFaxOutgoingQueueVtable* do
+  struct IFaxOutgoingQueue
     GUID = LibC::GUID.new(0x80b1df24_u32, 0xd9ac_u16, 0x4333_u16, StaticArray[0xb3_u8, 0x73_u8, 0x48_u8, 0x7c_u8, 0xed_u8, 0xc8_u8, 0xc_u8, 0xe5_u8])
+    getter lpVtbl : IFaxOutgoingQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutgoingQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3064,26 +3140,30 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxIncomingMessageIteratorVtable,
-    query_interface : Proc(IFaxIncomingMessageIterator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxIncomingMessageIterator*, UInt32),
-    release : Proc(IFaxIncomingMessageIterator*, UInt32),
-    get_type_info_count : Proc(IFaxIncomingMessageIterator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxIncomingMessageIterator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxIncomingMessageIterator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxIncomingMessageIterator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Message : Proc(IFaxIncomingMessageIterator*, Void**, Win32cr::Foundation::HRESULT),
-    get_PrefetchSize : Proc(IFaxIncomingMessageIterator*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrefetchSize : Proc(IFaxIncomingMessageIterator*, Int32, Win32cr::Foundation::HRESULT),
-    get_AtEOF : Proc(IFaxIncomingMessageIterator*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    move_first : Proc(IFaxIncomingMessageIterator*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IFaxIncomingMessageIterator*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxIncomingMessageIteratorVtable
+    getter query_interface : Proc(IFaxIncomingMessageIterator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxIncomingMessageIterator*, UInt32)
+    getter release : Proc(IFaxIncomingMessageIterator*, UInt32)
+    getter get_type_info_count : Proc(IFaxIncomingMessageIterator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxIncomingMessageIterator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxIncomingMessageIterator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxIncomingMessageIterator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Message : Proc(IFaxIncomingMessageIterator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PrefetchSize : Proc(IFaxIncomingMessageIterator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrefetchSize : Proc(IFaxIncomingMessageIterator*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AtEOF : Proc(IFaxIncomingMessageIterator*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_first : Proc(IFaxIncomingMessageIterator*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IFaxIncomingMessageIterator*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Message, @get_PrefetchSize, @put_PrefetchSize, @get_AtEOF, @move_first, @move_next)
+    end
+  end
 
   @[Extern]
-  record IFaxIncomingMessageIterator, lpVtbl : IFaxIncomingMessageIteratorVtable* do
+  struct IFaxIncomingMessageIterator
     GUID = LibC::GUID.new(0xfd73ecc4_u32, 0x6f06_u16, 0x4f52_u16, StaticArray[0x82_u8, 0xa8_u8, 0xf7_u8, 0xba_u8, 0x6_u8, 0xae_u8, 0x31_u8, 0x8_u8])
+    getter lpVtbl : IFaxIncomingMessageIteratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxIncomingMessageIterator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3127,33 +3207,37 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxIncomingMessageVtable,
-    query_interface : Proc(IFaxIncomingMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxIncomingMessage*, UInt32),
-    release : Proc(IFaxIncomingMessage*, UInt32),
-    get_type_info_count : Proc(IFaxIncomingMessage*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxIncomingMessage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxIncomingMessage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxIncomingMessage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Pages : Proc(IFaxIncomingMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFaxIncomingMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceName : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxIncomingMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStart : Proc(IFaxIncomingMessage*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionEnd : Proc(IFaxIncomingMessage*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CSID : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CallerId : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RoutingInformation : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    copy_tiff : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFaxIncomingMessage*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxIncomingMessageVtable
+    getter query_interface : Proc(IFaxIncomingMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxIncomingMessage*, UInt32)
+    getter release : Proc(IFaxIncomingMessage*, UInt32)
+    getter get_type_info_count : Proc(IFaxIncomingMessage*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxIncomingMessage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxIncomingMessage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxIncomingMessage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Pages : Proc(IFaxIncomingMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFaxIncomingMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceName : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxIncomingMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStart : Proc(IFaxIncomingMessage*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionEnd : Proc(IFaxIncomingMessage*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CSID : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CallerId : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RoutingInformation : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter copy_tiff : Proc(IFaxIncomingMessage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFaxIncomingMessage*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Pages, @get_Size, @get_DeviceName, @get_Retries, @get_TransmissionStart, @get_TransmissionEnd, @get_CSID, @get_TSID, @get_CallerId, @get_RoutingInformation, @copy_tiff, @delete)
+    end
+  end
 
   @[Extern]
-  record IFaxIncomingMessage, lpVtbl : IFaxIncomingMessageVtable* do
+  struct IFaxIncomingMessage
     GUID = LibC::GUID.new(0x7cab88fa_u32, 0x2ef9_u16, 0x4851_u16, StaticArray[0xb2_u8, 0xf3_u8, 0x1d_u8, 0x14_u8, 0x8f_u8, 0xed_u8, 0x84_u8, 0x47_u8])
+    getter lpVtbl : IFaxIncomingMessageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxIncomingMessage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3218,23 +3302,27 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutgoingJobsVtable,
-    query_interface : Proc(IFaxOutgoingJobs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutgoingJobs*, UInt32),
-    release : Proc(IFaxOutgoingJobs*, UInt32),
-    get_type_info_count : Proc(IFaxOutgoingJobs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutgoingJobs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutgoingJobs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutgoingJobs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxOutgoingJobs*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxOutgoingJobs*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxOutgoingJobs*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutgoingJobsVtable
+    getter query_interface : Proc(IFaxOutgoingJobs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutgoingJobs*, UInt32)
+    getter release : Proc(IFaxOutgoingJobs*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutgoingJobs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutgoingJobs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutgoingJobs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutgoingJobs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxOutgoingJobs*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxOutgoingJobs*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxOutgoingJobs*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IFaxOutgoingJobs, lpVtbl : IFaxOutgoingJobsVtable* do
+  struct IFaxOutgoingJobs
     GUID = LibC::GUID.new(0x2c56d8e6_u32, 0x8c2f_u16, 0x4573_u16, StaticArray[0x94_u8, 0x4c_u8, 0xe5_u8, 0x5_u8, 0xf8_u8, 0xf5_u8, 0xae_u8, 0xed_u8])
+    getter lpVtbl : IFaxOutgoingJobsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutgoingJobs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3269,51 +3357,55 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutgoingJobVtable,
-    query_interface : Proc(IFaxOutgoingJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutgoingJob*, UInt32),
-    release : Proc(IFaxOutgoingJob*, UInt32),
-    get_type_info_count : Proc(IFaxOutgoingJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutgoingJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutgoingJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutgoingJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Subject : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DocumentName : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Pages : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SubmissionId : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_OriginalScheduledTime : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_SubmissionTime : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ReceiptType : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Sender : Proc(IFaxOutgoingJob*, Void**, Win32cr::Foundation::HRESULT),
-    get_Recipient : Proc(IFaxOutgoingJob*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentPage : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceId : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_JOB_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_ExtendedStatusCode : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_JOB_EXTENDED_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_ExtendedStatus : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AvailableOperations : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_JOB_OPERATIONS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ScheduledTime : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStart : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionEnd : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CSID : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GroupBroadcastReceipts : Proc(IFaxOutgoingJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT),
-    restart : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT),
-    copy_tiff : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutgoingJobVtable
+    getter query_interface : Proc(IFaxOutgoingJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutgoingJob*, UInt32)
+    getter release : Proc(IFaxOutgoingJob*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutgoingJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutgoingJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutgoingJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutgoingJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Subject : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DocumentName : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Pages : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SubmissionId : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_OriginalScheduledTime : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_SubmissionTime : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptType : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Sender : Proc(IFaxOutgoingJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Recipient : Proc(IFaxOutgoingJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPage : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceId : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_JOB_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedStatusCode : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_JOB_EXTENDED_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedStatus : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AvailableOperations : Proc(IFaxOutgoingJob*, Win32cr::Devices::Fax::FAX_JOB_OPERATIONS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxOutgoingJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ScheduledTime : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStart : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionEnd : Proc(IFaxOutgoingJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CSID : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GroupBroadcastReceipts : Proc(IFaxOutgoingJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT)
+    getter restart : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT)
+    getter copy_tiff : Proc(IFaxOutgoingJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IFaxOutgoingJob*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Subject, @get_DocumentName, @get_Pages, @get_Size, @get_SubmissionId, @get_Id, @get_OriginalScheduledTime, @get_SubmissionTime, @get_ReceiptType, @get_Priority, @get_Sender, @get_Recipient, @get_CurrentPage, @get_DeviceId, @get_Status, @get_ExtendedStatusCode, @get_ExtendedStatus, @get_AvailableOperations, @get_Retries, @get_ScheduledTime, @get_TransmissionStart, @get_TransmissionEnd, @get_CSID, @get_TSID, @get_GroupBroadcastReceipts, @pause, @resume, @restart, @copy_tiff, @refresh, @cancel)
+    end
+  end
 
   @[Extern]
-  record IFaxOutgoingJob, lpVtbl : IFaxOutgoingJobVtable* do
+  struct IFaxOutgoingJob
     GUID = LibC::GUID.new(0x6356daad_u32, 0x6614_u16, 0x4583_u16, StaticArray[0xbf_u8, 0x7a_u8, 0x3a_u8, 0xd6_u8, 0x7b_u8, 0xbf_u8, 0xc7_u8, 0x1c_u8])
+    getter lpVtbl : IFaxOutgoingJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutgoingJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3432,26 +3524,30 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutgoingMessageIteratorVtable,
-    query_interface : Proc(IFaxOutgoingMessageIterator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutgoingMessageIterator*, UInt32),
-    release : Proc(IFaxOutgoingMessageIterator*, UInt32),
-    get_type_info_count : Proc(IFaxOutgoingMessageIterator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutgoingMessageIterator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutgoingMessageIterator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutgoingMessageIterator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Message : Proc(IFaxOutgoingMessageIterator*, Void**, Win32cr::Foundation::HRESULT),
-    get_AtEOF : Proc(IFaxOutgoingMessageIterator*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_PrefetchSize : Proc(IFaxOutgoingMessageIterator*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrefetchSize : Proc(IFaxOutgoingMessageIterator*, Int32, Win32cr::Foundation::HRESULT),
-    move_first : Proc(IFaxOutgoingMessageIterator*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IFaxOutgoingMessageIterator*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutgoingMessageIteratorVtable
+    getter query_interface : Proc(IFaxOutgoingMessageIterator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutgoingMessageIterator*, UInt32)
+    getter release : Proc(IFaxOutgoingMessageIterator*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutgoingMessageIterator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutgoingMessageIterator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutgoingMessageIterator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutgoingMessageIterator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Message : Proc(IFaxOutgoingMessageIterator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AtEOF : Proc(IFaxOutgoingMessageIterator*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_PrefetchSize : Proc(IFaxOutgoingMessageIterator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrefetchSize : Proc(IFaxOutgoingMessageIterator*, Int32, Win32cr::Foundation::HRESULT)
+    getter move_first : Proc(IFaxOutgoingMessageIterator*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IFaxOutgoingMessageIterator*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Message, @get_AtEOF, @get_PrefetchSize, @put_PrefetchSize, @move_first, @move_next)
+    end
+  end
 
   @[Extern]
-  record IFaxOutgoingMessageIterator, lpVtbl : IFaxOutgoingMessageIteratorVtable* do
+  struct IFaxOutgoingMessageIterator
     GUID = LibC::GUID.new(0xf5ec5d4f_u32, 0xb840_u16, 0x432f_u16, StaticArray[0x99_u8, 0x80_u8, 0x11_u8, 0x2f_u8, 0xe4_u8, 0x2a_u8, 0x9b_u8, 0x7a_u8])
+    getter lpVtbl : IFaxOutgoingMessageIteratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutgoingMessageIterator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3495,39 +3591,43 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutgoingMessageVtable,
-    query_interface : Proc(IFaxOutgoingMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutgoingMessage*, UInt32),
-    release : Proc(IFaxOutgoingMessage*, UInt32),
-    get_type_info_count : Proc(IFaxOutgoingMessage*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutgoingMessage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutgoingMessage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutgoingMessage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SubmissionId : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Subject : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DocumentName : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxOutgoingMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Pages : Proc(IFaxOutgoingMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFaxOutgoingMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_OriginalScheduledTime : Proc(IFaxOutgoingMessage*, Float64*, Win32cr::Foundation::HRESULT),
-    get_SubmissionTime : Proc(IFaxOutgoingMessage*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IFaxOutgoingMessage*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Sender : Proc(IFaxOutgoingMessage*, Void**, Win32cr::Foundation::HRESULT),
-    get_Recipient : Proc(IFaxOutgoingMessage*, Void**, Win32cr::Foundation::HRESULT),
-    get_DeviceName : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStart : Proc(IFaxOutgoingMessage*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionEnd : Proc(IFaxOutgoingMessage*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CSID : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    copy_tiff : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutgoingMessageVtable
+    getter query_interface : Proc(IFaxOutgoingMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutgoingMessage*, UInt32)
+    getter release : Proc(IFaxOutgoingMessage*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutgoingMessage*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutgoingMessage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutgoingMessage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutgoingMessage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SubmissionId : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Subject : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DocumentName : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxOutgoingMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Pages : Proc(IFaxOutgoingMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFaxOutgoingMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_OriginalScheduledTime : Proc(IFaxOutgoingMessage*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_SubmissionTime : Proc(IFaxOutgoingMessage*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IFaxOutgoingMessage*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Sender : Proc(IFaxOutgoingMessage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Recipient : Proc(IFaxOutgoingMessage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DeviceName : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStart : Proc(IFaxOutgoingMessage*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionEnd : Proc(IFaxOutgoingMessage*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CSID : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter copy_tiff : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFaxOutgoingMessage*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SubmissionId, @get_Id, @get_Subject, @get_DocumentName, @get_Retries, @get_Pages, @get_Size, @get_OriginalScheduledTime, @get_SubmissionTime, @get_Priority, @get_Sender, @get_Recipient, @get_DeviceName, @get_TransmissionStart, @get_TransmissionEnd, @get_CSID, @get_TSID, @copy_tiff, @delete)
+    end
+  end
 
   @[Extern]
-  record IFaxOutgoingMessage, lpVtbl : IFaxOutgoingMessageVtable* do
+  struct IFaxOutgoingMessage
     GUID = LibC::GUID.new(0xf0ea35de_u32, 0xcaa5_u16, 0x4a7c_u16, StaticArray[0x82_u8, 0xc7_u8, 0x2b_u8, 0x60_u8, 0xba_u8, 0x5f_u8, 0x2b_u8, 0xe2_u8])
+    getter lpVtbl : IFaxOutgoingMessageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutgoingMessage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3610,23 +3710,27 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxIncomingJobsVtable,
-    query_interface : Proc(IFaxIncomingJobs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxIncomingJobs*, UInt32),
-    release : Proc(IFaxIncomingJobs*, UInt32),
-    get_type_info_count : Proc(IFaxIncomingJobs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxIncomingJobs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxIncomingJobs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxIncomingJobs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxIncomingJobs*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxIncomingJobs*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxIncomingJobs*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxIncomingJobsVtable
+    getter query_interface : Proc(IFaxIncomingJobs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxIncomingJobs*, UInt32)
+    getter release : Proc(IFaxIncomingJobs*, UInt32)
+    getter get_type_info_count : Proc(IFaxIncomingJobs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxIncomingJobs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxIncomingJobs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxIncomingJobs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxIncomingJobs*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxIncomingJobs*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxIncomingJobs*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IFaxIncomingJobs, lpVtbl : IFaxIncomingJobsVtable* do
+  struct IFaxIncomingJobs
     GUID = LibC::GUID.new(0x11f04e9_u32, 0x4fd6_u16, 0x4c23_u16, StaticArray[0x95_u8, 0x13_u8, 0xb6_u8, 0xb6_u8, 0x6b_u8, 0xb2_u8, 0x6b_u8, 0xe9_u8])
+    getter lpVtbl : IFaxIncomingJobsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxIncomingJobs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3661,39 +3765,43 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxIncomingJobVtable,
-    query_interface : Proc(IFaxIncomingJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxIncomingJob*, UInt32),
-    release : Proc(IFaxIncomingJob*, UInt32),
-    get_type_info_count : Proc(IFaxIncomingJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxIncomingJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxIncomingJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxIncomingJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFaxIncomingJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CurrentPage : Proc(IFaxIncomingJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceId : Proc(IFaxIncomingJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IFaxIncomingJob*, Win32cr::Devices::Fax::FAX_JOB_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_ExtendedStatusCode : Proc(IFaxIncomingJob*, Win32cr::Devices::Fax::FAX_JOB_EXTENDED_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_ExtendedStatus : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AvailableOperations : Proc(IFaxIncomingJob*, Win32cr::Devices::Fax::FAX_JOB_OPERATIONS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxIncomingJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStart : Proc(IFaxIncomingJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionEnd : Proc(IFaxIncomingJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CSID : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CallerId : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RoutingInformation : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_JobType : Proc(IFaxIncomingJob*, Win32cr::Devices::Fax::FAX_JOB_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IFaxIncomingJob*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxIncomingJob*, Win32cr::Foundation::HRESULT),
-    copy_tiff : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFaxIncomingJobVtable
+    getter query_interface : Proc(IFaxIncomingJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxIncomingJob*, UInt32)
+    getter release : Proc(IFaxIncomingJob*, UInt32)
+    getter get_type_info_count : Proc(IFaxIncomingJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxIncomingJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxIncomingJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxIncomingJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFaxIncomingJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPage : Proc(IFaxIncomingJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceId : Proc(IFaxIncomingJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IFaxIncomingJob*, Win32cr::Devices::Fax::FAX_JOB_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedStatusCode : Proc(IFaxIncomingJob*, Win32cr::Devices::Fax::FAX_JOB_EXTENDED_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedStatus : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AvailableOperations : Proc(IFaxIncomingJob*, Win32cr::Devices::Fax::FAX_JOB_OPERATIONS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxIncomingJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStart : Proc(IFaxIncomingJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionEnd : Proc(IFaxIncomingJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CSID : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CallerId : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RoutingInformation : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_JobType : Proc(IFaxIncomingJob*, Win32cr::Devices::Fax::FAX_JOB_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IFaxIncomingJob*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxIncomingJob*, Win32cr::Foundation::HRESULT)
+    getter copy_tiff : Proc(IFaxIncomingJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Size, @get_Id, @get_CurrentPage, @get_DeviceId, @get_Status, @get_ExtendedStatusCode, @get_ExtendedStatus, @get_AvailableOperations, @get_Retries, @get_TransmissionStart, @get_TransmissionEnd, @get_CSID, @get_TSID, @get_CallerId, @get_RoutingInformation, @get_JobType, @cancel, @refresh, @copy_tiff)
+    end
+  end
 
   @[Extern]
-  record IFaxIncomingJob, lpVtbl : IFaxIncomingJobVtable* do
+  struct IFaxIncomingJob
     GUID = LibC::GUID.new(0x207529e6_u32, 0x654a_u16, 0x4916_u16, StaticArray[0x9f_u8, 0x88_u8, 0x4d_u8, 0x23_u8, 0x2e_u8, 0xe8_u8, 0xa1_u8, 0x7_u8])
+    getter lpVtbl : IFaxIncomingJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxIncomingJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3776,32 +3884,36 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxDeviceProviderVtable,
-    query_interface : Proc(IFaxDeviceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxDeviceProvider*, UInt32),
-    release : Proc(IFaxDeviceProvider*, UInt32),
-    get_type_info_count : Proc(IFaxDeviceProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxDeviceProvider*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxDeviceProvider*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxDeviceProvider*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_FriendlyName : Proc(IFaxDeviceProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ImageName : Proc(IFaxDeviceProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UniqueName : Proc(IFaxDeviceProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TapiProviderName : Proc(IFaxDeviceProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MajorVersion : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorVersion : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MajorBuild : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorBuild : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Debug : Proc(IFaxDeviceProvider*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IFaxDeviceProvider*, Win32cr::Devices::Fax::FAX_PROVIDER_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_InitErrorCode : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceIds : Proc(IFaxDeviceProvider*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxDeviceProviderVtable
+    getter query_interface : Proc(IFaxDeviceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxDeviceProvider*, UInt32)
+    getter release : Proc(IFaxDeviceProvider*, UInt32)
+    getter get_type_info_count : Proc(IFaxDeviceProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxDeviceProvider*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxDeviceProvider*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxDeviceProvider*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_FriendlyName : Proc(IFaxDeviceProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ImageName : Proc(IFaxDeviceProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UniqueName : Proc(IFaxDeviceProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TapiProviderName : Proc(IFaxDeviceProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MajorVersion : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorVersion : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MajorBuild : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorBuild : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Debug : Proc(IFaxDeviceProvider*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IFaxDeviceProvider*, Win32cr::Devices::Fax::FAX_PROVIDER_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_InitErrorCode : Proc(IFaxDeviceProvider*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceIds : Proc(IFaxDeviceProvider*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_FriendlyName, @get_ImageName, @get_UniqueName, @get_TapiProviderName, @get_MajorVersion, @get_MinorVersion, @get_MajorBuild, @get_MinorBuild, @get_Debug, @get_Status, @get_InitErrorCode, @get_DeviceIds)
+    end
+  end
 
   @[Extern]
-  record IFaxDeviceProvider, lpVtbl : IFaxDeviceProviderVtable* do
+  struct IFaxDeviceProvider
     GUID = LibC::GUID.new(0x290eac63_u32, 0x83ec_u16, 0x449c_u16, StaticArray[0x84_u8, 0x17_u8, 0xf1_u8, 0x48_u8, 0xdf_u8, 0x8c_u8, 0x68_u8, 0x2a_u8])
+    getter lpVtbl : IFaxDeviceProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxDeviceProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3863,46 +3975,50 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxDeviceVtable,
-    query_interface : Proc(IFaxDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxDevice*, UInt32),
-    release : Proc(IFaxDevice*, UInt32),
-    get_type_info_count : Proc(IFaxDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxDevice*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxDevice*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxDevice*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFaxDevice*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceName : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProviderUniqueName : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PoweredOff : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ReceivingNow : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SendingNow : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_UsedRoutingMethods : Proc(IFaxDevice*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SendEnabled : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SendEnabled : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ReceiveMode : Proc(IFaxDevice*, Win32cr::Devices::Fax::FAX_DEVICE_RECEIVE_MODE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_ReceiveMode : Proc(IFaxDevice*, Win32cr::Devices::Fax::FAX_DEVICE_RECEIVE_MODE_ENUM, Win32cr::Foundation::HRESULT),
-    get_RingsBeforeAnswer : Proc(IFaxDevice*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RingsBeforeAnswer : Proc(IFaxDevice*, Int32, Win32cr::Foundation::HRESULT),
-    get_CSID : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CSID : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TSID : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxDevice*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxDevice*, Win32cr::Foundation::HRESULT),
-    get_extension_property : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_extension_property : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    use_routing_method : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RingingNow : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    answer_call : Proc(IFaxDevice*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxDeviceVtable
+    getter query_interface : Proc(IFaxDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxDevice*, UInt32)
+    getter release : Proc(IFaxDevice*, UInt32)
+    getter get_type_info_count : Proc(IFaxDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxDevice*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxDevice*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxDevice*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFaxDevice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceName : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProviderUniqueName : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PoweredOff : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ReceivingNow : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SendingNow : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_UsedRoutingMethods : Proc(IFaxDevice*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SendEnabled : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SendEnabled : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ReceiveMode : Proc(IFaxDevice*, Win32cr::Devices::Fax::FAX_DEVICE_RECEIVE_MODE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_ReceiveMode : Proc(IFaxDevice*, Win32cr::Devices::Fax::FAX_DEVICE_RECEIVE_MODE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_RingsBeforeAnswer : Proc(IFaxDevice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RingsBeforeAnswer : Proc(IFaxDevice*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CSID : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CSID : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TSID : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxDevice*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxDevice*, Win32cr::Foundation::HRESULT)
+    getter get_extension_property : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_extension_property : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter use_routing_method : Proc(IFaxDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RingingNow : Proc(IFaxDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter answer_call : Proc(IFaxDevice*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_DeviceName, @get_ProviderUniqueName, @get_PoweredOff, @get_ReceivingNow, @get_SendingNow, @get_UsedRoutingMethods, @get_Description, @put_Description, @get_SendEnabled, @put_SendEnabled, @get_ReceiveMode, @put_ReceiveMode, @get_RingsBeforeAnswer, @put_RingsBeforeAnswer, @get_CSID, @put_CSID, @get_TSID, @put_TSID, @refresh, @save, @get_extension_property, @set_extension_property, @use_routing_method, @get_RingingNow, @answer_call)
+    end
+  end
 
   @[Extern]
-  record IFaxDevice, lpVtbl : IFaxDeviceVtable* do
+  struct IFaxDevice
     GUID = LibC::GUID.new(0x49306c59_u32, 0xb52e_u16, 0x4867_u16, StaticArray[0x9d_u8, 0xf4_u8, 0xca_u8, 0x58_u8, 0x41_u8, 0xc9_u8, 0x56_u8, 0xd0_u8])
+    getter lpVtbl : IFaxDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4006,28 +4122,32 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxActivityLoggingVtable,
-    query_interface : Proc(IFaxActivityLogging*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxActivityLogging*, UInt32),
-    release : Proc(IFaxActivityLogging*, UInt32),
-    get_type_info_count : Proc(IFaxActivityLogging*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxActivityLogging*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxActivityLogging*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxActivityLogging*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_LogIncoming : Proc(IFaxActivityLogging*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogIncoming : Proc(IFaxActivityLogging*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LogOutgoing : Proc(IFaxActivityLogging*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogOutgoing : Proc(IFaxActivityLogging*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DatabasePath : Proc(IFaxActivityLogging*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DatabasePath : Proc(IFaxActivityLogging*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxActivityLogging*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxActivityLogging*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxActivityLoggingVtable
+    getter query_interface : Proc(IFaxActivityLogging*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxActivityLogging*, UInt32)
+    getter release : Proc(IFaxActivityLogging*, UInt32)
+    getter get_type_info_count : Proc(IFaxActivityLogging*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxActivityLogging*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxActivityLogging*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxActivityLogging*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_LogIncoming : Proc(IFaxActivityLogging*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogIncoming : Proc(IFaxActivityLogging*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LogOutgoing : Proc(IFaxActivityLogging*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogOutgoing : Proc(IFaxActivityLogging*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DatabasePath : Proc(IFaxActivityLogging*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DatabasePath : Proc(IFaxActivityLogging*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxActivityLogging*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxActivityLogging*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_LogIncoming, @put_LogIncoming, @get_LogOutgoing, @put_LogOutgoing, @get_DatabasePath, @put_DatabasePath, @refresh, @save)
+    end
+  end
 
   @[Extern]
-  record IFaxActivityLogging, lpVtbl : IFaxActivityLoggingVtable* do
+  struct IFaxActivityLogging
     GUID = LibC::GUID.new(0x1e29078b_u32, 0x5a69_u16, 0x497b_u16, StaticArray[0x95_u8, 0x92_u8, 0x49_u8, 0xb7_u8, 0xe7_u8, 0xfa_u8, 0xdd_u8, 0xb5_u8])
+    getter lpVtbl : IFaxActivityLoggingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxActivityLogging*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4077,30 +4197,34 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxEventLoggingVtable,
-    query_interface : Proc(IFaxEventLogging*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxEventLogging*, UInt32),
-    release : Proc(IFaxEventLogging*, UInt32),
-    get_type_info_count : Proc(IFaxEventLogging*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxEventLogging*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxEventLogging*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxEventLogging*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_InitEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM*, Win32cr::Foundation::HRESULT),
-    put_InitEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM, Win32cr::Foundation::HRESULT),
-    get_InboundEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM*, Win32cr::Foundation::HRESULT),
-    put_InboundEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM, Win32cr::Foundation::HRESULT),
-    get_OutboundEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM*, Win32cr::Foundation::HRESULT),
-    put_OutboundEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM, Win32cr::Foundation::HRESULT),
-    get_GeneralEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM*, Win32cr::Foundation::HRESULT),
-    put_GeneralEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxEventLogging*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxEventLogging*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxEventLoggingVtable
+    getter query_interface : Proc(IFaxEventLogging*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxEventLogging*, UInt32)
+    getter release : Proc(IFaxEventLogging*, UInt32)
+    getter get_type_info_count : Proc(IFaxEventLogging*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxEventLogging*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxEventLogging*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxEventLogging*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_InitEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_InitEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_InboundEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_InboundEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_OutboundEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_OutboundEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_GeneralEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_GeneralEventsLevel : Proc(IFaxEventLogging*, Win32cr::Devices::Fax::FAX_LOG_LEVEL_ENUM, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxEventLogging*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxEventLogging*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_InitEventsLevel, @put_InitEventsLevel, @get_InboundEventsLevel, @put_InboundEventsLevel, @get_OutboundEventsLevel, @put_OutboundEventsLevel, @get_GeneralEventsLevel, @put_GeneralEventsLevel, @refresh, @save)
+    end
+  end
 
   @[Extern]
-  record IFaxEventLogging, lpVtbl : IFaxEventLoggingVtable* do
+  struct IFaxEventLogging
     GUID = LibC::GUID.new(0x880d965_u32, 0x20e8_u16, 0x42e4_u16, StaticArray[0x8e_u8, 0x17_u8, 0x94_u8, 0x4f_u8, 0x19_u8, 0x2c_u8, 0xaa_u8, 0xd4_u8])
+    getter lpVtbl : IFaxEventLoggingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxEventLogging*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4156,25 +4280,29 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutboundRoutingGroupsVtable,
-    query_interface : Proc(IFaxOutboundRoutingGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutboundRoutingGroups*, UInt32),
-    release : Proc(IFaxOutboundRoutingGroups*, UInt32),
-    get_type_info_count : Proc(IFaxOutboundRoutingGroups*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutboundRoutingGroups*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutboundRoutingGroups*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutboundRoutingGroups*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxOutboundRoutingGroups*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxOutboundRoutingGroups*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxOutboundRoutingGroups*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(IFaxOutboundRoutingGroups*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFaxOutboundRoutingGroups*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutboundRoutingGroupsVtable
+    getter query_interface : Proc(IFaxOutboundRoutingGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutboundRoutingGroups*, UInt32)
+    getter release : Proc(IFaxOutboundRoutingGroups*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutboundRoutingGroups*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutboundRoutingGroups*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutboundRoutingGroups*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutboundRoutingGroups*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxOutboundRoutingGroups*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxOutboundRoutingGroups*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxOutboundRoutingGroups*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFaxOutboundRoutingGroups*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFaxOutboundRoutingGroups*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record IFaxOutboundRoutingGroups, lpVtbl : IFaxOutboundRoutingGroupsVtable* do
+  struct IFaxOutboundRoutingGroups
     GUID = LibC::GUID.new(0x235cbef7_u32, 0xc2de_u16, 0x4bfd_u16, StaticArray[0xb8_u8, 0xda_u8, 0x75_u8, 0x9_u8, 0x7c_u8, 0x82_u8, 0xc8_u8, 0x7f_u8])
+    getter lpVtbl : IFaxOutboundRoutingGroupsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutboundRoutingGroups*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4215,23 +4343,27 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutboundRoutingGroupVtable,
-    query_interface : Proc(IFaxOutboundRoutingGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutboundRoutingGroup*, UInt32),
-    release : Proc(IFaxOutboundRoutingGroup*, UInt32),
-    get_type_info_count : Proc(IFaxOutboundRoutingGroup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutboundRoutingGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutboundRoutingGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutboundRoutingGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFaxOutboundRoutingGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IFaxOutboundRoutingGroup*, Win32cr::Devices::Fax::FAX_GROUP_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_DeviceIds : Proc(IFaxOutboundRoutingGroup*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutboundRoutingGroupVtable
+    getter query_interface : Proc(IFaxOutboundRoutingGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutboundRoutingGroup*, UInt32)
+    getter release : Proc(IFaxOutboundRoutingGroup*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutboundRoutingGroup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutboundRoutingGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutboundRoutingGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutboundRoutingGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFaxOutboundRoutingGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IFaxOutboundRoutingGroup*, Win32cr::Devices::Fax::FAX_GROUP_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceIds : Proc(IFaxOutboundRoutingGroup*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Status, @get_DeviceIds)
+    end
+  end
 
   @[Extern]
-  record IFaxOutboundRoutingGroup, lpVtbl : IFaxOutboundRoutingGroupVtable* do
+  struct IFaxOutboundRoutingGroup
     GUID = LibC::GUID.new(0xca6289a1_u32, 0x7e25_u16, 0x4f87_u16, StaticArray[0x9a_u8, 0xb_u8, 0x93_u8, 0x36_u8, 0x57_u8, 0x34_u8, 0x96_u8, 0x2c_u8])
+    getter lpVtbl : IFaxOutboundRoutingGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutboundRoutingGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4266,26 +4398,30 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxDeviceIdsVtable,
-    query_interface : Proc(IFaxDeviceIds*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxDeviceIds*, UInt32),
-    release : Proc(IFaxDeviceIds*, UInt32),
-    get_type_info_count : Proc(IFaxDeviceIds*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxDeviceIds*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxDeviceIds*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxDeviceIds*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxDeviceIds*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxDeviceIds*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxDeviceIds*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(IFaxDeviceIds*, Int32, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFaxDeviceIds*, Int32, Win32cr::Foundation::HRESULT),
-    set_order : Proc(IFaxDeviceIds*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IFaxDeviceIdsVtable
+    getter query_interface : Proc(IFaxDeviceIds*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxDeviceIds*, UInt32)
+    getter release : Proc(IFaxDeviceIds*, UInt32)
+    getter get_type_info_count : Proc(IFaxDeviceIds*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxDeviceIds*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxDeviceIds*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxDeviceIds*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxDeviceIds*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxDeviceIds*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxDeviceIds*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFaxDeviceIds*, Int32, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFaxDeviceIds*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_order : Proc(IFaxDeviceIds*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @add, @remove, @set_order)
+    end
+  end
 
   @[Extern]
-  record IFaxDeviceIds, lpVtbl : IFaxDeviceIdsVtable* do
+  struct IFaxDeviceIds
     GUID = LibC::GUID.new(0x2f0f813f_u32, 0x4ce9_u16, 0x443e_u16, StaticArray[0x8c_u8, 0xa1_u8, 0x73_u8, 0x8c_u8, 0xfa_u8, 0xee_u8, 0xe1_u8, 0x49_u8])
+    getter lpVtbl : IFaxDeviceIdsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxDeviceIds*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4329,27 +4465,31 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutboundRoutingRulesVtable,
-    query_interface : Proc(IFaxOutboundRoutingRules*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutboundRoutingRules*, UInt32),
-    release : Proc(IFaxOutboundRoutingRules*, UInt32),
-    get_type_info_count : Proc(IFaxOutboundRoutingRules*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutboundRoutingRules*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutboundRoutingRules*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutboundRoutingRules*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxOutboundRoutingRules*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxOutboundRoutingRules*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxOutboundRoutingRules*, Int32*, Win32cr::Foundation::HRESULT),
-    item_by_country_and_area : Proc(IFaxOutboundRoutingRules*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    remove_by_country_and_area : Proc(IFaxOutboundRoutingRules*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFaxOutboundRoutingRules*, Int32, Win32cr::Foundation::HRESULT),
-    add : Proc(IFaxOutboundRoutingRules*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutboundRoutingRulesVtable
+    getter query_interface : Proc(IFaxOutboundRoutingRules*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutboundRoutingRules*, UInt32)
+    getter release : Proc(IFaxOutboundRoutingRules*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutboundRoutingRules*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutboundRoutingRules*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutboundRoutingRules*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutboundRoutingRules*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxOutboundRoutingRules*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxOutboundRoutingRules*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxOutboundRoutingRules*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item_by_country_and_area : Proc(IFaxOutboundRoutingRules*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_by_country_and_area : Proc(IFaxOutboundRoutingRules*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFaxOutboundRoutingRules*, Int32, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFaxOutboundRoutingRules*, Int32, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @item_by_country_and_area, @remove_by_country_and_area, @remove, @add)
+    end
+  end
 
   @[Extern]
-  record IFaxOutboundRoutingRules, lpVtbl : IFaxOutboundRoutingRulesVtable* do
+  struct IFaxOutboundRoutingRules
     GUID = LibC::GUID.new(0xdcefa1e7_u32, 0xae7d_u16, 0x4ed6_u16, StaticArray[0x85_u8, 0x21_u8, 0x36_u8, 0x9e_u8, 0xdc_u8, 0xca_u8, 0x51_u8, 0x20_u8])
+    getter lpVtbl : IFaxOutboundRoutingRulesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutboundRoutingRules*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4396,31 +4536,35 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutboundRoutingRuleVtable,
-    query_interface : Proc(IFaxOutboundRoutingRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutboundRoutingRule*, UInt32),
-    release : Proc(IFaxOutboundRoutingRule*, UInt32),
-    get_type_info_count : Proc(IFaxOutboundRoutingRule*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutboundRoutingRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutboundRoutingRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutboundRoutingRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CountryCode : Proc(IFaxOutboundRoutingRule*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AreaCode : Proc(IFaxOutboundRoutingRule*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IFaxOutboundRoutingRule*, Win32cr::Devices::Fax::FAX_RULE_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_UseDevice : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseDevice : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DeviceId : Proc(IFaxOutboundRoutingRule*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DeviceId : Proc(IFaxOutboundRoutingRule*, Int32, Win32cr::Foundation::HRESULT),
-    get_GroupName : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_GroupName : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutboundRoutingRuleVtable
+    getter query_interface : Proc(IFaxOutboundRoutingRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutboundRoutingRule*, UInt32)
+    getter release : Proc(IFaxOutboundRoutingRule*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutboundRoutingRule*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutboundRoutingRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutboundRoutingRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutboundRoutingRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CountryCode : Proc(IFaxOutboundRoutingRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AreaCode : Proc(IFaxOutboundRoutingRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IFaxOutboundRoutingRule*, Win32cr::Devices::Fax::FAX_RULE_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_UseDevice : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseDevice : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DeviceId : Proc(IFaxOutboundRoutingRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DeviceId : Proc(IFaxOutboundRoutingRule*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_GroupName : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_GroupName : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxOutboundRoutingRule*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CountryCode, @get_AreaCode, @get_Status, @get_UseDevice, @put_UseDevice, @get_DeviceId, @put_DeviceId, @get_GroupName, @put_GroupName, @refresh, @save)
+    end
+  end
 
   @[Extern]
-  record IFaxOutboundRoutingRule, lpVtbl : IFaxOutboundRoutingRuleVtable* do
+  struct IFaxOutboundRoutingRule
     GUID = LibC::GUID.new(0xe1f795d5_u32, 0x7c2_u16, 0x469f_u16, StaticArray[0xb0_u8, 0x27_u8, 0xac_u8, 0xac_u8, 0xc2_u8, 0x32_u8, 0x19_u8, 0xda_u8])
+    getter lpVtbl : IFaxOutboundRoutingRuleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutboundRoutingRule*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4479,23 +4623,27 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxInboundRoutingExtensionsVtable,
-    query_interface : Proc(IFaxInboundRoutingExtensions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxInboundRoutingExtensions*, UInt32),
-    release : Proc(IFaxInboundRoutingExtensions*, UInt32),
-    get_type_info_count : Proc(IFaxInboundRoutingExtensions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxInboundRoutingExtensions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxInboundRoutingExtensions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxInboundRoutingExtensions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxInboundRoutingExtensions*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxInboundRoutingExtensions*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxInboundRoutingExtensions*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxInboundRoutingExtensionsVtable
+    getter query_interface : Proc(IFaxInboundRoutingExtensions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxInboundRoutingExtensions*, UInt32)
+    getter release : Proc(IFaxInboundRoutingExtensions*, UInt32)
+    getter get_type_info_count : Proc(IFaxInboundRoutingExtensions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxInboundRoutingExtensions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxInboundRoutingExtensions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxInboundRoutingExtensions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxInboundRoutingExtensions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxInboundRoutingExtensions*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxInboundRoutingExtensions*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IFaxInboundRoutingExtensions, lpVtbl : IFaxInboundRoutingExtensionsVtable* do
+  struct IFaxInboundRoutingExtensions
     GUID = LibC::GUID.new(0x2f6c9673_u32, 0x7b26_u16, 0x42de_u16, StaticArray[0x8e_u8, 0xb0_u8, 0x91_u8, 0x5d_u8, 0xcd_u8, 0x2a_u8, 0x4f_u8, 0x4c_u8])
+    getter lpVtbl : IFaxInboundRoutingExtensionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxInboundRoutingExtensions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4530,31 +4678,35 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxInboundRoutingExtensionVtable,
-    query_interface : Proc(IFaxInboundRoutingExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxInboundRoutingExtension*, UInt32),
-    release : Proc(IFaxInboundRoutingExtension*, UInt32),
-    get_type_info_count : Proc(IFaxInboundRoutingExtension*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxInboundRoutingExtension*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxInboundRoutingExtension*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxInboundRoutingExtension*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_FriendlyName : Proc(IFaxInboundRoutingExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ImageName : Proc(IFaxInboundRoutingExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UniqueName : Proc(IFaxInboundRoutingExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MajorVersion : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorVersion : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MajorBuild : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorBuild : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Debug : Proc(IFaxInboundRoutingExtension*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IFaxInboundRoutingExtension*, Win32cr::Devices::Fax::FAX_PROVIDER_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_InitErrorCode : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Methods : Proc(IFaxInboundRoutingExtension*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxInboundRoutingExtensionVtable
+    getter query_interface : Proc(IFaxInboundRoutingExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxInboundRoutingExtension*, UInt32)
+    getter release : Proc(IFaxInboundRoutingExtension*, UInt32)
+    getter get_type_info_count : Proc(IFaxInboundRoutingExtension*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxInboundRoutingExtension*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxInboundRoutingExtension*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxInboundRoutingExtension*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_FriendlyName : Proc(IFaxInboundRoutingExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ImageName : Proc(IFaxInboundRoutingExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UniqueName : Proc(IFaxInboundRoutingExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MajorVersion : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorVersion : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MajorBuild : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorBuild : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Debug : Proc(IFaxInboundRoutingExtension*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IFaxInboundRoutingExtension*, Win32cr::Devices::Fax::FAX_PROVIDER_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_InitErrorCode : Proc(IFaxInboundRoutingExtension*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Methods : Proc(IFaxInboundRoutingExtension*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_FriendlyName, @get_ImageName, @get_UniqueName, @get_MajorVersion, @get_MinorVersion, @get_MajorBuild, @get_MinorBuild, @get_Debug, @get_Status, @get_InitErrorCode, @get_Methods)
+    end
+  end
 
   @[Extern]
-  record IFaxInboundRoutingExtension, lpVtbl : IFaxInboundRoutingExtensionVtable* do
+  struct IFaxInboundRoutingExtension
     GUID = LibC::GUID.new(0x885b5e08_u32, 0xc26c_u16, 0x4ef9_u16, StaticArray[0xaf_u8, 0x83_u8, 0x51_u8, 0x58_u8, 0xa_u8, 0x75_u8, 0xb_u8, 0xe1_u8])
+    getter lpVtbl : IFaxInboundRoutingExtensionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxInboundRoutingExtension*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4613,23 +4765,27 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxInboundRoutingMethodsVtable,
-    query_interface : Proc(IFaxInboundRoutingMethods*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxInboundRoutingMethods*, UInt32),
-    release : Proc(IFaxInboundRoutingMethods*, UInt32),
-    get_type_info_count : Proc(IFaxInboundRoutingMethods*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxInboundRoutingMethods*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxInboundRoutingMethods*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxInboundRoutingMethods*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxInboundRoutingMethods*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxInboundRoutingMethods*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxInboundRoutingMethods*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxInboundRoutingMethodsVtable
+    getter query_interface : Proc(IFaxInboundRoutingMethods*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxInboundRoutingMethods*, UInt32)
+    getter release : Proc(IFaxInboundRoutingMethods*, UInt32)
+    getter get_type_info_count : Proc(IFaxInboundRoutingMethods*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxInboundRoutingMethods*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxInboundRoutingMethods*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxInboundRoutingMethods*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxInboundRoutingMethods*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxInboundRoutingMethods*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxInboundRoutingMethods*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IFaxInboundRoutingMethods, lpVtbl : IFaxInboundRoutingMethodsVtable* do
+  struct IFaxInboundRoutingMethods
     GUID = LibC::GUID.new(0x783fca10_u32, 0x8908_u16, 0x4473_u16, StaticArray[0x9d_u8, 0x69_u8, 0xf6_u8, 0x7f_u8, 0xbe_u8, 0xa0_u8, 0xc6_u8, 0xb9_u8])
+    getter lpVtbl : IFaxInboundRoutingMethodsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxInboundRoutingMethods*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4664,29 +4820,33 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxInboundRoutingMethodVtable,
-    query_interface : Proc(IFaxInboundRoutingMethod*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxInboundRoutingMethod*, UInt32),
-    release : Proc(IFaxInboundRoutingMethod*, UInt32),
-    get_type_info_count : Proc(IFaxInboundRoutingMethod*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxInboundRoutingMethod*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxInboundRoutingMethod*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxInboundRoutingMethod*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FunctionName : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ExtensionFriendlyName : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ExtensionImageName : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IFaxInboundRoutingMethod*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IFaxInboundRoutingMethod*, Int32, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxInboundRoutingMethodVtable
+    getter query_interface : Proc(IFaxInboundRoutingMethod*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxInboundRoutingMethod*, UInt32)
+    getter release : Proc(IFaxInboundRoutingMethod*, UInt32)
+    getter get_type_info_count : Proc(IFaxInboundRoutingMethod*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxInboundRoutingMethod*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxInboundRoutingMethod*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxInboundRoutingMethod*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FunctionName : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ExtensionFriendlyName : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ExtensionImageName : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IFaxInboundRoutingMethod*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IFaxInboundRoutingMethod*, Int32, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxInboundRoutingMethod*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_GUID, @get_FunctionName, @get_ExtensionFriendlyName, @get_ExtensionImageName, @get_Priority, @put_Priority, @refresh, @save)
+    end
+  end
 
   @[Extern]
-  record IFaxInboundRoutingMethod, lpVtbl : IFaxInboundRoutingMethodVtable* do
+  struct IFaxInboundRoutingMethod
     GUID = LibC::GUID.new(0x45700061_u32, 0xad9d_u16, 0x4776_u16, StaticArray[0xa8_u8, 0xc4_u8, 0x64_u8, 0x6_u8, 0x54_u8, 0x92_u8, 0xcf_u8, 0x4b_u8])
+    getter lpVtbl : IFaxInboundRoutingMethodVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxInboundRoutingMethod*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4739,59 +4899,63 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxDocument2Vtable,
-    query_interface : Proc(IFaxDocument2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxDocument2*, UInt32),
-    release : Proc(IFaxDocument2*, UInt32),
-    get_type_info_count : Proc(IFaxDocument2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxDocument2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxDocument2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxDocument2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Body : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Body : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Sender : Proc(IFaxDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Recipients : Proc(IFaxDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CoverPage : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CoverPage : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Subject : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Subject : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Note : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Note : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ScheduleTime : Proc(IFaxDocument2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_ScheduleTime : Proc(IFaxDocument2*, Float64, Win32cr::Foundation::HRESULT),
-    get_ReceiptAddress : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ReceiptAddress : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DocumentName : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DocumentName : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CallHandle : Proc(IFaxDocument2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_CallHandle : Proc(IFaxDocument2*, Int32, Win32cr::Foundation::HRESULT),
-    get_CoverPageType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_COVERPAGE_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_CoverPageType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_COVERPAGE_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_ScheduleType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_ScheduleType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_ReceiptType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_ReceiptType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_GroupBroadcastReceipts : Proc(IFaxDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_GroupBroadcastReceipts : Proc(IFaxDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_TapiConnection : Proc(IFaxDocument2*, Void**, Win32cr::Foundation::HRESULT),
-    putref_TapiConnection : Proc(IFaxDocument2*, Void*, Win32cr::Foundation::HRESULT),
-    submit : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    connected_submit : Proc(IFaxDocument2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_AttachFaxToReceipt : Proc(IFaxDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AttachFaxToReceipt : Proc(IFaxDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SubmissionId : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Bodies : Proc(IFaxDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Bodies : Proc(IFaxDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    submit2 : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Int32*, Win32cr::Foundation::HRESULT),
-    connected_submit2 : Proc(IFaxDocument2*, Void*, Win32cr::System::Variant::VARIANT*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxDocument2Vtable
+    getter query_interface : Proc(IFaxDocument2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxDocument2*, UInt32)
+    getter release : Proc(IFaxDocument2*, UInt32)
+    getter get_type_info_count : Proc(IFaxDocument2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxDocument2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxDocument2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxDocument2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Body : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Body : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Sender : Proc(IFaxDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Recipients : Proc(IFaxDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CoverPage : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CoverPage : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Subject : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Subject : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Note : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Note : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ScheduleTime : Proc(IFaxDocument2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduleTime : Proc(IFaxDocument2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptAddress : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ReceiptAddress : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DocumentName : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DocumentName : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CallHandle : Proc(IFaxDocument2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CallHandle : Proc(IFaxDocument2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CoverPageType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_COVERPAGE_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_CoverPageType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_COVERPAGE_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_ScheduleType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduleType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_ReceiptType : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_GroupBroadcastReceipts : Proc(IFaxDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GroupBroadcastReceipts : Proc(IFaxDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IFaxDocument2*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_TapiConnection : Proc(IFaxDocument2*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_TapiConnection : Proc(IFaxDocument2*, Void*, Win32cr::Foundation::HRESULT)
+    getter submit : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter connected_submit : Proc(IFaxDocument2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_AttachFaxToReceipt : Proc(IFaxDocument2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AttachFaxToReceipt : Proc(IFaxDocument2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SubmissionId : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Bodies : Proc(IFaxDocument2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Bodies : Proc(IFaxDocument2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter submit2 : Proc(IFaxDocument2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Int32*, Win32cr::Foundation::HRESULT)
+    getter connected_submit2 : Proc(IFaxDocument2*, Void*, Win32cr::System::Variant::VARIANT*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Body, @put_Body, @get_Sender, @get_Recipients, @get_CoverPage, @put_CoverPage, @get_Subject, @put_Subject, @get_Note, @put_Note, @get_ScheduleTime, @put_ScheduleTime, @get_ReceiptAddress, @put_ReceiptAddress, @get_DocumentName, @put_DocumentName, @get_CallHandle, @put_CallHandle, @get_CoverPageType, @put_CoverPageType, @get_ScheduleType, @put_ScheduleType, @get_ReceiptType, @put_ReceiptType, @get_GroupBroadcastReceipts, @put_GroupBroadcastReceipts, @get_Priority, @put_Priority, @get_TapiConnection, @putref_TapiConnection, @submit, @connected_submit, @get_AttachFaxToReceipt, @put_AttachFaxToReceipt, @get_SubmissionId, @get_Bodies, @put_Bodies, @submit2, @connected_submit2)
+    end
+  end
 
   @[Extern]
-  record IFaxDocument2, lpVtbl : IFaxDocument2Vtable* do
+  struct IFaxDocument2
     GUID = LibC::GUID.new(0xe1347661_u32, 0xf9ef_u16, 0x4d6d_u16, StaticArray[0xb4_u8, 0xa5_u8, 0xc0_u8, 0xa0_u8, 0x68_u8, 0xb6_u8, 0x5c_u8, 0xff_u8])
+    getter lpVtbl : IFaxDocument2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxDocument2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4934,62 +5098,66 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxConfigurationVtable,
-    query_interface : Proc(IFaxConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxConfiguration*, UInt32),
-    release : Proc(IFaxConfiguration*, UInt32),
-    get_type_info_count : Proc(IFaxConfiguration*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxConfiguration*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxConfiguration*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxConfiguration*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_UseArchive : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseArchive : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ArchiveLocation : Proc(IFaxConfiguration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ArchiveLocation : Proc(IFaxConfiguration*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SizeQuotaWarning : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SizeQuotaWarning : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_HighQuotaWaterMark : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HighQuotaWaterMark : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT),
-    get_LowQuotaWaterMark : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LowQuotaWaterMark : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT),
-    get_ArchiveAgeLimit : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ArchiveAgeLimit : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT),
-    get_ArchiveSizeLow : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ArchiveSizeHigh : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT),
-    get_OutgoingQueueBlocked : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_OutgoingQueueBlocked : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_OutgoingQueuePaused : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_OutgoingQueuePaused : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowPersonalCoverPages : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowPersonalCoverPages : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UseDeviceTSID : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseDeviceTSID : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Retries : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT),
-    get_RetryDelay : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RetryDelay : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT),
-    get_DiscountRateStart : Proc(IFaxConfiguration*, Float64*, Win32cr::Foundation::HRESULT),
-    put_DiscountRateStart : Proc(IFaxConfiguration*, Float64, Win32cr::Foundation::HRESULT),
-    get_DiscountRateEnd : Proc(IFaxConfiguration*, Float64*, Win32cr::Foundation::HRESULT),
-    put_DiscountRateEnd : Proc(IFaxConfiguration*, Float64, Win32cr::Foundation::HRESULT),
-    get_OutgoingQueueAgeLimit : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT),
-    put_OutgoingQueueAgeLimit : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT),
-    get_Branding : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Branding : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IncomingQueueBlocked : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IncomingQueueBlocked : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AutoCreateAccountOnConnect : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoCreateAccountOnConnect : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IncomingFaxesArePublic : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IncomingFaxesArePublic : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxConfiguration*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxConfiguration*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxConfigurationVtable
+    getter query_interface : Proc(IFaxConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxConfiguration*, UInt32)
+    getter release : Proc(IFaxConfiguration*, UInt32)
+    getter get_type_info_count : Proc(IFaxConfiguration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxConfiguration*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxConfiguration*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxConfiguration*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_UseArchive : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseArchive : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ArchiveLocation : Proc(IFaxConfiguration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ArchiveLocation : Proc(IFaxConfiguration*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SizeQuotaWarning : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SizeQuotaWarning : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_HighQuotaWaterMark : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HighQuotaWaterMark : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LowQuotaWaterMark : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LowQuotaWaterMark : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ArchiveAgeLimit : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ArchiveAgeLimit : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ArchiveSizeLow : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ArchiveSizeHigh : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_OutgoingQueueBlocked : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_OutgoingQueueBlocked : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_OutgoingQueuePaused : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_OutgoingQueuePaused : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowPersonalCoverPages : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowPersonalCoverPages : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UseDeviceTSID : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseDeviceTSID : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Retries : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_RetryDelay : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RetryDelay : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DiscountRateStart : Proc(IFaxConfiguration*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_DiscountRateStart : Proc(IFaxConfiguration*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_DiscountRateEnd : Proc(IFaxConfiguration*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_DiscountRateEnd : Proc(IFaxConfiguration*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_OutgoingQueueAgeLimit : Proc(IFaxConfiguration*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_OutgoingQueueAgeLimit : Proc(IFaxConfiguration*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Branding : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Branding : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IncomingQueueBlocked : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IncomingQueueBlocked : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AutoCreateAccountOnConnect : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoCreateAccountOnConnect : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IncomingFaxesArePublic : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IncomingFaxesArePublic : Proc(IFaxConfiguration*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxConfiguration*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxConfiguration*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_UseArchive, @put_UseArchive, @get_ArchiveLocation, @put_ArchiveLocation, @get_SizeQuotaWarning, @put_SizeQuotaWarning, @get_HighQuotaWaterMark, @put_HighQuotaWaterMark, @get_LowQuotaWaterMark, @put_LowQuotaWaterMark, @get_ArchiveAgeLimit, @put_ArchiveAgeLimit, @get_ArchiveSizeLow, @get_ArchiveSizeHigh, @get_OutgoingQueueBlocked, @put_OutgoingQueueBlocked, @get_OutgoingQueuePaused, @put_OutgoingQueuePaused, @get_AllowPersonalCoverPages, @put_AllowPersonalCoverPages, @get_UseDeviceTSID, @put_UseDeviceTSID, @get_Retries, @put_Retries, @get_RetryDelay, @put_RetryDelay, @get_DiscountRateStart, @put_DiscountRateStart, @get_DiscountRateEnd, @put_DiscountRateEnd, @get_OutgoingQueueAgeLimit, @put_OutgoingQueueAgeLimit, @get_Branding, @put_Branding, @get_IncomingQueueBlocked, @put_IncomingQueueBlocked, @get_AutoCreateAccountOnConnect, @put_AutoCreateAccountOnConnect, @get_IncomingFaxesArePublic, @put_IncomingFaxesArePublic, @refresh, @save)
+    end
+  end
 
   @[Extern]
-  record IFaxConfiguration, lpVtbl : IFaxConfigurationVtable* do
+  struct IFaxConfiguration
     GUID = LibC::GUID.new(0x10f4d0f7_u32, 0x994_u16, 0x4543_u16, StaticArray[0xab_u8, 0x6e_u8, 0x50_u8, 0x69_u8, 0x49_u8, 0x12_u8, 0x8c_u8, 0x40_u8])
+    getter lpVtbl : IFaxConfigurationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxConfiguration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5141,50 +5309,54 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxServer2Vtable,
-    query_interface : Proc(IFaxServer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxServer2*, UInt32),
-    release : Proc(IFaxServer2*, UInt32),
-    get_type_info_count : Proc(IFaxServer2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxServer2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxServer2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxServer2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServerName : Proc(IFaxServer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_device_providers : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_devices : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_InboundRouting : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Folders : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_LoggingOptions : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_MajorVersion : Proc(IFaxServer2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorVersion : Proc(IFaxServer2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MajorBuild : Proc(IFaxServer2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorBuild : Proc(IFaxServer2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Debug : Proc(IFaxServer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Activity : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_OutboundRouting : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReceiptOptions : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IFaxServer2*, Win32cr::Foundation::HRESULT),
-    get_extension_property : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_extension_property : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    listen_to_server_events : Proc(IFaxServer2*, Win32cr::Devices::Fax::FAX_SERVER_EVENTS_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    register_device_provider : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    unregister_device_provider : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    register_inbound_routing_extension : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    unregister_inbound_routing_extension : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RegisteredEvents : Proc(IFaxServer2*, Win32cr::Devices::Fax::FAX_SERVER_EVENTS_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_APIVersion : Proc(IFaxServer2*, Win32cr::Devices::Fax::FAX_SERVER_APIVERSION_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Configuration : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentAccount : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_FaxAccountSet : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security2 : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxServer2Vtable
+    getter query_interface : Proc(IFaxServer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxServer2*, UInt32)
+    getter release : Proc(IFaxServer2*, UInt32)
+    getter get_type_info_count : Proc(IFaxServer2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxServer2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxServer2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxServer2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServerName : Proc(IFaxServer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_device_providers : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_devices : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InboundRouting : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Folders : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LoggingOptions : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MajorVersion : Proc(IFaxServer2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorVersion : Proc(IFaxServer2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MajorBuild : Proc(IFaxServer2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorBuild : Proc(IFaxServer2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Debug : Proc(IFaxServer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Activity : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_OutboundRouting : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptOptions : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IFaxServer2*, Win32cr::Foundation::HRESULT)
+    getter get_extension_property : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_extension_property : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter listen_to_server_events : Proc(IFaxServer2*, Win32cr::Devices::Fax::FAX_SERVER_EVENTS_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter register_device_provider : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter unregister_device_provider : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter register_inbound_routing_extension : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter unregister_inbound_routing_extension : Proc(IFaxServer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RegisteredEvents : Proc(IFaxServer2*, Win32cr::Devices::Fax::FAX_SERVER_EVENTS_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_APIVersion : Proc(IFaxServer2*, Win32cr::Devices::Fax::FAX_SERVER_APIVERSION_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Configuration : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentAccount : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_FaxAccountSet : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security2 : Proc(IFaxServer2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @connect, @get_ServerName, @get_device_providers, @get_devices, @get_InboundRouting, @get_Folders, @get_LoggingOptions, @get_MajorVersion, @get_MinorVersion, @get_MajorBuild, @get_MinorBuild, @get_Debug, @get_Activity, @get_OutboundRouting, @get_ReceiptOptions, @get_Security, @disconnect, @get_extension_property, @set_extension_property, @listen_to_server_events, @register_device_provider, @unregister_device_provider, @register_inbound_routing_extension, @unregister_inbound_routing_extension, @get_RegisteredEvents, @get_APIVersion, @get_Configuration, @get_CurrentAccount, @get_FaxAccountSet, @get_Security2)
+    end
+  end
 
   @[Extern]
-  record IFaxServer2, lpVtbl : IFaxServer2Vtable* do
+  struct IFaxServer2
     GUID = LibC::GUID.new(0x571ced0f_u32, 0x5609_u16, 0x4f40_u16, StaticArray[0x91_u8, 0x76_u8, 0x54_u8, 0x7e_u8, 0x3a_u8, 0x72_u8, 0xca_u8, 0x7c_u8])
+    getter lpVtbl : IFaxServer2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxServer2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5300,24 +5472,28 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxAccountSetVtable,
-    query_interface : Proc(IFaxAccountSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxAccountSet*, UInt32),
-    release : Proc(IFaxAccountSet*, UInt32),
-    get_type_info_count : Proc(IFaxAccountSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxAccountSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxAccountSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxAccountSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_accounts : Proc(IFaxAccountSet*, Void**, Win32cr::Foundation::HRESULT),
-    get_account : Proc(IFaxAccountSet*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    add_account : Proc(IFaxAccountSet*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove_account : Proc(IFaxAccountSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFaxAccountSetVtable
+    getter query_interface : Proc(IFaxAccountSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxAccountSet*, UInt32)
+    getter release : Proc(IFaxAccountSet*, UInt32)
+    getter get_type_info_count : Proc(IFaxAccountSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxAccountSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxAccountSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxAccountSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_accounts : Proc(IFaxAccountSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_account : Proc(IFaxAccountSet*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add_account : Proc(IFaxAccountSet*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_account : Proc(IFaxAccountSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_accounts, @get_account, @add_account, @remove_account)
+    end
+  end
 
   @[Extern]
-  record IFaxAccountSet, lpVtbl : IFaxAccountSetVtable* do
+  struct IFaxAccountSet
     GUID = LibC::GUID.new(0x7428fbae_u32, 0x841e_u16, 0x47b8_u16, StaticArray[0x86_u8, 0xf4_u8, 0x22_u8, 0x88_u8, 0x94_u8, 0x6d_u8, 0xca_u8, 0x1b_u8])
+    getter lpVtbl : IFaxAccountSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxAccountSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5355,23 +5531,27 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxAccountsVtable,
-    query_interface : Proc(IFaxAccounts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxAccounts*, UInt32),
-    release : Proc(IFaxAccounts*, UInt32),
-    get_type_info_count : Proc(IFaxAccounts*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxAccounts*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxAccounts*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxAccounts*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFaxAccounts*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFaxAccounts*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFaxAccounts*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxAccountsVtable
+    getter query_interface : Proc(IFaxAccounts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxAccounts*, UInt32)
+    getter release : Proc(IFaxAccounts*, UInt32)
+    getter get_type_info_count : Proc(IFaxAccounts*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxAccounts*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxAccounts*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxAccounts*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFaxAccounts*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFaxAccounts*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFaxAccounts*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IFaxAccounts, lpVtbl : IFaxAccountsVtable* do
+  struct IFaxAccounts
     GUID = LibC::GUID.new(0x93ea8162_u32, 0x8be7_u16, 0x42d1_u16, StaticArray[0xae_u8, 0x7b_u8, 0xec_u8, 0x74_u8, 0xe2_u8, 0xd9_u8, 0x89_u8, 0xda_u8])
+    getter lpVtbl : IFaxAccountsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxAccounts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5406,24 +5586,28 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxAccountVtable,
-    query_interface : Proc(IFaxAccount*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxAccount*, UInt32),
-    release : Proc(IFaxAccount*, UInt32),
-    get_type_info_count : Proc(IFaxAccount*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxAccount*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxAccount*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxAccount*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AccountName : Proc(IFaxAccount*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Folders : Proc(IFaxAccount*, Void**, Win32cr::Foundation::HRESULT),
-    listen_to_account_events : Proc(IFaxAccount*, Win32cr::Devices::Fax::FAX_ACCOUNT_EVENTS_TYPE_ENUM, Win32cr::Foundation::HRESULT),
-    get_RegisteredEvents : Proc(IFaxAccount*, Win32cr::Devices::Fax::FAX_ACCOUNT_EVENTS_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxAccountVtable
+    getter query_interface : Proc(IFaxAccount*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxAccount*, UInt32)
+    getter release : Proc(IFaxAccount*, UInt32)
+    getter get_type_info_count : Proc(IFaxAccount*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxAccount*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxAccount*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxAccount*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AccountName : Proc(IFaxAccount*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Folders : Proc(IFaxAccount*, Void**, Win32cr::Foundation::HRESULT)
+    getter listen_to_account_events : Proc(IFaxAccount*, Win32cr::Devices::Fax::FAX_ACCOUNT_EVENTS_TYPE_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_RegisteredEvents : Proc(IFaxAccount*, Win32cr::Devices::Fax::FAX_ACCOUNT_EVENTS_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AccountName, @get_Folders, @listen_to_account_events, @get_RegisteredEvents)
+    end
+  end
 
   @[Extern]
-  record IFaxAccount, lpVtbl : IFaxAccountVtable* do
+  struct IFaxAccount
     GUID = LibC::GUID.new(0x68535b33_u32, 0x5dc4_u16, 0x4086_u16, StaticArray[0xbe_u8, 0x26_u8, 0xb7_u8, 0x6f_u8, 0x9b_u8, 0x71_u8, 0x10_u8, 0x6_u8])
+    getter lpVtbl : IFaxAccountVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxAccount*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5461,54 +5645,58 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutgoingJob2Vtable,
-    query_interface : Proc(IFaxOutgoingJob2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutgoingJob2*, UInt32),
-    release : Proc(IFaxOutgoingJob2*, UInt32),
-    get_type_info_count : Proc(IFaxOutgoingJob2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutgoingJob2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutgoingJob2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutgoingJob2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Subject : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DocumentName : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Pages : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SubmissionId : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_OriginalScheduledTime : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_SubmissionTime : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ReceiptType : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Sender : Proc(IFaxOutgoingJob2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Recipient : Proc(IFaxOutgoingJob2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentPage : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceId : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_JOB_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_ExtendedStatusCode : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_JOB_EXTENDED_STATUS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_ExtendedStatus : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AvailableOperations : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_JOB_OPERATIONS_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ScheduledTime : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStart : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionEnd : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CSID : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GroupBroadcastReceipts : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT),
-    restart : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT),
-    copy_tiff : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT),
-    get_HasCoverPage : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ReceiptAddress : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ScheduleType : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutgoingJob2Vtable
+    getter query_interface : Proc(IFaxOutgoingJob2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutgoingJob2*, UInt32)
+    getter release : Proc(IFaxOutgoingJob2*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutgoingJob2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutgoingJob2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutgoingJob2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutgoingJob2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Subject : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DocumentName : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Pages : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SubmissionId : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_OriginalScheduledTime : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_SubmissionTime : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptType : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Sender : Proc(IFaxOutgoingJob2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Recipient : Proc(IFaxOutgoingJob2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPage : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceId : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_JOB_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedStatusCode : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_JOB_EXTENDED_STATUS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedStatus : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AvailableOperations : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_JOB_OPERATIONS_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxOutgoingJob2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ScheduledTime : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStart : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionEnd : Proc(IFaxOutgoingJob2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CSID : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GroupBroadcastReceipts : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT)
+    getter restart : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT)
+    getter copy_tiff : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::HRESULT)
+    getter get_HasCoverPage : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptAddress : Proc(IFaxOutgoingJob2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ScheduleType : Proc(IFaxOutgoingJob2*, Win32cr::Devices::Fax::FAX_SCHEDULE_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Subject, @get_DocumentName, @get_Pages, @get_Size, @get_SubmissionId, @get_Id, @get_OriginalScheduledTime, @get_SubmissionTime, @get_ReceiptType, @get_Priority, @get_Sender, @get_Recipient, @get_CurrentPage, @get_DeviceId, @get_Status, @get_ExtendedStatusCode, @get_ExtendedStatus, @get_AvailableOperations, @get_Retries, @get_ScheduledTime, @get_TransmissionStart, @get_TransmissionEnd, @get_CSID, @get_TSID, @get_GroupBroadcastReceipts, @pause, @resume, @restart, @copy_tiff, @refresh, @cancel, @get_HasCoverPage, @get_ReceiptAddress, @get_ScheduleType)
+    end
+  end
 
   @[Extern]
-  record IFaxOutgoingJob2, lpVtbl : IFaxOutgoingJob2Vtable* do
+  struct IFaxOutgoingJob2
     GUID = LibC::GUID.new(0x418a8d96_u32, 0x59a0_u16, 0x4789_u16, StaticArray[0xb1_u8, 0x76_u8, 0xed_u8, 0xf3_u8, 0xdc_u8, 0x8f_u8, 0xa8_u8, 0xf7_u8])
+    getter lpVtbl : IFaxOutgoingJob2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutgoingJob2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5636,24 +5824,28 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxAccountFoldersVtable,
-    query_interface : Proc(IFaxAccountFolders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxAccountFolders*, UInt32),
-    release : Proc(IFaxAccountFolders*, UInt32),
-    get_type_info_count : Proc(IFaxAccountFolders*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxAccountFolders*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxAccountFolders*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxAccountFolders*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_OutgoingQueue : Proc(IFaxAccountFolders*, Void**, Win32cr::Foundation::HRESULT),
-    get_IncomingQueue : Proc(IFaxAccountFolders*, Void**, Win32cr::Foundation::HRESULT),
-    get_IncomingArchive : Proc(IFaxAccountFolders*, Void**, Win32cr::Foundation::HRESULT),
-    get_OutgoingArchive : Proc(IFaxAccountFolders*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxAccountFoldersVtable
+    getter query_interface : Proc(IFaxAccountFolders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxAccountFolders*, UInt32)
+    getter release : Proc(IFaxAccountFolders*, UInt32)
+    getter get_type_info_count : Proc(IFaxAccountFolders*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxAccountFolders*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxAccountFolders*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxAccountFolders*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_OutgoingQueue : Proc(IFaxAccountFolders*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IncomingQueue : Proc(IFaxAccountFolders*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IncomingArchive : Proc(IFaxAccountFolders*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_OutgoingArchive : Proc(IFaxAccountFolders*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_OutgoingQueue, @get_IncomingQueue, @get_IncomingArchive, @get_OutgoingArchive)
+    end
+  end
 
   @[Extern]
-  record IFaxAccountFolders, lpVtbl : IFaxAccountFoldersVtable* do
+  struct IFaxAccountFolders
     GUID = LibC::GUID.new(0x6463f89d_u32, 0x23d8_u16, 0x46a9_u16, StaticArray[0x8f_u8, 0x86_u8, 0xc4_u8, 0x7b_u8, 0x77_u8, 0xca_u8, 0x79_u8, 0x26_u8])
+    getter lpVtbl : IFaxAccountFoldersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxAccountFolders*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5691,22 +5883,26 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxAccountIncomingQueueVtable,
-    query_interface : Proc(IFaxAccountIncomingQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxAccountIncomingQueue*, UInt32),
-    release : Proc(IFaxAccountIncomingQueue*, UInt32),
-    get_type_info_count : Proc(IFaxAccountIncomingQueue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxAccountIncomingQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxAccountIncomingQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxAccountIncomingQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_jobs : Proc(IFaxAccountIncomingQueue*, Void**, Win32cr::Foundation::HRESULT),
-    get_job : Proc(IFaxAccountIncomingQueue*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxAccountIncomingQueueVtable
+    getter query_interface : Proc(IFaxAccountIncomingQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxAccountIncomingQueue*, UInt32)
+    getter release : Proc(IFaxAccountIncomingQueue*, UInt32)
+    getter get_type_info_count : Proc(IFaxAccountIncomingQueue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxAccountIncomingQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxAccountIncomingQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxAccountIncomingQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_jobs : Proc(IFaxAccountIncomingQueue*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_job : Proc(IFaxAccountIncomingQueue*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_jobs, @get_job)
+    end
+  end
 
   @[Extern]
-  record IFaxAccountIncomingQueue, lpVtbl : IFaxAccountIncomingQueueVtable* do
+  struct IFaxAccountIncomingQueue
     GUID = LibC::GUID.new(0xdd142d92_u32, 0x186_u16, 0x4a95_u16, StaticArray[0xa0_u8, 0x90_u8, 0xcb_u8, 0xc3_u8, 0xea_u8, 0xdb_u8, 0xa6_u8, 0xb4_u8])
+    getter lpVtbl : IFaxAccountIncomingQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxAccountIncomingQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5738,22 +5934,26 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxAccountOutgoingQueueVtable,
-    query_interface : Proc(IFaxAccountOutgoingQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxAccountOutgoingQueue*, UInt32),
-    release : Proc(IFaxAccountOutgoingQueue*, UInt32),
-    get_type_info_count : Proc(IFaxAccountOutgoingQueue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxAccountOutgoingQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxAccountOutgoingQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxAccountOutgoingQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_jobs : Proc(IFaxAccountOutgoingQueue*, Void**, Win32cr::Foundation::HRESULT),
-    get_job : Proc(IFaxAccountOutgoingQueue*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxAccountOutgoingQueueVtable
+    getter query_interface : Proc(IFaxAccountOutgoingQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxAccountOutgoingQueue*, UInt32)
+    getter release : Proc(IFaxAccountOutgoingQueue*, UInt32)
+    getter get_type_info_count : Proc(IFaxAccountOutgoingQueue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxAccountOutgoingQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxAccountOutgoingQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxAccountOutgoingQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_jobs : Proc(IFaxAccountOutgoingQueue*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_job : Proc(IFaxAccountOutgoingQueue*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_jobs, @get_job)
+    end
+  end
 
   @[Extern]
-  record IFaxAccountOutgoingQueue, lpVtbl : IFaxAccountOutgoingQueueVtable* do
+  struct IFaxAccountOutgoingQueue
     GUID = LibC::GUID.new(0xf1424e9_u32, 0xf22d_u16, 0x4553_u16, StaticArray[0xb7_u8, 0xa5_u8, 0xd_u8, 0x24_u8, 0xbd_u8, 0xd_u8, 0x7e_u8, 0x46_u8])
+    getter lpVtbl : IFaxAccountOutgoingQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxAccountOutgoingQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5785,46 +5985,50 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxOutgoingMessage2Vtable,
-    query_interface : Proc(IFaxOutgoingMessage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxOutgoingMessage2*, UInt32),
-    release : Proc(IFaxOutgoingMessage2*, UInt32),
-    get_type_info_count : Proc(IFaxOutgoingMessage2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxOutgoingMessage2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxOutgoingMessage2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxOutgoingMessage2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SubmissionId : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Subject : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DocumentName : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxOutgoingMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Pages : Proc(IFaxOutgoingMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFaxOutgoingMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_OriginalScheduledTime : Proc(IFaxOutgoingMessage2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_SubmissionTime : Proc(IFaxOutgoingMessage2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IFaxOutgoingMessage2*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_Sender : Proc(IFaxOutgoingMessage2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Recipient : Proc(IFaxOutgoingMessage2*, Void**, Win32cr::Foundation::HRESULT),
-    get_DeviceName : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStart : Proc(IFaxOutgoingMessage2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionEnd : Proc(IFaxOutgoingMessage2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CSID : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    copy_tiff : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::HRESULT),
-    get_HasCoverPage : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ReceiptType : Proc(IFaxOutgoingMessage2*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT),
-    get_ReceiptAddress : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Read : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Read : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxOutgoingMessage2Vtable
+    getter query_interface : Proc(IFaxOutgoingMessage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxOutgoingMessage2*, UInt32)
+    getter release : Proc(IFaxOutgoingMessage2*, UInt32)
+    getter get_type_info_count : Proc(IFaxOutgoingMessage2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxOutgoingMessage2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxOutgoingMessage2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxOutgoingMessage2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SubmissionId : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Subject : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DocumentName : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxOutgoingMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Pages : Proc(IFaxOutgoingMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFaxOutgoingMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_OriginalScheduledTime : Proc(IFaxOutgoingMessage2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_SubmissionTime : Proc(IFaxOutgoingMessage2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IFaxOutgoingMessage2*, Win32cr::Devices::Fax::FAX_PRIORITY_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_Sender : Proc(IFaxOutgoingMessage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Recipient : Proc(IFaxOutgoingMessage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DeviceName : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStart : Proc(IFaxOutgoingMessage2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionEnd : Proc(IFaxOutgoingMessage2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CSID : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter copy_tiff : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::HRESULT)
+    getter get_HasCoverPage : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptType : Proc(IFaxOutgoingMessage2*, Win32cr::Devices::Fax::FAX_RECEIPT_TYPE_ENUM*, Win32cr::Foundation::HRESULT)
+    getter get_ReceiptAddress : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Read : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Read : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxOutgoingMessage2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SubmissionId, @get_Id, @get_Subject, @get_DocumentName, @get_Retries, @get_Pages, @get_Size, @get_OriginalScheduledTime, @get_SubmissionTime, @get_Priority, @get_Sender, @get_Recipient, @get_DeviceName, @get_TransmissionStart, @get_TransmissionEnd, @get_CSID, @get_TSID, @copy_tiff, @delete, @get_HasCoverPage, @get_ReceiptType, @get_ReceiptAddress, @get_Read, @put_Read, @save, @refresh)
+    end
+  end
 
   @[Extern]
-  record IFaxOutgoingMessage2, lpVtbl : IFaxOutgoingMessage2Vtable* do
+  struct IFaxOutgoingMessage2
     GUID = LibC::GUID.new(0xb37df687_u32, 0xbc88_u16, 0x4b46_u16, StaticArray[0xb3_u8, 0xbe_u8, 0xb4_u8, 0x58_u8, 0xb3_u8, 0xea_u8, 0x9e_u8, 0x7f_u8])
+    getter lpVtbl : IFaxOutgoingMessage2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxOutgoingMessage2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5928,25 +6132,29 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxAccountIncomingArchiveVtable,
-    query_interface : Proc(IFaxAccountIncomingArchive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxAccountIncomingArchive*, UInt32),
-    release : Proc(IFaxAccountIncomingArchive*, UInt32),
-    get_type_info_count : Proc(IFaxAccountIncomingArchive*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxAccountIncomingArchive*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxAccountIncomingArchive*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxAccountIncomingArchive*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SizeLow : Proc(IFaxAccountIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SizeHigh : Proc(IFaxAccountIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxAccountIncomingArchive*, Win32cr::Foundation::HRESULT),
-    get_messages : Proc(IFaxAccountIncomingArchive*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_message : Proc(IFaxAccountIncomingArchive*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxAccountIncomingArchiveVtable
+    getter query_interface : Proc(IFaxAccountIncomingArchive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxAccountIncomingArchive*, UInt32)
+    getter release : Proc(IFaxAccountIncomingArchive*, UInt32)
+    getter get_type_info_count : Proc(IFaxAccountIncomingArchive*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxAccountIncomingArchive*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxAccountIncomingArchive*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxAccountIncomingArchive*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SizeLow : Proc(IFaxAccountIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SizeHigh : Proc(IFaxAccountIncomingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxAccountIncomingArchive*, Win32cr::Foundation::HRESULT)
+    getter get_messages : Proc(IFaxAccountIncomingArchive*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_message : Proc(IFaxAccountIncomingArchive*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SizeLow, @get_SizeHigh, @refresh, @get_messages, @get_message)
+    end
+  end
 
   @[Extern]
-  record IFaxAccountIncomingArchive, lpVtbl : IFaxAccountIncomingArchiveVtable* do
+  struct IFaxAccountIncomingArchive
     GUID = LibC::GUID.new(0xa8a5b6ef_u32, 0xe0d6_u16, 0x4aee_u16, StaticArray[0x95_u8, 0x5c_u8, 0x91_u8, 0x62_u8, 0x5b_u8, 0xec_u8, 0x9d_u8, 0xb4_u8])
+    getter lpVtbl : IFaxAccountIncomingArchiveVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxAccountIncomingArchive*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5987,25 +6195,29 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxAccountOutgoingArchiveVtable,
-    query_interface : Proc(IFaxAccountOutgoingArchive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxAccountOutgoingArchive*, UInt32),
-    release : Proc(IFaxAccountOutgoingArchive*, UInt32),
-    get_type_info_count : Proc(IFaxAccountOutgoingArchive*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxAccountOutgoingArchive*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxAccountOutgoingArchive*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxAccountOutgoingArchive*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SizeLow : Proc(IFaxAccountOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    get_SizeHigh : Proc(IFaxAccountOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxAccountOutgoingArchive*, Win32cr::Foundation::HRESULT),
-    get_messages : Proc(IFaxAccountOutgoingArchive*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_message : Proc(IFaxAccountOutgoingArchive*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFaxAccountOutgoingArchiveVtable
+    getter query_interface : Proc(IFaxAccountOutgoingArchive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxAccountOutgoingArchive*, UInt32)
+    getter release : Proc(IFaxAccountOutgoingArchive*, UInt32)
+    getter get_type_info_count : Proc(IFaxAccountOutgoingArchive*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxAccountOutgoingArchive*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxAccountOutgoingArchive*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxAccountOutgoingArchive*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SizeLow : Proc(IFaxAccountOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SizeHigh : Proc(IFaxAccountOutgoingArchive*, Int32*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxAccountOutgoingArchive*, Win32cr::Foundation::HRESULT)
+    getter get_messages : Proc(IFaxAccountOutgoingArchive*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_message : Proc(IFaxAccountOutgoingArchive*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SizeLow, @get_SizeHigh, @refresh, @get_messages, @get_message)
+    end
+  end
 
   @[Extern]
-  record IFaxAccountOutgoingArchive, lpVtbl : IFaxAccountOutgoingArchiveVtable* do
+  struct IFaxAccountOutgoingArchive
     GUID = LibC::GUID.new(0x5463076d_u32, 0xec14_u16, 0x491f_u16, StaticArray[0x92_u8, 0x6e_u8, 0xb3_u8, 0xce_u8, 0xda_u8, 0x5e_u8, 0x56_u8, 0x62_u8])
+    getter lpVtbl : IFaxAccountOutgoingArchiveVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxAccountOutgoingArchive*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6046,27 +6258,31 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxSecurity2Vtable,
-    query_interface : Proc(IFaxSecurity2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxSecurity2*, UInt32),
-    release : Proc(IFaxSecurity2*, UInt32),
-    get_type_info_count : Proc(IFaxSecurity2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxSecurity2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxSecurity2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxSecurity2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Descriptor : Proc(IFaxSecurity2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Descriptor : Proc(IFaxSecurity2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_GrantedRights : Proc(IFaxSecurity2*, Win32cr::Devices::Fax::FAX_ACCESS_RIGHTS_ENUM_2*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxSecurity2*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxSecurity2*, Win32cr::Foundation::HRESULT),
-    get_InformationType : Proc(IFaxSecurity2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_InformationType : Proc(IFaxSecurity2*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IFaxSecurity2Vtable
+    getter query_interface : Proc(IFaxSecurity2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxSecurity2*, UInt32)
+    getter release : Proc(IFaxSecurity2*, UInt32)
+    getter get_type_info_count : Proc(IFaxSecurity2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxSecurity2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxSecurity2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxSecurity2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Descriptor : Proc(IFaxSecurity2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Descriptor : Proc(IFaxSecurity2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_GrantedRights : Proc(IFaxSecurity2*, Win32cr::Devices::Fax::FAX_ACCESS_RIGHTS_ENUM_2*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxSecurity2*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxSecurity2*, Win32cr::Foundation::HRESULT)
+    getter get_InformationType : Proc(IFaxSecurity2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_InformationType : Proc(IFaxSecurity2*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Descriptor, @put_Descriptor, @get_GrantedRights, @refresh, @save, @get_InformationType, @put_InformationType)
+    end
+  end
 
   @[Extern]
-  record IFaxSecurity2, lpVtbl : IFaxSecurity2Vtable* do
+  struct IFaxSecurity2
     GUID = LibC::GUID.new(0x17d851f4_u32, 0xd09b_u16, 0x48fc_u16, StaticArray[0x99_u8, 0xc9_u8, 0x8f_u8, 0x24_u8, 0xc4_u8, 0xdb_u8, 0x9a_u8, 0xb1_u8])
+    getter lpVtbl : IFaxSecurity2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxSecurity2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6113,49 +6329,53 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxIncomingMessage2Vtable,
-    query_interface : Proc(IFaxIncomingMessage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxIncomingMessage2*, UInt32),
-    release : Proc(IFaxIncomingMessage2*, UInt32),
-    get_type_info_count : Proc(IFaxIncomingMessage2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxIncomingMessage2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxIncomingMessage2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxIncomingMessage2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Pages : Proc(IFaxIncomingMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFaxIncomingMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceName : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Retries : Proc(IFaxIncomingMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStart : Proc(IFaxIncomingMessage2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionEnd : Proc(IFaxIncomingMessage2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_CSID : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TSID : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CallerId : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RoutingInformation : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    copy_tiff : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::HRESULT),
-    get_Subject : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Subject : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SenderName : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SenderName : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SenderFaxNumber : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SenderFaxNumber : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_HasCoverPage : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_HasCoverPage : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Recipients : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Recipients : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_WasReAssigned : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Read : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Read : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    re_assign : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::HRESULT),
-    save : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxIncomingMessage2Vtable
+    getter query_interface : Proc(IFaxIncomingMessage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxIncomingMessage2*, UInt32)
+    getter release : Proc(IFaxIncomingMessage2*, UInt32)
+    getter get_type_info_count : Proc(IFaxIncomingMessage2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxIncomingMessage2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxIncomingMessage2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxIncomingMessage2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Pages : Proc(IFaxIncomingMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFaxIncomingMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceName : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Retries : Proc(IFaxIncomingMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStart : Proc(IFaxIncomingMessage2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionEnd : Proc(IFaxIncomingMessage2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_CSID : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TSID : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CallerId : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RoutingInformation : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter copy_tiff : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::HRESULT)
+    getter get_Subject : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Subject : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SenderName : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SenderName : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SenderFaxNumber : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SenderFaxNumber : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_HasCoverPage : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_HasCoverPage : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Recipients : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Recipients : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_WasReAssigned : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Read : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Read : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter re_assign : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IFaxIncomingMessage2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Pages, @get_Size, @get_DeviceName, @get_Retries, @get_TransmissionStart, @get_TransmissionEnd, @get_CSID, @get_TSID, @get_CallerId, @get_RoutingInformation, @copy_tiff, @delete, @get_Subject, @put_Subject, @get_SenderName, @put_SenderName, @get_SenderFaxNumber, @put_SenderFaxNumber, @get_HasCoverPage, @put_HasCoverPage, @get_Recipients, @put_Recipients, @get_WasReAssigned, @get_Read, @put_Read, @re_assign, @save, @refresh)
+    end
+  end
 
   @[Extern]
-  record IFaxIncomingMessage2, lpVtbl : IFaxIncomingMessage2Vtable* do
+  struct IFaxIncomingMessage2
     GUID = LibC::GUID.new(0xf9208503_u32, 0xe2bc_u16, 0x48f3_u16, StaticArray[0x9e_u8, 0xc0_u8, 0xe6_u8, 0x23_u8, 0x6f_u8, 0x9b_u8, 0x50_u8, 0x9a_u8])
+    getter lpVtbl : IFaxIncomingMessage2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxIncomingMessage2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6268,20 +6488,24 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxServerNotifyVtable,
-    query_interface : Proc(IFaxServerNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxServerNotify*, UInt32),
-    release : Proc(IFaxServerNotify*, UInt32),
-    get_type_info_count : Proc(IFaxServerNotify*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxServerNotify*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxServerNotify*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxServerNotify*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxServerNotifyVtable
+    getter query_interface : Proc(IFaxServerNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxServerNotify*, UInt32)
+    getter release : Proc(IFaxServerNotify*, UInt32)
+    getter get_type_info_count : Proc(IFaxServerNotify*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxServerNotify*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxServerNotify*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxServerNotify*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IFaxServerNotify, lpVtbl : IFaxServerNotifyVtable* do
+  struct IFaxServerNotify
     GUID = LibC::GUID.new(0x2e037b27_u32, 0xcf8a_u16, 0x4abd_u16, StaticArray[0xb1_u8, 0xe0_u8, 0x57_u8, 0x4_u8, 0x94_u8, 0x3b_u8, 0xea_u8, 0x6f_u8])
+    getter lpVtbl : IFaxServerNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxServerNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6307,46 +6531,50 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxServerNotify2Vtable,
-    query_interface : Proc(IFaxServerNotify2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxServerNotify2*, UInt32),
-    release : Proc(IFaxServerNotify2*, UInt32),
-    get_type_info_count : Proc(IFaxServerNotify2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxServerNotify2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxServerNotify2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxServerNotify2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    on_incoming_job_added : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_incoming_job_removed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_incoming_job_changed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    on_outgoing_job_added : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_outgoing_job_removed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_outgoing_job_changed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    on_incoming_message_added : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_incoming_message_removed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_outgoing_message_added : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_outgoing_message_removed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_receipt_options_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_activity_logging_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_security_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_event_logging_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_outgoing_queue_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_outgoing_archive_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_incoming_archive_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_devices_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_outbound_routing_groups_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_outbound_routing_rules_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_server_activity_change : Proc(IFaxServerNotify2*, Void*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    on_queues_status_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    on_new_call : Proc(IFaxServerNotify2*, Void*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_server_shut_down : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    on_device_status_change : Proc(IFaxServerNotify2*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    on_general_server_config_changed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxServerNotify2Vtable
+    getter query_interface : Proc(IFaxServerNotify2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxServerNotify2*, UInt32)
+    getter release : Proc(IFaxServerNotify2*, UInt32)
+    getter get_type_info_count : Proc(IFaxServerNotify2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxServerNotify2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxServerNotify2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxServerNotify2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_incoming_job_added : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_incoming_job_removed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_incoming_job_changed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_job_added : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_job_removed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_job_changed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter on_incoming_message_added : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_incoming_message_removed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_message_added : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_message_removed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_receipt_options_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_activity_logging_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_security_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_event_logging_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_queue_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_archive_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_incoming_archive_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_devices_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_outbound_routing_groups_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_outbound_routing_rules_config_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_server_activity_change : Proc(IFaxServerNotify2*, Void*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter on_queues_status_change : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter on_new_call : Proc(IFaxServerNotify2*, Void*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_server_shut_down : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_device_status_change : Proc(IFaxServerNotify2*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter on_general_server_config_changed : Proc(IFaxServerNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @on_incoming_job_added, @on_incoming_job_removed, @on_incoming_job_changed, @on_outgoing_job_added, @on_outgoing_job_removed, @on_outgoing_job_changed, @on_incoming_message_added, @on_incoming_message_removed, @on_outgoing_message_added, @on_outgoing_message_removed, @on_receipt_options_change, @on_activity_logging_config_change, @on_security_config_change, @on_event_logging_config_change, @on_outgoing_queue_config_change, @on_outgoing_archive_config_change, @on_incoming_archive_config_change, @on_devices_config_change, @on_outbound_routing_groups_config_change, @on_outbound_routing_rules_config_change, @on_server_activity_change, @on_queues_status_change, @on_new_call, @on_server_shut_down, @on_device_status_change, @on_general_server_config_changed)
+    end
+  end
 
   @[Extern]
-  record IFaxServerNotify2, lpVtbl : IFaxServerNotify2Vtable* do
+  struct IFaxServerNotify2
     GUID = LibC::GUID.new(0xec9c69b9_u32, 0x5fe7_u16, 0x4805_u16, StaticArray[0x94_u8, 0x67_u8, 0x82_u8, 0xfc_u8, 0xd9_u8, 0x6a_u8, 0xf9_u8, 0x3_u8])
+    getter lpVtbl : IFaxServerNotify2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxServerNotify2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6450,31 +6678,35 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IFaxAccountNotifyVtable,
-    query_interface : Proc(IFaxAccountNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFaxAccountNotify*, UInt32),
-    release : Proc(IFaxAccountNotify*, UInt32),
-    get_type_info_count : Proc(IFaxAccountNotify*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFaxAccountNotify*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFaxAccountNotify*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFaxAccountNotify*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    on_incoming_job_added : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_incoming_job_removed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_incoming_job_changed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    on_outgoing_job_added : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_outgoing_job_removed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_outgoing_job_changed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    on_incoming_message_added : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    on_incoming_message_removed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    on_outgoing_message_added : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_outgoing_message_removed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    on_server_shut_down : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFaxAccountNotifyVtable
+    getter query_interface : Proc(IFaxAccountNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFaxAccountNotify*, UInt32)
+    getter release : Proc(IFaxAccountNotify*, UInt32)
+    getter get_type_info_count : Proc(IFaxAccountNotify*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFaxAccountNotify*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFaxAccountNotify*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFaxAccountNotify*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_incoming_job_added : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_incoming_job_removed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_incoming_job_changed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_job_added : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_job_removed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_job_changed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter on_incoming_message_added : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter on_incoming_message_removed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_message_added : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_outgoing_message_removed : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter on_server_shut_down : Proc(IFaxAccountNotify*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @on_incoming_job_added, @on_incoming_job_removed, @on_incoming_job_changed, @on_outgoing_job_added, @on_outgoing_job_removed, @on_outgoing_job_changed, @on_incoming_message_added, @on_incoming_message_removed, @on_outgoing_message_added, @on_outgoing_message_removed, @on_server_shut_down)
+    end
+  end
 
   @[Extern]
-  record IFaxAccountNotify, lpVtbl : IFaxAccountNotifyVtable* do
+  struct IFaxAccountNotify
     GUID = LibC::GUID.new(0xb9b3bc81_u32, 0xac1b_u16, 0x46f3_u16, StaticArray[0xb3_u8, 0x9d_u8, 0xa_u8, 0xdc_u8, 0x30_u8, 0xe1_u8, 0xb7_u8, 0x88_u8])
+    getter lpVtbl : IFaxAccountNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFaxAccountNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6533,31 +6765,35 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IStillImageWVtable,
-    query_interface : Proc(IStillImageW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStillImageW*, UInt32),
-    release : Proc(IStillImageW*, UInt32),
-    initialize__ : Proc(IStillImageW*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT),
-    get_device_list : Proc(IStillImageW*, UInt32, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_info : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_device : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT),
-    get_device_value : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_device_value : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_sti_launch_information : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    register_launch_application : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unregister_launch_application : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enable_hw_notifications : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_hw_notification_state : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    refresh_device_bus : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    launch_application_for_device : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Devices::Fax::STINOTIFY*, Win32cr::Foundation::HRESULT),
-    setup_device_parameters : Proc(IStillImageW*, Win32cr::Devices::Fax::STI_DEVICE_INFORMATIONW*, Win32cr::Foundation::HRESULT),
-    write_to_error_log : Proc(IStillImageW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IStillImageWVtable
+    getter query_interface : Proc(IStillImageW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStillImageW*, UInt32)
+    getter release : Proc(IStillImageW*, UInt32)
+    getter initialize__ : Proc(IStillImageW*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_device_list : Proc(IStillImageW*, UInt32, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_info : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter get_device_value : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_device_value : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_sti_launch_information : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter register_launch_application : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_launch_application : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enable_hw_notifications : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_hw_notification_state : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter refresh_device_bus : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter launch_application_for_device : Proc(IStillImageW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Devices::Fax::STINOTIFY*, Win32cr::Foundation::HRESULT)
+    getter setup_device_parameters : Proc(IStillImageW*, Win32cr::Devices::Fax::STI_DEVICE_INFORMATIONW*, Win32cr::Foundation::HRESULT)
+    getter write_to_error_log : Proc(IStillImageW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_device_list, @get_device_info, @create_device, @get_device_value, @set_device_value, @get_sti_launch_information, @register_launch_application, @unregister_launch_application, @enable_hw_notifications, @get_hw_notification_state, @refresh_device_bus, @launch_application_for_device, @setup_device_parameters, @write_to_error_log)
+    end
+  end
 
   @[Extern]
-  record IStillImageW, lpVtbl : IStillImageWVtable* do
+  struct IStillImageW
     GUID = LibC::GUID.new(0x641bd880_u32, 0x2dc8_u16, 0x11d0_u16, StaticArray[0x90_u8, 0xea_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x60_u8, 0xf8_u8, 0x6c_u8])
+    getter lpVtbl : IStillImageWVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStillImageW*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6616,33 +6852,37 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IStiDeviceVtable,
-    query_interface : Proc(IStiDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStiDevice*, UInt32),
-    release : Proc(IStiDevice*, UInt32),
-    initialize__ : Proc(IStiDevice*, Win32cr::Foundation::HINSTANCE, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IStiDevice*, Win32cr::Devices::Fax::STI_DEV_CAPS*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IStiDevice*, Win32cr::Devices::Fax::STI_DEVICE_STATUS*, Win32cr::Foundation::HRESULT),
-    device_reset : Proc(IStiDevice*, Win32cr::Foundation::HRESULT),
-    diagnostic : Proc(IStiDevice*, Win32cr::Devices::Fax::STI_DIAG*, Win32cr::Foundation::HRESULT),
-    escape : Proc(IStiDevice*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_last_error : Proc(IStiDevice*, UInt32*, Win32cr::Foundation::HRESULT),
-    lock_device : Proc(IStiDevice*, UInt32, Win32cr::Foundation::HRESULT),
-    un_lock_device : Proc(IStiDevice*, Win32cr::Foundation::HRESULT),
-    raw_read_data : Proc(IStiDevice*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_write_data : Proc(IStiDevice*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_read_command : Proc(IStiDevice*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_write_command : Proc(IStiDevice*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    subscribe : Proc(IStiDevice*, Win32cr::Devices::Fax::STISUBSCRIBE*, Win32cr::Foundation::HRESULT),
-    get_last_notification_data : Proc(IStiDevice*, Win32cr::Devices::Fax::STINOTIFY*, Win32cr::Foundation::HRESULT),
-    un_subscribe : Proc(IStiDevice*, Win32cr::Foundation::HRESULT),
-    get_last_error_info : Proc(IStiDevice*, Win32cr::Devices::Fax::ERROR_INFOW_*, Win32cr::Foundation::HRESULT)
-
+  struct IStiDeviceVtable
+    getter query_interface : Proc(IStiDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStiDevice*, UInt32)
+    getter release : Proc(IStiDevice*, UInt32)
+    getter initialize__ : Proc(IStiDevice*, Win32cr::Foundation::HINSTANCE, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IStiDevice*, Win32cr::Devices::Fax::STI_DEV_CAPS*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IStiDevice*, Win32cr::Devices::Fax::STI_DEVICE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter device_reset : Proc(IStiDevice*, Win32cr::Foundation::HRESULT)
+    getter diagnostic : Proc(IStiDevice*, Win32cr::Devices::Fax::STI_DIAG*, Win32cr::Foundation::HRESULT)
+    getter escape : Proc(IStiDevice*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_last_error : Proc(IStiDevice*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter lock_device : Proc(IStiDevice*, UInt32, Win32cr::Foundation::HRESULT)
+    getter un_lock_device : Proc(IStiDevice*, Win32cr::Foundation::HRESULT)
+    getter raw_read_data : Proc(IStiDevice*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_write_data : Proc(IStiDevice*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_read_command : Proc(IStiDevice*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_write_command : Proc(IStiDevice*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter subscribe : Proc(IStiDevice*, Win32cr::Devices::Fax::STISUBSCRIBE*, Win32cr::Foundation::HRESULT)
+    getter get_last_notification_data : Proc(IStiDevice*, Win32cr::Devices::Fax::STINOTIFY*, Win32cr::Foundation::HRESULT)
+    getter un_subscribe : Proc(IStiDevice*, Win32cr::Foundation::HRESULT)
+    getter get_last_error_info : Proc(IStiDevice*, Win32cr::Devices::Fax::ERROR_INFOW_*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_capabilities, @get_status, @device_reset, @diagnostic, @escape, @get_last_error, @lock_device, @un_lock_device, @raw_read_data, @raw_write_data, @raw_read_command, @raw_write_command, @subscribe, @get_last_notification_data, @un_subscribe, @get_last_error_info)
+    end
+  end
 
   @[Extern]
-  record IStiDevice, lpVtbl : IStiDeviceVtable* do
+  struct IStiDevice
     GUID = LibC::GUID.new(0x6cfa5a80_u32, 0x2dc8_u16, 0x11d0_u16, StaticArray[0x90_u8, 0xea_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x60_u8, 0xf8_u8, 0x6c_u8])
+    getter lpVtbl : IStiDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStiDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6707,27 +6947,31 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IStiDeviceControlVtable,
-    query_interface : Proc(IStiDeviceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStiDeviceControl*, UInt32),
-    release : Proc(IStiDeviceControl*, UInt32),
-    initialize__ : Proc(IStiDeviceControl*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    raw_read_data : Proc(IStiDeviceControl*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_write_data : Proc(IStiDeviceControl*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_read_command : Proc(IStiDeviceControl*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_write_command : Proc(IStiDeviceControl*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_device_control : Proc(IStiDeviceControl*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_last_error : Proc(IStiDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_my_device_port_name : Proc(IStiDeviceControl*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_my_device_handle : Proc(IStiDeviceControl*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_my_device_open_mode : Proc(IStiDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    write_to_error_log : Proc(IStiDeviceControl*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IStiDeviceControlVtable
+    getter query_interface : Proc(IStiDeviceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStiDeviceControl*, UInt32)
+    getter release : Proc(IStiDeviceControl*, UInt32)
+    getter initialize__ : Proc(IStiDeviceControl*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter raw_read_data : Proc(IStiDeviceControl*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_write_data : Proc(IStiDeviceControl*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_read_command : Proc(IStiDeviceControl*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_write_command : Proc(IStiDeviceControl*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_device_control : Proc(IStiDeviceControl*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_last_error : Proc(IStiDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_my_device_port_name : Proc(IStiDeviceControl*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_my_device_handle : Proc(IStiDeviceControl*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_my_device_open_mode : Proc(IStiDeviceControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write_to_error_log : Proc(IStiDeviceControl*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @raw_read_data, @raw_write_data, @raw_read_command, @raw_write_command, @raw_device_control, @get_last_error, @get_my_device_port_name, @get_my_device_handle, @get_my_device_open_mode, @write_to_error_log)
+    end
+  end
 
   @[Extern]
-  record IStiDeviceControl, lpVtbl : IStiDeviceControlVtable* do
+  struct IStiDeviceControl
     GUID = LibC::GUID.new(0x128a9860_u32, 0x52dc_u16, 0x11d0_u16, StaticArray[0x9e_u8, 0xdf_u8, 0x44_u8, 0x45_u8, 0x53_u8, 0x54_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IStiDeviceControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStiDeviceControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6774,32 +7018,36 @@ module Win32cr::Devices::Fax
   end
 
   @[Extern]
-
-  record IStiUSDVtable,
-    query_interface : Proc(IStiUSD*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStiUSD*, UInt32),
-    release : Proc(IStiUSD*, UInt32),
-    initialize__ : Proc(IStiUSD*, Void*, UInt32, Win32cr::System::Registry::HKEY, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IStiUSD*, Win32cr::Devices::Fax::STI_USD_CAPS*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IStiUSD*, Win32cr::Devices::Fax::STI_DEVICE_STATUS*, Win32cr::Foundation::HRESULT),
-    device_reset : Proc(IStiUSD*, Win32cr::Foundation::HRESULT),
-    diagnostic : Proc(IStiUSD*, Win32cr::Devices::Fax::STI_DIAG*, Win32cr::Foundation::HRESULT),
-    escape : Proc(IStiUSD*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_last_error : Proc(IStiUSD*, UInt32*, Win32cr::Foundation::HRESULT),
-    lock_device : Proc(IStiUSD*, Win32cr::Foundation::HRESULT),
-    un_lock_device : Proc(IStiUSD*, Win32cr::Foundation::HRESULT),
-    raw_read_data : Proc(IStiUSD*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_write_data : Proc(IStiUSD*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_read_command : Proc(IStiUSD*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    raw_write_command : Proc(IStiUSD*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT),
-    set_notification_handle : Proc(IStiUSD*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    get_notification_data : Proc(IStiUSD*, Win32cr::Devices::Fax::STINOTIFY*, Win32cr::Foundation::HRESULT),
-    get_last_error_info : Proc(IStiUSD*, Win32cr::Devices::Fax::ERROR_INFOW_*, Win32cr::Foundation::HRESULT)
-
+  struct IStiUSDVtable
+    getter query_interface : Proc(IStiUSD*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStiUSD*, UInt32)
+    getter release : Proc(IStiUSD*, UInt32)
+    getter initialize__ : Proc(IStiUSD*, Void*, UInt32, Win32cr::System::Registry::HKEY, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IStiUSD*, Win32cr::Devices::Fax::STI_USD_CAPS*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IStiUSD*, Win32cr::Devices::Fax::STI_DEVICE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter device_reset : Proc(IStiUSD*, Win32cr::Foundation::HRESULT)
+    getter diagnostic : Proc(IStiUSD*, Win32cr::Devices::Fax::STI_DIAG*, Win32cr::Foundation::HRESULT)
+    getter escape : Proc(IStiUSD*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_last_error : Proc(IStiUSD*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter lock_device : Proc(IStiUSD*, Win32cr::Foundation::HRESULT)
+    getter un_lock_device : Proc(IStiUSD*, Win32cr::Foundation::HRESULT)
+    getter raw_read_data : Proc(IStiUSD*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_write_data : Proc(IStiUSD*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_read_command : Proc(IStiUSD*, Void*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter raw_write_command : Proc(IStiUSD*, Void*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HRESULT)
+    getter set_notification_handle : Proc(IStiUSD*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_notification_data : Proc(IStiUSD*, Win32cr::Devices::Fax::STINOTIFY*, Win32cr::Foundation::HRESULT)
+    getter get_last_error_info : Proc(IStiUSD*, Win32cr::Devices::Fax::ERROR_INFOW_*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_capabilities, @get_status, @device_reset, @diagnostic, @escape, @get_last_error, @lock_device, @un_lock_device, @raw_read_data, @raw_write_data, @raw_read_command, @raw_write_command, @set_notification_handle, @get_notification_data, @get_last_error_info)
+    end
+  end
 
   @[Extern]
-  record IStiUSD, lpVtbl : IStiUSDVtable* do
+  struct IStiUSD
     GUID = LibC::GUID.new(0xc9bb460_u32, 0x51ac_u16, 0x11d0_u16, StaticArray[0x90_u8, 0xea_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x60_u8, 0xf8_u8, 0x6c_u8])
+    getter lpVtbl : IStiUSDVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStiUSD*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

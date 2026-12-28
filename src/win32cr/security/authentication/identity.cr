@@ -20,7 +20,7 @@ module Win32cr::Security::Authentication::Identity
 
   alias PSAM_PASSWORD_FILTER_ROUTINE = Proc(Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::BOOLEAN)
 
-  alias SEC_GET_KEY_FN = Proc(Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT*, Void)
+  alias SEC_GET_KEY_FN = Proc(Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT*, Nil)
 
   alias ACQUIRE_CREDENTIALS_HANDLE_FN_W = Proc(UInt16*, UInt16*, UInt32, Void*, Void*, Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN, Void*, Win32cr::Security::Credentials::SecHandle*, Int64*, Win32cr::Foundation::HRESULT)
 
@@ -118,11 +118,11 @@ module Win32cr::Security::Authentication::Identity
 
   alias PLSA_ALLOCATE_LSA_HEAP = Proc(UInt32, Void*)
 
-  alias PLSA_FREE_LSA_HEAP = Proc(Void*, Void)
+  alias PLSA_FREE_LSA_HEAP = Proc(Void*, Nil)
 
   alias PLSA_ALLOCATE_PRIVATE_HEAP = Proc(LibC::UIntPtrT, Void*)
 
-  alias PLSA_FREE_PRIVATE_HEAP = Proc(Void*, Void)
+  alias PLSA_FREE_PRIVATE_HEAP = Proc(Void*, Nil)
 
   alias PLSA_ALLOCATE_CLIENT_BUFFER = Proc(Void**, UInt32, Void**, Win32cr::Foundation::NTSTATUS)
 
@@ -142,13 +142,13 @@ module Win32cr::Security::Authentication::Identity
 
   alias PLSA_AP_CALL_PACKAGE_PASSTHROUGH = Proc(Void**, Void*, Void*, UInt32, Void**, UInt32*, Int32*, Win32cr::Foundation::NTSTATUS)
 
-  alias PLSA_AP_LOGON_TERMINATED = Proc(Win32cr::Foundation::LUID*, Void)
+  alias PLSA_AP_LOGON_TERMINATED = Proc(Win32cr::Foundation::LUID*, Nil)
 
   alias PSAM_CREDENTIAL_UPDATE_NOTIFY_ROUTINE = Proc(Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Void*, UInt32, UInt32, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Void**, UInt32*, Win32cr::Foundation::NTSTATUS)
 
   alias PSAM_CREDENTIAL_UPDATE_REGISTER_ROUTINE = Proc(Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Foundation::BOOLEAN)
 
-  alias PSAM_CREDENTIAL_UPDATE_FREE_ROUTINE = Proc(Void*, Void)
+  alias PSAM_CREDENTIAL_UPDATE_FREE_ROUTINE = Proc(Void*, Nil)
 
   alias PSAM_CREDENTIAL_UPDATE_REGISTER_MAPPED_ENTRYPOINTS_ROUTINE = Proc(Win32cr::Security::Authentication::Identity::SAM_REGISTER_MAPPING_TABLE*, Win32cr::Foundation::NTSTATUS)
 
@@ -158,7 +158,7 @@ module Win32cr::Security::Authentication::Identity
 
   alias PLSA_REDIRECTED_LOGON_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Void*, UInt32, Void**, UInt32*, Win32cr::Foundation::NTSTATUS)
 
-  alias PLSA_REDIRECTED_LOGON_CLEANUP_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Void)
+  alias PLSA_REDIRECTED_LOGON_CLEANUP_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Nil)
 
   alias PLSA_REDIRECTED_LOGON_GET_LOGON_CREDS = Proc(Win32cr::Foundation::HANDLE, UInt8**, UInt32*, Win32cr::Foundation::NTSTATUS)
 
@@ -190,7 +190,7 @@ module Win32cr::Security::Authentication::Identity
 
   alias PLSA_CREATE_TOKEN_EX = Proc(Win32cr::Foundation::LUID*, Win32cr::Security::TOKEN_SOURCE*, Win32cr::Security::Authentication::Identity::SECURITY_LOGON_TYPE, Win32cr::Security::SECURITY_IMPERSONATION_LEVEL, Win32cr::Security::Authentication::Identity::LSA_TOKEN_INFORMATION_TYPE, Void*, Win32cr::Security::TOKEN_GROUPS*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Void*, Win32cr::Security::Authentication::Identity::SECPKG_SESSIONINFO_TYPE, Win32cr::Foundation::HANDLE*, Int32*, Win32cr::Foundation::NTSTATUS)
 
-  alias PLSA_AUDIT_LOGON = Proc(Win32cr::Foundation::NTSTATUS, Win32cr::Foundation::NTSTATUS, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::PSID, Win32cr::Security::Authentication::Identity::SECURITY_LOGON_TYPE, Win32cr::Security::TOKEN_SOURCE*, Win32cr::Foundation::LUID*, Void)
+  alias PLSA_AUDIT_LOGON = Proc(Win32cr::Foundation::NTSTATUS, Win32cr::Foundation::NTSTATUS, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::PSID, Win32cr::Security::Authentication::Identity::SECURITY_LOGON_TYPE, Win32cr::Security::TOKEN_SOURCE*, Win32cr::Foundation::LUID*, Nil)
 
   alias PLSA_CALL_PACKAGE = Proc(Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Void*, UInt32, Void**, UInt32*, Int32*, Win32cr::Foundation::NTSTATUS)
 
@@ -204,7 +204,7 @@ module Win32cr::Security::Authentication::Identity
 
   alias PLSA_ALLOCATE_SHARED_MEMORY = Proc(Void*, UInt32, Void*)
 
-  alias PLSA_FREE_SHARED_MEMORY = Proc(Void*, Void*, Void)
+  alias PLSA_FREE_SHARED_MEMORY = Proc(Void*, Void*, Nil)
 
   alias PLSA_DELETE_SHARED_MEMORY = Proc(Void*, Win32cr::Foundation::BOOLEAN)
 
@@ -240,7 +240,7 @@ module Win32cr::Security::Authentication::Identity
 
   alias PLSA_UPDATE_PRIMARY_CREDENTIALS = Proc(Win32cr::Security::Authentication::Identity::SECPKG_PRIMARY_CRED*, Win32cr::Security::Authentication::Identity::SECPKG_SUPPLEMENTAL_CRED_ARRAY*, Win32cr::Foundation::NTSTATUS)
 
-  alias PLSA_PROTECT_MEMORY = Proc(Void*, UInt32, Void)
+  alias PLSA_PROTECT_MEMORY = Proc(Void*, UInt32, Nil)
 
   alias PLSA_OPEN_TOKEN_BY_LOGON_ID = Proc(Win32cr::Foundation::LUID*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::NTSTATUS)
 
@@ -248,7 +248,7 @@ module Win32cr::Security::Authentication::Identity
 
   alias PLSA_GET_SERVICE_ACCOUNT_PASSWORD = Proc(Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::CRED_FETCH, Win32cr::Foundation::FILETIME*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::NTSTATUS)
 
-  alias PLSA_AUDIT_LOGON_EX = Proc(Win32cr::Foundation::NTSTATUS, Win32cr::Foundation::NTSTATUS, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::PSID, Win32cr::Security::Authentication::Identity::SECURITY_LOGON_TYPE, Win32cr::Security::SECURITY_IMPERSONATION_LEVEL, Win32cr::Security::TOKEN_SOURCE*, Win32cr::Foundation::LUID*, Void)
+  alias PLSA_AUDIT_LOGON_EX = Proc(Win32cr::Foundation::NTSTATUS, Win32cr::Foundation::NTSTATUS, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, Win32cr::Security::PSID, Win32cr::Security::Authentication::Identity::SECURITY_LOGON_TYPE, Win32cr::Security::SECURITY_IMPERSONATION_LEVEL, Win32cr::Security::TOKEN_SOURCE*, Win32cr::Foundation::LUID*, Nil)
 
   alias PLSA_CHECK_PROTECTED_USER_BY_TOKEN = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOLEAN*, Win32cr::Foundation::NTSTATUS)
 
@@ -258,7 +258,7 @@ module Win32cr::Security::Authentication::Identity
 
   alias CredReadDomainCredentialsFn = Proc(Win32cr::Foundation::LUID*, UInt32, Win32cr::Security::Credentials::CREDENTIAL_TARGET_INFORMATIONW*, UInt32, UInt32*, Win32cr::Security::Authentication::Identity::ENCRYPTED_CREDENTIALW***, Win32cr::Foundation::NTSTATUS)
 
-  alias CredFreeCredentialsFn = Proc(UInt32, Win32cr::Security::Authentication::Identity::ENCRYPTED_CREDENTIALW**, Void)
+  alias CredFreeCredentialsFn = Proc(UInt32, Win32cr::Security::Authentication::Identity::ENCRYPTED_CREDENTIALW**, Nil)
 
   alias CredWriteFn = Proc(Win32cr::Foundation::LUID*, UInt32, Win32cr::Security::Authentication::Identity::ENCRYPTED_CREDENTIALW*, UInt32, Win32cr::Foundation::NTSTATUS)
 
@@ -370,11 +370,11 @@ module Win32cr::Security::Authentication::Identity
 
   alias PKSEC_CREATE_CONTEXT_LIST = Proc(Win32cr::Security::Authentication::Identity::KSEC_CONTEXT_TYPE, Void*)
 
-  alias PKSEC_INSERT_LIST_ENTRY = Proc(Void*, Win32cr::Security::Authentication::Identity::KSEC_LIST_ENTRY*, Void)
+  alias PKSEC_INSERT_LIST_ENTRY = Proc(Void*, Win32cr::Security::Authentication::Identity::KSEC_LIST_ENTRY*, Nil)
 
   alias PKSEC_REFERENCE_LIST_ENTRY = Proc(Win32cr::Security::Authentication::Identity::KSEC_LIST_ENTRY*, UInt32, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::NTSTATUS)
 
-  alias PKSEC_DEREFERENCE_LIST_ENTRY = Proc(Win32cr::Security::Authentication::Identity::KSEC_LIST_ENTRY*, UInt8*, Void)
+  alias PKSEC_DEREFERENCE_LIST_ENTRY = Proc(Win32cr::Security::Authentication::Identity::KSEC_LIST_ENTRY*, UInt8*, Nil)
 
   alias PKSEC_SERIALIZE_WINNT_AUTH_DATA = Proc(Void*, UInt32*, Void**, Win32cr::Foundation::NTSTATUS)
 
@@ -414,7 +414,7 @@ module Win32cr::Security::Authentication::Identity
 
   alias SSL_CRACK_CERTIFICATE_FN = Proc(UInt8*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Security::Authentication::Identity::X509Certificate**, Win32cr::Foundation::BOOL)
 
-  alias SSL_FREE_CERTIFICATE_FN = Proc(Win32cr::Security::Authentication::Identity::X509Certificate*, Void)
+  alias SSL_FREE_CERTIFICATE_FN = Proc(Win32cr::Security::Authentication::Identity::X509Certificate*, Nil)
 
   alias SslGetServerIdentityFn = Proc(UInt8*, UInt32, UInt8**, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
 
@@ -6463,17 +6463,21 @@ module Win32cr::Security::Authentication::Identity
   end
 
   @[Extern]
-
-  record ICcgDomainAuthCredentialsVtable,
-    query_interface : Proc(ICcgDomainAuthCredentials*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICcgDomainAuthCredentials*, UInt32),
-    release : Proc(ICcgDomainAuthCredentials*, UInt32),
-    get_password_credentials : Proc(ICcgDomainAuthCredentials*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ICcgDomainAuthCredentialsVtable
+    getter query_interface : Proc(ICcgDomainAuthCredentials*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICcgDomainAuthCredentials*, UInt32)
+    getter release : Proc(ICcgDomainAuthCredentials*, UInt32)
+    getter get_password_credentials : Proc(ICcgDomainAuthCredentials*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_password_credentials)
+    end
+  end
 
   @[Extern]
-  record ICcgDomainAuthCredentials, lpVtbl : ICcgDomainAuthCredentialsVtable* do
+  struct ICcgDomainAuthCredentials
     GUID = LibC::GUID.new(0x6ecda518_u32, 0x2010_u16, 0x4437_u16, StaticArray[0x8b_u8, 0xc3_u8, 0x46_u8, 0xe7_u8, 0x52_u8, 0xb7_u8, 0xb1_u8, 0x72_u8])
+    getter lpVtbl : ICcgDomainAuthCredentialsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICcgDomainAuthCredentials*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
