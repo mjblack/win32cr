@@ -3,6 +3,7 @@ require "./../system/com.cr"
 require "./../system/variant.cr"
 require "./../security.cr"
 require "./../system/ole.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::WindowsFirewall
   extend self
@@ -3579,15 +3580,17 @@ module Win32cr::NetworkManagement::WindowsFirewall
 
   end
 
+  # Loaded from `netshell.dll` at runtime: there is no import library for it.
   def ncFreeNetconProperties(pProps : Win32cr::NetworkManagement::WindowsFirewall::NETCON_PROPERTIES*) : Void
     {% if !flag?(:docs) %}
-    C.NcFreeNetconProperties(pProps)
+    Win32cr::LibCBridge.proc("netshell.dll", "NcFreeNetconProperties", Proc(Win32cr::NetworkManagement::WindowsFirewall::NETCON_PROPERTIES*, Nil)).call(pProps)
     {% end %}
   end
 
+  # Loaded from `netshell.dll` at runtime: there is no import library for it.
   def ncIsValidConnectionName(pszwName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.NcIsValidConnectionName(pszwName)
+    Win32cr::LibCBridge.proc("netshell.dll", "NcIsValidConnectionName", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL)).call(pszwName)
     {% end %}
   end
 
@@ -3609,9 +3612,10 @@ module Win32cr::NetworkManagement::WindowsFirewall
     {% end %}
   end
 
+  # Loaded from `firewallapi.dll` at runtime: there is no import library for it.
   def networkIsolationEnumerateAppContainerRules(newEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NetworkIsolationEnumerateAppContainerRules(newEnum)
+    Win32cr::LibCBridge.proc("firewallapi.dll", "NetworkIsolationEnumerateAppContainerRules", Proc(Void**, Win32cr::Foundation::HRESULT)).call(newEnum)
     {% end %}
   end
 
@@ -3645,27 +3649,25 @@ module Win32cr::NetworkManagement::WindowsFirewall
     {% end %}
   end
 
+  # Loaded from `firewallapi.dll` at runtime: there is no import library for it.
   def networkIsolationGetEnterpriseIdAsync(wszServerName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, context : Void*, callback : Win32cr::NetworkManagement::WindowsFirewall::PNETISO_EDP_ID_CALLBACK_FN, hOperation : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetworkIsolationGetEnterpriseIdAsync(wszServerName, dwFlags, context, callback, hOperation)
+    Win32cr::LibCBridge.proc("firewallapi.dll", "NetworkIsolationGetEnterpriseIdAsync", Proc(Win32cr::Foundation::PWSTR, UInt32, Void*, Void*, Win32cr::Foundation::HANDLE*, UInt32)).call(wszServerName, dwFlags, context, Win32cr::LibCBridge.arg(callback, Pointer(Void)), hOperation)
     {% end %}
   end
 
+  # Loaded from `firewallapi.dll` at runtime: there is no import library for it.
   def networkIsolationGetEnterpriseIdClose(hOperation : Win32cr::Foundation::HANDLE, bWaitForOperation : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.NetworkIsolationGetEnterpriseIdClose(hOperation, bWaitForOperation)
+    Win32cr::LibCBridge.proc("firewallapi.dll", "NetworkIsolationGetEnterpriseIdClose", Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL, UInt32)).call(hOperation, bWaitForOperation)
     {% end %}
   end
 
-  @[Link("netshell")]
-  @[Link("firewallapi")]
   {% if !flag?(:docs) %}
   lib C
-    # :nodoc:
-    fun NcFreeNetconProperties(pProps : Win32cr::NetworkManagement::WindowsFirewall::NETCON_PROPERTIES*) : Void
+    # NcFreeNetconProperties is loaded from netshell.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun NcIsValidConnectionName(pszwName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    # NcIsValidConnectionName is loaded from netshell.dll at runtime; there is no import library.
 
     # :nodoc:
     fun NetworkIsolationSetupAppContainerBinaries(applicationContainerSid : Win32cr::Security::PSID, packageFullName : Win32cr::Foundation::PWSTR, packageFolder : Win32cr::Foundation::PWSTR, displayName : Win32cr::Foundation::PWSTR, bBinariesFullyComputed : Win32cr::Foundation::BOOL, binaries : Win32cr::Foundation::PWSTR*, binariesCount : UInt32) : Win32cr::Foundation::HRESULT
@@ -3676,8 +3678,7 @@ module Win32cr::NetworkManagement::WindowsFirewall
     # :nodoc:
     fun NetworkIsolationUnregisterForAppContainerChanges(registrationObject : Win32cr::Foundation::HANDLE) : UInt32
 
-    # :nodoc:
-    fun NetworkIsolationEnumerateAppContainerRules(newEnum : Void**) : Win32cr::Foundation::HRESULT
+    # NetworkIsolationEnumerateAppContainerRules is loaded from firewallapi.dll at runtime; there is no import library.
 
     # :nodoc:
     fun NetworkIsolationFreeAppContainers(pPublicAppCs : Win32cr::NetworkManagement::WindowsFirewall::INET_FIREWALL_APP_CONTAINER*) : UInt32
@@ -3694,11 +3695,9 @@ module Win32cr::NetworkManagement::WindowsFirewall
     # :nodoc:
     fun NetworkIsolationDiagnoseConnectFailureAndGetInfo(wszServerName : Win32cr::Foundation::PWSTR, netIsoError : Win32cr::NetworkManagement::WindowsFirewall::NETISO_ERROR_TYPE*) : UInt32
 
-    # :nodoc:
-    fun NetworkIsolationGetEnterpriseIdAsync(wszServerName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, context : Void*, callback : Win32cr::NetworkManagement::WindowsFirewall::PNETISO_EDP_ID_CALLBACK_FN, hOperation : Win32cr::Foundation::HANDLE*) : UInt32
+    # NetworkIsolationGetEnterpriseIdAsync is loaded from firewallapi.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun NetworkIsolationGetEnterpriseIdClose(hOperation : Win32cr::Foundation::HANDLE, bWaitForOperation : Win32cr::Foundation::BOOL) : UInt32
+    # NetworkIsolationGetEnterpriseIdClose is loaded from firewallapi.dll at runtime; there is no import library.
 
   end
   {% end %}

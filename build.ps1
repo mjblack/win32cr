@@ -4,9 +4,10 @@
 # 2. Fetches the Windows.Win32.winmd version pinned in winmd.version (this
 #    repo) into winmd/, using the fetch script shipped with the winmd shard.
 # 3. Runs `winmd generate --source-format winmd` with the override files in
-#    this directory (data_type_aliases.json, dll_exceptions.json,
-#    overrides.json). Functions that Crystal's own LibC declares are found
-#    by winmd from the installed compiler; they need no exception list.
+#    this directory (data_type_aliases.json, dll_architectures.json,
+#    dll_exceptions.json, dll_libraries.json, overrides.json). Functions
+#    that Crystal's own LibC declares are found by winmd from the installed
+#    compiler; they need no exception list.
 #
 # Environment:
 #   WINMD_CACHE=1   reuse an already fetched winmd\Windows.Win32.winmd

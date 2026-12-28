@@ -64,5 +64,120 @@
       "index": 2,
       "value": "UInt32"
     }
+  },
+  {
+    "name": "WHV_PROCESSOR_FEATURES_BANKS",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "struct",
+    "rule": {
+      "description": "Use WHV_ARM64_PROCESSOR_FEATURES on ARM64",
+      "type": "referenced_type",
+      "architectures": ["Arm64"],
+      "key": "WHV_X64_PROCESSOR_FEATURES",
+      "value": "WHV_ARM64_PROCESSOR_FEATURES"
+    }
+  },
+  {
+    "name": "WHV_PROCESSOR_FEATURES_BANKS",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "struct",
+    "rule": {
+      "description": "Use WHV_ARM64_PROCESSOR_FEATURES1 on ARM64",
+      "type": "referenced_type",
+      "architectures": ["Arm64"],
+      "key": "WHV_X64_PROCESSOR_FEATURES1",
+      "value": "WHV_ARM64_PROCESSOR_FEATURES1"
+    }
+  },
+  {
+    "name": "WHV_TRIGGER_PARAMETERS",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "struct",
+    "rule": {
+      "description": "The union has no Interrupt on ARM64",
+      "type": "missing_field",
+      "architectures": ["Arm64"],
+      "key": "Interrupt"
+    }
+  },
+  {
+    "name": "WHvGetVirtualProcessorInterruptControllerState",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "function",
+    "rule": {
+      "description": "Only exists on x64",
+      "type": "architectures",
+      "architectures": ["X64"]
+    }
+  },
+  {
+    "name": "WHvSetVirtualProcessorInterruptControllerState",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "function",
+    "rule": {
+      "description": "Only exists on x64",
+      "type": "architectures",
+      "architectures": ["X64"]
+    }
+  },
+  {
+    "name": "WHvGetVirtualProcessorXsaveState",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "function",
+    "rule": {
+      "description": "Only exists on x64",
+      "type": "architectures",
+      "architectures": ["X64"]
+    }
+  },
+  {
+    "name": "WHvSetVirtualProcessorXsaveState",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "function",
+    "rule": {
+      "description": "Only exists on x64",
+      "type": "architectures",
+      "architectures": ["X64"]
+    }
+  },
+  {
+    "name": "WHvGetVirtualProcessorInterruptControllerState2",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "function",
+    "rule": {
+      "description": "Only exists on x64",
+      "type": "architectures",
+      "architectures": ["X64"]
+    }
+  },
+  {
+    "name": "WHvSetVirtualProcessorInterruptControllerState2",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "function",
+    "rule": {
+      "description": "Only exists on x64",
+      "type": "architectures",
+      "architectures": ["X64"]
+    }
+  },
+  {
+    "name": "WHvGetVirtualProcessorCpuidOutput",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "function",
+    "rule": {
+      "description": "Only exists on x64",
+      "type": "architectures",
+      "architectures": ["X64"]
+    }
+  },
+  {
+    "name": "WHvGetInterruptTargetVpSet",
+    "namespace": "Win32cr::System::Hypervisor",
+    "type": "function",
+    "rule": {
+      "description": "Only exists on x64",
+      "type": "architectures",
+      "architectures": ["X64"]
+    }
   }
 ]

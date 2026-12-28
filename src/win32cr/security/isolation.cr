@@ -165,17 +165,21 @@ module Win32cr::Security::Isolation
     {% end %}
   end
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def isProcessInIsolatedWindowsEnvironment(isProcessInIsolatedWindowsEnvironment : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.IsProcessInIsolatedWindowsEnvironment(isProcessInIsolatedWindowsEnvironment)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def isCrossIsolatedEnvironmentClipboardContent(isCrossIsolatedEnvironmentClipboardContent : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.IsCrossIsolatedEnvironmentClipboardContent(isCrossIsolatedEnvironmentClipboardContent)
     {% end %}
   end
+{% end %}
 
   def createAppContainerProfile(pszAppContainerName : Win32cr::Foundation::PWSTR, pszDisplayName : Win32cr::Foundation::PWSTR, pszDescription : Win32cr::Foundation::PWSTR, pCapabilities : Win32cr::Security::SID_AND_ATTRIBUTES*, dwCapabilityCount : UInt32, ppSidAppContainerSid : Win32cr::Security::PSID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
@@ -214,7 +218,9 @@ module Win32cr::Security::Isolation
   end
 
   @[Link("kernel32")]
+  {% if flag?(:i386) || flag?(:x86_64) %}
   @[Link("isolatedwindowsenvironmentutils")]
+  {% end %}
   @[Link("userenv")]
   {% if !flag?(:docs) %}
   lib C
@@ -227,11 +233,15 @@ module Win32cr::Security::Isolation
     # :nodoc:
     fun IsProcessInIsolatedContainer(isProcessInIsolatedContainer : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun IsProcessInIsolatedWindowsEnvironment(isProcessInIsolatedWindowsEnvironment : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun IsCrossIsolatedEnvironmentClipboardContent(isCrossIsolatedEnvironmentClipboardContent : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
     # :nodoc:
     fun CreateAppContainerProfile(pszAppContainerName : Win32cr::Foundation::PWSTR, pszDisplayName : Win32cr::Foundation::PWSTR, pszDescription : Win32cr::Foundation::PWSTR, pCapabilities : Win32cr::Security::SID_AND_ATTRIBUTES*, dwCapabilityCount : UInt32, ppSidAppContainerSid : Win32cr::Security::PSID*) : Win32cr::Foundation::HRESULT

@@ -216,7 +216,7 @@ module Win32cr::UI::Input::XboxController
     {% end %}
   end
 
-  @[Link("xinput1_4")]
+  @[Link("xinput")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:

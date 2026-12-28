@@ -1873,7 +1873,7 @@ module Win32cr::Devices::Bluetooth
   end
 
   @[Link("bluetoothapis")]
-  @[Link("bthprops.cpl")]
+  @[Link("bthprops")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:

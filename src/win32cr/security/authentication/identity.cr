@@ -7015,9 +7015,10 @@ module Win32cr::Security::Authentication::Identity
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def queryContextAttributesExW(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryContextAttributesExW(phContext, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.proc("sspicli.dll", "QueryContextAttributesExW", Proc(Win32cr::Security::Credentials::SecHandle*, Win32cr::Security::Authentication::Identity::SECPKG_ATTR, Void*, UInt32, Win32cr::Foundation::HRESULT)).call(phContext, ulAttribute, pBuffer, cbBuffer)
     {% end %}
   end
 
@@ -7027,9 +7028,10 @@ module Win32cr::Security::Authentication::Identity
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def queryContextAttributesExA(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryContextAttributesExA(phContext, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.proc("sspicli.dll", "QueryContextAttributesExA", Proc(Win32cr::Security::Credentials::SecHandle*, Win32cr::Security::Authentication::Identity::SECPKG_ATTR, Void*, UInt32, Win32cr::Foundation::HRESULT)).call(phContext, ulAttribute, pBuffer, cbBuffer)
     {% end %}
   end
 
@@ -7051,9 +7053,10 @@ module Win32cr::Security::Authentication::Identity
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def queryCredentialsAttributesExW(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryCredentialsAttributesExW(phCredential, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.proc("sspicli.dll", "QueryCredentialsAttributesExW", Proc(Win32cr::Security::Credentials::SecHandle*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)).call(phCredential, ulAttribute, pBuffer, cbBuffer)
     {% end %}
   end
 
@@ -7063,9 +7066,10 @@ module Win32cr::Security::Authentication::Identity
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def queryCredentialsAttributesExA(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryCredentialsAttributesExA(phCredential, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.proc("sspicli.dll", "QueryCredentialsAttributesExA", Proc(Win32cr::Security::Credentials::SecHandle*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)).call(phCredential, ulAttribute, pBuffer, cbBuffer)
     {% end %}
   end
 
@@ -7087,21 +7091,24 @@ module Win32cr::Security::Authentication::Identity
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def secAllocateAndSetIPAddress(lpIpAddress : UInt8*, cchIpAddress : UInt32, free_call_context : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SecAllocateAndSetIPAddress(lpIpAddress, cchIpAddress, free_call_context)
+    Win32cr::LibCBridge.proc("sspicli.dll", "SecAllocateAndSetIPAddress", Proc(UInt8*, UInt32, Int32*, Win32cr::Foundation::HRESULT)).call(lpIpAddress, cchIpAddress, free_call_context)
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def secAllocateAndSetCallTarget(lpIpAddress : UInt8*, cchIpAddress : UInt32, target_name : Win32cr::Foundation::PWSTR, free_call_context : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SecAllocateAndSetCallTarget(lpIpAddress, cchIpAddress, target_name, free_call_context)
+    Win32cr::LibCBridge.proc("sspicli.dll", "SecAllocateAndSetCallTarget", Proc(UInt8*, UInt32, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)).call(lpIpAddress, cchIpAddress, target_name, free_call_context)
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def secFreeCallContext : Void
     {% if !flag?(:docs) %}
-    C.SecFreeCallContext
+    Win32cr::LibCBridge.proc("sspicli.dll", "SecFreeCallContext", Proc(Nil)).call()
     {% end %}
   end
 
@@ -7279,9 +7286,10 @@ module Win32cr::Security::Authentication::Identity
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def sspiEncryptAuthIdentityEx(options : UInt32, auth_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiEncryptAuthIdentityEx(options, auth_data)
+    Win32cr::LibCBridge.proc("sspicli.dll", "SspiEncryptAuthIdentityEx", Proc(UInt32, Void*, Win32cr::Foundation::HRESULT)).call(options, auth_data)
     {% end %}
   end
 
@@ -7291,9 +7299,10 @@ module Win32cr::Security::Authentication::Identity
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def sspiDecryptAuthIdentityEx(options : UInt32, encrypted_auth_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiDecryptAuthIdentityEx(options, encrypted_auth_data)
+    Win32cr::LibCBridge.proc("sspicli.dll", "SspiDecryptAuthIdentityEx", Proc(UInt32, Void*, Win32cr::Foundation::HRESULT)).call(options, encrypted_auth_data)
     {% end %}
   end
 
@@ -7381,9 +7390,10 @@ module Win32cr::Security::Authentication::Identity
     {% end %}
   end
 
+  # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def sspiSetChannelBindingFlags(pBindings : Win32cr::Security::Authentication::Identity::SecPkgContext_Bindings*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiSetChannelBindingFlags(pBindings, flags)
+    Win32cr::LibCBridge.proc("sspicli.dll", "SspiSetChannelBindingFlags", Proc(Win32cr::Security::Authentication::Identity::SecPkgContext_Bindings*, UInt32, Win32cr::Foundation::HRESULT)).call(pBindings, flags)
     {% end %}
   end
 
@@ -7810,7 +7820,6 @@ module Win32cr::Security::Authentication::Identity
 
   @[Link("advapi32")]
   @[Link("secur32")]
-  @[Link("sspicli")]
   @[Link("credui")]
   @[Link("schannel")]
   @[Link("tokenbinding")]
@@ -8081,14 +8090,12 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun QueryContextAttributesW(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun QueryContextAttributesExW(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
+    # QueryContextAttributesExW is loaded from sspicli.dll at runtime; there is no import library.
 
     # :nodoc:
     fun QueryContextAttributesA(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun QueryContextAttributesExA(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
+    # QueryContextAttributesExA is loaded from sspicli.dll at runtime; there is no import library.
 
     # :nodoc:
     fun SetContextAttributesW(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
@@ -8099,14 +8106,12 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun QueryCredentialsAttributesW(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun QueryCredentialsAttributesExW(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
+    # QueryCredentialsAttributesExW is loaded from sspicli.dll at runtime; there is no import library.
 
     # :nodoc:
     fun QueryCredentialsAttributesA(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun QueryCredentialsAttributesExA(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
+    # QueryCredentialsAttributesExA is loaded from sspicli.dll at runtime; there is no import library.
 
     # :nodoc:
     fun SetCredentialsAttributesW(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
@@ -8117,14 +8122,11 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun FreeContextBuffer(pvContextBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun SecAllocateAndSetIPAddress(lpIpAddress : UInt8*, cchIpAddress : UInt32, free_call_context : Int32*) : Win32cr::Foundation::HRESULT
+    # SecAllocateAndSetIPAddress is loaded from sspicli.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SecAllocateAndSetCallTarget(lpIpAddress : UInt8*, cchIpAddress : UInt32, target_name : Win32cr::Foundation::PWSTR, free_call_context : Int32*) : Win32cr::Foundation::HRESULT
+    # SecAllocateAndSetCallTarget is loaded from sspicli.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SecFreeCallContext : Void
+    # SecFreeCallContext is loaded from sspicli.dll at runtime; there is no import library.
 
     # :nodoc:
     fun MakeSignature(phContext : Win32cr::Security::Credentials::SecHandle*, fQOP : UInt32, pMessage : Win32cr::Security::Authentication::Identity::SecBufferDesc*, message_seq_no : UInt32) : Win32cr::Foundation::HRESULT
@@ -8213,14 +8215,12 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun SspiEncryptAuthIdentity(auth_data : Void*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun SspiEncryptAuthIdentityEx(options : UInt32, auth_data : Void*) : Win32cr::Foundation::HRESULT
+    # SspiEncryptAuthIdentityEx is loaded from sspicli.dll at runtime; there is no import library.
 
     # :nodoc:
     fun SspiDecryptAuthIdentity(encrypted_auth_data : Void*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun SspiDecryptAuthIdentityEx(options : UInt32, encrypted_auth_data : Void*) : Win32cr::Foundation::HRESULT
+    # SspiDecryptAuthIdentityEx is loaded from sspicli.dll at runtime; there is no import library.
 
     # :nodoc:
     fun SspiIsAuthIdentityEncrypted(encrypted_auth_data : Void*) : Win32cr::Foundation::BOOLEAN
@@ -8264,8 +8264,7 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun SspiExcludePackage(auth_identity : Void*, pszPackageName : Win32cr::Foundation::PWSTR, ppNewAuthIdentity : Void**) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun SspiSetChannelBindingFlags(pBindings : Win32cr::Security::Authentication::Identity::SecPkgContext_Bindings*, flags : UInt32) : Win32cr::Foundation::HRESULT
+    # SspiSetChannelBindingFlags is loaded from sspicli.dll at runtime; there is no import library.
 
     # :nodoc:
     fun AddSecurityPackageA(pszPackageName : Win32cr::Foundation::PSTR, pOptions : Win32cr::Security::Authentication::Identity::SECURITY_PACKAGE_OPTIONS*) : Win32cr::Foundation::HRESULT

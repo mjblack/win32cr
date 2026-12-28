@@ -1,0 +1,12 @@
+{
+    "d3dcsx": ["X86", "X64"],
+    "dciman32": ["X86", "X64"],
+    "fxsutility": ["X86", "X64"],
+    "infocardapi": ["X86", "X64"],
+    "isolatedwindowsenvironmentutils": ["X86", "X64"],
+    "opmxbox": ["X64"],
+    "vmsavedstatedumpprovider": ["X64"],
+    "winfax": ["X86", "X64"],
+    "winhvemulation": ["X64"],
+    "wnvapi": ["X64"]
+}

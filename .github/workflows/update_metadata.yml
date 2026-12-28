@@ -72,6 +72,11 @@ jobs:
         shell: pwsh
         run: ./build.ps1
 
+      # New metadata can use a DLL that the Windows SDK has no library for.
+      - name: Check that the linked libraries exist
+        shell: pwsh
+        run: ./scripts/check_libraries.ps1
+
       - name: Run specs
         run: crystal spec --error-trace
 

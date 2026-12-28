@@ -13,11 +13,13 @@ module Win32cr::LibCBridge
   @@procs = {} of {String, String} => Void*
 
   # Resolves `name` exported by `dll` (loading the DLL on first use) as a
-  # `Proc` of type `T`. Used for functions whose C name another DLL also
-  # exports, which therefore cannot be declared as a `fun`.
+  # `Proc` of type `T`. Used for functions that cannot be declared as a `fun`:
+  # there is no import library for the DLL, or another DLL exports the same C
+  # name. Only looks in the program's directory and System32, not in the current
+  # directory or PATH.
   def proc(dll : String, name : String, type : T.class) : T forall T
     address = @@procs[{dll, name}] ||= begin
-      handle = LibC.LoadLibraryExW(dll.to_utf16, nil, 0)
+      handle = LibC.LoadLibraryExW(dll.to_utf16, nil, 0x1000) # LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
       raise RuntimeError.from_winerror("LoadLibraryExW(#{dll})") if handle.null?
       symbol = LibC.GetProcAddress(handle, name)
       raise RuntimeError.from_winerror("GetProcAddress(#{dll}, #{name})") if symbol.null?

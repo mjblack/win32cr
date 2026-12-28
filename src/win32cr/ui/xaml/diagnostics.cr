@@ -2,6 +2,7 @@ require "./../../foundation.cr"
 require "./../../system/com.cr"
 require "./../../graphics/dxgi/common.cr"
 require "./../../system/win_rt.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::UI::Xaml::Diagnostics
   extend self
@@ -580,26 +581,25 @@ module Win32cr::UI::Xaml::Diagnostics
 
   end
 
+  # Loaded from `windows.ui.xaml.dll` at runtime: there is no import library for it.
   def initializeXamlDiagnostic(endPointName : Win32cr::Foundation::PWSTR, pid : UInt32, wszDllXamlDiagnostics : Win32cr::Foundation::PWSTR, wszTAPDllName : Win32cr::Foundation::PWSTR, tapClsid : LibC::GUID) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitializeXamlDiagnostic(endPointName, pid, wszDllXamlDiagnostics, wszTAPDllName, tapClsid)
+    Win32cr::LibCBridge.proc("windows.ui.xaml.dll", "InitializeXamlDiagnostic", Proc(Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::HRESULT)).call(endPointName, pid, wszDllXamlDiagnostics, wszTAPDllName, tapClsid)
     {% end %}
   end
 
+  # Loaded from `windows.ui.xaml.dll` at runtime: there is no import library for it.
   def initializeXamlDiagnosticsEx(endPointName : Win32cr::Foundation::PWSTR, pid : UInt32, wszDllXamlDiagnostics : Win32cr::Foundation::PWSTR, wszTAPDllName : Win32cr::Foundation::PWSTR, tapClsid : LibC::GUID, wszInitializationData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitializeXamlDiagnosticsEx(endPointName, pid, wszDllXamlDiagnostics, wszTAPDllName, tapClsid, wszInitializationData)
+    Win32cr::LibCBridge.proc("windows.ui.xaml.dll", "InitializeXamlDiagnosticsEx", Proc(Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(endPointName, pid, wszDllXamlDiagnostics, wszTAPDllName, tapClsid, wszInitializationData)
     {% end %}
   end
 
-  @[Link("windows.ui.xaml")]
   {% if !flag?(:docs) %}
   lib C
-    # :nodoc:
-    fun InitializeXamlDiagnostic(endPointName : Win32cr::Foundation::PWSTR, pid : UInt32, wszDllXamlDiagnostics : Win32cr::Foundation::PWSTR, wszTAPDllName : Win32cr::Foundation::PWSTR, tapClsid : LibC::GUID) : Win32cr::Foundation::HRESULT
+    # InitializeXamlDiagnostic is loaded from windows.ui.xaml.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun InitializeXamlDiagnosticsEx(endPointName : Win32cr::Foundation::PWSTR, pid : UInt32, wszDllXamlDiagnostics : Win32cr::Foundation::PWSTR, wszTAPDllName : Win32cr::Foundation::PWSTR, tapClsid : LibC::GUID, wszInitializationData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # InitializeXamlDiagnosticsEx is loaded from windows.ui.xaml.dll at runtime; there is no import library.
 
   end
   {% end %}

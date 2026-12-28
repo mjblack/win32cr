@@ -10913,7 +10913,7 @@ module Win32cr::Graphics::Printing
   end
 
   @[Link("compstui")]
-  @[Link("winspool.drv")]
+  @[Link("winspool")]
   @[Link("spoolss")]
   @[Link("gdi32")]
   @[Link("mscms")]

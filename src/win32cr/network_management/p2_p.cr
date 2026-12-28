@@ -3,6 +3,7 @@ require "./../networking/win_sock.cr"
 require "./../system/com.cr"
 require "./../security/cryptography.cr"
 require "./../system/io.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::P2P
   extend self
@@ -1140,1035 +1141,1207 @@ module Win32cr::NetworkManagement::P2P
     end
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphStartup(wVersionRequested : UInt16, pVersionData : Win32cr::NetworkManagement::P2P::PEER_VERSION_DATA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphStartup(wVersionRequested, pVersionData)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphStartup", Proc(UInt16, Win32cr::NetworkManagement::P2P::PEER_VERSION_DATA*, Win32cr::Foundation::HRESULT)).call(wVersionRequested, pVersionData)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphShutdown : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphShutdown
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphShutdown", Proc(Win32cr::Foundation::HRESULT)).call()
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphFreeData(pvData : Void*) : Void
     {% if !flag?(:docs) %}
-    C.PeerGraphFreeData(pvData)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphFreeData", Proc(Void*, Nil)).call(pvData)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphGetItemCount(hPeerEnum : Void*, pCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphGetItemCount(hPeerEnum, pCount)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphGetItemCount", Proc(Void*, UInt32*, Win32cr::Foundation::HRESULT)).call(hPeerEnum, pCount)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphGetNextItem(hPeerEnum : Void*, pCount : UInt32*, pppvItems : Void***) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphGetNextItem(hPeerEnum, pCount, pppvItems)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphGetNextItem", Proc(Void*, UInt32*, Void***, Win32cr::Foundation::HRESULT)).call(hPeerEnum, pCount, pppvItems)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphEndEnumeration(hPeerEnum : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphEndEnumeration(hPeerEnum)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphEndEnumeration", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphCreate(pGraphProperties : Win32cr::NetworkManagement::P2P::PEER_GRAPH_PROPERTIES*, pwzDatabaseName : Win32cr::Foundation::PWSTR, pSecurityInterface : Win32cr::NetworkManagement::P2P::PEER_SECURITY_INTERFACE*, phGraph : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphCreate(pGraphProperties, pwzDatabaseName, pSecurityInterface, phGraph)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphCreate", Proc(Win32cr::NetworkManagement::P2P::PEER_GRAPH_PROPERTIES*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_SECURITY_INTERFACE*, Void**, Win32cr::Foundation::HRESULT)).call(pGraphProperties, pwzDatabaseName, pSecurityInterface, phGraph)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphOpen(pwzGraphId : Win32cr::Foundation::PWSTR, pwzPeerId : Win32cr::Foundation::PWSTR, pwzDatabaseName : Win32cr::Foundation::PWSTR, pSecurityInterface : Win32cr::NetworkManagement::P2P::PEER_SECURITY_INTERFACE*, cRecordTypeSyncPrecedence : UInt32, pRecordTypeSyncPrecedence : LibC::GUID*, phGraph : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphOpen(pwzGraphId, pwzPeerId, pwzDatabaseName, pSecurityInterface, cRecordTypeSyncPrecedence, pRecordTypeSyncPrecedence, phGraph)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphOpen", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_SECURITY_INTERFACE*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(pwzGraphId, pwzPeerId, pwzDatabaseName, pSecurityInterface, cRecordTypeSyncPrecedence, pRecordTypeSyncPrecedence, phGraph)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphListen(hGraph : Void*, dwScope : UInt32, dwScopeId : UInt32, wPort : UInt16) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphListen(hGraph, dwScope, dwScopeId, wPort)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphListen", Proc(Void*, UInt32, UInt32, UInt16, Win32cr::Foundation::HRESULT)).call(hGraph, dwScope, dwScopeId, wPort)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphConnect(hGraph : Void*, pwzPeerId : Win32cr::Foundation::PWSTR, pAddress : Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, pullConnectionId : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphConnect(hGraph, pwzPeerId, pAddress, pullConnectionId)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphConnect", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, UInt64*, Win32cr::Foundation::HRESULT)).call(hGraph, pwzPeerId, pAddress, pullConnectionId)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphClose(hGraph : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphClose(hGraph)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphClose", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hGraph)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphDelete(pwzGraphId : Win32cr::Foundation::PWSTR, pwzPeerId : Win32cr::Foundation::PWSTR, pwzDatabaseName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphDelete(pwzGraphId, pwzPeerId, pwzDatabaseName)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphDelete", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(pwzGraphId, pwzPeerId, pwzDatabaseName)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphGetStatus(hGraph : Void*, pdwStatus : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphGetStatus(hGraph, pdwStatus)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphGetStatus", Proc(Void*, UInt32*, Win32cr::Foundation::HRESULT)).call(hGraph, pdwStatus)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphGetProperties(hGraph : Void*, ppGraphProperties : Win32cr::NetworkManagement::P2P::PEER_GRAPH_PROPERTIES**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphGetProperties(hGraph, ppGraphProperties)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphGetProperties", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_GRAPH_PROPERTIES**, Win32cr::Foundation::HRESULT)).call(hGraph, ppGraphProperties)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphSetProperties(hGraph : Void*, pGraphProperties : Win32cr::NetworkManagement::P2P::PEER_GRAPH_PROPERTIES*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphSetProperties(hGraph, pGraphProperties)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphSetProperties", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_GRAPH_PROPERTIES*, Win32cr::Foundation::HRESULT)).call(hGraph, pGraphProperties)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphRegisterEvent(hGraph : Void*, hEvent : Win32cr::Foundation::HANDLE, cEventRegistrations : UInt32, pEventRegistrations : Win32cr::NetworkManagement::P2P::PEER_GRAPH_EVENT_REGISTRATION*, phPeerEvent : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphRegisterEvent(hGraph, hEvent, cEventRegistrations, pEventRegistrations, phPeerEvent)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphRegisterEvent", Proc(Void*, Win32cr::Foundation::HANDLE, UInt32, Win32cr::NetworkManagement::P2P::PEER_GRAPH_EVENT_REGISTRATION*, Void**, Win32cr::Foundation::HRESULT)).call(hGraph, hEvent, cEventRegistrations, pEventRegistrations, phPeerEvent)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphUnregisterEvent(hPeerEvent : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphUnregisterEvent(hPeerEvent)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphUnregisterEvent", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hPeerEvent)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphGetEventData(hPeerEvent : Void*, ppEventData : Win32cr::NetworkManagement::P2P::PEER_GRAPH_EVENT_DATA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphGetEventData(hPeerEvent, ppEventData)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphGetEventData", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_GRAPH_EVENT_DATA**, Win32cr::Foundation::HRESULT)).call(hPeerEvent, ppEventData)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphGetRecord(hGraph : Void*, pRecordId : LibC::GUID*, ppRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphGetRecord(hGraph, pRecordId, ppRecord)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphGetRecord", Proc(Void*, LibC::GUID*, Win32cr::NetworkManagement::P2P::PEER_RECORD**, Win32cr::Foundation::HRESULT)).call(hGraph, pRecordId, ppRecord)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphAddRecord(hGraph : Void*, pRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD*, pRecordId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphAddRecord(hGraph, pRecord, pRecordId)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphAddRecord", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_RECORD*, LibC::GUID*, Win32cr::Foundation::HRESULT)).call(hGraph, pRecord, pRecordId)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphUpdateRecord(hGraph : Void*, pRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphUpdateRecord(hGraph, pRecord)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphUpdateRecord", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_RECORD*, Win32cr::Foundation::HRESULT)).call(hGraph, pRecord)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphDeleteRecord(hGraph : Void*, pRecordId : LibC::GUID*, fLocal : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphDeleteRecord(hGraph, pRecordId, fLocal)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphDeleteRecord", Proc(Void*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)).call(hGraph, pRecordId, fLocal)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphEnumRecords(hGraph : Void*, pRecordType : LibC::GUID*, pwzPeerId : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphEnumRecords(hGraph, pRecordType, pwzPeerId, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphEnumRecords", Proc(Void*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(hGraph, pRecordType, pwzPeerId, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphSearchRecords(hGraph : Void*, pwzCriteria : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphSearchRecords(hGraph, pwzCriteria, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphSearchRecords", Proc(Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(hGraph, pwzCriteria, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphExportDatabase(hGraph : Void*, pwzFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphExportDatabase(hGraph, pwzFilePath)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphExportDatabase", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(hGraph, pwzFilePath)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphImportDatabase(hGraph : Void*, pwzFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphImportDatabase(hGraph, pwzFilePath)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphImportDatabase", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(hGraph, pwzFilePath)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphValidateDeferredRecords(hGraph : Void*, cRecordIds : UInt32, pRecordIds : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphValidateDeferredRecords(hGraph, cRecordIds, pRecordIds)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphValidateDeferredRecords", Proc(Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)).call(hGraph, cRecordIds, pRecordIds)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphOpenDirectConnection(hGraph : Void*, pwzPeerId : Win32cr::Foundation::PWSTR, pAddress : Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, pullConnectionId : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphOpenDirectConnection(hGraph, pwzPeerId, pAddress, pullConnectionId)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphOpenDirectConnection", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, UInt64*, Win32cr::Foundation::HRESULT)).call(hGraph, pwzPeerId, pAddress, pullConnectionId)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphSendData(hGraph : Void*, ullConnectionId : UInt64, pType : LibC::GUID*, cbData : UInt32, pvData : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphSendData(hGraph, ullConnectionId, pType, cbData, pvData)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphSendData", Proc(Void*, UInt64, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)).call(hGraph, ullConnectionId, pType, cbData, pvData)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphCloseDirectConnection(hGraph : Void*, ullConnectionId : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphCloseDirectConnection(hGraph, ullConnectionId)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphCloseDirectConnection", Proc(Void*, UInt64, Win32cr::Foundation::HRESULT)).call(hGraph, ullConnectionId)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphEnumConnections(hGraph : Void*, dwFlags : UInt32, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphEnumConnections(hGraph, dwFlags, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphEnumConnections", Proc(Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)).call(hGraph, dwFlags, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphEnumNodes(hGraph : Void*, pwzPeerId : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphEnumNodes(hGraph, pwzPeerId, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphEnumNodes", Proc(Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(hGraph, pwzPeerId, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphSetPresence(hGraph : Void*, fPresent : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphSetPresence(hGraph, fPresent)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphSetPresence", Proc(Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)).call(hGraph, fPresent)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphGetNodeInfo(hGraph : Void*, ullNodeId : UInt64, ppNodeInfo : Win32cr::NetworkManagement::P2P::PEER_NODE_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphGetNodeInfo(hGraph, ullNodeId, ppNodeInfo)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphGetNodeInfo", Proc(Void*, UInt64, Win32cr::NetworkManagement::P2P::PEER_NODE_INFO**, Win32cr::Foundation::HRESULT)).call(hGraph, ullNodeId, ppNodeInfo)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphSetNodeAttributes(hGraph : Void*, pwzAttributes : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphSetNodeAttributes(hGraph, pwzAttributes)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphSetNodeAttributes", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(hGraph, pwzAttributes)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphPeerTimeToUniversalTime(hGraph : Void*, pftPeerTime : Win32cr::Foundation::FILETIME*, pftUniversalTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphPeerTimeToUniversalTime(hGraph, pftPeerTime, pftUniversalTime)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphPeerTimeToUniversalTime", Proc(Void*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)).call(hGraph, pftPeerTime, pftUniversalTime)
     {% end %}
   end
 
+  # Loaded from `p2pgraph.dll` at runtime: there is no import library for it.
   def peerGraphUniversalTimeToPeerTime(hGraph : Void*, pftUniversalTime : Win32cr::Foundation::FILETIME*, pftPeerTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGraphUniversalTimeToPeerTime(hGraph, pftUniversalTime, pftPeerTime)
+    Win32cr::LibCBridge.proc("p2pgraph.dll", "PeerGraphUniversalTimeToPeerTime", Proc(Void*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)).call(hGraph, pftUniversalTime, pftPeerTime)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerFreeData(pvData : Void*) : Void
     {% if !flag?(:docs) %}
-    C.PeerFreeData(pvData)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerFreeData", Proc(Void*, Nil)).call(pvData)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGetItemCount(hPeerEnum : Void*, pCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGetItemCount(hPeerEnum, pCount)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGetItemCount", Proc(Void*, UInt32*, Win32cr::Foundation::HRESULT)).call(hPeerEnum, pCount)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGetNextItem(hPeerEnum : Void*, pCount : UInt32*, pppvItems : Void***) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGetNextItem(hPeerEnum, pCount, pppvItems)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGetNextItem", Proc(Void*, UInt32*, Void***, Win32cr::Foundation::HRESULT)).call(hPeerEnum, pCount, pppvItems)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerEndEnumeration(hPeerEnum : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerEndEnumeration(hPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerEndEnumeration", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupStartup(wVersionRequested : UInt16, pVersionData : Win32cr::NetworkManagement::P2P::PEER_VERSION_DATA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupStartup(wVersionRequested, pVersionData)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupStartup", Proc(UInt16, Win32cr::NetworkManagement::P2P::PEER_VERSION_DATA*, Win32cr::Foundation::HRESULT)).call(wVersionRequested, pVersionData)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupShutdown : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupShutdown
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupShutdown", Proc(Win32cr::Foundation::HRESULT)).call()
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupCreate(pProperties : Win32cr::NetworkManagement::P2P::PEER_GROUP_PROPERTIES*, phGroup : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupCreate(pProperties, phGroup)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupCreate", Proc(Win32cr::NetworkManagement::P2P::PEER_GROUP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)).call(pProperties, phGroup)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupOpen(pwzIdentity : Win32cr::Foundation::PWSTR, pwzGroupPeerName : Win32cr::Foundation::PWSTR, pwzCloud : Win32cr::Foundation::PWSTR, phGroup : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupOpen(pwzIdentity, pwzGroupPeerName, pwzCloud, phGroup)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupOpen", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(pwzIdentity, pwzGroupPeerName, pwzCloud, phGroup)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupJoin(pwzIdentity : Win32cr::Foundation::PWSTR, pwzInvitation : Win32cr::Foundation::PWSTR, pwzCloud : Win32cr::Foundation::PWSTR, phGroup : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupJoin(pwzIdentity, pwzInvitation, pwzCloud, phGroup)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupJoin", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(pwzIdentity, pwzInvitation, pwzCloud, phGroup)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupPasswordJoin(pwzIdentity : Win32cr::Foundation::PWSTR, pwzInvitation : Win32cr::Foundation::PWSTR, pwzPassword : Win32cr::Foundation::PWSTR, pwzCloud : Win32cr::Foundation::PWSTR, phGroup : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupPasswordJoin(pwzIdentity, pwzInvitation, pwzPassword, pwzCloud, phGroup)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupPasswordJoin", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(pwzIdentity, pwzInvitation, pwzPassword, pwzCloud, phGroup)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupConnect(hGroup : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupConnect(hGroup)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupConnect", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hGroup)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupConnectByAddress(hGroup : Void*, cAddresses : UInt32, pAddresses : Win32cr::NetworkManagement::P2P::PEER_ADDRESS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupConnectByAddress(hGroup, cAddresses, pAddresses)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupConnectByAddress", Proc(Void*, UInt32, Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, Win32cr::Foundation::HRESULT)).call(hGroup, cAddresses, pAddresses)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupClose(hGroup : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupClose(hGroup)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupClose", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hGroup)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupDelete(pwzIdentity : Win32cr::Foundation::PWSTR, pwzGroupPeerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupDelete(pwzIdentity, pwzGroupPeerName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupDelete", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(pwzIdentity, pwzGroupPeerName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupCreateInvitation(hGroup : Void*, pwzIdentityInfo : Win32cr::Foundation::PWSTR, pftExpiration : Win32cr::Foundation::FILETIME*, cRoles : UInt32, pRoles : LibC::GUID*, ppwzInvitation : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupCreateInvitation(hGroup, pwzIdentityInfo, pftExpiration, cRoles, pRoles, ppwzInvitation)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupCreateInvitation", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, UInt32, LibC::GUID*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(hGroup, pwzIdentityInfo, pftExpiration, cRoles, pRoles, ppwzInvitation)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupCreatePasswordInvitation(hGroup : Void*, ppwzInvitation : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupCreatePasswordInvitation(hGroup, ppwzInvitation)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupCreatePasswordInvitation", Proc(Void*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(hGroup, ppwzInvitation)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupParseInvitation(pwzInvitation : Win32cr::Foundation::PWSTR, ppInvitationInfo : Win32cr::NetworkManagement::P2P::PEER_INVITATION_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupParseInvitation(pwzInvitation, ppInvitationInfo)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupParseInvitation", Proc(Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_INVITATION_INFO**, Win32cr::Foundation::HRESULT)).call(pwzInvitation, ppInvitationInfo)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupGetStatus(hGroup : Void*, pdwStatus : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupGetStatus(hGroup, pdwStatus)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupGetStatus", Proc(Void*, UInt32*, Win32cr::Foundation::HRESULT)).call(hGroup, pdwStatus)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupGetProperties(hGroup : Void*, ppProperties : Win32cr::NetworkManagement::P2P::PEER_GROUP_PROPERTIES**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupGetProperties(hGroup, ppProperties)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupGetProperties", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_GROUP_PROPERTIES**, Win32cr::Foundation::HRESULT)).call(hGroup, ppProperties)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupSetProperties(hGroup : Void*, pProperties : Win32cr::NetworkManagement::P2P::PEER_GROUP_PROPERTIES*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupSetProperties(hGroup, pProperties)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupSetProperties", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_GROUP_PROPERTIES*, Win32cr::Foundation::HRESULT)).call(hGroup, pProperties)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupEnumMembers(hGroup : Void*, dwFlags : UInt32, pwzIdentity : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupEnumMembers(hGroup, dwFlags, pwzIdentity, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupEnumMembers", Proc(Void*, UInt32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(hGroup, dwFlags, pwzIdentity, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupOpenDirectConnection(hGroup : Void*, pwzIdentity : Win32cr::Foundation::PWSTR, pAddress : Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, pullConnectionId : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupOpenDirectConnection(hGroup, pwzIdentity, pAddress, pullConnectionId)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupOpenDirectConnection", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, UInt64*, Win32cr::Foundation::HRESULT)).call(hGroup, pwzIdentity, pAddress, pullConnectionId)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupCloseDirectConnection(hGroup : Void*, ullConnectionId : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupCloseDirectConnection(hGroup, ullConnectionId)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupCloseDirectConnection", Proc(Void*, UInt64, Win32cr::Foundation::HRESULT)).call(hGroup, ullConnectionId)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupEnumConnections(hGroup : Void*, dwFlags : UInt32, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupEnumConnections(hGroup, dwFlags, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupEnumConnections", Proc(Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)).call(hGroup, dwFlags, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupSendData(hGroup : Void*, ullConnectionId : UInt64, pType : LibC::GUID*, cbData : UInt32, pvData : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupSendData(hGroup, ullConnectionId, pType, cbData, pvData)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupSendData", Proc(Void*, UInt64, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)).call(hGroup, ullConnectionId, pType, cbData, pvData)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupRegisterEvent(hGroup : Void*, hEvent : Win32cr::Foundation::HANDLE, cEventRegistration : UInt32, pEventRegistrations : Win32cr::NetworkManagement::P2P::PEER_GROUP_EVENT_REGISTRATION*, phPeerEvent : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupRegisterEvent(hGroup, hEvent, cEventRegistration, pEventRegistrations, phPeerEvent)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupRegisterEvent", Proc(Void*, Win32cr::Foundation::HANDLE, UInt32, Win32cr::NetworkManagement::P2P::PEER_GROUP_EVENT_REGISTRATION*, Void**, Win32cr::Foundation::HRESULT)).call(hGroup, hEvent, cEventRegistration, pEventRegistrations, phPeerEvent)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupUnregisterEvent(hPeerEvent : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupUnregisterEvent(hPeerEvent)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupUnregisterEvent", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hPeerEvent)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupGetEventData(hPeerEvent : Void*, ppEventData : Win32cr::NetworkManagement::P2P::PEER_GROUP_EVENT_DATA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupGetEventData(hPeerEvent, ppEventData)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupGetEventData", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_GROUP_EVENT_DATA**, Win32cr::Foundation::HRESULT)).call(hPeerEvent, ppEventData)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupGetRecord(hGroup : Void*, pRecordId : LibC::GUID*, ppRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupGetRecord(hGroup, pRecordId, ppRecord)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupGetRecord", Proc(Void*, LibC::GUID*, Win32cr::NetworkManagement::P2P::PEER_RECORD**, Win32cr::Foundation::HRESULT)).call(hGroup, pRecordId, ppRecord)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupAddRecord(hGroup : Void*, pRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD*, pRecordId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupAddRecord(hGroup, pRecord, pRecordId)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupAddRecord", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_RECORD*, LibC::GUID*, Win32cr::Foundation::HRESULT)).call(hGroup, pRecord, pRecordId)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupUpdateRecord(hGroup : Void*, pRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupUpdateRecord(hGroup, pRecord)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupUpdateRecord", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_RECORD*, Win32cr::Foundation::HRESULT)).call(hGroup, pRecord)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupDeleteRecord(hGroup : Void*, pRecordId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupDeleteRecord(hGroup, pRecordId)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupDeleteRecord", Proc(Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)).call(hGroup, pRecordId)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupEnumRecords(hGroup : Void*, pRecordType : LibC::GUID*, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupEnumRecords(hGroup, pRecordType, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupEnumRecords", Proc(Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(hGroup, pRecordType, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupSearchRecords(hGroup : Void*, pwzCriteria : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupSearchRecords(hGroup, pwzCriteria, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupSearchRecords", Proc(Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(hGroup, pwzCriteria, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupExportDatabase(hGroup : Void*, pwzFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupExportDatabase(hGroup, pwzFilePath)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupExportDatabase", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(hGroup, pwzFilePath)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupImportDatabase(hGroup : Void*, pwzFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupImportDatabase(hGroup, pwzFilePath)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupImportDatabase", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(hGroup, pwzFilePath)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupIssueCredentials(hGroup : Void*, pwzSubjectIdentity : Win32cr::Foundation::PWSTR, pCredentialInfo : Win32cr::NetworkManagement::P2P::PEER_CREDENTIAL_INFO*, dwFlags : UInt32, ppwzInvitation : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupIssueCredentials(hGroup, pwzSubjectIdentity, pCredentialInfo, dwFlags, ppwzInvitation)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupIssueCredentials", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_CREDENTIAL_INFO*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(hGroup, pwzSubjectIdentity, pCredentialInfo, dwFlags, ppwzInvitation)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupExportConfig(hGroup : Void*, pwzPassword : Win32cr::Foundation::PWSTR, ppwzXML : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupExportConfig(hGroup, pwzPassword, ppwzXML)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupExportConfig", Proc(Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(hGroup, pwzPassword, ppwzXML)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupImportConfig(pwzXML : Win32cr::Foundation::PWSTR, pwzPassword : Win32cr::Foundation::PWSTR, fOverwrite : Win32cr::Foundation::BOOL, ppwzIdentity : Win32cr::Foundation::PWSTR*, ppwzGroup : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupImportConfig(pwzXML, pwzPassword, fOverwrite, ppwzIdentity, ppwzGroup)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupImportConfig", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzXML, pwzPassword, fOverwrite, ppwzIdentity, ppwzGroup)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupPeerTimeToUniversalTime(hGroup : Void*, pftPeerTime : Win32cr::Foundation::FILETIME*, pftUniversalTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupPeerTimeToUniversalTime(hGroup, pftPeerTime, pftUniversalTime)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupPeerTimeToUniversalTime", Proc(Void*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)).call(hGroup, pftPeerTime, pftUniversalTime)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupUniversalTimeToPeerTime(hGroup : Void*, pftUniversalTime : Win32cr::Foundation::FILETIME*, pftPeerTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupUniversalTimeToPeerTime(hGroup, pftUniversalTime, pftPeerTime)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupUniversalTimeToPeerTime", Proc(Void*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)).call(hGroup, pftUniversalTime, pftPeerTime)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerGroupResumePasswordAuthentication(hGroup : Void*, hPeerEventHandle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerGroupResumePasswordAuthentication(hGroup, hPeerEventHandle)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerGroupResumePasswordAuthentication", Proc(Void*, Void*, Win32cr::Foundation::HRESULT)).call(hGroup, hPeerEventHandle)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerIdentityCreate(pwzClassifier : Win32cr::Foundation::PWSTR, pwzFriendlyName : Win32cr::Foundation::PWSTR, hCryptProv : LibC::UIntPtrT, ppwzIdentity : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerIdentityCreate(pwzClassifier, pwzFriendlyName, hCryptProv, ppwzIdentity)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerIdentityCreate", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::UIntPtrT, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzClassifier, pwzFriendlyName, hCryptProv, ppwzIdentity)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerIdentityGetFriendlyName(pwzIdentity : Win32cr::Foundation::PWSTR, ppwzFriendlyName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerIdentityGetFriendlyName(pwzIdentity, ppwzFriendlyName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerIdentityGetFriendlyName", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzIdentity, ppwzFriendlyName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerIdentitySetFriendlyName(pwzIdentity : Win32cr::Foundation::PWSTR, pwzFriendlyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerIdentitySetFriendlyName(pwzIdentity, pwzFriendlyName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerIdentitySetFriendlyName", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(pwzIdentity, pwzFriendlyName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerIdentityGetCryptKey(pwzIdentity : Win32cr::Foundation::PWSTR, phCryptProv : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerIdentityGetCryptKey(pwzIdentity, phCryptProv)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerIdentityGetCryptKey", Proc(Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)).call(pwzIdentity, phCryptProv)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerIdentityDelete(pwzIdentity : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerIdentityDelete(pwzIdentity)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerIdentityDelete", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(pwzIdentity)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerEnumIdentities(phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerEnumIdentities(phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerEnumIdentities", Proc(Void**, Win32cr::Foundation::HRESULT)).call(phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerEnumGroups(pwzIdentity : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerEnumGroups(pwzIdentity, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerEnumGroups", Proc(Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(pwzIdentity, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCreatePeerName(pwzIdentity : Win32cr::Foundation::PWSTR, pwzClassifier : Win32cr::Foundation::PWSTR, ppwzPeerName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCreatePeerName(pwzIdentity, pwzClassifier, ppwzPeerName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCreatePeerName", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzIdentity, pwzClassifier, ppwzPeerName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerIdentityGetXML(pwzIdentity : Win32cr::Foundation::PWSTR, ppwzIdentityXML : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerIdentityGetXML(pwzIdentity, ppwzIdentityXML)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerIdentityGetXML", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzIdentity, ppwzIdentityXML)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerIdentityExport(pwzIdentity : Win32cr::Foundation::PWSTR, pwzPassword : Win32cr::Foundation::PWSTR, ppwzExportXML : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerIdentityExport(pwzIdentity, pwzPassword, ppwzExportXML)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerIdentityExport", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzIdentity, pwzPassword, ppwzExportXML)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerIdentityImport(pwzImportXML : Win32cr::Foundation::PWSTR, pwzPassword : Win32cr::Foundation::PWSTR, ppwzIdentity : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerIdentityImport(pwzImportXML, pwzPassword, ppwzIdentity)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerIdentityImport", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzImportXML, pwzPassword, ppwzIdentity)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerIdentityGetDefault(ppwzPeerName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerIdentityGetDefault(ppwzPeerName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerIdentityGetDefault", Proc(Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(ppwzPeerName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabStartup(wVersionRequested : UInt16) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabStartup(wVersionRequested)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabStartup", Proc(UInt16, Win32cr::Foundation::HRESULT)).call(wVersionRequested)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabShutdown : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabShutdown
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabShutdown", Proc(Win32cr::Foundation::HRESULT)).call()
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabSignin(hwndParent : Win32cr::Foundation::HWND, dwSigninOptions : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabSignin(hwndParent, dwSigninOptions)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabSignin", Proc(Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)).call(hwndParent, dwSigninOptions)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabSignout(dwSigninOptions : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabSignout(dwSigninOptions)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabSignout", Proc(UInt32, Win32cr::Foundation::HRESULT)).call(dwSigninOptions)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabGetSigninOptions(pdwSigninOptions : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabGetSigninOptions(pdwSigninOptions)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabGetSigninOptions", Proc(UInt32*, Win32cr::Foundation::HRESULT)).call(pdwSigninOptions)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabAsyncInviteContact(pcContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT*, pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pcInvitation : Win32cr::NetworkManagement::P2P::PEER_INVITATION*, hEvent : Win32cr::Foundation::HANDLE, phInvitation : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabAsyncInviteContact(pcContact, pcEndpoint, pcInvitation, hEvent, phInvitation)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabAsyncInviteContact", Proc(Win32cr::NetworkManagement::P2P::PEER_CONTACT*, Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::NetworkManagement::P2P::PEER_INVITATION*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)).call(pcContact, pcEndpoint, pcInvitation, hEvent, phInvitation)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabGetInvitationResponse(hInvitation : Win32cr::Foundation::HANDLE, ppInvitationResponse : Win32cr::NetworkManagement::P2P::PEER_INVITATION_RESPONSE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabGetInvitationResponse(hInvitation, ppInvitationResponse)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabGetInvitationResponse", Proc(Win32cr::Foundation::HANDLE, Win32cr::NetworkManagement::P2P::PEER_INVITATION_RESPONSE**, Win32cr::Foundation::HRESULT)).call(hInvitation, ppInvitationResponse)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabCancelInvitation(hInvitation : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabCancelInvitation(hInvitation)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabCancelInvitation", Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)).call(hInvitation)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabCloseHandle(hInvitation : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabCloseHandle(hInvitation)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabCloseHandle", Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)).call(hInvitation)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabInviteContact(pcContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT*, pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pcInvitation : Win32cr::NetworkManagement::P2P::PEER_INVITATION*, ppResponse : Win32cr::NetworkManagement::P2P::PEER_INVITATION_RESPONSE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabInviteContact(pcContact, pcEndpoint, pcInvitation, ppResponse)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabInviteContact", Proc(Win32cr::NetworkManagement::P2P::PEER_CONTACT*, Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::NetworkManagement::P2P::PEER_INVITATION*, Win32cr::NetworkManagement::P2P::PEER_INVITATION_RESPONSE**, Win32cr::Foundation::HRESULT)).call(pcContact, pcEndpoint, pcInvitation, ppResponse)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabAsyncInviteEndpoint(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pcInvitation : Win32cr::NetworkManagement::P2P::PEER_INVITATION*, hEvent : Win32cr::Foundation::HANDLE, phInvitation : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabAsyncInviteEndpoint(pcEndpoint, pcInvitation, hEvent, phInvitation)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabAsyncInviteEndpoint", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::NetworkManagement::P2P::PEER_INVITATION*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)).call(pcEndpoint, pcInvitation, hEvent, phInvitation)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabInviteEndpoint(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pcInvitation : Win32cr::NetworkManagement::P2P::PEER_INVITATION*, ppResponse : Win32cr::NetworkManagement::P2P::PEER_INVITATION_RESPONSE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabInviteEndpoint(pcEndpoint, pcInvitation, ppResponse)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabInviteEndpoint", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::NetworkManagement::P2P::PEER_INVITATION*, Win32cr::NetworkManagement::P2P::PEER_INVITATION_RESPONSE**, Win32cr::Foundation::HRESULT)).call(pcEndpoint, pcInvitation, ppResponse)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabGetAppLaunchInfo(ppLaunchInfo : Win32cr::NetworkManagement::P2P::PEER_APP_LAUNCH_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabGetAppLaunchInfo(ppLaunchInfo)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabGetAppLaunchInfo", Proc(Win32cr::NetworkManagement::P2P::PEER_APP_LAUNCH_INFO**, Win32cr::Foundation::HRESULT)).call(ppLaunchInfo)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabRegisterApplication(pcApplication : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_INFO*, registrationType : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabRegisterApplication(pcApplication, registrationType)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabRegisterApplication", Proc(Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_INFO*, Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE, Win32cr::Foundation::HRESULT)).call(pcApplication, registrationType)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabUnregisterApplication(pApplicationId : LibC::GUID*, registrationType : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabUnregisterApplication(pApplicationId, registrationType)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabUnregisterApplication", Proc(LibC::GUID*, Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE, Win32cr::Foundation::HRESULT)).call(pApplicationId, registrationType)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabGetApplicationRegistrationInfo(pApplicationId : LibC::GUID*, registrationType : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE, ppApplication : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabGetApplicationRegistrationInfo(pApplicationId, registrationType, ppApplication)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabGetApplicationRegistrationInfo", Proc(LibC::GUID*, Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE, Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_INFO**, Win32cr::Foundation::HRESULT)).call(pApplicationId, registrationType, ppApplication)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabEnumApplicationRegistrationInfo(registrationType : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabEnumApplicationRegistrationInfo(registrationType, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabEnumApplicationRegistrationInfo", Proc(Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE, Void**, Win32cr::Foundation::HRESULT)).call(registrationType, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabGetPresenceInfo(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, ppPresenceInfo : Win32cr::NetworkManagement::P2P::PEER_PRESENCE_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabGetPresenceInfo(pcEndpoint, ppPresenceInfo)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabGetPresenceInfo", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::NetworkManagement::P2P::PEER_PRESENCE_INFO**, Win32cr::Foundation::HRESULT)).call(pcEndpoint, ppPresenceInfo)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabEnumApplications(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pApplicationId : LibC::GUID*, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabEnumApplications(pcEndpoint, pApplicationId, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabEnumApplications", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(pcEndpoint, pApplicationId, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabEnumObjects(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pObjectId : LibC::GUID*, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabEnumObjects(pcEndpoint, pObjectId, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabEnumObjects", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(pcEndpoint, pObjectId, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabEnumEndpoints(pcContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT*, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabEnumEndpoints(pcContact, phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabEnumEndpoints", Proc(Win32cr::NetworkManagement::P2P::PEER_CONTACT*, Void**, Win32cr::Foundation::HRESULT)).call(pcContact, phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabRefreshEndpointData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabRefreshEndpointData(pcEndpoint)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabRefreshEndpointData", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::Foundation::HRESULT)).call(pcEndpoint)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabDeleteEndpointData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabDeleteEndpointData(pcEndpoint)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabDeleteEndpointData", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::Foundation::HRESULT)).call(pcEndpoint)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabQueryContactData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, ppwzContactData : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabQueryContactData(pcEndpoint, ppwzContactData)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabQueryContactData", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pcEndpoint, ppwzContactData)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabSubscribeEndpointData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabSubscribeEndpointData(pcEndpoint)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabSubscribeEndpointData", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::Foundation::HRESULT)).call(pcEndpoint)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabUnsubscribeEndpointData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabUnsubscribeEndpointData(pcEndpoint)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabUnsubscribeEndpointData", Proc(Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, Win32cr::Foundation::HRESULT)).call(pcEndpoint)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabSetPresenceInfo(pcPresenceInfo : Win32cr::NetworkManagement::P2P::PEER_PRESENCE_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabSetPresenceInfo(pcPresenceInfo)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabSetPresenceInfo", Proc(Win32cr::NetworkManagement::P2P::PEER_PRESENCE_INFO*, Win32cr::Foundation::HRESULT)).call(pcPresenceInfo)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabGetEndpointName(ppwzEndpointName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabGetEndpointName(ppwzEndpointName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabGetEndpointName", Proc(Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(ppwzEndpointName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabSetEndpointName(pwzEndpointName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabSetEndpointName(pwzEndpointName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabSetEndpointName", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(pwzEndpointName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabSetObject(pcObject : Win32cr::NetworkManagement::P2P::PEER_OBJECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabSetObject(pcObject)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabSetObject", Proc(Win32cr::NetworkManagement::P2P::PEER_OBJECT*, Win32cr::Foundation::HRESULT)).call(pcObject)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabDeleteObject(pObjectId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabDeleteObject(pObjectId)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabDeleteObject", Proc(LibC::GUID*, Win32cr::Foundation::HRESULT)).call(pObjectId)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabRegisterEvent(hEvent : Win32cr::Foundation::HANDLE, cEventRegistration : UInt32, pEventRegistrations : Win32cr::NetworkManagement::P2P::PEER_COLLAB_EVENT_REGISTRATION*, phPeerEvent : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabRegisterEvent(hEvent, cEventRegistration, pEventRegistrations, phPeerEvent)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabRegisterEvent", Proc(Win32cr::Foundation::HANDLE, UInt32, Win32cr::NetworkManagement::P2P::PEER_COLLAB_EVENT_REGISTRATION*, Void**, Win32cr::Foundation::HRESULT)).call(hEvent, cEventRegistration, pEventRegistrations, phPeerEvent)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabGetEventData(hPeerEvent : Void*, ppEventData : Win32cr::NetworkManagement::P2P::PEER_COLLAB_EVENT_DATA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabGetEventData(hPeerEvent, ppEventData)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabGetEventData", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_COLLAB_EVENT_DATA**, Win32cr::Foundation::HRESULT)).call(hPeerEvent, ppEventData)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabUnregisterEvent(hPeerEvent : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabUnregisterEvent(hPeerEvent)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabUnregisterEvent", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hPeerEvent)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabEnumPeopleNearMe(phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabEnumPeopleNearMe(phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabEnumPeopleNearMe", Proc(Void**, Win32cr::Foundation::HRESULT)).call(phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabAddContact(pwzContactData : Win32cr::Foundation::PWSTR, ppContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabAddContact(pwzContactData, ppContact)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabAddContact", Proc(Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_CONTACT**, Win32cr::Foundation::HRESULT)).call(pwzContactData, ppContact)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabDeleteContact(pwzPeerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabDeleteContact(pwzPeerName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabDeleteContact", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(pwzPeerName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabGetContact(pwzPeerName : Win32cr::Foundation::PWSTR, ppContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabGetContact(pwzPeerName, ppContact)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabGetContact", Proc(Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_CONTACT**, Win32cr::Foundation::HRESULT)).call(pwzPeerName, ppContact)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabUpdateContact(pContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabUpdateContact(pContact)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabUpdateContact", Proc(Win32cr::NetworkManagement::P2P::PEER_CONTACT*, Win32cr::Foundation::HRESULT)).call(pContact)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabEnumContacts(phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabEnumContacts(phPeerEnum)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabEnumContacts", Proc(Void**, Win32cr::Foundation::HRESULT)).call(phPeerEnum)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabExportContact(pwzPeerName : Win32cr::Foundation::PWSTR, ppwzContactData : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabExportContact(pwzPeerName, ppwzContactData)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabExportContact", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzPeerName, ppwzContactData)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerCollabParseContact(pwzContactData : Win32cr::Foundation::PWSTR, ppContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerCollabParseContact(pwzContactData, ppContact)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerCollabParseContact", Proc(Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_CONTACT**, Win32cr::Foundation::HRESULT)).call(pwzContactData, ppContact)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerNameToPeerHostName(pwzPeerName : Win32cr::Foundation::PWSTR, ppwzHostName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerNameToPeerHostName(pwzPeerName, ppwzHostName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerNameToPeerHostName", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzPeerName, ppwzHostName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerHostNameToPeerName(pwzHostName : Win32cr::Foundation::PWSTR, ppwzPeerName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerHostNameToPeerName(pwzHostName, ppwzPeerName)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerHostNameToPeerName", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(pwzHostName, ppwzPeerName)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpStartup(wVersionRequested : UInt16) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpStartup(wVersionRequested)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpStartup", Proc(UInt16, Win32cr::Foundation::HRESULT)).call(wVersionRequested)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpShutdown : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpShutdown
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpShutdown", Proc(Win32cr::Foundation::HRESULT)).call()
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpRegister(pcwzPeerName : Win32cr::Foundation::PWSTR, pRegistrationInfo : Win32cr::NetworkManagement::P2P::PEER_PNRP_REGISTRATION_INFO*, phRegistration : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpRegister(pcwzPeerName, pRegistrationInfo, phRegistration)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpRegister", Proc(Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::PEER_PNRP_REGISTRATION_INFO*, Void**, Win32cr::Foundation::HRESULT)).call(pcwzPeerName, pRegistrationInfo, phRegistration)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpUpdateRegistration(hRegistration : Void*, pRegistrationInfo : Win32cr::NetworkManagement::P2P::PEER_PNRP_REGISTRATION_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpUpdateRegistration(hRegistration, pRegistrationInfo)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpUpdateRegistration", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_PNRP_REGISTRATION_INFO*, Win32cr::Foundation::HRESULT)).call(hRegistration, pRegistrationInfo)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpUnregister(hRegistration : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpUnregister(hRegistration)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpUnregister", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hRegistration)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpResolve(pcwzPeerName : Win32cr::Foundation::PWSTR, pcwzCloudName : Win32cr::Foundation::PWSTR, pcEndpoints : UInt32*, ppEndpoints : Win32cr::NetworkManagement::P2P::PEER_PNRP_ENDPOINT_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpResolve(pcwzPeerName, pcwzCloudName, pcEndpoints, ppEndpoints)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpResolve", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::NetworkManagement::P2P::PEER_PNRP_ENDPOINT_INFO**, Win32cr::Foundation::HRESULT)).call(pcwzPeerName, pcwzCloudName, pcEndpoints, ppEndpoints)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpStartResolve(pcwzPeerName : Win32cr::Foundation::PWSTR, pcwzCloudName : Win32cr::Foundation::PWSTR, cMaxEndpoints : UInt32, hEvent : Win32cr::Foundation::HANDLE, phResolve : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpStartResolve(pcwzPeerName, pcwzCloudName, cMaxEndpoints, hEvent, phResolve)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpStartResolve", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT)).call(pcwzPeerName, pcwzCloudName, cMaxEndpoints, hEvent, phResolve)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpGetCloudInfo(pcNumClouds : UInt32*, ppCloudInfo : Win32cr::NetworkManagement::P2P::PEER_PNRP_CLOUD_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpGetCloudInfo(pcNumClouds, ppCloudInfo)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpGetCloudInfo", Proc(UInt32*, Win32cr::NetworkManagement::P2P::PEER_PNRP_CLOUD_INFO**, Win32cr::Foundation::HRESULT)).call(pcNumClouds, ppCloudInfo)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpGetEndpoint(hResolve : Void*, ppEndpoint : Win32cr::NetworkManagement::P2P::PEER_PNRP_ENDPOINT_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpGetEndpoint(hResolve, ppEndpoint)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpGetEndpoint", Proc(Void*, Win32cr::NetworkManagement::P2P::PEER_PNRP_ENDPOINT_INFO**, Win32cr::Foundation::HRESULT)).call(hResolve, ppEndpoint)
     {% end %}
   end
 
+  # Loaded from `p2p.dll` at runtime: there is no import library for it.
   def peerPnrpEndResolve(hResolve : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PeerPnrpEndResolve(hResolve)
+    Win32cr::LibCBridge.proc("p2p.dll", "PeerPnrpEndResolve", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hResolve)
     {% end %}
   end
 
+  # Loaded from `drtprov.dll` at runtime: there is no import library for it.
   def drtCreatePnrpBootstrapResolver(fPublish : Win32cr::Foundation::BOOL, pwzPeerName : Win32cr::Foundation::PWSTR, pwzCloudName : Win32cr::Foundation::PWSTR, pwzPublishingIdentity : Win32cr::Foundation::PWSTR, ppResolver : Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtCreatePnrpBootstrapResolver(fPublish, pwzPeerName, pwzCloudName, pwzPublishingIdentity, ppResolver)
+    Win32cr::LibCBridge.proc("drtprov.dll", "DrtCreatePnrpBootstrapResolver", Proc(Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER**, Win32cr::Foundation::HRESULT)).call(fPublish, pwzPeerName, pwzCloudName, pwzPublishingIdentity, ppResolver)
     {% end %}
   end
 
+  # Loaded from `drtprov.dll` at runtime: there is no import library for it.
   def drtDeletePnrpBootstrapResolver(pResolver : Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER*) : Void
     {% if !flag?(:docs) %}
-    C.DrtDeletePnrpBootstrapResolver(pResolver)
+    Win32cr::LibCBridge.proc("drtprov.dll", "DrtDeletePnrpBootstrapResolver", Proc(Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER*, Nil)).call(pResolver)
     {% end %}
   end
 
+  # Loaded from `drtprov.dll` at runtime: there is no import library for it.
   def drtCreateDnsBootstrapResolver(port : UInt16, pwszAddress : Win32cr::Foundation::PWSTR, ppModule : Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtCreateDnsBootstrapResolver(port, pwszAddress, ppModule)
+    Win32cr::LibCBridge.proc("drtprov.dll", "DrtCreateDnsBootstrapResolver", Proc(UInt16, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER**, Win32cr::Foundation::HRESULT)).call(port, pwszAddress, ppModule)
     {% end %}
   end
 
+  # Loaded from `drtprov.dll` at runtime: there is no import library for it.
   def drtDeleteDnsBootstrapResolver(pResolver : Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER*) : Void
     {% if !flag?(:docs) %}
-    C.DrtDeleteDnsBootstrapResolver(pResolver)
+    Win32cr::LibCBridge.proc("drtprov.dll", "DrtDeleteDnsBootstrapResolver", Proc(Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER*, Nil)).call(pResolver)
     {% end %}
   end
 
+  # Loaded from `drttransport.dll` at runtime: there is no import library for it.
   def drtCreateIpv6UdpTransport(scope : Win32cr::NetworkManagement::P2P::DRT_SCOPE, dwScopeId : UInt32, dwLocalityThreshold : UInt32, pwPort : UInt16*, phTransport : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtCreateIpv6UdpTransport(scope, dwScopeId, dwLocalityThreshold, pwPort, phTransport)
+    Win32cr::LibCBridge.proc("drttransport.dll", "DrtCreateIpv6UdpTransport", Proc(Win32cr::NetworkManagement::P2P::DRT_SCOPE, UInt32, UInt32, UInt16*, Void**, Win32cr::Foundation::HRESULT)).call(scope, dwScopeId, dwLocalityThreshold, pwPort, phTransport)
     {% end %}
   end
 
+  # Loaded from `drttransport.dll` at runtime: there is no import library for it.
   def drtDeleteIpv6UdpTransport(hTransport : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtDeleteIpv6UdpTransport(hTransport)
+    Win32cr::LibCBridge.proc("drttransport.dll", "DrtDeleteIpv6UdpTransport", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hTransport)
     {% end %}
   end
 
+  # Loaded from `drtprov.dll` at runtime: there is no import library for it.
   def drtCreateDerivedKeySecurityProvider(pRootCert : Win32cr::Security::Cryptography::CERT_CONTEXT*, pLocalCert : Win32cr::Security::Cryptography::CERT_CONTEXT*, ppSecurityProvider : Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtCreateDerivedKeySecurityProvider(pRootCert, pLocalCert, ppSecurityProvider)
+    Win32cr::LibCBridge.proc("drtprov.dll", "DrtCreateDerivedKeySecurityProvider", Proc(Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER**, Win32cr::Foundation::HRESULT)).call(pRootCert, pLocalCert, ppSecurityProvider)
     {% end %}
   end
 
+  # Loaded from `drtprov.dll` at runtime: there is no import library for it.
   def drtCreateDerivedKey(pLocalCert : Win32cr::Security::Cryptography::CERT_CONTEXT*, pKey : Win32cr::NetworkManagement::P2P::DRT_DATA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtCreateDerivedKey(pLocalCert, pKey)
+    Win32cr::LibCBridge.proc("drtprov.dll", "DrtCreateDerivedKey", Proc(Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::NetworkManagement::P2P::DRT_DATA*, Win32cr::Foundation::HRESULT)).call(pLocalCert, pKey)
     {% end %}
   end
 
+  # Loaded from `drtprov.dll` at runtime: there is no import library for it.
   def drtDeleteDerivedKeySecurityProvider(pSecurityProvider : Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER*) : Void
     {% if !flag?(:docs) %}
-    C.DrtDeleteDerivedKeySecurityProvider(pSecurityProvider)
+    Win32cr::LibCBridge.proc("drtprov.dll", "DrtDeleteDerivedKeySecurityProvider", Proc(Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER*, Nil)).call(pSecurityProvider)
     {% end %}
   end
 
+  # Loaded from `drtprov.dll` at runtime: there is no import library for it.
   def drtCreateNullSecurityProvider(ppSecurityProvider : Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtCreateNullSecurityProvider(ppSecurityProvider)
+    Win32cr::LibCBridge.proc("drtprov.dll", "DrtCreateNullSecurityProvider", Proc(Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER**, Win32cr::Foundation::HRESULT)).call(ppSecurityProvider)
     {% end %}
   end
 
+  # Loaded from `drtprov.dll` at runtime: there is no import library for it.
   def drtDeleteNullSecurityProvider(pSecurityProvider : Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER*) : Void
     {% if !flag?(:docs) %}
-    C.DrtDeleteNullSecurityProvider(pSecurityProvider)
+    Win32cr::LibCBridge.proc("drtprov.dll", "DrtDeleteNullSecurityProvider", Proc(Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER*, Nil)).call(pSecurityProvider)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtOpen(pSettings : Win32cr::NetworkManagement::P2P::DRT_SETTINGS*, hEvent : Win32cr::Foundation::HANDLE, pvContext : Void*, phDrt : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtOpen(pSettings, hEvent, pvContext, phDrt)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtOpen", Proc(Win32cr::NetworkManagement::P2P::DRT_SETTINGS*, Win32cr::Foundation::HANDLE, Void*, Void**, Win32cr::Foundation::HRESULT)).call(pSettings, hEvent, pvContext, phDrt)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtClose(hDrt : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DrtClose(hDrt)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtClose", Proc(Void*, Nil)).call(hDrt)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtGetEventDataSize(hDrt : Void*, pulEventDataLen : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtGetEventDataSize(hDrt, pulEventDataLen)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtGetEventDataSize", Proc(Void*, UInt32*, Win32cr::Foundation::HRESULT)).call(hDrt, pulEventDataLen)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtGetEventData(hDrt : Void*, ulEventDataLen : UInt32, pEventData : Win32cr::NetworkManagement::P2P::DRT_EVENT_DATA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtGetEventData(hDrt, ulEventDataLen, pEventData)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtGetEventData", Proc(Void*, UInt32, Win32cr::NetworkManagement::P2P::DRT_EVENT_DATA*, Win32cr::Foundation::HRESULT)).call(hDrt, ulEventDataLen, pEventData)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtRegisterKey(hDrt : Void*, pRegistration : Win32cr::NetworkManagement::P2P::DRT_REGISTRATION*, pvKeyContext : Void*, phKeyRegistration : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtRegisterKey(hDrt, pRegistration, pvKeyContext, phKeyRegistration)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtRegisterKey", Proc(Void*, Win32cr::NetworkManagement::P2P::DRT_REGISTRATION*, Void*, Void**, Win32cr::Foundation::HRESULT)).call(hDrt, pRegistration, pvKeyContext, phKeyRegistration)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtUpdateKey(hKeyRegistration : Void*, pAppData : Win32cr::NetworkManagement::P2P::DRT_DATA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtUpdateKey(hKeyRegistration, pAppData)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtUpdateKey", Proc(Void*, Win32cr::NetworkManagement::P2P::DRT_DATA*, Win32cr::Foundation::HRESULT)).call(hKeyRegistration, pAppData)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtUnregisterKey(hKeyRegistration : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DrtUnregisterKey(hKeyRegistration)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtUnregisterKey", Proc(Void*, Nil)).call(hKeyRegistration)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtStartSearch(hDrt : Void*, pKey : Win32cr::NetworkManagement::P2P::DRT_DATA*, pInfo : Win32cr::NetworkManagement::P2P::DRT_SEARCH_INFO*, timeout : UInt32, hEvent : Win32cr::Foundation::HANDLE, pvContext : Void*, hSearchContext : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtStartSearch(hDrt, pKey, pInfo, timeout, hEvent, pvContext, hSearchContext)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtStartSearch", Proc(Void*, Win32cr::NetworkManagement::P2P::DRT_DATA*, Win32cr::NetworkManagement::P2P::DRT_SEARCH_INFO*, UInt32, Win32cr::Foundation::HANDLE, Void*, Void**, Win32cr::Foundation::HRESULT)).call(hDrt, pKey, pInfo, timeout, hEvent, pvContext, hSearchContext)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtContinueSearch(hSearchContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtContinueSearch(hSearchContext)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtContinueSearch", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hSearchContext)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtGetSearchResultSize(hSearchContext : Void*, pulSearchResultSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtGetSearchResultSize(hSearchContext, pulSearchResultSize)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtGetSearchResultSize", Proc(Void*, UInt32*, Win32cr::Foundation::HRESULT)).call(hSearchContext, pulSearchResultSize)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtGetSearchResult(hSearchContext : Void*, ulSearchResultSize : UInt32, pSearchResult : Win32cr::NetworkManagement::P2P::DRT_SEARCH_RESULT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtGetSearchResult(hSearchContext, ulSearchResultSize, pSearchResult)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtGetSearchResult", Proc(Void*, UInt32, Win32cr::NetworkManagement::P2P::DRT_SEARCH_RESULT*, Win32cr::Foundation::HRESULT)).call(hSearchContext, ulSearchResultSize, pSearchResult)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtGetSearchPathSize(hSearchContext : Void*, pulSearchPathSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtGetSearchPathSize(hSearchContext, pulSearchPathSize)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtGetSearchPathSize", Proc(Void*, UInt32*, Win32cr::Foundation::HRESULT)).call(hSearchContext, pulSearchPathSize)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtGetSearchPath(hSearchContext : Void*, ulSearchPathSize : UInt32, pSearchPath : Win32cr::NetworkManagement::P2P::DRT_ADDRESS_LIST*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtGetSearchPath(hSearchContext, ulSearchPathSize, pSearchPath)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtGetSearchPath", Proc(Void*, UInt32, Win32cr::NetworkManagement::P2P::DRT_ADDRESS_LIST*, Win32cr::Foundation::HRESULT)).call(hSearchContext, ulSearchPathSize, pSearchPath)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtEndSearch(hSearchContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtEndSearch(hSearchContext)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtEndSearch", Proc(Void*, Win32cr::Foundation::HRESULT)).call(hSearchContext)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtGetInstanceName(hDrt : Void*, ulcbInstanceNameSize : UInt32, pwzDrtInstanceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtGetInstanceName(hDrt, ulcbInstanceNameSize, pwzDrtInstanceName)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtGetInstanceName", Proc(Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(hDrt, ulcbInstanceNameSize, pwzDrtInstanceName)
     {% end %}
   end
 
+  # Loaded from `drt.dll` at runtime: there is no import library for it.
   def drtGetInstanceNameSize(hDrt : Void*, pulcbInstanceNameSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrtGetInstanceNameSize(hDrt, pulcbInstanceNameSize)
+    Win32cr::LibCBridge.proc("drt.dll", "DrtGetInstanceNameSize", Proc(Void*, UInt32*, Win32cr::Foundation::HRESULT)).call(hDrt, pulcbInstanceNameSize)
     {% end %}
   end
 
@@ -2340,529 +2513,352 @@ module Win32cr::NetworkManagement::P2P
     {% end %}
   end
 
-  @[Link("p2pgraph")]
-  @[Link("p2p")]
-  @[Link("drtprov")]
-  @[Link("drttransport")]
-  @[Link("drt")]
   @[Link("peerdist")]
   {% if !flag?(:docs) %}
   lib C
-    # :nodoc:
-    fun PeerGraphStartup(wVersionRequested : UInt16, pVersionData : Win32cr::NetworkManagement::P2P::PEER_VERSION_DATA*) : Win32cr::Foundation::HRESULT
+    # PeerGraphStartup is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphShutdown : Win32cr::Foundation::HRESULT
+    # PeerGraphShutdown is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphFreeData(pvData : Void*) : Void
+    # PeerGraphFreeData is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphGetItemCount(hPeerEnum : Void*, pCount : UInt32*) : Win32cr::Foundation::HRESULT
+    # PeerGraphGetItemCount is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphGetNextItem(hPeerEnum : Void*, pCount : UInt32*, pppvItems : Void***) : Win32cr::Foundation::HRESULT
+    # PeerGraphGetNextItem is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphEndEnumeration(hPeerEnum : Void*) : Win32cr::Foundation::HRESULT
+    # PeerGraphEndEnumeration is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphCreate(pGraphProperties : Win32cr::NetworkManagement::P2P::PEER_GRAPH_PROPERTIES*, pwzDatabaseName : Win32cr::Foundation::PWSTR, pSecurityInterface : Win32cr::NetworkManagement::P2P::PEER_SECURITY_INTERFACE*, phGraph : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGraphCreate is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphOpen(pwzGraphId : Win32cr::Foundation::PWSTR, pwzPeerId : Win32cr::Foundation::PWSTR, pwzDatabaseName : Win32cr::Foundation::PWSTR, pSecurityInterface : Win32cr::NetworkManagement::P2P::PEER_SECURITY_INTERFACE*, cRecordTypeSyncPrecedence : UInt32, pRecordTypeSyncPrecedence : LibC::GUID*, phGraph : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGraphOpen is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphListen(hGraph : Void*, dwScope : UInt32, dwScopeId : UInt32, wPort : UInt16) : Win32cr::Foundation::HRESULT
+    # PeerGraphListen is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphConnect(hGraph : Void*, pwzPeerId : Win32cr::Foundation::PWSTR, pAddress : Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, pullConnectionId : UInt64*) : Win32cr::Foundation::HRESULT
+    # PeerGraphConnect is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphClose(hGraph : Void*) : Win32cr::Foundation::HRESULT
+    # PeerGraphClose is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphDelete(pwzGraphId : Win32cr::Foundation::PWSTR, pwzPeerId : Win32cr::Foundation::PWSTR, pwzDatabaseName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerGraphDelete is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphGetStatus(hGraph : Void*, pdwStatus : UInt32*) : Win32cr::Foundation::HRESULT
+    # PeerGraphGetStatus is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphGetProperties(hGraph : Void*, ppGraphProperties : Win32cr::NetworkManagement::P2P::PEER_GRAPH_PROPERTIES**) : Win32cr::Foundation::HRESULT
+    # PeerGraphGetProperties is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphSetProperties(hGraph : Void*, pGraphProperties : Win32cr::NetworkManagement::P2P::PEER_GRAPH_PROPERTIES*) : Win32cr::Foundation::HRESULT
+    # PeerGraphSetProperties is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphRegisterEvent(hGraph : Void*, hEvent : Win32cr::Foundation::HANDLE, cEventRegistrations : UInt32, pEventRegistrations : Win32cr::NetworkManagement::P2P::PEER_GRAPH_EVENT_REGISTRATION*, phPeerEvent : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGraphRegisterEvent is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphUnregisterEvent(hPeerEvent : Void*) : Win32cr::Foundation::HRESULT
+    # PeerGraphUnregisterEvent is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphGetEventData(hPeerEvent : Void*, ppEventData : Win32cr::NetworkManagement::P2P::PEER_GRAPH_EVENT_DATA**) : Win32cr::Foundation::HRESULT
+    # PeerGraphGetEventData is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphGetRecord(hGraph : Void*, pRecordId : LibC::GUID*, ppRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD**) : Win32cr::Foundation::HRESULT
+    # PeerGraphGetRecord is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphAddRecord(hGraph : Void*, pRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD*, pRecordId : LibC::GUID*) : Win32cr::Foundation::HRESULT
+    # PeerGraphAddRecord is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphUpdateRecord(hGraph : Void*, pRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD*) : Win32cr::Foundation::HRESULT
+    # PeerGraphUpdateRecord is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphDeleteRecord(hGraph : Void*, pRecordId : LibC::GUID*, fLocal : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
+    # PeerGraphDeleteRecord is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphEnumRecords(hGraph : Void*, pRecordType : LibC::GUID*, pwzPeerId : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGraphEnumRecords is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphSearchRecords(hGraph : Void*, pwzCriteria : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGraphSearchRecords is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphExportDatabase(hGraph : Void*, pwzFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerGraphExportDatabase is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphImportDatabase(hGraph : Void*, pwzFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerGraphImportDatabase is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphValidateDeferredRecords(hGraph : Void*, cRecordIds : UInt32, pRecordIds : LibC::GUID*) : Win32cr::Foundation::HRESULT
+    # PeerGraphValidateDeferredRecords is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphOpenDirectConnection(hGraph : Void*, pwzPeerId : Win32cr::Foundation::PWSTR, pAddress : Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, pullConnectionId : UInt64*) : Win32cr::Foundation::HRESULT
+    # PeerGraphOpenDirectConnection is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphSendData(hGraph : Void*, ullConnectionId : UInt64, pType : LibC::GUID*, cbData : UInt32, pvData : Void*) : Win32cr::Foundation::HRESULT
+    # PeerGraphSendData is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphCloseDirectConnection(hGraph : Void*, ullConnectionId : UInt64) : Win32cr::Foundation::HRESULT
+    # PeerGraphCloseDirectConnection is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphEnumConnections(hGraph : Void*, dwFlags : UInt32, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGraphEnumConnections is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphEnumNodes(hGraph : Void*, pwzPeerId : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGraphEnumNodes is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphSetPresence(hGraph : Void*, fPresent : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
+    # PeerGraphSetPresence is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphGetNodeInfo(hGraph : Void*, ullNodeId : UInt64, ppNodeInfo : Win32cr::NetworkManagement::P2P::PEER_NODE_INFO**) : Win32cr::Foundation::HRESULT
+    # PeerGraphGetNodeInfo is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphSetNodeAttributes(hGraph : Void*, pwzAttributes : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerGraphSetNodeAttributes is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphPeerTimeToUniversalTime(hGraph : Void*, pftPeerTime : Win32cr::Foundation::FILETIME*, pftUniversalTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
+    # PeerGraphPeerTimeToUniversalTime is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGraphUniversalTimeToPeerTime(hGraph : Void*, pftUniversalTime : Win32cr::Foundation::FILETIME*, pftPeerTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
+    # PeerGraphUniversalTimeToPeerTime is loaded from p2pgraph.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerFreeData(pvData : Void*) : Void
+    # PeerFreeData is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGetItemCount(hPeerEnum : Void*, pCount : UInt32*) : Win32cr::Foundation::HRESULT
+    # PeerGetItemCount is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGetNextItem(hPeerEnum : Void*, pCount : UInt32*, pppvItems : Void***) : Win32cr::Foundation::HRESULT
+    # PeerGetNextItem is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerEndEnumeration(hPeerEnum : Void*) : Win32cr::Foundation::HRESULT
+    # PeerEndEnumeration is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupStartup(wVersionRequested : UInt16, pVersionData : Win32cr::NetworkManagement::P2P::PEER_VERSION_DATA*) : Win32cr::Foundation::HRESULT
+    # PeerGroupStartup is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupShutdown : Win32cr::Foundation::HRESULT
+    # PeerGroupShutdown is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupCreate(pProperties : Win32cr::NetworkManagement::P2P::PEER_GROUP_PROPERTIES*, phGroup : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGroupCreate is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupOpen(pwzIdentity : Win32cr::Foundation::PWSTR, pwzGroupPeerName : Win32cr::Foundation::PWSTR, pwzCloud : Win32cr::Foundation::PWSTR, phGroup : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGroupOpen is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupJoin(pwzIdentity : Win32cr::Foundation::PWSTR, pwzInvitation : Win32cr::Foundation::PWSTR, pwzCloud : Win32cr::Foundation::PWSTR, phGroup : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGroupJoin is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupPasswordJoin(pwzIdentity : Win32cr::Foundation::PWSTR, pwzInvitation : Win32cr::Foundation::PWSTR, pwzPassword : Win32cr::Foundation::PWSTR, pwzCloud : Win32cr::Foundation::PWSTR, phGroup : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGroupPasswordJoin is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupConnect(hGroup : Void*) : Win32cr::Foundation::HRESULT
+    # PeerGroupConnect is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupConnectByAddress(hGroup : Void*, cAddresses : UInt32, pAddresses : Win32cr::NetworkManagement::P2P::PEER_ADDRESS*) : Win32cr::Foundation::HRESULT
+    # PeerGroupConnectByAddress is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupClose(hGroup : Void*) : Win32cr::Foundation::HRESULT
+    # PeerGroupClose is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupDelete(pwzIdentity : Win32cr::Foundation::PWSTR, pwzGroupPeerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerGroupDelete is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupCreateInvitation(hGroup : Void*, pwzIdentityInfo : Win32cr::Foundation::PWSTR, pftExpiration : Win32cr::Foundation::FILETIME*, cRoles : UInt32, pRoles : LibC::GUID*, ppwzInvitation : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerGroupCreateInvitation is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupCreatePasswordInvitation(hGroup : Void*, ppwzInvitation : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerGroupCreatePasswordInvitation is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupParseInvitation(pwzInvitation : Win32cr::Foundation::PWSTR, ppInvitationInfo : Win32cr::NetworkManagement::P2P::PEER_INVITATION_INFO**) : Win32cr::Foundation::HRESULT
+    # PeerGroupParseInvitation is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupGetStatus(hGroup : Void*, pdwStatus : UInt32*) : Win32cr::Foundation::HRESULT
+    # PeerGroupGetStatus is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupGetProperties(hGroup : Void*, ppProperties : Win32cr::NetworkManagement::P2P::PEER_GROUP_PROPERTIES**) : Win32cr::Foundation::HRESULT
+    # PeerGroupGetProperties is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupSetProperties(hGroup : Void*, pProperties : Win32cr::NetworkManagement::P2P::PEER_GROUP_PROPERTIES*) : Win32cr::Foundation::HRESULT
+    # PeerGroupSetProperties is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupEnumMembers(hGroup : Void*, dwFlags : UInt32, pwzIdentity : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGroupEnumMembers is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupOpenDirectConnection(hGroup : Void*, pwzIdentity : Win32cr::Foundation::PWSTR, pAddress : Win32cr::NetworkManagement::P2P::PEER_ADDRESS*, pullConnectionId : UInt64*) : Win32cr::Foundation::HRESULT
+    # PeerGroupOpenDirectConnection is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupCloseDirectConnection(hGroup : Void*, ullConnectionId : UInt64) : Win32cr::Foundation::HRESULT
+    # PeerGroupCloseDirectConnection is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupEnumConnections(hGroup : Void*, dwFlags : UInt32, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGroupEnumConnections is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupSendData(hGroup : Void*, ullConnectionId : UInt64, pType : LibC::GUID*, cbData : UInt32, pvData : Void*) : Win32cr::Foundation::HRESULT
+    # PeerGroupSendData is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupRegisterEvent(hGroup : Void*, hEvent : Win32cr::Foundation::HANDLE, cEventRegistration : UInt32, pEventRegistrations : Win32cr::NetworkManagement::P2P::PEER_GROUP_EVENT_REGISTRATION*, phPeerEvent : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGroupRegisterEvent is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupUnregisterEvent(hPeerEvent : Void*) : Win32cr::Foundation::HRESULT
+    # PeerGroupUnregisterEvent is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupGetEventData(hPeerEvent : Void*, ppEventData : Win32cr::NetworkManagement::P2P::PEER_GROUP_EVENT_DATA**) : Win32cr::Foundation::HRESULT
+    # PeerGroupGetEventData is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupGetRecord(hGroup : Void*, pRecordId : LibC::GUID*, ppRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD**) : Win32cr::Foundation::HRESULT
+    # PeerGroupGetRecord is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupAddRecord(hGroup : Void*, pRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD*, pRecordId : LibC::GUID*) : Win32cr::Foundation::HRESULT
+    # PeerGroupAddRecord is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupUpdateRecord(hGroup : Void*, pRecord : Win32cr::NetworkManagement::P2P::PEER_RECORD*) : Win32cr::Foundation::HRESULT
+    # PeerGroupUpdateRecord is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupDeleteRecord(hGroup : Void*, pRecordId : LibC::GUID*) : Win32cr::Foundation::HRESULT
+    # PeerGroupDeleteRecord is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupEnumRecords(hGroup : Void*, pRecordType : LibC::GUID*, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGroupEnumRecords is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupSearchRecords(hGroup : Void*, pwzCriteria : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerGroupSearchRecords is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupExportDatabase(hGroup : Void*, pwzFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerGroupExportDatabase is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupImportDatabase(hGroup : Void*, pwzFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerGroupImportDatabase is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupIssueCredentials(hGroup : Void*, pwzSubjectIdentity : Win32cr::Foundation::PWSTR, pCredentialInfo : Win32cr::NetworkManagement::P2P::PEER_CREDENTIAL_INFO*, dwFlags : UInt32, ppwzInvitation : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerGroupIssueCredentials is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupExportConfig(hGroup : Void*, pwzPassword : Win32cr::Foundation::PWSTR, ppwzXML : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerGroupExportConfig is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupImportConfig(pwzXML : Win32cr::Foundation::PWSTR, pwzPassword : Win32cr::Foundation::PWSTR, fOverwrite : Win32cr::Foundation::BOOL, ppwzIdentity : Win32cr::Foundation::PWSTR*, ppwzGroup : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerGroupImportConfig is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupPeerTimeToUniversalTime(hGroup : Void*, pftPeerTime : Win32cr::Foundation::FILETIME*, pftUniversalTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
+    # PeerGroupPeerTimeToUniversalTime is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupUniversalTimeToPeerTime(hGroup : Void*, pftUniversalTime : Win32cr::Foundation::FILETIME*, pftPeerTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
+    # PeerGroupUniversalTimeToPeerTime is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerGroupResumePasswordAuthentication(hGroup : Void*, hPeerEventHandle : Void*) : Win32cr::Foundation::HRESULT
+    # PeerGroupResumePasswordAuthentication is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerIdentityCreate(pwzClassifier : Win32cr::Foundation::PWSTR, pwzFriendlyName : Win32cr::Foundation::PWSTR, hCryptProv : LibC::UIntPtrT, ppwzIdentity : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerIdentityCreate is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerIdentityGetFriendlyName(pwzIdentity : Win32cr::Foundation::PWSTR, ppwzFriendlyName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerIdentityGetFriendlyName is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerIdentitySetFriendlyName(pwzIdentity : Win32cr::Foundation::PWSTR, pwzFriendlyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerIdentitySetFriendlyName is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerIdentityGetCryptKey(pwzIdentity : Win32cr::Foundation::PWSTR, phCryptProv : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
+    # PeerIdentityGetCryptKey is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerIdentityDelete(pwzIdentity : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerIdentityDelete is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerEnumIdentities(phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerEnumIdentities is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerEnumGroups(pwzIdentity : Win32cr::Foundation::PWSTR, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerEnumGroups is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCreatePeerName(pwzIdentity : Win32cr::Foundation::PWSTR, pwzClassifier : Win32cr::Foundation::PWSTR, ppwzPeerName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerCreatePeerName is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerIdentityGetXML(pwzIdentity : Win32cr::Foundation::PWSTR, ppwzIdentityXML : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerIdentityGetXML is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerIdentityExport(pwzIdentity : Win32cr::Foundation::PWSTR, pwzPassword : Win32cr::Foundation::PWSTR, ppwzExportXML : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerIdentityExport is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerIdentityImport(pwzImportXML : Win32cr::Foundation::PWSTR, pwzPassword : Win32cr::Foundation::PWSTR, ppwzIdentity : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerIdentityImport is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerIdentityGetDefault(ppwzPeerName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerIdentityGetDefault is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabStartup(wVersionRequested : UInt16) : Win32cr::Foundation::HRESULT
+    # PeerCollabStartup is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabShutdown : Win32cr::Foundation::HRESULT
+    # PeerCollabShutdown is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabSignin(hwndParent : Win32cr::Foundation::HWND, dwSigninOptions : UInt32) : Win32cr::Foundation::HRESULT
+    # PeerCollabSignin is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabSignout(dwSigninOptions : UInt32) : Win32cr::Foundation::HRESULT
+    # PeerCollabSignout is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabGetSigninOptions(pdwSigninOptions : UInt32*) : Win32cr::Foundation::HRESULT
+    # PeerCollabGetSigninOptions is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabAsyncInviteContact(pcContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT*, pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pcInvitation : Win32cr::NetworkManagement::P2P::PEER_INVITATION*, hEvent : Win32cr::Foundation::HANDLE, phInvitation : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
+    # PeerCollabAsyncInviteContact is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabGetInvitationResponse(hInvitation : Win32cr::Foundation::HANDLE, ppInvitationResponse : Win32cr::NetworkManagement::P2P::PEER_INVITATION_RESPONSE**) : Win32cr::Foundation::HRESULT
+    # PeerCollabGetInvitationResponse is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabCancelInvitation(hInvitation : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
+    # PeerCollabCancelInvitation is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabCloseHandle(hInvitation : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
+    # PeerCollabCloseHandle is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabInviteContact(pcContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT*, pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pcInvitation : Win32cr::NetworkManagement::P2P::PEER_INVITATION*, ppResponse : Win32cr::NetworkManagement::P2P::PEER_INVITATION_RESPONSE**) : Win32cr::Foundation::HRESULT
+    # PeerCollabInviteContact is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabAsyncInviteEndpoint(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pcInvitation : Win32cr::NetworkManagement::P2P::PEER_INVITATION*, hEvent : Win32cr::Foundation::HANDLE, phInvitation : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
+    # PeerCollabAsyncInviteEndpoint is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabInviteEndpoint(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pcInvitation : Win32cr::NetworkManagement::P2P::PEER_INVITATION*, ppResponse : Win32cr::NetworkManagement::P2P::PEER_INVITATION_RESPONSE**) : Win32cr::Foundation::HRESULT
+    # PeerCollabInviteEndpoint is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabGetAppLaunchInfo(ppLaunchInfo : Win32cr::NetworkManagement::P2P::PEER_APP_LAUNCH_INFO**) : Win32cr::Foundation::HRESULT
+    # PeerCollabGetAppLaunchInfo is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabRegisterApplication(pcApplication : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_INFO*, registrationType : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE) : Win32cr::Foundation::HRESULT
+    # PeerCollabRegisterApplication is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabUnregisterApplication(pApplicationId : LibC::GUID*, registrationType : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE) : Win32cr::Foundation::HRESULT
+    # PeerCollabUnregisterApplication is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabGetApplicationRegistrationInfo(pApplicationId : LibC::GUID*, registrationType : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE, ppApplication : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_INFO**) : Win32cr::Foundation::HRESULT
+    # PeerCollabGetApplicationRegistrationInfo is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabEnumApplicationRegistrationInfo(registrationType : Win32cr::NetworkManagement::P2P::PEER_APPLICATION_REGISTRATION_TYPE, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerCollabEnumApplicationRegistrationInfo is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabGetPresenceInfo(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, ppPresenceInfo : Win32cr::NetworkManagement::P2P::PEER_PRESENCE_INFO**) : Win32cr::Foundation::HRESULT
+    # PeerCollabGetPresenceInfo is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabEnumApplications(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pApplicationId : LibC::GUID*, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerCollabEnumApplications is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabEnumObjects(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, pObjectId : LibC::GUID*, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerCollabEnumObjects is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabEnumEndpoints(pcContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT*, phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerCollabEnumEndpoints is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabRefreshEndpointData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*) : Win32cr::Foundation::HRESULT
+    # PeerCollabRefreshEndpointData is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabDeleteEndpointData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*) : Win32cr::Foundation::HRESULT
+    # PeerCollabDeleteEndpointData is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabQueryContactData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*, ppwzContactData : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerCollabQueryContactData is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabSubscribeEndpointData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*) : Win32cr::Foundation::HRESULT
+    # PeerCollabSubscribeEndpointData is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabUnsubscribeEndpointData(pcEndpoint : Win32cr::NetworkManagement::P2P::PEER_ENDPOINT*) : Win32cr::Foundation::HRESULT
+    # PeerCollabUnsubscribeEndpointData is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabSetPresenceInfo(pcPresenceInfo : Win32cr::NetworkManagement::P2P::PEER_PRESENCE_INFO*) : Win32cr::Foundation::HRESULT
+    # PeerCollabSetPresenceInfo is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabGetEndpointName(ppwzEndpointName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerCollabGetEndpointName is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabSetEndpointName(pwzEndpointName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerCollabSetEndpointName is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabSetObject(pcObject : Win32cr::NetworkManagement::P2P::PEER_OBJECT*) : Win32cr::Foundation::HRESULT
+    # PeerCollabSetObject is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabDeleteObject(pObjectId : LibC::GUID*) : Win32cr::Foundation::HRESULT
+    # PeerCollabDeleteObject is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabRegisterEvent(hEvent : Win32cr::Foundation::HANDLE, cEventRegistration : UInt32, pEventRegistrations : Win32cr::NetworkManagement::P2P::PEER_COLLAB_EVENT_REGISTRATION*, phPeerEvent : Void**) : Win32cr::Foundation::HRESULT
+    # PeerCollabRegisterEvent is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabGetEventData(hPeerEvent : Void*, ppEventData : Win32cr::NetworkManagement::P2P::PEER_COLLAB_EVENT_DATA**) : Win32cr::Foundation::HRESULT
+    # PeerCollabGetEventData is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabUnregisterEvent(hPeerEvent : Void*) : Win32cr::Foundation::HRESULT
+    # PeerCollabUnregisterEvent is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabEnumPeopleNearMe(phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerCollabEnumPeopleNearMe is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabAddContact(pwzContactData : Win32cr::Foundation::PWSTR, ppContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT**) : Win32cr::Foundation::HRESULT
+    # PeerCollabAddContact is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabDeleteContact(pwzPeerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # PeerCollabDeleteContact is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabGetContact(pwzPeerName : Win32cr::Foundation::PWSTR, ppContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT**) : Win32cr::Foundation::HRESULT
+    # PeerCollabGetContact is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabUpdateContact(pContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT*) : Win32cr::Foundation::HRESULT
+    # PeerCollabUpdateContact is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabEnumContacts(phPeerEnum : Void**) : Win32cr::Foundation::HRESULT
+    # PeerCollabEnumContacts is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabExportContact(pwzPeerName : Win32cr::Foundation::PWSTR, ppwzContactData : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerCollabExportContact is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerCollabParseContact(pwzContactData : Win32cr::Foundation::PWSTR, ppContact : Win32cr::NetworkManagement::P2P::PEER_CONTACT**) : Win32cr::Foundation::HRESULT
+    # PeerCollabParseContact is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerNameToPeerHostName(pwzPeerName : Win32cr::Foundation::PWSTR, ppwzHostName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerNameToPeerHostName is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerHostNameToPeerName(pwzHostName : Win32cr::Foundation::PWSTR, ppwzPeerName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # PeerHostNameToPeerName is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpStartup(wVersionRequested : UInt16) : Win32cr::Foundation::HRESULT
+    # PeerPnrpStartup is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpShutdown : Win32cr::Foundation::HRESULT
+    # PeerPnrpShutdown is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpRegister(pcwzPeerName : Win32cr::Foundation::PWSTR, pRegistrationInfo : Win32cr::NetworkManagement::P2P::PEER_PNRP_REGISTRATION_INFO*, phRegistration : Void**) : Win32cr::Foundation::HRESULT
+    # PeerPnrpRegister is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpUpdateRegistration(hRegistration : Void*, pRegistrationInfo : Win32cr::NetworkManagement::P2P::PEER_PNRP_REGISTRATION_INFO*) : Win32cr::Foundation::HRESULT
+    # PeerPnrpUpdateRegistration is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpUnregister(hRegistration : Void*) : Win32cr::Foundation::HRESULT
+    # PeerPnrpUnregister is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpResolve(pcwzPeerName : Win32cr::Foundation::PWSTR, pcwzCloudName : Win32cr::Foundation::PWSTR, pcEndpoints : UInt32*, ppEndpoints : Win32cr::NetworkManagement::P2P::PEER_PNRP_ENDPOINT_INFO**) : Win32cr::Foundation::HRESULT
+    # PeerPnrpResolve is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpStartResolve(pcwzPeerName : Win32cr::Foundation::PWSTR, pcwzCloudName : Win32cr::Foundation::PWSTR, cMaxEndpoints : UInt32, hEvent : Win32cr::Foundation::HANDLE, phResolve : Void**) : Win32cr::Foundation::HRESULT
+    # PeerPnrpStartResolve is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpGetCloudInfo(pcNumClouds : UInt32*, ppCloudInfo : Win32cr::NetworkManagement::P2P::PEER_PNRP_CLOUD_INFO**) : Win32cr::Foundation::HRESULT
+    # PeerPnrpGetCloudInfo is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpGetEndpoint(hResolve : Void*, ppEndpoint : Win32cr::NetworkManagement::P2P::PEER_PNRP_ENDPOINT_INFO**) : Win32cr::Foundation::HRESULT
+    # PeerPnrpGetEndpoint is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun PeerPnrpEndResolve(hResolve : Void*) : Win32cr::Foundation::HRESULT
+    # PeerPnrpEndResolve is loaded from p2p.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtCreatePnrpBootstrapResolver(fPublish : Win32cr::Foundation::BOOL, pwzPeerName : Win32cr::Foundation::PWSTR, pwzCloudName : Win32cr::Foundation::PWSTR, pwzPublishingIdentity : Win32cr::Foundation::PWSTR, ppResolver : Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER**) : Win32cr::Foundation::HRESULT
+    # DrtCreatePnrpBootstrapResolver is loaded from drtprov.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtDeletePnrpBootstrapResolver(pResolver : Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER*) : Void
+    # DrtDeletePnrpBootstrapResolver is loaded from drtprov.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtCreateDnsBootstrapResolver(port : UInt16, pwszAddress : Win32cr::Foundation::PWSTR, ppModule : Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER**) : Win32cr::Foundation::HRESULT
+    # DrtCreateDnsBootstrapResolver is loaded from drtprov.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtDeleteDnsBootstrapResolver(pResolver : Win32cr::NetworkManagement::P2P::DRT_BOOTSTRAP_PROVIDER*) : Void
+    # DrtDeleteDnsBootstrapResolver is loaded from drtprov.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtCreateIpv6UdpTransport(scope : Win32cr::NetworkManagement::P2P::DRT_SCOPE, dwScopeId : UInt32, dwLocalityThreshold : UInt32, pwPort : UInt16*, phTransport : Void**) : Win32cr::Foundation::HRESULT
+    # DrtCreateIpv6UdpTransport is loaded from drttransport.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtDeleteIpv6UdpTransport(hTransport : Void*) : Win32cr::Foundation::HRESULT
+    # DrtDeleteIpv6UdpTransport is loaded from drttransport.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtCreateDerivedKeySecurityProvider(pRootCert : Win32cr::Security::Cryptography::CERT_CONTEXT*, pLocalCert : Win32cr::Security::Cryptography::CERT_CONTEXT*, ppSecurityProvider : Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER**) : Win32cr::Foundation::HRESULT
+    # DrtCreateDerivedKeySecurityProvider is loaded from drtprov.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtCreateDerivedKey(pLocalCert : Win32cr::Security::Cryptography::CERT_CONTEXT*, pKey : Win32cr::NetworkManagement::P2P::DRT_DATA*) : Win32cr::Foundation::HRESULT
+    # DrtCreateDerivedKey is loaded from drtprov.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtDeleteDerivedKeySecurityProvider(pSecurityProvider : Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER*) : Void
+    # DrtDeleteDerivedKeySecurityProvider is loaded from drtprov.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtCreateNullSecurityProvider(ppSecurityProvider : Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER**) : Win32cr::Foundation::HRESULT
+    # DrtCreateNullSecurityProvider is loaded from drtprov.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtDeleteNullSecurityProvider(pSecurityProvider : Win32cr::NetworkManagement::P2P::DRT_SECURITY_PROVIDER*) : Void
+    # DrtDeleteNullSecurityProvider is loaded from drtprov.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtOpen(pSettings : Win32cr::NetworkManagement::P2P::DRT_SETTINGS*, hEvent : Win32cr::Foundation::HANDLE, pvContext : Void*, phDrt : Void**) : Win32cr::Foundation::HRESULT
+    # DrtOpen is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtClose(hDrt : Void*) : Void
+    # DrtClose is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtGetEventDataSize(hDrt : Void*, pulEventDataLen : UInt32*) : Win32cr::Foundation::HRESULT
+    # DrtGetEventDataSize is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtGetEventData(hDrt : Void*, ulEventDataLen : UInt32, pEventData : Win32cr::NetworkManagement::P2P::DRT_EVENT_DATA*) : Win32cr::Foundation::HRESULT
+    # DrtGetEventData is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtRegisterKey(hDrt : Void*, pRegistration : Win32cr::NetworkManagement::P2P::DRT_REGISTRATION*, pvKeyContext : Void*, phKeyRegistration : Void**) : Win32cr::Foundation::HRESULT
+    # DrtRegisterKey is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtUpdateKey(hKeyRegistration : Void*, pAppData : Win32cr::NetworkManagement::P2P::DRT_DATA*) : Win32cr::Foundation::HRESULT
+    # DrtUpdateKey is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtUnregisterKey(hKeyRegistration : Void*) : Void
+    # DrtUnregisterKey is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtStartSearch(hDrt : Void*, pKey : Win32cr::NetworkManagement::P2P::DRT_DATA*, pInfo : Win32cr::NetworkManagement::P2P::DRT_SEARCH_INFO*, timeout : UInt32, hEvent : Win32cr::Foundation::HANDLE, pvContext : Void*, hSearchContext : Void**) : Win32cr::Foundation::HRESULT
+    # DrtStartSearch is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtContinueSearch(hSearchContext : Void*) : Win32cr::Foundation::HRESULT
+    # DrtContinueSearch is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtGetSearchResultSize(hSearchContext : Void*, pulSearchResultSize : UInt32*) : Win32cr::Foundation::HRESULT
+    # DrtGetSearchResultSize is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtGetSearchResult(hSearchContext : Void*, ulSearchResultSize : UInt32, pSearchResult : Win32cr::NetworkManagement::P2P::DRT_SEARCH_RESULT*) : Win32cr::Foundation::HRESULT
+    # DrtGetSearchResult is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtGetSearchPathSize(hSearchContext : Void*, pulSearchPathSize : UInt32*) : Win32cr::Foundation::HRESULT
+    # DrtGetSearchPathSize is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtGetSearchPath(hSearchContext : Void*, ulSearchPathSize : UInt32, pSearchPath : Win32cr::NetworkManagement::P2P::DRT_ADDRESS_LIST*) : Win32cr::Foundation::HRESULT
+    # DrtGetSearchPath is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtEndSearch(hSearchContext : Void*) : Win32cr::Foundation::HRESULT
+    # DrtEndSearch is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtGetInstanceName(hDrt : Void*, ulcbInstanceNameSize : UInt32, pwzDrtInstanceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # DrtGetInstanceName is loaded from drt.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun DrtGetInstanceNameSize(hDrt : Void*, pulcbInstanceNameSize : UInt32*) : Win32cr::Foundation::HRESULT
+    # DrtGetInstanceNameSize is loaded from drt.dll at runtime; there is no import library.
 
     # :nodoc:
     fun PeerDistStartup(dwVersionRequested : UInt32, phPeerDist : LibC::IntPtrT*, pdwSupportedVersion : UInt32*) : UInt32
