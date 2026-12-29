@@ -19,7 +19,9 @@ $ErrorActionPreference = "Stop"
 # single-element array into a string and splat it character by character.
 [string[]]$range = @($Base)
 if ($Head) { $range += $Head }
-$numstat = git diff --numstat @range -- src
+# libc_bridge.cr is code of the generator and declares nothing of Windows.
+[string[]]$paths = "src", ":(exclude)src/win32cr/libc_bridge.cr"
+$numstat = git diff --numstat @range -- @paths
 $files = @($numstat | Where-Object { $_ })
 $added = 0; $removed = 0
 foreach ($line in $files) {
@@ -42,8 +44,9 @@ $kinds = [ordered]@{
 # Generated layout: module-level declarations are indented two spaces, enum
 # members and struct fields four. Fields are tracked as "Struct.field" using
 # the enclosing struct from the hunk, so renames inside a struct show up even
-# though the struct's own name line does not change.
-$declaration = '^([+-])\s+(fun|struct|enum|alias|record)\s+([A-Za-z_][A-Za-z0-9_]*)'
+# though the struct's own name line does not change. Functions that Crystal's
+# standard library declares are commented out, but have their method.
+$declaration = '^([+-])\s+#?(fun|struct|enum|alias|record)\s+([A-Za-z_][A-Za-z0-9_]*)'
 # Functions without an import library have no fun, only the method that loads
 # them; until win32cr 1.9.0 that used LibCBridge.proc.
 $loaded      = '^([+-]).*LibCBridge\.(?:call C\.(\w+)\b.*, link: false$|proc\("[^"]+", "(\w+)")'
@@ -53,7 +56,7 @@ $field       = '^([+-])\s{4,}property\s+([A-Za-z_][A-Za-z0-9_]*)'
 $hunkHeader  = '^@@ .* @@\s*(?:@\[Extern.*?\]\s*)?(?:struct|union)\s+([A-Za-z_][A-Za-z0-9_]*)'
 
 $currentStruct = ""
-git diff -U0 @range -- src | ForEach-Object {
+git diff -U0 @range -- @paths | ForEach-Object {
   if ($_ -match $hunkHeader) {
     $currentStruct = $Matches[1]
   } elseif ($_ -match '^@@ ') {

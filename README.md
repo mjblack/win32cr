@@ -87,12 +87,7 @@ The metadata version is pinned in `winmd.version`. To move to a new
 [Microsoft.Windows.SDK.Win32Metadata](https://www.nuget.org/packages/Microsoft.Windows.SDK.Win32Metadata)
 release, run the **Update Windows metadata** workflow from the Actions tab with
 the NuGet version (for example `70.0.11-preview`) and the kind of version bump.
-It regenerates the bindings, runs the specs and example builds, bumps
-`shard.yml`, commits to `master`, tags and publishes a release whose notes
-summarize the added and removed symbols. Use the dry-run option to validate a
-version without releasing. The workflow pushes with the `RELEASE_TOKEN` secret
-(a repository admin's fine-grained token with contents write access) so the
-commit passes the branch ruleset.
+It regenerates the bindings and releases them as described below.
 
 CI fails if the committed bindings differ from a fresh regeneration for the
 pinned version, so `src/win32cr` should only change through that workflow (or
@@ -107,7 +102,24 @@ import library for, or one with another name. Rules in
 `overrides.json` correct a DLL or an export name that the metadata has wrong.
 `scripts/check_libraries.ps1` fails when the SDK does not have a library, when no
 linked library has a function, or when that library takes it from another DLL than
-the bindings do; CI and the metadata workflow run it.
+the bindings do; CI and the release workflows run it.
+
+## Releasing
+
+Run the **Release** workflow from the Actions tab with the kind of version bump.
+It releases what is on `master`, with the metadata version pinned in
+`winmd.version`. Do not change the version in `shard.yml` yourself.
+
+Both this workflow and **Update Windows metadata** use
+`.github/workflows/release_template.yml`. It regenerates the bindings, checks the
+import libraries, runs the specs and example builds, bumps `shard.yml`, commits to
+`master`, tags and publishes a release. The notes summarize the added and removed
+symbols and list the pull requests since the previous release. With the dry-run
+option it stops before the commit, and the summary of the run shows the notes.
+
+The workflows push with the `RELEASE_TOKEN` secret (a repository admin's
+fine-grained token with contents write access) so the commit passes the branch
+ruleset.
 
 ## Contributing
 

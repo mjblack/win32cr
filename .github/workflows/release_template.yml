@@ -1,0 +1,205 @@
+name: Release template
+
+# Validates the bindings, bumps the shard version, commits to master, tags and
+# publishes a release. It cannot be run by itself; these workflows call it:
+#
+# - "Update Windows metadata" regenerates the bindings from new metadata.
+# - "Release" releases what is on master, with the metadata that is pinned.
+#
+# Callers have to grant "contents: write". Pushing to master needs to bypass the
+# branch ruleset, so they also pass the RELEASE_TOKEN secret (a fine-grained PAT
+# of a repository admin with "Contents: read and write"). Without it, this uses
+# GITHUB_TOKEN.
+on:
+  workflow_call:
+    inputs:
+      metadata_version:
+        description: "Windows.Win32.winmd NuGet version; empty for the one in winmd.version"
+        required: false
+        type: string
+        default: ""
+      bump:
+        description: "win32cr version bump: major, minor or patch"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate only; do not commit, tag or release"
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      RELEASE_TOKEN:
+        required: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    # One release at a time, whichever workflow starts it.
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+
+      # Before anything slow, so that a wrong version is noticed at once.
+      - name: Choose the versions
+        shell: pwsh
+        env:
+          BUMP: ${{ inputs.bump }}
+          REQUESTED_METADATA: ${{ inputs.metadata_version }}
+        run: |
+          $current = (Select-String -Path shard.yml -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value
+          $parts = @($current.Split('.') | ForEach-Object { [int]$_ })
+          switch ($env:BUMP) {
+            'major' { $parts[0]++; $parts[1] = 0; $parts[2] = 0 }
+            'minor' { $parts[1]++; $parts[2] = 0 }
+            'patch' { $parts[2]++ }
+            default { throw "Unknown version bump '$env:BUMP'; use major, minor or patch" }
+          }
+          $next = $parts -join '.'
+
+          # The notes compare with the previous release, so it has to exist.
+          git fetch --quiet --no-tags --depth=1 origin "refs/tags/v${current}:refs/tags/v$current"
+          if ($LASTEXITCODE -ne 0) { throw "shard.yml has version $current, but there is no tag v$current" }
+          if (git ls-remote --tags origin "refs/tags/v$next") { throw "The tag v$next already exists" }
+
+          $pinned = (Get-Content winmd.version | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith("#") } | Select-Object -First 1).Trim()
+          $metadata = "$env:REQUESTED_METADATA".Trim()
+          if (-not $metadata) { $metadata = $pinned }
+          $changed = $metadata -ne $pinned
+          if ($changed) { Set-Content -Path winmd.version -Value $metadata -Encoding ascii }
+
+          Write-Host "win32cr $current -> $next"
+          Write-Host "Metadata: $metadata $(if ($changed) { "(pinned: $pinned)" } else { "(pinned)" })"
+          @(
+            "PREVIOUS_VERSION=$current"
+            "NEW_VERSION=$next"
+            "METADATA_VERSION=$metadata"
+            "METADATA_CHANGED=$("$changed".ToLower())"
+          ) | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+
+      - name: Install dependencies
+        run: shards install --skip-postinstall
+
+      - name: Regenerate bindings
+        shell: pwsh
+        run: ./build.ps1
+
+      # With the pinned metadata, the release has to be what is on master, which
+      # the pull requests tested.
+      - name: Compare with the committed bindings
+        shell: pwsh
+        run: |
+          $changes = git status --porcelain src
+          if (-not $changes) {
+            Write-Host "Regenerated bindings match the committed ones."
+          } elseif ($env:METADATA_CHANGED -eq 'true') {
+            Write-Host "$(@($changes).Count) file(s) changed."
+          } else {
+            git diff --stat src | Select-Object -Last 5
+            throw "Regenerated bindings differ from the committed ones; commit them in a pull request first"
+          }
+
+      # New metadata can use a DLL or function that the Windows SDK has no library
+      # for, which only programs that link the libraries would notice.
+      - name: Check the import libraries
+        shell: pwsh
+        run: ./scripts/check_libraries.ps1
+
+      - name: Run specs
+        run: crystal spec --error-trace
+
+      - name: Run specs with linked libraries
+        env:
+          CRYSTAL_OPTS: -Dwin32cr_link
+        run: crystal spec --error-trace
+
+      # New metadata is committed without the pull request checks, so make sure
+      # here that it does not break either architecture.
+      - name: Type-check all bindings
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1
+
+      - name: Type-check all bindings for ARM64
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1 -Target aarch64-windows-msvc
+
+      - name: Compile examples
+        shell: pwsh
+        run: |
+          $failed = 0
+          foreach ($file in @("examples/com/file_open_dialog.cr", "examples/com/malloc.cr", "examples/messagebox/messagebox.cr", "examples/pipes.cr", "examples/textbox.cr")) {
+            Write-Host "== $file"
+            crystal build --no-codegen $file
+            if ($LASTEXITCODE -ne 0) { $failed++ }
+          }
+          if ($failed -gt 0) { throw "$failed example(s) no longer compile" }
+
+      # Compares with the previous release and not with master, because master can
+      # have changes to the bindings that are not released yet.
+      - name: Write the release notes
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $previousTag = "v$env:PREVIOUS_VERSION"
+          $previousMetadata = (git show "${previousTag}:winmd.version" | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith("#") } | Select-Object -First 1).Trim()
+          $comparison = if ($previousMetadata -eq $env:METADATA_VERSION) { "unchanged since $env:PREVIOUS_VERSION" } else { "previously $previousMetadata" }
+
+          # Redirected to a file, because PowerShell could misread its encoding.
+          gh api "repos/$env:GITHUB_REPOSITORY/releases/generate-notes" -f "tag_name=v$env:NEW_VERSION" -f "target_commitish=$(git rev-parse HEAD)" -f "previous_tag_name=$previousTag" --jq .body > generated_notes.md
+
+          $bindings = if (git diff --name-only $previousTag -- src) {
+            pwsh scripts/summarize_binding_changes.ps1 -Base $previousTag
+          } else {
+            "The bindings are the same as in $env:PREVIOUS_VERSION."
+          }
+          @(
+            "Bindings generated from Windows.Win32.winmd **$env:METADATA_VERSION** ($comparison) with winmd $(bin/winmd.exe --version)."
+            ""
+            $bindings
+            ""
+            Get-Content generated_notes.md -Encoding utf8
+          ) | Set-Content release_notes.md -Encoding utf8
+          Get-Content release_notes.md -Encoding utf8 | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+      - name: Bump shard version
+        shell: pwsh
+        run: |
+          (Get-Content shard.yml) -replace "^version:\s*$([regex]::Escape($env:PREVIOUS_VERSION))$", "version: $env:NEW_VERSION" | Set-Content shard.yml -Encoding ascii
+          git diff --stat -- shard.yml winmd.version
+
+      - name: Commit, tag and push
+        if: ${{ !inputs.dry_run }}
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $subject = if ($env:METADATA_CHANGED -eq 'true') { "Update to Windows.Win32.winmd $env:METADATA_VERSION" } else { "Bump version to $env:NEW_VERSION" }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add winmd.version shard.yml src
+          git commit --quiet -m $subject -m "win32cr $env:PREVIOUS_VERSION -> $env:NEW_VERSION, generated with winmd $(bin/winmd.exe --version)."
+          git tag -a "v$env:NEW_VERSION" -m "win32cr $env:NEW_VERSION"
+          # Both or neither, so that a run that fails here can be repeated.
+          git push --atomic origin HEAD:master "refs/tags/v$env:NEW_VERSION"
+
+      - name: Publish the release
+        if: ${{ !inputs.dry_run }}
+        shell: pwsh
+        run: gh release create "v$env:NEW_VERSION" --verify-tag --title $env:NEW_VERSION --notes-file release_notes.md
+
+      - name: Dry run summary
+        if: ${{ inputs.dry_run }}
+        shell: pwsh
+        run: Write-Host "Dry run, nothing was pushed. This would release win32cr $env:NEW_VERSION with metadata $env:METADATA_VERSION; the notes are in the summary of this run."
